@@ -1,0 +1,300 @@
+id = "process.mercury_process_analysis"
+name = "Mercury through a process"
+kind = "procedure"
+assumptions = [
+    "**The port takes recorded rows, not a process object.** The analyzer's live walk is the caller's: the stream slate, the unit rows and the edge rows name the process, and the port never builds a ProcessSystem, as `process.process_cost_estimate` does.",
+    "**The component slate is the union of the process's fluids.** Every stream row is a composition on that slate; a zero entry is a component the stream does not carry. A stream whose fluid model differs is refused.",
+    "**The per-stream equilibrium is `eos.mercury_phase_equilibrium`.** The stream's temperature, pressure, composition and molar flow are its inputs; the free-mercury tolerance, the state and the phase rows are the same arithmetic.",
+    "**The separator's free-mercury accumulator is caller state.** `setFreeMercuryAccumulation` mutates a live separator; the port takes the recorded accumulation and state on a separator's unit row and does not rerun one.",
+    "**The typed rows are the answer.** `MercuryProcessReport.toJson` renders them through Gson, whose pretty printing and special floats are presentation; the capture records that rendering for documentation and a hand test checks its key set.",
+    "**A stream's status is a value, not a refusal.** No flow, no mercury and a failed equilibrium are per-stream statuses; the model still returns the rows and counts the stream in the balances.",
+    "**Labels, feed and product come from the unit graph.** The unit order and each unit's inlet/outlet order are inputs; the first producer names a duplicated stream, and a stream no unit consumes is a product.",
+    "**The free-mercury tolerance is relative and sets the state.** Free below 1e-3 of the stream's mercury is zeroed and its state is `none`; at or above it the equilibrium's `solid`/`liquid` state is reported.",
+]
+references = [
+    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `process/util/mercury/MercuryProcessAnalyzer.java`, `MercuryProcessReport.java`, `MercuryStreamResult.java` and `MercuryUnitResult.java` are the port source.",
+    "`validation/neqsim/captures/mercury_process_analysis_probe.tsv` - the seven scenarios: no accumulation, solid accumulation, liquid mercury, the removal bed, two process areas, a mercury-free gas and the JSON case, each with its recorded inputs and report.",
+    "`MercuryProcessAnalyzerTest` is the scenario evidence: the UMR-PRUMC wet gas at 100000 kg/hr, the feed flow of 902.3 g/day, the 407.3 g/day held by the cold separator, and the balance closure.",
+]
+[source]
+standard = "NeqSim process/util/mercury/MercuryProcessAnalyzer.java"
+edition = "The unit/stream walk, the duplicate-name labels, the per-stream MercuryPhaseEquilibrium with its free-mercury tolerance, and the per-unit and process balances."
+
+[source.neqsim]
+class = "MercuryProcessAnalyzer"
+members = [
+    "MercuryProcessAnalyzer",
+    "MercuryProcessAnalyzer.analyze",
+    "MercuryProcessAnalyzer.analyzeUnits",
+    "MercuryProcessReport",
+    "MercuryProcessReport.getFeedMercuryFlowRate",
+    "MercuryProcessReport.getProductMercuryFlowRate",
+    "MercuryProcessReport.getRetainedMercuryFlowRate",
+    "MercuryProcessReport.getFreeMercuryAccumulationRate",
+    "MercuryProcessReport.getMercuryBalanceError",
+    "MercuryProcessReport.getMaximumSaturationRatio",
+    "MercuryProcessReport.hasFreeMercury",
+    "MercuryProcessReport.getStreamsWithFreeMercury",
+    "MercuryStreamResult",
+    "MercuryStreamResult.calculate",
+    "MercuryStreamResult.getMercuryFlowRate",
+    "MercuryStreamResult.getFreeMercuryFlowRate",
+    "MercuryStreamResult.getDissolvedMercuryFlowRate",
+    "MercuryStreamResult.getSaturationRatio",
+    "MercuryStreamResult.getNumberOfPhases",
+    "MercuryStreamResult.getPhaseType",
+    "MercuryStreamResult.getMercuryMoleFraction",
+    "MercuryStreamResult.getPhaseMercuryFlowRate",
+    "MercuryStreamResult.getMercuryConcentration",
+    "MercuryUnitResult",
+    "MercuryUnitResult.getInletMercuryFlowRate",
+    "MercuryUnitResult.getOutletMercuryFlowRate",
+    "MercuryUnitResult.getRetainedMercuryFlowRate",
+    "MercuryUnitResult.getFreeMercuryAccumulationRate",
+    "MercuryUnitResult.getType",
+    "MercuryUnitResult.getFreeMercuryState",
+]
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
+
+[algorithm]
+scheme = "mercury_process_walk"
+initialisation = "first_unit_in_caller_order"
+convergence = "absolute"
+tolerance = 1.0e-12
+max_iterations = 1
+
+[inputs]
+[inputs.components]
+type = "components"
+description = "the union component slate the stream rows are written on, resolved against the databank.\n"
+[inputs.eos]
+type = "enum"
+values = ["umr_pru_mc", "srk", "pr", "srk_twucoon_statoil"]
+description = "the fluid model the streams' phase equilibrium uses.\n"
+[inputs.stream_labels]
+type = "vector_string"
+length = "one per stream, in the analyzer's discovery order"
+description = "each stream's NeqSim name, from which the report's labels are built.\n"
+[inputs.stream_n]
+type = "vector"
+unit = "mol/s"
+length = "one per stream"
+description = "each stream fluid's total molar flow, which scales its mercury moles.\n"
+[inputs.stream_z]
+type = "matrix"
+unit = "dimensionless"
+shape = "one row per stream, one column per component"
+description = "each stream's overall composition on the union slate; a zero entry is a component the stream does not carry. Every row sums to one.\n"
+[inputs.stream_p]
+type = "vector"
+unit = "Pa"
+length = "one per stream"
+description = "each stream's absolute pressure.\n"
+[inputs.stream_t]
+type = "vector"
+unit = "K"
+length = "one per stream"
+description = "each stream's absolute temperature.\n"
+[inputs.stream_mass_flow]
+type = "vector"
+unit = "kg/s"
+length = "one per stream"
+description = "each stream's mass flow, which the no-flow threshold reads.\n"
+[inputs.units]
+type = "record_list"
+row_type = "MercuryProcessUnit"
+description = "the process's unit operations in calculation order.\n"
+[inputs.units.fields.name]
+type = "string"
+description = "the unit's name.\n"
+[inputs.units.fields.unit_class]
+type = "string"
+description = "the NeqSim class's simple name, which the unit row reports.\n"
+[inputs.units.fields.is_stream]
+type = "boolean"
+description = "whether the unit is itself a stream (a free-standing `Stream` in the process).\n"
+[inputs.units.fields.stream_index]
+unit = "dimensionless"
+optional = true
+description = "for a stream unit, the index of its own stream; absent for every other unit.\n"
+[inputs.units.fields.is_separator]
+type = "boolean"
+description = "whether the unit is a separator, whose free-mercury accumulator is read.\n"
+[inputs.units.fields.free_mercury_state]
+type = "enum"
+values = ["none", "liquid", "solid"]
+description = "the separator's recorded free-mercury state; `none` for a unit that is not a separator.\n"
+[inputs.units.fields.free_mercury_accumulation]
+unit = "mol/s"
+description = "the separator's recorded free-mercury accumulation rate; zero for a unit that is not a separator.\n"
+[inputs.edges]
+type = "record_list"
+row_type = "MercuryProcessEdge"
+description = "one row per inlet or outlet stream of every unit, in the unit's own list order.\n"
+[inputs.edges.fields.unit_name]
+type = "string"
+description = "the unit this connection belongs to.\n"
+[inputs.edges.fields.unit_order]
+unit = "dimensionless"
+description = "the unit's position in the process's calculation order.\n"
+[inputs.edges.fields.stream_index]
+unit = "dimensionless"
+description = "the stream's index in `stream_labels`.\n"
+[inputs.edges.fields.side]
+type = "enum"
+values = ["inlet", "outlet"]
+description = "whether the stream is an inlet or an outlet of the unit.\n"
+[inputs.edges.fields.stream_order]
+unit = "dimensionless"
+description = "the stream's position in the unit's inlet or outlet list.\n"
+
+[outputs]
+[outputs.streams]
+type = "record_list"
+description = "one row per stream, in the analyzer's discovery order.\n"
+[outputs.streams.fields.label]
+type = "string"
+description = "the report's unique label, with the producer's name when the stream's own name repeats.\n"
+[outputs.streams.fields.stream_name]
+type = "string"
+description = "the stream's own name.\n"
+[outputs.streams.fields.source_unit]
+type = "string"
+description = "the unit that produces the stream; empty for a feed.\n"
+[outputs.streams.fields.feed]
+type = "boolean"
+description = "whether no unit produces the stream.\n"
+[outputs.streams.fields.product]
+type = "boolean"
+description = "whether no unit consumes the stream.\n"
+[outputs.streams.fields.status]
+type = "string"
+description = "`ok`, `no flow`, `no mercury` or `failed: <message>`.\n"
+[outputs.streams.fields.temperature]
+unit = "K"
+description = "the stream's temperature.\n"
+[outputs.streams.fields.pressure]
+unit = "Pa"
+description = "the stream's absolute pressure.\n"
+[outputs.streams.fields.mass_flow]
+unit = "kg/s"
+description = "the stream's mass flow; zero on the no-flow path.\n"
+[outputs.streams.fields.mercury_flow]
+unit = "mol/s"
+description = "the stream's total mercury, dissolved and free.\n"
+[outputs.streams.fields.free_mercury_flow]
+unit = "mol/s"
+description = "the free mercury, zero below the relative tolerance.\n"
+[outputs.streams.fields.dissolved_mercury_flow]
+unit = "mol/s"
+description = "the total less the free mercury.\n"
+[outputs.streams.fields.saturation_ratio]
+unit = "dimensionless"
+description = "the mercury saturation ratio; above one means free mercury.\n"
+[outputs.streams.fields.free_mercury_state]
+type = "string"
+description = "`none`, `liquid` or `solid`.\n"
+[outputs.streams.fields.phase_count]
+unit = "dimensionless"
+description = "the number of fluid phases; zero when no mercury distribution was calculated.\n"
+[outputs.phases]
+type = "record_list"
+description = "one row per fluid phase of every stream with a distribution.\n"
+[outputs.phases.fields.stream_label]
+type = "string"
+description = "the stream's label, which joins the row to `streams`.\n"
+[outputs.phases.fields.phase_index]
+unit = "dimensionless"
+description = "the phase's position in the stream's phase list.\n"
+[outputs.phases.fields.phase_type]
+type = "string"
+description = "`gas`, `oil`, `aqueous` or `liquid`.\n"
+[outputs.phases.fields.mercury_mole_fraction]
+unit = "dimensionless"
+description = "the phase's mercury mole fraction.\n"
+[outputs.phases.fields.mercury_flow]
+unit = "mol/s"
+description = "the dissolved mercury in the phase.\n"
+[outputs.phases.fields.phase_molar_mass]
+unit = "kg/mol"
+description = "the phase's molar mass, which the `ug/kg` concentration divides by.\n"
+[outputs.phases.fields.mercury_ug_sm3]
+unit = "dimensionless"
+description = "the mercury concentration in micrograms per standard cubic metre of ideal gas at 15 C and 1.01325 bara.\n"
+[outputs.phases.fields.mercury_ug_nm3]
+unit = "dimensionless"
+description = "the mercury concentration in micrograms per normal cubic metre of ideal gas at 0 C and 1.01325 bara.\n"
+[outputs.phases.fields.mercury_ug_per_kg]
+unit = "dimensionless"
+description = "the mercury concentration in micrograms per kilogram of the phase.\n"
+[outputs.phases.fields.mercury_ppb]
+unit = "dimensionless"
+description = "the mercury mole fraction times 1e9.\n"
+[outputs.units]
+type = "record_list"
+description = "one row per non-stream unit with at least one inlet or outlet.\n"
+[outputs.units.fields.name]
+type = "string"
+description = "the unit's name.\n"
+[outputs.units.fields.unit_class]
+type = "string"
+description = "the unit's NeqSim class simple name.\n"
+[outputs.units.fields.mercury_in]
+unit = "mol/s"
+description = "the sum of the inlet streams' total mercury.\n"
+[outputs.units.fields.mercury_out]
+unit = "mol/s"
+description = "the sum of the outlet streams' total mercury.\n"
+[outputs.units.fields.mercury_retained]
+unit = "mol/s"
+description = "the inlet less the outlet.\n"
+[outputs.units.fields.free_mercury_accumulation]
+unit = "mol/s"
+description = "a separator's free-mercury accumulation; zero otherwise.\n"
+[outputs.units.fields.free_mercury_state]
+type = "string"
+description = "the separator's free-mercury state; `none` otherwise.\n"
+[outputs.feed_mercury_flow]
+unit = "mol/s"
+description = "the sum of the feed streams' total mercury.\n"
+[outputs.product_mercury_flow]
+unit = "mol/s"
+description = "the sum of the product streams' total mercury.\n"
+[outputs.retained_mercury_flow]
+unit = "mol/s"
+description = "the sum of the units' retained mercury.\n"
+[outputs.free_mercury_accumulation]
+unit = "mol/s"
+description = "the sum of the units' free-mercury accumulation.\n"
+[outputs.balance_error]
+unit = "mol/s"
+description = "`feed - product - retained`; the free accumulation is already inside the retained term.\n"
+[outputs.maximum_saturation_ratio]
+unit = "dimensionless"
+description = "the largest stream saturation ratio; zero when no stream has mercury.\n"
+[outputs.has_free_mercury]
+type = "boolean"
+description = "whether any stream carries free mercury or any unit accumulates it.\n"
+[outputs.mercury_molar_mass]
+unit = "kg/mol"
+description = "the first mercury-bearing stream's component molar mass; 0.20059 when no stream has mercury.\n"
+
+[provenance.inputs]
+default = "caller"
+[provenance.outputs]
+default = "NeqSim MercuryProcessAnalyzer.analyzeUnits and MercuryProcessReport"
+
+[provenance.algorithm.convergence]
+source = "port: the walk makes one direct pass; analyzeUnits has no iterative solve"
+[provenance.algorithm.initialisation]
+source = "NeqSim MercuryProcessAnalyzer.analyzeUnits (the caller's unit order)"
+[provenance.algorithm.max_iterations]
+source = "port: one direct pass"
+[provenance.algorithm.scheme]
+source = "NeqSim MercuryProcessAnalyzer.analyzeUnits"
+[provenance.algorithm.tolerance]
+source = "port: the index and composition checks' slack"
+
+[implementations]
+python = "azoth.process.mercury_process_analysis"
+rust = "azoth_process::mercury_process_analysis"

@@ -952,6 +952,24 @@ class HazopGridParameter(TypedDict):
 
     parameter: str
 
+class LngStream(TypedDict):
+    """One row of a `record_list` input, as the extension takes it: the named fields the spec declares, each as the SI magnitude it crosses as."""
+
+    inlet_t: float
+    inlet_p: float
+    mass_flow: float
+    is_hot: bool | None
+    pressure_drop: float | None
+    outlet_t: float | None
+    fin_enabled: bool
+    fin_height: float | None
+    fin_thickness: float | None
+    fin_pitch: float | None
+    strip_length: float | None
+    plate_thickness: float | None
+    fin_conductivity: float | None
+    fin_type: str | None
+
 class LopaProtectionLayer(TypedDict):
     """One row of a `record_list` input, as the extension takes it: the named fields the spec declares, each as the SI magnitude it crosses as."""
 
@@ -967,6 +985,26 @@ class MapCurvePoint(TypedDict):
     flow: float
     head: float
     efficiency: float
+
+class MercuryProcessUnit(TypedDict):
+    """One row of a `record_list` input, as the extension takes it: the named fields the spec declares, each as the SI magnitude it crosses as."""
+
+    name: str
+    unit_class: str
+    is_stream: bool
+    stream_index: float | None
+    is_separator: bool
+    free_mercury_state: str
+    free_mercury_accumulation: float
+
+class MercuryProcessEdge(TypedDict):
+    """One row of a `record_list` input, as the extension takes it: the named fields the spec declares, each as the SI magnitude it crosses as."""
+
+    unit_name: str
+    unit_order: float
+    stream_index: float
+    side: str
+    stream_order: float
 
 class MultiVesselSample(TypedDict):
     """One row of a `record_list` input, as the extension takes it: the named fields the spec declares, each as the SI magnitude it crosses as."""
@@ -2313,6 +2351,43 @@ class LegacyScreeningReleaseStation:
     liquid_velocity: Qty | None
 
 @final
+class LngStreamRow:
+    """one row per inlet stream."""
+
+    index: float
+    is_hot: bool
+    inlet_t: Qty
+    outlet_t: Qty
+    inlet_p: Qty
+    duty: Qty
+    computed_dp: Qty
+    j_factor: float
+    f_factor: float
+    fin_hydraulic_diameter: Qty | None
+    fin_sigma: float | None
+    fin_beta: Qty | None
+
+@final
+class LngZoneRow:
+    """one row per effective zone."""
+
+    index: float
+    ua: Qty
+    mita: Qty
+    exergy_destruction: Qty
+    thermal_gradient: Qty
+    freeze_out_risk: bool
+
+@final
+class LngTransientRow:
+    """one row per cool-down step; empty when no cool-down input is given."""
+
+    time: Qty
+    metal_temperature: Qty
+    fluid_outlet_temperature: Qty
+    duty: Qty
+
+@final
 class LopaLayerContribution:
     """one row per input layer, in caller order."""
 
@@ -2346,6 +2421,53 @@ class MahBarrier:
     id: str
     description: str
     pfd: float
+
+@final
+class MercuryProcessStreamRow:
+    """one row per stream, in the analyzer's discovery order."""
+
+    label: str
+    stream_name: str
+    source_unit: str
+    feed: bool
+    product: bool
+    status: str
+    temperature: Qty
+    pressure: Qty
+    mass_flow: Qty
+    mercury_flow: Qty
+    free_mercury_flow: Qty
+    dissolved_mercury_flow: Qty
+    saturation_ratio: float
+    free_mercury_state: str
+    phase_count: float
+
+@final
+class MercuryProcessPhaseRow:
+    """one row per fluid phase of every stream with a distribution."""
+
+    stream_label: str
+    phase_index: float
+    phase_type: str
+    mercury_mole_fraction: float
+    mercury_flow: Qty
+    phase_molar_mass: Qty
+    mercury_ug_sm3: float
+    mercury_ug_nm3: float
+    mercury_ug_per_kg: float
+    mercury_ppb: float
+
+@final
+class MercuryProcessUnitRow:
+    """one row per non-stream unit with at least one inlet or outlet."""
+
+    name: str
+    unit_class: str
+    mercury_in: Qty
+    mercury_out: Qty
+    mercury_retained: Qty
+    free_mercury_accumulation: Qty
+    free_mercury_state: str
 
 @final
 class MercuryRemovalBomRow:
@@ -7659,6 +7781,49 @@ class LegacyScreeningReleaseResult:
     warnings: list[Warning]
 
 @final
+class LngHeatExchangerResult:
+    duty: Qty
+    energy_residual: Qty
+    pinch: Qty
+    specified_approach: Qty
+    maximum_feasible_approach: Qty | None
+    ua: Qty
+    outlet_temperatures: list[Qty]
+    mita: Qty
+    mita_zone_index: float
+    number_of_effective_zones: float
+    ua_per_zone: list[Qty]
+    mita_per_zone: list[Qty]
+    exergy_destruction_per_zone: list[Qty]
+    total_exergy_destruction: Qty
+    second_law_efficiency: float
+    has_freeze_out_risk: bool
+    thermal_stress_warning: bool
+    thermal_gradient_per_zone: list[Qty]
+    zone_temperature_hot: list[Qty]
+    zone_temperature_cold: list[Qty]
+    hot_curve_duty: list[Qty]
+    hot_curve_temperature: list[Qty]
+    cold_curve_duty: list[Qty]
+    cold_curve_temperature: list[Qty]
+    stream_results: list[LngStreamRow]
+    zones: list[LngZoneRow]
+    transient_points: list[LngTransientRow]
+    core_length: Qty
+    core_width: Qty
+    core_height: Qty
+    core_layers: float
+    core_weight: Qty
+    core_volume: Qty
+    core_thermal_mass: Qty
+    solver_status: str
+    solver_message: str
+    mercury_risk_present: bool
+    mercury_risk_message: str
+    exchanger_type: str
+    warnings: list[Warning]
+
+@final
 class LopaResult:
     target_met: bool
     gap_to_target: float
@@ -7730,6 +7895,21 @@ class MassBalanceLeakDetectionResult:
 class MdmtResult:
     mdmt: Qty
     acceptable: bool
+    warnings: list[Warning]
+
+@final
+class MercuryProcessAnalysisResult:
+    streams: list[MercuryProcessStreamRow]
+    phases: list[MercuryProcessPhaseRow]
+    units: list[MercuryProcessUnitRow]
+    feed_mercury_flow: Qty
+    product_mercury_flow: Qty
+    retained_mercury_flow: Qty
+    free_mercury_accumulation: Qty
+    balance_error: Qty
+    maximum_saturation_ratio: float
+    has_free_mercury: bool
+    mercury_molar_mass: Qty
     warnings: list[Warning]
 
 @final
@@ -13532,6 +13712,32 @@ def legacy_screening_release(
     discharge_coefficient: float,
     back_pressure: float,
 ) -> LegacyScreeningReleaseResult: ...
+def lng_heat_exchanger(
+    components: list[str],
+    eos: str,
+    stream_z: list[list[float]],
+    streams: list[LngStream],
+    number_of_zones: float | None = None,
+    temperature_approach: float | None = None,
+    reference_temperature: float | None = None,
+    adaptive_refinement: bool | None = None,
+    max_adaptive_zones: float | None = None,
+    adaptive_threshold_factor: float | None = None,
+    reuse_zone_flash_state: bool | None = None,
+    flow_maldistribution_factor: float | None = None,
+    max_allowable_thermal_gradient: float | None = None,
+    core_length: float | None = None,
+    core_width: float | None = None,
+    core_height: float | None = None,
+    core_thermal_mass: float | None = None,
+    exchanger_type: str | None = None,
+    size_core: bool | None = None,
+    cooldown_target_t: float | None = None,
+    cooldown_ambient_t: float | None = None,
+    cooldown_steps: float | None = None,
+    cooldown_hours: float | None = None,
+    mercury_ppb: float | None = None,
+) -> LngHeatExchangerResult: ...
 def lopa(
     initiating_event_frequency_per_year: float,
     target_frequency_per_year: float,
@@ -13600,6 +13806,18 @@ def mdmt(
     min_operating_temperature: float,
     stress_ratio: float | None = None,
 ) -> MdmtResult: ...
+def mercury_process_analysis(
+    components: list[str],
+    eos: str,
+    stream_labels: list[str],
+    stream_n: list[float],
+    stream_z: list[list[float]],
+    stream_p: list[float],
+    stream_t: list[float],
+    stream_mass_flow: list[float],
+    units: list[MercuryProcessUnit],
+    edges: list[MercuryProcessEdge],
+) -> MercuryProcessAnalysisResult: ...
 def mercury_removal_bed(
     components: list[str],
     eos: str,

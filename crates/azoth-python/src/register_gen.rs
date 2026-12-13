@@ -475,12 +475,14 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<crate::transport_gen::PyJetFireResult>()?;
     m.add_class::<crate::transport_gen::PyLeakBlowdownResult>()?;
     m.add_class::<crate::transport_gen::PyLegacyScreeningReleaseResult>()?;
+    m.add_class::<crate::transport_gen::PyLngHeatExchangerResult>()?;
     m.add_class::<crate::transport_gen::PyLopaResult>()?;
     m.add_class::<crate::transport_gen::PyMahBowTieSkeletonResult>()?;
     m.add_class::<crate::transport_gen::PyManifoldResult>()?;
     m.add_class::<crate::transport_gen::PyMapTurboExpanderResult>()?;
     m.add_class::<crate::transport_gen::PyMassBalanceLeakDetectionResult>()?;
     m.add_class::<crate::transport_gen::PyMdmtResult>()?;
+    m.add_class::<crate::transport_gen::PyMercuryProcessAnalysisResult>()?;
     m.add_class::<crate::transport_gen::PyMercuryRemovalBedResult>()?;
     m.add_class::<crate::transport_gen::PyMixerResult>()?;
     m.add_class::<crate::transport_gen::PyMultiVesselBlowdownStudyResult>()?;
@@ -653,11 +655,17 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<crate::record_outputs_gen::PyLeakBlowdownPoint>()?;
     m.add_class::<crate::record_outputs_gen::PyLegacyScreeningReleaseStation>()?;
     m.add_class::<crate::record_outputs_gen::PyLiteratureCaseRow>()?;
+    m.add_class::<crate::record_outputs_gen::PyLngStreamRow>()?;
+    m.add_class::<crate::record_outputs_gen::PyLngTransientRow>()?;
+    m.add_class::<crate::record_outputs_gen::PyLngZoneRow>()?;
     m.add_class::<crate::record_outputs_gen::PyLopaLayerContribution>()?;
     m.add_class::<crate::record_outputs_gen::PyMahBarrier>()?;
     m.add_class::<crate::record_outputs_gen::PyMahConsequence>()?;
     m.add_class::<crate::record_outputs_gen::PyMahThreat>()?;
     m.add_class::<crate::record_outputs_gen::PyMercuryFluidComponentRow>()?;
+    m.add_class::<crate::record_outputs_gen::PyMercuryProcessPhaseRow>()?;
+    m.add_class::<crate::record_outputs_gen::PyMercuryProcessStreamRow>()?;
+    m.add_class::<crate::record_outputs_gen::PyMercuryProcessUnitRow>()?;
     m.add_class::<crate::record_outputs_gen::PyMercuryRemovalBomRow>()?;
     m.add_class::<crate::record_outputs_gen::PyMineralEquilibriumRow>()?;
     m.add_class::<crate::record_outputs_gen::PyMinimalCutSet>()?;
@@ -1949,6 +1957,10 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
         crate::wrappers_gen::legacy_screening_release,
         m
     )?)?;
+    m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::lng_heat_exchanger,
+        m
+    )?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::lopa, m)?)?;
     m.add_function(wrap_pyfunction!(
         crate::wrappers_gen::mah_bow_tie_skeleton,
@@ -1964,6 +1976,10 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
         m
     )?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::mdmt, m)?)?;
+    m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::mercury_process_analysis,
+        m
+    )?)?;
     m.add_function(wrap_pyfunction!(
         crate::wrappers_gen::mercury_removal_bed,
         m

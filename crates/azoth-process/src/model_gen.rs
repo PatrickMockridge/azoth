@@ -64,12 +64,14 @@
 //!   - specs/models/process/jet_fire.toml
 //!   - specs/models/process/leak_blowdown.toml
 //!   - specs/models/process/legacy_screening_release.toml
+//!   - specs/models/process/lng_heat_exchanger.toml
 //!   - specs/models/process/lopa.toml
 //!   - specs/models/process/mah_bow_tie_skeleton.toml
 //!   - specs/models/process/manifold.toml
 //!   - specs/models/process/map_turbo_expander_compressor.toml
 //!   - specs/models/process/mass_balance_leak_detection.toml
 //!   - specs/models/process/mdmt.toml
+//!   - specs/models/process/mercury_process_analysis.toml
 //!   - specs/models/process/mercury_removal_bed.toml
 //!   - specs/models/process/mixer.toml
 //!   - specs/models/process/multi_vessel_blowdown_study.toml
@@ -60982,6 +60984,1623 @@ pub static LEGACY_SCREENING_RELEASE_SPEC: ModelSpec = ModelSpec {
     cases: LEGACY_SCREENING_RELEASE_CASES,
 };
 
+static LNG_HEAT_EXCHANGER_CHECKS: &[SpecCheck] = &[];
+
+static LNG_HEAT_EXCHANGER_CASES: &[TestCase] = &[
+    TestCase {
+        id: "basic",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 0.001,
+        numbers: &[
+            ("number_of_zones", 10.0),
+            ("temperature_approach", 5.0),
+            ("reference_temperature", 288.15),
+            ("max_adaptive_zones", 100.0),
+            ("adaptive_threshold_factor", 2.0),
+            ("flow_maldistribution_factor", 1.0),
+            ("max_allowable_thermal_gradient", 5.0),
+            ("core_length", 0.0),
+            ("core_width", 0.0),
+            ("core_height", 0.0),
+            ("core_thermal_mass", 0.0),
+        ],
+        flags: &[
+            ("adaptive_refinement", false),
+            ("reuse_zone_flash_state", true),
+            ("size_core", false),
+        ],
+        lists: &[(
+            "components",
+            &["nitrogen", "CO2", "methane", "ethane", "propane"],
+        )],
+        strings: &[("eos", "srk"), ("exchanger_type", "BAHX")],
+        vectors: &[],
+        matrices: &[(
+            "stream_z",
+            &[0.02, 0.0, 0.9, 0.05, 0.03, 0.0, 0.0, 0.4, 0.3, 0.3],
+        )],
+        expected: &[
+            ("duty", 4233191.501139542),
+            ("pinch", 5.0000009999999975),
+            ("specified_approach", 5.0),
+            ("ua", 840414.9612817435),
+            ("mita", 5.0000009999999975),
+            ("total_exergy_destruction", 289210.34288497816),
+            ("second_law_efficiency", 0.7921595981508848),
+            ("core_length", 0.0),
+            ("core_weight", 0.0),
+            ("core_volume", 0.0),
+            ("core_layers", 10.0),
+            ("core_thermal_mass", 0.0),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[("solver_status", "CONVERGED")],
+        records: &[(
+            "streams",
+            &[
+                &[
+                    RecordField {
+                        name: "inlet_t",
+                        value: FieldValue::Number(303.15),
+                    },
+                    RecordField {
+                        name: "inlet_p",
+                        value: FieldValue::Number(5000000.0),
+                    },
+                    RecordField {
+                        name: "mass_flow",
+                        value: FieldValue::Number(27.777777777777775),
+                    },
+                    RecordField {
+                        name: "pressure_drop",
+                        value: FieldValue::Number(0.0),
+                    },
+                    RecordField {
+                        name: "fin_enabled",
+                        value: FieldValue::Flag(false),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "inlet_t",
+                        value: FieldValue::Number(240.14999999999998),
+                    },
+                    RecordField {
+                        name: "inlet_p",
+                        value: FieldValue::Number(300000.0),
+                    },
+                    RecordField {
+                        name: "mass_flow",
+                        value: FieldValue::Number(41.666666666666664),
+                    },
+                    RecordField {
+                        name: "pressure_drop",
+                        value: FieldValue::Number(0.0),
+                    },
+                    RecordField {
+                        name: "fin_enabled",
+                        value: FieldValue::Flag(false),
+                    },
+                ],
+            ],
+        )],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "dp_exergy",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 0.001,
+        numbers: &[
+            ("number_of_zones", 10.0),
+            ("temperature_approach", 5.0),
+            ("reference_temperature", 288.15),
+            ("max_adaptive_zones", 100.0),
+            ("adaptive_threshold_factor", 2.0),
+            ("flow_maldistribution_factor", 1.0),
+            ("max_allowable_thermal_gradient", 5.0),
+            ("core_length", 0.0),
+            ("core_width", 0.0),
+            ("core_height", 0.0),
+            ("core_thermal_mass", 0.0),
+        ],
+        flags: &[
+            ("adaptive_refinement", false),
+            ("reuse_zone_flash_state", true),
+            ("size_core", false),
+        ],
+        lists: &[(
+            "components",
+            &["nitrogen", "CO2", "methane", "ethane", "propane"],
+        )],
+        strings: &[("eos", "srk"), ("exchanger_type", "BAHX")],
+        vectors: &[],
+        matrices: &[(
+            "stream_z",
+            &[0.02, 0.0, 0.9, 0.05, 0.03, 0.0, 0.0, 0.4, 0.3, 0.3],
+        )],
+        expected: &[
+            ("duty", 4233191.501139542),
+            ("pinch", 5.0000009999999975),
+            ("specified_approach", 5.0),
+            ("ua", 840414.9612817435),
+            ("mita", 5.0000009999999975),
+            ("total_exergy_destruction", 977207.2128870671),
+            ("second_law_efficiency", 0.11164158979516778),
+            ("core_length", 0.0),
+            ("core_weight", 0.0),
+            ("core_volume", 0.0),
+            ("core_layers", 10.0),
+            ("core_thermal_mass", 0.0),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[("solver_status", "CONVERGED")],
+        records: &[(
+            "streams",
+            &[
+                &[
+                    RecordField {
+                        name: "inlet_t",
+                        value: FieldValue::Number(303.15),
+                    },
+                    RecordField {
+                        name: "inlet_p",
+                        value: FieldValue::Number(5000000.0),
+                    },
+                    RecordField {
+                        name: "mass_flow",
+                        value: FieldValue::Number(27.777777777777775),
+                    },
+                    RecordField {
+                        name: "pressure_drop",
+                        value: FieldValue::Number(200000.0),
+                    },
+                    RecordField {
+                        name: "fin_enabled",
+                        value: FieldValue::Flag(false),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "inlet_t",
+                        value: FieldValue::Number(240.14999999999998),
+                    },
+                    RecordField {
+                        name: "inlet_p",
+                        value: FieldValue::Number(300000.0),
+                    },
+                    RecordField {
+                        name: "mass_flow",
+                        value: FieldValue::Number(41.666666666666664),
+                    },
+                    RecordField {
+                        name: "pressure_drop",
+                        value: FieldValue::Number(50000.0),
+                    },
+                    RecordField {
+                        name: "fin_enabled",
+                        value: FieldValue::Flag(false),
+                    },
+                ],
+            ],
+        )],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "adaptive",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 0.001,
+        numbers: &[
+            ("number_of_zones", 10.0),
+            ("temperature_approach", 5.0),
+            ("reference_temperature", 288.15),
+            ("max_adaptive_zones", 50.0),
+            ("adaptive_threshold_factor", 1.5),
+            ("flow_maldistribution_factor", 1.0),
+            ("max_allowable_thermal_gradient", 5.0),
+            ("core_length", 0.0),
+            ("core_width", 0.0),
+            ("core_height", 0.0),
+            ("core_thermal_mass", 0.0),
+        ],
+        flags: &[
+            ("adaptive_refinement", true),
+            ("reuse_zone_flash_state", true),
+            ("size_core", false),
+        ],
+        lists: &[(
+            "components",
+            &["nitrogen", "CO2", "methane", "ethane", "propane"],
+        )],
+        strings: &[("eos", "srk"), ("exchanger_type", "BAHX")],
+        vectors: &[],
+        matrices: &[(
+            "stream_z",
+            &[0.02, 0.0, 0.9, 0.05, 0.03, 0.0, 0.0, 0.4, 0.3, 0.3],
+        )],
+        expected: &[
+            ("duty", 4233191.501139542),
+            ("pinch", 5.0000009999999975),
+            ("specified_approach", 5.0),
+            ("ua", 840414.9612817435),
+            ("mita", 5.0000009999999975),
+            ("total_exergy_destruction", 289210.34288497816),
+            ("second_law_efficiency", 0.7921595981508848),
+            ("core_length", 0.0),
+            ("core_weight", 0.0),
+            ("core_volume", 0.0),
+            ("core_layers", 10.0),
+            ("core_thermal_mass", 0.0),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[("solver_status", "CONVERGED")],
+        records: &[(
+            "streams",
+            &[
+                &[
+                    RecordField {
+                        name: "inlet_t",
+                        value: FieldValue::Number(303.15),
+                    },
+                    RecordField {
+                        name: "inlet_p",
+                        value: FieldValue::Number(5000000.0),
+                    },
+                    RecordField {
+                        name: "mass_flow",
+                        value: FieldValue::Number(27.777777777777775),
+                    },
+                    RecordField {
+                        name: "pressure_drop",
+                        value: FieldValue::Number(0.0),
+                    },
+                    RecordField {
+                        name: "fin_enabled",
+                        value: FieldValue::Flag(false),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "inlet_t",
+                        value: FieldValue::Number(240.14999999999998),
+                    },
+                    RecordField {
+                        name: "inlet_p",
+                        value: FieldValue::Number(300000.0),
+                    },
+                    RecordField {
+                        name: "mass_flow",
+                        value: FieldValue::Number(41.666666666666664),
+                    },
+                    RecordField {
+                        name: "pressure_drop",
+                        value: FieldValue::Number(0.0),
+                    },
+                    RecordField {
+                        name: "fin_enabled",
+                        value: FieldValue::Flag(false),
+                    },
+                ],
+            ],
+        )],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "fin_dp",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 0.001,
+        numbers: &[
+            ("number_of_zones", 10.0),
+            ("temperature_approach", 5.0),
+            ("reference_temperature", 288.15),
+            ("max_adaptive_zones", 100.0),
+            ("adaptive_threshold_factor", 2.0),
+            ("flow_maldistribution_factor", 1.0),
+            ("max_allowable_thermal_gradient", 5.0),
+            ("core_length", 6.0),
+            ("core_width", 1.2),
+            ("core_height", 1.2),
+            ("core_thermal_mass", 0.0),
+        ],
+        flags: &[
+            ("adaptive_refinement", false),
+            ("reuse_zone_flash_state", true),
+            ("size_core", false),
+        ],
+        lists: &[(
+            "components",
+            &["nitrogen", "CO2", "methane", "ethane", "propane"],
+        )],
+        strings: &[("eos", "srk"), ("exchanger_type", "BAHX")],
+        vectors: &[],
+        matrices: &[(
+            "stream_z",
+            &[0.02, 0.0, 0.9, 0.05, 0.03, 0.0, 0.0, 0.4, 0.3, 0.3],
+        )],
+        expected: &[
+            ("duty", 4233191.501139542),
+            ("pinch", 5.0000009999999975),
+            ("specified_approach", 5.0),
+            ("ua", 840414.9612817435),
+            ("mita", 5.0000009999999975),
+            ("total_exergy_destruction", 289210.34288497816),
+            ("second_law_efficiency", 0.7921595981508848),
+            ("core_length", 6.0),
+            ("core_weight", 0.0),
+            ("core_volume", 8.639999999999999),
+            ("core_layers", 10.0),
+            ("core_thermal_mass", 0.0),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[("solver_status", "CONVERGED")],
+        records: &[(
+            "streams",
+            &[
+                &[
+                    RecordField {
+                        name: "inlet_t",
+                        value: FieldValue::Number(303.15),
+                    },
+                    RecordField {
+                        name: "inlet_p",
+                        value: FieldValue::Number(5000000.0),
+                    },
+                    RecordField {
+                        name: "mass_flow",
+                        value: FieldValue::Number(27.777777777777775),
+                    },
+                    RecordField {
+                        name: "pressure_drop",
+                        value: FieldValue::Number(0.0),
+                    },
+                    RecordField {
+                        name: "fin_enabled",
+                        value: FieldValue::Flag(true),
+                    },
+                    RecordField {
+                        name: "fin_height",
+                        value: FieldValue::Number(0.006),
+                    },
+                    RecordField {
+                        name: "fin_thickness",
+                        value: FieldValue::Number(0.0003),
+                    },
+                    RecordField {
+                        name: "fin_pitch",
+                        value: FieldValue::Number(0.0016),
+                    },
+                    RecordField {
+                        name: "strip_length",
+                        value: FieldValue::Number(0.003),
+                    },
+                    RecordField {
+                        name: "plate_thickness",
+                        value: FieldValue::Number(0.0016),
+                    },
+                    RecordField {
+                        name: "fin_conductivity",
+                        value: FieldValue::Number(170.0),
+                    },
+                    RecordField {
+                        name: "fin_type",
+                        value: FieldValue::Name("offset-strip"),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "inlet_t",
+                        value: FieldValue::Number(240.14999999999998),
+                    },
+                    RecordField {
+                        name: "inlet_p",
+                        value: FieldValue::Number(300000.0),
+                    },
+                    RecordField {
+                        name: "mass_flow",
+                        value: FieldValue::Number(41.666666666666664),
+                    },
+                    RecordField {
+                        name: "pressure_drop",
+                        value: FieldValue::Number(0.0),
+                    },
+                    RecordField {
+                        name: "fin_enabled",
+                        value: FieldValue::Flag(true),
+                    },
+                    RecordField {
+                        name: "fin_height",
+                        value: FieldValue::Number(0.006),
+                    },
+                    RecordField {
+                        name: "fin_thickness",
+                        value: FieldValue::Number(0.0003),
+                    },
+                    RecordField {
+                        name: "fin_pitch",
+                        value: FieldValue::Number(0.0016),
+                    },
+                    RecordField {
+                        name: "strip_length",
+                        value: FieldValue::Number(0.003),
+                    },
+                    RecordField {
+                        name: "plate_thickness",
+                        value: FieldValue::Number(0.0016),
+                    },
+                    RecordField {
+                        name: "fin_conductivity",
+                        value: FieldValue::Number(170.0),
+                    },
+                    RecordField {
+                        name: "fin_type",
+                        value: FieldValue::Name("offset-strip"),
+                    },
+                ],
+            ],
+        )],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "cooldown",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 0.001,
+        numbers: &[
+            ("number_of_zones", 10.0),
+            ("temperature_approach", 5.0),
+            ("reference_temperature", 288.15),
+            ("max_adaptive_zones", 100.0),
+            ("adaptive_threshold_factor", 2.0),
+            ("flow_maldistribution_factor", 1.0),
+            ("max_allowable_thermal_gradient", 5.0),
+            ("core_length", 0.0),
+            ("core_width", 0.0),
+            ("core_height", 0.0),
+            ("core_thermal_mass", 4500000.0),
+            ("cooldown_target_t", 123.14999999999998),
+            ("cooldown_ambient_t", 293.15),
+            ("cooldown_steps", 100.0),
+            ("cooldown_hours", 24.0),
+        ],
+        flags: &[
+            ("adaptive_refinement", false),
+            ("reuse_zone_flash_state", true),
+            ("size_core", false),
+        ],
+        lists: &[(
+            "components",
+            &["nitrogen", "CO2", "methane", "ethane", "propane"],
+        )],
+        strings: &[("eos", "srk"), ("exchanger_type", "BAHX")],
+        vectors: &[],
+        matrices: &[(
+            "stream_z",
+            &[0.02, 0.0, 0.9, 0.05, 0.03, 0.0, 0.0, 0.4, 0.3, 0.3],
+        )],
+        expected: &[
+            ("duty", 4233191.501139542),
+            ("pinch", 5.0000009999999975),
+            ("specified_approach", 5.0),
+            ("ua", 840414.9612817435),
+            ("mita", 5.0000009999999975),
+            ("total_exergy_destruction", 289210.34288497816),
+            ("second_law_efficiency", 0.7921595981508848),
+            ("core_length", 0.0),
+            ("core_weight", 0.0),
+            ("core_volume", 0.0),
+            ("core_layers", 10.0),
+            ("core_thermal_mass", 4500000.0),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[("solver_status", "CONVERGED")],
+        records: &[(
+            "streams",
+            &[
+                &[
+                    RecordField {
+                        name: "inlet_t",
+                        value: FieldValue::Number(303.15),
+                    },
+                    RecordField {
+                        name: "inlet_p",
+                        value: FieldValue::Number(5000000.0),
+                    },
+                    RecordField {
+                        name: "mass_flow",
+                        value: FieldValue::Number(27.777777777777775),
+                    },
+                    RecordField {
+                        name: "pressure_drop",
+                        value: FieldValue::Number(0.0),
+                    },
+                    RecordField {
+                        name: "fin_enabled",
+                        value: FieldValue::Flag(false),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "inlet_t",
+                        value: FieldValue::Number(240.14999999999998),
+                    },
+                    RecordField {
+                        name: "inlet_p",
+                        value: FieldValue::Number(300000.0),
+                    },
+                    RecordField {
+                        name: "mass_flow",
+                        value: FieldValue::Number(41.666666666666664),
+                    },
+                    RecordField {
+                        name: "pressure_drop",
+                        value: FieldValue::Number(0.0),
+                    },
+                    RecordField {
+                        name: "fin_enabled",
+                        value: FieldValue::Flag(false),
+                    },
+                ],
+            ],
+        )],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "core_sizing",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 0.001,
+        numbers: &[
+            ("number_of_zones", 10.0),
+            ("temperature_approach", 5.0),
+            ("reference_temperature", 288.15),
+            ("max_adaptive_zones", 100.0),
+            ("adaptive_threshold_factor", 2.0),
+            ("flow_maldistribution_factor", 1.0),
+            ("max_allowable_thermal_gradient", 5.0),
+            ("core_length", 0.0),
+            ("core_width", 0.0),
+            ("core_height", 0.0),
+            ("core_thermal_mass", 0.0),
+        ],
+        flags: &[
+            ("adaptive_refinement", false),
+            ("reuse_zone_flash_state", true),
+            ("size_core", true),
+        ],
+        lists: &[(
+            "components",
+            &["nitrogen", "CO2", "methane", "ethane", "propane"],
+        )],
+        strings: &[("eos", "srk"), ("exchanger_type", "BAHX")],
+        vectors: &[],
+        matrices: &[(
+            "stream_z",
+            &[0.02, 0.0, 0.9, 0.05, 0.03, 0.0, 0.0, 0.4, 0.3, 0.3],
+        )],
+        expected: &[
+            ("duty", 4233191.501139542),
+            ("pinch", 5.0000009999999975),
+            ("specified_approach", 5.0),
+            ("ua", 840414.9612817435),
+            ("mita", 5.0000009999999975),
+            ("total_exergy_destruction", 289210.34288497816),
+            ("second_law_efficiency", 0.7921595981508848),
+            ("core_length", 3.976577816955732),
+            ("core_weight", 1430.5724512260924),
+            ("core_volume", 1.7467307096777684),
+            ("core_layers", 87.0),
+            ("core_thermal_mass", 1287515.2061034832),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[("solver_status", "CONVERGED")],
+        records: &[(
+            "streams",
+            &[
+                &[
+                    RecordField {
+                        name: "inlet_t",
+                        value: FieldValue::Number(303.15),
+                    },
+                    RecordField {
+                        name: "inlet_p",
+                        value: FieldValue::Number(5000000.0),
+                    },
+                    RecordField {
+                        name: "mass_flow",
+                        value: FieldValue::Number(27.777777777777775),
+                    },
+                    RecordField {
+                        name: "pressure_drop",
+                        value: FieldValue::Number(0.0),
+                    },
+                    RecordField {
+                        name: "fin_enabled",
+                        value: FieldValue::Flag(true),
+                    },
+                    RecordField {
+                        name: "fin_height",
+                        value: FieldValue::Number(0.006),
+                    },
+                    RecordField {
+                        name: "fin_thickness",
+                        value: FieldValue::Number(0.0003),
+                    },
+                    RecordField {
+                        name: "fin_pitch",
+                        value: FieldValue::Number(0.0016),
+                    },
+                    RecordField {
+                        name: "strip_length",
+                        value: FieldValue::Number(0.003),
+                    },
+                    RecordField {
+                        name: "plate_thickness",
+                        value: FieldValue::Number(0.0016),
+                    },
+                    RecordField {
+                        name: "fin_conductivity",
+                        value: FieldValue::Number(170.0),
+                    },
+                    RecordField {
+                        name: "fin_type",
+                        value: FieldValue::Name("offset-strip"),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "inlet_t",
+                        value: FieldValue::Number(240.14999999999998),
+                    },
+                    RecordField {
+                        name: "inlet_p",
+                        value: FieldValue::Number(300000.0),
+                    },
+                    RecordField {
+                        name: "mass_flow",
+                        value: FieldValue::Number(41.666666666666664),
+                    },
+                    RecordField {
+                        name: "pressure_drop",
+                        value: FieldValue::Number(0.0),
+                    },
+                    RecordField {
+                        name: "fin_enabled",
+                        value: FieldValue::Flag(false),
+                    },
+                ],
+            ],
+        )],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "freeze_out",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 0.001,
+        numbers: &[
+            ("number_of_zones", 10.0),
+            ("temperature_approach", 5.0),
+            ("reference_temperature", 288.15),
+            ("max_adaptive_zones", 100.0),
+            ("adaptive_threshold_factor", 2.0),
+            ("flow_maldistribution_factor", 1.0),
+            ("max_allowable_thermal_gradient", 5.0),
+            ("core_length", 0.0),
+            ("core_width", 0.0),
+            ("core_height", 0.0),
+            ("core_thermal_mass", 0.0),
+        ],
+        flags: &[
+            ("adaptive_refinement", false),
+            ("reuse_zone_flash_state", true),
+            ("size_core", false),
+        ],
+        lists: &[(
+            "components",
+            &["nitrogen", "CO2", "methane", "ethane", "propane"],
+        )],
+        strings: &[("eos", "srk"), ("exchanger_type", "BAHX")],
+        vectors: &[],
+        matrices: &[(
+            "stream_z",
+            &[0.02, 0.08, 0.85, 0.05, 0.0, 0.0, 0.0, 0.4, 0.3, 0.3],
+        )],
+        expected: &[
+            ("duty", 12300174.379934104),
+            ("pinch", 5.0000010499999945),
+            ("specified_approach", 5.0),
+            ("ua", 445355.59260629164),
+            ("mita", 5.0000010499999945),
+            ("total_exergy_destruction", 13433386.052940398),
+            ("second_law_efficiency", 0.6932331526415431),
+            ("core_length", 0.0),
+            ("core_weight", 0.0),
+            ("core_volume", 0.0),
+            ("core_layers", 10.0),
+            ("core_thermal_mass", 0.0),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[("solver_status", "CONVERGED")],
+        records: &[(
+            "streams",
+            &[
+                &[
+                    RecordField {
+                        name: "inlet_t",
+                        value: FieldValue::Number(303.15),
+                    },
+                    RecordField {
+                        name: "inlet_p",
+                        value: FieldValue::Number(5000000.0),
+                    },
+                    RecordField {
+                        name: "mass_flow",
+                        value: FieldValue::Number(27.777777777777782),
+                    },
+                    RecordField {
+                        name: "pressure_drop",
+                        value: FieldValue::Number(0.0),
+                    },
+                    RecordField {
+                        name: "fin_enabled",
+                        value: FieldValue::Flag(false),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "inlet_t",
+                        value: FieldValue::Number(193.14999999999998),
+                    },
+                    RecordField {
+                        name: "inlet_p",
+                        value: FieldValue::Number(300000.0),
+                    },
+                    RecordField {
+                        name: "mass_flow",
+                        value: FieldValue::Number(55.55555555555556),
+                    },
+                    RecordField {
+                        name: "pressure_drop",
+                        value: FieldValue::Number(0.0),
+                    },
+                    RecordField {
+                        name: "fin_enabled",
+                        value: FieldValue::Flag(false),
+                    },
+                ],
+            ],
+        )],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "maldistribution",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 0.001,
+        numbers: &[
+            ("number_of_zones", 10.0),
+            ("temperature_approach", 5.0),
+            ("reference_temperature", 288.15),
+            ("max_adaptive_zones", 100.0),
+            ("adaptive_threshold_factor", 2.0),
+            ("flow_maldistribution_factor", 0.9),
+            ("max_allowable_thermal_gradient", 5.0),
+            ("core_length", 0.0),
+            ("core_width", 0.0),
+            ("core_height", 0.0),
+            ("core_thermal_mass", 0.0),
+        ],
+        flags: &[
+            ("adaptive_refinement", false),
+            ("reuse_zone_flash_state", true),
+            ("size_core", false),
+        ],
+        lists: &[(
+            "components",
+            &["nitrogen", "CO2", "methane", "ethane", "propane"],
+        )],
+        strings: &[("eos", "srk"), ("exchanger_type", "BAHX")],
+        vectors: &[],
+        matrices: &[(
+            "stream_z",
+            &[0.02, 0.0, 0.9, 0.05, 0.03, 0.0, 0.0, 0.4, 0.3, 0.3],
+        )],
+        expected: &[
+            ("duty", 4233191.501139542),
+            ("pinch", 5.0000009999999975),
+            ("specified_approach", 5.0),
+            ("ua", 840414.9612817435),
+            ("mita", 4.500000899999998),
+            ("total_exergy_destruction", 289210.34288497816),
+            ("second_law_efficiency", 0.7921595981508848),
+            ("core_length", 0.0),
+            ("core_weight", 0.0),
+            ("core_volume", 0.0),
+            ("core_layers", 10.0),
+            ("core_thermal_mass", 0.0),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[("solver_status", "CONVERGED")],
+        records: &[(
+            "streams",
+            &[
+                &[
+                    RecordField {
+                        name: "inlet_t",
+                        value: FieldValue::Number(303.15),
+                    },
+                    RecordField {
+                        name: "inlet_p",
+                        value: FieldValue::Number(5000000.0),
+                    },
+                    RecordField {
+                        name: "mass_flow",
+                        value: FieldValue::Number(27.777777777777775),
+                    },
+                    RecordField {
+                        name: "pressure_drop",
+                        value: FieldValue::Number(0.0),
+                    },
+                    RecordField {
+                        name: "fin_enabled",
+                        value: FieldValue::Flag(false),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "inlet_t",
+                        value: FieldValue::Number(240.14999999999998),
+                    },
+                    RecordField {
+                        name: "inlet_p",
+                        value: FieldValue::Number(300000.0),
+                    },
+                    RecordField {
+                        name: "mass_flow",
+                        value: FieldValue::Number(41.666666666666664),
+                    },
+                    RecordField {
+                        name: "pressure_drop",
+                        value: FieldValue::Number(0.0),
+                    },
+                    RecordField {
+                        name: "fin_enabled",
+                        value: FieldValue::Flag(false),
+                    },
+                ],
+            ],
+        )],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "thermal_stress",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 0.001,
+        numbers: &[
+            ("number_of_zones", 10.0),
+            ("temperature_approach", 5.0),
+            ("reference_temperature", 288.15),
+            ("max_adaptive_zones", 100.0),
+            ("adaptive_threshold_factor", 2.0),
+            ("flow_maldistribution_factor", 1.0),
+            ("max_allowable_thermal_gradient", 0.1),
+            ("core_length", 6.0),
+            ("core_width", 0.0),
+            ("core_height", 0.0),
+            ("core_thermal_mass", 0.0),
+        ],
+        flags: &[
+            ("adaptive_refinement", false),
+            ("reuse_zone_flash_state", true),
+            ("size_core", false),
+        ],
+        lists: &[(
+            "components",
+            &["nitrogen", "CO2", "methane", "ethane", "propane"],
+        )],
+        strings: &[("eos", "srk"), ("exchanger_type", "BAHX")],
+        vectors: &[],
+        matrices: &[(
+            "stream_z",
+            &[0.02, 0.0, 0.9, 0.05, 0.03, 0.0, 0.0, 0.4, 0.3, 0.3],
+        )],
+        expected: &[
+            ("duty", 4233191.501139542),
+            ("pinch", 5.0000009999999975),
+            ("specified_approach", 5.0),
+            ("ua", 840414.9612817435),
+            ("mita", 5.0000009999999975),
+            ("total_exergy_destruction", 289210.34288497816),
+            ("second_law_efficiency", 0.7921595981508848),
+            ("core_length", 6.0),
+            ("core_weight", 0.0),
+            ("core_volume", 0.0),
+            ("core_layers", 10.0),
+            ("core_thermal_mass", 0.0),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[("solver_status", "CONVERGED")],
+        records: &[(
+            "streams",
+            &[
+                &[
+                    RecordField {
+                        name: "inlet_t",
+                        value: FieldValue::Number(303.15),
+                    },
+                    RecordField {
+                        name: "inlet_p",
+                        value: FieldValue::Number(5000000.0),
+                    },
+                    RecordField {
+                        name: "mass_flow",
+                        value: FieldValue::Number(27.777777777777775),
+                    },
+                    RecordField {
+                        name: "pressure_drop",
+                        value: FieldValue::Number(0.0),
+                    },
+                    RecordField {
+                        name: "fin_enabled",
+                        value: FieldValue::Flag(false),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "inlet_t",
+                        value: FieldValue::Number(240.14999999999998),
+                    },
+                    RecordField {
+                        name: "inlet_p",
+                        value: FieldValue::Number(300000.0),
+                    },
+                    RecordField {
+                        name: "mass_flow",
+                        value: FieldValue::Number(41.666666666666664),
+                    },
+                    RecordField {
+                        name: "pressure_drop",
+                        value: FieldValue::Number(0.0),
+                    },
+                    RecordField {
+                        name: "fin_enabled",
+                        value: FieldValue::Flag(false),
+                    },
+                ],
+            ],
+        )],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "mercury_5ppb",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 0.001,
+        numbers: &[
+            ("number_of_zones", 5.0),
+            ("temperature_approach", 5.0),
+            ("reference_temperature", 288.15),
+            ("max_adaptive_zones", 100.0),
+            ("adaptive_threshold_factor", 2.0),
+            ("flow_maldistribution_factor", 1.0),
+            ("max_allowable_thermal_gradient", 5.0),
+            ("core_length", 0.0),
+            ("core_width", 0.0),
+            ("core_height", 0.0),
+            ("core_thermal_mass", 0.0),
+            ("mercury_ppb", 5.0),
+        ],
+        flags: &[
+            ("adaptive_refinement", false),
+            ("reuse_zone_flash_state", true),
+            ("size_core", false),
+        ],
+        lists: &[(
+            "components",
+            &["nitrogen", "CO2", "methane", "ethane", "propane"],
+        )],
+        strings: &[("eos", "srk"), ("exchanger_type", "BAHX")],
+        vectors: &[],
+        matrices: &[(
+            "stream_z",
+            &[0.02, 0.0, 0.9, 0.05, 0.03, 0.0, 0.0, 0.4, 0.3, 0.3],
+        )],
+        expected: &[
+            ("duty", 4233191.501139542),
+            ("pinch", 5.0000009999999975),
+            ("specified_approach", 5.0),
+            ("ua", 840414.9612817435),
+            ("mita", 5.0000009999999975),
+            ("total_exergy_destruction", 289210.342884978),
+            ("second_law_efficiency", 0.7921595981508848),
+            ("core_length", 0.0),
+            ("core_weight", 0.0),
+            ("core_volume", 0.0),
+            ("core_layers", 10.0),
+            ("core_thermal_mass", 0.0),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[("solver_status", "CONVERGED")],
+        records: &[(
+            "streams",
+            &[
+                &[
+                    RecordField {
+                        name: "inlet_t",
+                        value: FieldValue::Number(303.15),
+                    },
+                    RecordField {
+                        name: "inlet_p",
+                        value: FieldValue::Number(5000000.0),
+                    },
+                    RecordField {
+                        name: "mass_flow",
+                        value: FieldValue::Number(27.777777777777775),
+                    },
+                    RecordField {
+                        name: "pressure_drop",
+                        value: FieldValue::Number(0.0),
+                    },
+                    RecordField {
+                        name: "fin_enabled",
+                        value: FieldValue::Flag(false),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "inlet_t",
+                        value: FieldValue::Number(240.14999999999998),
+                    },
+                    RecordField {
+                        name: "inlet_p",
+                        value: FieldValue::Number(300000.0),
+                    },
+                    RecordField {
+                        name: "mass_flow",
+                        value: FieldValue::Number(41.666666666666664),
+                    },
+                    RecordField {
+                        name: "pressure_drop",
+                        value: FieldValue::Number(0.0),
+                    },
+                    RecordField {
+                        name: "fin_enabled",
+                        value: FieldValue::Flag(false),
+                    },
+                ],
+            ],
+        )],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "mercury_15ppb",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 0.001,
+        numbers: &[
+            ("number_of_zones", 5.0),
+            ("temperature_approach", 5.0),
+            ("reference_temperature", 288.15),
+            ("max_adaptive_zones", 100.0),
+            ("adaptive_threshold_factor", 2.0),
+            ("flow_maldistribution_factor", 1.0),
+            ("max_allowable_thermal_gradient", 5.0),
+            ("core_length", 0.0),
+            ("core_width", 0.0),
+            ("core_height", 0.0),
+            ("core_thermal_mass", 0.0),
+            ("mercury_ppb", 15.0),
+        ],
+        flags: &[
+            ("adaptive_refinement", false),
+            ("reuse_zone_flash_state", true),
+            ("size_core", false),
+        ],
+        lists: &[(
+            "components",
+            &["nitrogen", "CO2", "methane", "ethane", "propane"],
+        )],
+        strings: &[("eos", "srk"), ("exchanger_type", "BAHX")],
+        vectors: &[],
+        matrices: &[(
+            "stream_z",
+            &[0.02, 0.0, 0.9, 0.05, 0.03, 0.0, 0.0, 0.4, 0.3, 0.3],
+        )],
+        expected: &[
+            ("duty", 4233191.501139542),
+            ("pinch", 5.0000009999999975),
+            ("specified_approach", 5.0),
+            ("ua", 840414.9612817435),
+            ("mita", 5.0000009999999975),
+            ("total_exergy_destruction", 289210.342884978),
+            ("second_law_efficiency", 0.7921595981508848),
+            ("core_length", 0.0),
+            ("core_weight", 0.0),
+            ("core_volume", 0.0),
+            ("core_layers", 10.0),
+            ("core_thermal_mass", 0.0),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[("solver_status", "CONVERGED")],
+        records: &[(
+            "streams",
+            &[
+                &[
+                    RecordField {
+                        name: "inlet_t",
+                        value: FieldValue::Number(303.15),
+                    },
+                    RecordField {
+                        name: "inlet_p",
+                        value: FieldValue::Number(5000000.0),
+                    },
+                    RecordField {
+                        name: "mass_flow",
+                        value: FieldValue::Number(27.777777777777775),
+                    },
+                    RecordField {
+                        name: "pressure_drop",
+                        value: FieldValue::Number(0.0),
+                    },
+                    RecordField {
+                        name: "fin_enabled",
+                        value: FieldValue::Flag(false),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "inlet_t",
+                        value: FieldValue::Number(240.14999999999998),
+                    },
+                    RecordField {
+                        name: "inlet_p",
+                        value: FieldValue::Number(300000.0),
+                    },
+                    RecordField {
+                        name: "mass_flow",
+                        value: FieldValue::Number(41.666666666666664),
+                    },
+                    RecordField {
+                        name: "pressure_drop",
+                        value: FieldValue::Number(0.0),
+                    },
+                    RecordField {
+                        name: "fin_enabled",
+                        value: FieldValue::Flag(false),
+                    },
+                ],
+            ],
+        )],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "all_features",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 0.001,
+        numbers: &[
+            ("number_of_zones", 15.0),
+            ("temperature_approach", 5.0),
+            ("reference_temperature", 288.15),
+            ("max_adaptive_zones", 60.0),
+            ("adaptive_threshold_factor", 2.0),
+            ("flow_maldistribution_factor", 0.95),
+            ("max_allowable_thermal_gradient", 5.0),
+            ("core_length", 6.0),
+            ("core_width", 1.2),
+            ("core_height", 1.2),
+            ("core_thermal_mass", 0.0),
+            ("cooldown_target_t", 113.14999999999998),
+            ("cooldown_ambient_t", 293.15),
+            ("cooldown_steps", 50.0),
+            ("cooldown_hours", 48.0),
+            ("mercury_ppb", 0.5),
+        ],
+        flags: &[
+            ("adaptive_refinement", true),
+            ("reuse_zone_flash_state", true),
+            ("size_core", true),
+        ],
+        lists: &[(
+            "components",
+            &["nitrogen", "CO2", "methane", "ethane", "propane"],
+        )],
+        strings: &[("eos", "srk"), ("exchanger_type", "BAHX")],
+        vectors: &[],
+        matrices: &[(
+            "stream_z",
+            &[0.02, 0.0, 0.9, 0.05, 0.03, 0.0, 0.0, 0.4, 0.3, 0.3],
+        )],
+        expected: &[
+            ("duty", 4233191.501139542),
+            ("pinch", 5.0000009999999975),
+            ("specified_approach", 5.0),
+            ("ua", 840414.9612817435),
+            ("mita", 4.750000949999998),
+            ("total_exergy_destruction", 635595.0956453594),
+            ("second_law_efficiency", 0.20892767183598374),
+            ("core_length", 3.8825585884693727),
+            ("core_weight", 1331.4824763993915),
+            ("core_volume", 1.6257417294253873),
+            ("core_layers", 85.0),
+            ("core_thermal_mass", 1198334.2287594522),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[("solver_status", "CONVERGED")],
+        records: &[(
+            "streams",
+            &[
+                &[
+                    RecordField {
+                        name: "inlet_t",
+                        value: FieldValue::Number(303.15),
+                    },
+                    RecordField {
+                        name: "inlet_p",
+                        value: FieldValue::Number(5000000.0),
+                    },
+                    RecordField {
+                        name: "mass_flow",
+                        value: FieldValue::Number(27.777777777777775),
+                    },
+                    RecordField {
+                        name: "pressure_drop",
+                        value: FieldValue::Number(150000.0),
+                    },
+                    RecordField {
+                        name: "fin_enabled",
+                        value: FieldValue::Flag(true),
+                    },
+                    RecordField {
+                        name: "fin_height",
+                        value: FieldValue::Number(0.006),
+                    },
+                    RecordField {
+                        name: "fin_thickness",
+                        value: FieldValue::Number(0.0003),
+                    },
+                    RecordField {
+                        name: "fin_pitch",
+                        value: FieldValue::Number(0.0016),
+                    },
+                    RecordField {
+                        name: "strip_length",
+                        value: FieldValue::Number(0.003),
+                    },
+                    RecordField {
+                        name: "plate_thickness",
+                        value: FieldValue::Number(0.0016),
+                    },
+                    RecordField {
+                        name: "fin_conductivity",
+                        value: FieldValue::Number(170.0),
+                    },
+                    RecordField {
+                        name: "fin_type",
+                        value: FieldValue::Name("offset-strip"),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "inlet_t",
+                        value: FieldValue::Number(240.14999999999998),
+                    },
+                    RecordField {
+                        name: "inlet_p",
+                        value: FieldValue::Number(300000.0),
+                    },
+                    RecordField {
+                        name: "mass_flow",
+                        value: FieldValue::Number(41.666666666666664),
+                    },
+                    RecordField {
+                        name: "pressure_drop",
+                        value: FieldValue::Number(30000.0),
+                    },
+                    RecordField {
+                        name: "fin_enabled",
+                        value: FieldValue::Flag(true),
+                    },
+                    RecordField {
+                        name: "fin_height",
+                        value: FieldValue::Number(0.006),
+                    },
+                    RecordField {
+                        name: "fin_thickness",
+                        value: FieldValue::Number(0.0003),
+                    },
+                    RecordField {
+                        name: "fin_pitch",
+                        value: FieldValue::Number(0.0016),
+                    },
+                    RecordField {
+                        name: "strip_length",
+                        value: FieldValue::Number(0.003),
+                    },
+                    RecordField {
+                        name: "plate_thickness",
+                        value: FieldValue::Number(0.0016),
+                    },
+                    RecordField {
+                        name: "fin_conductivity",
+                        value: FieldValue::Number(170.0),
+                    },
+                    RecordField {
+                        name: "fin_type",
+                        value: FieldValue::Name("offset-strip"),
+                    },
+                ],
+            ],
+        )],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "pinned_outlets",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-07,
+        numbers: &[
+            ("number_of_zones", 10.0),
+            ("temperature_approach", 5.0),
+            ("reference_temperature", 288.15),
+            ("max_adaptive_zones", 100.0),
+            ("adaptive_threshold_factor", 2.0),
+            ("flow_maldistribution_factor", 1.0),
+            ("max_allowable_thermal_gradient", 5.0),
+            ("core_length", 0.0),
+            ("core_width", 0.0),
+            ("core_height", 0.0),
+            ("core_thermal_mass", 0.0),
+        ],
+        flags: &[
+            ("adaptive_refinement", false),
+            ("reuse_zone_flash_state", true),
+            ("size_core", false),
+        ],
+        lists: &[(
+            "components",
+            &["nitrogen", "CO2", "methane", "ethane", "propane"],
+        )],
+        strings: &[("eos", "srk"), ("exchanger_type", "BAHX")],
+        vectors: &[],
+        matrices: &[(
+            "stream_z",
+            &[0.02, 0.0, 0.9, 0.05, 0.03, 0.0, 0.0, 0.4, 0.3, 0.3],
+        )],
+        expected: &[
+            ("duty", 4233191.501139542),
+            ("pinch", 5.0000009999999975),
+            ("specified_approach", 5.0),
+            ("ua", 840414.9612817435),
+            ("mita", 5.0000009999999975),
+            ("total_exergy_destruction", 289210.34288497816),
+            ("second_law_efficiency", 0.7921595981508848),
+            ("core_length", 0.0),
+            ("core_weight", 0.0),
+            ("core_volume", 0.0),
+            ("core_layers", 10.0),
+            ("core_thermal_mass", 0.0),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[("solver_status", "CONVERGED")],
+        records: &[(
+            "streams",
+            &[
+                &[
+                    RecordField {
+                        name: "inlet_t",
+                        value: FieldValue::Number(303.15),
+                    },
+                    RecordField {
+                        name: "inlet_p",
+                        value: FieldValue::Number(5000000.0),
+                    },
+                    RecordField {
+                        name: "mass_flow",
+                        value: FieldValue::Number(27.777777777777775),
+                    },
+                    RecordField {
+                        name: "pressure_drop",
+                        value: FieldValue::Number(0.0),
+                    },
+                    RecordField {
+                        name: "outlet_t",
+                        value: FieldValue::Number(245.2242311915321),
+                    },
+                    RecordField {
+                        name: "fin_enabled",
+                        value: FieldValue::Flag(false),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "inlet_t",
+                        value: FieldValue::Number(240.14999999999998),
+                    },
+                    RecordField {
+                        name: "inlet_p",
+                        value: FieldValue::Number(300000.0),
+                    },
+                    RecordField {
+                        name: "mass_flow",
+                        value: FieldValue::Number(41.666666666666664),
+                    },
+                    RecordField {
+                        name: "pressure_drop",
+                        value: FieldValue::Number(0.0),
+                    },
+                    RecordField {
+                        name: "outlet_t",
+                        value: FieldValue::Number(298.149999),
+                    },
+                    RecordField {
+                        name: "fin_enabled",
+                        value: FieldValue::Flag(false),
+                    },
+                ],
+            ],
+        )],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "one_unknown",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 0.001,
+        numbers: &[
+            ("number_of_zones", 10.0),
+            ("temperature_approach", 5.0),
+            ("reference_temperature", 288.15),
+            ("max_adaptive_zones", 100.0),
+            ("adaptive_threshold_factor", 2.0),
+            ("flow_maldistribution_factor", 1.0),
+            ("max_allowable_thermal_gradient", 5.0),
+            ("core_length", 0.0),
+            ("core_width", 0.0),
+            ("core_height", 0.0),
+            ("core_thermal_mass", 0.0),
+        ],
+        flags: &[
+            ("adaptive_refinement", false),
+            ("reuse_zone_flash_state", true),
+            ("size_core", false),
+        ],
+        lists: &[(
+            "components",
+            &["nitrogen", "CO2", "methane", "ethane", "propane"],
+        )],
+        strings: &[("eos", "srk"), ("exchanger_type", "BAHX")],
+        vectors: &[],
+        matrices: &[(
+            "stream_z",
+            &[0.02, 0.0, 0.9, 0.05, 0.03, 0.0, 0.0, 0.4, 0.3, 0.3],
+        )],
+        expected: &[
+            ("duty", 4233191.501139542),
+            ("pinch", 5.000001000000001),
+            ("specified_approach", 5.0),
+            ("ua", 840414.9612817462),
+            ("mita", 5.0000009999999975),
+            ("total_exergy_destruction", 289210.34288497816),
+            ("second_law_efficiency", 0.7921595981508848),
+            ("core_length", 0.0),
+            ("core_weight", 0.0),
+            ("core_volume", 0.0),
+            ("core_layers", 10.0),
+            ("core_thermal_mass", 0.0),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[("solver_status", "CONVERGED")],
+        records: &[(
+            "streams",
+            &[
+                &[
+                    RecordField {
+                        name: "inlet_t",
+                        value: FieldValue::Number(303.15),
+                    },
+                    RecordField {
+                        name: "inlet_p",
+                        value: FieldValue::Number(5000000.0),
+                    },
+                    RecordField {
+                        name: "mass_flow",
+                        value: FieldValue::Number(27.777777777777775),
+                    },
+                    RecordField {
+                        name: "pressure_drop",
+                        value: FieldValue::Number(0.0),
+                    },
+                    RecordField {
+                        name: "outlet_t",
+                        value: FieldValue::Number(245.2242311915321),
+                    },
+                    RecordField {
+                        name: "fin_enabled",
+                        value: FieldValue::Flag(false),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "inlet_t",
+                        value: FieldValue::Number(240.14999999999998),
+                    },
+                    RecordField {
+                        name: "inlet_p",
+                        value: FieldValue::Number(300000.0),
+                    },
+                    RecordField {
+                        name: "mass_flow",
+                        value: FieldValue::Number(41.666666666666664),
+                    },
+                    RecordField {
+                        name: "pressure_drop",
+                        value: FieldValue::Number(0.0),
+                    },
+                    RecordField {
+                        name: "fin_enabled",
+                        value: FieldValue::Flag(false),
+                    },
+                ],
+            ],
+        )],
+        expected_records: &[],
+    },
+];
+
+static LNG_HEAT_EXCHANGER_ALGORITHM: ModelAlgorithm = ModelAlgorithm {
+    scheme: "outlet_temperature_manifold_solve",
+    convergence: "absolute",
+    tolerance: 0.001,
+    max_iterations: 1000,
+    bracket: None,
+    initialisation: Some("inlet_plus_the_approach"),
+    initial_temperature: None,
+    inner: None,
+    fallback: None,
+};
+
+/// Registry entry for `process.lng_heat_exchanger`.
+pub static LNG_HEAT_EXCHANGER_SPEC: ModelSpec = ModelSpec {
+    id: "process.lng_heat_exchanger",
+    kind: "procedure",
+    algorithm: Some(&LNG_HEAT_EXCHANGER_ALGORITHM),
+    checks: LNG_HEAT_EXCHANGER_CHECKS,
+    cases: LNG_HEAT_EXCHANGER_CASES,
+};
+
 static LOPA_CHECKS: &[SpecCheck] = &[
     SpecCheck {
         on_input: true,
@@ -65019,6 +66638,7114 @@ pub static MDMT_SPEC: ModelSpec = ModelSpec {
     algorithm: Some(&MDMT_ALGORITHM),
     checks: MDMT_CHECKS,
     cases: MDMT_CASES,
+};
+
+static MERCURY_PROCESS_ANALYSIS_CHECKS: &[SpecCheck] = &[];
+
+static MERCURY_PROCESS_ANALYSIS_CASES: &[TestCase] = &[
+    TestCase {
+        id: "solid_off",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-05,
+        numbers: &[],
+        flags: &[],
+        lists: &[
+            (
+                "components",
+                &[
+                    "nitrogen",
+                    "CO2",
+                    "methane",
+                    "ethane",
+                    "propane",
+                    "n-butane",
+                    "n-pentane",
+                    "n-heptane",
+                    "nC10",
+                    "water",
+                    "mercury",
+                ],
+            ),
+            (
+                "stream_labels",
+                &[
+                    "feed",
+                    "gasOutStream",
+                    "liquidOutStream",
+                    "waterOutStream",
+                    "LP valve out stream",
+                    "gasOutStream",
+                    "liquidOutStream",
+                    "waterOutStream",
+                    "recompressor out stream",
+                    "outStream",
+                    "gasOutStream",
+                    "liquidOutStream",
+                    "gas mixer mixed stream",
+                    "outStream",
+                    "gasOutStream",
+                    "liquidOutStream",
+                    "outStream",
+                    "gasOutStream",
+                    "liquidOutStream",
+                    "export compressor out stream",
+                    "outStream",
+                ],
+            ),
+        ],
+        strings: &[("eos", "umr_pru_mc")],
+        vectors: &[
+            (
+                "stream_n",
+                &[
+                    1041.1877061595987,
+                    865.1913878632066,
+                    107.78781647506915,
+                    68.20850182132293,
+                    107.78781647506915,
+                    31.435486365818814,
+                    76.35233010925033,
+                    1.077878164750692e-28,
+                    31.435486365818814,
+                    31.435486365818814,
+                    26.50188663353139,
+                    4.933599732287425,
+                    891.6932744967382,
+                    891.6932744967382,
+                    878.0405467102242,
+                    13.65272778651398,
+                    878.0405467102242,
+                    705.6458606278384,
+                    172.39468608238587,
+                    705.6458606278384,
+                    705.6458606278384,
+                ],
+            ),
+            (
+                "stream_p",
+                &[
+                    6000000.0, 6000000.0, 6000000.0, 6000000.0, 800000.0, 800000.0, 800000.0,
+                    800000.0, 6000000.0, 6000000.0, 6000000.0, 6000000.0, 6000000.0, 6000000.0,
+                    6000000.0, 6000000.0, 6000000.0, 6000000.0, 6000000.0, 15000000.0, 15000000.0,
+                ],
+            ),
+            (
+                "stream_t",
+                &[
+                    333.15,
+                    333.15,
+                    333.15,
+                    333.15,
+                    323.99127411426224,
+                    323.99127411426224,
+                    323.99127411426224,
+                    323.99127411426224,
+                    446.2540441958775,
+                    303.15,
+                    303.15,
+                    303.15,
+                    332.16237221790715,
+                    298.15,
+                    298.15,
+                    298.15,
+                    228.14999999999998,
+                    228.14999999999998,
+                    228.14999999999998,
+                    284.40214335539815,
+                    303.15,
+                ],
+            ),
+            (
+                "stream_mass_flow",
+                &[
+                    27.77777777777777,
+                    17.7254548831985,
+                    8.822698273474218,
+                    1.2296246211038135,
+                    8.822698273474218,
+                    0.8280192964797881,
+                    7.994678976994428,
+                    8.822698273474223e-30,
+                    0.8280192964797881,
+                    0.8280192964797881,
+                    0.6220745416498407,
+                    0.20594475482994112,
+                    18.347529424848343,
+                    18.347529424848343,
+                    17.666199915812125,
+                    0.6813295090359869,
+                    17.666199915812125,
+                    12.826534512328118,
+                    4.839665403483943,
+                    12.826534512328118,
+                    12.826534512328118,
+                ],
+            ),
+        ],
+        matrices: &[(
+            "stream_z",
+            &[
+                0.009999999500000026,
+                0.019999999000000053,
+                0.6999999650000017,
+                0.06999999650000019,
+                0.039999998000000106,
+                0.019999999000000053,
+                0.009999999500000026,
+                0.02999999850000008,
+                0.02999999850000008,
+                0.06999999650000019,
+                4.999999750000013e-08,
+                0.01189904940369694,
+                0.02270639942726446,
+                0.8184787321216446,
+                0.07614616933515923,
+                0.039157259866029574,
+                0.01558285325047588,
+                0.00540378632315512,
+                0.005333010280010609,
+                0.0006601646117724698,
+                0.004632545829595227,
+                2.9551196082518926e-08,
+                0.0010813130808344801,
+                0.010761368252726326,
+                0.19149429244272534,
+                0.06491871675801977,
+                0.07198754395354022,
+                0.06808751493805126,
+                0.05321539395912294,
+                0.24697888154101316,
+                0.2844890467518643,
+                0.006985682806064915,
+                2.4551603749640023e-07,
+                5.411308650607141e-06,
+                0.0002701637100343562,
+                0.0007309358533636764,
+                6.860041823597747e-05,
+                0.0001407739385305217,
+                3.809036850032173e-05,
+                8.738421517197027e-06,
+                3.528894249802675e-06,
+                1.1326836900379682e-07,
+                0.9987336434035747,
+                4.1497410513729864e-10,
+                0.0010813130808344801,
+                0.010761368252726326,
+                0.19149429244272534,
+                0.06491871675801977,
+                0.07198754395354022,
+                0.06808751493805126,
+                0.05321539395912294,
+                0.24697888154101316,
+                0.2844890467518643,
+                0.006985682806064915,
+                2.4551603749640023e-07,
+                0.0036131584527385463,
+                0.030882666387795542,
+                0.6060859294278549,
+                0.1558453016329909,
+                0.11269858839358941,
+                0.05047941691023691,
+                0.016032866100172447,
+                0.01077914954581631,
+                0.0006832000400995637,
+                0.0128995775878644,
+                1.455208412406807e-07,
+                3.8911486083292094e-05,
+                0.002477105123068263,
+                0.020800225435468948,
+                0.02748277452760279,
+                0.05522615002355505,
+                0.07533705302928363,
+                0.06852404067474042,
+                0.3442261226418515,
+                0.40133649347787403,
+                0.004550836894798855,
+                2.8668567336797415e-07,
+                0.0010813130808344797,
+                0.010761368252726321,
+                0.19149429244272526,
+                0.06491871675801976,
+                0.07198754395354019,
+                0.06808751493805124,
+                0.05321539395912292,
+                0.24697888154101308,
+                0.2844890467518642,
+                0.006985682806064913,
+                2.4551603749640013e-07,
+                0.0036131584527385463,
+                0.030882666387795542,
+                0.6060859294278549,
+                0.1558453016329909,
+                0.11269858839358941,
+                0.05047941691023691,
+                0.016032866100172447,
+                0.01077914954581631,
+                0.0006832000400995637,
+                0.0128995775878644,
+                1.455208412406807e-07,
+                0.0036131584527385463,
+                0.030882666387795542,
+                0.6060859294278549,
+                0.1558453016329909,
+                0.11269858839358941,
+                0.05047941691023691,
+                0.016032866100172447,
+                0.01077914954581631,
+                0.0006832000400995637,
+                0.0128995775878644,
+                1.455208412406807e-07,
+                0.0041734335372339984,
+                0.03284982436239018,
+                0.677850486231749,
+                0.15412880350118285,
+                0.09283621807493517,
+                0.029914273902650217,
+                0.0059529236712336925,
+                0.0011720858298013392,
+                8.962767123635888e-06,
+                0.0011129111047227026,
+                7.701697712596505e-08,
+                0.0006035209509939123,
+                0.020315656402820736,
+                0.22058725666858642,
+                0.16506583863726595,
+                0.21939356062922524,
+                0.16094948302090706,
+                0.07017943372218317,
+                0.06238554797669877,
+                0.004305009822431309,
+                0.07621417866488195,
+                5.135040055103009e-07,
+                0.011669437493724007,
+                0.02300787069030404,
+                0.8142991403980779,
+                0.07846387990802242,
+                0.04075264440659524,
+                0.01600879532751547,
+                0.005420107154724954,
+                0.005209344047210578,
+                0.0006408103360859449,
+                0.004527939275819594,
+                3.096191968464028e-08,
+                0.011669437493724007,
+                0.02300787069030404,
+                0.8142991403980779,
+                0.07846387990802242,
+                0.04075264440659524,
+                0.01600879532751547,
+                0.005420107154724954,
+                0.005209344047210578,
+                0.0006408103360859449,
+                0.004527939275819594,
+                3.096191968464028e-08,
+                0.011836264645767978,
+                0.023191866098300075,
+                0.8241633127646033,
+                0.07856246850905219,
+                0.03995197930508396,
+                0.01484584995517736,
+                0.004439591222144175,
+                0.0021909735126721115,
+                3.304332365764409e-05,
+                0.0007846235121970999,
+                2.7151344356546757e-08,
+                0.0009403724982714564,
+                0.011174672874074683,
+                0.17990992287488022,
+                0.07212340418029746,
+                0.09224538889365033,
+                0.09080067622401304,
+                0.0684795015089594,
+                0.19932818650567638,
+                0.03972780366146367,
+                0.24526979474930993,
+                2.760294033901831e-07,
+                0.011836264645767978,
+                0.023191866098300075,
+                0.8241633127646033,
+                0.07856246850905219,
+                0.03995197930508396,
+                0.01484584995517736,
+                0.004439591222144175,
+                0.0021909735126721115,
+                3.304332365764409e-05,
+                0.0007846235121970999,
+                2.7151344356546757e-08,
+                0.01390771748714072,
+                0.021334917912558787,
+                0.8889909129505565,
+                0.05701778254448801,
+                0.015875194130996653,
+                0.0025549365387954174,
+                0.0002939298532220968,
+                2.0098666329518363e-05,
+                1.5373987070757336e-08,
+                4.488855234258449e-06,
+                5.6866907361069794e-09,
+                0.0033573946978749055,
+                0.03079272567492562,
+                0.558811005421489,
+                0.16674916854547595,
+                0.13850306682062688,
+                0.06515501187133982,
+                0.021408610691494207,
+                0.011076797571834938,
+                0.00016823331413638783,
+                0.0039778703803462845,
+                1.1501045603377531e-07,
+                0.01390771748714072,
+                0.021334917912558787,
+                0.8889909129505565,
+                0.05701778254448801,
+                0.015875194130996653,
+                0.0025549365387954174,
+                0.0002939298532220968,
+                2.0098666329518363e-05,
+                1.5373987070757336e-08,
+                4.488855234258449e-06,
+                5.6866907361069794e-09,
+                0.01390771748714072,
+                0.021334917912558787,
+                0.8889909129505565,
+                0.05701778254448801,
+                0.015875194130996653,
+                0.0025549365387954174,
+                0.0002939298532220968,
+                2.0098666329518363e-05,
+                1.5373987070757336e-08,
+                4.488855234258449e-06,
+                5.6866907361069794e-09,
+            ],
+        )],
+        expected: &[
+            ("feed_mercury_flow", 5.205938270501081e-05),
+            ("product_mercury_flow", 5.205938270500381e-05),
+            ("maximum_saturation_ratio", 72.41083114153574),
+            ("mercury_molar_mass", 0.2006),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[
+            (
+                "units",
+                &[
+                    &[
+                        RecordField {
+                            name: "name",
+                            value: FieldValue::Name("feed"),
+                        },
+                        RecordField {
+                            name: "unit_class",
+                            value: FieldValue::Name("Stream"),
+                        },
+                        RecordField {
+                            name: "is_stream",
+                            value: FieldValue::Flag(true),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(0.0),
+                        },
+                        RecordField {
+                            name: "is_separator",
+                            value: FieldValue::Flag(false),
+                        },
+                        RecordField {
+                            name: "free_mercury_state",
+                            value: FieldValue::Name("none"),
+                        },
+                        RecordField {
+                            name: "free_mercury_accumulation",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "name",
+                            value: FieldValue::Name("HP separator"),
+                        },
+                        RecordField {
+                            name: "unit_class",
+                            value: FieldValue::Name("ThreePhaseSeparator"),
+                        },
+                        RecordField {
+                            name: "is_stream",
+                            value: FieldValue::Flag(false),
+                        },
+                        RecordField {
+                            name: "is_separator",
+                            value: FieldValue::Flag(true),
+                        },
+                        RecordField {
+                            name: "free_mercury_state",
+                            value: FieldValue::Name("none"),
+                        },
+                        RecordField {
+                            name: "free_mercury_accumulation",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "name",
+                            value: FieldValue::Name("LP valve"),
+                        },
+                        RecordField {
+                            name: "unit_class",
+                            value: FieldValue::Name("ThrottlingValve"),
+                        },
+                        RecordField {
+                            name: "is_stream",
+                            value: FieldValue::Flag(false),
+                        },
+                        RecordField {
+                            name: "is_separator",
+                            value: FieldValue::Flag(false),
+                        },
+                        RecordField {
+                            name: "free_mercury_state",
+                            value: FieldValue::Name("none"),
+                        },
+                        RecordField {
+                            name: "free_mercury_accumulation",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "name",
+                            value: FieldValue::Name("LP separator"),
+                        },
+                        RecordField {
+                            name: "unit_class",
+                            value: FieldValue::Name("ThreePhaseSeparator"),
+                        },
+                        RecordField {
+                            name: "is_stream",
+                            value: FieldValue::Flag(false),
+                        },
+                        RecordField {
+                            name: "is_separator",
+                            value: FieldValue::Flag(true),
+                        },
+                        RecordField {
+                            name: "free_mercury_state",
+                            value: FieldValue::Name("none"),
+                        },
+                        RecordField {
+                            name: "free_mercury_accumulation",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "name",
+                            value: FieldValue::Name("recompressor"),
+                        },
+                        RecordField {
+                            name: "unit_class",
+                            value: FieldValue::Name("Compressor"),
+                        },
+                        RecordField {
+                            name: "is_stream",
+                            value: FieldValue::Flag(false),
+                        },
+                        RecordField {
+                            name: "is_separator",
+                            value: FieldValue::Flag(false),
+                        },
+                        RecordField {
+                            name: "free_mercury_state",
+                            value: FieldValue::Name("none"),
+                        },
+                        RecordField {
+                            name: "free_mercury_accumulation",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "name",
+                            value: FieldValue::Name("recompression cooler"),
+                        },
+                        RecordField {
+                            name: "unit_class",
+                            value: FieldValue::Name("Cooler"),
+                        },
+                        RecordField {
+                            name: "is_stream",
+                            value: FieldValue::Flag(false),
+                        },
+                        RecordField {
+                            name: "is_separator",
+                            value: FieldValue::Flag(false),
+                        },
+                        RecordField {
+                            name: "free_mercury_state",
+                            value: FieldValue::Name("none"),
+                        },
+                        RecordField {
+                            name: "free_mercury_accumulation",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "name",
+                            value: FieldValue::Name("recompression scrubber"),
+                        },
+                        RecordField {
+                            name: "unit_class",
+                            value: FieldValue::Name("Separator"),
+                        },
+                        RecordField {
+                            name: "is_stream",
+                            value: FieldValue::Flag(false),
+                        },
+                        RecordField {
+                            name: "is_separator",
+                            value: FieldValue::Flag(true),
+                        },
+                        RecordField {
+                            name: "free_mercury_state",
+                            value: FieldValue::Name("none"),
+                        },
+                        RecordField {
+                            name: "free_mercury_accumulation",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "name",
+                            value: FieldValue::Name("gas mixer"),
+                        },
+                        RecordField {
+                            name: "unit_class",
+                            value: FieldValue::Name("Mixer"),
+                        },
+                        RecordField {
+                            name: "is_stream",
+                            value: FieldValue::Flag(false),
+                        },
+                        RecordField {
+                            name: "is_separator",
+                            value: FieldValue::Flag(false),
+                        },
+                        RecordField {
+                            name: "free_mercury_state",
+                            value: FieldValue::Name("none"),
+                        },
+                        RecordField {
+                            name: "free_mercury_accumulation",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "name",
+                            value: FieldValue::Name("gas cooler"),
+                        },
+                        RecordField {
+                            name: "unit_class",
+                            value: FieldValue::Name("Cooler"),
+                        },
+                        RecordField {
+                            name: "is_stream",
+                            value: FieldValue::Flag(false),
+                        },
+                        RecordField {
+                            name: "is_separator",
+                            value: FieldValue::Flag(false),
+                        },
+                        RecordField {
+                            name: "free_mercury_state",
+                            value: FieldValue::Name("none"),
+                        },
+                        RecordField {
+                            name: "free_mercury_accumulation",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "name",
+                            value: FieldValue::Name("gas scrubber"),
+                        },
+                        RecordField {
+                            name: "unit_class",
+                            value: FieldValue::Name("Separator"),
+                        },
+                        RecordField {
+                            name: "is_stream",
+                            value: FieldValue::Flag(false),
+                        },
+                        RecordField {
+                            name: "is_separator",
+                            value: FieldValue::Flag(true),
+                        },
+                        RecordField {
+                            name: "free_mercury_state",
+                            value: FieldValue::Name("none"),
+                        },
+                        RecordField {
+                            name: "free_mercury_accumulation",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "name",
+                            value: FieldValue::Name("chiller"),
+                        },
+                        RecordField {
+                            name: "unit_class",
+                            value: FieldValue::Name("Cooler"),
+                        },
+                        RecordField {
+                            name: "is_stream",
+                            value: FieldValue::Flag(false),
+                        },
+                        RecordField {
+                            name: "is_separator",
+                            value: FieldValue::Flag(false),
+                        },
+                        RecordField {
+                            name: "free_mercury_state",
+                            value: FieldValue::Name("none"),
+                        },
+                        RecordField {
+                            name: "free_mercury_accumulation",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "name",
+                            value: FieldValue::Name("cold separator"),
+                        },
+                        RecordField {
+                            name: "unit_class",
+                            value: FieldValue::Name("Separator"),
+                        },
+                        RecordField {
+                            name: "is_stream",
+                            value: FieldValue::Flag(false),
+                        },
+                        RecordField {
+                            name: "is_separator",
+                            value: FieldValue::Flag(true),
+                        },
+                        RecordField {
+                            name: "free_mercury_state",
+                            value: FieldValue::Name("none"),
+                        },
+                        RecordField {
+                            name: "free_mercury_accumulation",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "name",
+                            value: FieldValue::Name("export compressor"),
+                        },
+                        RecordField {
+                            name: "unit_class",
+                            value: FieldValue::Name("Compressor"),
+                        },
+                        RecordField {
+                            name: "is_stream",
+                            value: FieldValue::Flag(false),
+                        },
+                        RecordField {
+                            name: "is_separator",
+                            value: FieldValue::Flag(false),
+                        },
+                        RecordField {
+                            name: "free_mercury_state",
+                            value: FieldValue::Name("none"),
+                        },
+                        RecordField {
+                            name: "free_mercury_accumulation",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "name",
+                            value: FieldValue::Name("export cooler"),
+                        },
+                        RecordField {
+                            name: "unit_class",
+                            value: FieldValue::Name("Cooler"),
+                        },
+                        RecordField {
+                            name: "is_stream",
+                            value: FieldValue::Flag(false),
+                        },
+                        RecordField {
+                            name: "is_separator",
+                            value: FieldValue::Flag(false),
+                        },
+                        RecordField {
+                            name: "free_mercury_state",
+                            value: FieldValue::Name("none"),
+                        },
+                        RecordField {
+                            name: "free_mercury_accumulation",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                ],
+            ),
+            (
+                "edges",
+                &[
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("HP separator"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(1.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(0.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("inlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("HP separator"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(1.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(1.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("outlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("HP separator"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(1.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(2.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("outlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(1.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("HP separator"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(1.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(3.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("outlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(2.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("LP valve"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(2.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(2.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("inlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("LP valve"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(2.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(4.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("outlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("LP separator"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(3.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(4.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("inlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("LP separator"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(3.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(5.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("outlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("LP separator"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(3.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(6.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("outlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(1.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("LP separator"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(3.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(7.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("outlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(2.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("recompressor"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(4.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(5.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("inlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("recompressor"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(4.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(8.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("outlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("recompression cooler"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(5.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(8.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("inlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("recompression cooler"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(5.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(9.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("outlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("recompression scrubber"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(6.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(9.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("inlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("recompression scrubber"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(6.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(10.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("outlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("recompression scrubber"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(6.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(11.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("outlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(1.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("gas mixer"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(7.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(1.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("inlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("gas mixer"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(7.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(10.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("inlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(1.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("gas mixer"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(7.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(12.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("outlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("gas cooler"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(8.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(12.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("inlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("gas cooler"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(8.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(13.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("outlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("gas scrubber"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(9.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(13.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("inlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("gas scrubber"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(9.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(14.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("outlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("gas scrubber"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(9.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(15.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("outlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(1.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("chiller"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(10.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(14.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("inlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("chiller"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(10.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(16.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("outlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("cold separator"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(11.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(16.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("inlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("cold separator"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(11.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(17.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("outlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("cold separator"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(11.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(18.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("outlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(1.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("export compressor"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(12.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(17.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("inlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("export compressor"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(12.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(19.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("outlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("export cooler"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(13.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(19.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("inlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("export cooler"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(13.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(20.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("outlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                ],
+            ),
+        ],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "solid_on",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-05,
+        numbers: &[],
+        flags: &[],
+        lists: &[
+            (
+                "components",
+                &[
+                    "nitrogen",
+                    "CO2",
+                    "methane",
+                    "ethane",
+                    "propane",
+                    "n-butane",
+                    "n-pentane",
+                    "n-heptane",
+                    "nC10",
+                    "water",
+                    "mercury",
+                ],
+            ),
+            (
+                "stream_labels",
+                &[
+                    "feed",
+                    "gasOutStream",
+                    "liquidOutStream",
+                    "waterOutStream",
+                    "LP valve out stream",
+                    "gasOutStream",
+                    "liquidOutStream",
+                    "waterOutStream",
+                    "recompressor out stream",
+                    "outStream",
+                    "gasOutStream",
+                    "liquidOutStream",
+                    "gas mixer mixed stream",
+                    "outStream",
+                    "gasOutStream",
+                    "liquidOutStream",
+                    "outStream",
+                    "gasOutStream",
+                    "liquidOutStream",
+                    "export compressor out stream",
+                    "outStream",
+                ],
+            ),
+        ],
+        strings: &[("eos", "umr_pru_mc")],
+        vectors: &[
+            (
+                "stream_n",
+                &[
+                    1041.1877061595987,
+                    865.1913878632066,
+                    107.78781647506915,
+                    68.20850182132293,
+                    107.78781647506915,
+                    31.435486365818814,
+                    76.35233010925033,
+                    1.077878164750692e-28,
+                    31.435486365818814,
+                    31.435486365818814,
+                    26.50188663353139,
+                    4.933599732287425,
+                    891.6932744967382,
+                    891.6932744967382,
+                    878.0405467102242,
+                    13.65272778651398,
+                    878.0405467102242,
+                    705.6458648498586,
+                    172.39465834961908,
+                    705.6458648498586,
+                    705.6458648498586,
+                ],
+            ),
+            (
+                "stream_p",
+                &[
+                    6000000.0, 6000000.0, 6000000.0, 6000000.0, 800000.0, 800000.0, 800000.0,
+                    800000.0, 6000000.0, 6000000.0, 6000000.0, 6000000.0, 6000000.0, 6000000.0,
+                    6000000.0, 6000000.0, 6000000.0, 6000000.0, 6000000.0, 15000000.0, 15000000.0,
+                ],
+            ),
+            (
+                "stream_t",
+                &[
+                    333.15,
+                    333.15,
+                    333.15,
+                    333.15,
+                    323.99127411426224,
+                    323.99127411426224,
+                    323.99127411426224,
+                    323.99127411426224,
+                    446.2540441958775,
+                    303.15,
+                    303.15,
+                    303.15,
+                    332.16237221790715,
+                    298.15,
+                    298.15,
+                    298.15,
+                    228.14999999999998,
+                    228.14999999999998,
+                    228.14999999999998,
+                    284.40214230016585,
+                    303.15,
+                ],
+            ),
+            (
+                "stream_mass_flow",
+                &[
+                    27.77777777777777,
+                    17.7254548831985,
+                    8.822698273474218,
+                    1.2296246211038135,
+                    8.822698273474218,
+                    0.8280192964797881,
+                    7.994678976994428,
+                    8.822698273474223e-30,
+                    0.8280192964797881,
+                    0.8280192964797881,
+                    0.6220745416498407,
+                    0.20594475482994112,
+                    18.347529424848343,
+                    18.347529424848343,
+                    17.666199915812125,
+                    0.6813295090359869,
+                    17.666199915812125,
+                    12.82653407646239,
+                    4.839661123093894,
+                    12.82653407646239,
+                    12.82653407646239,
+                ],
+            ),
+        ],
+        matrices: &[(
+            "stream_z",
+            &[
+                0.009999999500000026,
+                0.019999999000000053,
+                0.6999999650000017,
+                0.06999999650000019,
+                0.039999998000000106,
+                0.019999999000000053,
+                0.009999999500000026,
+                0.02999999850000008,
+                0.02999999850000008,
+                0.06999999650000019,
+                4.999999750000013e-08,
+                0.01189904940369694,
+                0.02270639942726446,
+                0.8184787321216446,
+                0.07614616933515923,
+                0.039157259866029574,
+                0.01558285325047588,
+                0.00540378632315512,
+                0.005333010280010609,
+                0.0006601646117724698,
+                0.004632545829595227,
+                2.9551196082518926e-08,
+                0.0010813130808344801,
+                0.010761368252726326,
+                0.19149429244272534,
+                0.06491871675801977,
+                0.07198754395354022,
+                0.06808751493805126,
+                0.05321539395912294,
+                0.24697888154101316,
+                0.2844890467518643,
+                0.006985682806064915,
+                2.4551603749640023e-07,
+                5.411308650607141e-06,
+                0.0002701637100343562,
+                0.0007309358533636764,
+                6.860041823597747e-05,
+                0.0001407739385305217,
+                3.809036850032173e-05,
+                8.738421517197027e-06,
+                3.528894249802675e-06,
+                1.1326836900379682e-07,
+                0.9987336434035747,
+                4.1497410513729864e-10,
+                0.0010813130808344801,
+                0.010761368252726326,
+                0.19149429244272534,
+                0.06491871675801977,
+                0.07198754395354022,
+                0.06808751493805126,
+                0.05321539395912294,
+                0.24697888154101316,
+                0.2844890467518643,
+                0.006985682806064915,
+                2.4551603749640023e-07,
+                0.0036131584527385463,
+                0.030882666387795542,
+                0.6060859294278549,
+                0.1558453016329909,
+                0.11269858839358941,
+                0.05047941691023691,
+                0.016032866100172447,
+                0.01077914954581631,
+                0.0006832000400995637,
+                0.0128995775878644,
+                1.455208412406807e-07,
+                3.8911486083292094e-05,
+                0.002477105123068263,
+                0.020800225435468948,
+                0.02748277452760279,
+                0.05522615002355505,
+                0.07533705302928363,
+                0.06852404067474042,
+                0.3442261226418515,
+                0.40133649347787403,
+                0.004550836894798855,
+                2.8668567336797415e-07,
+                0.0010813130808344797,
+                0.010761368252726321,
+                0.19149429244272526,
+                0.06491871675801976,
+                0.07198754395354019,
+                0.06808751493805124,
+                0.05321539395912292,
+                0.24697888154101308,
+                0.2844890467518642,
+                0.006985682806064913,
+                2.4551603749640013e-07,
+                0.0036131584527385463,
+                0.030882666387795542,
+                0.6060859294278549,
+                0.1558453016329909,
+                0.11269858839358941,
+                0.05047941691023691,
+                0.016032866100172447,
+                0.01077914954581631,
+                0.0006832000400995637,
+                0.0128995775878644,
+                1.455208412406807e-07,
+                0.0036131584527385463,
+                0.030882666387795542,
+                0.6060859294278549,
+                0.1558453016329909,
+                0.11269858839358941,
+                0.05047941691023691,
+                0.016032866100172447,
+                0.01077914954581631,
+                0.0006832000400995637,
+                0.0128995775878644,
+                1.455208412406807e-07,
+                0.0041734335372339984,
+                0.03284982436239018,
+                0.677850486231749,
+                0.15412880350118285,
+                0.09283621807493517,
+                0.029914273902650217,
+                0.0059529236712336925,
+                0.0011720858298013392,
+                8.962767123635888e-06,
+                0.0011129111047227026,
+                7.701697712596505e-08,
+                0.0006035209509939123,
+                0.020315656402820736,
+                0.22058725666858642,
+                0.16506583863726595,
+                0.21939356062922524,
+                0.16094948302090706,
+                0.07017943372218317,
+                0.06238554797669877,
+                0.004305009822431309,
+                0.07621417866488195,
+                5.135040055103009e-07,
+                0.011669437493724007,
+                0.02300787069030404,
+                0.8142991403980779,
+                0.07846387990802242,
+                0.04075264440659524,
+                0.01600879532751547,
+                0.005420107154724954,
+                0.005209344047210578,
+                0.0006408103360859449,
+                0.004527939275819594,
+                3.096191968464028e-08,
+                0.011669437493724007,
+                0.02300787069030404,
+                0.8142991403980779,
+                0.07846387990802242,
+                0.04075264440659524,
+                0.01600879532751547,
+                0.005420107154724954,
+                0.005209344047210578,
+                0.0006408103360859449,
+                0.004527939275819594,
+                3.096191968464028e-08,
+                0.011836264645767978,
+                0.023191866098300075,
+                0.8241633127646033,
+                0.07856246850905219,
+                0.03995197930508396,
+                0.01484584995517736,
+                0.004439591222144175,
+                0.0021909735126721115,
+                3.304332365764409e-05,
+                0.0007846235121970999,
+                2.7151344356546757e-08,
+                0.0009403724982714564,
+                0.011174672874074683,
+                0.17990992287488022,
+                0.07212340418029746,
+                0.09224538889365033,
+                0.09080067622401304,
+                0.0684795015089594,
+                0.19932818650567638,
+                0.03972780366146367,
+                0.24526979474930993,
+                2.760294033901831e-07,
+                0.011836264645767978,
+                0.023191866098300075,
+                0.8241633127646033,
+                0.07856246850905219,
+                0.03995197930508396,
+                0.01484584995517736,
+                0.004439591222144175,
+                0.0021909735126721115,
+                3.304332365764409e-05,
+                0.0007846235121970999,
+                2.7151344356546757e-08,
+                0.013907717190085923,
+                0.02133491900154942,
+                0.8889909068354965,
+                0.05701778673157897,
+                0.01587519921700944,
+                0.00255493806206872,
+                0.0002939301064893023,
+                2.009869296243124e-05,
+                1.537401735080088e-08,
+                4.488710204745097e-06,
+                7.853693815294658e-11,
+                0.003357396113270613,
+                0.03079272564852861,
+                0.5588110985746314,
+                0.16674917683507332,
+                0.13850306789446618,
+                0.06515501605505611,
+                0.02140861309158077,
+                0.011076799244230131,
+                0.00016823334107541054,
+                0.0039778716137828535,
+                1.5883045589323415e-09,
+                0.013907717190085923,
+                0.02133491900154942,
+                0.8889909068354965,
+                0.05701778673157897,
+                0.01587519921700944,
+                0.00255493806206872,
+                0.0002939301064893023,
+                2.009869296243124e-05,
+                1.537401735080088e-08,
+                4.488710204745097e-06,
+                7.853693815294658e-11,
+                0.013907717190085923,
+                0.02133491900154942,
+                0.8889909068354965,
+                0.05701778673157897,
+                0.01587519921700944,
+                0.00255493806206872,
+                0.0002939301064893023,
+                2.009869296243124e-05,
+                1.537401735080088e-08,
+                4.488710204745097e-06,
+                7.853693815294658e-11,
+            ],
+        )],
+        expected: &[
+            ("feed_mercury_flow", 5.205938270501081e-05),
+            ("product_mercury_flow", 2.854863594970239e-05),
+            ("retained_mercury_flow", 2.3510746755308425e-05),
+            ("free_mercury_accumulation", 2.3510746755301997e-05),
+            ("maximum_saturation_ratio", 72.41033836839952),
+            ("mercury_molar_mass", 0.2006),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[
+            (
+                "units",
+                &[
+                    &[
+                        RecordField {
+                            name: "name",
+                            value: FieldValue::Name("feed"),
+                        },
+                        RecordField {
+                            name: "unit_class",
+                            value: FieldValue::Name("Stream"),
+                        },
+                        RecordField {
+                            name: "is_stream",
+                            value: FieldValue::Flag(true),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(0.0),
+                        },
+                        RecordField {
+                            name: "is_separator",
+                            value: FieldValue::Flag(false),
+                        },
+                        RecordField {
+                            name: "free_mercury_state",
+                            value: FieldValue::Name("none"),
+                        },
+                        RecordField {
+                            name: "free_mercury_accumulation",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "name",
+                            value: FieldValue::Name("HP separator"),
+                        },
+                        RecordField {
+                            name: "unit_class",
+                            value: FieldValue::Name("ThreePhaseSeparator"),
+                        },
+                        RecordField {
+                            name: "is_stream",
+                            value: FieldValue::Flag(false),
+                        },
+                        RecordField {
+                            name: "is_separator",
+                            value: FieldValue::Flag(true),
+                        },
+                        RecordField {
+                            name: "free_mercury_state",
+                            value: FieldValue::Name("none"),
+                        },
+                        RecordField {
+                            name: "free_mercury_accumulation",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "name",
+                            value: FieldValue::Name("LP valve"),
+                        },
+                        RecordField {
+                            name: "unit_class",
+                            value: FieldValue::Name("ThrottlingValve"),
+                        },
+                        RecordField {
+                            name: "is_stream",
+                            value: FieldValue::Flag(false),
+                        },
+                        RecordField {
+                            name: "is_separator",
+                            value: FieldValue::Flag(false),
+                        },
+                        RecordField {
+                            name: "free_mercury_state",
+                            value: FieldValue::Name("none"),
+                        },
+                        RecordField {
+                            name: "free_mercury_accumulation",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "name",
+                            value: FieldValue::Name("LP separator"),
+                        },
+                        RecordField {
+                            name: "unit_class",
+                            value: FieldValue::Name("ThreePhaseSeparator"),
+                        },
+                        RecordField {
+                            name: "is_stream",
+                            value: FieldValue::Flag(false),
+                        },
+                        RecordField {
+                            name: "is_separator",
+                            value: FieldValue::Flag(true),
+                        },
+                        RecordField {
+                            name: "free_mercury_state",
+                            value: FieldValue::Name("none"),
+                        },
+                        RecordField {
+                            name: "free_mercury_accumulation",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "name",
+                            value: FieldValue::Name("recompressor"),
+                        },
+                        RecordField {
+                            name: "unit_class",
+                            value: FieldValue::Name("Compressor"),
+                        },
+                        RecordField {
+                            name: "is_stream",
+                            value: FieldValue::Flag(false),
+                        },
+                        RecordField {
+                            name: "is_separator",
+                            value: FieldValue::Flag(false),
+                        },
+                        RecordField {
+                            name: "free_mercury_state",
+                            value: FieldValue::Name("none"),
+                        },
+                        RecordField {
+                            name: "free_mercury_accumulation",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "name",
+                            value: FieldValue::Name("recompression cooler"),
+                        },
+                        RecordField {
+                            name: "unit_class",
+                            value: FieldValue::Name("Cooler"),
+                        },
+                        RecordField {
+                            name: "is_stream",
+                            value: FieldValue::Flag(false),
+                        },
+                        RecordField {
+                            name: "is_separator",
+                            value: FieldValue::Flag(false),
+                        },
+                        RecordField {
+                            name: "free_mercury_state",
+                            value: FieldValue::Name("none"),
+                        },
+                        RecordField {
+                            name: "free_mercury_accumulation",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "name",
+                            value: FieldValue::Name("recompression scrubber"),
+                        },
+                        RecordField {
+                            name: "unit_class",
+                            value: FieldValue::Name("Separator"),
+                        },
+                        RecordField {
+                            name: "is_stream",
+                            value: FieldValue::Flag(false),
+                        },
+                        RecordField {
+                            name: "is_separator",
+                            value: FieldValue::Flag(true),
+                        },
+                        RecordField {
+                            name: "free_mercury_state",
+                            value: FieldValue::Name("none"),
+                        },
+                        RecordField {
+                            name: "free_mercury_accumulation",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "name",
+                            value: FieldValue::Name("gas mixer"),
+                        },
+                        RecordField {
+                            name: "unit_class",
+                            value: FieldValue::Name("Mixer"),
+                        },
+                        RecordField {
+                            name: "is_stream",
+                            value: FieldValue::Flag(false),
+                        },
+                        RecordField {
+                            name: "is_separator",
+                            value: FieldValue::Flag(false),
+                        },
+                        RecordField {
+                            name: "free_mercury_state",
+                            value: FieldValue::Name("none"),
+                        },
+                        RecordField {
+                            name: "free_mercury_accumulation",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "name",
+                            value: FieldValue::Name("gas cooler"),
+                        },
+                        RecordField {
+                            name: "unit_class",
+                            value: FieldValue::Name("Cooler"),
+                        },
+                        RecordField {
+                            name: "is_stream",
+                            value: FieldValue::Flag(false),
+                        },
+                        RecordField {
+                            name: "is_separator",
+                            value: FieldValue::Flag(false),
+                        },
+                        RecordField {
+                            name: "free_mercury_state",
+                            value: FieldValue::Name("none"),
+                        },
+                        RecordField {
+                            name: "free_mercury_accumulation",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "name",
+                            value: FieldValue::Name("gas scrubber"),
+                        },
+                        RecordField {
+                            name: "unit_class",
+                            value: FieldValue::Name("Separator"),
+                        },
+                        RecordField {
+                            name: "is_stream",
+                            value: FieldValue::Flag(false),
+                        },
+                        RecordField {
+                            name: "is_separator",
+                            value: FieldValue::Flag(true),
+                        },
+                        RecordField {
+                            name: "free_mercury_state",
+                            value: FieldValue::Name("none"),
+                        },
+                        RecordField {
+                            name: "free_mercury_accumulation",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "name",
+                            value: FieldValue::Name("chiller"),
+                        },
+                        RecordField {
+                            name: "unit_class",
+                            value: FieldValue::Name("Cooler"),
+                        },
+                        RecordField {
+                            name: "is_stream",
+                            value: FieldValue::Flag(false),
+                        },
+                        RecordField {
+                            name: "is_separator",
+                            value: FieldValue::Flag(false),
+                        },
+                        RecordField {
+                            name: "free_mercury_state",
+                            value: FieldValue::Name("none"),
+                        },
+                        RecordField {
+                            name: "free_mercury_accumulation",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "name",
+                            value: FieldValue::Name("cold separator"),
+                        },
+                        RecordField {
+                            name: "unit_class",
+                            value: FieldValue::Name("Separator"),
+                        },
+                        RecordField {
+                            name: "is_stream",
+                            value: FieldValue::Flag(false),
+                        },
+                        RecordField {
+                            name: "is_separator",
+                            value: FieldValue::Flag(true),
+                        },
+                        RecordField {
+                            name: "free_mercury_state",
+                            value: FieldValue::Name("solid"),
+                        },
+                        RecordField {
+                            name: "free_mercury_accumulation",
+                            value: FieldValue::Number(2.3510746755301997e-05),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "name",
+                            value: FieldValue::Name("export compressor"),
+                        },
+                        RecordField {
+                            name: "unit_class",
+                            value: FieldValue::Name("Compressor"),
+                        },
+                        RecordField {
+                            name: "is_stream",
+                            value: FieldValue::Flag(false),
+                        },
+                        RecordField {
+                            name: "is_separator",
+                            value: FieldValue::Flag(false),
+                        },
+                        RecordField {
+                            name: "free_mercury_state",
+                            value: FieldValue::Name("none"),
+                        },
+                        RecordField {
+                            name: "free_mercury_accumulation",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "name",
+                            value: FieldValue::Name("export cooler"),
+                        },
+                        RecordField {
+                            name: "unit_class",
+                            value: FieldValue::Name("Cooler"),
+                        },
+                        RecordField {
+                            name: "is_stream",
+                            value: FieldValue::Flag(false),
+                        },
+                        RecordField {
+                            name: "is_separator",
+                            value: FieldValue::Flag(false),
+                        },
+                        RecordField {
+                            name: "free_mercury_state",
+                            value: FieldValue::Name("none"),
+                        },
+                        RecordField {
+                            name: "free_mercury_accumulation",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                ],
+            ),
+            (
+                "edges",
+                &[
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("HP separator"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(1.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(0.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("inlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("HP separator"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(1.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(1.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("outlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("HP separator"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(1.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(2.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("outlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(1.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("HP separator"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(1.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(3.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("outlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(2.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("LP valve"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(2.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(2.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("inlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("LP valve"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(2.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(4.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("outlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("LP separator"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(3.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(4.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("inlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("LP separator"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(3.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(5.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("outlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("LP separator"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(3.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(6.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("outlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(1.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("LP separator"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(3.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(7.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("outlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(2.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("recompressor"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(4.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(5.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("inlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("recompressor"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(4.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(8.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("outlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("recompression cooler"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(5.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(8.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("inlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("recompression cooler"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(5.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(9.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("outlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("recompression scrubber"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(6.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(9.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("inlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("recompression scrubber"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(6.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(10.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("outlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("recompression scrubber"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(6.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(11.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("outlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(1.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("gas mixer"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(7.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(1.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("inlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("gas mixer"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(7.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(10.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("inlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(1.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("gas mixer"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(7.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(12.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("outlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("gas cooler"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(8.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(12.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("inlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("gas cooler"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(8.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(13.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("outlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("gas scrubber"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(9.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(13.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("inlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("gas scrubber"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(9.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(14.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("outlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("gas scrubber"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(9.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(15.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("outlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(1.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("chiller"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(10.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(14.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("inlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("chiller"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(10.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(16.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("outlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("cold separator"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(11.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(16.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("inlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("cold separator"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(11.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(17.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("outlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("cold separator"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(11.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(18.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("outlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(1.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("export compressor"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(12.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(17.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("inlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("export compressor"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(12.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(19.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("outlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("export cooler"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(13.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(19.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("inlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("export cooler"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(13.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(20.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("outlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                ],
+            ),
+        ],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "liquid_on",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-05,
+        numbers: &[],
+        flags: &[],
+        lists: &[
+            (
+                "components",
+                &[
+                    "nitrogen",
+                    "CO2",
+                    "methane",
+                    "ethane",
+                    "propane",
+                    "n-butane",
+                    "n-pentane",
+                    "n-heptane",
+                    "nC10",
+                    "water",
+                    "mercury",
+                ],
+            ),
+            (
+                "stream_labels",
+                &[
+                    "feed",
+                    "gasOutStream",
+                    "liquidOutStream",
+                    "waterOutStream",
+                    "LP valve out stream",
+                    "gasOutStream",
+                    "liquidOutStream",
+                    "waterOutStream",
+                    "recompressor out stream",
+                    "outStream",
+                    "gasOutStream",
+                    "liquidOutStream",
+                    "gas mixer mixed stream",
+                    "outStream",
+                    "gasOutStream",
+                    "liquidOutStream",
+                    "outStream",
+                    "gasOutStream",
+                    "liquidOutStream",
+                    "export compressor out stream",
+                    "outStream",
+                ],
+            ),
+        ],
+        strings: &[("eos", "umr_pru_mc")],
+        vectors: &[
+            (
+                "stream_n",
+                &[
+                    1041.1676833455347,
+                    865.173082355062,
+                    107.78630319396169,
+                    68.20701383135503,
+                    107.78630319396169,
+                    31.435030088055495,
+                    76.35082330587589,
+                    1.0778585339393136e-28,
+                    31.435030088055495,
+                    31.435030088055495,
+                    26.501238614838474,
+                    4.933715428113504,
+                    891.6743209699005,
+                    891.6743209699005,
+                    878.0210708817814,
+                    13.652426810471711,
+                    878.0210708817814,
+                    826.5498025744422,
+                    51.471198534058736,
+                    826.5498025744422,
+                    826.5498025744422,
+                ],
+            ),
+            (
+                "stream_p",
+                &[
+                    6000000.0, 6000000.0, 6000000.0, 6000000.0, 800000.0, 800000.0, 800000.0,
+                    800000.0, 6000000.0, 6000000.0, 6000000.0, 6000000.0, 6000000.0, 6000000.0,
+                    6000000.0, 6000000.0, 6000000.0, 6000000.0, 6000000.0, 15000000.0, 15000000.0,
+                ],
+            ),
+            (
+                "stream_t",
+                &[
+                    333.15,
+                    333.15,
+                    333.15,
+                    333.15,
+                    323.9922524588487,
+                    323.9922524588487,
+                    323.9922524588487,
+                    323.9922524588487,
+                    446.25483087166526,
+                    303.15,
+                    303.15,
+                    303.15,
+                    332.09391004453505,
+                    298.15,
+                    298.15,
+                    298.15,
+                    253.14999999999998,
+                    253.14999999999998,
+                    253.14999999999998,
+                    316.1388232107476,
+                    303.15,
+                ],
+            ),
+            (
+                "stream_mass_flow",
+                &[
+                    27.777777777777764,
+                    17.725238273879306,
+                    8.822683966570846,
+                    1.2295979739161476,
+                    8.822683966570846,
+                    0.8280251553892245,
+                    7.994568581295545,
+                    8.822536098652402e-30,
+                    0.8280251553892245,
+                    0.8280251553892245,
+                    0.6220596104869379,
+                    0.20595029025451392,
+                    18.347297884366245,
+                    18.347297884366245,
+                    17.66581695864989,
+                    0.6813157762200649,
+                    17.66581695864989,
+                    15.78377510065663,
+                    1.8820278614731532,
+                    15.78377510065663,
+                    15.78377510065663,
+                ],
+            ),
+        ],
+        matrices: &[(
+            "stream_z",
+            &[
+                0.00999997000009,
+                0.01999994000018,
+                0.6999979000062999,
+                0.06999979000063,
+                0.03999988000036,
+                0.01999994000018,
+                0.00999997000009,
+                0.029999910000269997,
+                0.029999910000269997,
+                0.06999979000063,
+                2.9999910000269996e-06,
+                0.011899037256881947,
+                0.02270637695302814,
+                0.8184778999448099,
+                0.07614609362097506,
+                0.03915722215485314,
+                0.015582839115507776,
+                0.005403781810159762,
+                0.005333006496506037,
+                0.0006601642077922761,
+                0.004632534330836188,
+                1.0441086500551293e-06,
+                0.001081304073644331,
+                0.010761274533947771,
+                0.19149269247377432,
+                0.06491817072526791,
+                0.07198693902373864,
+                0.06808694611149543,
+                0.05321495256590983,
+                0.24697685737901606,
+                0.2844867284496646,
+                0.006985458294683949,
+                8.676368856972877e-06,
+                5.411308561037143e-06,
+                0.00027016370847397547,
+                0.0007309358431014357,
+                6.860041835065276e-05,
+                0.00014077394303373166,
+                3.8090371630379955e-05,
+                8.738422818101852e-06,
+                3.5288951832222024e-06,
+                1.1326840844372263e-07,
+                0.9987336291577155,
+                1.4662723589838374e-08,
+                0.001081304073644331,
+                0.010761274533947771,
+                0.19149269247377432,
+                0.06491817072526791,
+                0.07198693902373864,
+                0.06808694611149543,
+                0.05321495256590983,
+                0.24697685737901606,
+                0.2844867284496646,
+                0.006985458294683949,
+                8.676368856972877e-06,
+                0.0036131306516918238,
+                0.030882491240888266,
+                0.6060816796517595,
+                0.1558449559674145,
+                0.11269923404179934,
+                0.05048022282937314,
+                0.01603326230345213,
+                0.010779556103829796,
+                0.0006832368759077629,
+                0.012899561484824166,
+                2.668849059556374e-06,
+                3.891114529025799e-05,
+                0.002477065081020098,
+                0.020799953503734064,
+                0.027482333023149636,
+                0.055225366800840475,
+                0.07533635715476064,
+                0.06852364784388783,
+                0.344225060358505,
+                0.40133549146973196,
+                0.004550555020336904,
+                5.258598742950638e-06,
+                0.0010813134554105903,
+                0.010761367902468975,
+                0.1914943539302738,
+                0.06491873397765782,
+                0.07198756360719494,
+                0.0680875368572711,
+                0.0532154142771515,
+                0.2469790002352244,
+                0.2844891967544229,
+                0.006985518902924065,
+                9.999999999045353e-11,
+                0.0036131306516918238,
+                0.030882491240888266,
+                0.6060816796517595,
+                0.1558449559674145,
+                0.11269923404179934,
+                0.05048022282937314,
+                0.01603326230345213,
+                0.010779556103829796,
+                0.0006832368759077629,
+                0.012899561484824166,
+                2.668849059556374e-06,
+                0.0036131306516918238,
+                0.030882491240888266,
+                0.6060816796517595,
+                0.1558449559674145,
+                0.11269923404179934,
+                0.05048022282937314,
+                0.01603326230345213,
+                0.010779556103829796,
+                0.0006832368759077629,
+                0.012899561484824166,
+                2.668849059556374e-06,
+                0.0041734373028134274,
+                0.03284979552039024,
+                0.6778505018996372,
+                0.1541287012359667,
+                0.09283625087615838,
+                0.029914301913672066,
+                0.005952926880931023,
+                0.0011720893364257636,
+                8.96291030630736e-06,
+                0.0011128999522610251,
+                1.3217143764922608e-07,
+                0.0006035234470791643,
+                0.020315677561331975,
+                0.22058790286943067,
+                0.16506614597535588,
+                0.2193941244078864,
+                0.16094995385376998,
+                0.07017959431090155,
+                0.06238581364529854,
+                0.00430508079280096,
+                0.07621130194625414,
+                8.811898908259234e-07,
+                0.011669426553724258,
+                0.023007847063248932,
+                0.8142983467786661,
+                0.07846379599684282,
+                0.040752603691924565,
+                0.01600878108375994,
+                0.005420102819089168,
+                0.005209340875636838,
+                0.0006408100102280842,
+                0.004527928121696789,
+                1.0170051829042173e-06,
+                0.011669426553724258,
+                0.023007847063248932,
+                0.8142983467786661,
+                0.07846379599684282,
+                0.040752603691924565,
+                0.01600878108375994,
+                0.005420102819089168,
+                0.005209340875636838,
+                0.0006408100102280842,
+                0.004527928121696789,
+                1.0170051829042173e-06,
+                0.011836264504878362,
+                0.02319186387802308,
+                0.8241632729725885,
+                0.07856245760541627,
+                0.039951977081978764,
+                0.014845851230337517,
+                0.004439592332584461,
+                0.0021909752066602423,
+                3.304336881589119e-05,
+                0.0007846196407073125,
+                8.217800952636303e-08,
+                0.0009403721964728515,
+                0.01117466156702024,
+                0.17990983933148372,
+                0.07212335741203947,
+                0.09224532318477291,
+                0.09080061912900358,
+                0.06847946520001894,
+                0.19932815817537192,
+                0.039727812805503374,
+                0.24526955556188526,
+                8.354364275789764e-07,
+                0.011836264504878362,
+                0.02319186387802308,
+                0.8241632729725885,
+                0.07856245760541627,
+                0.039951977081978764,
+                0.014845851230337517,
+                0.004439592332584461,
+                0.0021909752066602423,
+                3.304336881589119e-05,
+                0.0007846196407073125,
+                8.217800952636303e-08,
+                0.012448634410180947,
+                0.023146176627098614,
+                0.8519321593207588,
+                0.07372151808549675,
+                0.030325994047136925,
+                0.007222397092400904,
+                0.0010766187826330676,
+                8.748681820805786e-05,
+                6.964529468394315e-08,
+                3.894385566171299e-05,
+                1.31512969893041e-09,
+                0.002002543649507191,
+                0.023925563645655692,
+                0.3782379656567466,
+                0.15630075008711575,
+                0.19453079768877707,
+                0.13726704459579658,
+                0.058443880414213674,
+                0.03596982851845312,
+                0.0005625516714854948,
+                0.012759048937347826,
+                2.513490102433588e-08,
+                0.012448634410180947,
+                0.023146176627098614,
+                0.8519321593207588,
+                0.07372151808549675,
+                0.030325994047136925,
+                0.007222397092400904,
+                0.0010766187826330676,
+                8.748681820805786e-05,
+                6.964529468394315e-08,
+                3.894385566171299e-05,
+                1.31512969893041e-09,
+                0.012448634410180947,
+                0.023146176627098614,
+                0.8519321593207588,
+                0.07372151808549675,
+                0.030325994047136925,
+                0.007222397092400904,
+                0.0010766187826330676,
+                8.748681820805786e-05,
+                6.964529468394315e-08,
+                3.894385566171299e-05,
+                1.31512969893041e-09,
+            ],
+        )],
+        expected: &[
+            ("feed_mercury_flow", 0.0031234936795555652),
+            ("product_mercury_flow", 0.00042063246256578027),
+            ("retained_mercury_flow", 0.002702861216989785),
+            ("free_mercury_accumulation", 0.002702861216989785),
+            ("maximum_saturation_ratio", 30.30735105908158),
+            ("mercury_molar_mass", 0.2006),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[
+            (
+                "units",
+                &[
+                    &[
+                        RecordField {
+                            name: "name",
+                            value: FieldValue::Name("feed"),
+                        },
+                        RecordField {
+                            name: "unit_class",
+                            value: FieldValue::Name("Stream"),
+                        },
+                        RecordField {
+                            name: "is_stream",
+                            value: FieldValue::Flag(true),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(0.0),
+                        },
+                        RecordField {
+                            name: "is_separator",
+                            value: FieldValue::Flag(false),
+                        },
+                        RecordField {
+                            name: "free_mercury_state",
+                            value: FieldValue::Name("none"),
+                        },
+                        RecordField {
+                            name: "free_mercury_accumulation",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "name",
+                            value: FieldValue::Name("HP separator"),
+                        },
+                        RecordField {
+                            name: "unit_class",
+                            value: FieldValue::Name("ThreePhaseSeparator"),
+                        },
+                        RecordField {
+                            name: "is_stream",
+                            value: FieldValue::Flag(false),
+                        },
+                        RecordField {
+                            name: "is_separator",
+                            value: FieldValue::Flag(true),
+                        },
+                        RecordField {
+                            name: "free_mercury_state",
+                            value: FieldValue::Name("liquid"),
+                        },
+                        RecordField {
+                            name: "free_mercury_accumulation",
+                            value: FieldValue::Number(0.0012839651556427636),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "name",
+                            value: FieldValue::Name("LP valve"),
+                        },
+                        RecordField {
+                            name: "unit_class",
+                            value: FieldValue::Name("ThrottlingValve"),
+                        },
+                        RecordField {
+                            name: "is_stream",
+                            value: FieldValue::Flag(false),
+                        },
+                        RecordField {
+                            name: "is_separator",
+                            value: FieldValue::Flag(false),
+                        },
+                        RecordField {
+                            name: "free_mercury_state",
+                            value: FieldValue::Name("none"),
+                        },
+                        RecordField {
+                            name: "free_mercury_accumulation",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "name",
+                            value: FieldValue::Name("LP separator"),
+                        },
+                        RecordField {
+                            name: "unit_class",
+                            value: FieldValue::Name("ThreePhaseSeparator"),
+                        },
+                        RecordField {
+                            name: "is_stream",
+                            value: FieldValue::Flag(false),
+                        },
+                        RecordField {
+                            name: "is_separator",
+                            value: FieldValue::Flag(true),
+                        },
+                        RecordField {
+                            name: "free_mercury_state",
+                            value: FieldValue::Name("liquid"),
+                        },
+                        RecordField {
+                            name: "free_mercury_accumulation",
+                            value: FieldValue::Number(0.0004498000302931669),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "name",
+                            value: FieldValue::Name("recompressor"),
+                        },
+                        RecordField {
+                            name: "unit_class",
+                            value: FieldValue::Name("Compressor"),
+                        },
+                        RecordField {
+                            name: "is_stream",
+                            value: FieldValue::Flag(false),
+                        },
+                        RecordField {
+                            name: "is_separator",
+                            value: FieldValue::Flag(false),
+                        },
+                        RecordField {
+                            name: "free_mercury_state",
+                            value: FieldValue::Name("none"),
+                        },
+                        RecordField {
+                            name: "free_mercury_accumulation",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "name",
+                            value: FieldValue::Name("recompression cooler"),
+                        },
+                        RecordField {
+                            name: "unit_class",
+                            value: FieldValue::Name("Cooler"),
+                        },
+                        RecordField {
+                            name: "is_stream",
+                            value: FieldValue::Flag(false),
+                        },
+                        RecordField {
+                            name: "is_separator",
+                            value: FieldValue::Flag(false),
+                        },
+                        RecordField {
+                            name: "free_mercury_state",
+                            value: FieldValue::Name("none"),
+                        },
+                        RecordField {
+                            name: "free_mercury_accumulation",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "name",
+                            value: FieldValue::Name("recompression scrubber"),
+                        },
+                        RecordField {
+                            name: "unit_class",
+                            value: FieldValue::Name("Separator"),
+                        },
+                        RecordField {
+                            name: "is_stream",
+                            value: FieldValue::Flag(false),
+                        },
+                        RecordField {
+                            name: "is_separator",
+                            value: FieldValue::Flag(true),
+                        },
+                        RecordField {
+                            name: "free_mercury_state",
+                            value: FieldValue::Name("liquid"),
+                        },
+                        RecordField {
+                            name: "free_mercury_accumulation",
+                            value: FieldValue::Number(7.604510352095934e-05),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "name",
+                            value: FieldValue::Name("gas mixer"),
+                        },
+                        RecordField {
+                            name: "unit_class",
+                            value: FieldValue::Name("Mixer"),
+                        },
+                        RecordField {
+                            name: "is_stream",
+                            value: FieldValue::Flag(false),
+                        },
+                        RecordField {
+                            name: "is_separator",
+                            value: FieldValue::Flag(false),
+                        },
+                        RecordField {
+                            name: "free_mercury_state",
+                            value: FieldValue::Name("none"),
+                        },
+                        RecordField {
+                            name: "free_mercury_accumulation",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "name",
+                            value: FieldValue::Name("gas cooler"),
+                        },
+                        RecordField {
+                            name: "unit_class",
+                            value: FieldValue::Name("Cooler"),
+                        },
+                        RecordField {
+                            name: "is_stream",
+                            value: FieldValue::Flag(false),
+                        },
+                        RecordField {
+                            name: "is_separator",
+                            value: FieldValue::Flag(false),
+                        },
+                        RecordField {
+                            name: "free_mercury_state",
+                            value: FieldValue::Name("none"),
+                        },
+                        RecordField {
+                            name: "free_mercury_accumulation",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "name",
+                            value: FieldValue::Name("gas scrubber"),
+                        },
+                        RecordField {
+                            name: "unit_class",
+                            value: FieldValue::Name("Separator"),
+                        },
+                        RecordField {
+                            name: "is_stream",
+                            value: FieldValue::Flag(false),
+                        },
+                        RecordField {
+                            name: "is_separator",
+                            value: FieldValue::Flag(true),
+                        },
+                        RecordField {
+                            name: "free_mercury_state",
+                            value: FieldValue::Name("liquid"),
+                        },
+                        RecordField {
+                            name: "free_mercury_accumulation",
+                            value: FieldValue::Number(0.000823277647279393),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "name",
+                            value: FieldValue::Name("chiller"),
+                        },
+                        RecordField {
+                            name: "unit_class",
+                            value: FieldValue::Name("Cooler"),
+                        },
+                        RecordField {
+                            name: "is_stream",
+                            value: FieldValue::Flag(false),
+                        },
+                        RecordField {
+                            name: "is_separator",
+                            value: FieldValue::Flag(false),
+                        },
+                        RecordField {
+                            name: "free_mercury_state",
+                            value: FieldValue::Name("none"),
+                        },
+                        RecordField {
+                            name: "free_mercury_accumulation",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "name",
+                            value: FieldValue::Name("cold separator"),
+                        },
+                        RecordField {
+                            name: "unit_class",
+                            value: FieldValue::Name("Separator"),
+                        },
+                        RecordField {
+                            name: "is_stream",
+                            value: FieldValue::Flag(false),
+                        },
+                        RecordField {
+                            name: "is_separator",
+                            value: FieldValue::Flag(true),
+                        },
+                        RecordField {
+                            name: "free_mercury_state",
+                            value: FieldValue::Name("liquid"),
+                        },
+                        RecordField {
+                            name: "free_mercury_accumulation",
+                            value: FieldValue::Number(6.977328025350227e-05),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "name",
+                            value: FieldValue::Name("export compressor"),
+                        },
+                        RecordField {
+                            name: "unit_class",
+                            value: FieldValue::Name("Compressor"),
+                        },
+                        RecordField {
+                            name: "is_stream",
+                            value: FieldValue::Flag(false),
+                        },
+                        RecordField {
+                            name: "is_separator",
+                            value: FieldValue::Flag(false),
+                        },
+                        RecordField {
+                            name: "free_mercury_state",
+                            value: FieldValue::Name("none"),
+                        },
+                        RecordField {
+                            name: "free_mercury_accumulation",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "name",
+                            value: FieldValue::Name("export cooler"),
+                        },
+                        RecordField {
+                            name: "unit_class",
+                            value: FieldValue::Name("Cooler"),
+                        },
+                        RecordField {
+                            name: "is_stream",
+                            value: FieldValue::Flag(false),
+                        },
+                        RecordField {
+                            name: "is_separator",
+                            value: FieldValue::Flag(false),
+                        },
+                        RecordField {
+                            name: "free_mercury_state",
+                            value: FieldValue::Name("none"),
+                        },
+                        RecordField {
+                            name: "free_mercury_accumulation",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                ],
+            ),
+            (
+                "edges",
+                &[
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("HP separator"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(1.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(0.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("inlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("HP separator"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(1.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(1.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("outlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("HP separator"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(1.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(2.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("outlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(1.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("HP separator"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(1.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(3.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("outlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(2.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("LP valve"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(2.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(2.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("inlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("LP valve"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(2.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(4.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("outlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("LP separator"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(3.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(4.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("inlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("LP separator"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(3.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(5.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("outlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("LP separator"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(3.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(6.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("outlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(1.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("LP separator"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(3.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(7.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("outlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(2.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("recompressor"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(4.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(5.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("inlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("recompressor"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(4.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(8.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("outlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("recompression cooler"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(5.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(8.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("inlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("recompression cooler"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(5.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(9.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("outlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("recompression scrubber"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(6.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(9.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("inlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("recompression scrubber"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(6.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(10.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("outlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("recompression scrubber"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(6.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(11.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("outlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(1.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("gas mixer"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(7.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(1.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("inlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("gas mixer"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(7.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(10.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("inlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(1.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("gas mixer"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(7.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(12.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("outlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("gas cooler"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(8.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(12.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("inlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("gas cooler"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(8.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(13.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("outlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("gas scrubber"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(9.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(13.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("inlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("gas scrubber"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(9.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(14.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("outlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("gas scrubber"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(9.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(15.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("outlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(1.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("chiller"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(10.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(14.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("inlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("chiller"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(10.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(16.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("outlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("cold separator"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(11.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(16.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("inlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("cold separator"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(11.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(17.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("outlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("cold separator"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(11.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(18.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("outlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(1.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("export compressor"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(12.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(17.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("inlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("export compressor"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(12.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(19.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("outlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("export cooler"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(13.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(19.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("inlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("export cooler"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(13.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(20.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("outlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                ],
+            ),
+        ],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "bed_on",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-05,
+        numbers: &[],
+        flags: &[],
+        lists: &[
+            (
+                "components",
+                &[
+                    "nitrogen",
+                    "CO2",
+                    "methane",
+                    "ethane",
+                    "propane",
+                    "n-butane",
+                    "n-pentane",
+                    "n-heptane",
+                    "nC10",
+                    "water",
+                    "mercury",
+                ],
+            ),
+            (
+                "stream_labels",
+                &[
+                    "feed",
+                    "gasOutStream",
+                    "liquidOutStream",
+                    "waterOutStream",
+                    "LP valve out stream",
+                    "gasOutStream",
+                    "liquidOutStream",
+                    "waterOutStream",
+                    "recompressor out stream",
+                    "outStream",
+                    "gasOutStream",
+                    "liquidOutStream",
+                    "gas mixer mixed stream",
+                    "outStream",
+                    "gasOutStream",
+                    "liquidOutStream",
+                    "mercury removal bed out stream",
+                    "outStream",
+                    "gasOutStream",
+                    "liquidOutStream",
+                    "export compressor out stream",
+                    "outStream",
+                ],
+            ),
+        ],
+        strings: &[("eos", "umr_pru_mc")],
+        vectors: &[
+            (
+                "stream_n",
+                &[
+                    1041.1877061595987,
+                    865.1913878632066,
+                    107.78781647506915,
+                    68.20850182132293,
+                    107.78781647506915,
+                    31.435486365818814,
+                    76.35233010925033,
+                    1.077878164750692e-28,
+                    31.435486365818814,
+                    31.435486365818814,
+                    26.50188663353139,
+                    4.933599732287425,
+                    891.6932744967382,
+                    891.6932744967382,
+                    878.0405467102242,
+                    13.65272778651398,
+                    878.0405230878831,
+                    878.0405230878831,
+                    706.9052788967491,
+                    171.13524419113403,
+                    706.9052788967491,
+                    706.9052788967491,
+                ],
+            ),
+            (
+                "stream_p",
+                &[
+                    6000000.0,
+                    6000000.0,
+                    6000000.0,
+                    6000000.0,
+                    800000.0,
+                    800000.0,
+                    800000.0,
+                    800000.0,
+                    6000000.0,
+                    6000000.0,
+                    6000000.0,
+                    6000000.0,
+                    6000000.0,
+                    6000000.0,
+                    6000000.0,
+                    6000000.0,
+                    5971596.961223153,
+                    5971596.961223153,
+                    5971596.961223153,
+                    5971596.961223153,
+                    15000000.0,
+                    15000000.0,
+                ],
+            ),
+            (
+                "stream_t",
+                &[
+                    333.15,
+                    333.15,
+                    333.15,
+                    333.15,
+                    323.99127411426224,
+                    323.99127411426224,
+                    323.99127411426224,
+                    323.99127411426224,
+                    446.2540441958775,
+                    303.15,
+                    303.15,
+                    303.15,
+                    332.16237221790715,
+                    298.15,
+                    298.15,
+                    298.15,
+                    298.15,
+                    228.14999999999998,
+                    228.14999999999998,
+                    228.14999999999998,
+                    284.8585995681339,
+                    303.15,
+                ],
+            ),
+            (
+                "stream_mass_flow",
+                &[
+                    27.77777777777777,
+                    17.7254548831985,
+                    8.822698273474218,
+                    1.2296246211038135,
+                    8.822698273474218,
+                    0.8280192964797881,
+                    7.994678976994428,
+                    8.822698273474223e-30,
+                    0.8280192964797881,
+                    0.8280192964797881,
+                    0.6220745416498407,
+                    0.20594475482994112,
+                    18.347529424848343,
+                    18.347529424848343,
+                    17.666199915812125,
+                    0.6813295090359869,
+                    17.66619517717048,
+                    17.66619517717048,
+                    12.848119090565165,
+                    4.81807608660526,
+                    12.848119090565165,
+                    12.848119090565165,
+                ],
+            ),
+        ],
+        matrices: &[(
+            "stream_z",
+            &[
+                0.009999999500000026,
+                0.019999999000000053,
+                0.6999999650000017,
+                0.06999999650000019,
+                0.039999998000000106,
+                0.019999999000000053,
+                0.009999999500000026,
+                0.02999999850000008,
+                0.02999999850000008,
+                0.06999999650000019,
+                4.999999750000013e-08,
+                0.01189904940369694,
+                0.02270639942726446,
+                0.8184787321216446,
+                0.07614616933515923,
+                0.039157259866029574,
+                0.01558285325047588,
+                0.00540378632315512,
+                0.005333010280010609,
+                0.0006601646117724698,
+                0.004632545829595227,
+                2.9551196082518926e-08,
+                0.0010813130808344801,
+                0.010761368252726326,
+                0.19149429244272534,
+                0.06491871675801977,
+                0.07198754395354022,
+                0.06808751493805126,
+                0.05321539395912294,
+                0.24697888154101316,
+                0.2844890467518643,
+                0.006985682806064915,
+                2.4551603749640023e-07,
+                5.411308650607141e-06,
+                0.0002701637100343562,
+                0.0007309358533636764,
+                6.860041823597747e-05,
+                0.0001407739385305217,
+                3.809036850032173e-05,
+                8.738421517197027e-06,
+                3.528894249802675e-06,
+                1.1326836900379682e-07,
+                0.9987336434035747,
+                4.1497410513729864e-10,
+                0.0010813130808344801,
+                0.010761368252726326,
+                0.19149429244272534,
+                0.06491871675801977,
+                0.07198754395354022,
+                0.06808751493805126,
+                0.05321539395912294,
+                0.24697888154101316,
+                0.2844890467518643,
+                0.006985682806064915,
+                2.4551603749640023e-07,
+                0.0036131584527385463,
+                0.030882666387795542,
+                0.6060859294278549,
+                0.1558453016329909,
+                0.11269858839358941,
+                0.05047941691023691,
+                0.016032866100172447,
+                0.01077914954581631,
+                0.0006832000400995637,
+                0.0128995775878644,
+                1.455208412406807e-07,
+                3.8911486083292094e-05,
+                0.002477105123068263,
+                0.020800225435468948,
+                0.02748277452760279,
+                0.05522615002355505,
+                0.07533705302928363,
+                0.06852404067474042,
+                0.3442261226418515,
+                0.40133649347787403,
+                0.004550836894798855,
+                2.8668567336797415e-07,
+                0.0010813130808344797,
+                0.010761368252726321,
+                0.19149429244272526,
+                0.06491871675801976,
+                0.07198754395354019,
+                0.06808751493805124,
+                0.05321539395912292,
+                0.24697888154101308,
+                0.2844890467518642,
+                0.006985682806064913,
+                2.4551603749640013e-07,
+                0.0036131584527385463,
+                0.030882666387795542,
+                0.6060859294278549,
+                0.1558453016329909,
+                0.11269858839358941,
+                0.05047941691023691,
+                0.016032866100172447,
+                0.01077914954581631,
+                0.0006832000400995637,
+                0.0128995775878644,
+                1.455208412406807e-07,
+                0.0036131584527385463,
+                0.030882666387795542,
+                0.6060859294278549,
+                0.1558453016329909,
+                0.11269858839358941,
+                0.05047941691023691,
+                0.016032866100172447,
+                0.01077914954581631,
+                0.0006832000400995637,
+                0.0128995775878644,
+                1.455208412406807e-07,
+                0.0041734335372339984,
+                0.03284982436239018,
+                0.677850486231749,
+                0.15412880350118285,
+                0.09283621807493517,
+                0.029914273902650217,
+                0.0059529236712336925,
+                0.0011720858298013392,
+                8.962767123635888e-06,
+                0.0011129111047227026,
+                7.701697712596505e-08,
+                0.0006035209509939123,
+                0.020315656402820736,
+                0.22058725666858642,
+                0.16506583863726595,
+                0.21939356062922524,
+                0.16094948302090706,
+                0.07017943372218317,
+                0.06238554797669877,
+                0.004305009822431309,
+                0.07621417866488195,
+                5.135040055103009e-07,
+                0.011669437493724007,
+                0.02300787069030404,
+                0.8142991403980779,
+                0.07846387990802242,
+                0.04075264440659524,
+                0.01600879532751547,
+                0.005420107154724954,
+                0.005209344047210578,
+                0.0006408103360859449,
+                0.004527939275819594,
+                3.096191968464028e-08,
+                0.011669437493724007,
+                0.02300787069030404,
+                0.8142991403980779,
+                0.07846387990802242,
+                0.04075264440659524,
+                0.01600879532751547,
+                0.005420107154724954,
+                0.005209344047210578,
+                0.0006408103360859449,
+                0.004527939275819594,
+                3.096191968464028e-08,
+                0.011836264645767978,
+                0.023191866098300075,
+                0.8241633127646033,
+                0.07856246850905219,
+                0.03995197930508396,
+                0.01484584995517736,
+                0.004439591222144175,
+                0.0021909735126721115,
+                3.304332365764409e-05,
+                0.0007846235121970999,
+                2.7151344356546757e-08,
+                0.0009403724982714564,
+                0.011174672874074683,
+                0.17990992287488022,
+                0.07212340418029746,
+                0.09224538889365033,
+                0.09080067622401304,
+                0.0684795015089594,
+                0.19932818650567638,
+                0.03972780366146367,
+                0.24526979474930993,
+                2.760294033901831e-07,
+                0.011836264964204627,
+                0.02319186672224186,
+                0.8241633349374602,
+                0.07856247062265558,
+                0.03995198037993103,
+                0.01484585035458231,
+                0.004439591341584606,
+                0.0021909735716169124,
+                3.304332454662432e-05,
+                0.0007846235333061988,
+                2.478701823286155e-10,
+                0.011836264964204627,
+                0.02319186672224186,
+                0.8241633349374602,
+                0.07856247062265558,
+                0.03995198037993103,
+                0.01484585035458231,
+                0.004439591341584606,
+                0.0021909735716169124,
+                3.304332454662432e-05,
+                0.0007846235333061988,
+                2.478701823286155e-10,
+                0.013897880412115699,
+                0.02135043695666354,
+                0.8890381491698409,
+                0.057034142810254464,
+                0.015832163472318285,
+                0.002533591336326288,
+                0.00028958584979573283,
+                1.9556316681064558e-05,
+                1.4695074348616119e-08,
+                4.478929317802707e-06,
+                5.1611975170538954e-11,
+                0.003320387068499583,
+                0.030798227575363532,
+                0.5561861052027455,
+                0.16748914758119315,
+                0.13958327479039667,
+                0.06570387750314695,
+                0.02158194447557404,
+                0.011160407819113073,
+                0.00016947409097951014,
+                0.004007152834437579,
+                1.0585504330425005e-09,
+                0.013897880412115699,
+                0.02135043695666354,
+                0.8890381491698409,
+                0.057034142810254464,
+                0.015832163472318285,
+                0.002533591336326288,
+                0.00028958584979573283,
+                1.9556316681064558e-05,
+                1.4695074348616119e-08,
+                4.478929317802707e-06,
+                5.1611975170538954e-11,
+                0.013897880412115699,
+                0.02135043695666354,
+                0.8890381491698409,
+                0.057034142810254464,
+                0.015832163472318285,
+                0.002533591336326288,
+                0.00028958584979573283,
+                1.9556316681064558e-05,
+                1.4695074348616119e-08,
+                4.478929317802707e-06,
+                5.1611975170538954e-11,
+            ],
+        )],
+        expected: &[
+            ("feed_mercury_flow", 5.205938270501081e-05),
+            ("product_mercury_flow", 2.8437041526814213e-05),
+            ("retained_mercury_flow", 2.3622341178196604e-05),
+            ("free_mercury_accumulation", 0.0),
+            ("maximum_saturation_ratio", 0.6607892436663325),
+            ("mercury_molar_mass", 0.2006),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[
+            (
+                "units",
+                &[
+                    &[
+                        RecordField {
+                            name: "name",
+                            value: FieldValue::Name("feed"),
+                        },
+                        RecordField {
+                            name: "unit_class",
+                            value: FieldValue::Name("Stream"),
+                        },
+                        RecordField {
+                            name: "is_stream",
+                            value: FieldValue::Flag(true),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(0.0),
+                        },
+                        RecordField {
+                            name: "is_separator",
+                            value: FieldValue::Flag(false),
+                        },
+                        RecordField {
+                            name: "free_mercury_state",
+                            value: FieldValue::Name("none"),
+                        },
+                        RecordField {
+                            name: "free_mercury_accumulation",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "name",
+                            value: FieldValue::Name("HP separator"),
+                        },
+                        RecordField {
+                            name: "unit_class",
+                            value: FieldValue::Name("ThreePhaseSeparator"),
+                        },
+                        RecordField {
+                            name: "is_stream",
+                            value: FieldValue::Flag(false),
+                        },
+                        RecordField {
+                            name: "is_separator",
+                            value: FieldValue::Flag(true),
+                        },
+                        RecordField {
+                            name: "free_mercury_state",
+                            value: FieldValue::Name("none"),
+                        },
+                        RecordField {
+                            name: "free_mercury_accumulation",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "name",
+                            value: FieldValue::Name("LP valve"),
+                        },
+                        RecordField {
+                            name: "unit_class",
+                            value: FieldValue::Name("ThrottlingValve"),
+                        },
+                        RecordField {
+                            name: "is_stream",
+                            value: FieldValue::Flag(false),
+                        },
+                        RecordField {
+                            name: "is_separator",
+                            value: FieldValue::Flag(false),
+                        },
+                        RecordField {
+                            name: "free_mercury_state",
+                            value: FieldValue::Name("none"),
+                        },
+                        RecordField {
+                            name: "free_mercury_accumulation",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "name",
+                            value: FieldValue::Name("LP separator"),
+                        },
+                        RecordField {
+                            name: "unit_class",
+                            value: FieldValue::Name("ThreePhaseSeparator"),
+                        },
+                        RecordField {
+                            name: "is_stream",
+                            value: FieldValue::Flag(false),
+                        },
+                        RecordField {
+                            name: "is_separator",
+                            value: FieldValue::Flag(true),
+                        },
+                        RecordField {
+                            name: "free_mercury_state",
+                            value: FieldValue::Name("none"),
+                        },
+                        RecordField {
+                            name: "free_mercury_accumulation",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "name",
+                            value: FieldValue::Name("recompressor"),
+                        },
+                        RecordField {
+                            name: "unit_class",
+                            value: FieldValue::Name("Compressor"),
+                        },
+                        RecordField {
+                            name: "is_stream",
+                            value: FieldValue::Flag(false),
+                        },
+                        RecordField {
+                            name: "is_separator",
+                            value: FieldValue::Flag(false),
+                        },
+                        RecordField {
+                            name: "free_mercury_state",
+                            value: FieldValue::Name("none"),
+                        },
+                        RecordField {
+                            name: "free_mercury_accumulation",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "name",
+                            value: FieldValue::Name("recompression cooler"),
+                        },
+                        RecordField {
+                            name: "unit_class",
+                            value: FieldValue::Name("Cooler"),
+                        },
+                        RecordField {
+                            name: "is_stream",
+                            value: FieldValue::Flag(false),
+                        },
+                        RecordField {
+                            name: "is_separator",
+                            value: FieldValue::Flag(false),
+                        },
+                        RecordField {
+                            name: "free_mercury_state",
+                            value: FieldValue::Name("none"),
+                        },
+                        RecordField {
+                            name: "free_mercury_accumulation",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "name",
+                            value: FieldValue::Name("recompression scrubber"),
+                        },
+                        RecordField {
+                            name: "unit_class",
+                            value: FieldValue::Name("Separator"),
+                        },
+                        RecordField {
+                            name: "is_stream",
+                            value: FieldValue::Flag(false),
+                        },
+                        RecordField {
+                            name: "is_separator",
+                            value: FieldValue::Flag(true),
+                        },
+                        RecordField {
+                            name: "free_mercury_state",
+                            value: FieldValue::Name("none"),
+                        },
+                        RecordField {
+                            name: "free_mercury_accumulation",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "name",
+                            value: FieldValue::Name("gas mixer"),
+                        },
+                        RecordField {
+                            name: "unit_class",
+                            value: FieldValue::Name("Mixer"),
+                        },
+                        RecordField {
+                            name: "is_stream",
+                            value: FieldValue::Flag(false),
+                        },
+                        RecordField {
+                            name: "is_separator",
+                            value: FieldValue::Flag(false),
+                        },
+                        RecordField {
+                            name: "free_mercury_state",
+                            value: FieldValue::Name("none"),
+                        },
+                        RecordField {
+                            name: "free_mercury_accumulation",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "name",
+                            value: FieldValue::Name("gas cooler"),
+                        },
+                        RecordField {
+                            name: "unit_class",
+                            value: FieldValue::Name("Cooler"),
+                        },
+                        RecordField {
+                            name: "is_stream",
+                            value: FieldValue::Flag(false),
+                        },
+                        RecordField {
+                            name: "is_separator",
+                            value: FieldValue::Flag(false),
+                        },
+                        RecordField {
+                            name: "free_mercury_state",
+                            value: FieldValue::Name("none"),
+                        },
+                        RecordField {
+                            name: "free_mercury_accumulation",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "name",
+                            value: FieldValue::Name("gas scrubber"),
+                        },
+                        RecordField {
+                            name: "unit_class",
+                            value: FieldValue::Name("Separator"),
+                        },
+                        RecordField {
+                            name: "is_stream",
+                            value: FieldValue::Flag(false),
+                        },
+                        RecordField {
+                            name: "is_separator",
+                            value: FieldValue::Flag(true),
+                        },
+                        RecordField {
+                            name: "free_mercury_state",
+                            value: FieldValue::Name("none"),
+                        },
+                        RecordField {
+                            name: "free_mercury_accumulation",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "name",
+                            value: FieldValue::Name("mercury removal bed"),
+                        },
+                        RecordField {
+                            name: "unit_class",
+                            value: FieldValue::Name("MercuryRemovalBed"),
+                        },
+                        RecordField {
+                            name: "is_stream",
+                            value: FieldValue::Flag(false),
+                        },
+                        RecordField {
+                            name: "is_separator",
+                            value: FieldValue::Flag(false),
+                        },
+                        RecordField {
+                            name: "free_mercury_state",
+                            value: FieldValue::Name("none"),
+                        },
+                        RecordField {
+                            name: "free_mercury_accumulation",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "name",
+                            value: FieldValue::Name("chiller"),
+                        },
+                        RecordField {
+                            name: "unit_class",
+                            value: FieldValue::Name("Cooler"),
+                        },
+                        RecordField {
+                            name: "is_stream",
+                            value: FieldValue::Flag(false),
+                        },
+                        RecordField {
+                            name: "is_separator",
+                            value: FieldValue::Flag(false),
+                        },
+                        RecordField {
+                            name: "free_mercury_state",
+                            value: FieldValue::Name("none"),
+                        },
+                        RecordField {
+                            name: "free_mercury_accumulation",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "name",
+                            value: FieldValue::Name("cold separator"),
+                        },
+                        RecordField {
+                            name: "unit_class",
+                            value: FieldValue::Name("Separator"),
+                        },
+                        RecordField {
+                            name: "is_stream",
+                            value: FieldValue::Flag(false),
+                        },
+                        RecordField {
+                            name: "is_separator",
+                            value: FieldValue::Flag(true),
+                        },
+                        RecordField {
+                            name: "free_mercury_state",
+                            value: FieldValue::Name("none"),
+                        },
+                        RecordField {
+                            name: "free_mercury_accumulation",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "name",
+                            value: FieldValue::Name("export compressor"),
+                        },
+                        RecordField {
+                            name: "unit_class",
+                            value: FieldValue::Name("Compressor"),
+                        },
+                        RecordField {
+                            name: "is_stream",
+                            value: FieldValue::Flag(false),
+                        },
+                        RecordField {
+                            name: "is_separator",
+                            value: FieldValue::Flag(false),
+                        },
+                        RecordField {
+                            name: "free_mercury_state",
+                            value: FieldValue::Name("none"),
+                        },
+                        RecordField {
+                            name: "free_mercury_accumulation",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "name",
+                            value: FieldValue::Name("export cooler"),
+                        },
+                        RecordField {
+                            name: "unit_class",
+                            value: FieldValue::Name("Cooler"),
+                        },
+                        RecordField {
+                            name: "is_stream",
+                            value: FieldValue::Flag(false),
+                        },
+                        RecordField {
+                            name: "is_separator",
+                            value: FieldValue::Flag(false),
+                        },
+                        RecordField {
+                            name: "free_mercury_state",
+                            value: FieldValue::Name("none"),
+                        },
+                        RecordField {
+                            name: "free_mercury_accumulation",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                ],
+            ),
+            (
+                "edges",
+                &[
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("HP separator"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(1.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(0.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("inlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("HP separator"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(1.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(1.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("outlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("HP separator"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(1.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(2.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("outlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(1.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("HP separator"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(1.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(3.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("outlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(2.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("LP valve"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(2.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(2.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("inlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("LP valve"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(2.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(4.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("outlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("LP separator"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(3.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(4.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("inlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("LP separator"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(3.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(5.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("outlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("LP separator"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(3.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(6.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("outlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(1.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("LP separator"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(3.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(7.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("outlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(2.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("recompressor"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(4.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(5.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("inlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("recompressor"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(4.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(8.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("outlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("recompression cooler"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(5.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(8.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("inlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("recompression cooler"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(5.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(9.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("outlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("recompression scrubber"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(6.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(9.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("inlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("recompression scrubber"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(6.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(10.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("outlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("recompression scrubber"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(6.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(11.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("outlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(1.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("gas mixer"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(7.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(1.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("inlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("gas mixer"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(7.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(10.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("inlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(1.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("gas mixer"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(7.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(12.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("outlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("gas cooler"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(8.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(12.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("inlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("gas cooler"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(8.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(13.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("outlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("gas scrubber"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(9.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(13.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("inlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("gas scrubber"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(9.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(14.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("outlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("gas scrubber"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(9.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(15.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("outlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(1.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("mercury removal bed"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(10.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(14.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("inlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("mercury removal bed"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(10.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(16.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("outlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("chiller"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(11.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(16.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("inlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("chiller"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(11.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(17.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("outlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("cold separator"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(12.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(17.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("inlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("cold separator"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(12.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(18.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("outlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("cold separator"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(12.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(19.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("outlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(1.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("export compressor"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(13.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(18.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("inlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("export compressor"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(13.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(20.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("outlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("export cooler"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(14.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(20.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("inlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("export cooler"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(14.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(21.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("outlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                ],
+            ),
+        ],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "two_areas",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-05,
+        numbers: &[],
+        flags: &[],
+        lists: &[
+            (
+                "components",
+                &[
+                    "nitrogen",
+                    "CO2",
+                    "methane",
+                    "ethane",
+                    "propane",
+                    "n-butane",
+                    "n-pentane",
+                    "n-heptane",
+                    "nC10",
+                    "water",
+                    "mercury",
+                ],
+            ),
+            (
+                "stream_labels",
+                &[
+                    "feed",
+                    "gasOutStream",
+                    "liquidOutStream",
+                    "waterOutStream",
+                    "outStream",
+                    "gasOutStream",
+                    "liquidOutStream",
+                ],
+            ),
+        ],
+        strings: &[("eos", "umr_pru_mc")],
+        vectors: &[
+            (
+                "stream_n",
+                &[
+                    1041.1877061595987,
+                    865.1913878632066,
+                    107.78781647506915,
+                    68.20850182132293,
+                    865.1913878632066,
+                    689.9143664527495,
+                    175.27699624631595,
+                ],
+            ),
+            (
+                "stream_p",
+                &[
+                    6000000.0, 6000000.0, 6000000.0, 6000000.0, 6000000.0, 6000000.0, 6000000.0,
+                ],
+            ),
+            (
+                "stream_t",
+                &[
+                    333.15,
+                    333.15,
+                    333.15,
+                    333.15,
+                    228.14999999999998,
+                    228.14999999999998,
+                    228.14999999999998,
+                ],
+            ),
+            (
+                "stream_mass_flow",
+                &[
+                    27.77777777777777,
+                    17.7254548831985,
+                    8.822698273474218,
+                    1.2296246211038135,
+                    17.7254548831985,
+                    12.485871606801362,
+                    5.239578228470336,
+                ],
+            ),
+        ],
+        matrices: &[(
+            "stream_z",
+            &[
+                0.009999999500000026,
+                0.019999999000000053,
+                0.6999999650000017,
+                0.06999999650000019,
+                0.039999998000000106,
+                0.019999999000000053,
+                0.009999999500000026,
+                0.02999999850000008,
+                0.02999999850000008,
+                0.06999999650000019,
+                4.999999750000013e-08,
+                0.01189904940369694,
+                0.02270639942726446,
+                0.8184787321216446,
+                0.07614616933515923,
+                0.039157259866029574,
+                0.01558285325047588,
+                0.00540378632315512,
+                0.005333010280010609,
+                0.0006601646117724698,
+                0.004632545829595227,
+                2.9551196082518926e-08,
+                0.0010813130808344801,
+                0.010761368252726326,
+                0.19149429244272534,
+                0.06491871675801977,
+                0.07198754395354022,
+                0.06808751493805126,
+                0.05321539395912294,
+                0.24697888154101316,
+                0.2844890467518643,
+                0.006985682806064915,
+                2.4551603749640023e-07,
+                5.411308650607141e-06,
+                0.0002701637100343562,
+                0.0007309358533636764,
+                6.860041823597747e-05,
+                0.0001407739385305217,
+                3.809036850032173e-05,
+                8.738421517197027e-06,
+                3.528894249802675e-06,
+                1.1326836900379682e-07,
+                0.9987336434035747,
+                4.1497410513729864e-10,
+                0.01189904940369694,
+                0.02270639942726446,
+                0.8184787321216446,
+                0.07614616933515923,
+                0.039157259866029574,
+                0.01558285325047588,
+                0.00540378632315512,
+                0.005333010280010609,
+                0.0006601646117724698,
+                0.004632545829595227,
+                2.9551196082518926e-08,
+                0.014155590072269545,
+                0.020985650015820152,
+                0.8928905915630001,
+                0.05451992965259982,
+                0.014708260275940074,
+                0.00239465607877696,
+                0.00030289325769718037,
+                3.782705408932953e-05,
+                2.103522371964244e-07,
+                4.391599899530202e-06,
+                7.767004226296222e-11,
+                0.0030169966549385323,
+                0.02947950905848611,
+                0.5255835355689107,
+                0.1612700343318712,
+                0.13539189081699635,
+                0.06749341358269956,
+                0.0254816038288513,
+                0.026175580571603883,
+                0.0032578354483246866,
+                0.022849598142113115,
+                1.99520442522437e-09,
+            ],
+        )],
+        expected: &[
+            ("feed_mercury_flow", 5.205938270501081e-05),
+            ("product_mercury_flow", 2.689524146990514e-05),
+            ("retained_mercury_flow", 2.5164141235105674e-05),
+            ("free_mercury_accumulation", 2.5164141235101412e-05),
+            ("maximum_saturation_ratio", 63.39572958594184),
+            ("mercury_molar_mass", 0.2006),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[
+            (
+                "units",
+                &[
+                    &[
+                        RecordField {
+                            name: "name",
+                            value: FieldValue::Name("feed"),
+                        },
+                        RecordField {
+                            name: "unit_class",
+                            value: FieldValue::Name("Stream"),
+                        },
+                        RecordField {
+                            name: "is_stream",
+                            value: FieldValue::Flag(true),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(0.0),
+                        },
+                        RecordField {
+                            name: "is_separator",
+                            value: FieldValue::Flag(false),
+                        },
+                        RecordField {
+                            name: "free_mercury_state",
+                            value: FieldValue::Name("none"),
+                        },
+                        RecordField {
+                            name: "free_mercury_accumulation",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "name",
+                            value: FieldValue::Name("HP separator"),
+                        },
+                        RecordField {
+                            name: "unit_class",
+                            value: FieldValue::Name("ThreePhaseSeparator"),
+                        },
+                        RecordField {
+                            name: "is_stream",
+                            value: FieldValue::Flag(false),
+                        },
+                        RecordField {
+                            name: "is_separator",
+                            value: FieldValue::Flag(true),
+                        },
+                        RecordField {
+                            name: "free_mercury_state",
+                            value: FieldValue::Name("none"),
+                        },
+                        RecordField {
+                            name: "free_mercury_accumulation",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "name",
+                            value: FieldValue::Name("chiller"),
+                        },
+                        RecordField {
+                            name: "unit_class",
+                            value: FieldValue::Name("Cooler"),
+                        },
+                        RecordField {
+                            name: "is_stream",
+                            value: FieldValue::Flag(false),
+                        },
+                        RecordField {
+                            name: "is_separator",
+                            value: FieldValue::Flag(false),
+                        },
+                        RecordField {
+                            name: "free_mercury_state",
+                            value: FieldValue::Name("none"),
+                        },
+                        RecordField {
+                            name: "free_mercury_accumulation",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "name",
+                            value: FieldValue::Name("cold separator"),
+                        },
+                        RecordField {
+                            name: "unit_class",
+                            value: FieldValue::Name("Separator"),
+                        },
+                        RecordField {
+                            name: "is_stream",
+                            value: FieldValue::Flag(false),
+                        },
+                        RecordField {
+                            name: "is_separator",
+                            value: FieldValue::Flag(true),
+                        },
+                        RecordField {
+                            name: "free_mercury_state",
+                            value: FieldValue::Name("solid"),
+                        },
+                        RecordField {
+                            name: "free_mercury_accumulation",
+                            value: FieldValue::Number(2.5164141235101412e-05),
+                        },
+                    ],
+                ],
+            ),
+            (
+                "edges",
+                &[
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("HP separator"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(1.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(0.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("inlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("HP separator"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(1.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(1.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("outlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("HP separator"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(1.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(2.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("outlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(1.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("HP separator"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(1.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(3.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("outlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(2.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("chiller"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(2.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(1.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("inlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("chiller"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(2.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(4.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("outlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("cold separator"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(3.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(4.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("inlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("cold separator"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(3.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(5.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("outlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("cold separator"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(3.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(6.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("outlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(1.0),
+                        },
+                    ],
+                ],
+            ),
+        ],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "no_mercury",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-08,
+        numbers: &[],
+        flags: &[],
+        lists: &[
+            ("components", &["methane", "n-heptane"]),
+            (
+                "stream_labels",
+                &["feed", "gasOutStream", "liquidOutStream"],
+            ),
+        ],
+        strings: &[("eos", "srk")],
+        vectors: &[
+            (
+                "stream_n",
+                &[11.356780997652326, 9.966490514408092, 1.3902904832442338],
+            ),
+            ("stream_p", &[5000000.0, 5000000.0, 5000000.0]),
+            ("stream_t", &[303.15, 303.15, 303.15]),
+            (
+                "stream_mass_flow",
+                &[0.2777777777777778, 0.1638311450615695, 0.11394663271620846],
+            ),
+        ],
+        matrices: &[(
+            "stream_z",
+            &[
+                0.9,
+                0.1,
+                0.9953043171232931,
+                0.0046956828767069,
+                0.21679775986456004,
+                0.78320224013544,
+            ],
+        )],
+        expected: &[
+            ("feed_mercury_flow", 0.0),
+            ("product_mercury_flow", 0.0),
+            ("retained_mercury_flow", 0.0),
+            ("free_mercury_accumulation", 0.0),
+            ("maximum_saturation_ratio", 0.0),
+            ("mercury_molar_mass", 0.20059),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[
+            (
+                "units",
+                &[
+                    &[
+                        RecordField {
+                            name: "name",
+                            value: FieldValue::Name("feed"),
+                        },
+                        RecordField {
+                            name: "unit_class",
+                            value: FieldValue::Name("Stream"),
+                        },
+                        RecordField {
+                            name: "is_stream",
+                            value: FieldValue::Flag(true),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(0.0),
+                        },
+                        RecordField {
+                            name: "is_separator",
+                            value: FieldValue::Flag(false),
+                        },
+                        RecordField {
+                            name: "free_mercury_state",
+                            value: FieldValue::Name("none"),
+                        },
+                        RecordField {
+                            name: "free_mercury_accumulation",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "name",
+                            value: FieldValue::Name("separator"),
+                        },
+                        RecordField {
+                            name: "unit_class",
+                            value: FieldValue::Name("Separator"),
+                        },
+                        RecordField {
+                            name: "is_stream",
+                            value: FieldValue::Flag(false),
+                        },
+                        RecordField {
+                            name: "is_separator",
+                            value: FieldValue::Flag(true),
+                        },
+                        RecordField {
+                            name: "free_mercury_state",
+                            value: FieldValue::Name("none"),
+                        },
+                        RecordField {
+                            name: "free_mercury_accumulation",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                ],
+            ),
+            (
+                "edges",
+                &[
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("separator"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(1.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(0.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("inlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("separator"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(1.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(1.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("outlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("separator"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(1.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(2.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("outlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(1.0),
+                        },
+                    ],
+                ],
+            ),
+        ],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "json_small",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-05,
+        numbers: &[],
+        flags: &[],
+        lists: &[
+            (
+                "components",
+                &[
+                    "nitrogen",
+                    "CO2",
+                    "methane",
+                    "ethane",
+                    "propane",
+                    "n-butane",
+                    "n-pentane",
+                    "n-heptane",
+                    "nC10",
+                    "water",
+                    "mercury",
+                ],
+            ),
+            (
+                "stream_labels",
+                &["feed", "gasOutStream", "liquidOutStream"],
+            ),
+        ],
+        strings: &[("eos", "umr_pru_mc")],
+        vectors: &[
+            (
+                "stream_n",
+                &[1041.1877061595987, 865.1913878632066, 175.99631829639208],
+            ),
+            ("stream_p", &[6000000.0, 6000000.0, 6000000.0]),
+            ("stream_t", &[333.15, 333.15, 333.15]),
+            (
+                "stream_mass_flow",
+                &[27.77777777777777, 17.7254548831985, 10.052322894578028],
+            ),
+        ],
+        matrices: &[(
+            "stream_z",
+            &[
+                0.009999999500000026,
+                0.019999999000000053,
+                0.6999999650000017,
+                0.06999999650000019,
+                0.039999998000000106,
+                0.019999999000000053,
+                0.009999999500000026,
+                0.02999999850000008,
+                0.02999999850000008,
+                0.06999999650000019,
+                4.999999750000013e-08,
+                0.01189904940369694,
+                0.02270639942726446,
+                0.8184787321216446,
+                0.07614616933515923,
+                0.039157259866029574,
+                0.01558285325047588,
+                0.00540378632315512,
+                0.005333010280010609,
+                0.0006601646117724698,
+                0.004632545829595227,
+                2.9551196082518926e-08,
+                0.0006643404492594214,
+                0.006695434652041758,
+                0.11756273022984756,
+                0.039785638286310494,
+                0.04414286748041073,
+                0.04171452404471083,
+                0.03259481339088909,
+                0.1512619997681859,
+                0.17423353615091897,
+                0.3913439650218769,
+                1.505255485443716e-07,
+            ],
+        )],
+        expected: &[
+            ("feed_mercury_flow", 5.205938270501081e-05),
+            ("product_mercury_flow", 5.2059382705006544e-05),
+            ("maximum_saturation_ratio", 0.02830190317506369),
+            ("mercury_molar_mass", 0.2006),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[
+            (
+                "units",
+                &[
+                    &[
+                        RecordField {
+                            name: "name",
+                            value: FieldValue::Name("feed"),
+                        },
+                        RecordField {
+                            name: "unit_class",
+                            value: FieldValue::Name("Stream"),
+                        },
+                        RecordField {
+                            name: "is_stream",
+                            value: FieldValue::Flag(true),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(0.0),
+                        },
+                        RecordField {
+                            name: "is_separator",
+                            value: FieldValue::Flag(false),
+                        },
+                        RecordField {
+                            name: "free_mercury_state",
+                            value: FieldValue::Name("none"),
+                        },
+                        RecordField {
+                            name: "free_mercury_accumulation",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "name",
+                            value: FieldValue::Name("separator"),
+                        },
+                        RecordField {
+                            name: "unit_class",
+                            value: FieldValue::Name("Separator"),
+                        },
+                        RecordField {
+                            name: "is_stream",
+                            value: FieldValue::Flag(false),
+                        },
+                        RecordField {
+                            name: "is_separator",
+                            value: FieldValue::Flag(true),
+                        },
+                        RecordField {
+                            name: "free_mercury_state",
+                            value: FieldValue::Name("none"),
+                        },
+                        RecordField {
+                            name: "free_mercury_accumulation",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                ],
+            ),
+            (
+                "edges",
+                &[
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("separator"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(1.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(0.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("inlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("separator"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(1.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(1.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("outlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(0.0),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "unit_name",
+                            value: FieldValue::Name("separator"),
+                        },
+                        RecordField {
+                            name: "unit_order",
+                            value: FieldValue::Number(1.0),
+                        },
+                        RecordField {
+                            name: "stream_index",
+                            value: FieldValue::Number(2.0),
+                        },
+                        RecordField {
+                            name: "side",
+                            value: FieldValue::Name("outlet"),
+                        },
+                        RecordField {
+                            name: "stream_order",
+                            value: FieldValue::Number(1.0),
+                        },
+                    ],
+                ],
+            ),
+        ],
+        expected_records: &[],
+    },
+];
+
+static MERCURY_PROCESS_ANALYSIS_ALGORITHM: ModelAlgorithm = ModelAlgorithm {
+    scheme: "mercury_process_walk",
+    convergence: "absolute",
+    tolerance: 1e-12,
+    max_iterations: 1,
+    bracket: None,
+    initialisation: Some("first_unit_in_caller_order"),
+    initial_temperature: None,
+    inner: None,
+    fallback: None,
+};
+
+/// Registry entry for `process.mercury_process_analysis`.
+pub static MERCURY_PROCESS_ANALYSIS_SPEC: ModelSpec = ModelSpec {
+    id: "process.mercury_process_analysis",
+    kind: "procedure",
+    algorithm: Some(&MERCURY_PROCESS_ANALYSIS_ALGORITHM),
+    checks: MERCURY_PROCESS_ANALYSIS_CHECKS,
+    cases: MERCURY_PROCESS_ANALYSIS_CASES,
 };
 
 static MERCURY_REMOVAL_BED_CHECKS: &[SpecCheck] = &[
@@ -111449,12 +120176,14 @@ static ALL_MODELS: &[&ModelSpec] = &[
     &JET_FIRE_SPEC,
     &LEAK_BLOWDOWN_SPEC,
     &LEGACY_SCREENING_RELEASE_SPEC,
+    &LNG_HEAT_EXCHANGER_SPEC,
     &LOPA_SPEC,
     &MAH_BOW_TIE_SKELETON_SPEC,
     &MANIFOLD_SPEC,
     &MAP_TURBO_EXPANDER_COMPRESSOR_SPEC,
     &MASS_BALANCE_LEAK_DETECTION_SPEC,
     &MDMT_SPEC,
+    &MERCURY_PROCESS_ANALYSIS_SPEC,
     &MERCURY_REMOVAL_BED_SPEC,
     &MIXER_SPEC,
     &MULTI_VESSEL_BLOWDOWN_STUDY_SPEC,

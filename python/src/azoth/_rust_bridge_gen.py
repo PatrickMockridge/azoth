@@ -358,6 +358,10 @@ from azoth.core.result import (
     LiquidViscosityPureResult,
     LiteratureCaseRow,
     LmtdCorrectionFactorResult,
+    LngHeatExchangerResult,
+    LngStreamRow,
+    LngTransientRow,
+    LngZoneRow,
     LopaLayerContribution,
     LopaResult,
     LumpingResult,
@@ -379,6 +383,10 @@ from azoth.core.result import (
     MercuryFluidConverterResult,
     MercuryHydrocarbonBipResult,
     MercuryPhaseEquilibriumResult,
+    MercuryProcessAnalysisResult,
+    MercuryProcessPhaseRow,
+    MercuryProcessStreamRow,
+    MercuryProcessUnitRow,
     MercuryRemovalBedResult,
     MercuryRemovalBomRow,
     MethaneViscosityResult,
@@ -1062,6 +1070,7 @@ __all__ = [
     "liquid_heat_capacity",
     "liquid_viscosity_pure",
     "lmtd_correction_factor",
+    "lng_heat_exchanger",
     "lopa",
     "lumping",
     "mah_bow_tie_skeleton",
@@ -1078,6 +1087,7 @@ __all__ = [
     "mercury_fluid_converter",
     "mercury_hydrocarbon_bip",
     "mercury_phase_equilibrium",
+    "mercury_process_analysis",
     "mercury_removal_bed",
     "methane_viscosity",
     "mineral_h2s_buffer",
@@ -11944,6 +11954,79 @@ def legacy_screening_release(components: list[str], upstream_z: list[float], ups
     )
 
 
+def lng_heat_exchanger(components: list[str], eos: str, stream_z: list[list[float]], streams: list[dict[str, object]], number_of_zones: Q | None=None, temperature_approach: Q | None=None, reference_temperature: Q | None=None, adaptive_refinement: bool | None=None, max_adaptive_zones: Q | None=None, adaptive_threshold_factor: Q | None=None, reuse_zone_flash_state: bool | None=None, flow_maldistribution_factor: Q | None=None, max_allowable_thermal_gradient: Q | None=None, core_length: Q | None=None, core_width: Q | None=None, core_height: Q | None=None, core_thermal_mass: Q | None=None, exchanger_type: str | None=None, size_core: bool | None=None, cooldown_target_t: Q | None=None, cooldown_ambient_t: Q | None=None, cooldown_steps: Q | None=None, cooldown_hours: Q | None=None, mercury_ppb: Q | None=None) -> LngHeatExchangerResult:
+    """``process.lng_heat_exchanger``, computed in Rust."""
+    spec = _models_gen.model("process.lng_heat_exchanger")
+    result = _core.lng_heat_exchanger(
+        list(components),
+        eos,
+        [list(row) for row in stream_z],
+        input_records_to_si(spec, "streams", streams),
+        None if number_of_zones is None else _si(spec, "number_of_zones", number_of_zones),
+        None if temperature_approach is None else input_to_si(spec, "temperature_approach", temperature_approach),
+        None if reference_temperature is None else input_to_si(spec, "reference_temperature", reference_temperature),
+        adaptive_refinement,
+        None if max_adaptive_zones is None else _si(spec, "max_adaptive_zones", max_adaptive_zones),
+        None if adaptive_threshold_factor is None else _si(spec, "adaptive_threshold_factor", adaptive_threshold_factor),
+        reuse_zone_flash_state,
+        None if flow_maldistribution_factor is None else _si(spec, "flow_maldistribution_factor", flow_maldistribution_factor),
+        None if max_allowable_thermal_gradient is None else input_to_si(spec, "max_allowable_thermal_gradient", max_allowable_thermal_gradient),
+        None if core_length is None else input_to_si(spec, "core_length", core_length),
+        None if core_width is None else input_to_si(spec, "core_width", core_width),
+        None if core_height is None else input_to_si(spec, "core_height", core_height),
+        None if core_thermal_mass is None else input_to_si(spec, "core_thermal_mass", core_thermal_mass),
+        exchanger_type,
+        size_core,
+        None if cooldown_target_t is None else input_to_si(spec, "cooldown_target_t", cooldown_target_t),
+        None if cooldown_ambient_t is None else input_to_si(spec, "cooldown_ambient_t", cooldown_ambient_t),
+        None if cooldown_steps is None else _si(spec, "cooldown_steps", cooldown_steps),
+        None if cooldown_hours is None else input_to_si(spec, "cooldown_hours", cooldown_hours),
+        None if mercury_ppb is None else _si(spec, "mercury_ppb", mercury_ppb),
+    )
+    return LngHeatExchangerResult(
+        duty=from_si(result.duty.magnitude_si, result.duty.unit),
+        energy_residual=from_si(result.energy_residual.magnitude_si, result.energy_residual.unit),
+        pinch=from_si(result.pinch.magnitude_si, result.pinch.unit),
+        specified_approach=from_si(result.specified_approach.magnitude_si, result.specified_approach.unit),
+        maximum_feasible_approach=None if result.maximum_feasible_approach is None else from_si(result.maximum_feasible_approach.magnitude_si, result.maximum_feasible_approach.unit),
+        ua=from_si(result.ua.magnitude_si, result.ua.unit),
+        outlet_temperatures=tuple(from_si(q.magnitude_si, q.unit) for q in result.outlet_temperatures),
+        mita=from_si(result.mita.magnitude_si, result.mita.unit),
+        mita_zone_index=result.mita_zone_index,
+        number_of_effective_zones=result.number_of_effective_zones,
+        ua_per_zone=tuple(from_si(q.magnitude_si, q.unit) for q in result.ua_per_zone),
+        mita_per_zone=tuple(from_si(q.magnitude_si, q.unit) for q in result.mita_per_zone),
+        exergy_destruction_per_zone=tuple(from_si(q.magnitude_si, q.unit) for q in result.exergy_destruction_per_zone),
+        total_exergy_destruction=from_si(result.total_exergy_destruction.magnitude_si, result.total_exergy_destruction.unit),
+        second_law_efficiency=result.second_law_efficiency,
+        has_freeze_out_risk=result.has_freeze_out_risk,
+        thermal_stress_warning=result.thermal_stress_warning,
+        thermal_gradient_per_zone=tuple(from_si(q.magnitude_si, q.unit) for q in result.thermal_gradient_per_zone),
+        zone_temperature_hot=tuple(from_si(q.magnitude_si, q.unit) for q in result.zone_temperature_hot),
+        zone_temperature_cold=tuple(from_si(q.magnitude_si, q.unit) for q in result.zone_temperature_cold),
+        hot_curve_duty=tuple(from_si(q.magnitude_si, q.unit) for q in result.hot_curve_duty),
+        hot_curve_temperature=tuple(from_si(q.magnitude_si, q.unit) for q in result.hot_curve_temperature),
+        cold_curve_duty=tuple(from_si(q.magnitude_si, q.unit) for q in result.cold_curve_duty),
+        cold_curve_temperature=tuple(from_si(q.magnitude_si, q.unit) for q in result.cold_curve_temperature),
+        stream_results=tuple(LngStreamRow(index=c.index, is_hot=c.is_hot, inlet_t=from_si(c.inlet_t.magnitude_si, c.inlet_t.unit), outlet_t=from_si(c.outlet_t.magnitude_si, c.outlet_t.unit), inlet_p=from_si(c.inlet_p.magnitude_si, c.inlet_p.unit), duty=from_si(c.duty.magnitude_si, c.duty.unit), computed_dp=from_si(c.computed_dp.magnitude_si, c.computed_dp.unit), j_factor=c.j_factor, f_factor=c.f_factor, fin_hydraulic_diameter=None if c.fin_hydraulic_diameter is None else from_si(c.fin_hydraulic_diameter.magnitude_si, c.fin_hydraulic_diameter.unit), fin_sigma=c.fin_sigma, fin_beta=None if c.fin_beta is None else from_si(c.fin_beta.magnitude_si, c.fin_beta.unit)) for c in result.stream_results),
+        zones=tuple(LngZoneRow(index=c.index, ua=from_si(c.ua.magnitude_si, c.ua.unit), mita=from_si(c.mita.magnitude_si, c.mita.unit), exergy_destruction=from_si(c.exergy_destruction.magnitude_si, c.exergy_destruction.unit), thermal_gradient=from_si(c.thermal_gradient.magnitude_si, c.thermal_gradient.unit), freeze_out_risk=c.freeze_out_risk) for c in result.zones),
+        transient_points=tuple(LngTransientRow(time=from_si(c.time.magnitude_si, c.time.unit), metal_temperature=from_si(c.metal_temperature.magnitude_si, c.metal_temperature.unit), fluid_outlet_temperature=from_si(c.fluid_outlet_temperature.magnitude_si, c.fluid_outlet_temperature.unit), duty=from_si(c.duty.magnitude_si, c.duty.unit)) for c in result.transient_points),
+        core_length=from_si(result.core_length.magnitude_si, result.core_length.unit),
+        core_width=from_si(result.core_width.magnitude_si, result.core_width.unit),
+        core_height=from_si(result.core_height.magnitude_si, result.core_height.unit),
+        core_layers=result.core_layers,
+        core_weight=from_si(result.core_weight.magnitude_si, result.core_weight.unit),
+        core_volume=from_si(result.core_volume.magnitude_si, result.core_volume.unit),
+        core_thermal_mass=from_si(result.core_thermal_mass.magnitude_si, result.core_thermal_mass.unit),
+        solver_status=result.solver_status,
+        solver_message=result.solver_message,
+        mercury_risk_present=result.mercury_risk_present,
+        mercury_risk_message=result.mercury_risk_message,
+        exchanger_type=result.exchanger_type,
+        warnings=_warnings(result.warnings),
+    )
+
+
 def lopa(initiating_event_frequency_per_year: float, target_frequency_per_year: float, mitigated_frequency_per_year: float, layers: list[dict[str, object]], event_pressure: Q | None=None, design_pressure: Q | None=None, test_pressure: Q | None=None) -> LopaResult:
     """``process.lopa``, computed in Rust."""
     spec = _models_gen.model("process.lopa")
@@ -12107,6 +12190,37 @@ def mdmt(material_curve: str, governing_thickness: Q, min_operating_temperature:
     return MdmtResult(
         mdmt=from_si(result.mdmt.magnitude_si, result.mdmt.unit),
         acceptable=result.acceptable,
+        warnings=_warnings(result.warnings),
+    )
+
+
+def mercury_process_analysis(components: list[str], eos: str, stream_labels: list[str], stream_n: list[Q], stream_z: list[list[float]], stream_p: list[Q], stream_t: list[Q], stream_mass_flow: list[Q], units: list[dict[str, object]], edges: list[dict[str, object]]) -> MercuryProcessAnalysisResult:
+    """``process.mercury_process_analysis``, computed in Rust."""
+    spec = _models_gen.model("process.mercury_process_analysis")
+    result = _core.mercury_process_analysis(
+        list(components),
+        eos,
+        list(stream_labels),
+        [input_to_si(spec, "stream_n", v) for v in stream_n],
+        [list(row) for row in stream_z],
+        [input_to_si(spec, "stream_p", v) for v in stream_p],
+        [input_to_si(spec, "stream_t", v) for v in stream_t],
+        [input_to_si(spec, "stream_mass_flow", v) for v in stream_mass_flow],
+        input_records_to_si(spec, "units", units),
+        input_records_to_si(spec, "edges", edges),
+    )
+    return MercuryProcessAnalysisResult(
+        streams=tuple(MercuryProcessStreamRow(label=c.label, stream_name=c.stream_name, source_unit=c.source_unit, feed=c.feed, product=c.product, status=c.status, temperature=from_si(c.temperature.magnitude_si, c.temperature.unit), pressure=from_si(c.pressure.magnitude_si, c.pressure.unit), mass_flow=from_si(c.mass_flow.magnitude_si, c.mass_flow.unit), mercury_flow=from_si(c.mercury_flow.magnitude_si, c.mercury_flow.unit), free_mercury_flow=from_si(c.free_mercury_flow.magnitude_si, c.free_mercury_flow.unit), dissolved_mercury_flow=from_si(c.dissolved_mercury_flow.magnitude_si, c.dissolved_mercury_flow.unit), saturation_ratio=c.saturation_ratio, free_mercury_state=c.free_mercury_state, phase_count=c.phase_count) for c in result.streams),
+        phases=tuple(MercuryProcessPhaseRow(stream_label=c.stream_label, phase_index=c.phase_index, phase_type=c.phase_type, mercury_mole_fraction=c.mercury_mole_fraction, mercury_flow=from_si(c.mercury_flow.magnitude_si, c.mercury_flow.unit), phase_molar_mass=from_si(c.phase_molar_mass.magnitude_si, c.phase_molar_mass.unit), mercury_ug_sm3=c.mercury_ug_sm3, mercury_ug_nm3=c.mercury_ug_nm3, mercury_ug_per_kg=c.mercury_ug_per_kg, mercury_ppb=c.mercury_ppb) for c in result.phases),
+        units=tuple(MercuryProcessUnitRow(name=c.name, unit_class=c.unit_class, mercury_in=from_si(c.mercury_in.magnitude_si, c.mercury_in.unit), mercury_out=from_si(c.mercury_out.magnitude_si, c.mercury_out.unit), mercury_retained=from_si(c.mercury_retained.magnitude_si, c.mercury_retained.unit), free_mercury_accumulation=from_si(c.free_mercury_accumulation.magnitude_si, c.free_mercury_accumulation.unit), free_mercury_state=c.free_mercury_state) for c in result.units),
+        feed_mercury_flow=from_si(result.feed_mercury_flow.magnitude_si, result.feed_mercury_flow.unit),
+        product_mercury_flow=from_si(result.product_mercury_flow.magnitude_si, result.product_mercury_flow.unit),
+        retained_mercury_flow=from_si(result.retained_mercury_flow.magnitude_si, result.retained_mercury_flow.unit),
+        free_mercury_accumulation=from_si(result.free_mercury_accumulation.magnitude_si, result.free_mercury_accumulation.unit),
+        balance_error=from_si(result.balance_error.magnitude_si, result.balance_error.unit),
+        maximum_saturation_ratio=result.maximum_saturation_ratio,
+        has_free_mercury=result.has_free_mercury,
+        mercury_molar_mass=from_si(result.mercury_molar_mass.magnitude_si, result.mercury_molar_mass.unit),
         warnings=_warnings(result.warnings),
     )
 

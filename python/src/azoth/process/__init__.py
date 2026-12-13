@@ -82,12 +82,14 @@ from azoth.core.result import (
     JetFireResult,
     LeakBlowdownResult,
     LegacyScreeningReleaseResult,
+    LngHeatExchangerResult,
     LopaResult,
     MahBowTieSkeletonResult,
     ManifoldResult,
     MapTurboExpanderResult,
     MassBalanceLeakDetectionResult,
     MdmtResult,
+    MercuryProcessAnalysisResult,
     MercuryRemovalBedResult,
     MixerResult,
     MultiVesselBlowdownStudyResult,
@@ -240,6 +242,7 @@ __all__ = [
     "jet_fire",
     "leak_blowdown",
     "legacy_screening_release",
+    "lng_heat_exchanger",
     "load_flowsheet",
     "lopa",
     "mah_bow_tie_skeleton",
@@ -247,6 +250,7 @@ __all__ = [
     "map_turbo_expander_compressor",
     "mass_balance_leak_detection",
     "mdmt",
+    "mercury_process_analysis",
     "mercury_removal_bed",
     "mixer",
     "multi_vessel_blowdown_study",
@@ -371,6 +375,8 @@ _PIPING_FIV_LIQUID = "process.piping_fiv_liquid"
 _VACUUM_COLLAPSE = "process.vacuum_collapse"
 _VCE = "process.vce"
 _FILTER = "process.filter"
+_LNG_HEAT_EXCHANGER = "process.lng_heat_exchanger"
+_MERCURY_PROCESS_ANALYSIS = "process.mercury_process_analysis"
 _MERCURY_REMOVAL_BED = "process.mercury_removal_bed"
 _FIRE_CASE_RELIEF = "process.fire_case_relief"
 _FLARE = "process.flare"
@@ -1616,6 +1622,104 @@ def mercury_removal_bed(
         pore_type=pore_type,
         dubinin_energy=dubinin_energy,
         dubinin_affinity=dubinin_affinity,
+    )
+
+
+def lng_heat_exchanger(
+    components: list[str],
+    eos: str,
+    stream_z: list[list[float]],
+    streams: list[dict[str, object]],
+    number_of_zones: Q | None = None,
+    temperature_approach: Q | None = None,
+    reference_temperature: Q | None = None,
+    adaptive_refinement: bool | None = None,
+    max_adaptive_zones: Q | None = None,
+    adaptive_threshold_factor: Q | None = None,
+    reuse_zone_flash_state: bool | None = None,
+    flow_maldistribution_factor: Q | None = None,
+    max_allowable_thermal_gradient: Q | None = None,
+    core_length: Q | None = None,
+    core_width: Q | None = None,
+    core_height: Q | None = None,
+    core_thermal_mass: Q | None = None,
+    exchanger_type: str | None = None,
+    size_core: bool | None = None,
+    cooldown_target_t: Q | None = None,
+    cooldown_ambient_t: Q | None = None,
+    cooldown_steps: Q | None = None,
+    cooldown_hours: Q | None = None,
+    mercury_ppb: Q | None = None,
+) -> LngHeatExchangerResult:
+    """The brazed aluminium LNG exchanger's run: zone pass, sizing and screens.
+
+    The port takes the inlet stream rows, not a ``ProcessSystem``: the outlet
+    temperatures it does not solve are pinned rows, and the zone pass flashes each
+    stream's own mixture. ``sizeCore``, the cool-down transient and the mercury
+    screen are the class's own methods.
+
+    See :func:`azoth.process.reference.lng_heat_exchanger`.
+    """
+    return resolve(_LNG_HEAT_EXCHANGER)(  # type: ignore[no-any-return]
+        components=components,
+        eos=eos,
+        stream_z=stream_z,
+        streams=streams,
+        number_of_zones=number_of_zones,
+        temperature_approach=temperature_approach,
+        reference_temperature=reference_temperature,
+        adaptive_refinement=adaptive_refinement,
+        max_adaptive_zones=max_adaptive_zones,
+        adaptive_threshold_factor=adaptive_threshold_factor,
+        reuse_zone_flash_state=reuse_zone_flash_state,
+        flow_maldistribution_factor=flow_maldistribution_factor,
+        max_allowable_thermal_gradient=max_allowable_thermal_gradient,
+        core_length=core_length,
+        core_width=core_width,
+        core_height=core_height,
+        core_thermal_mass=core_thermal_mass,
+        exchanger_type=exchanger_type,
+        size_core=size_core,
+        cooldown_target_t=cooldown_target_t,
+        cooldown_ambient_t=cooldown_ambient_t,
+        cooldown_steps=cooldown_steps,
+        cooldown_hours=cooldown_hours,
+        mercury_ppb=mercury_ppb,
+    )
+
+
+def mercury_process_analysis(
+    components: list[str],
+    eos: str,
+    stream_labels: list[str],
+    stream_n: list[Q],
+    stream_z: list[list[float]],
+    stream_p: list[Q],
+    stream_t: list[Q],
+    stream_mass_flow: list[Q],
+    units: list[dict[str, object]],
+    edges: list[dict[str, object]],
+) -> MercuryProcessAnalysisResult:
+    """Mercury through one recorded process: its rows and its balances.
+
+    The port takes the recorded process rows - the streams' states, the units and
+    the unit graph - not a ``ProcessSystem``. The per-stream distribution is
+    ``eos.mercury_phase_equilibrium``; a separator's free-mercury accumulation is
+    the caller's recorded value.
+
+    See :func:`azoth.process.reference.mercury_process_analysis`.
+    """
+    return resolve(_MERCURY_PROCESS_ANALYSIS)(  # type: ignore[no-any-return]
+        components=components,
+        eos=eos,
+        stream_labels=stream_labels,
+        stream_n=stream_n,
+        stream_z=stream_z,
+        stream_p=stream_p,
+        stream_t=stream_t,
+        stream_mass_flow=stream_mass_flow,
+        units=units,
+        edges=edges,
     )
 
 

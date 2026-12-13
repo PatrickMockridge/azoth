@@ -30,9 +30,11 @@ use crate::record_outputs_gen::{
     PyHeaterMechanicalType, PyHemReleaseDiagnostic, PyHemReleaseStation, PyHydrateRiskPoint,
     PyIdealGasFannoReleaseStation, PyIdealGasReleaseStation, PyIncrementalZoneRow, PyKComponent,
     PyLeakBlowdownDiagnostic, PyLeakBlowdownPoint, PyLegacyScreeningReleaseStation,
-    PyLiteratureCaseRow, PyLopaLayerContribution, PyMahBarrier, PyMahConsequence, PyMahThreat,
-    PyMercuryFluidComponentRow, PyMercuryRemovalBomRow, PyMineralEquilibriumRow, PyMinimalCutSet,
-    PyMmpPoint, PyMultiVesselContributionRow, PyMultiVesselProfileRow, PyNaceIssueRow,
+    PyLiteratureCaseRow, PyLngStreamRow, PyLngTransientRow, PyLngZoneRow, PyLopaLayerContribution,
+    PyMahBarrier, PyMahConsequence, PyMahThreat, PyMercuryFluidComponentRow,
+    PyMercuryProcessPhaseRow, PyMercuryProcessStreamRow, PyMercuryProcessUnitRow,
+    PyMercuryRemovalBomRow, PyMineralEquilibriumRow, PyMinimalCutSet, PyMmpPoint,
+    PyMultiVesselContributionRow, PyMultiVesselProfileRow, PyNaceIssueRow,
     PyNaphthenateFitParameterRow, PyNonEquilibriumBlowdownPoint, PyOpenDrainAssessment,
     PyOpenDrainResult, PyOperatingCostLine, PyP002FindingResult, PyPerformanceAssessment,
     PyPerformanceFinding, PyPerformanceInstrument, PyPerformanceSif, PyPipeFireRupturePoint,
@@ -32506,6 +32508,357 @@ impl From<&azoth_process::models::legacy_screening_release::LegacyScreeningRelea
         }
     }
 }
+/// Result of `process.lng_heat_exchanger`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "LngHeatExchangerResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyLngHeatExchangerResult {
+    /// `getDuty()`, the solved hot-side load.
+    #[pyo3(get)]
+    pub duty: PyQty,
+    /// `energyDiff()`, the energy balance at the final outlets.
+    #[pyo3(get)]
+    pub energy_residual: PyQty,
+    /// `pinch()`, the achieved minimum approach on the parent's linear composite curves.
+    #[pyo3(get)]
+    pub pinch: PyQty,
+    /// `getSpecifiedTemperatureApproach()`.
+    #[pyo3(get)]
+    pub specified_approach: PyQty,
+    /// `getMaximumFeasibleApproach()`, evaluated for two or more unknown outlets; absent otherwise.
+    #[pyo3(get)]
+    pub maximum_feasible_approach: Option<PyQty>,
+    /// `getUA()`, the parent's LMTD sum over its composite-curve intervals.
+    #[pyo3(get)]
+    pub ua: PyQty,
+    /// `getOutTemperature(i)`, solved or pinned.
+    #[pyo3(get)]
+    pub outlet_temperatures: Vec<PyQty>,
+    /// `getMITA()`, the smallest zone approach after the maldistribution factor.
+    #[pyo3(get)]
+    pub mita: PyQty,
+    /// `getMITAZoneIndex()`, the zone the smallest approach sits in.
+    #[pyo3(get)]
+    pub mita_zone_index: f64,
+    /// the refined zone count, `getHotCompositeCurve().length - 1`.
+    #[pyo3(get)]
+    pub number_of_effective_zones: f64,
+    /// `getUAPerZone()`: `|zoneDuty|*1000/LMTD`, times the maldistribution factor.
+    #[pyo3(get)]
+    pub ua_per_zone: Vec<PyQty>,
+    /// `getMITAPerZone()`.
+    #[pyo3(get)]
+    pub mita_per_zone: Vec<PyQty>,
+    /// `getExergyDestructionPerZone()`: `T0*|sum m*ds|`.
+    #[pyo3(get)]
+    pub exergy_destruction_per_zone: Vec<PyQty>,
+    /// `getTotalExergyDestruction()`.
+    #[pyo3(get)]
+    pub total_exergy_destruction: PyQty,
+    /// `getSecondLawEfficiency()`, exergy out over exergy in.
+    #[pyo3(get)]
+    pub second_law_efficiency: f64,
+    /// `hasFreezeOutRisk()`, any zone boundary below -56.6 C.
+    #[pyo3(get)]
+    pub has_freeze_out_risk: bool,
+    /// `hasThermalStressWarning()`.
+    #[pyo3(get)]
+    pub thermal_stress_warning: bool,
+    /// `getThermalGradientPerZone()`: the larger stream temperature change over `coreLength/zones`.
+    #[pyo3(get)]
+    pub thermal_gradient_per_zone: Vec<PyQty>,
+    /// `getZoneTempProfileHotC()`, the mass-weighted hot composite temperature at each boundary.
+    #[pyo3(get)]
+    pub zone_temperature_hot: Vec<PyQty>,
+    /// `getZoneTempProfileColdC()`, the mass-weighted cold composite temperature at each boundary.
+    #[pyo3(get)]
+    pub zone_temperature_cold: Vec<PyQty>,
+    /// `getHotCompositeCurve()[i][0]`, the cumulative hot duty from the cold end.
+    #[pyo3(get)]
+    pub hot_curve_duty: Vec<PyQty>,
+    /// `getHotCompositeCurve()[i][1]`.
+    #[pyo3(get)]
+    pub hot_curve_temperature: Vec<PyQty>,
+    /// `getColdCompositeCurve()[i][0]`.
+    #[pyo3(get)]
+    pub cold_curve_duty: Vec<PyQty>,
+    /// `getColdCompositeCurve()[i][1]`.
+    #[pyo3(get)]
+    pub cold_curve_temperature: Vec<PyQty>,
+    /// one row per inlet stream.
+    #[pyo3(get)]
+    pub stream_results: Vec<PyLngStreamRow>,
+    /// one row per effective zone.
+    #[pyo3(get)]
+    pub zones: Vec<PyLngZoneRow>,
+    /// one row per cool-down step; empty when no cool-down input is given.
+    #[pyo3(get)]
+    pub transient_points: Vec<PyLngTransientRow>,
+    /// `getCoreGeometry().getLength()`, configured or sized.
+    #[pyo3(get)]
+    pub core_length: PyQty,
+    /// `getCoreGeometry().getWidth()`.
+    #[pyo3(get)]
+    pub core_width: PyQty,
+    /// `getCoreGeometry().getHeight()`.
+    #[pyo3(get)]
+    pub core_height: PyQty,
+    /// `getCoreGeometry().getNumberOfLayers()`.
+    #[pyo3(get)]
+    pub core_layers: f64,
+    /// `getCoreGeometry().getWeight()`.
+    #[pyo3(get)]
+    pub core_weight: PyQty,
+    /// `getCoreGeometry().getVolume()`.
+    #[pyo3(get)]
+    pub core_volume: PyQty,
+    /// `getCoreThermalMass()`, in SI.
+    #[pyo3(get)]
+    pub core_thermal_mass: PyQty,
+    /// the parent's `SolverStatus` name: `NOT_RUN`, `CONVERGED`, `DEGENERATE`, `INFEASIBLE`, `FALLBACK` or `FAILED`.
+    #[pyo3(get)]
+    pub solver_status: String,
+    /// the parent's human-readable solve outcome; empty when it converged.
+    #[pyo3(get)]
+    pub solver_message: String,
+    /// `isMercuryRiskPresent()`.
+    #[pyo3(get)]
+    pub mercury_risk_present: bool,
+    /// `getMercuryRiskMessage()`.
+    #[pyo3(get)]
+    pub mercury_risk_message: String,
+    /// `getExchangerType()`.
+    #[pyo3(get)]
+    pub exchanger_type: String,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyLngHeatExchangerResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "LngHeatExchangerResult(duty={:?}, energy_residual={:?}, pinch={:?}, specified_approach={:?}, maximum_feasible_approach={:?}, ua={:?}, outlet_temperatures={:?}, mita={:?}, mita_zone_index={:?}, number_of_effective_zones={:?}, ua_per_zone={:?}, mita_per_zone={:?}, exergy_destruction_per_zone={:?}, total_exergy_destruction={:?}, second_law_efficiency={:?}, has_freeze_out_risk={:?}, thermal_stress_warning={:?}, thermal_gradient_per_zone={:?}, zone_temperature_hot={:?}, zone_temperature_cold={:?}, hot_curve_duty={:?}, hot_curve_temperature={:?}, cold_curve_duty={:?}, cold_curve_temperature={:?}, stream_results={:?}, zones={:?}, transient_points={:?}, core_length={:?}, core_width={:?}, core_height={:?}, core_layers={:?}, core_weight={:?}, core_volume={:?}, core_thermal_mass={:?}, solver_status={:?}, solver_message={:?}, mercury_risk_present={:?}, mercury_risk_message={:?}, exchanger_type={:?}, {} warning(s))",
+            self.duty,
+            self.energy_residual,
+            self.pinch,
+            self.specified_approach,
+            self.maximum_feasible_approach,
+            self.ua,
+            self.outlet_temperatures,
+            self.mita,
+            self.mita_zone_index,
+            self.number_of_effective_zones,
+            self.ua_per_zone,
+            self.mita_per_zone,
+            self.exergy_destruction_per_zone,
+            self.total_exergy_destruction,
+            self.second_law_efficiency,
+            self.has_freeze_out_risk,
+            self.thermal_stress_warning,
+            self.thermal_gradient_per_zone,
+            self.zone_temperature_hot,
+            self.zone_temperature_cold,
+            self.hot_curve_duty,
+            self.hot_curve_temperature,
+            self.cold_curve_duty,
+            self.cold_curve_temperature,
+            self.stream_results,
+            self.zones,
+            self.transient_points,
+            self.core_length,
+            self.core_width,
+            self.core_height,
+            self.core_layers,
+            self.core_weight,
+            self.core_volume,
+            self.core_thermal_mass,
+            self.solver_status,
+            self.solver_message,
+            self.mercury_risk_present,
+            self.mercury_risk_message,
+            self.exchanger_type,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_process::models::lng_heat_exchanger::LngHeatExchangerResult>
+    for PyLngHeatExchangerResult
+{
+    fn from(r: &azoth_process::models::lng_heat_exchanger::LngHeatExchangerResult) -> Self {
+        Self {
+            duty: PyQty {
+                magnitude_si: r.duty,
+                unit: "W".to_string(),
+            },
+            energy_residual: PyQty {
+                magnitude_si: r.energy_residual,
+                unit: "W".to_string(),
+            },
+            pinch: PyQty {
+                magnitude_si: r.pinch,
+                unit: "K".to_string(),
+            },
+            specified_approach: PyQty {
+                magnitude_si: r.specified_approach,
+                unit: "K".to_string(),
+            },
+            maximum_feasible_approach: r.maximum_feasible_approach.map(|v| PyQty {
+                magnitude_si: v,
+                unit: "K".to_string(),
+            }),
+            ua: PyQty {
+                magnitude_si: r.ua,
+                unit: "W/K".to_string(),
+            },
+            outlet_temperatures: r
+                .outlet_temperatures
+                .iter()
+                .map(|v| PyQty {
+                    magnitude_si: *v,
+                    unit: "K".to_string(),
+                })
+                .collect(),
+            mita: PyQty {
+                magnitude_si: r.mita,
+                unit: "K".to_string(),
+            },
+            mita_zone_index: r.mita_zone_index,
+            number_of_effective_zones: r.number_of_effective_zones,
+            ua_per_zone: r
+                .ua_per_zone
+                .iter()
+                .map(|v| PyQty {
+                    magnitude_si: *v,
+                    unit: "W/K".to_string(),
+                })
+                .collect(),
+            mita_per_zone: r
+                .mita_per_zone
+                .iter()
+                .map(|v| PyQty {
+                    magnitude_si: *v,
+                    unit: "K".to_string(),
+                })
+                .collect(),
+            exergy_destruction_per_zone: r
+                .exergy_destruction_per_zone
+                .iter()
+                .map(|v| PyQty {
+                    magnitude_si: *v,
+                    unit: "W".to_string(),
+                })
+                .collect(),
+            total_exergy_destruction: PyQty {
+                magnitude_si: r.total_exergy_destruction,
+                unit: "W".to_string(),
+            },
+            second_law_efficiency: r.second_law_efficiency,
+            has_freeze_out_risk: r.has_freeze_out_risk,
+            thermal_stress_warning: r.thermal_stress_warning,
+            thermal_gradient_per_zone: r
+                .thermal_gradient_per_zone
+                .iter()
+                .map(|v| PyQty {
+                    magnitude_si: *v,
+                    unit: "K/m".to_string(),
+                })
+                .collect(),
+            zone_temperature_hot: r
+                .zone_temperature_hot
+                .iter()
+                .map(|v| PyQty {
+                    magnitude_si: *v,
+                    unit: "K".to_string(),
+                })
+                .collect(),
+            zone_temperature_cold: r
+                .zone_temperature_cold
+                .iter()
+                .map(|v| PyQty {
+                    magnitude_si: *v,
+                    unit: "K".to_string(),
+                })
+                .collect(),
+            hot_curve_duty: r
+                .hot_curve_duty
+                .iter()
+                .map(|v| PyQty {
+                    magnitude_si: *v,
+                    unit: "W".to_string(),
+                })
+                .collect(),
+            hot_curve_temperature: r
+                .hot_curve_temperature
+                .iter()
+                .map(|v| PyQty {
+                    magnitude_si: *v,
+                    unit: "K".to_string(),
+                })
+                .collect(),
+            cold_curve_duty: r
+                .cold_curve_duty
+                .iter()
+                .map(|v| PyQty {
+                    magnitude_si: *v,
+                    unit: "W".to_string(),
+                })
+                .collect(),
+            cold_curve_temperature: r
+                .cold_curve_temperature
+                .iter()
+                .map(|v| PyQty {
+                    magnitude_si: *v,
+                    unit: "K".to_string(),
+                })
+                .collect(),
+            stream_results: r.stream_results.iter().map(PyLngStreamRow::from).collect(),
+            zones: r.zones.iter().map(PyLngZoneRow::from).collect(),
+            transient_points: r
+                .transient_points
+                .iter()
+                .map(PyLngTransientRow::from)
+                .collect(),
+            core_length: PyQty {
+                magnitude_si: r.core_length,
+                unit: "m".to_string(),
+            },
+            core_width: PyQty {
+                magnitude_si: r.core_width,
+                unit: "m".to_string(),
+            },
+            core_height: PyQty {
+                magnitude_si: r.core_height,
+                unit: "m".to_string(),
+            },
+            core_layers: r.core_layers,
+            core_weight: PyQty {
+                magnitude_si: r.core_weight,
+                unit: "kg".to_string(),
+            },
+            core_volume: PyQty {
+                magnitude_si: r.core_volume,
+                unit: "m**3".to_string(),
+            },
+            core_thermal_mass: PyQty {
+                magnitude_si: r.core_thermal_mass,
+                unit: "J/K".to_string(),
+            },
+            solver_status: r.solver_status.clone(),
+            solver_message: r.solver_message.clone(),
+            mercury_risk_present: r.mercury_risk_present,
+            mercury_risk_message: r.mercury_risk_message.clone(),
+            exchanger_type: r.exchanger_type.clone(),
+            warnings: transport(&r.warnings),
+        }
+    }
+}
 /// Result of `process.lopa`, transported.
 #[pyclass(
     frozen,
@@ -33043,6 +33396,122 @@ impl From<&azoth_process::models::mdmt::MdmtResult> for PyMdmtResult {
                 unit: "K".to_string(),
             },
             acceptable: r.acceptable,
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `process.mercury_process_analysis`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "MercuryProcessAnalysisResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyMercuryProcessAnalysisResult {
+    /// one row per stream, in the analyzer's discovery order.
+    #[pyo3(get)]
+    pub streams: Vec<PyMercuryProcessStreamRow>,
+    /// one row per fluid phase of every stream with a distribution.
+    #[pyo3(get)]
+    pub phases: Vec<PyMercuryProcessPhaseRow>,
+    /// one row per non-stream unit with at least one inlet or outlet.
+    #[pyo3(get)]
+    pub units: Vec<PyMercuryProcessUnitRow>,
+    /// the sum of the feed streams' total mercury.
+    #[pyo3(get)]
+    pub feed_mercury_flow: PyQty,
+    /// the sum of the product streams' total mercury.
+    #[pyo3(get)]
+    pub product_mercury_flow: PyQty,
+    /// the sum of the units' retained mercury.
+    #[pyo3(get)]
+    pub retained_mercury_flow: PyQty,
+    /// the sum of the units' free-mercury accumulation.
+    #[pyo3(get)]
+    pub free_mercury_accumulation: PyQty,
+    /// `feed - product - retained`; the free accumulation is already inside the retained term.
+    #[pyo3(get)]
+    pub balance_error: PyQty,
+    /// the largest stream saturation ratio; zero when no stream has mercury.
+    #[pyo3(get)]
+    pub maximum_saturation_ratio: f64,
+    /// whether any stream carries free mercury or any unit accumulates it.
+    #[pyo3(get)]
+    pub has_free_mercury: bool,
+    /// the first mercury-bearing stream's component molar mass; 0.20059 when no stream has mercury.
+    #[pyo3(get)]
+    pub mercury_molar_mass: PyQty,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyMercuryProcessAnalysisResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "MercuryProcessAnalysisResult(streams={:?}, phases={:?}, units={:?}, feed_mercury_flow={:?}, product_mercury_flow={:?}, retained_mercury_flow={:?}, free_mercury_accumulation={:?}, balance_error={:?}, maximum_saturation_ratio={:?}, has_free_mercury={:?}, mercury_molar_mass={:?}, {} warning(s))",
+            self.streams,
+            self.phases,
+            self.units,
+            self.feed_mercury_flow,
+            self.product_mercury_flow,
+            self.retained_mercury_flow,
+            self.free_mercury_accumulation,
+            self.balance_error,
+            self.maximum_saturation_ratio,
+            self.has_free_mercury,
+            self.mercury_molar_mass,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_process::models::mercury_process_analysis::MercuryProcessAnalysisResult>
+    for PyMercuryProcessAnalysisResult
+{
+    fn from(
+        r: &azoth_process::models::mercury_process_analysis::MercuryProcessAnalysisResult,
+    ) -> Self {
+        Self {
+            streams: r
+                .streams
+                .iter()
+                .map(PyMercuryProcessStreamRow::from)
+                .collect(),
+            phases: r
+                .phases
+                .iter()
+                .map(PyMercuryProcessPhaseRow::from)
+                .collect(),
+            units: r.units.iter().map(PyMercuryProcessUnitRow::from).collect(),
+            feed_mercury_flow: PyQty {
+                magnitude_si: r.feed_mercury_flow,
+                unit: "mol/s".to_string(),
+            },
+            product_mercury_flow: PyQty {
+                magnitude_si: r.product_mercury_flow,
+                unit: "mol/s".to_string(),
+            },
+            retained_mercury_flow: PyQty {
+                magnitude_si: r.retained_mercury_flow,
+                unit: "mol/s".to_string(),
+            },
+            free_mercury_accumulation: PyQty {
+                magnitude_si: r.free_mercury_accumulation,
+                unit: "mol/s".to_string(),
+            },
+            balance_error: PyQty {
+                magnitude_si: r.balance_error,
+                unit: "mol/s".to_string(),
+            },
+            maximum_saturation_ratio: r.maximum_saturation_ratio,
+            has_free_mercury: r.has_free_mercury,
+            mercury_molar_mass: PyQty {
+                magnitude_si: r.mercury_molar_mass.value,
+                unit: "kg/mol".to_string(),
+            },
             warnings: transport(&r.warnings),
         }
     }

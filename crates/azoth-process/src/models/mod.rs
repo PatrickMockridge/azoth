@@ -98,6 +98,7 @@ pub mod inherent_safety;
 pub mod jet_fire;
 pub mod leak_blowdown;
 pub mod legacy_screening_release;
+pub mod lng_heat_exchanger;
 pub mod lopa;
 pub mod mah_bow_tie_skeleton;
 pub mod manifold;
@@ -106,6 +107,7 @@ pub mod mass_balance_leak_detection;
 #[allow(dead_code)] // the flange ratings wait for the fire-rupture id
 pub(crate) mod material_strength;
 pub mod mdmt;
+pub mod mercury_process_analysis;
 pub mod mercury_removal_bed;
 pub mod mixer;
 pub mod multi_vessel_blowdown_study;
@@ -297,6 +299,10 @@ pub use inherent_safety::{InherentSafetyResult, inherent_safety};
 pub use jet_fire::{JetFireResult, jet_fire};
 pub use leak_blowdown::{LeakBlowdownResult, leak_blowdown};
 pub use legacy_screening_release::{LegacyScreeningReleaseResult, legacy_screening_release};
+pub use lng_heat_exchanger::{
+    LngHeatExchangerResult, LngStream, LngStreamRow, LngTransientRow, LngZoneRow,
+    lng_heat_exchanger,
+};
 pub use lopa::{
     LopaLayerContribution, LopaProtectionLayer, LopaResult, Sts0131PressureCategory, lopa,
 };
@@ -309,6 +315,10 @@ pub use mass_balance_leak_detection::{
     MassBalanceLeakDetectionResult, mass_balance_leak_detection,
 };
 pub use mdmt::{MdmtResult, mdmt};
+pub use mercury_process_analysis::{
+    MercuryProcessAnalysisResult, MercuryProcessEdge, MercuryProcessPhaseRow,
+    MercuryProcessStreamRow, MercuryProcessUnit, MercuryProcessUnitRow, mercury_process_analysis,
+};
 pub use mercury_removal_bed::{MercuryRemovalBedResult, MercuryRemovalBomRow, mercury_removal_bed};
 pub use mixer::{MixerResult, mixer};
 pub use multi_vessel_blowdown_study::{

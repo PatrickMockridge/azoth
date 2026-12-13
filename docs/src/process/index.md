@@ -76,12 +76,14 @@ The calculations above are equations; these are *procedures*. A model's spec fix
 | [`process.jet_fire`](./jet_fire.md) | `api521_point_source_wayne_transmissivity` | NeqSim process/safety/fire/JetFireModel.java |
 | [`process.leak_blowdown`](./leak_blowdown.md) | `substepped_vu_blowdown` | NeqSim process/safety/release/LeakModel.java |
 | [`process.legacy_screening_release`](./legacy_screening_release.md) | `legacy_orifice_screening` | NeqSim process/safety/release/LegacyScreeningReleaseModel.java |
+| [`process.lng_heat_exchanger`](./lng_heat_exchanger.md) | `outlet_temperature_manifold_solve` | NeqSim process/equipment/heatexchanger/LNGHeatExchanger.java |
 | [`process.lopa`](./lopa.md) | `closed_form_lopa` | NeqSim process/safety/risk/sis/LOPAResult.java |
 | [`process.mah_bow_tie_skeleton`](./mah_bow_tie_skeleton.md) | `mah_bow_tie_catalogue` | NeqSim process/safety/hazid/MahBowTieBuilder.java |
 | [`process.manifold`](./manifold.md) | `direct composition` | NeqSim process/equipment/manifold/Manifold.java |
 | [`process.map_turbo_expander_compressor`](./map_turbo_expander_compressor.md) | `direct composition` | NeqSim process/equipment/expander/MapTurboExpanderCompressor.java |
 | [`process.mass_balance_leak_detection`](./mass_balance_leak_detection.md) | `mass_balance_leak_sensitivity` | NeqSim process/safety/leakdetection/MassBalanceLeakDetector.java |
 | [`process.mdmt`](./mdmt.md) | `ucs66_analytic_mdmt` | NeqSim process/safety/mdmt/MDMTCalculator.java |
+| [`process.mercury_process_analysis`](./mercury_process_analysis.md) | `mercury_process_walk` | NeqSim process/util/mercury/MercuryProcessAnalyzer.java |
 | [`process.mercury_removal_bed`](./mercury_removal_bed.md) | `direct composition` | NeqSim process/equipment/adsorber/MercuryRemovalBed.java |
 | [`process.mixer`](./mixer.md) | `direct composition` | NeqSim process/equipment/mixer/Mixer.java |
 | [`process.multi_vessel_blowdown_study`](./multi_vessel_blowdown_study.md) | `profile_superposition` | NeqSim process/safety/depressurization/MultiVesselBlowdownStudy.java |

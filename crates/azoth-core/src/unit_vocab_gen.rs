@@ -31,6 +31,8 @@ pub const DIMENSION_IDS: &[&str] = &[
     "pressure",
     "pressure_per_temperature",
     "temperature_per_pressure",
+    "temperature_gradient",
+    "heat_capacity",
     "force",
     "dynamic_viscosity",
     "diffusion_coefficient",
@@ -84,6 +86,8 @@ pub const DIMENSION_EXPONENTS: &[(&str, [i8; 7])] = &[
     ("pressure", [-1, 1, -2, 0, 0, 0, 0]),
     ("pressure_per_temperature", [-1, 1, -2, 0, -1, 0, 0]),
     ("temperature_per_pressure", [1, -1, 2, 0, 1, 0, 0]),
+    ("temperature_gradient", [-1, 0, 0, 0, 1, 0, 0]),
+    ("heat_capacity", [2, 1, -2, 0, -1, 0, 0]),
     ("force", [1, 1, -2, 0, 0, 0, 0]),
     ("dynamic_viscosity", [-1, 1, -1, 0, 0, 0, 0]),
     ("diffusion_coefficient", [2, 0, -1, 0, 0, 0, 0]),
@@ -165,6 +169,8 @@ pub const UNIT_NAMES: &[&str] = &[
     "Pa",
     "Pa/K",
     "K/Pa",
+    "K/m",
+    "J/K",
     "N",
     "s",
     "h",
@@ -254,6 +260,8 @@ pub const UNIT_DIMENSIONS: &[(&str, [i8; 7])] = &[
     ("Pa", [-1, 1, -2, 0, 0, 0, 0]),
     ("Pa/K", [-1, 1, -2, 0, -1, 0, 0]),
     ("K/Pa", [1, -1, 2, 0, 1, 0, 0]),
+    ("K/m", [-1, 0, 0, 0, 1, 0, 0]),
+    ("J/K", [2, 1, -2, 0, -1, 0, 0]),
     ("N", [1, 1, -2, 0, 0, 0, 0]),
     ("s", [0, 0, 1, 0, 0, 0, 0]),
     ("h", [0, 0, 1, 0, 0, 0, 0]),
@@ -370,6 +378,8 @@ pub const CONVERSION_PATHS: &[ConversionPath] = &[
     ("Pa", |v| crate::units::pascals(v).value),
     ("Pa/K", |v| crate::units::pascals_per_kelvin(v).value),
     ("K/Pa", |v| crate::units::kelvins_per_pascal(v).value),
+    ("K/m", |v| crate::units::kelvins_per_meter(v).value),
+    ("J/K", |v| crate::units::joules_per_kelvin(v).value),
     ("N", |v| crate::units::newtons(v).value),
     ("s", |v| crate::units::seconds(v).value),
     ("h", |v| crate::units::hours(v).value),
@@ -627,6 +637,7 @@ pub const DIMENSION_ASSERTIONS: fn() = || {
     let _: uom::si::f64::Velocity = crate::units::meters_per_second(1.0);
     let _: uom::si::f64::DiffusionCoefficient = crate::units::square_meters_per_second(1.0);
     let _: uom::si::f64::Pressure = crate::units::pascals(1.0);
+    let _: uom::si::f64::HeatCapacity = crate::units::joules_per_kelvin(1.0);
     let _: uom::si::f64::Force = crate::units::newtons(1.0);
     let _: uom::si::f64::Time = crate::units::seconds(1.0);
     let _: uom::si::f64::Time = crate::units::hours(1.0);
@@ -714,6 +725,10 @@ pub const PINT_ASSERTED_UNITS: &[(&str, &str)] = &[
     (
         "K/Pa",
         "uom carries a thermodynamic temperature and a pressure but no quantity for the temperature over the pressure; the unit converts through this crate's own quantity instead.",
+    ),
+    (
+        "K/m",
+        "uom carries a thermodynamic temperature and a length but no quantity for the temperature over the length; the unit converts through this crate's own quantity instead.",
     ),
     (
         "Pa*m**6/mol**2",

@@ -1058,6 +1058,39 @@ pub struct InteractionComponent {
 
 /// One row of a `record_list` input, extracted from the mapping a caller passes.
 #[derive(Debug, Clone, Default, FromPyObject)]
+pub struct LngStream {
+    #[pyo3(item)]
+    pub inlet_t: f64,
+    #[pyo3(item)]
+    pub inlet_p: f64,
+    #[pyo3(item)]
+    pub mass_flow: f64,
+    #[pyo3(item)]
+    pub is_hot: Option<bool>,
+    #[pyo3(item)]
+    pub pressure_drop: Option<f64>,
+    #[pyo3(item)]
+    pub outlet_t: Option<f64>,
+    #[pyo3(item)]
+    pub fin_enabled: bool,
+    #[pyo3(item)]
+    pub fin_height: Option<f64>,
+    #[pyo3(item)]
+    pub fin_thickness: Option<f64>,
+    #[pyo3(item)]
+    pub fin_pitch: Option<f64>,
+    #[pyo3(item)]
+    pub strip_length: Option<f64>,
+    #[pyo3(item)]
+    pub plate_thickness: Option<f64>,
+    #[pyo3(item)]
+    pub fin_conductivity: Option<f64>,
+    #[pyo3(item)]
+    pub fin_type: Option<String>,
+}
+
+/// One row of a `record_list` input, extracted from the mapping a caller passes.
+#[derive(Debug, Clone, Default, FromPyObject)]
 pub struct LopaProtectionLayer {
     #[pyo3(item)]
     pub name: String,
@@ -1168,6 +1201,40 @@ pub struct MercuryFluidComponent {
     pub rackett_z: f64,
     #[pyo3(item)]
     pub volume_correction: f64,
+}
+
+/// One row of a `record_list` input, extracted from the mapping a caller passes.
+#[derive(Debug, Clone, Default, FromPyObject)]
+pub struct MercuryProcessEdge {
+    #[pyo3(item)]
+    pub unit_name: String,
+    #[pyo3(item)]
+    pub unit_order: f64,
+    #[pyo3(item)]
+    pub stream_index: f64,
+    #[pyo3(item)]
+    pub side: String,
+    #[pyo3(item)]
+    pub stream_order: f64,
+}
+
+/// One row of a `record_list` input, extracted from the mapping a caller passes.
+#[derive(Debug, Clone, Default, FromPyObject)]
+pub struct MercuryProcessUnit {
+    #[pyo3(item)]
+    pub name: String,
+    #[pyo3(item)]
+    pub unit_class: String,
+    #[pyo3(item)]
+    pub is_stream: bool,
+    #[pyo3(item)]
+    pub stream_index: Option<f64>,
+    #[pyo3(item)]
+    pub is_separator: bool,
+    #[pyo3(item)]
+    pub free_mercury_state: String,
+    #[pyo3(item)]
+    pub free_mercury_accumulation: f64,
 }
 
 /// One row of a `record_list` input, extracted from the mapping a caller passes.
