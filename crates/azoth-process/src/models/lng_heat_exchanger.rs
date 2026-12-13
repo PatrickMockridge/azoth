@@ -301,8 +301,10 @@ pub fn lng_heat_exchanger(
             ));
         }
     };
-    let mut defaults = Settings::default();
-    defaults.eos = cubic;
+    let mut defaults = Settings {
+        eos: cubic,
+        ..Settings::default()
+    };
     if let Some(value) = number_of_zones {
         let zones = whole("number_of_zones", value)?;
         if zones < 1 {

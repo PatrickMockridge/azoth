@@ -229,8 +229,9 @@ def test_the_block_exists_for_every_registered_id() -> None:
     # UMR-PRU-MC mercury fluid and its phase equilibrium. 570: the mercury fluid
     # converter. 571-572: the reservoir H2S estimator and its equilibration
     # temperature. 573-574: the reservoir mercury estimator and its saturation
-    # temperature.
-    assert len(registered) == 574
+    # temperature. The mercury tranche adds the process analysis and the LNG heat
+    # exchanger; the count is the tree's.
+    assert len(registered) == 577
 
 
 def test_the_rust_table_carries_exactly_the_same_ids() -> None:
