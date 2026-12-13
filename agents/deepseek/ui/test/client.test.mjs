@@ -1077,6 +1077,15 @@ test('the brand helpers name Azoth and carry the icon', () => {
   assert.equal(brandIconHref({}), undefined)
 })
 
+test('a title the runtime writes keeps Azoth first', () => {
+  const { azothFirstTitle } = load({ brand: BRAND }).internals
+  const azoth = (title) => azothFirstTitle(title, 'Azoth')
+  assert.equal(azoth('DeepSeek Harness'), 'Azoth — DeepSeek Harness')
+  assert.equal(azoth('Pump sizing — DeepSeek Harness'), 'Azoth — Pump sizing — DeepSeek Harness')
+  assert.equal(azoth('Azoth · Process engineering'), 'Azoth · Process engineering')
+  assert.equal(azoth(''), 'Azoth')
+})
+
 test('the UI registers the project view, strip, study dialog and Azoth brand', () => {
   const ui = load({ workspaces: WORKSPACES, roster: PROJECT_ROSTER, brand: BRAND })
   assert.equal(ui.entry('conversation.view', 'azoth-project').meta.label(), 'Project')

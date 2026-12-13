@@ -830,10 +830,43 @@ function brandIconHref(brand) {
   return `data:image/svg+xml,${encodeURIComponent(icon)}`
 }
 
+/** The tab title with the product first, for a title something else wrote. */
+function azothFirstTitle(current, product) {
+  const prefix = typeof product === 'string' && product.trim() ? product : 'Azoth'
+  if (typeof current !== 'string' || current.trim() === '') return prefix
+  return current.startsWith(prefix) ? current : `${prefix} — ${current}`
+}
+
+/**
+ * Hold the tab title against the runtime's own.
+ *
+ * DSH's layout writes `document.title` on mount and on every session-title change
+ * (`<session> — DeepSeek Harness`), after this entry's apply has run, and its product
+ * name is hardcoded. The entry keeps Azoth first by rewriting each title it writes; a
+ * title already beginning with the product is left alone, so the rewrite does not loop.
+ */
+function keepBrandTitle(product) {
+  if (typeof document === 'undefined' || typeof MutationObserver === 'undefined') return
+  if (typeof document.getElementsByTagName !== 'function') return
+  const element = document.getElementsByTagName('title')[0]
+  if (!element) return
+  const enforce = () => {
+    const desired = azothFirstTitle(document.title, product)
+    if (desired !== document.title) document.title = desired
+  }
+  enforce()
+  new MutationObserver(enforce).observe(element, {
+    childList: true,
+    characterData: true,
+    subtree: true,
+  })
+}
+
 function installBrand(brand) {
   if (typeof document === 'undefined') return
   const title = brandTitle(brand)
   if (title) document.title = title
+  keepBrandTitle((brand && brand.product) || 'Azoth')
   if (typeof document.querySelector === 'function') {
     const meta = document.querySelector('meta[name="apple-mobile-web-app-title"]')
     if (meta && typeof meta.setAttribute === 'function') {
@@ -3252,6 +3285,7 @@ window.__ModuleLoader__.load({
           challengeTarget,
           delegationPayload,
           brandTitle,
+          azothFirstTitle,
           brandIconHref,
           AzothBrandMark,
           AzothBrandName,
