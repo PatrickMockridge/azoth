@@ -17,7 +17,9 @@ machine-readable half is [`plugins.toml`](plugins.toml). The complete calculatio
 the index are generated from the same tree, so a lead sees the same groups the index names.
 
 The browser entry adds a **Project** tab: the agent tree, a Gantt of contract phases, the
-producer/checker matrix and a challenge composer, with a typed delegation form. The
+producer/checker matrix and a challenge composer, with a typed delegation form. It is a
+session `conversation.view`, so it appears in a started session's header after the first
+turn; `--verify-ui` boots the harness and asserts it renders. The
 deliverable workspaces are one registry, [`workspaces.toml`](workspaces.toml), enforced by
 the guard at contract and write time and by `azoth.feed package`; the direct commands are
 [`plugin/delegate.js`](plugin/delegate.js) (`/azoth-delegate`, `/azoth-study`). The brand is

@@ -45,6 +45,13 @@ panel. The hero card says what the app is for: FEED here means Front-End Enginee
 Design, the demo flowsheet is loaded by default, and results are screening values, not
 design deliverables. The starters put a complete plant-terms question in the composer.
 
+After the first turn, the conversation header carries a **Project** tab beside `Chat` and
+a compact project strip; the tab shows the agent tree, the contract Gantt, the
+producer/checker matrix, sign-offs and the typed delegation form. Both are session-scoped:
+the new-session screen hides the conversation header, so they appear only once a session
+has started. `New study workspace`, in the session-mode panel, is available on the
+new-session screen and needs no turn.
+
 The session-mode panel and the DSH preset chip read one roster. **Planner** routes the
 question through group leads and specialists with a reviewer; **Engineer — solo** is one
 engineer for a lookup or a small task; **Engineer — paired** has a checker who owns the
@@ -121,6 +128,7 @@ states the caps, the trust boundaries and the telemetry position.
 | Symptom | What to do |
 |---|---|
 | The composer is frozen and no model is listed | Connect a provider and save its key in Settings → Models. A route with no key advertises no models. |
+| I cannot find the Project tab | It appears in a started session's header, beside `Chat`, after the first turn; the new-session screen hides the conversation header. `New study workspace` is on the session-mode panel. `python tools/launch_dsh.py --verify-ui` proves the surface renders. |
 | `--check` fails | Read the failing probe: it names the path, plugin, pin or contract clause. `--check` sends nothing and is safe to repeat. |
 | A spawn is refused with `ACTIVATION_LIMIT_REACHED` | The live pool is at its cap. Lower `--max-agents` or let the planner work in waves. |
 | A spawn or close is refused with `AZOTH_RISK_*` | The scope-risk gate is holding delegation or the report: score the plan, spawn the planner assistant, apply its blocking findings and record `azoth_plan signoff`. |

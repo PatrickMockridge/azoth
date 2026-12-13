@@ -50,6 +50,7 @@ jobs:
       wheel-data: ${{ steps.plan.outputs.wheel-data }}
       ui: ${{ steps.plan.outputs.ui }}
       dsh-plugin: ${{ steps.plan.outputs.dsh-plugin }}
+      dsh-e2e: ${{ steps.plan.outputs.dsh-e2e }}
       docs-build: ${{ steps.plan.outputs.docs-build }}
       docs-drift: ${{ steps.plan.outputs.docs-drift }}
       lean-verify: ${{ steps.plan.outputs.lean-verify }}
@@ -627,6 +628,26 @@ jobs:
       - run: node --check agents/deepseek/ui/index.js
       - run: node --check agents/deepseek/ui/client.js
       - run: node --test agents/deepseek/plugin/test/*.test.mjs agents/deepseek/ui/test/*.test.mjs
+
+  dsh-e2e:
+    name: dsh-e2e
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    needs: scope
+    if: needs.scope.outputs.dsh-e2e == 'true'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: astral-sh/setup-uv@v5
+      # The pip `agent` extra supplies the harness runtime the launcher resolves; the
+      # verifier boots it, drives one turn through an in-process stub and asserts the
+      # Project tab renders. Mocked node tests cannot prove a slot reaches the page.
+      - run: uv sync --extra agent --no-install-project
+      - run: uv pip install --python .venv/bin/python playwright==1.66.0
+      - run: .venv/bin/python -m playwright install --with-deps chromium
+      - run: .venv/bin/python tools/verify_dsh_ui.py
 
   docs-build:
     name: docs-build

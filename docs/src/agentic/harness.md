@@ -505,6 +505,14 @@ the `slots`, `modelDirectories`, `conversation` and `sessions` services and regi
 | `sidebar.brand.mark` | (single occupant) | root | the Azoth mark |
 | `sidebar.brand.name` | (single occupant) | root | the Azoth wordmark |
 
+**The reach path is session-scoped.** DSH hides the conversation chrome on a blank session,
+so neither the `conversation.view` bar nor the `conversation.session.header.actions` strip
+exists until the session has had its first turn. Once it has, the view bar carries a tab
+labelled **Project** beside `Chat`, and the header carries the compact project strip that
+opens the same tab. A deployment without a routable model never leaves the blank session,
+so the cockpit is reachable only after a provider resolves and a turn is sent. The welcome
+screen's `New study workspace` button is the other root-scoped surface and needs no turn.
+
 The provider picker reads the `[providers]` table the launcher injects as
 `__AZOTH_PROVIDERS__` through DSH's `webserver/index-inject` event, joins each entry with
 DSH's configurable-provider directory for its endpoint, and writes the profile and
@@ -527,7 +535,8 @@ projection.
 
 ### The Project view and the workspace flow
 
-The Project tab is one `conversation.view` of the same entry. It reads the root session's
+The Project tab is one `conversation.view` of the same entry, so it appears in the view bar
+of a **started** session and not on the welcome screen. It reads the root session's
 `azothProject` projection (contracts, deliverables, sign-offs, risk and project root) plus
 DSH's `subagentCatalog`, `subagentTiming`, `agentTeam` and the session list
 (`parentSessionId`, `depth`, `running`, `updatedAt`, `cwd`, `agentPreset`). It renders the
@@ -642,6 +651,7 @@ across browsers require a host settings namespace, not a repository file.
 | `workspace` | the checkout (or `--workspace`) is registered without reordering the store; a missing store is a warning because a launch seeds it |
 | `preset` | the hierarchy's group coverage, prompts and counts; the engineer presets and their members; the deliverable experts |
 | `ui` | the browser entry's `client.js` and `dsh.client` manifest exist in every engineering web mode |
+| `cockpit` | the resolved runtime's web build carries the view-slot API (`>= minimum_web`); the line names the SDK/web version and the session-tab reach path. File existence is not this proof: `--verify-ui` boots the harness and asserts the tab renders |
 | `provider` | the selected provider route and model are declared, or `none` when the app will choose |
 | `providers` | which provider key variables are set, without reading their values |
 | `skills` | the exported skills are present, current and not orphaned in both global roots and every scoped tree |
@@ -665,6 +675,7 @@ second provider table, a version/path drift, an alternate launcher or a DOM sele
 | corrupt or missing workspace store | the launcher seeds or repairs without reordering; `--check` warns |
 | a preset row fails to load | DSH names the row and the preset is marked broken; a session is refused before it starts |
 | the browser entry is missing or broken | `--check` fails the `ui`/`plugin` probes; the server still starts only with the shipped UI |
+| the runtime predates the view-slot API | `--check` fails `cockpit`; a web launch refuses before writing the overlay and names the required version; `--no-ui` is the explicit opt-out. `--verify-ui` is the render proof |
 | a guard refusal | the tool result carries the reason and the plan-record line; the calculation is held, not silently dropped |
 | a credential | never written to settings, stdout, the overlay or a log; `--check` reports set/unset only |
 
@@ -713,9 +724,12 @@ finding, not a design deliverable. The provenance block says which.
 
 The pinned release is `0.2.2-rc.5`, tested on Node 22; the `0.2.3` line needs Node 24.22.3
 or later. The pin lives in `harness.toml`; the SDK range in `pyproject.toml` and the DSH UI
-plugin's `engines.dsh` (`agents/deepseek/ui/package.json`) MUST contain it. An upgrade
-changes the pin in one place, runs `--check` and the browser tests, updates this page's
-compatibility line, and only then lands.
+plugin's `engines.dsh` (`agents/deepseek/ui/package.json`) MUST contain it. The pip `agent`
+extra resolves `0.2.2rc2`, whose web build is `0.2.2-rc.2`; that build carries the
+view-slot, index-inject and session-projection APIs the cockpit uses, so it is the
+`minimum_web` floor and the installed SDK is the preferred launch runtime. An upgrade
+changes the pin in one place, runs `--check`, `--verify-ui` and the browser tests, updates
+this page's compatibility line, and only then lands.
 
 `origin/main` is the integration line. DSH work lands through short-lived branches; a
 long-lived DSH branch is not a home for the app. A PR touching the integration MUST update
@@ -729,8 +743,10 @@ The change checklist for a new plugin, mode, provider, skill root, slot or setti
    is a module of `azoth-dsh-ui` adds the clause and tests but no new row: the manifest
    records overlay rows, not browser slots.
 2. Add or extend the owner's test; add the file to the `dsh-plugin` lane or the
-   `agents/deepseek/` claim in `tools/test_scope.py`.
-3. Run `--check` and the node tests; run the heavy Python lane once at close-out.
+   `agents/deepseek/` claim in `tools/test_scope.py`. A slot or browser surface also runs
+   in the `dsh-e2e` lane, which the claim reaches.
+3. Run `--check`, `--verify-ui` and the node tests; run the heavy Python lane once at
+   close-out. **A UI claim is not done until `--verify-ui` renders it in a started session.**
 4. Update the README only with a link and orientation, never a restated count or table.
 5. If a user-visible surface is added, it is a module of `azoth-dsh-ui`; if a session
    choice is added, it is a preset; if a provider is added, it is `[providers]`.

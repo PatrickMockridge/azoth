@@ -2,8 +2,9 @@
 
 The launcher is the one place DSH-specific configuration is written, so these tests hold
 the pieces that can be checked without DSH: the overlay rows, the skill export and its
-manifest, and a check that does not touch the tree. The real boot is `launch_dsh.py
---check` against an installed DSH, which CI does not have.
+manifest, the runtime-version gate, and a check that does not touch the tree. The real
+boot is `tools/verify_dsh_ui.py`, which the `dsh-e2e` CI job runs against the installed
+runtime.
 """
 
 from __future__ import annotations
@@ -117,6 +118,7 @@ def _root(tmp_path: Path) -> Path:
                 'tested_dsh = "0.2.2-rc.5"',
                 'dsh_version = "0.2.2-rc.5"',
                 'tested_node = "22.19"',
+                'minimum_web = "0.2.2-rc.2"',
                 "max_tasks = 256",
                 "",
                 "[plugin]",
@@ -1787,3 +1789,112 @@ def test_the_risk_config_reaches_the_guard(tmp_path: Path) -> None:
         "azoth-lead-safety",
         "azoth-lead-data",
     ]
+
+
+@pytest.mark.parametrize(
+    ("found", "floor", "expected"),
+    [
+        ("0.2.2-rc.2", "0.2.2-rc.2", True),
+        ("0.2.2rc2", "0.2.2-rc.2", True),
+        ("0.2.2-rc.5", "0.2.2-rc.2", True),
+        ("0.2.3a3", "0.2.2-rc.2", True),
+        ("0.2.2", "0.2.2-rc.2", True),
+        ("0.2.1-rc.8", "0.2.2-rc.2", False),
+        ("0.2.2-rc.1", "0.2.2-rc.2", False),
+        ("not a version", "0.2.2-rc.2", False),
+    ],
+)
+def test_versions_order_npm_and_pip_spellings(found: str, floor: str, expected: bool) -> None:
+    assert launch_dsh._version_at_least(found, floor) is expected
+
+
+def test_a_runtime_without_the_view_slot_api_is_refused(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    root = _root(tmp_path)
+    args, config = _args(root)
+    monkeypatch.setattr(launch_dsh, "_runtime_web_version", lambda *_: "0.2.1-rc.8")
+    with pytest.raises(SystemExit, match=r"0\.2\.2-rc\.2"):
+        launch_dsh.ensure_ui_host(args, config, _toolchain(root))
+
+
+def test_the_pip_floor_runtime_is_admitted(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    root = _root(tmp_path)
+    args, config = _args(root)
+    monkeypatch.setattr(launch_dsh, "_runtime_web_version", lambda *_: "0.2.2-rc.2")
+    launch_dsh.ensure_ui_host(args, config, _toolchain(root))
+
+
+def test_no_ui_and_headless_skip_the_host_gate(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    root = _root(tmp_path)
+    monkeypatch.setattr(launch_dsh, "_runtime_web_version", lambda *_: "0.1.0-rc.2")
+    for extra in (["--no-ui"], ["headless", "task"]):
+        args, config = _args(root, *extra)
+        launch_dsh.ensure_ui_host(args, config, _toolchain(root))
+
+
+def test_an_unknown_runtime_version_is_refused(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    root = _root(tmp_path)
+    args, config = _args(root)
+    monkeypatch.setattr(launch_dsh, "_runtime_web_version", lambda *_: None)
+    with pytest.raises(SystemExit, match="cannot determine"):
+        launch_dsh.ensure_ui_host(args, config, _toolchain(root))
+
+
+def test_resolve_dsh_prefers_the_installed_sdk_over_npx(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    root = _root(tmp_path)
+    args, config = _args(root)
+    monkeypatch.setattr(
+        launch_dsh, "_which", lambda name: None if name == "dsh" else Path(f"/usr/bin/{name}")
+    )
+    monkeypatch.setattr(launch_dsh, "_sdk_binary", lambda: Path("/sdk/dsh"))
+    monkeypatch.setattr(
+        launch_dsh,
+        "_runtime_web_version",
+        lambda cmd, _cfg: "0.2.2-rc.2" if cmd.kind != "npx" else "0.2.2-rc.5",
+    )
+    chosen = launch_dsh.resolve_dsh(args, config)
+    assert chosen is not None
+    assert chosen.kind == "sdk"
+
+
+def test_resolve_dsh_falls_to_npx_when_the_sdk_is_older(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    root = _root(tmp_path)
+    args, config = _args(root)
+    monkeypatch.setattr(
+        launch_dsh, "_which", lambda name: None if name == "dsh" else Path(f"/usr/bin/{name}")
+    )
+    monkeypatch.setattr(launch_dsh, "_sdk_binary", lambda: Path("/sdk/dsh"))
+    monkeypatch.setattr(
+        launch_dsh,
+        "_runtime_web_version",
+        lambda cmd, _cfg: "0.2.1-rc.8" if cmd.kind != "npx" else "0.2.2-rc.5",
+    )
+    chosen = launch_dsh.resolve_dsh(args, config)
+    assert chosen is not None
+    assert chosen.kind == "npx"
+
+
+def test_the_cockpit_check_names_the_version_and_reach_path(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    root = _root(tmp_path)
+    args, config = _args(root)
+    monkeypatch.setattr(launch_dsh, "_runtime_web_version", lambda *_: "0.2.2-rc.2")
+    check = launch_dsh._probe_cockpit(args, config, _toolchain(root))
+    assert check.status == "ok"
+    assert "0.2.2-rc.2" in check.detail
+    assert "--verify-ui" in check.detail
+
+
+def test_verify_ui_is_a_launcher_entry() -> None:
+    args = launch_dsh.parser().parse_args(["--verify-ui"])
+    assert args.verify_ui is True

@@ -146,6 +146,163 @@ def resolve_python(args: argparse.Namespace) -> Path:
     raise SystemExit(f"launch_dsh: python executable not found: {args.python or sys.executable}")
 
 
+def _mode(args: argparse.Namespace) -> str:
+    return "headless" if args.headless else "web" if args.web else args.mode
+
+
+def _ui_mounted(args: argparse.Namespace) -> bool:
+    """Whether this launch mounts the browser cockpit and so needs the view-slot API."""
+    return (
+        not getattr(args, "no_ui", False)
+        and args.persona == "engineer"
+        and _mode(args) in ("web", "check")
+    )
+
+
+def _web_floor(config: dict[str, Any]) -> str:
+    return str((config.get("harness") or {}).get("minimum_web", "0.2.2-rc.2"))
+
+
+def _version_key(text: str) -> tuple[int, int, int, int, int] | None:
+    """A sortable key for npm (`0.2.2-rc.5`) and pip (`0.2.2rc2`, `0.2.3a3`) spellings."""
+    match = re.search(
+        r"(\d+)\.(\d+)\.(\d+)(?:[.-]?(alpha|beta|rc|a|b)[.-]?(\d+))?", text, re.IGNORECASE
+    )
+    if match is None:
+        return None
+    major, minor, patch = (int(part) for part in match.group(1, 2, 3))
+    label, serial = match.group(4), match.group(5)
+    if label is None:
+        return (major, minor, patch, 3, 0)
+    rank = {"a": 0, "alpha": 0, "b": 1, "beta": 1, "rc": 2}.get(label.lower())
+    if rank is None:
+        return None
+    return (major, minor, patch, rank, int(serial or 0))
+
+
+def _version_at_least(found: str, floor: str) -> bool:
+    left, right = _version_key(found), _version_key(floor)
+    return left is not None and right is not None and left >= right
+
+
+def _sdk_web_version() -> str | None:
+    """The web build the pip-installed runtime carries, from its own downloads manifest.
+
+    Read from the installed package rather than by running `dsh --version`: the Python
+    runtime command refuses to start without an explicit `DSH_HOME`, even for a version.
+    """
+    try:
+        spec = importlib.util.find_spec("deepseek_harness_runtime")
+    except (ImportError, ValueError):
+        return None
+    if spec is None or spec.submodule_search_locations is None:
+        return None
+    for base in spec.submodule_search_locations:
+        for manifest in sorted(Path(base).glob("runtime/*/downloads.json")):
+            try:
+                document = json.loads(manifest.read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                continue
+            version = document.get("version")
+            if version:
+                return str(version)
+    return None
+
+
+def _installed_web_version(executable: Path) -> str | None:
+    """The web build behind an installed harness executable, without running it.
+
+    A venv script's SDK carries `runtime/<target>/downloads.json`; an npm `dsh` is a
+    symlink into a package whose `package.json` names the release.
+    """
+    for manifest in sorted(
+        executable.parent.parent.glob(
+            "lib/python*/site-packages/deepseek_harness_runtime/runtime/*/downloads.json"
+        )
+    ):
+        try:
+            document = json.loads(manifest.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        version = document.get("version")
+        if version:
+            return str(version)
+    try:
+        target = executable.resolve()
+    except OSError:
+        target = executable
+    for parent in (target.parent, *target.parent.parents):
+        package = parent / "package.json"
+        if not package.is_file():
+            continue
+        try:
+            document = json.loads(package.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        if document.get("name") in ("@deepseek-ai/dsh", "dsh"):
+            version = document.get("version")
+            if version:
+                return str(version)
+    return None
+
+
+def _runtime_web_version(cmd: Command, config: dict[str, Any]) -> str | None:
+    """The web asset version a resolved harness carries, as far as it can be known."""
+    if cmd.kind == "npx":
+        # The command is built from `dsh_version`, so the pin is what npx fetches.
+        return str(config["harness"]["dsh_version"])
+    if cmd.kind == "sdk":
+        from_manifest = _sdk_web_version()
+        if from_manifest is not None:
+            return from_manifest
+    installed = _installed_web_version(Path(cmd.argv[0]))
+    if installed is not None:
+        return installed
+    try:
+        proc = subprocess.run(
+            cmd.with_args("--version"), capture_output=True, text=True, timeout=30, check=False
+        )
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+    return _version(proc.stdout + proc.stderr)
+
+
+def _dsh_candidates(
+    args: argparse.Namespace, config: dict[str, Any]
+) -> tuple[Command | None, Command | None, Command | None]:
+    found = _which("dsh")
+    path_cmd = Command((str(found),)) if found else None
+    sdk = _sdk_binary()
+    sdk_cmd = Command((str(sdk),), kind="sdk") if sdk else None
+    npx_cmd = None
+    if not args.no_npx:
+        npx = _which("npx")
+        if npx:
+            version = str(config["harness"]["dsh_version"])
+            npx_cmd = Command((str(npx), "--yes", f"@deepseek-ai/dsh@{version}"), kind="npx")
+    return path_cmd, npx_cmd, sdk_cmd
+
+
+def ensure_ui_host(args: argparse.Namespace, config: dict[str, Any], tc: Toolchain) -> None:
+    """Refuse a web launch whose runtime cannot host the cockpit's view slot."""
+    if not _ui_mounted(args):
+        return
+    floor = _web_floor(config)
+    found = _runtime_web_version(tc.dsh, config)
+    if found is None:
+        raise SystemExit(
+            f"launch_dsh: cannot determine the web version of `{tc.dsh}`; the Azoth UI needs "
+            f">= {floor}. Pass --dsh a dsh >= {floor}, or --no-ui to launch without the cockpit"
+        )
+    if not _version_at_least(found, floor):
+        raise SystemExit(
+            f"launch_dsh: `{tc.dsh}` is web {found}, older than {floor}. That build has no "
+            "conversation-view slot, index-inject or session projections, so the Azoth "
+            "cockpit would not appear. Allow npx so the launcher fetches the tested pin, "
+            f"pass --dsh a dsh >= {floor}, or --no-ui to launch without the cockpit"
+        )
+
+
 def resolve_dsh(args: argparse.Namespace, config: dict[str, Any]) -> Command | None:
     explicit = args.dsh or os.environ.get("AZOTH_DSH")
     if explicit:
@@ -156,19 +313,20 @@ def resolve_dsh(args: argparse.Namespace, config: dict[str, Any]) -> Command | N
         if found:
             return Command((str(found),))
         raise SystemExit(f"launch_dsh: --dsh {explicit!r} is not an executable")
-    found = _which("dsh")
-    if found:
-        return Command((str(found),))
-    sdk = _sdk_binary()
-    if sdk:
-        return Command((str(sdk),))
-    if args.no_npx:
-        return None
-    npx = _which("npx")
-    if npx:
-        version = str(config["harness"]["dsh_version"])
-        return Command((str(npx), "--yes", f"@deepseek-ai/dsh@{version}"), kind="npx")
-    return None
+    path_cmd, npx_cmd, sdk_cmd = _dsh_candidates(args, config)
+    if _ui_mounted(args):
+        floor = _web_floor(config)
+        for candidate in (path_cmd, sdk_cmd, npx_cmd):
+            if candidate is None:
+                continue
+            found = _runtime_web_version(candidate, config)
+            if found is not None and _version_at_least(found, floor):
+                return candidate
+    if path_cmd is not None:
+        return path_cmd
+    if sdk_cmd is not None:
+        return sdk_cmd
+    return npx_cmd
 
 
 def resolve_azoth(args: argparse.Namespace) -> Command | None:
@@ -1912,7 +2070,7 @@ def build_overlay(
 ) -> list[dict[str, Any]]:
     rows: list[dict[str, Any]] = []
     inserts: list[dict[str, Any]] = []
-    mode = "headless" if args.headless else "web" if args.web else args.mode
+    mode = _mode(args)
     study = _study(config, args.study)
     provider = ""
     selected = ""
@@ -1953,7 +2111,12 @@ def build_overlay(
             }
         )
     ui = tc.root / "agents" / "deepseek" / "ui" / "index.js"
-    if args.persona == "engineer" and mode == "web" and ui.is_file():
+    if (
+        args.persona == "engineer"
+        and mode == "web"
+        and not getattr(args, "no_ui", False)
+        and ui.is_file()
+    ):
         inserts.append(
             {
                 "id": "azoth-ui",
@@ -2379,6 +2542,22 @@ def _probe_dsh(args: argparse.Namespace, tc: Toolchain, env: dict[str, str]) -> 
     if major_minor != (0, 2):
         return Check("dsh", "warn", f"{found} is outside the tested 0.2 line")
     return Check("dsh", "ok", f"{found} ({tc.dsh})")
+
+
+def _probe_cockpit(args: argparse.Namespace, config: dict[str, Any], tc: Toolchain) -> Check:
+    if not _ui_mounted(args):
+        return Check("cockpit", "ok", "not mounted (headless, software persona or --no-ui)")
+    floor = _web_floor(config)
+    found = _runtime_web_version(tc.dsh, config)
+    if found is None:
+        return Check("cockpit", "fail", f"cannot determine the web version of {tc.dsh}")
+    if not _version_at_least(found, floor):
+        return Check("cockpit", "fail", f"web {found} via {tc.dsh}; needs >= {floor}")
+    return Check(
+        "cockpit",
+        "ok",
+        f"web {found} via {tc.dsh}; Project is a session tab; --verify-ui renders it",
+    )
 
 
 def _probe_node(
@@ -3056,6 +3235,7 @@ def run_checks(args: argparse.Namespace, config: dict[str, Any]) -> list[Check]:
         )
         checks.append(_probe_python(args, tc, env))
         checks.append(_probe_dsh(args, tc, env))
+        checks.append(_probe_cockpit(args, config, tc))
         if tc.dsh.kind == "npx":
             checks.append(_probe_node(args, tc, config, env))
         checks.append(_probe_azoth(args, tc, env, study))
@@ -3124,6 +3304,7 @@ def _launch(args: argparse.Namespace, config: dict[str, Any]) -> int:
     if args.permission_mode is None:
         raise SystemExit("launch_dsh: choose --permission-mode read-only or workspace-write")
     tc = resolve(args, config)
+    ensure_ui_host(args, config, tc)
     warning = key_warning(args, config, tc.dsh_home)
     if warning:
         print(f"launch_dsh: {warning}", file=sys.stderr)
@@ -3191,6 +3372,19 @@ def parser() -> argparse.ArgumentParser:
     p.add_argument("--root", default=str(ROOT))
     p.add_argument("--dsh")
     p.add_argument("--no-npx", action="store_true")
+    p.add_argument(
+        "--no-ui",
+        action="store_true",
+        help=(
+            "launch the web profile without the Azoth cockpit "
+            "(the runtime gets no view-slot plugin)"
+        ),
+    )
+    p.add_argument(
+        "--verify-ui",
+        action="store_true",
+        help="boot the harness and assert the Project tab renders in a real session",
+    )
     p.add_argument("--python")
     p.add_argument("--azoth-bin")
     p.add_argument("--node")
@@ -3328,6 +3522,15 @@ def main(argv: list[str] | None = None) -> int:
         demo = Path(args.root) / "specs" / "flowsheets" / "demo.toml"
         if demo.is_file():
             args.flowsheet = str(demo)
+
+    if args.verify_ui:
+        script = Path(args.root) / "tools" / "verify_dsh_ui.py"
+        argv = [sys.executable, str(script)]
+        if args.dsh:
+            argv.extend(["--dsh", args.dsh])
+        if args.no_npx:
+            argv.append("--no-npx")
+        return subprocess.run(argv, check=False).returncode
 
     if args.mode == "check" or args.print_config or args.dry_run:
         if args.mode == "check":
