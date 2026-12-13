@@ -825,7 +825,7 @@ ROOT_CLAIMS: dict[str, Claim] = {
             ),
         ),
         files=(f"{TESTS}/test_launch_dsh.py", f"{TESTS}/test_engineer_pair.py"),
-        jobs=("dsh-plugin",),
+        jobs=("dsh-plugin", "dsh-e2e"),
     ),
     "agents/index.toml": Claim(
         commands=(
@@ -1193,6 +1193,10 @@ def claims(path: str) -> Claim:
         if path == "tools/check_notebooks.py":
             # The tool's own test is local; the notebooks job is what proves it against them.
             return Claim(tools=("check_notebooks",), jobs=("notebooks",))
+        if path in ("tools/launch_dsh.py", "tools/verify_dsh_ui.py"):
+            # The browser proof runs on a runner with the harness installed; the tool's own
+            # unit test is local.
+            return Claim(tools=(Path(path).stem,), jobs=("dsh-e2e",))
         return Claim(tools=(Path(path).stem,))
 
     if path == "databank/README.md":

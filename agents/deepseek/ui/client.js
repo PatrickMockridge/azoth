@@ -2472,6 +2472,7 @@ window.__ModuleLoader__.load({
         'remote.session',
         'remote.settings',
         'remote.commands',
+        'remote.agentPresets',
         'remote.subagents',
         'remote.directoryPicker',
         'remote.workspace',

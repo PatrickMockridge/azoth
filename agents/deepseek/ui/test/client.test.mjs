@@ -210,18 +210,18 @@ function load(overrides = {}, config = { providers: PROVIDERS }) {
       return target[property]
     },
   })
-  module
-    .factory((identifier) => {
-      if (identifier === 'react') return React
-      throw new Error(`unexpected require: ${identifier}`)
-    })
-    .apply(ctx)
+  const exported = module.factory((identifier) => {
+    if (identifier === 'react') return React
+    throw new Error(`unexpected require: ${identifier}`)
+  })
+  exported.apply(ctx)
   const internals = sandbox.__AZOTH_INTERNALS__
   return {
     slots,
     ctx,
     blocks,
     internals,
+    inject: exported.inject,
     settingsWrites,
     credentialWrites,
     entries(name) {
@@ -1084,6 +1084,22 @@ test('a title the runtime writes keeps Azoth first', () => {
   assert.equal(azoth('Pump sizing — DeepSeek Harness'), 'Azoth — Pump sizing — DeepSeek Harness')
   assert.equal(azoth('Azoth · Process engineering'), 'Azoth · Process engineering')
   assert.equal(azoth(''), 'Azoth')
+})
+
+test('the browser entry injects every remote service it reads', () => {
+  // **A sub-remote is its own service.** Reading `remote.agentPresets` while only
+  // `remote` is injected throws in the real host, and a hand-built ctx cannot see it
+  // because the mock answers the property regardless of the declaration.
+  const { inject } = load()
+  for (const service of [
+    'remote',
+    'remote.commands',
+    'remote.agentPresets',
+    'remote.subagents',
+    'remote.directoryPicker',
+  ]) {
+    assert.ok(inject.includes(service), `inject omits ${service}`)
+  }
 })
 
 test('the UI registers the project view, strip, study dialog and Azoth brand', () => {

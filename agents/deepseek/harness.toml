@@ -10,6 +10,14 @@
 tested_dsh = "0.2.2-rc.5"
 dsh_version = "0.2.2-rc.5"
 tested_node = "22.19"
+# The oldest web build that carries the conversation-view slot API the Azoth browser entry
+# registers into (`conversation.view`, `conversation.session.header.actions`,
+# `webserver/index-inject`, session projections). The pip `agent` extra floors at 0.2.2rc2,
+# whose web assets are `0.2.2-rc.2`, and that build has the API; anything older is refused
+# rather than started without the cockpit. The Project tab itself lives inside a started
+# session - a blank session hides the conversation chrome - so `--verify-ui` drives a first
+# turn before it asserts the tab.
+minimum_web = "0.2.2-rc.2"
 max_tasks = 256
 
 [manual]
