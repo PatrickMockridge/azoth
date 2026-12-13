@@ -492,6 +492,7 @@ pub fn result_fields(calc_id: &str) -> Vec<String> {
         "process.jet_fire" => azoth_process::models::jet_fire::JetFireResult::FIELDS.to_vec(),
         "process.leak_blowdown" => azoth_process::models::leak_blowdown::LeakBlowdownResult::FIELDS.to_vec(),
         "process.legacy_screening_release" => azoth_process::models::legacy_screening_release::LegacyScreeningReleaseResult::FIELDS.to_vec(),
+        "process.lng_heat_exchanger" => azoth_process::models::lng_heat_exchanger::LngHeatExchangerResult::FIELDS.to_vec(),
         "process.lopa" => azoth_process::models::lopa::LopaResult::FIELDS.to_vec(),
         "process.mah_bow_tie_skeleton" => azoth_process::models::mah_bow_tie_skeleton::MahBowTieSkeletonResult::FIELDS.to_vec(),
         "process.manifold" => azoth_process::models::manifold::ManifoldResult::FIELDS.to_vec(),

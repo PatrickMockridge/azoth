@@ -491,6 +491,7 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<crate::transport_gen::PyJetFireResult>()?;
     m.add_class::<crate::transport_gen::PyLeakBlowdownResult>()?;
     m.add_class::<crate::transport_gen::PyLegacyScreeningReleaseResult>()?;
+    m.add_class::<crate::transport_gen::PyLngHeatExchangerResult>()?;
     m.add_class::<crate::transport_gen::PyLopaResult>()?;
     m.add_class::<crate::transport_gen::PyMahBowTieSkeletonResult>()?;
     m.add_class::<crate::transport_gen::PyManifoldResult>()?;
@@ -684,6 +685,9 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<crate::record_outputs_gen::PyLeakBlowdownPoint>()?;
     m.add_class::<crate::record_outputs_gen::PyLegacyScreeningReleaseStation>()?;
     m.add_class::<crate::record_outputs_gen::PyLiteratureCaseRow>()?;
+    m.add_class::<crate::record_outputs_gen::PyLngStreamRow>()?;
+    m.add_class::<crate::record_outputs_gen::PyLngTransientRow>()?;
+    m.add_class::<crate::record_outputs_gen::PyLngZoneRow>()?;
     m.add_class::<crate::record_outputs_gen::PyLopaLayerContribution>()?;
     m.add_class::<crate::record_outputs_gen::PyMahBarrier>()?;
     m.add_class::<crate::record_outputs_gen::PyMahConsequence>()?;
@@ -2024,6 +2028,10 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::leak_blowdown, m)?)?;
     m.add_function(wrap_pyfunction!(
         crate::wrappers_gen::legacy_screening_release,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::lng_heat_exchanger,
         m
     )?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::lopa, m)?)?;

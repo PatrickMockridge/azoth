@@ -41,6 +41,8 @@ CANONICAL_UNITS: Final[dict[str, str]] = {
     "Pa": "pascal",
     "Pa/K": "pascal/kelvin",
     "K/Pa": "kelvin/pascal",
+    "K/m": "kelvin/meter",
+    "J/K": "joule/kelvin",
     "N": "newton",
     "s": "second",
     "h": "hour",

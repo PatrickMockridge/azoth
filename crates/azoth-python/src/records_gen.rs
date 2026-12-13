@@ -1073,6 +1073,39 @@ pub struct InteractionComponent {
 
 /// One row of a `record_list` input, extracted from the mapping a caller passes.
 #[derive(Debug, Clone, Default, FromPyObject)]
+pub struct LngStream {
+    #[pyo3(item)]
+    pub inlet_t: f64,
+    #[pyo3(item)]
+    pub inlet_p: f64,
+    #[pyo3(item)]
+    pub mass_flow: f64,
+    #[pyo3(item)]
+    pub is_hot: Option<bool>,
+    #[pyo3(item)]
+    pub pressure_drop: Option<f64>,
+    #[pyo3(item)]
+    pub outlet_t: Option<f64>,
+    #[pyo3(item)]
+    pub fin_enabled: bool,
+    #[pyo3(item)]
+    pub fin_height: Option<f64>,
+    #[pyo3(item)]
+    pub fin_thickness: Option<f64>,
+    #[pyo3(item)]
+    pub fin_pitch: Option<f64>,
+    #[pyo3(item)]
+    pub strip_length: Option<f64>,
+    #[pyo3(item)]
+    pub plate_thickness: Option<f64>,
+    #[pyo3(item)]
+    pub fin_conductivity: Option<f64>,
+    #[pyo3(item)]
+    pub fin_type: Option<String>,
+}
+
+/// One row of a `record_list` input, extracted from the mapping a caller passes.
+#[derive(Debug, Clone, Default, FromPyObject)]
 pub struct LopaProtectionLayer {
     #[pyo3(item)]
     pub name: String,

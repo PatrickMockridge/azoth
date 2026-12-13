@@ -578,6 +578,7 @@ Five sections, and the difference between them is the point:
 - [`process.jet_fire`](./process/jet_fire.md) — Jet fire radiation
 - [`process.leak_blowdown`](./process/leak_blowdown.md) — Vessel leak blowdown
 - [`process.legacy_screening_release`](./process/legacy_screening_release.md) — Legacy orifice screening release
+- [`process.lng_heat_exchanger`](./process/lng_heat_exchanger.md) — LNG heat exchanger
 - [`process.lopa`](./process/lopa.md) — Layer of protection analysis
 - [`process.mah_bow_tie_skeleton`](./process/mah_bow_tie_skeleton.md) — MAH bow-tie skeleton
 - [`process.manifold`](./process/manifold.md) — Manifold

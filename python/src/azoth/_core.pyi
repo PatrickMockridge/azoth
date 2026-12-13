@@ -961,6 +961,24 @@ class HazopGridParameter(TypedDict):
 
     parameter: str
 
+class LngStream(TypedDict):
+    """One row of a `record_list` input, as the extension takes it: the named fields the spec declares, each as the SI magnitude it crosses as."""
+
+    inlet_t: float
+    inlet_p: float
+    mass_flow: float
+    is_hot: bool | None
+    pressure_drop: float | None
+    outlet_t: float | None
+    fin_enabled: bool
+    fin_height: float | None
+    fin_thickness: float | None
+    fin_pitch: float | None
+    strip_length: float | None
+    plate_thickness: float | None
+    fin_conductivity: float | None
+    fin_type: str | None
+
 class LopaProtectionLayer(TypedDict):
     """One row of a `record_list` input, as the extension takes it: the named fields the spec declares, each as the SI magnitude it crosses as."""
 
@@ -2374,6 +2392,43 @@ class LegacyScreeningReleaseStation:
     liquid_density: Qty | None
     gas_velocity: Qty | None
     liquid_velocity: Qty | None
+
+@final
+class LngStreamRow:
+    """one row per inlet stream."""
+
+    index: float
+    is_hot: bool
+    inlet_t: Qty
+    outlet_t: Qty
+    inlet_p: Qty
+    duty: Qty
+    computed_dp: Qty
+    j_factor: float
+    f_factor: float
+    fin_hydraulic_diameter: Qty | None
+    fin_sigma: float | None
+    fin_beta: Qty | None
+
+@final
+class LngZoneRow:
+    """one row per effective zone."""
+
+    index: float
+    ua: Qty
+    mita: Qty
+    exergy_destruction: Qty
+    thermal_gradient: Qty
+    freeze_out_risk: bool
+
+@final
+class LngTransientRow:
+    """one row per cool-down step; empty when no cool-down input is given."""
+
+    time: Qty
+    metal_temperature: Qty
+    fluid_outlet_temperature: Qty
+    duty: Qty
 
 @final
 class LopaLayerContribution:
@@ -7960,6 +8015,49 @@ class LegacyScreeningReleaseResult:
     stations: list[LegacyScreeningReleaseStation]
     diagnostics: list[HemReleaseDiagnostic]
     diagnostic_codes: list[str]
+    warnings: list[Warning]
+
+@final
+class LngHeatExchangerResult:
+    duty: Qty
+    energy_residual: Qty
+    pinch: Qty
+    specified_approach: Qty
+    maximum_feasible_approach: Qty | None
+    ua: Qty
+    outlet_temperatures: list[Qty]
+    mita: Qty
+    mita_zone_index: float
+    number_of_effective_zones: float
+    ua_per_zone: list[Qty]
+    mita_per_zone: list[Qty]
+    exergy_destruction_per_zone: list[Qty]
+    total_exergy_destruction: Qty
+    second_law_efficiency: float
+    has_freeze_out_risk: bool
+    thermal_stress_warning: bool
+    thermal_gradient_per_zone: list[Qty]
+    zone_temperature_hot: list[Qty]
+    zone_temperature_cold: list[Qty]
+    hot_curve_duty: list[Qty]
+    hot_curve_temperature: list[Qty]
+    cold_curve_duty: list[Qty]
+    cold_curve_temperature: list[Qty]
+    stream_results: list[LngStreamRow]
+    zones: list[LngZoneRow]
+    transient_points: list[LngTransientRow]
+    core_length: Qty
+    core_width: Qty
+    core_height: Qty
+    core_layers: float
+    core_weight: Qty
+    core_volume: Qty
+    core_thermal_mass: Qty
+    solver_status: str
+    solver_message: str
+    mercury_risk_present: bool
+    mercury_risk_message: str
+    exchanger_type: str
     warnings: list[Warning]
 
 @final
@@ -14120,6 +14218,32 @@ def legacy_screening_release(
     discharge_coefficient: float,
     back_pressure: float,
 ) -> LegacyScreeningReleaseResult: ...
+def lng_heat_exchanger(
+    components: list[str],
+    eos: str,
+    stream_z: list[list[float]],
+    streams: list[LngStream],
+    number_of_zones: float | None = None,
+    temperature_approach: float | None = None,
+    reference_temperature: float | None = None,
+    adaptive_refinement: bool | None = None,
+    max_adaptive_zones: float | None = None,
+    adaptive_threshold_factor: float | None = None,
+    reuse_zone_flash_state: bool | None = None,
+    flow_maldistribution_factor: float | None = None,
+    max_allowable_thermal_gradient: float | None = None,
+    core_length: float | None = None,
+    core_width: float | None = None,
+    core_height: float | None = None,
+    core_thermal_mass: float | None = None,
+    exchanger_type: str | None = None,
+    size_core: bool | None = None,
+    cooldown_target_t: float | None = None,
+    cooldown_ambient_t: float | None = None,
+    cooldown_steps: float | None = None,
+    cooldown_hours: float | None = None,
+    mercury_ppb: float | None = None,
+) -> LngHeatExchangerResult: ...
 def lopa(
     initiating_event_frequency_per_year: float,
     target_frequency_per_year: float,

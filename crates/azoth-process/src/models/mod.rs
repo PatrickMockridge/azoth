@@ -103,6 +103,7 @@ pub mod inherent_safety;
 pub mod jet_fire;
 pub mod leak_blowdown;
 pub mod legacy_screening_release;
+pub mod lng_heat_exchanger;
 pub mod lopa;
 pub mod mah_bow_tie_skeleton;
 pub mod manifold;
@@ -316,6 +317,10 @@ pub use inherent_safety::{InherentSafetyResult, inherent_safety};
 pub use jet_fire::{JetFireResult, jet_fire};
 pub use leak_blowdown::{LeakBlowdownResult, leak_blowdown};
 pub use legacy_screening_release::{LegacyScreeningReleaseResult, legacy_screening_release};
+pub use lng_heat_exchanger::{
+    LngHeatExchangerResult, LngStream, LngStreamRow, LngTransientRow, LngZoneRow,
+    lng_heat_exchanger,
+};
 pub use lopa::{
     LopaLayerContribution, LopaProtectionLayer, LopaResult, Sts0131PressureCategory, lopa,
 };

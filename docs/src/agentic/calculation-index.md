@@ -497,6 +497,7 @@ Every registered calculation and model, grouped by namespace, with what it is fo
 | [`process.jet_fire`](../process/jet_fire.md) | Jet fire radiation | `partially_verified` | `azoth-flare-radiation-screening`, `azoth-jet-fire-radiation-screening` |
 | [`process.leak_blowdown`](../process/leak_blowdown.md) | Vessel leak blowdown | `partially_verified` | — |
 | [`process.legacy_screening_release`](../process/legacy_screening_release.md) | Legacy orifice screening release | `partially_verified` | — |
+| [`process.lng_heat_exchanger`](../process/lng_heat_exchanger.md) | LNG heat exchanger | `partially_verified` | — |
 | [`process.lopa`](../process/lopa.md) | Layer of protection analysis | `partially_verified` | — |
 | [`process.mah_bow_tie_skeleton`](../process/mah_bow_tie_skeleton.md) | MAH bow-tie skeleton | `partially_verified` | — |
 | [`process.manifold`](../process/manifold.md) | Manifold | `partially_verified` | — |

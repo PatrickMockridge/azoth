@@ -233,6 +233,10 @@ SELF_ASSERTED_EXPECTATIONS: frozenset[str] = frozenset(
         "contaminant_condensation_expected",
         # The mercury process analysis's free-mercury flag; its model tests read the cases.
         "has_free_mercury",
+        # The LNG exchanger's zone flags; its model tests read the cases.
+        "has_freeze_out_risk",
+        "thermal_stress_warning",
+        "mercury_risk_present",
         # The asphaltene fitting's solved flag and the benchmark's pairwise agreement
         # flag; the models' own tests read the cases and assert them, and
         # `python/tests/models/test_model_cases.py` compares them on both backends.

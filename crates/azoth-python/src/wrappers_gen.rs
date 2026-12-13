@@ -12896,6 +12896,91 @@ pub fn legacy_screening_release(
     .map_err(|e| to_pyerr(py, e))
 }
 
+/// LNG heat exchanger.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (components, eos, stream_z, streams, number_of_zones, temperature_approach, reference_temperature, adaptive_refinement, max_adaptive_zones, adaptive_threshold_factor, reuse_zone_flash_state, flow_maldistribution_factor, max_allowable_thermal_gradient, core_length, core_width, core_height, core_thermal_mass, exchanger_type, size_core, cooldown_target_t, cooldown_ambient_t, cooldown_steps, cooldown_hours, mercury_ppb))]
+#[pyo3(
+    text_signature = "(components, eos, stream_z, streams, number_of_zones, temperature_approach, reference_temperature, adaptive_refinement, max_adaptive_zones, adaptive_threshold_factor, reuse_zone_flash_state, flow_maldistribution_factor, max_allowable_thermal_gradient, core_length, core_width, core_height, core_thermal_mass, exchanger_type, size_core, cooldown_target_t, cooldown_ambient_t, cooldown_steps, cooldown_hours, mercury_ppb)"
+)]
+#[allow(clippy::too_many_arguments)] // The signature is the spec's declared inputs.
+pub fn lng_heat_exchanger(
+    py: Python<'_>,
+    components: Vec<String>,
+    eos: &str,
+    stream_z: Vec<Vec<f64>>,
+    streams: Vec<crate::records_gen::LngStream>,
+    number_of_zones: Option<f64>,
+    temperature_approach: Option<f64>,
+    reference_temperature: Option<f64>,
+    adaptive_refinement: Option<bool>,
+    max_adaptive_zones: Option<f64>,
+    adaptive_threshold_factor: Option<f64>,
+    reuse_zone_flash_state: Option<bool>,
+    flow_maldistribution_factor: Option<f64>,
+    max_allowable_thermal_gradient: Option<f64>,
+    core_length: Option<f64>,
+    core_width: Option<f64>,
+    core_height: Option<f64>,
+    core_thermal_mass: Option<f64>,
+    exchanger_type: Option<&str>,
+    size_core: Option<bool>,
+    cooldown_target_t: Option<f64>,
+    cooldown_ambient_t: Option<f64>,
+    cooldown_steps: Option<f64>,
+    cooldown_hours: Option<f64>,
+    mercury_ppb: Option<f64>,
+) -> PyResult<crate::transport_gen::PyLngHeatExchangerResult> {
+    let streams_records: Vec<azoth_process::models::lng_heat_exchanger::LngStream> = streams
+        .into_iter()
+        .map(|row| azoth_process::models::lng_heat_exchanger::LngStream {
+            inlet_t: row.inlet_t,
+            inlet_p: row.inlet_p,
+            mass_flow: row.mass_flow,
+            is_hot: row.is_hot,
+            pressure_drop: row.pressure_drop,
+            outlet_t: row.outlet_t,
+            fin_enabled: row.fin_enabled,
+            fin_height: row.fin_height,
+            fin_thickness: row.fin_thickness,
+            fin_pitch: row.fin_pitch,
+            strip_length: row.strip_length,
+            plate_thickness: row.plate_thickness,
+            fin_conductivity: row.fin_conductivity,
+            fin_type: row.fin_type,
+        })
+        .collect();
+    azoth_process::models::lng_heat_exchanger::lng_heat_exchanger(
+        &components,
+        eos,
+        &stream_z,
+        &streams_records,
+        number_of_zones,
+        temperature_approach,
+        reference_temperature,
+        adaptive_refinement,
+        max_adaptive_zones,
+        adaptive_threshold_factor,
+        reuse_zone_flash_state,
+        flow_maldistribution_factor,
+        max_allowable_thermal_gradient,
+        core_length,
+        core_width,
+        core_height,
+        core_thermal_mass,
+        exchanger_type,
+        size_core,
+        cooldown_target_t,
+        cooldown_ambient_t,
+        cooldown_steps,
+        cooldown_hours,
+        mercury_ppb,
+    )
+    .map(|r| crate::transport_gen::PyLngHeatExchangerResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
 /// Layer of protection analysis.
 ///
 /// All arguments are SI magnitudes. See the module documentation for why.

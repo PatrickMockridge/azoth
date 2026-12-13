@@ -1,0 +1,454 @@
+id = "process.lng_heat_exchanger"
+name = "LNG heat exchanger"
+kind = "procedure"
+assumptions = [
+    "**The port takes recorded stream rows, not a process object.** The class registers `StreamInterface` objects and solves their outlets; the port takes each stream's inlet temperature, pressure, mass flow and composition as a row, and never builds a `ProcessSystem`.",
+    "**The outlet-temperature solve is the parent's.** `MultiStreamHeatExchanger2.run` supplies the one- and two-unknown passes, which the port reproduces; three or more unknown outlets are refused.",
+    "**The parent's random restart is replaced.** A deterministic midpoint restart stands in for `resetOfExtremesAndStalls`'s `ThreadLocalRandom` draws; where the deterministic passes cannot meet the approach the port returns the best energy-balanced state and reports the status.",
+    "**Every zone flash is `TPflash` on the stream's own fluid.** The class clones the stream fluid, sets the zone temperature and pressure and flashes; the port flashes the stream's mixture at the zone state with `eos.pt_flash`. The pressure floor is 0.01 bara, the class's own.",
+    "**The overall density is the physical-properties one.** `getDensity(\"kg/m3\")` is the beta-weighted volume with the Peneloux volume shift, not the cubic's `ZRT/P`; the zone density uses the same arithmetic the mercury bed's density does.",
+    "**The viscosity is phase 0's.** `getPhase(0).getViscosity` reads the least-dense phase after the flash's density ordering, with that phase's composition through `eos.viscosity`.",
+    "**The composite temperature is the mass-weighted one.** `compositeTempAdaptive` averages each side's boundary temperatures by mass flow; the hot side is indexed from the hot end. The class's per-zone MITA is `min(dT1, dT2)` of those curves, and the zones are ordered from the cold end.",
+    "**The thermal gradient needs a core length.** The class divides the zone temperature change by `coreLength/numberOfZones` only when the core length is positive; otherwise the gradient is zero and no warning is raised.",
+    "**The freeze flag ignores CO2.** The class compares the four zone boundary temperatures with the hardcoded -56.6 C and does not read the composition; the port reproduces that literal.",
+    "**`sizeCore` ignores its own j-factor read.** The class computes `jAvg` and then never uses it, sizing with the fixed `hEst = 400 W/(m2 K)`; the port reproduces the dead read rather than correcting it.",
+    "**Mercury risk is the class's threshold.** The risk is present when `exchangerType` is `BAHX` case-insensitively and the given ppb exceeds 10.0 strictly; the message is the class's `CRITICAL:` sentence.",
+    "**Cooldown needs UA and thermal mass.** The class warns and returns when either is missing; the port refuses with a typed error instead, because a silent empty result is not a value.",
+    "**The mechanical design, cost and feasibility layers are outside this id.** `BAHXMechanicalDesign`, `BAHXCostEstimator` and `HeatExchangerDesignFeasibilityReport` sit outside the mercury row.",
+]
+references = [
+    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `process/equipment/heatexchanger/LNGHeatExchanger.java` is the port source; `MultiStreamHeatExchanger2.java` supplies the outlet solve the run path calls.",
+    "`validation/neqsim/captures/lng_heat_exchanger_probe.tsv` - fourteen scenarios, each with its recorded inputs and every getter the port reads.",
+    "`LNGHeatExchangerTest` is the scenario evidence: the SRK hot gas at 30 C / 50 bara and 100000 kg/hr and the cold refrigerant at -33 C / 3 bara and 150000 kg/hr, and the getters each test reads.",
+    "Manglik, R. M. and Bergles, A. E. (1995), offset-strip fin j and f correlations, Eqs. 1 and 2; Chisholm (1967) C = 20 for the turbulent-turbulent Lockhart-Martinelli multiplier.",
+]
+[source]
+standard = "NeqSim process/equipment/heatexchanger/LNGHeatExchanger.java"
+edition = "The rigorous zone pass, adaptive refinement, the Manglik-Bergles j/f and Lockhart-Martinelli drop, sizeCore, the cool-down transient and assessMercuryRisk; the outlet solve is MultiStreamHeatExchanger2.run."
+
+[source.neqsim]
+class = "LNGHeatExchanger"
+members = [
+    "LNGHeatExchanger",
+    "LNGHeatExchanger.run",
+    "LNGHeatExchanger.getMITA",
+    "LNGHeatExchanger.getMITAZoneIndex",
+    "LNGHeatExchanger.getUAPerZone",
+    "LNGHeatExchanger.getMITAPerZone",
+    "LNGHeatExchanger.getHotCompositeCurve",
+    "LNGHeatExchanger.getColdCompositeCurve",
+    "LNGHeatExchanger.getExergyDestructionPerZone",
+    "LNGHeatExchanger.getTotalExergyDestruction",
+    "LNGHeatExchanger.getSecondLawEfficiency",
+    "LNGHeatExchanger.getFreezeOutRiskPerZone",
+    "LNGHeatExchanger.hasFreezeOutRisk",
+    "LNGHeatExchanger.getThermalGradientPerZone",
+    "LNGHeatExchanger.hasThermalStressWarning",
+    "LNGHeatExchanger.getComputedStreamDP",
+    "LNGHeatExchanger.getStreamJFactor",
+    "LNGHeatExchanger.getStreamFFactor",
+    "LNGHeatExchanger.getTransientResults",
+    "LNGHeatExchanger.isMercuryRiskPresent",
+    "LNGHeatExchanger.getMercuryRiskMessage",
+    "LNGHeatExchanger.getZoneTempProfileHotC",
+    "LNGHeatExchanger.getZoneTempProfileColdC",
+    "LNGHeatExchanger.getExchangerType",
+    "LNGHeatExchanger.sizeCore",
+    "LNGHeatExchanger.runCooldownTransient",
+    "LNGHeatExchanger.assessMercuryRisk",
+    "LNGHeatExchanger.FinGeometry",
+    "LNGHeatExchanger.FinGeometry.getHydraulicDiameter",
+    "LNGHeatExchanger.FinGeometry.getSigma",
+    "LNGHeatExchanger.FinGeometry.getBeta",
+    "LNGHeatExchanger.CoreGeometry",
+    "LNGHeatExchanger.CoreGeometry.getVolume",
+    "LNGHeatExchanger.TransientPoint",
+]
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
+
+[algorithm]
+scheme = "outlet_temperature_manifold_solve"
+initialisation = "inlet_plus_the_approach"
+convergence = "absolute"
+tolerance = 1.0e-3
+max_iterations = 1000
+
+[inputs]
+[inputs.components]
+type = "components"
+description = "the union component slate the stream rows are written on, resolved against the databank.\n"
+[inputs.eos]
+type = "enum"
+values = ["srk", "pr"]
+description = "the cubic every stream's zone flash uses. The class has no EOS input; the test's streams are `SystemSrkEos`.\n"
+[inputs.stream_z]
+type = "matrix"
+unit = "dimensionless"
+shape = "one row per stream, one column per component"
+description = "each stream's overall inlet composition on the union slate; a zero entry is a component the stream does not carry. Every row sums to one.\n"
+[inputs.streams]
+type = "record_list"
+row_type = "LngStream"
+description = "one inlet stream per row, in the class's registration order.\n"
+[inputs.streams.fields.inlet_t]
+unit = "K"
+description = "`getInTemperature(i)`; the class works in C and converts.\n"
+[inputs.streams.fields.inlet_p]
+unit = "Pa"
+description = "`getPressure(\"bara\")` of the inlet stream.\n"
+[inputs.streams.fields.mass_flow]
+unit = "kg/s"
+description = "`getFlowRate(\"kg/sec\")`.\n"
+[inputs.streams.fields.is_hot]
+type = "boolean"
+optional = true
+description = "`addInStreamMSHE(stream, type, outletTemp)`'s type. **Absent is the class's auto-classification**: an inlet at or above the mean of all inlet temperatures is hot, and a two-stream tie within 0.01 C makes stream 0 hot.\n"
+[inputs.streams.fields.pressure_drop]
+unit = "Pa"
+optional = true
+description = "`setStreamPressureDrop(i, deltaPBar)`, the zone pressure's linear drop. **Absent is 0.** The outlet streams keep the inlet pressure; the drop is the zone profile's and the detailed DP report's.\n"
+[inputs.streams.fields.outlet_t]
+unit = "K"
+optional = true
+description = "`addInStreamMSHE(stream, type, outletTemp)`. **Absent is an unknown outlet**, which the outlet solve determines. More than two unknown outlets are refused.\n"
+[inputs.streams.fields.fin_enabled]
+type = "boolean"
+description = "whether `setStreamFinGeometry(i, fin)` was called. **False means no fin geometry**, and the j/f and computed-DP arrays stay zero for the stream.\n"
+[inputs.streams.fields.fin_height]
+unit = "m"
+optional = true
+description = "`FinGeometry.finHeight`. **Absent is 0.006.**\n"
+[inputs.streams.fields.fin_thickness]
+unit = "m"
+optional = true
+description = "`FinGeometry.finThickness`. **Absent is 0.0003.**\n"
+[inputs.streams.fields.fin_pitch]
+unit = "m"
+optional = true
+description = "`FinGeometry.finPitch`. **Absent is 0.0016.**\n"
+[inputs.streams.fields.strip_length]
+unit = "m"
+optional = true
+description = "`FinGeometry.stripLength`. **Absent is 0.003.**\n"
+[inputs.streams.fields.plate_thickness]
+unit = "m"
+optional = true
+description = "`FinGeometry.plateThickness`. **Absent is 0.0016.**\n"
+[inputs.streams.fields.fin_conductivity]
+unit = "W/(m*K)"
+optional = true
+description = "`FinGeometry.finConductivity`. **Absent is 170.0**; nothing in this id reads it.\n"
+[inputs.streams.fields.fin_type]
+type = "string"
+optional = true
+description = "`FinGeometry.type`. **Absent is `offset-strip`**; nothing in this id reads it.\n"
+[inputs.number_of_zones]
+unit = "dimensionless"
+optional = true
+description = "`setNumberOfZones`; at least one. **Absent is 20.**\n"
+[inputs.temperature_approach]
+unit = "K"
+optional = true
+description = "`setApproachTemperature`, the specified minimum approach the two-unknown solve meets. **Absent is 5 K.**\n"
+[inputs.reference_temperature]
+unit = "K"
+optional = true
+description = "`setReferenceTemperature(tempC)`, the exergy dead state. **Absent is 288.15 K** (15 C).\n"
+[inputs.adaptive_refinement]
+type = "boolean"
+optional = true
+description = "`setAdaptiveRefinement`. **Absent is false.**\n"
+[inputs.max_adaptive_zones]
+unit = "dimensionless"
+optional = true
+description = "`setMaxAdaptiveZones`. **Absent is 100.**\n"
+[inputs.adaptive_threshold_factor]
+unit = "dimensionless"
+optional = true
+description = "`setAdaptiveThresholdFactor`; an interval whose enthalpy gradient exceeds this multiple of the stream's average is bisected. **Absent is 2.0.**\n"
+[inputs.reuse_zone_flash_state]
+type = "boolean"
+optional = true
+description = "`setReuseZoneFlashState`; the warm-start switch. **Absent is true**, the class's field initialiser.\n"
+[inputs.flow_maldistribution_factor]
+unit = "dimensionless"
+optional = true
+description = "`setFlowMaldistributionFactor`; when below one it scales every zone's MITA and UA. **Absent is 1.0.**\n"
+[inputs.max_allowable_thermal_gradient]
+unit = "K/m"
+optional = true
+description = "`setMaxAllowableThermalGradient`, the warning threshold. **Absent is 5.0 K/m.**\n"
+[inputs.core_length]
+unit = "m"
+optional = true
+description = "`CoreGeometry.setLength`. **Absent is 0.** A positive length is what makes the thermal gradient non-zero.\n"
+[inputs.core_width]
+unit = "m"
+optional = true
+description = "`CoreGeometry.setWidth`. **Absent is 0.**\n"
+[inputs.core_height]
+unit = "m"
+optional = true
+description = "`CoreGeometry.setHeight`. **Absent is 0.**\n"
+[inputs.core_thermal_mass]
+unit = "J/K"
+optional = true
+description = "`setCoreThermalMass(thermalMassKJK)`, in SI. **Absent is 0**, which the cool-down refuses.\n"
+[inputs.exchanger_type]
+type = "string"
+optional = true
+description = "`setExchangerType`. **Absent is `BAHX`.** Mercury risk needs `BAHX` case-insensitively.\n"
+[inputs.size_core]
+type = "boolean"
+optional = true
+description = "call `sizeCore` after the zone pass. **Absent is false.**\n"
+[inputs.cooldown_target_t]
+unit = "K"
+optional = true
+description = "`runCooldownTransient(targetTempC, ...)`'s target metal temperature. Required with the other three cool-down inputs.\n"
+[inputs.cooldown_ambient_t]
+unit = "K"
+optional = true
+description = "`runCooldownTransient(..., ambientTempC, ...)`, the initial metal temperature. Required with the other three cool-down inputs.\n"
+[inputs.cooldown_steps]
+unit = "dimensionless"
+optional = true
+description = "`runCooldownTransient(..., timeSteps, ...)`; at least one. Required with the other three cool-down inputs.\n"
+[inputs.cooldown_hours]
+unit = "h"
+optional = true
+description = "`runCooldownTransient(..., totalTimeHours)`. Required with the other three cool-down inputs.\n"
+[inputs.mercury_ppb]
+unit = "dimensionless"
+optional = true
+description = "`assessMercuryRisk(mercuryPPB)`. **Absent does not assess**, and the risk is false with an empty message.\n"
+
+[outputs]
+[outputs.duty]
+unit = "W"
+description = "`getDuty()`, the solved hot-side load.\n"
+[outputs.energy_residual]
+unit = "W"
+description = "`energyDiff()`, the energy balance at the final outlets.\n"
+[outputs.pinch]
+unit = "K"
+description = "`pinch()`, the achieved minimum approach on the parent's linear composite curves.\n"
+[outputs.specified_approach]
+unit = "K"
+description = "`getSpecifiedTemperatureApproach()`.\n"
+[outputs.maximum_feasible_approach]
+unit = "K"
+optional = true
+description = "`getMaximumFeasibleApproach()`, evaluated for two or more unknown outlets; absent otherwise.\n"
+[outputs.ua]
+unit = "W/K"
+description = "`getUA()`, the parent's LMTD sum over its composite-curve intervals.\n"
+[outputs.outlet_temperatures]
+type = "vector"
+unit = "K"
+length = "one per stream, in the input order"
+description = "`getOutTemperature(i)`, solved or pinned.\n"
+[outputs.mita]
+unit = "K"
+description = "`getMITA()`, the smallest zone approach after the maldistribution factor.\n"
+[outputs.mita_zone_index]
+unit = "dimensionless"
+description = "`getMITAZoneIndex()`, the zone the smallest approach sits in.\n"
+[outputs.number_of_effective_zones]
+unit = "dimensionless"
+description = "the refined zone count, `getHotCompositeCurve().length - 1`.\n"
+[outputs.ua_per_zone]
+type = "vector"
+unit = "W/K"
+length = "one per effective zone"
+description = "`getUAPerZone()`: `|zoneDuty|*1000/LMTD`, times the maldistribution factor.\n"
+[outputs.mita_per_zone]
+type = "vector"
+unit = "K"
+length = "one per effective zone"
+description = "`getMITAPerZone()`.\n"
+[outputs.exergy_destruction_per_zone]
+type = "vector"
+unit = "W"
+length = "one per effective zone"
+description = "`getExergyDestructionPerZone()`: `T0*|sum m*ds|`.\n"
+[outputs.total_exergy_destruction]
+unit = "W"
+description = "`getTotalExergyDestruction()`.\n"
+[outputs.second_law_efficiency]
+unit = "dimensionless"
+description = "`getSecondLawEfficiency()`, exergy out over exergy in.\n"
+[outputs.has_freeze_out_risk]
+type = "boolean"
+description = "`hasFreezeOutRisk()`, any zone boundary below -56.6 C.\n"
+[outputs.thermal_stress_warning]
+type = "boolean"
+description = "`hasThermalStressWarning()`.\n"
+[outputs.thermal_gradient_per_zone]
+type = "vector"
+unit = "K/m"
+length = "one per effective zone"
+description = "`getThermalGradientPerZone()`: the larger stream temperature change over `coreLength/zones`.\n"
+[outputs.zone_temperature_hot]
+type = "vector"
+unit = "K"
+length = "one per effective zone boundary"
+description = "`getZoneTempProfileHotC()`, the mass-weighted hot composite temperature at each boundary.\n"
+[outputs.zone_temperature_cold]
+type = "vector"
+unit = "K"
+length = "one per effective zone boundary"
+description = "`getZoneTempProfileColdC()`, the mass-weighted cold composite temperature at each boundary.\n"
+[outputs.hot_curve_duty]
+type = "vector"
+unit = "W"
+length = "one per effective zone boundary"
+description = "`getHotCompositeCurve()[i][0]`, the cumulative hot duty from the cold end.\n"
+[outputs.hot_curve_temperature]
+type = "vector"
+unit = "K"
+length = "one per effective zone boundary"
+description = "`getHotCompositeCurve()[i][1]`.\n"
+[outputs.cold_curve_duty]
+type = "vector"
+unit = "W"
+length = "one per effective zone boundary"
+description = "`getColdCompositeCurve()[i][0]`.\n"
+[outputs.cold_curve_temperature]
+type = "vector"
+unit = "K"
+length = "one per effective zone boundary"
+description = "`getColdCompositeCurve()[i][1]`.\n"
+[outputs.stream_results]
+type = "record_list"
+description = "one row per inlet stream.\n"
+[outputs.stream_results.fields.index]
+unit = "dimensionless"
+description = "the stream's input index.\n"
+[outputs.stream_results.fields.is_hot]
+type = "boolean"
+description = "the class's classification.\n"
+[outputs.stream_results.fields.inlet_t]
+unit = "K"
+description = "the inlet temperature.\n"
+[outputs.stream_results.fields.outlet_t]
+unit = "K"
+description = "`getOutTemperature(i)`.\n"
+[outputs.stream_results.fields.inlet_p]
+unit = "Pa"
+description = "the inlet pressure.\n"
+[outputs.stream_results.fields.duty]
+unit = "W"
+description = "`(h_out - h_in) * massFlow` the outlet solve converged on.\n"
+[outputs.stream_results.fields.computed_dp]
+unit = "Pa"
+description = "`getComputedStreamDP(i)`, the fin correlation's drop; zero without fin geometry.\n"
+[outputs.stream_results.fields.j_factor]
+unit = "dimensionless"
+description = "`getStreamJFactor(i)`, the zone average.\n"
+[outputs.stream_results.fields.f_factor]
+unit = "dimensionless"
+description = "`getStreamFFactor(i)`, the zone average.\n"
+[outputs.stream_results.fields.fin_hydraulic_diameter]
+unit = "m"
+optional = true
+description = "`FinGeometry.getHydraulicDiameter()`; absent without fin geometry.\n"
+[outputs.stream_results.fields.fin_sigma]
+unit = "dimensionless"
+optional = true
+description = "`FinGeometry.getSigma()`; absent without fin geometry.\n"
+[outputs.stream_results.fields.fin_beta]
+unit = "1/m"
+optional = true
+description = "`FinGeometry.getBeta()`, the surface area per core volume; absent without fin geometry.\n"
+[outputs.zones]
+type = "record_list"
+description = "one row per effective zone.\n"
+[outputs.zones.fields.index]
+unit = "dimensionless"
+description = "the zone index from the cold end.\n"
+[outputs.zones.fields.ua]
+unit = "W/K"
+description = "`uaPerZone[index]`.\n"
+[outputs.zones.fields.mita]
+unit = "K"
+description = "`mitaPerZone[index]`.\n"
+[outputs.zones.fields.exergy_destruction]
+unit = "W"
+description = "`exergyDestructionPerZone[index]`.\n"
+[outputs.zones.fields.thermal_gradient]
+unit = "K/m"
+description = "`thermalGradientPerZone[index]`.\n"
+[outputs.zones.fields.freeze_out_risk]
+type = "boolean"
+description = "`freezeOutRiskPerZone[index]`.\n"
+[outputs.transient_points]
+type = "record_list"
+description = "one row per cool-down step; empty when no cool-down input is given.\n"
+[outputs.transient_points.fields.time]
+unit = "h"
+description = "`TransientPoint.timeHours`.\n"
+[outputs.transient_points.fields.metal_temperature]
+unit = "K"
+description = "`TransientPoint.metalTempC`.\n"
+[outputs.transient_points.fields.fluid_outlet_temperature]
+unit = "K"
+description = "`TransientPoint.fluidOutTempC`.\n"
+[outputs.transient_points.fields.duty]
+unit = "W"
+description = "`TransientPoint.dutyKW`.\n"
+[outputs.core_length]
+unit = "m"
+description = "`getCoreGeometry().getLength()`, configured or sized.\n"
+[outputs.core_width]
+unit = "m"
+description = "`getCoreGeometry().getWidth()`.\n"
+[outputs.core_height]
+unit = "m"
+description = "`getCoreGeometry().getHeight()`.\n"
+[outputs.core_layers]
+unit = "dimensionless"
+description = "`getCoreGeometry().getNumberOfLayers()`.\n"
+[outputs.core_weight]
+unit = "kg"
+description = "`getCoreGeometry().getWeight()`.\n"
+[outputs.core_volume]
+unit = "m**3"
+description = "`getCoreGeometry().getVolume()`.\n"
+[outputs.core_thermal_mass]
+unit = "J/K"
+description = "`getCoreThermalMass()`, in SI.\n"
+[outputs.solver_status]
+type = "string"
+description = "the parent's `SolverStatus` name: `NOT_RUN`, `CONVERGED`, `DEGENERATE`, `INFEASIBLE`, `FALLBACK` or `FAILED`.\n"
+[outputs.solver_message]
+type = "string"
+description = "the parent's human-readable solve outcome; empty when it converged.\n"
+[outputs.mercury_risk_present]
+type = "boolean"
+description = "`isMercuryRiskPresent()`.\n"
+[outputs.mercury_risk_message]
+type = "string"
+description = "`getMercuryRiskMessage()`.\n"
+[outputs.exchanger_type]
+type = "string"
+description = "`getExchangerType()`.\n"
+
+[provenance.inputs]
+default = "caller"
+[provenance.outputs]
+default = "NeqSim LNGHeatExchanger and MultiStreamHeatExchanger2"
+[provenance.algorithm.convergence]
+source = "NeqSim MultiStreamHeatExchanger2.runCalculation (tolerance 1e-3 on the energy and pinch residuals)"
+[provenance.algorithm.initialisation]
+source = "NeqSim MultiStreamHeatExchanger2.initializeOutletGuess (the inlet plus or minus the approach)"
+[provenance.algorithm.max_iterations]
+source = "NeqSim MultiStreamHeatExchanger2.maxIterations (1000)"
+[provenance.algorithm.scheme]
+source = "NeqSim MultiStreamHeatExchanger2.solveTwoUnknownsOnEnergyManifold and oneUnknown"
+[provenance.algorithm.tolerance]
+source = "NeqSim MultiStreamHeatExchanger2.tolerance (1e-3)"
+
+[implementations]
+python = "azoth.process.lng_heat_exchanger"
+rust = "azoth_process::lng_heat_exchanger"

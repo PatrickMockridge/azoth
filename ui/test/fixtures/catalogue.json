@@ -55770,6 +55770,11 @@
       "factor": 1.0,
       "offset": 0.0
     },
+    "J/K": {
+      "dimension": "heat_capacity",
+      "factor": 1.0,
+      "offset": 0.0
+    },
     "J/kg": {
       "dimension": "specific_energy",
       "factor": 1.0,
@@ -55787,6 +55792,11 @@
     },
     "K/Pa": {
       "dimension": "temperature_per_pressure",
+      "factor": 1.0,
+      "offset": 0.0
+    },
+    "K/m": {
+      "dimension": "temperature_gradient",
       "factor": 1.0,
       "offset": 0.0
     },

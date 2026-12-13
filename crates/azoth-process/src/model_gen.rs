@@ -69,6 +69,7 @@
 //!   - specs/models/process/jet_fire.toml
 //!   - specs/models/process/leak_blowdown.toml
 //!   - specs/models/process/legacy_screening_release.toml
+//!   - specs/models/process/lng_heat_exchanger.toml
 //!   - specs/models/process/lopa.toml
 //!   - specs/models/process/mah_bow_tie_skeleton.toml
 //!   - specs/models/process/manifold.toml
@@ -63458,6 +63459,1623 @@ pub static LEGACY_SCREENING_RELEASE_SPEC: ModelSpec = ModelSpec {
     cases: LEGACY_SCREENING_RELEASE_CASES,
 };
 
+static LNG_HEAT_EXCHANGER_CHECKS: &[SpecCheck] = &[];
+
+static LNG_HEAT_EXCHANGER_CASES: &[TestCase] = &[
+    TestCase {
+        id: "basic",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 0.001,
+        numbers: &[
+            ("number_of_zones", 10.0),
+            ("temperature_approach", 5.0),
+            ("reference_temperature", 288.15),
+            ("max_adaptive_zones", 100.0),
+            ("adaptive_threshold_factor", 2.0),
+            ("flow_maldistribution_factor", 1.0),
+            ("max_allowable_thermal_gradient", 5.0),
+            ("core_length", 0.0),
+            ("core_width", 0.0),
+            ("core_height", 0.0),
+            ("core_thermal_mass", 0.0),
+        ],
+        flags: &[
+            ("adaptive_refinement", false),
+            ("reuse_zone_flash_state", true),
+            ("size_core", false),
+        ],
+        lists: &[(
+            "components",
+            &["nitrogen", "CO2", "methane", "ethane", "propane"],
+        )],
+        strings: &[("eos", "srk"), ("exchanger_type", "BAHX")],
+        vectors: &[],
+        matrices: &[(
+            "stream_z",
+            &[0.02, 0.0, 0.9, 0.05, 0.03, 0.0, 0.0, 0.4, 0.3, 0.3],
+        )],
+        expected: &[
+            ("duty", 4233191.501139542),
+            ("pinch", 5.0000009999999975),
+            ("specified_approach", 5.0),
+            ("ua", 840414.9612817435),
+            ("mita", 5.0000009999999975),
+            ("total_exergy_destruction", 289210.34288497816),
+            ("second_law_efficiency", 0.7921595981508848),
+            ("core_length", 0.0),
+            ("core_weight", 0.0),
+            ("core_volume", 0.0),
+            ("core_layers", 10.0),
+            ("core_thermal_mass", 0.0),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[("solver_status", "CONVERGED")],
+        records: &[(
+            "streams",
+            &[
+                &[
+                    RecordField {
+                        name: "inlet_t",
+                        value: FieldValue::Number(303.15),
+                    },
+                    RecordField {
+                        name: "inlet_p",
+                        value: FieldValue::Number(5000000.0),
+                    },
+                    RecordField {
+                        name: "mass_flow",
+                        value: FieldValue::Number(27.777777777777775),
+                    },
+                    RecordField {
+                        name: "pressure_drop",
+                        value: FieldValue::Number(0.0),
+                    },
+                    RecordField {
+                        name: "fin_enabled",
+                        value: FieldValue::Flag(false),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "inlet_t",
+                        value: FieldValue::Number(240.14999999999998),
+                    },
+                    RecordField {
+                        name: "inlet_p",
+                        value: FieldValue::Number(300000.0),
+                    },
+                    RecordField {
+                        name: "mass_flow",
+                        value: FieldValue::Number(41.666666666666664),
+                    },
+                    RecordField {
+                        name: "pressure_drop",
+                        value: FieldValue::Number(0.0),
+                    },
+                    RecordField {
+                        name: "fin_enabled",
+                        value: FieldValue::Flag(false),
+                    },
+                ],
+            ],
+        )],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "dp_exergy",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 0.001,
+        numbers: &[
+            ("number_of_zones", 10.0),
+            ("temperature_approach", 5.0),
+            ("reference_temperature", 288.15),
+            ("max_adaptive_zones", 100.0),
+            ("adaptive_threshold_factor", 2.0),
+            ("flow_maldistribution_factor", 1.0),
+            ("max_allowable_thermal_gradient", 5.0),
+            ("core_length", 0.0),
+            ("core_width", 0.0),
+            ("core_height", 0.0),
+            ("core_thermal_mass", 0.0),
+        ],
+        flags: &[
+            ("adaptive_refinement", false),
+            ("reuse_zone_flash_state", true),
+            ("size_core", false),
+        ],
+        lists: &[(
+            "components",
+            &["nitrogen", "CO2", "methane", "ethane", "propane"],
+        )],
+        strings: &[("eos", "srk"), ("exchanger_type", "BAHX")],
+        vectors: &[],
+        matrices: &[(
+            "stream_z",
+            &[0.02, 0.0, 0.9, 0.05, 0.03, 0.0, 0.0, 0.4, 0.3, 0.3],
+        )],
+        expected: &[
+            ("duty", 4233191.501139542),
+            ("pinch", 5.0000009999999975),
+            ("specified_approach", 5.0),
+            ("ua", 840414.9612817435),
+            ("mita", 5.0000009999999975),
+            ("total_exergy_destruction", 977207.2128870671),
+            ("second_law_efficiency", 0.11164158979516778),
+            ("core_length", 0.0),
+            ("core_weight", 0.0),
+            ("core_volume", 0.0),
+            ("core_layers", 10.0),
+            ("core_thermal_mass", 0.0),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[("solver_status", "CONVERGED")],
+        records: &[(
+            "streams",
+            &[
+                &[
+                    RecordField {
+                        name: "inlet_t",
+                        value: FieldValue::Number(303.15),
+                    },
+                    RecordField {
+                        name: "inlet_p",
+                        value: FieldValue::Number(5000000.0),
+                    },
+                    RecordField {
+                        name: "mass_flow",
+                        value: FieldValue::Number(27.777777777777775),
+                    },
+                    RecordField {
+                        name: "pressure_drop",
+                        value: FieldValue::Number(200000.0),
+                    },
+                    RecordField {
+                        name: "fin_enabled",
+                        value: FieldValue::Flag(false),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "inlet_t",
+                        value: FieldValue::Number(240.14999999999998),
+                    },
+                    RecordField {
+                        name: "inlet_p",
+                        value: FieldValue::Number(300000.0),
+                    },
+                    RecordField {
+                        name: "mass_flow",
+                        value: FieldValue::Number(41.666666666666664),
+                    },
+                    RecordField {
+                        name: "pressure_drop",
+                        value: FieldValue::Number(50000.0),
+                    },
+                    RecordField {
+                        name: "fin_enabled",
+                        value: FieldValue::Flag(false),
+                    },
+                ],
+            ],
+        )],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "adaptive",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 0.001,
+        numbers: &[
+            ("number_of_zones", 10.0),
+            ("temperature_approach", 5.0),
+            ("reference_temperature", 288.15),
+            ("max_adaptive_zones", 50.0),
+            ("adaptive_threshold_factor", 1.5),
+            ("flow_maldistribution_factor", 1.0),
+            ("max_allowable_thermal_gradient", 5.0),
+            ("core_length", 0.0),
+            ("core_width", 0.0),
+            ("core_height", 0.0),
+            ("core_thermal_mass", 0.0),
+        ],
+        flags: &[
+            ("adaptive_refinement", true),
+            ("reuse_zone_flash_state", true),
+            ("size_core", false),
+        ],
+        lists: &[(
+            "components",
+            &["nitrogen", "CO2", "methane", "ethane", "propane"],
+        )],
+        strings: &[("eos", "srk"), ("exchanger_type", "BAHX")],
+        vectors: &[],
+        matrices: &[(
+            "stream_z",
+            &[0.02, 0.0, 0.9, 0.05, 0.03, 0.0, 0.0, 0.4, 0.3, 0.3],
+        )],
+        expected: &[
+            ("duty", 4233191.501139542),
+            ("pinch", 5.0000009999999975),
+            ("specified_approach", 5.0),
+            ("ua", 840414.9612817435),
+            ("mita", 5.0000009999999975),
+            ("total_exergy_destruction", 289210.34288497816),
+            ("second_law_efficiency", 0.7921595981508848),
+            ("core_length", 0.0),
+            ("core_weight", 0.0),
+            ("core_volume", 0.0),
+            ("core_layers", 10.0),
+            ("core_thermal_mass", 0.0),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[("solver_status", "CONVERGED")],
+        records: &[(
+            "streams",
+            &[
+                &[
+                    RecordField {
+                        name: "inlet_t",
+                        value: FieldValue::Number(303.15),
+                    },
+                    RecordField {
+                        name: "inlet_p",
+                        value: FieldValue::Number(5000000.0),
+                    },
+                    RecordField {
+                        name: "mass_flow",
+                        value: FieldValue::Number(27.777777777777775),
+                    },
+                    RecordField {
+                        name: "pressure_drop",
+                        value: FieldValue::Number(0.0),
+                    },
+                    RecordField {
+                        name: "fin_enabled",
+                        value: FieldValue::Flag(false),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "inlet_t",
+                        value: FieldValue::Number(240.14999999999998),
+                    },
+                    RecordField {
+                        name: "inlet_p",
+                        value: FieldValue::Number(300000.0),
+                    },
+                    RecordField {
+                        name: "mass_flow",
+                        value: FieldValue::Number(41.666666666666664),
+                    },
+                    RecordField {
+                        name: "pressure_drop",
+                        value: FieldValue::Number(0.0),
+                    },
+                    RecordField {
+                        name: "fin_enabled",
+                        value: FieldValue::Flag(false),
+                    },
+                ],
+            ],
+        )],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "fin_dp",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 0.001,
+        numbers: &[
+            ("number_of_zones", 10.0),
+            ("temperature_approach", 5.0),
+            ("reference_temperature", 288.15),
+            ("max_adaptive_zones", 100.0),
+            ("adaptive_threshold_factor", 2.0),
+            ("flow_maldistribution_factor", 1.0),
+            ("max_allowable_thermal_gradient", 5.0),
+            ("core_length", 6.0),
+            ("core_width", 1.2),
+            ("core_height", 1.2),
+            ("core_thermal_mass", 0.0),
+        ],
+        flags: &[
+            ("adaptive_refinement", false),
+            ("reuse_zone_flash_state", true),
+            ("size_core", false),
+        ],
+        lists: &[(
+            "components",
+            &["nitrogen", "CO2", "methane", "ethane", "propane"],
+        )],
+        strings: &[("eos", "srk"), ("exchanger_type", "BAHX")],
+        vectors: &[],
+        matrices: &[(
+            "stream_z",
+            &[0.02, 0.0, 0.9, 0.05, 0.03, 0.0, 0.0, 0.4, 0.3, 0.3],
+        )],
+        expected: &[
+            ("duty", 4233191.501139542),
+            ("pinch", 5.0000009999999975),
+            ("specified_approach", 5.0),
+            ("ua", 840414.9612817435),
+            ("mita", 5.0000009999999975),
+            ("total_exergy_destruction", 289210.34288497816),
+            ("second_law_efficiency", 0.7921595981508848),
+            ("core_length", 6.0),
+            ("core_weight", 0.0),
+            ("core_volume", 8.639999999999999),
+            ("core_layers", 10.0),
+            ("core_thermal_mass", 0.0),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[("solver_status", "CONVERGED")],
+        records: &[(
+            "streams",
+            &[
+                &[
+                    RecordField {
+                        name: "inlet_t",
+                        value: FieldValue::Number(303.15),
+                    },
+                    RecordField {
+                        name: "inlet_p",
+                        value: FieldValue::Number(5000000.0),
+                    },
+                    RecordField {
+                        name: "mass_flow",
+                        value: FieldValue::Number(27.777777777777775),
+                    },
+                    RecordField {
+                        name: "pressure_drop",
+                        value: FieldValue::Number(0.0),
+                    },
+                    RecordField {
+                        name: "fin_enabled",
+                        value: FieldValue::Flag(true),
+                    },
+                    RecordField {
+                        name: "fin_height",
+                        value: FieldValue::Number(0.006),
+                    },
+                    RecordField {
+                        name: "fin_thickness",
+                        value: FieldValue::Number(0.0003),
+                    },
+                    RecordField {
+                        name: "fin_pitch",
+                        value: FieldValue::Number(0.0016),
+                    },
+                    RecordField {
+                        name: "strip_length",
+                        value: FieldValue::Number(0.003),
+                    },
+                    RecordField {
+                        name: "plate_thickness",
+                        value: FieldValue::Number(0.0016),
+                    },
+                    RecordField {
+                        name: "fin_conductivity",
+                        value: FieldValue::Number(170.0),
+                    },
+                    RecordField {
+                        name: "fin_type",
+                        value: FieldValue::Name("offset-strip"),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "inlet_t",
+                        value: FieldValue::Number(240.14999999999998),
+                    },
+                    RecordField {
+                        name: "inlet_p",
+                        value: FieldValue::Number(300000.0),
+                    },
+                    RecordField {
+                        name: "mass_flow",
+                        value: FieldValue::Number(41.666666666666664),
+                    },
+                    RecordField {
+                        name: "pressure_drop",
+                        value: FieldValue::Number(0.0),
+                    },
+                    RecordField {
+                        name: "fin_enabled",
+                        value: FieldValue::Flag(true),
+                    },
+                    RecordField {
+                        name: "fin_height",
+                        value: FieldValue::Number(0.006),
+                    },
+                    RecordField {
+                        name: "fin_thickness",
+                        value: FieldValue::Number(0.0003),
+                    },
+                    RecordField {
+                        name: "fin_pitch",
+                        value: FieldValue::Number(0.0016),
+                    },
+                    RecordField {
+                        name: "strip_length",
+                        value: FieldValue::Number(0.003),
+                    },
+                    RecordField {
+                        name: "plate_thickness",
+                        value: FieldValue::Number(0.0016),
+                    },
+                    RecordField {
+                        name: "fin_conductivity",
+                        value: FieldValue::Number(170.0),
+                    },
+                    RecordField {
+                        name: "fin_type",
+                        value: FieldValue::Name("offset-strip"),
+                    },
+                ],
+            ],
+        )],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "cooldown",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 0.001,
+        numbers: &[
+            ("number_of_zones", 10.0),
+            ("temperature_approach", 5.0),
+            ("reference_temperature", 288.15),
+            ("max_adaptive_zones", 100.0),
+            ("adaptive_threshold_factor", 2.0),
+            ("flow_maldistribution_factor", 1.0),
+            ("max_allowable_thermal_gradient", 5.0),
+            ("core_length", 0.0),
+            ("core_width", 0.0),
+            ("core_height", 0.0),
+            ("core_thermal_mass", 4500000.0),
+            ("cooldown_target_t", 123.14999999999998),
+            ("cooldown_ambient_t", 293.15),
+            ("cooldown_steps", 100.0),
+            ("cooldown_hours", 24.0),
+        ],
+        flags: &[
+            ("adaptive_refinement", false),
+            ("reuse_zone_flash_state", true),
+            ("size_core", false),
+        ],
+        lists: &[(
+            "components",
+            &["nitrogen", "CO2", "methane", "ethane", "propane"],
+        )],
+        strings: &[("eos", "srk"), ("exchanger_type", "BAHX")],
+        vectors: &[],
+        matrices: &[(
+            "stream_z",
+            &[0.02, 0.0, 0.9, 0.05, 0.03, 0.0, 0.0, 0.4, 0.3, 0.3],
+        )],
+        expected: &[
+            ("duty", 4233191.501139542),
+            ("pinch", 5.0000009999999975),
+            ("specified_approach", 5.0),
+            ("ua", 840414.9612817435),
+            ("mita", 5.0000009999999975),
+            ("total_exergy_destruction", 289210.34288497816),
+            ("second_law_efficiency", 0.7921595981508848),
+            ("core_length", 0.0),
+            ("core_weight", 0.0),
+            ("core_volume", 0.0),
+            ("core_layers", 10.0),
+            ("core_thermal_mass", 4500000.0),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[("solver_status", "CONVERGED")],
+        records: &[(
+            "streams",
+            &[
+                &[
+                    RecordField {
+                        name: "inlet_t",
+                        value: FieldValue::Number(303.15),
+                    },
+                    RecordField {
+                        name: "inlet_p",
+                        value: FieldValue::Number(5000000.0),
+                    },
+                    RecordField {
+                        name: "mass_flow",
+                        value: FieldValue::Number(27.777777777777775),
+                    },
+                    RecordField {
+                        name: "pressure_drop",
+                        value: FieldValue::Number(0.0),
+                    },
+                    RecordField {
+                        name: "fin_enabled",
+                        value: FieldValue::Flag(false),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "inlet_t",
+                        value: FieldValue::Number(240.14999999999998),
+                    },
+                    RecordField {
+                        name: "inlet_p",
+                        value: FieldValue::Number(300000.0),
+                    },
+                    RecordField {
+                        name: "mass_flow",
+                        value: FieldValue::Number(41.666666666666664),
+                    },
+                    RecordField {
+                        name: "pressure_drop",
+                        value: FieldValue::Number(0.0),
+                    },
+                    RecordField {
+                        name: "fin_enabled",
+                        value: FieldValue::Flag(false),
+                    },
+                ],
+            ],
+        )],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "core_sizing",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 0.001,
+        numbers: &[
+            ("number_of_zones", 10.0),
+            ("temperature_approach", 5.0),
+            ("reference_temperature", 288.15),
+            ("max_adaptive_zones", 100.0),
+            ("adaptive_threshold_factor", 2.0),
+            ("flow_maldistribution_factor", 1.0),
+            ("max_allowable_thermal_gradient", 5.0),
+            ("core_length", 0.0),
+            ("core_width", 0.0),
+            ("core_height", 0.0),
+            ("core_thermal_mass", 0.0),
+        ],
+        flags: &[
+            ("adaptive_refinement", false),
+            ("reuse_zone_flash_state", true),
+            ("size_core", true),
+        ],
+        lists: &[(
+            "components",
+            &["nitrogen", "CO2", "methane", "ethane", "propane"],
+        )],
+        strings: &[("eos", "srk"), ("exchanger_type", "BAHX")],
+        vectors: &[],
+        matrices: &[(
+            "stream_z",
+            &[0.02, 0.0, 0.9, 0.05, 0.03, 0.0, 0.0, 0.4, 0.3, 0.3],
+        )],
+        expected: &[
+            ("duty", 4233191.501139542),
+            ("pinch", 5.0000009999999975),
+            ("specified_approach", 5.0),
+            ("ua", 840414.9612817435),
+            ("mita", 5.0000009999999975),
+            ("total_exergy_destruction", 289210.34288497816),
+            ("second_law_efficiency", 0.7921595981508848),
+            ("core_length", 3.976577816955732),
+            ("core_weight", 1430.5724512260924),
+            ("core_volume", 1.7467307096777684),
+            ("core_layers", 87.0),
+            ("core_thermal_mass", 1287515.2061034832),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[("solver_status", "CONVERGED")],
+        records: &[(
+            "streams",
+            &[
+                &[
+                    RecordField {
+                        name: "inlet_t",
+                        value: FieldValue::Number(303.15),
+                    },
+                    RecordField {
+                        name: "inlet_p",
+                        value: FieldValue::Number(5000000.0),
+                    },
+                    RecordField {
+                        name: "mass_flow",
+                        value: FieldValue::Number(27.777777777777775),
+                    },
+                    RecordField {
+                        name: "pressure_drop",
+                        value: FieldValue::Number(0.0),
+                    },
+                    RecordField {
+                        name: "fin_enabled",
+                        value: FieldValue::Flag(true),
+                    },
+                    RecordField {
+                        name: "fin_height",
+                        value: FieldValue::Number(0.006),
+                    },
+                    RecordField {
+                        name: "fin_thickness",
+                        value: FieldValue::Number(0.0003),
+                    },
+                    RecordField {
+                        name: "fin_pitch",
+                        value: FieldValue::Number(0.0016),
+                    },
+                    RecordField {
+                        name: "strip_length",
+                        value: FieldValue::Number(0.003),
+                    },
+                    RecordField {
+                        name: "plate_thickness",
+                        value: FieldValue::Number(0.0016),
+                    },
+                    RecordField {
+                        name: "fin_conductivity",
+                        value: FieldValue::Number(170.0),
+                    },
+                    RecordField {
+                        name: "fin_type",
+                        value: FieldValue::Name("offset-strip"),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "inlet_t",
+                        value: FieldValue::Number(240.14999999999998),
+                    },
+                    RecordField {
+                        name: "inlet_p",
+                        value: FieldValue::Number(300000.0),
+                    },
+                    RecordField {
+                        name: "mass_flow",
+                        value: FieldValue::Number(41.666666666666664),
+                    },
+                    RecordField {
+                        name: "pressure_drop",
+                        value: FieldValue::Number(0.0),
+                    },
+                    RecordField {
+                        name: "fin_enabled",
+                        value: FieldValue::Flag(false),
+                    },
+                ],
+            ],
+        )],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "freeze_out",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 0.001,
+        numbers: &[
+            ("number_of_zones", 10.0),
+            ("temperature_approach", 5.0),
+            ("reference_temperature", 288.15),
+            ("max_adaptive_zones", 100.0),
+            ("adaptive_threshold_factor", 2.0),
+            ("flow_maldistribution_factor", 1.0),
+            ("max_allowable_thermal_gradient", 5.0),
+            ("core_length", 0.0),
+            ("core_width", 0.0),
+            ("core_height", 0.0),
+            ("core_thermal_mass", 0.0),
+        ],
+        flags: &[
+            ("adaptive_refinement", false),
+            ("reuse_zone_flash_state", true),
+            ("size_core", false),
+        ],
+        lists: &[(
+            "components",
+            &["nitrogen", "CO2", "methane", "ethane", "propane"],
+        )],
+        strings: &[("eos", "srk"), ("exchanger_type", "BAHX")],
+        vectors: &[],
+        matrices: &[(
+            "stream_z",
+            &[0.02, 0.08, 0.85, 0.05, 0.0, 0.0, 0.0, 0.4, 0.3, 0.3],
+        )],
+        expected: &[
+            ("duty", 12300174.379934104),
+            ("pinch", 5.0000010499999945),
+            ("specified_approach", 5.0),
+            ("ua", 445355.59260629164),
+            ("mita", 5.0000010499999945),
+            ("total_exergy_destruction", 13433386.052940398),
+            ("second_law_efficiency", 0.6932331526415431),
+            ("core_length", 0.0),
+            ("core_weight", 0.0),
+            ("core_volume", 0.0),
+            ("core_layers", 10.0),
+            ("core_thermal_mass", 0.0),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[("solver_status", "CONVERGED")],
+        records: &[(
+            "streams",
+            &[
+                &[
+                    RecordField {
+                        name: "inlet_t",
+                        value: FieldValue::Number(303.15),
+                    },
+                    RecordField {
+                        name: "inlet_p",
+                        value: FieldValue::Number(5000000.0),
+                    },
+                    RecordField {
+                        name: "mass_flow",
+                        value: FieldValue::Number(27.777777777777782),
+                    },
+                    RecordField {
+                        name: "pressure_drop",
+                        value: FieldValue::Number(0.0),
+                    },
+                    RecordField {
+                        name: "fin_enabled",
+                        value: FieldValue::Flag(false),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "inlet_t",
+                        value: FieldValue::Number(193.14999999999998),
+                    },
+                    RecordField {
+                        name: "inlet_p",
+                        value: FieldValue::Number(300000.0),
+                    },
+                    RecordField {
+                        name: "mass_flow",
+                        value: FieldValue::Number(55.55555555555556),
+                    },
+                    RecordField {
+                        name: "pressure_drop",
+                        value: FieldValue::Number(0.0),
+                    },
+                    RecordField {
+                        name: "fin_enabled",
+                        value: FieldValue::Flag(false),
+                    },
+                ],
+            ],
+        )],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "maldistribution",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 0.001,
+        numbers: &[
+            ("number_of_zones", 10.0),
+            ("temperature_approach", 5.0),
+            ("reference_temperature", 288.15),
+            ("max_adaptive_zones", 100.0),
+            ("adaptive_threshold_factor", 2.0),
+            ("flow_maldistribution_factor", 0.9),
+            ("max_allowable_thermal_gradient", 5.0),
+            ("core_length", 0.0),
+            ("core_width", 0.0),
+            ("core_height", 0.0),
+            ("core_thermal_mass", 0.0),
+        ],
+        flags: &[
+            ("adaptive_refinement", false),
+            ("reuse_zone_flash_state", true),
+            ("size_core", false),
+        ],
+        lists: &[(
+            "components",
+            &["nitrogen", "CO2", "methane", "ethane", "propane"],
+        )],
+        strings: &[("eos", "srk"), ("exchanger_type", "BAHX")],
+        vectors: &[],
+        matrices: &[(
+            "stream_z",
+            &[0.02, 0.0, 0.9, 0.05, 0.03, 0.0, 0.0, 0.4, 0.3, 0.3],
+        )],
+        expected: &[
+            ("duty", 4233191.501139542),
+            ("pinch", 5.0000009999999975),
+            ("specified_approach", 5.0),
+            ("ua", 840414.9612817435),
+            ("mita", 4.500000899999998),
+            ("total_exergy_destruction", 289210.34288497816),
+            ("second_law_efficiency", 0.7921595981508848),
+            ("core_length", 0.0),
+            ("core_weight", 0.0),
+            ("core_volume", 0.0),
+            ("core_layers", 10.0),
+            ("core_thermal_mass", 0.0),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[("solver_status", "CONVERGED")],
+        records: &[(
+            "streams",
+            &[
+                &[
+                    RecordField {
+                        name: "inlet_t",
+                        value: FieldValue::Number(303.15),
+                    },
+                    RecordField {
+                        name: "inlet_p",
+                        value: FieldValue::Number(5000000.0),
+                    },
+                    RecordField {
+                        name: "mass_flow",
+                        value: FieldValue::Number(27.777777777777775),
+                    },
+                    RecordField {
+                        name: "pressure_drop",
+                        value: FieldValue::Number(0.0),
+                    },
+                    RecordField {
+                        name: "fin_enabled",
+                        value: FieldValue::Flag(false),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "inlet_t",
+                        value: FieldValue::Number(240.14999999999998),
+                    },
+                    RecordField {
+                        name: "inlet_p",
+                        value: FieldValue::Number(300000.0),
+                    },
+                    RecordField {
+                        name: "mass_flow",
+                        value: FieldValue::Number(41.666666666666664),
+                    },
+                    RecordField {
+                        name: "pressure_drop",
+                        value: FieldValue::Number(0.0),
+                    },
+                    RecordField {
+                        name: "fin_enabled",
+                        value: FieldValue::Flag(false),
+                    },
+                ],
+            ],
+        )],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "thermal_stress",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 0.001,
+        numbers: &[
+            ("number_of_zones", 10.0),
+            ("temperature_approach", 5.0),
+            ("reference_temperature", 288.15),
+            ("max_adaptive_zones", 100.0),
+            ("adaptive_threshold_factor", 2.0),
+            ("flow_maldistribution_factor", 1.0),
+            ("max_allowable_thermal_gradient", 0.1),
+            ("core_length", 6.0),
+            ("core_width", 0.0),
+            ("core_height", 0.0),
+            ("core_thermal_mass", 0.0),
+        ],
+        flags: &[
+            ("adaptive_refinement", false),
+            ("reuse_zone_flash_state", true),
+            ("size_core", false),
+        ],
+        lists: &[(
+            "components",
+            &["nitrogen", "CO2", "methane", "ethane", "propane"],
+        )],
+        strings: &[("eos", "srk"), ("exchanger_type", "BAHX")],
+        vectors: &[],
+        matrices: &[(
+            "stream_z",
+            &[0.02, 0.0, 0.9, 0.05, 0.03, 0.0, 0.0, 0.4, 0.3, 0.3],
+        )],
+        expected: &[
+            ("duty", 4233191.501139542),
+            ("pinch", 5.0000009999999975),
+            ("specified_approach", 5.0),
+            ("ua", 840414.9612817435),
+            ("mita", 5.0000009999999975),
+            ("total_exergy_destruction", 289210.34288497816),
+            ("second_law_efficiency", 0.7921595981508848),
+            ("core_length", 6.0),
+            ("core_weight", 0.0),
+            ("core_volume", 0.0),
+            ("core_layers", 10.0),
+            ("core_thermal_mass", 0.0),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[("solver_status", "CONVERGED")],
+        records: &[(
+            "streams",
+            &[
+                &[
+                    RecordField {
+                        name: "inlet_t",
+                        value: FieldValue::Number(303.15),
+                    },
+                    RecordField {
+                        name: "inlet_p",
+                        value: FieldValue::Number(5000000.0),
+                    },
+                    RecordField {
+                        name: "mass_flow",
+                        value: FieldValue::Number(27.777777777777775),
+                    },
+                    RecordField {
+                        name: "pressure_drop",
+                        value: FieldValue::Number(0.0),
+                    },
+                    RecordField {
+                        name: "fin_enabled",
+                        value: FieldValue::Flag(false),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "inlet_t",
+                        value: FieldValue::Number(240.14999999999998),
+                    },
+                    RecordField {
+                        name: "inlet_p",
+                        value: FieldValue::Number(300000.0),
+                    },
+                    RecordField {
+                        name: "mass_flow",
+                        value: FieldValue::Number(41.666666666666664),
+                    },
+                    RecordField {
+                        name: "pressure_drop",
+                        value: FieldValue::Number(0.0),
+                    },
+                    RecordField {
+                        name: "fin_enabled",
+                        value: FieldValue::Flag(false),
+                    },
+                ],
+            ],
+        )],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "mercury_5ppb",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 0.001,
+        numbers: &[
+            ("number_of_zones", 5.0),
+            ("temperature_approach", 5.0),
+            ("reference_temperature", 288.15),
+            ("max_adaptive_zones", 100.0),
+            ("adaptive_threshold_factor", 2.0),
+            ("flow_maldistribution_factor", 1.0),
+            ("max_allowable_thermal_gradient", 5.0),
+            ("core_length", 0.0),
+            ("core_width", 0.0),
+            ("core_height", 0.0),
+            ("core_thermal_mass", 0.0),
+            ("mercury_ppb", 5.0),
+        ],
+        flags: &[
+            ("adaptive_refinement", false),
+            ("reuse_zone_flash_state", true),
+            ("size_core", false),
+        ],
+        lists: &[(
+            "components",
+            &["nitrogen", "CO2", "methane", "ethane", "propane"],
+        )],
+        strings: &[("eos", "srk"), ("exchanger_type", "BAHX")],
+        vectors: &[],
+        matrices: &[(
+            "stream_z",
+            &[0.02, 0.0, 0.9, 0.05, 0.03, 0.0, 0.0, 0.4, 0.3, 0.3],
+        )],
+        expected: &[
+            ("duty", 4233191.501139542),
+            ("pinch", 5.0000009999999975),
+            ("specified_approach", 5.0),
+            ("ua", 840414.9612817435),
+            ("mita", 5.0000009999999975),
+            ("total_exergy_destruction", 289210.342884978),
+            ("second_law_efficiency", 0.7921595981508848),
+            ("core_length", 0.0),
+            ("core_weight", 0.0),
+            ("core_volume", 0.0),
+            ("core_layers", 10.0),
+            ("core_thermal_mass", 0.0),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[("solver_status", "CONVERGED")],
+        records: &[(
+            "streams",
+            &[
+                &[
+                    RecordField {
+                        name: "inlet_t",
+                        value: FieldValue::Number(303.15),
+                    },
+                    RecordField {
+                        name: "inlet_p",
+                        value: FieldValue::Number(5000000.0),
+                    },
+                    RecordField {
+                        name: "mass_flow",
+                        value: FieldValue::Number(27.777777777777775),
+                    },
+                    RecordField {
+                        name: "pressure_drop",
+                        value: FieldValue::Number(0.0),
+                    },
+                    RecordField {
+                        name: "fin_enabled",
+                        value: FieldValue::Flag(false),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "inlet_t",
+                        value: FieldValue::Number(240.14999999999998),
+                    },
+                    RecordField {
+                        name: "inlet_p",
+                        value: FieldValue::Number(300000.0),
+                    },
+                    RecordField {
+                        name: "mass_flow",
+                        value: FieldValue::Number(41.666666666666664),
+                    },
+                    RecordField {
+                        name: "pressure_drop",
+                        value: FieldValue::Number(0.0),
+                    },
+                    RecordField {
+                        name: "fin_enabled",
+                        value: FieldValue::Flag(false),
+                    },
+                ],
+            ],
+        )],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "mercury_15ppb",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 0.001,
+        numbers: &[
+            ("number_of_zones", 5.0),
+            ("temperature_approach", 5.0),
+            ("reference_temperature", 288.15),
+            ("max_adaptive_zones", 100.0),
+            ("adaptive_threshold_factor", 2.0),
+            ("flow_maldistribution_factor", 1.0),
+            ("max_allowable_thermal_gradient", 5.0),
+            ("core_length", 0.0),
+            ("core_width", 0.0),
+            ("core_height", 0.0),
+            ("core_thermal_mass", 0.0),
+            ("mercury_ppb", 15.0),
+        ],
+        flags: &[
+            ("adaptive_refinement", false),
+            ("reuse_zone_flash_state", true),
+            ("size_core", false),
+        ],
+        lists: &[(
+            "components",
+            &["nitrogen", "CO2", "methane", "ethane", "propane"],
+        )],
+        strings: &[("eos", "srk"), ("exchanger_type", "BAHX")],
+        vectors: &[],
+        matrices: &[(
+            "stream_z",
+            &[0.02, 0.0, 0.9, 0.05, 0.03, 0.0, 0.0, 0.4, 0.3, 0.3],
+        )],
+        expected: &[
+            ("duty", 4233191.501139542),
+            ("pinch", 5.0000009999999975),
+            ("specified_approach", 5.0),
+            ("ua", 840414.9612817435),
+            ("mita", 5.0000009999999975),
+            ("total_exergy_destruction", 289210.342884978),
+            ("second_law_efficiency", 0.7921595981508848),
+            ("core_length", 0.0),
+            ("core_weight", 0.0),
+            ("core_volume", 0.0),
+            ("core_layers", 10.0),
+            ("core_thermal_mass", 0.0),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[("solver_status", "CONVERGED")],
+        records: &[(
+            "streams",
+            &[
+                &[
+                    RecordField {
+                        name: "inlet_t",
+                        value: FieldValue::Number(303.15),
+                    },
+                    RecordField {
+                        name: "inlet_p",
+                        value: FieldValue::Number(5000000.0),
+                    },
+                    RecordField {
+                        name: "mass_flow",
+                        value: FieldValue::Number(27.777777777777775),
+                    },
+                    RecordField {
+                        name: "pressure_drop",
+                        value: FieldValue::Number(0.0),
+                    },
+                    RecordField {
+                        name: "fin_enabled",
+                        value: FieldValue::Flag(false),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "inlet_t",
+                        value: FieldValue::Number(240.14999999999998),
+                    },
+                    RecordField {
+                        name: "inlet_p",
+                        value: FieldValue::Number(300000.0),
+                    },
+                    RecordField {
+                        name: "mass_flow",
+                        value: FieldValue::Number(41.666666666666664),
+                    },
+                    RecordField {
+                        name: "pressure_drop",
+                        value: FieldValue::Number(0.0),
+                    },
+                    RecordField {
+                        name: "fin_enabled",
+                        value: FieldValue::Flag(false),
+                    },
+                ],
+            ],
+        )],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "all_features",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 0.001,
+        numbers: &[
+            ("number_of_zones", 15.0),
+            ("temperature_approach", 5.0),
+            ("reference_temperature", 288.15),
+            ("max_adaptive_zones", 60.0),
+            ("adaptive_threshold_factor", 2.0),
+            ("flow_maldistribution_factor", 0.95),
+            ("max_allowable_thermal_gradient", 5.0),
+            ("core_length", 6.0),
+            ("core_width", 1.2),
+            ("core_height", 1.2),
+            ("core_thermal_mass", 0.0),
+            ("cooldown_target_t", 113.14999999999998),
+            ("cooldown_ambient_t", 293.15),
+            ("cooldown_steps", 50.0),
+            ("cooldown_hours", 48.0),
+            ("mercury_ppb", 0.5),
+        ],
+        flags: &[
+            ("adaptive_refinement", true),
+            ("reuse_zone_flash_state", true),
+            ("size_core", true),
+        ],
+        lists: &[(
+            "components",
+            &["nitrogen", "CO2", "methane", "ethane", "propane"],
+        )],
+        strings: &[("eos", "srk"), ("exchanger_type", "BAHX")],
+        vectors: &[],
+        matrices: &[(
+            "stream_z",
+            &[0.02, 0.0, 0.9, 0.05, 0.03, 0.0, 0.0, 0.4, 0.3, 0.3],
+        )],
+        expected: &[
+            ("duty", 4233191.501139542),
+            ("pinch", 5.0000009999999975),
+            ("specified_approach", 5.0),
+            ("ua", 840414.9612817435),
+            ("mita", 4.750000949999998),
+            ("total_exergy_destruction", 635595.0956453594),
+            ("second_law_efficiency", 0.20892767183598374),
+            ("core_length", 3.8825585884693727),
+            ("core_weight", 1331.4824763993915),
+            ("core_volume", 1.6257417294253873),
+            ("core_layers", 85.0),
+            ("core_thermal_mass", 1198334.2287594522),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[("solver_status", "CONVERGED")],
+        records: &[(
+            "streams",
+            &[
+                &[
+                    RecordField {
+                        name: "inlet_t",
+                        value: FieldValue::Number(303.15),
+                    },
+                    RecordField {
+                        name: "inlet_p",
+                        value: FieldValue::Number(5000000.0),
+                    },
+                    RecordField {
+                        name: "mass_flow",
+                        value: FieldValue::Number(27.777777777777775),
+                    },
+                    RecordField {
+                        name: "pressure_drop",
+                        value: FieldValue::Number(150000.0),
+                    },
+                    RecordField {
+                        name: "fin_enabled",
+                        value: FieldValue::Flag(true),
+                    },
+                    RecordField {
+                        name: "fin_height",
+                        value: FieldValue::Number(0.006),
+                    },
+                    RecordField {
+                        name: "fin_thickness",
+                        value: FieldValue::Number(0.0003),
+                    },
+                    RecordField {
+                        name: "fin_pitch",
+                        value: FieldValue::Number(0.0016),
+                    },
+                    RecordField {
+                        name: "strip_length",
+                        value: FieldValue::Number(0.003),
+                    },
+                    RecordField {
+                        name: "plate_thickness",
+                        value: FieldValue::Number(0.0016),
+                    },
+                    RecordField {
+                        name: "fin_conductivity",
+                        value: FieldValue::Number(170.0),
+                    },
+                    RecordField {
+                        name: "fin_type",
+                        value: FieldValue::Name("offset-strip"),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "inlet_t",
+                        value: FieldValue::Number(240.14999999999998),
+                    },
+                    RecordField {
+                        name: "inlet_p",
+                        value: FieldValue::Number(300000.0),
+                    },
+                    RecordField {
+                        name: "mass_flow",
+                        value: FieldValue::Number(41.666666666666664),
+                    },
+                    RecordField {
+                        name: "pressure_drop",
+                        value: FieldValue::Number(30000.0),
+                    },
+                    RecordField {
+                        name: "fin_enabled",
+                        value: FieldValue::Flag(true),
+                    },
+                    RecordField {
+                        name: "fin_height",
+                        value: FieldValue::Number(0.006),
+                    },
+                    RecordField {
+                        name: "fin_thickness",
+                        value: FieldValue::Number(0.0003),
+                    },
+                    RecordField {
+                        name: "fin_pitch",
+                        value: FieldValue::Number(0.0016),
+                    },
+                    RecordField {
+                        name: "strip_length",
+                        value: FieldValue::Number(0.003),
+                    },
+                    RecordField {
+                        name: "plate_thickness",
+                        value: FieldValue::Number(0.0016),
+                    },
+                    RecordField {
+                        name: "fin_conductivity",
+                        value: FieldValue::Number(170.0),
+                    },
+                    RecordField {
+                        name: "fin_type",
+                        value: FieldValue::Name("offset-strip"),
+                    },
+                ],
+            ],
+        )],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "pinned_outlets",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-07,
+        numbers: &[
+            ("number_of_zones", 10.0),
+            ("temperature_approach", 5.0),
+            ("reference_temperature", 288.15),
+            ("max_adaptive_zones", 100.0),
+            ("adaptive_threshold_factor", 2.0),
+            ("flow_maldistribution_factor", 1.0),
+            ("max_allowable_thermal_gradient", 5.0),
+            ("core_length", 0.0),
+            ("core_width", 0.0),
+            ("core_height", 0.0),
+            ("core_thermal_mass", 0.0),
+        ],
+        flags: &[
+            ("adaptive_refinement", false),
+            ("reuse_zone_flash_state", true),
+            ("size_core", false),
+        ],
+        lists: &[(
+            "components",
+            &["nitrogen", "CO2", "methane", "ethane", "propane"],
+        )],
+        strings: &[("eos", "srk"), ("exchanger_type", "BAHX")],
+        vectors: &[],
+        matrices: &[(
+            "stream_z",
+            &[0.02, 0.0, 0.9, 0.05, 0.03, 0.0, 0.0, 0.4, 0.3, 0.3],
+        )],
+        expected: &[
+            ("duty", 4233191.501139542),
+            ("pinch", 5.0000009999999975),
+            ("specified_approach", 5.0),
+            ("ua", 840414.9612817435),
+            ("mita", 5.0000009999999975),
+            ("total_exergy_destruction", 289210.34288497816),
+            ("second_law_efficiency", 0.7921595981508848),
+            ("core_length", 0.0),
+            ("core_weight", 0.0),
+            ("core_volume", 0.0),
+            ("core_layers", 10.0),
+            ("core_thermal_mass", 0.0),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[("solver_status", "CONVERGED")],
+        records: &[(
+            "streams",
+            &[
+                &[
+                    RecordField {
+                        name: "inlet_t",
+                        value: FieldValue::Number(303.15),
+                    },
+                    RecordField {
+                        name: "inlet_p",
+                        value: FieldValue::Number(5000000.0),
+                    },
+                    RecordField {
+                        name: "mass_flow",
+                        value: FieldValue::Number(27.777777777777775),
+                    },
+                    RecordField {
+                        name: "pressure_drop",
+                        value: FieldValue::Number(0.0),
+                    },
+                    RecordField {
+                        name: "outlet_t",
+                        value: FieldValue::Number(245.2242311915321),
+                    },
+                    RecordField {
+                        name: "fin_enabled",
+                        value: FieldValue::Flag(false),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "inlet_t",
+                        value: FieldValue::Number(240.14999999999998),
+                    },
+                    RecordField {
+                        name: "inlet_p",
+                        value: FieldValue::Number(300000.0),
+                    },
+                    RecordField {
+                        name: "mass_flow",
+                        value: FieldValue::Number(41.666666666666664),
+                    },
+                    RecordField {
+                        name: "pressure_drop",
+                        value: FieldValue::Number(0.0),
+                    },
+                    RecordField {
+                        name: "outlet_t",
+                        value: FieldValue::Number(298.149999),
+                    },
+                    RecordField {
+                        name: "fin_enabled",
+                        value: FieldValue::Flag(false),
+                    },
+                ],
+            ],
+        )],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "one_unknown",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 0.001,
+        numbers: &[
+            ("number_of_zones", 10.0),
+            ("temperature_approach", 5.0),
+            ("reference_temperature", 288.15),
+            ("max_adaptive_zones", 100.0),
+            ("adaptive_threshold_factor", 2.0),
+            ("flow_maldistribution_factor", 1.0),
+            ("max_allowable_thermal_gradient", 5.0),
+            ("core_length", 0.0),
+            ("core_width", 0.0),
+            ("core_height", 0.0),
+            ("core_thermal_mass", 0.0),
+        ],
+        flags: &[
+            ("adaptive_refinement", false),
+            ("reuse_zone_flash_state", true),
+            ("size_core", false),
+        ],
+        lists: &[(
+            "components",
+            &["nitrogen", "CO2", "methane", "ethane", "propane"],
+        )],
+        strings: &[("eos", "srk"), ("exchanger_type", "BAHX")],
+        vectors: &[],
+        matrices: &[(
+            "stream_z",
+            &[0.02, 0.0, 0.9, 0.05, 0.03, 0.0, 0.0, 0.4, 0.3, 0.3],
+        )],
+        expected: &[
+            ("duty", 4233191.501139542),
+            ("pinch", 5.000001000000001),
+            ("specified_approach", 5.0),
+            ("ua", 840414.9612817462),
+            ("mita", 5.0000009999999975),
+            ("total_exergy_destruction", 289210.34288497816),
+            ("second_law_efficiency", 0.7921595981508848),
+            ("core_length", 0.0),
+            ("core_weight", 0.0),
+            ("core_volume", 0.0),
+            ("core_layers", 10.0),
+            ("core_thermal_mass", 0.0),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[("solver_status", "CONVERGED")],
+        records: &[(
+            "streams",
+            &[
+                &[
+                    RecordField {
+                        name: "inlet_t",
+                        value: FieldValue::Number(303.15),
+                    },
+                    RecordField {
+                        name: "inlet_p",
+                        value: FieldValue::Number(5000000.0),
+                    },
+                    RecordField {
+                        name: "mass_flow",
+                        value: FieldValue::Number(27.777777777777775),
+                    },
+                    RecordField {
+                        name: "pressure_drop",
+                        value: FieldValue::Number(0.0),
+                    },
+                    RecordField {
+                        name: "outlet_t",
+                        value: FieldValue::Number(245.2242311915321),
+                    },
+                    RecordField {
+                        name: "fin_enabled",
+                        value: FieldValue::Flag(false),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "inlet_t",
+                        value: FieldValue::Number(240.14999999999998),
+                    },
+                    RecordField {
+                        name: "inlet_p",
+                        value: FieldValue::Number(300000.0),
+                    },
+                    RecordField {
+                        name: "mass_flow",
+                        value: FieldValue::Number(41.666666666666664),
+                    },
+                    RecordField {
+                        name: "pressure_drop",
+                        value: FieldValue::Number(0.0),
+                    },
+                    RecordField {
+                        name: "fin_enabled",
+                        value: FieldValue::Flag(false),
+                    },
+                ],
+            ],
+        )],
+        expected_records: &[],
+    },
+];
+
+static LNG_HEAT_EXCHANGER_ALGORITHM: ModelAlgorithm = ModelAlgorithm {
+    scheme: "outlet_temperature_manifold_solve",
+    convergence: "absolute",
+    tolerance: 0.001,
+    max_iterations: 1000,
+    bracket: None,
+    initialisation: Some("inlet_plus_the_approach"),
+    initial_temperature: None,
+    inner: None,
+    fallback: None,
+};
+
+/// Registry entry for `process.lng_heat_exchanger`.
+pub static LNG_HEAT_EXCHANGER_SPEC: ModelSpec = ModelSpec {
+    id: "process.lng_heat_exchanger",
+    kind: "procedure",
+    algorithm: Some(&LNG_HEAT_EXCHANGER_ALGORITHM),
+    checks: LNG_HEAT_EXCHANGER_CHECKS,
+    cases: LNG_HEAT_EXCHANGER_CASES,
+};
+
 static LOPA_CHECKS: &[SpecCheck] = &[
     SpecCheck {
         on_input: true,
@@ -123813,6 +125431,7 @@ static ALL_MODELS: &[&ModelSpec] = &[
     &JET_FIRE_SPEC,
     &LEAK_BLOWDOWN_SPEC,
     &LEGACY_SCREENING_RELEASE_SPEC,
+    &LNG_HEAT_EXCHANGER_SPEC,
     &LOPA_SPEC,
     &MAH_BOW_TIE_SKELETON_SPEC,
     &MANIFOLD_SPEC,

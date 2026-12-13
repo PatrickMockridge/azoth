@@ -5207,6 +5207,17 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
         "tests_active": 6,
         "tests_skipped": 0,
     },
+    'process.lng_heat_exchanger': {
+        "calc_id": 'process.lng_heat_exchanger',
+        "name": 'LNG heat exchanger',
+        "spec": {'path': 'specs/models/process/lng_heat_exchanger.toml', 'sha256': '1b1bc4c523dd0feff1f896dc9a5a20b20e70afe7f13f5807df220c8079376165'},
+        "code": [{'path': 'python/src/azoth/process/reference/lng_heat_exchanger.py', 'sha256': '3044fb08e0dd268d097ca85a5fca089239c6023652ce53a26d56788556772894'}, {'path': 'crates/azoth-process/src/models/lng_heat_exchanger.rs', 'sha256': '74167f9a74c7aa6394f3a8f2e95fe4a8e5b7eec5e6e5bda37651b7137928ee62'}],
+        "source": 'NeqSim process/equipment/heatexchanger/LNGHeatExchanger.java',
+        "verification": 'partially_verified',
+        "validation_cases": 0,
+        "tests_active": 14,
+        "tests_skipped": 0,
+    },
     'process.lopa': {
         "calc_id": 'process.lopa',
         "name": 'Layer of protection analysis',
