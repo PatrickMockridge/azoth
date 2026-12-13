@@ -1187,6 +1187,40 @@ pub struct MercuryFluidComponent {
 
 /// One row of a `record_list` input, extracted from the mapping a caller passes.
 #[derive(Debug, Clone, Default, FromPyObject)]
+pub struct MercuryProcessEdge {
+    #[pyo3(item)]
+    pub unit_name: String,
+    #[pyo3(item)]
+    pub unit_order: f64,
+    #[pyo3(item)]
+    pub stream_index: f64,
+    #[pyo3(item)]
+    pub side: String,
+    #[pyo3(item)]
+    pub stream_order: f64,
+}
+
+/// One row of a `record_list` input, extracted from the mapping a caller passes.
+#[derive(Debug, Clone, Default, FromPyObject)]
+pub struct MercuryProcessUnit {
+    #[pyo3(item)]
+    pub name: String,
+    #[pyo3(item)]
+    pub unit_class: String,
+    #[pyo3(item)]
+    pub is_stream: bool,
+    #[pyo3(item)]
+    pub stream_index: Option<f64>,
+    #[pyo3(item)]
+    pub is_separator: bool,
+    #[pyo3(item)]
+    pub free_mercury_state: String,
+    #[pyo3(item)]
+    pub free_mercury_accumulation: f64,
+}
+
+/// One row of a `record_list` input, extracted from the mapping a caller passes.
+#[derive(Debug, Clone, Default, FromPyObject)]
 pub struct MultiVesselSample {
     #[pyo3(item)]
     pub source: String,

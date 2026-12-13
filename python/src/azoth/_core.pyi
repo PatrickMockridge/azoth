@@ -977,6 +977,26 @@ class MapCurvePoint(TypedDict):
     head: float
     efficiency: float
 
+class MercuryProcessUnit(TypedDict):
+    """One row of a `record_list` input, as the extension takes it: the named fields the spec declares, each as the SI magnitude it crosses as."""
+
+    name: str
+    unit_class: str
+    is_stream: bool
+    stream_index: float | None
+    is_separator: bool
+    free_mercury_state: str
+    free_mercury_accumulation: float
+
+class MercuryProcessEdge(TypedDict):
+    """One row of a `record_list` input, as the extension takes it: the named fields the spec declares, each as the SI magnitude it crosses as."""
+
+    unit_name: str
+    unit_order: float
+    stream_index: float
+    side: str
+    stream_order: float
+
 class MultiVesselSample(TypedDict):
     """One row of a `record_list` input, as the extension takes it: the named fields the spec declares, each as the SI magnitude it crosses as."""
 
@@ -2389,6 +2409,53 @@ class MahBarrier:
     id: str
     description: str
     pfd: float
+
+@final
+class MercuryProcessStreamRow:
+    """one row per stream, in the analyzer's discovery order."""
+
+    label: str
+    stream_name: str
+    source_unit: str
+    feed: bool
+    product: bool
+    status: str
+    temperature: Qty
+    pressure: Qty
+    mass_flow: Qty
+    mercury_flow: Qty
+    free_mercury_flow: Qty
+    dissolved_mercury_flow: Qty
+    saturation_ratio: float
+    free_mercury_state: str
+    phase_count: float
+
+@final
+class MercuryProcessPhaseRow:
+    """one row per fluid phase of every stream with a distribution."""
+
+    stream_label: str
+    phase_index: float
+    phase_type: str
+    mercury_mole_fraction: float
+    mercury_flow: Qty
+    phase_molar_mass: Qty
+    mercury_ug_sm3: float
+    mercury_ug_nm3: float
+    mercury_ug_per_kg: float
+    mercury_ppb: float
+
+@final
+class MercuryProcessUnitRow:
+    """one row per non-stream unit with at least one inlet or outlet."""
+
+    name: str
+    unit_class: str
+    mercury_in: Qty
+    mercury_out: Qty
+    mercury_retained: Qty
+    free_mercury_accumulation: Qty
+    free_mercury_state: str
 
 @final
 class MercuryRemovalBomRow:
@@ -7967,6 +8034,21 @@ class MassBalanceLeakDetectionResult:
 class MdmtResult:
     mdmt: Qty
     acceptable: bool
+    warnings: list[Warning]
+
+@final
+class MercuryProcessAnalysisResult:
+    streams: list[MercuryProcessStreamRow]
+    phases: list[MercuryProcessPhaseRow]
+    units: list[MercuryProcessUnitRow]
+    feed_mercury_flow: Qty
+    product_mercury_flow: Qty
+    retained_mercury_flow: Qty
+    free_mercury_accumulation: Qty
+    balance_error: Qty
+    maximum_saturation_ratio: float
+    has_free_mercury: bool
+    mercury_molar_mass: Qty
     warnings: list[Warning]
 
 @final
@@ -14106,6 +14188,18 @@ def mdmt(
     min_operating_temperature: float,
     stress_ratio: float | None = None,
 ) -> MdmtResult: ...
+def mercury_process_analysis(
+    components: list[str],
+    eos: str,
+    stream_labels: list[str],
+    stream_n: list[float],
+    stream_z: list[list[float]],
+    stream_p: list[float],
+    stream_t: list[float],
+    stream_mass_flow: list[float],
+    units: list[MercuryProcessUnit],
+    edges: list[MercuryProcessEdge],
+) -> MercuryProcessAnalysisResult: ...
 def mercury_removal_bed(
     components: list[str],
     eos: str,

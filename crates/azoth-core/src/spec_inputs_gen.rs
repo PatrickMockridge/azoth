@@ -479,6 +479,7 @@
 //!   - specs/models/process/map_turbo_expander_compressor.toml
 //!   - specs/models/process/mass_balance_leak_detection.toml
 //!   - specs/models/process/mdmt.toml
+//!   - specs/models/process/mercury_process_analysis.toml
 //!   - specs/models/process/mercury_removal_bed.toml
 //!   - specs/models/process/mixer.toml
 //!   - specs/models/process/multi_vessel_blowdown_study.toml
@@ -6930,6 +6931,23 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
         "thermodynamic_temperature",
     ),
     ("process.mdmt", "stress_ratio", "dimensionless"),
+    ("process.mercury_process_analysis", "stream_n", "molar_flow"),
+    (
+        "process.mercury_process_analysis",
+        "stream_z",
+        "dimensionless",
+    ),
+    ("process.mercury_process_analysis", "stream_p", "pressure"),
+    (
+        "process.mercury_process_analysis",
+        "stream_t",
+        "thermodynamic_temperature",
+    ),
+    (
+        "process.mercury_process_analysis",
+        "stream_mass_flow",
+        "mass_rate",
+    ),
     ("process.mercury_removal_bed", "inlet_n", "molar_flow"),
     ("process.mercury_removal_bed", "inlet_z", "dimensionless"),
     ("process.mercury_removal_bed", "inlet_p", "pressure"),

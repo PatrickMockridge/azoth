@@ -93,6 +93,7 @@ from azoth.core.result import (
     MapTurboExpanderResult,
     MassBalanceLeakDetectionResult,
     MdmtResult,
+    MercuryProcessAnalysisResult,
     MercuryRemovalBedResult,
     MixerResult,
     MultiVesselBlowdownStudyResult,
@@ -269,6 +270,7 @@ __all__ = [
     "map_turbo_expander_compressor",
     "mass_balance_leak_detection",
     "mdmt",
+    "mercury_process_analysis",
     "mercury_removal_bed",
     "mixer",
     "multi_vessel_blowdown_study",
@@ -397,6 +399,7 @@ _PIPING_FIV_LIQUID = "process.piping_fiv_liquid"
 _VACUUM_COLLAPSE = "process.vacuum_collapse"
 _VCE = "process.vce"
 _FILTER = "process.filter"
+_MERCURY_PROCESS_ANALYSIS = "process.mercury_process_analysis"
 _MERCURY_REMOVAL_BED = "process.mercury_removal_bed"
 _FIRE_CASE_RELIEF = "process.fire_case_relief"
 _FLARE = "process.flare"
@@ -1651,6 +1654,41 @@ def mercury_removal_bed(
         pore_type=pore_type,
         dubinin_energy=dubinin_energy,
         dubinin_affinity=dubinin_affinity,
+    )
+
+
+def mercury_process_analysis(
+    components: list[str],
+    eos: str,
+    stream_labels: list[str],
+    stream_n: list[Q],
+    stream_z: list[list[float]],
+    stream_p: list[Q],
+    stream_t: list[Q],
+    stream_mass_flow: list[Q],
+    units: list[dict[str, object]],
+    edges: list[dict[str, object]],
+) -> MercuryProcessAnalysisResult:
+    """Mercury through one recorded process: its rows and its balances.
+
+    The port takes the recorded process rows - the streams' states, the units and
+    the unit graph - not a ``ProcessSystem``. The per-stream distribution is
+    ``eos.mercury_phase_equilibrium``; a separator's free-mercury accumulation is
+    the caller's recorded value.
+
+    See :func:`azoth.process.reference.mercury_process_analysis`.
+    """
+    return resolve(_MERCURY_PROCESS_ANALYSIS)(  # type: ignore[no-any-return]
+        components=components,
+        eos=eos,
+        stream_labels=stream_labels,
+        stream_n=stream_n,
+        stream_z=stream_z,
+        stream_p=stream_p,
+        stream_t=stream_t,
+        stream_mass_flow=stream_mass_flow,
+        units=units,
+        edges=edges,
     )
 
 

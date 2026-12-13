@@ -85,6 +85,7 @@ use crate::models::manifold::ManifoldResult;
 use crate::models::map_turbo_expander_compressor::MapTurboExpanderResult;
 use crate::models::mass_balance_leak_detection::MassBalanceLeakDetectionResult;
 use crate::models::mdmt::MdmtResult;
+use crate::models::mercury_process_analysis::MercuryProcessAnalysisResult;
 use crate::models::mercury_removal_bed::MercuryRemovalBedResult;
 use crate::models::mixer::MixerResult;
 use crate::models::multi_vessel_blowdown_study::MultiVesselBlowdownStudyResult;
@@ -1845,6 +1846,28 @@ impl CalcResult for MassBalanceLeakDetectionResult {
 impl CalcResult for MdmtResult {
     const CALC_ID: &'static str = "process.mdmt";
     const FIELDS: &'static [&'static str] = &["mdmt", "acceptable", "warnings"];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+impl CalcResult for MercuryProcessAnalysisResult {
+    const CALC_ID: &'static str = "process.mercury_process_analysis";
+    const FIELDS: &'static [&'static str] = &[
+        "streams",
+        "phases",
+        "units",
+        "feed_mercury_flow",
+        "product_mercury_flow",
+        "retained_mercury_flow",
+        "free_mercury_accumulation",
+        "balance_error",
+        "maximum_saturation_ratio",
+        "has_free_mercury",
+        "mercury_molar_mass",
+        "warnings",
+    ];
 
     fn warnings(&self) -> &[Warning] {
         &self.warnings

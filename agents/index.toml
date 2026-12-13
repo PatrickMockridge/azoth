@@ -6283,6 +6283,19 @@ lead = "azoth-lead-process"
 skills = ["azoth-depressurization-screening", "azoth-vacuum-collapse-screening"]
 
 [[id]]
+id = "process.mercury_process_analysis"
+name = "Mercury through a process"
+kind = "model"
+namespace = "process"
+summary = "Mercury through a process"
+summary_source = "name"
+verification = "partially_verified"
+source_standard = "NeqSim process/util/mercury/MercuryProcessAnalyzer.java"
+group = "process"
+lead = "azoth-lead-process"
+skills = []
+
+[[id]]
 id = "process.mercury_removal_bed"
 name = "Mercury removal bed"
 kind = "model"

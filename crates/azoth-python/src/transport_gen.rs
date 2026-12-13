@@ -32,7 +32,8 @@ use crate::record_outputs_gen::{
     PyIdealGasFannoReleaseStation, PyIdealGasReleaseStation, PyIncrementalZoneRow, PyKComponent,
     PyLeakBlowdownDiagnostic, PyLeakBlowdownPoint, PyLegacyScreeningReleaseStation,
     PyLiteratureCaseRow, PyLopaLayerContribution, PyMahBarrier, PyMahConsequence, PyMahThreat,
-    PyMercuryFluidComponentRow, PyMercuryRemovalBomRow, PyMineralEquilibriumRow, PyMinimalCutSet,
+    PyMercuryFluidComponentRow, PyMercuryProcessPhaseRow, PyMercuryProcessStreamRow,
+    PyMercuryProcessUnitRow, PyMercuryRemovalBomRow, PyMineralEquilibriumRow, PyMinimalCutSet,
     PyMmpPoint, PyMultiVesselContributionRow, PyMultiVesselProfileRow, PyNaceIssueRow,
     PyNaphthenateFitParameterRow, PyNonEquilibriumBlowdownPoint, PyOpenDrainAssessment,
     PyOpenDrainResult, PyOperatingCostLine, PyP002FindingResult, PyPerformanceAssessment,
@@ -34381,6 +34382,122 @@ impl From<&azoth_process::models::mdmt::MdmtResult> for PyMdmtResult {
                 unit: "K".to_string(),
             },
             acceptable: r.acceptable,
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `process.mercury_process_analysis`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "MercuryProcessAnalysisResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyMercuryProcessAnalysisResult {
+    /// one row per stream, in the analyzer's discovery order.
+    #[pyo3(get)]
+    pub streams: Vec<PyMercuryProcessStreamRow>,
+    /// one row per fluid phase of every stream with a distribution.
+    #[pyo3(get)]
+    pub phases: Vec<PyMercuryProcessPhaseRow>,
+    /// one row per non-stream unit with at least one inlet or outlet.
+    #[pyo3(get)]
+    pub units: Vec<PyMercuryProcessUnitRow>,
+    /// the sum of the feed streams' total mercury.
+    #[pyo3(get)]
+    pub feed_mercury_flow: PyQty,
+    /// the sum of the product streams' total mercury.
+    #[pyo3(get)]
+    pub product_mercury_flow: PyQty,
+    /// the sum of the units' retained mercury.
+    #[pyo3(get)]
+    pub retained_mercury_flow: PyQty,
+    /// the sum of the units' free-mercury accumulation.
+    #[pyo3(get)]
+    pub free_mercury_accumulation: PyQty,
+    /// `feed - product - retained`; the free accumulation is already inside the retained term.
+    #[pyo3(get)]
+    pub balance_error: PyQty,
+    /// the largest stream saturation ratio; zero when no stream has mercury.
+    #[pyo3(get)]
+    pub maximum_saturation_ratio: f64,
+    /// whether any stream carries free mercury or any unit accumulates it.
+    #[pyo3(get)]
+    pub has_free_mercury: bool,
+    /// the first mercury-bearing stream's component molar mass; 0.20059 when no stream has mercury.
+    #[pyo3(get)]
+    pub mercury_molar_mass: PyQty,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyMercuryProcessAnalysisResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "MercuryProcessAnalysisResult(streams={:?}, phases={:?}, units={:?}, feed_mercury_flow={:?}, product_mercury_flow={:?}, retained_mercury_flow={:?}, free_mercury_accumulation={:?}, balance_error={:?}, maximum_saturation_ratio={:?}, has_free_mercury={:?}, mercury_molar_mass={:?}, {} warning(s))",
+            self.streams,
+            self.phases,
+            self.units,
+            self.feed_mercury_flow,
+            self.product_mercury_flow,
+            self.retained_mercury_flow,
+            self.free_mercury_accumulation,
+            self.balance_error,
+            self.maximum_saturation_ratio,
+            self.has_free_mercury,
+            self.mercury_molar_mass,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_process::models::mercury_process_analysis::MercuryProcessAnalysisResult>
+    for PyMercuryProcessAnalysisResult
+{
+    fn from(
+        r: &azoth_process::models::mercury_process_analysis::MercuryProcessAnalysisResult,
+    ) -> Self {
+        Self {
+            streams: r
+                .streams
+                .iter()
+                .map(PyMercuryProcessStreamRow::from)
+                .collect(),
+            phases: r
+                .phases
+                .iter()
+                .map(PyMercuryProcessPhaseRow::from)
+                .collect(),
+            units: r.units.iter().map(PyMercuryProcessUnitRow::from).collect(),
+            feed_mercury_flow: PyQty {
+                magnitude_si: r.feed_mercury_flow,
+                unit: "mol/s".to_string(),
+            },
+            product_mercury_flow: PyQty {
+                magnitude_si: r.product_mercury_flow,
+                unit: "mol/s".to_string(),
+            },
+            retained_mercury_flow: PyQty {
+                magnitude_si: r.retained_mercury_flow,
+                unit: "mol/s".to_string(),
+            },
+            free_mercury_accumulation: PyQty {
+                magnitude_si: r.free_mercury_accumulation,
+                unit: "mol/s".to_string(),
+            },
+            balance_error: PyQty {
+                magnitude_si: r.balance_error,
+                unit: "mol/s".to_string(),
+            },
+            maximum_saturation_ratio: r.maximum_saturation_ratio,
+            has_free_mercury: r.has_free_mercury,
+            mercury_molar_mass: PyQty {
+                magnitude_si: r.mercury_molar_mass.value,
+                unit: "kg/mol".to_string(),
+            },
             warnings: transport(&r.warnings),
         }
     }

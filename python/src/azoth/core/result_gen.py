@@ -90,6 +90,9 @@ from azoth.core.record_outputs_gen import (
     MahConsequence,
     MahThreat,
     MercuryFluidComponentRow,
+    MercuryProcessPhaseRow,
+    MercuryProcessStreamRow,
+    MercuryProcessUnitRow,
     MercuryRemovalBomRow,
     MineralEquilibriumRow,
     MinimalCutSet,
@@ -13809,6 +13812,49 @@ class MdmtResult(_HasWarnings):
 
     #: whether the minimum operating temperature is at or above the MDMT.
     acceptable: bool
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class MercuryProcessAnalysisResult(_HasWarnings):
+    """Result of ``process.mercury_process_analysis``."""
+
+    CALC_ID: ClassVar[str] = "process.mercury_process_analysis"
+
+    #: one row per stream, in the analyzer's discovery order.
+    streams: tuple[MercuryProcessStreamRow, ...]
+
+    #: one row per fluid phase of every stream with a distribution.
+    phases: tuple[MercuryProcessPhaseRow, ...]
+
+    #: one row per non-stream unit with at least one inlet or outlet.
+    units: tuple[MercuryProcessUnitRow, ...]
+
+    #: the sum of the feed streams' total mercury.
+    feed_mercury_flow: Q
+
+    #: the sum of the product streams' total mercury.
+    product_mercury_flow: Q
+
+    #: the sum of the units' retained mercury.
+    retained_mercury_flow: Q
+
+    #: the sum of the units' free-mercury accumulation.
+    free_mercury_accumulation: Q
+
+    #: `feed - product - retained`; the free accumulation is already inside the retained term.
+    balance_error: Q
+
+    #: the largest stream saturation ratio; zero when no stream has mercury.
+    maximum_saturation_ratio: float
+
+    #: whether any stream carries free mercury or any unit accumulates it.
+    has_free_mercury: bool
+
+    #: the first mercury-bearing stream's component molar mass; 0.20059 when no stream has mercury.
+    mercury_molar_mass: Q
 
     #: Caveats.
     warnings: tuple[Warning, ...]

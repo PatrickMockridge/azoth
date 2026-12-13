@@ -69,6 +69,10 @@ _DIAGNOSTIC_FIELDS: frozenset[str] = frozenset(
         "top_specification_residual",
         "bottom_specification_residual",
         "balance_error",
+        # The mercury process analysis's per-unit retention: `in - out` of two streams
+        # whose mercury is unchanged by the unit, so a difference of near-equal numbers
+        # of order `1e-7` and a residue of order `1e-18`. Compared on the model's bound.
+        "mercury_retained",
         "residual",
         # `eos.vh_flash_qfunc`'s coupled Newton's two residues: both ~3e-13 on the
         # accepted state, so their difference is the arithmetic's last bits rather
@@ -514,12 +518,14 @@ def assert_results_equal(
             )
             a_base = a.to_base_units().magnitude
             b_base = b.to_base_units().magnitude
+            # A balance that closes to `1e-18` is a residue of two near-equal sums; the
+            # model's declared bound is the floor a difference there is meaningful to.
             assert_close(
                 float(a_base),
                 float(b_base),
                 tolerance,
                 f"{context}.{field}",
-                absolute_floor,
+                absolute_floor if absolute_floor is not None else diagnostic_bound,
             )
         elif field in _DIAGNOSTIC_FIELDS and diagnostic_bound is not None:
             _assert_diagnostic(a, b, diagnostic_bound, f"{context}.{field}", tolerance)
@@ -576,12 +582,16 @@ def assert_results_equal(
                         )
                     elif isinstance(va, pint.Quantity):
                         assert isinstance(vb, pint.Quantity), f"{at}: one side is a bare number"
+                        # A row quantity can be a distribution's tail - a phase's mercury
+                        # in a nearly clean phase is `1e-15`, a difference of `1e-19` and a
+                        # *relative* error of `1e-4`. The model's declared bound is the
+                        # floor the two kernels' subtraction is meaningful to.
                         assert_close(
                             float(va.to_base_units().magnitude),
                             float(vb.to_base_units().magnitude),
                             tolerance,
                             at,
-                            field_floor,
+                            field_floor if field_floor is not None else diagnostic_bound,
                         )
                     elif isinstance(va, float):
                         # **A row can carry the caller's NaN**, as a scalar field can: the

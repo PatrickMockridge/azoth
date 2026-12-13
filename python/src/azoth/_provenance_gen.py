@@ -5273,6 +5273,17 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
         "tests_active": 8,
         "tests_skipped": 0,
     },
+    'process.mercury_process_analysis': {
+        "calc_id": 'process.mercury_process_analysis',
+        "name": 'Mercury through a process',
+        "spec": {'path': 'specs/models/process/mercury_process_analysis.toml', 'sha256': '77606156637fe5522ded3e346dbe6b77d0411675b0c703dabfcf79cec412f530'},
+        "code": [{'path': 'python/src/azoth/process/reference/mercury_process_analysis.py', 'sha256': '97f5c350bbbb312fa86e826b0ef1b00b31f9d6c33fba4cca8b366400c4eecb8f'}, {'path': 'crates/azoth-process/src/models/mercury_process_analysis.rs', 'sha256': 'b200cd1bc3740e7c8cb201957339831062b850d8f60353955f80083e8671a36e'}],
+        "source": 'NeqSim process/util/mercury/MercuryProcessAnalyzer.java',
+        "verification": 'partially_verified',
+        "validation_cases": 0,
+        "tests_active": 7,
+        "tests_skipped": 0,
+    },
     'process.mercury_removal_bed': {
         "calc_id": 'process.mercury_removal_bed',
         "name": 'Mercury removal bed',

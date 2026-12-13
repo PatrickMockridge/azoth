@@ -5158,6 +5158,291 @@ impl From<&azoth_eos::mercury_fluid::MercuryFluidComponentRow> for PyMercuryFlui
     }
 }
 
+/// one row per fluid phase of every stream with a distribution.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "MercuryProcessPhaseRow"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyMercuryProcessPhaseRow {
+    /// the stream's label, which joins the row to `streams`.
+    #[pyo3(get)]
+    pub stream_label: String,
+    /// the phase's position in the stream's phase list.
+    #[pyo3(get)]
+    pub phase_index: u32,
+    /// `gas`, `oil`, `aqueous` or `liquid`.
+    #[pyo3(get)]
+    pub phase_type: String,
+    /// the phase's mercury mole fraction.
+    #[pyo3(get)]
+    pub mercury_mole_fraction: f64,
+    /// the dissolved mercury in the phase.
+    #[pyo3(get)]
+    pub mercury_flow: PyQty,
+    /// the phase's molar mass, which the `ug/kg` concentration divides by.
+    #[pyo3(get)]
+    pub phase_molar_mass: PyQty,
+    /// the mercury concentration in micrograms per standard cubic metre of ideal gas at 15 C and 1.01325 bara.
+    #[pyo3(get)]
+    pub mercury_ug_sm3: f64,
+    /// the mercury concentration in micrograms per normal cubic metre of ideal gas at 0 C and 1.01325 bara.
+    #[pyo3(get)]
+    pub mercury_ug_nm3: f64,
+    /// the mercury concentration in micrograms per kilogram of the phase.
+    #[pyo3(get)]
+    pub mercury_ug_per_kg: f64,
+    /// the mercury mole fraction times 1e9.
+    #[pyo3(get)]
+    pub mercury_ppb: f64,
+}
+
+#[pymethods]
+impl PyMercuryProcessPhaseRow {
+    fn __repr__(&self) -> String {
+        format!(
+            "MercuryProcessPhaseRow(stream_label={}, phase_index={:?}, phase_type={}, mercury_mole_fraction={}, mercury_flow={:?}, phase_molar_mass={:?}, mercury_ug_sm3={}, mercury_ug_nm3={}, mercury_ug_per_kg={}, mercury_ppb={})",
+            self.stream_label,
+            self.phase_index,
+            self.phase_type,
+            self.mercury_mole_fraction,
+            self.mercury_flow,
+            self.phase_molar_mass,
+            self.mercury_ug_sm3,
+            self.mercury_ug_nm3,
+            self.mercury_ug_per_kg,
+            self.mercury_ppb
+        )
+    }
+}
+
+impl From<&azoth_process::models::mercury_process_analysis::MercuryProcessPhaseRow>
+    for PyMercuryProcessPhaseRow
+{
+    fn from(row: &azoth_process::models::mercury_process_analysis::MercuryProcessPhaseRow) -> Self {
+        Self {
+            stream_label: row.stream_label.clone(),
+            phase_index: row.phase_index,
+            phase_type: row.phase_type.clone(),
+            mercury_mole_fraction: row.mercury_mole_fraction,
+            mercury_flow: PyQty {
+                magnitude_si: row.mercury_flow,
+                unit: "mol/s".to_string(),
+            },
+            phase_molar_mass: PyQty {
+                magnitude_si: row.phase_molar_mass.value,
+                unit: "kg/mol".to_string(),
+            },
+            mercury_ug_sm3: row.mercury_ug_sm3,
+            mercury_ug_nm3: row.mercury_ug_nm3,
+            mercury_ug_per_kg: row.mercury_ug_per_kg,
+            mercury_ppb: row.mercury_ppb,
+        }
+    }
+}
+
+/// one row per stream, in the analyzer's discovery order.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "MercuryProcessStreamRow"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyMercuryProcessStreamRow {
+    /// the report's unique label, with the producer's name when the stream's own name repeats.
+    #[pyo3(get)]
+    pub label: String,
+    /// the stream's own name.
+    #[pyo3(get)]
+    pub stream_name: String,
+    /// the unit that produces the stream; empty for a feed.
+    #[pyo3(get)]
+    pub source_unit: String,
+    /// whether no unit produces the stream.
+    #[pyo3(get)]
+    pub feed: bool,
+    /// whether no unit consumes the stream.
+    #[pyo3(get)]
+    pub product: bool,
+    /// `ok`, `no flow`, `no mercury` or `failed: <message>`.
+    #[pyo3(get)]
+    pub status: String,
+    /// the stream's temperature.
+    #[pyo3(get)]
+    pub temperature: PyQty,
+    /// the stream's absolute pressure.
+    #[pyo3(get)]
+    pub pressure: PyQty,
+    /// the stream's mass flow; zero on the no-flow path.
+    #[pyo3(get)]
+    pub mass_flow: PyQty,
+    /// the stream's total mercury, dissolved and free.
+    #[pyo3(get)]
+    pub mercury_flow: PyQty,
+    /// the free mercury, zero below the relative tolerance.
+    #[pyo3(get)]
+    pub free_mercury_flow: PyQty,
+    /// the total less the free mercury.
+    #[pyo3(get)]
+    pub dissolved_mercury_flow: PyQty,
+    /// the mercury saturation ratio; above one means free mercury.
+    #[pyo3(get)]
+    pub saturation_ratio: f64,
+    /// `none`, `liquid` or `solid`.
+    #[pyo3(get)]
+    pub free_mercury_state: String,
+    /// the number of fluid phases; zero when no mercury distribution was calculated.
+    #[pyo3(get)]
+    pub phase_count: u32,
+}
+
+#[pymethods]
+impl PyMercuryProcessStreamRow {
+    fn __repr__(&self) -> String {
+        format!(
+            "MercuryProcessStreamRow(label={}, stream_name={}, source_unit={}, feed={:?}, product={:?}, status={}, temperature={:?}, pressure={:?}, mass_flow={:?}, mercury_flow={:?}, free_mercury_flow={:?}, dissolved_mercury_flow={:?}, saturation_ratio={}, free_mercury_state={}, phase_count={:?})",
+            self.label,
+            self.stream_name,
+            self.source_unit,
+            self.feed,
+            self.product,
+            self.status,
+            self.temperature,
+            self.pressure,
+            self.mass_flow,
+            self.mercury_flow,
+            self.free_mercury_flow,
+            self.dissolved_mercury_flow,
+            self.saturation_ratio,
+            self.free_mercury_state,
+            self.phase_count
+        )
+    }
+}
+
+impl From<&azoth_process::models::mercury_process_analysis::MercuryProcessStreamRow>
+    for PyMercuryProcessStreamRow
+{
+    fn from(
+        row: &azoth_process::models::mercury_process_analysis::MercuryProcessStreamRow,
+    ) -> Self {
+        Self {
+            label: row.label.clone(),
+            stream_name: row.stream_name.clone(),
+            source_unit: row.source_unit.clone(),
+            feed: row.feed,
+            product: row.product,
+            status: row.status.clone(),
+            temperature: PyQty {
+                magnitude_si: row.temperature.value,
+                unit: "K".to_string(),
+            },
+            pressure: PyQty {
+                magnitude_si: row.pressure.value,
+                unit: "Pa".to_string(),
+            },
+            mass_flow: PyQty {
+                magnitude_si: row.mass_flow.value,
+                unit: "kg/s".to_string(),
+            },
+            mercury_flow: PyQty {
+                magnitude_si: row.mercury_flow,
+                unit: "mol/s".to_string(),
+            },
+            free_mercury_flow: PyQty {
+                magnitude_si: row.free_mercury_flow,
+                unit: "mol/s".to_string(),
+            },
+            dissolved_mercury_flow: PyQty {
+                magnitude_si: row.dissolved_mercury_flow,
+                unit: "mol/s".to_string(),
+            },
+            saturation_ratio: row.saturation_ratio,
+            free_mercury_state: row.free_mercury_state.clone(),
+            phase_count: row.phase_count,
+        }
+    }
+}
+
+/// one row per non-stream unit with at least one inlet or outlet.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "MercuryProcessUnitRow"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyMercuryProcessUnitRow {
+    /// the unit's name.
+    #[pyo3(get)]
+    pub name: String,
+    /// the unit's NeqSim class simple name.
+    #[pyo3(get)]
+    pub unit_class: String,
+    /// the sum of the inlet streams' total mercury.
+    #[pyo3(get)]
+    pub mercury_in: PyQty,
+    /// the sum of the outlet streams' total mercury.
+    #[pyo3(get)]
+    pub mercury_out: PyQty,
+    /// the inlet less the outlet.
+    #[pyo3(get)]
+    pub mercury_retained: PyQty,
+    /// a separator's free-mercury accumulation; zero otherwise.
+    #[pyo3(get)]
+    pub free_mercury_accumulation: PyQty,
+    /// the separator's free-mercury state; `none` otherwise.
+    #[pyo3(get)]
+    pub free_mercury_state: String,
+}
+
+#[pymethods]
+impl PyMercuryProcessUnitRow {
+    fn __repr__(&self) -> String {
+        format!(
+            "MercuryProcessUnitRow(name={}, unit_class={}, mercury_in={:?}, mercury_out={:?}, mercury_retained={:?}, free_mercury_accumulation={:?}, free_mercury_state={})",
+            self.name,
+            self.unit_class,
+            self.mercury_in,
+            self.mercury_out,
+            self.mercury_retained,
+            self.free_mercury_accumulation,
+            self.free_mercury_state
+        )
+    }
+}
+
+impl From<&azoth_process::models::mercury_process_analysis::MercuryProcessUnitRow>
+    for PyMercuryProcessUnitRow
+{
+    fn from(row: &azoth_process::models::mercury_process_analysis::MercuryProcessUnitRow) -> Self {
+        Self {
+            name: row.name.clone(),
+            unit_class: row.unit_class.clone(),
+            mercury_in: PyQty {
+                magnitude_si: row.mercury_in,
+                unit: "mol/s".to_string(),
+            },
+            mercury_out: PyQty {
+                magnitude_si: row.mercury_out,
+                unit: "mol/s".to_string(),
+            },
+            mercury_retained: PyQty {
+                magnitude_si: row.mercury_retained,
+                unit: "mol/s".to_string(),
+            },
+            free_mercury_accumulation: PyQty {
+                magnitude_si: row.free_mercury_accumulation,
+                unit: "mol/s".to_string(),
+            },
+            free_mercury_state: row.free_mercury_state.clone(),
+        }
+    }
+}
+
 /// the design's four rows in the class's order; empty when the design did not run.
 #[pyclass(
     frozen,

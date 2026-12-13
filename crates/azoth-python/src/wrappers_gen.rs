@@ -13054,6 +13054,75 @@ pub fn mdmt(
     .map_err(|e| to_pyerr(py, e))
 }
 
+/// Mercury through a process.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (components, eos, stream_labels, stream_n, stream_z, stream_p, stream_t, stream_mass_flow, units, edges))]
+#[pyo3(
+    text_signature = "(components, eos, stream_labels, stream_n, stream_z, stream_p, stream_t, stream_mass_flow, units, edges)"
+)]
+#[allow(clippy::too_many_arguments)] // The signature is the spec's declared inputs.
+pub fn mercury_process_analysis(
+    py: Python<'_>,
+    components: Vec<String>,
+    eos: &str,
+    stream_labels: Vec<String>,
+    stream_n: Vec<f64>,
+    stream_z: Vec<Vec<f64>>,
+    stream_p: Vec<f64>,
+    stream_t: Vec<f64>,
+    stream_mass_flow: Vec<f64>,
+    units: Vec<crate::records_gen::MercuryProcessUnit>,
+    edges: Vec<crate::records_gen::MercuryProcessEdge>,
+) -> PyResult<crate::transport_gen::PyMercuryProcessAnalysisResult> {
+    let units_records: Vec<azoth_process::models::mercury_process_analysis::MercuryProcessUnit> =
+        units
+            .into_iter()
+            .map(
+                |row| azoth_process::models::mercury_process_analysis::MercuryProcessUnit {
+                    name: row.name,
+                    unit_class: row.unit_class,
+                    is_stream: row.is_stream,
+                    stream_index: row.stream_index,
+                    is_separator: row.is_separator,
+                    free_mercury_state: row.free_mercury_state,
+                    free_mercury_accumulation: row.free_mercury_accumulation,
+                },
+            )
+            .collect();
+    let edges_records: Vec<azoth_process::models::mercury_process_analysis::MercuryProcessEdge> =
+        edges
+            .into_iter()
+            .map(
+                |row| azoth_process::models::mercury_process_analysis::MercuryProcessEdge {
+                    unit_name: row.unit_name,
+                    unit_order: row.unit_order,
+                    stream_index: row.stream_index,
+                    side: row.side,
+                    stream_order: row.stream_order,
+                },
+            )
+            .collect();
+    azoth_process::models::mercury_process_analysis::mercury_process_analysis(
+        &components,
+        eos,
+        &stream_labels,
+        &stream_n,
+        &stream_z,
+        &stream_p.iter().map(|v| pascals(*v)).collect::<Vec<_>>(),
+        &stream_t.iter().map(|v| kelvins(*v)).collect::<Vec<_>>(),
+        &stream_mass_flow
+            .iter()
+            .map(|v| kilograms_per_second(*v))
+            .collect::<Vec<_>>(),
+        &units_records,
+        &edges_records,
+    )
+    .map(|r| crate::transport_gen::PyMercuryProcessAnalysisResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
 /// Mercury removal bed.
 ///
 /// All arguments are SI magnitudes. See the module documentation for why.
