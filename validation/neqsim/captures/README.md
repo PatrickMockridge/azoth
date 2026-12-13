@@ -414,6 +414,24 @@ cd validation/neqsim
 ../../tools/gated.sh java -cp .:neqsim-588eeac.jar AmineProbe > captures/amine_probe.tsv
 ```
 
+## The amine system builder
+
+**`AmineSystemProbe` records `AmineSystem`'s private state after every setter, the component
+slate `createSystem` adds, and the screening accessors.** It reads the mass and mole
+fractions, the loadings and the heat calculator's own fields by reflection, so the setter
+order and the heat calculator's 0.30/0.0 defaults are visible; it prints every component's
+name and amount, including the 1e-10 traces `chemicalReactionInit` appends through
+`ChemicalReactionOperations.addNewComponents` (CO2, the neutral amine for DEA/MDEA/aMDEA,
+and H2S when the sulfide ions are present). The last two scenarios are evidence rather than
+case values: the setters called in the wrong order, and the flash path's four methods
+recorded as outcomes or exceptions.
+
+```bash
+cd validation/neqsim
+../../tools/gated.sh /tmp/jdk21/bin/javac -proc:none -cp neqsim-588eeac.jar AmineSystemProbe.java
+../../tools/gated.sh /tmp/jdk21/bin/java -cp .:neqsim-588eeac.jar AmineSystemProbe > captures/amine_system_probe.tsv
+```
+
 ## Adsorption isotherms and parameters
 
 **`AdsorptionProbe` records the four `solidadsorption` isotherms that produce a number.**
