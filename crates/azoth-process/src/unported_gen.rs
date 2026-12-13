@@ -64,6 +64,7 @@
 //!   - specs/models/process/jet_fire.toml
 //!   - specs/models/process/leak_blowdown.toml
 //!   - specs/models/process/legacy_screening_release.toml
+//!   - specs/models/process/lng_heat_exchanger.toml
 //!   - specs/models/process/lopa.toml
 //!   - specs/models/process/mah_bow_tie_skeleton.toml
 //!   - specs/models/process/manifold.toml

@@ -5997,6 +5997,19 @@ lead = "azoth-lead-process"
 skills = []
 
 [[id]]
+id = "process.lng_heat_exchanger"
+name = "LNG heat exchanger"
+kind = "model"
+namespace = "process"
+summary = "LNG heat exchanger"
+summary_source = "name"
+verification = "partially_verified"
+source_standard = "NeqSim process/equipment/heatexchanger/LNGHeatExchanger.java"
+group = "process"
+lead = "azoth-lead-process"
+skills = []
+
+[[id]]
 id = "process.lopa"
 name = "Layer of protection analysis"
 kind = "model"

@@ -1745,6 +1745,87 @@ class LiteratureCaseRow:
 
 
 @dataclass(frozen=True, slots=True, eq=False)
+class LngStreamRow:
+    """one row per inlet stream."""
+
+    #: the stream's input index.
+    index: float
+
+    #: the class's classification.
+    is_hot: bool
+
+    #: the inlet temperature.
+    inlet_t: Q
+
+    #: `getOutTemperature(i)`.
+    outlet_t: Q
+
+    #: the inlet pressure.
+    inlet_p: Q
+
+    #: `(h_out - h_in) * massFlow` the outlet solve converged on.
+    duty: Q
+
+    #: `getComputedStreamDP(i)`, the fin correlation's drop; zero without fin geometry.
+    computed_dp: Q
+
+    #: `getStreamJFactor(i)`, the zone average.
+    j_factor: float
+
+    #: `getStreamFFactor(i)`, the zone average.
+    f_factor: float
+
+    #: `FinGeometry.getHydraulicDiameter()`; absent without fin geometry.
+    fin_hydraulic_diameter: Q | None
+
+    #: `FinGeometry.getSigma()`; absent without fin geometry.
+    fin_sigma: float | None
+
+    #: `FinGeometry.getBeta()`, the surface area per core volume; absent without fin geometry.
+    fin_beta: Q | None
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class LngTransientRow:
+    """one row per cool-down step; empty when no cool-down input is given."""
+
+    #: `TransientPoint.timeHours`.
+    time: Q
+
+    #: `TransientPoint.metalTempC`.
+    metal_temperature: Q
+
+    #: `TransientPoint.fluidOutTempC`.
+    fluid_outlet_temperature: Q
+
+    #: `TransientPoint.dutyKW`.
+    duty: Q
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class LngZoneRow:
+    """one row per effective zone."""
+
+    #: the zone index from the cold end.
+    index: float
+
+    #: `uaPerZone[index]`.
+    ua: Q
+
+    #: `mitaPerZone[index]`.
+    mita: Q
+
+    #: `exergyDestructionPerZone[index]`.
+    exergy_destruction: Q
+
+    #: `thermalGradientPerZone[index]`.
+    thermal_gradient: Q
+
+    #: `freezeOutRiskPerZone[index]`.
+    freeze_out_risk: bool
+
+
+@dataclass(frozen=True, slots=True, eq=False)
 class LopaLayerContribution:
     """one row per input layer, in caller order."""
 

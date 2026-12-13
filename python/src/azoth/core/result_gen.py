@@ -81,6 +81,9 @@ from azoth.core.record_outputs_gen import (
     LeakBlowdownPoint,
     LegacyScreeningReleaseStation,
     LiteratureCaseRow,
+    LngStreamRow,
+    LngTransientRow,
+    LngZoneRow,
     LopaLayerContribution,
     MahBarrier,
     MahConsequence,
@@ -13044,6 +13047,133 @@ class LegacyScreeningReleaseResult(_HasWarnings):
 
     #: the codes alone, so a case can hold the contract without asserting prose.
     diagnostic_codes: tuple[str, ...]
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class LngHeatExchangerResult(_HasWarnings):
+    """Result of ``process.lng_heat_exchanger``."""
+
+    CALC_ID: ClassVar[str] = "process.lng_heat_exchanger"
+
+    #: `getDuty()`, the solved hot-side load.
+    duty: Q
+
+    #: `energyDiff()`, the energy balance at the final outlets.
+    energy_residual: Q
+
+    #: `pinch()`, the achieved minimum approach on the parent's linear composite curves.
+    pinch: Q
+
+    #: `getSpecifiedTemperatureApproach()`.
+    specified_approach: Q
+
+    #: `getMaximumFeasibleApproach()`, evaluated for two or more unknown outlets; absent otherwise.
+    maximum_feasible_approach: Q | None
+
+    #: `getUA()`, the parent's LMTD sum over its composite-curve intervals.
+    ua: Q
+
+    #: `getOutTemperature(i)`, solved or pinned.
+    outlet_temperatures: tuple[Q, ...]
+
+    #: `getMITA()`, the smallest zone approach after the maldistribution factor.
+    mita: Q
+
+    #: `getMITAZoneIndex()`, the zone the smallest approach sits in.
+    mita_zone_index: float
+
+    #: the refined zone count, `getHotCompositeCurve().length - 1`.
+    number_of_effective_zones: float
+
+    #: `getUAPerZone()`: `|zoneDuty|*1000/LMTD`, times the maldistribution factor.
+    ua_per_zone: tuple[Q, ...]
+
+    #: `getMITAPerZone()`.
+    mita_per_zone: tuple[Q, ...]
+
+    #: `getExergyDestructionPerZone()`: `T0*|sum m*ds|`.
+    exergy_destruction_per_zone: tuple[Q, ...]
+
+    #: `getTotalExergyDestruction()`.
+    total_exergy_destruction: Q
+
+    #: `getSecondLawEfficiency()`, exergy out over exergy in.
+    second_law_efficiency: float
+
+    #: `hasFreezeOutRisk()`, any zone boundary below -56.6 C.
+    has_freeze_out_risk: bool
+
+    #: `hasThermalStressWarning()`.
+    thermal_stress_warning: bool
+
+    #: `getThermalGradientPerZone()`: the larger stream temperature change over `coreLength/zones`.
+    thermal_gradient_per_zone: tuple[Q, ...]
+
+    #: `getZoneTempProfileHotC()`, the mass-weighted hot composite temperature at each boundary.
+    zone_temperature_hot: tuple[Q, ...]
+
+    #: `getZoneTempProfileColdC()`, the mass-weighted cold composite temperature at each boundary.
+    zone_temperature_cold: tuple[Q, ...]
+
+    #: `getHotCompositeCurve()[i][0]`, the cumulative hot duty from the cold end.
+    hot_curve_duty: tuple[Q, ...]
+
+    #: `getHotCompositeCurve()[i][1]`.
+    hot_curve_temperature: tuple[Q, ...]
+
+    #: `getColdCompositeCurve()[i][0]`.
+    cold_curve_duty: tuple[Q, ...]
+
+    #: `getColdCompositeCurve()[i][1]`.
+    cold_curve_temperature: tuple[Q, ...]
+
+    #: one row per inlet stream.
+    stream_results: tuple[LngStreamRow, ...]
+
+    #: one row per effective zone.
+    zones: tuple[LngZoneRow, ...]
+
+    #: one row per cool-down step; empty when no cool-down input is given.
+    transient_points: tuple[LngTransientRow, ...]
+
+    #: `getCoreGeometry().getLength()`, configured or sized.
+    core_length: Q
+
+    #: `getCoreGeometry().getWidth()`.
+    core_width: Q
+
+    #: `getCoreGeometry().getHeight()`.
+    core_height: Q
+
+    #: `getCoreGeometry().getNumberOfLayers()`.
+    core_layers: float
+
+    #: `getCoreGeometry().getWeight()`.
+    core_weight: Q
+
+    #: `getCoreGeometry().getVolume()`.
+    core_volume: Q
+
+    #: `getCoreThermalMass()`, in SI.
+    core_thermal_mass: Q
+
+    #: the parent's `SolverStatus` name: `NOT_RUN`, `CONVERGED`, `DEGENERATE`, `INFEASIBLE`, `FALLBACK` or `FAILED`.
+    solver_status: str
+
+    #: the parent's human-readable solve outcome; empty when it converged.
+    solver_message: str
+
+    #: `isMercuryRiskPresent()`.
+    mercury_risk_present: bool
+
+    #: `getMercuryRiskMessage()`.
+    mercury_risk_message: str
+
+    #: `getExchangerType()`.
+    exchanger_type: str
 
     #: Caveats.
     warnings: tuple[Warning, ...]

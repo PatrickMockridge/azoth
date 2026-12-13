@@ -4679,6 +4679,239 @@ impl From<&azoth_eos::results::LiteratureCaseRow> for PyLiteratureCaseRow {
     }
 }
 
+/// one row per inlet stream.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "LngStreamRow"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyLngStreamRow {
+    /// the stream's input index.
+    #[pyo3(get)]
+    pub index: f64,
+    /// the class's classification.
+    #[pyo3(get)]
+    pub is_hot: bool,
+    /// the inlet temperature.
+    #[pyo3(get)]
+    pub inlet_t: PyQty,
+    /// `getOutTemperature(i)`.
+    #[pyo3(get)]
+    pub outlet_t: PyQty,
+    /// the inlet pressure.
+    #[pyo3(get)]
+    pub inlet_p: PyQty,
+    /// `(h_out - h_in) * massFlow` the outlet solve converged on.
+    #[pyo3(get)]
+    pub duty: PyQty,
+    /// `getComputedStreamDP(i)`, the fin correlation's drop; zero without fin geometry.
+    #[pyo3(get)]
+    pub computed_dp: PyQty,
+    /// `getStreamJFactor(i)`, the zone average.
+    #[pyo3(get)]
+    pub j_factor: f64,
+    /// `getStreamFFactor(i)`, the zone average.
+    #[pyo3(get)]
+    pub f_factor: f64,
+    /// `FinGeometry.getHydraulicDiameter()`; absent without fin geometry.
+    #[pyo3(get)]
+    pub fin_hydraulic_diameter: Option<PyQty>,
+    /// `FinGeometry.getSigma()`; absent without fin geometry.
+    #[pyo3(get)]
+    pub fin_sigma: Option<f64>,
+    /// `FinGeometry.getBeta()`, the surface area per core volume; absent without fin geometry.
+    #[pyo3(get)]
+    pub fin_beta: Option<PyQty>,
+}
+
+#[pymethods]
+impl PyLngStreamRow {
+    fn __repr__(&self) -> String {
+        format!(
+            "LngStreamRow(index={}, is_hot={:?}, inlet_t={:?}, outlet_t={:?}, inlet_p={:?}, duty={:?}, computed_dp={:?}, j_factor={}, f_factor={}, fin_hydraulic_diameter={:?}, fin_sigma={:?}, fin_beta={:?})",
+            self.index,
+            self.is_hot,
+            self.inlet_t,
+            self.outlet_t,
+            self.inlet_p,
+            self.duty,
+            self.computed_dp,
+            self.j_factor,
+            self.f_factor,
+            self.fin_hydraulic_diameter,
+            self.fin_sigma,
+            self.fin_beta
+        )
+    }
+}
+
+impl From<&azoth_process::models::lng_heat_exchanger::LngStreamRow> for PyLngStreamRow {
+    fn from(row: &azoth_process::models::lng_heat_exchanger::LngStreamRow) -> Self {
+        Self {
+            index: row.index,
+            is_hot: row.is_hot,
+            inlet_t: PyQty {
+                magnitude_si: row.inlet_t,
+                unit: "K".to_string(),
+            },
+            outlet_t: PyQty {
+                magnitude_si: row.outlet_t,
+                unit: "K".to_string(),
+            },
+            inlet_p: PyQty {
+                magnitude_si: row.inlet_p,
+                unit: "Pa".to_string(),
+            },
+            duty: PyQty {
+                magnitude_si: row.duty,
+                unit: "W".to_string(),
+            },
+            computed_dp: PyQty {
+                magnitude_si: row.computed_dp,
+                unit: "Pa".to_string(),
+            },
+            j_factor: row.j_factor,
+            f_factor: row.f_factor,
+            fin_hydraulic_diameter: row.fin_hydraulic_diameter.map(|v| PyQty {
+                magnitude_si: v,
+                unit: "m".to_string(),
+            }),
+            fin_sigma: row.fin_sigma,
+            fin_beta: row.fin_beta.map(|v| PyQty {
+                magnitude_si: v,
+                unit: "1/m".to_string(),
+            }),
+        }
+    }
+}
+
+/// one row per cool-down step; empty when no cool-down input is given.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "LngTransientRow"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyLngTransientRow {
+    /// `TransientPoint.timeHours`.
+    #[pyo3(get)]
+    pub time: PyQty,
+    /// `TransientPoint.metalTempC`.
+    #[pyo3(get)]
+    pub metal_temperature: PyQty,
+    /// `TransientPoint.fluidOutTempC`.
+    #[pyo3(get)]
+    pub fluid_outlet_temperature: PyQty,
+    /// `TransientPoint.dutyKW`.
+    #[pyo3(get)]
+    pub duty: PyQty,
+}
+
+#[pymethods]
+impl PyLngTransientRow {
+    fn __repr__(&self) -> String {
+        format!(
+            "LngTransientRow(time={:?}, metal_temperature={:?}, fluid_outlet_temperature={:?}, duty={:?})",
+            self.time, self.metal_temperature, self.fluid_outlet_temperature, self.duty
+        )
+    }
+}
+
+impl From<&azoth_process::models::lng_heat_exchanger::LngTransientRow> for PyLngTransientRow {
+    fn from(row: &azoth_process::models::lng_heat_exchanger::LngTransientRow) -> Self {
+        Self {
+            time: PyQty {
+                magnitude_si: row.time,
+                unit: "h".to_string(),
+            },
+            metal_temperature: PyQty {
+                magnitude_si: row.metal_temperature,
+                unit: "K".to_string(),
+            },
+            fluid_outlet_temperature: PyQty {
+                magnitude_si: row.fluid_outlet_temperature,
+                unit: "K".to_string(),
+            },
+            duty: PyQty {
+                magnitude_si: row.duty,
+                unit: "W".to_string(),
+            },
+        }
+    }
+}
+
+/// one row per effective zone.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "LngZoneRow"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyLngZoneRow {
+    /// the zone index from the cold end.
+    #[pyo3(get)]
+    pub index: f64,
+    /// `uaPerZone[index]`.
+    #[pyo3(get)]
+    pub ua: PyQty,
+    /// `mitaPerZone[index]`.
+    #[pyo3(get)]
+    pub mita: PyQty,
+    /// `exergyDestructionPerZone[index]`.
+    #[pyo3(get)]
+    pub exergy_destruction: PyQty,
+    /// `thermalGradientPerZone[index]`.
+    #[pyo3(get)]
+    pub thermal_gradient: PyQty,
+    /// `freezeOutRiskPerZone[index]`.
+    #[pyo3(get)]
+    pub freeze_out_risk: bool,
+}
+
+#[pymethods]
+impl PyLngZoneRow {
+    fn __repr__(&self) -> String {
+        format!(
+            "LngZoneRow(index={}, ua={:?}, mita={:?}, exergy_destruction={:?}, thermal_gradient={:?}, freeze_out_risk={:?})",
+            self.index,
+            self.ua,
+            self.mita,
+            self.exergy_destruction,
+            self.thermal_gradient,
+            self.freeze_out_risk
+        )
+    }
+}
+
+impl From<&azoth_process::models::lng_heat_exchanger::LngZoneRow> for PyLngZoneRow {
+    fn from(row: &azoth_process::models::lng_heat_exchanger::LngZoneRow) -> Self {
+        Self {
+            index: row.index,
+            ua: PyQty {
+                magnitude_si: row.ua,
+                unit: "W/K".to_string(),
+            },
+            mita: PyQty {
+                magnitude_si: row.mita,
+                unit: "K".to_string(),
+            },
+            exergy_destruction: PyQty {
+                magnitude_si: row.exergy_destruction,
+                unit: "W".to_string(),
+            },
+            thermal_gradient: PyQty {
+                magnitude_si: row.thermal_gradient,
+                unit: "K/m".to_string(),
+            },
+            freeze_out_risk: row.freeze_out_risk,
+        }
+    }
+}
+
 /// one row per input layer, in caller order.
 #[pyclass(
     frozen,

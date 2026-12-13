@@ -76,6 +76,7 @@ The calculations above are equations; these are *procedures*. A model's spec fix
 | [`process.jet_fire`](./jet_fire.md) | `api521_point_source_wayne_transmissivity` | NeqSim process/safety/fire/JetFireModel.java |
 | [`process.leak_blowdown`](./leak_blowdown.md) | `substepped_vu_blowdown` | NeqSim process/safety/release/LeakModel.java |
 | [`process.legacy_screening_release`](./legacy_screening_release.md) | `legacy_orifice_screening` | NeqSim process/safety/release/LegacyScreeningReleaseModel.java |
+| [`process.lng_heat_exchanger`](./lng_heat_exchanger.md) | `outlet_temperature_manifold_solve` | NeqSim process/equipment/heatexchanger/LNGHeatExchanger.java |
 | [`process.lopa`](./lopa.md) | `closed_form_lopa` | NeqSim process/safety/risk/sis/LOPAResult.java |
 | [`process.mah_bow_tie_skeleton`](./mah_bow_tie_skeleton.md) | `mah_bow_tie_catalogue` | NeqSim process/safety/hazid/MahBowTieBuilder.java |
 | [`process.manifold`](./manifold.md) | `direct composition` | NeqSim process/equipment/manifold/Manifold.java |

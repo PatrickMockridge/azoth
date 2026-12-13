@@ -23,6 +23,7 @@ pub mod heat_exchanger;
 pub mod heater;
 pub mod heater_electrical;
 pub mod heater_mechanical;
+pub mod lng_heat_exchanger;
 pub mod manifold;
 pub mod map_turbo_expander_compressor;
 pub mod mercury_process_analysis;

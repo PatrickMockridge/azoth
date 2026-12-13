@@ -18,28 +18,29 @@ use std::ops::{Add, AddAssign, Div, Mul, Neg, Sub, SubAssign};
 
 pub use uom::si::f64::{
     AmountOfSubstance, Area, AvailableEnergy, DiffusionCoefficient, DynamicViscosity,
-    ElectricCharge, Energy, Force, Frequency, HeatFluxDensity, HeatTransfer, Length, Mass,
-    MassDensity, MassFlux, MassRate, Molality, MolarConcentration, MolarEnergy, MolarHeatCapacity,
-    MolarMass, MolarVolume, Power, Pressure, SpecificHeatCapacity, SurfaceTension,
-    TemperatureInterval, ThermalConductance, ThermalConductivity, ThermodynamicTemperature, Time,
-    Velocity, Volume, VolumeRate, VolumetricPowerDensity,
+    ElectricCharge, Energy, Force, Frequency, HeatCapacity, HeatFluxDensity, HeatTransfer, Length,
+    Mass, MassDensity, MassFlux, MassRate, Molality, MolarConcentration, MolarEnergy,
+    MolarHeatCapacity, MolarMass, MolarVolume, Power, Pressure, SpecificHeatCapacity,
+    SurfaceTension, TemperatureInterval, ThermalConductance, ThermalConductivity,
+    ThermodynamicTemperature, Time, Velocity, Volume, VolumeRate, VolumetricPowerDensity,
 };
 pub use uom::si::{
     acceleration::standard_gravity, amount_of_substance::kilomole, amount_of_substance::mole,
     area::square_meter, available_energy::joule_per_kilogram,
     diffusion_coefficient::square_meter_per_second, dynamic_viscosity::pascal_second,
     electric_charge::coulomb, energy::btu_it, energy::joule, energy::kilojoule, energy::megajoule,
-    force::newton, frequency::hertz, heat_flux_density::watt_per_square_meter,
-    heat_transfer::watt_per_square_meter_kelvin, length::angstrom, length::centimeter,
-    length::foot, length::inch, length::meter, length::millimeter, mass::kilogram, mass::ton,
-    mass_density::kilogram_per_cubic_meter, mass_flux::kilogram_per_square_meter_second,
-    mass_rate::kilogram_per_hour, mass_rate::kilogram_per_second, mass_rate::ton_per_hour,
-    molality::mole_per_kilogram, molar_concentration::kilomole_per_cubic_meter,
-    molar_concentration::mole_per_cubic_meter, molar_energy::joule_per_mole,
-    molar_energy::kilojoule_per_mole, molar_heat_capacity::joule_per_kelvin_mole,
-    molar_mass::kilogram_per_mole, molar_volume::cubic_meter_per_mole, power::kilowatt,
-    power::megawatt, power::watt, pressure::atmosphere, pressure::bar, pressure::kilopascal,
-    pressure::megapascal, pressure::pascal, specific_heat_capacity::joule_per_kilogram_kelvin,
+    force::newton, frequency::hertz, heat_capacity::joule_per_kelvin,
+    heat_flux_density::watt_per_square_meter, heat_transfer::watt_per_square_meter_kelvin,
+    length::angstrom, length::centimeter, length::foot, length::inch, length::meter,
+    length::millimeter, mass::kilogram, mass::ton, mass_density::kilogram_per_cubic_meter,
+    mass_flux::kilogram_per_square_meter_second, mass_rate::kilogram_per_hour,
+    mass_rate::kilogram_per_second, mass_rate::ton_per_hour, molality::mole_per_kilogram,
+    molar_concentration::kilomole_per_cubic_meter, molar_concentration::mole_per_cubic_meter,
+    molar_energy::joule_per_mole, molar_energy::kilojoule_per_mole,
+    molar_heat_capacity::joule_per_kelvin_mole, molar_mass::kilogram_per_mole,
+    molar_volume::cubic_meter_per_mole, power::kilowatt, power::megawatt, power::watt,
+    pressure::atmosphere, pressure::bar, pressure::kilopascal, pressure::megapascal,
+    pressure::pascal, specific_heat_capacity::joule_per_kilogram_kelvin,
     specific_heat_capacity::kilojoule_per_kilogram_kelvin, surface_tension::newton_per_meter,
     temperature_interval::degree_fahrenheit, temperature_interval::kelvin as kelvin_interval,
     thermal_conductance::watt_per_kelvin, thermal_conductivity::watt_per_meter_kelvin,
@@ -252,6 +253,15 @@ pub fn watts_per_square_meter(value: f64) -> HeatFluxDensity {
 #[must_use]
 pub fn watts_per_kelvin(value: f64) -> ThermalConductance {
     ThermalConductance::new::<watt_per_kelvin>(value)
+}
+
+/// A heat capacity in joules per kelvin.
+///
+/// A lumped body's thermal mass: the energy its temperature absorbs per kelvin. The
+/// LNG exchanger's core carries its cool-down transient in this unit.
+#[must_use]
+pub fn joules_per_kelvin(value: f64) -> HeatCapacity {
+    HeatCapacity::new::<joule_per_kelvin>(value)
 }
 
 /// A force in newtons.
@@ -927,10 +937,41 @@ impl TemperaturePerPressure {
     }
 }
 
+/// A temperature gradient, in kelvin per metre.
+///
+/// A wall's or a stream's temperature change over a length. `uom` carries the temperature
+/// and the length and no quantity for one over the other, so a gradient travels as this
+/// type; `value` is the SI base magnitude.
+#[derive(Debug, Clone, Copy, Default, PartialEq, PartialOrd)]
+pub struct TemperatureGradient {
+    /// The SI base magnitude, in `K/m`.
+    pub value: f64,
+}
+
+impl TemperatureGradient {
+    /// A gradient from its SI base magnitude, in `K/m`.
+    #[must_use]
+    pub fn from_si(value: f64) -> Self {
+        Self { value }
+    }
+
+    /// A gradient in kelvin per metre, the dimension's SI base.
+    #[must_use]
+    pub fn kelvins_per_meter(value: f64) -> Self {
+        Self { value }
+    }
+}
+
 /// A pressure derivative in pascals per kelvin, the dimension's SI base.
 #[must_use]
 pub fn pascals_per_kelvin(value: f64) -> PressurePerTemperature {
     PressurePerTemperature::pascals_per_kelvin(value)
+}
+
+/// A temperature gradient in kelvin per metre, the dimension's SI base.
+#[must_use]
+pub fn kelvins_per_meter(value: f64) -> TemperatureGradient {
+    TemperatureGradient::kelvins_per_meter(value)
 }
 
 /// A temperature derivative in kelvin per pascal, the dimension's SI base.

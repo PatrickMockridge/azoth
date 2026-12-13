@@ -471,6 +471,7 @@
   - [Jet fire radiation](./process/jet_fire.md)
   - [Vessel leak blowdown](./process/leak_blowdown.md)
   - [Legacy orifice screening release](./process/legacy_screening_release.md)
+  - [LNG heat exchanger](./process/lng_heat_exchanger.md)
   - [Layer of protection analysis](./process/lopa.md)
   - [MAH bow-tie skeleton](./process/mah_bow_tie_skeleton.md)
   - [Manifold](./process/manifold.md)

@@ -457,6 +457,7 @@
 //!   - specs/models/process/jet_fire.toml
 //!   - specs/models/process/leak_blowdown.toml
 //!   - specs/models/process/legacy_screening_release.toml
+//!   - specs/models/process/lng_heat_exchanger.toml
 //!   - specs/models/process/lopa.toml
 //!   - specs/models/process/mah_bow_tie_skeleton.toml
 //!   - specs/models/process/manifold.toml
@@ -6578,6 +6579,67 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
         "back_pressure",
         "pressure",
     ),
+    ("process.lng_heat_exchanger", "stream_z", "dimensionless"),
+    (
+        "process.lng_heat_exchanger",
+        "number_of_zones",
+        "dimensionless",
+    ),
+    (
+        "process.lng_heat_exchanger",
+        "temperature_approach",
+        "thermodynamic_temperature",
+    ),
+    (
+        "process.lng_heat_exchanger",
+        "reference_temperature",
+        "thermodynamic_temperature",
+    ),
+    (
+        "process.lng_heat_exchanger",
+        "max_adaptive_zones",
+        "dimensionless",
+    ),
+    (
+        "process.lng_heat_exchanger",
+        "adaptive_threshold_factor",
+        "dimensionless",
+    ),
+    (
+        "process.lng_heat_exchanger",
+        "flow_maldistribution_factor",
+        "dimensionless",
+    ),
+    (
+        "process.lng_heat_exchanger",
+        "max_allowable_thermal_gradient",
+        "temperature_gradient",
+    ),
+    ("process.lng_heat_exchanger", "core_length", "length"),
+    ("process.lng_heat_exchanger", "core_width", "length"),
+    ("process.lng_heat_exchanger", "core_height", "length"),
+    (
+        "process.lng_heat_exchanger",
+        "core_thermal_mass",
+        "heat_capacity",
+    ),
+    (
+        "process.lng_heat_exchanger",
+        "cooldown_target_t",
+        "thermodynamic_temperature",
+    ),
+    (
+        "process.lng_heat_exchanger",
+        "cooldown_ambient_t",
+        "thermodynamic_temperature",
+    ),
+    (
+        "process.lng_heat_exchanger",
+        "cooldown_steps",
+        "dimensionless",
+    ),
+    ("process.lng_heat_exchanger", "cooldown_hours", "time"),
+    ("process.lng_heat_exchanger", "mercury_ppb", "dimensionless"),
     (
         "process.lopa",
         "initiating_event_frequency_per_year",
