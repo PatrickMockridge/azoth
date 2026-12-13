@@ -558,7 +558,11 @@ The client injects `uiConversation`, `workspaces`, `remote.commands`, `remote.su
 Azoth is the product; DeepSeek Harness is the runtime. `[brand]` in `harness.toml` declares
 the product, tagline and icon; the launcher injects it as `__AZOTH_BRAND__` and the entry
 sets `document.title`, the mobile-web-app title, the favicon links, the `sidebar.brand.mark`
-and `sidebar.brand.name` occupants and the home copy. The web overlay disables the shipped
+and `sidebar.brand.name` occupants and the home copy. **The runtime's layout rewrites
+`document.title` on mount and on every session-title change, with its own hardcoded
+product name, after the entry applies** — the entry watches the title element and keeps
+the product first (`Azoth — <runtime title>`), leaving a title that already starts with
+it alone. The web overlay disables the shipped
 `ui-brand-official` row so its whale and wordmark do not render. DSH-owned settings and
 account pages keep their own copy because `ctx.locale.register` refuses a duplicate
 namespace and the browser MUST NOT intercept DOM text; the static `index.html` title can
