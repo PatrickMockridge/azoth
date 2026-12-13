@@ -25,6 +25,7 @@ pub mod heater_electrical;
 pub mod heater_mechanical;
 pub mod manifold;
 pub mod map_turbo_expander_compressor;
+pub mod mercury_process_analysis;
 pub mod mercury_removal_bed;
 pub mod mercury_removal_bed_contaminant;
 pub mod mercury_removal_bed_design;

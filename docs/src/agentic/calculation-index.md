@@ -487,6 +487,7 @@ Every registered calculation and model, grouped by namespace, with what it is fo
 | [`process.map_turbo_expander_compressor`](../process/map_turbo_expander_compressor.md) | Map turbo-expander compressor | `partially_verified` | — |
 | [`process.mass_balance_leak_detection`](../process/mass_balance_leak_detection.md) | Mass-balance leak sensitivity | `partially_verified` | — |
 | [`process.mdmt`](../process/mdmt.md) | Minimum design metal temperature | `partially_verified` | `azoth-depressurization-screening`, `azoth-vacuum-collapse-screening` |
+| [`process.mercury_process_analysis`](../process/mercury_process_analysis.md) | Mercury through a process | `partially_verified` | — |
 | [`process.mercury_removal_bed`](../process/mercury_removal_bed.md) | Mercury removal bed | `partially_verified` | — |
 | [`process.mixer`](../process/mixer.md) | Mixer | `partially_verified` | — |
 | [`process.multi_vessel_blowdown_study`](../process/multi_vessel_blowdown_study.md) | Multi-vessel blowdown study | `partially_verified` | `azoth-depressurization-screening` |

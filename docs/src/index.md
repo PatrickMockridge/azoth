@@ -568,6 +568,7 @@ Five sections, and the difference between them is the point:
 - [`process.map_turbo_expander_compressor`](./process/map_turbo_expander_compressor.md) — Map turbo-expander compressor
 - [`process.mass_balance_leak_detection`](./process/mass_balance_leak_detection.md) — Mass-balance leak sensitivity
 - [`process.mdmt`](./process/mdmt.md) — Minimum design metal temperature
+- [`process.mercury_process_analysis`](./process/mercury_process_analysis.md) — Mercury through a process
 - [`process.mercury_removal_bed`](./process/mercury_removal_bed.md) — Mercury removal bed
 - [`process.mixer`](./process/mixer.md) — Mixer
 - [`process.multi_vessel_blowdown_study`](./process/multi_vessel_blowdown_study.md) — Multi-vessel blowdown study

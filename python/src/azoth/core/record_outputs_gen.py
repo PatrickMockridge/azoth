@@ -1854,6 +1854,117 @@ class MercuryFluidComponentRow:
 
 
 @dataclass(frozen=True, slots=True, eq=False)
+class MercuryProcessPhaseRow:
+    """one row per fluid phase of every stream with a distribution."""
+
+    #: the stream's label, which joins the row to `streams`.
+    stream_label: str
+
+    #: the phase's position in the stream's phase list.
+    phase_index: float
+
+    #: `gas`, `oil`, `aqueous` or `liquid`.
+    phase_type: str
+
+    #: the phase's mercury mole fraction.
+    mercury_mole_fraction: float
+
+    #: the dissolved mercury in the phase.
+    mercury_flow: Q
+
+    #: the phase's molar mass, which the `ug/kg` concentration divides by.
+    phase_molar_mass: Q
+
+    #: the mercury concentration in micrograms per standard cubic metre of ideal gas at 15 C and 1.01325 bara.
+    mercury_ug_sm3: float
+
+    #: the mercury concentration in micrograms per normal cubic metre of ideal gas at 0 C and 1.01325 bara.
+    mercury_ug_nm3: float
+
+    #: the mercury concentration in micrograms per kilogram of the phase.
+    mercury_ug_per_kg: float
+
+    #: the mercury mole fraction times 1e9.
+    mercury_ppb: float
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class MercuryProcessStreamRow:
+    """one row per stream, in the analyzer's discovery order."""
+
+    #: the report's unique label, with the producer's name when the stream's own name repeats.
+    label: str
+
+    #: the stream's own name.
+    stream_name: str
+
+    #: the unit that produces the stream; empty for a feed.
+    source_unit: str
+
+    #: whether no unit produces the stream.
+    feed: bool
+
+    #: whether no unit consumes the stream.
+    product: bool
+
+    #: `ok`, `no flow`, `no mercury` or `failed: <message>`.
+    status: str
+
+    #: the stream's temperature.
+    temperature: Q
+
+    #: the stream's absolute pressure.
+    pressure: Q
+
+    #: the stream's mass flow; zero on the no-flow path.
+    mass_flow: Q
+
+    #: the stream's total mercury, dissolved and free.
+    mercury_flow: Q
+
+    #: the free mercury, zero below the relative tolerance.
+    free_mercury_flow: Q
+
+    #: the total less the free mercury.
+    dissolved_mercury_flow: Q
+
+    #: the mercury saturation ratio; above one means free mercury.
+    saturation_ratio: float
+
+    #: `none`, `liquid` or `solid`.
+    free_mercury_state: str
+
+    #: the number of fluid phases; zero when no mercury distribution was calculated.
+    phase_count: float
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class MercuryProcessUnitRow:
+    """one row per non-stream unit with at least one inlet or outlet."""
+
+    #: the unit's name.
+    name: str
+
+    #: the unit's NeqSim class simple name.
+    unit_class: str
+
+    #: the sum of the inlet streams' total mercury.
+    mercury_in: Q
+
+    #: the sum of the outlet streams' total mercury.
+    mercury_out: Q
+
+    #: the inlet less the outlet.
+    mercury_retained: Q
+
+    #: a separator's free-mercury accumulation; zero otherwise.
+    free_mercury_accumulation: Q
+
+    #: the separator's free-mercury state; `none` otherwise.
+    free_mercury_state: str
+
+
+@dataclass(frozen=True, slots=True, eq=False)
 class MercuryRemovalBomRow:
     """the design's four rows in the class's order; empty when the design did not run."""
 

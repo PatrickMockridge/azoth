@@ -379,6 +379,10 @@ from azoth.core.result import (
     MercuryFluidConverterResult,
     MercuryHydrocarbonBipResult,
     MercuryPhaseEquilibriumResult,
+    MercuryProcessAnalysisResult,
+    MercuryProcessPhaseRow,
+    MercuryProcessStreamRow,
+    MercuryProcessUnitRow,
     MercuryRemovalBedResult,
     MercuryRemovalBomRow,
     MethaneViscosityResult,
@@ -1078,6 +1082,7 @@ __all__ = [
     "mercury_fluid_converter",
     "mercury_hydrocarbon_bip",
     "mercury_phase_equilibrium",
+    "mercury_process_analysis",
     "mercury_removal_bed",
     "methane_viscosity",
     "mineral_h2s_buffer",
@@ -12107,6 +12112,37 @@ def mdmt(material_curve: str, governing_thickness: Q, min_operating_temperature:
     return MdmtResult(
         mdmt=from_si(result.mdmt.magnitude_si, result.mdmt.unit),
         acceptable=result.acceptable,
+        warnings=_warnings(result.warnings),
+    )
+
+
+def mercury_process_analysis(components: list[str], eos: str, stream_labels: list[str], stream_n: list[Q], stream_z: list[list[float]], stream_p: list[Q], stream_t: list[Q], stream_mass_flow: list[Q], units: list[dict[str, object]], edges: list[dict[str, object]]) -> MercuryProcessAnalysisResult:
+    """``process.mercury_process_analysis``, computed in Rust."""
+    spec = _models_gen.model("process.mercury_process_analysis")
+    result = _core.mercury_process_analysis(
+        list(components),
+        eos,
+        list(stream_labels),
+        [input_to_si(spec, "stream_n", v) for v in stream_n],
+        [list(row) for row in stream_z],
+        [input_to_si(spec, "stream_p", v) for v in stream_p],
+        [input_to_si(spec, "stream_t", v) for v in stream_t],
+        [input_to_si(spec, "stream_mass_flow", v) for v in stream_mass_flow],
+        input_records_to_si(spec, "units", units),
+        input_records_to_si(spec, "edges", edges),
+    )
+    return MercuryProcessAnalysisResult(
+        streams=tuple(MercuryProcessStreamRow(label=c.label, stream_name=c.stream_name, source_unit=c.source_unit, feed=c.feed, product=c.product, status=c.status, temperature=from_si(c.temperature.magnitude_si, c.temperature.unit), pressure=from_si(c.pressure.magnitude_si, c.pressure.unit), mass_flow=from_si(c.mass_flow.magnitude_si, c.mass_flow.unit), mercury_flow=from_si(c.mercury_flow.magnitude_si, c.mercury_flow.unit), free_mercury_flow=from_si(c.free_mercury_flow.magnitude_si, c.free_mercury_flow.unit), dissolved_mercury_flow=from_si(c.dissolved_mercury_flow.magnitude_si, c.dissolved_mercury_flow.unit), saturation_ratio=c.saturation_ratio, free_mercury_state=c.free_mercury_state, phase_count=c.phase_count) for c in result.streams),
+        phases=tuple(MercuryProcessPhaseRow(stream_label=c.stream_label, phase_index=c.phase_index, phase_type=c.phase_type, mercury_mole_fraction=c.mercury_mole_fraction, mercury_flow=from_si(c.mercury_flow.magnitude_si, c.mercury_flow.unit), phase_molar_mass=from_si(c.phase_molar_mass.magnitude_si, c.phase_molar_mass.unit), mercury_ug_sm3=c.mercury_ug_sm3, mercury_ug_nm3=c.mercury_ug_nm3, mercury_ug_per_kg=c.mercury_ug_per_kg, mercury_ppb=c.mercury_ppb) for c in result.phases),
+        units=tuple(MercuryProcessUnitRow(name=c.name, unit_class=c.unit_class, mercury_in=from_si(c.mercury_in.magnitude_si, c.mercury_in.unit), mercury_out=from_si(c.mercury_out.magnitude_si, c.mercury_out.unit), mercury_retained=from_si(c.mercury_retained.magnitude_si, c.mercury_retained.unit), free_mercury_accumulation=from_si(c.free_mercury_accumulation.magnitude_si, c.free_mercury_accumulation.unit), free_mercury_state=c.free_mercury_state) for c in result.units),
+        feed_mercury_flow=from_si(result.feed_mercury_flow.magnitude_si, result.feed_mercury_flow.unit),
+        product_mercury_flow=from_si(result.product_mercury_flow.magnitude_si, result.product_mercury_flow.unit),
+        retained_mercury_flow=from_si(result.retained_mercury_flow.magnitude_si, result.retained_mercury_flow.unit),
+        free_mercury_accumulation=from_si(result.free_mercury_accumulation.magnitude_si, result.free_mercury_accumulation.unit),
+        balance_error=from_si(result.balance_error.magnitude_si, result.balance_error.unit),
+        maximum_saturation_ratio=result.maximum_saturation_ratio,
+        has_free_mercury=result.has_free_mercury,
+        mercury_molar_mass=from_si(result.mercury_molar_mass.magnitude_si, result.mercury_molar_mass.unit),
         warnings=_warnings(result.warnings),
     )
 
