@@ -54,6 +54,7 @@ pub mod amine_co2_partial_pressure;
 pub mod amine_diffusivity;
 pub mod amine_h2s_heat_of_absorption;
 pub mod amine_molarity;
+pub mod amine_system;
 pub mod amine_total_heat_released;
 pub mod amine_viscosity;
 pub mod ammonia;
@@ -486,6 +487,7 @@ pub use amine_co2_partial_pressure::amine_co2_partial_pressure;
 pub use amine_diffusivity::amine_diffusivity;
 pub use amine_h2s_heat_of_absorption::amine_h2s_heat_of_absorption;
 pub use amine_molarity::amine_molarity;
+pub use amine_system::{KentEisenbergAmineType, amine_system};
 pub use amine_total_heat_released::amine_total_heat_released;
 pub use amine_viscosity::amine_viscosity;
 pub use ammonia_phase::ammonia_phase;
@@ -717,7 +719,7 @@ pub use refractive_index_onset_from_sara::refractive_index_onset_from_sara;
 pub use refractive_index_stability::refractive_index_stability;
 pub use results::{
     AcidSolubilityInCo2PpmResult, AmineCo2HeatOfAbsorptionResult, AmineCo2PartialPressureResult,
-    AmineDiffusivityResult, AmineH2sHeatOfAbsorptionResult, AmineMolarityResult,
+    AmineDiffusivityResult, AmineH2sHeatOfAbsorptionResult, AmineMolarityResult, AmineSystemResult,
     AmineTotalHeatReleasedResult, AmineViscosityResult, AmmoniaPhaseResult,
     AntoineVaporPressureResult, ArgonSolidPhaseResult, AsphalteneOnsetTemperatureResult,
     AsphalteneSolidCalibrationResult, AsphalteneSolidModelResult, AsphalteneSolidOnsetResult,

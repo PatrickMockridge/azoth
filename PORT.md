@@ -36,7 +36,7 @@ Do not edit. A row is checked when every class it names is named by a spec.
 
 No checkbox: these classes are plumbing, dead, or excluded.
 
-### internal — 273 classes
+### internal — 272 classes
 - Cubic EOS breadth (4 classes)
 - Plumbing (125 classes)
 - the gas diffusivity method (1 classes)
@@ -66,7 +66,6 @@ No checkbox: these classes are plumbing, dead, or excluded.
 - Wax default-model provenance (1 classes)
 - Adsorption (3 classes)
 - Adsorption — phase-coupled models (2 classes) — capillary condensation reads the phase's surface tension, density and saturation pressure through the internal FluidPropertyEstimator and a SystemInterface; the potential theory integrates 500 layers over a cloned system, re-initialising its fugacity coefficients each step
-- Amines — system wrapper (1 classes) — amine system builder and electrolyte-CPA flash; its equilibrium and heat accessors delegate to the ported AmineKentEisenberg and AmineHeatOfAbsorption calculations, and its rigorous path is the electrolyte-CPA EOS this tree carries
 - CPA (1 classes)
 - Plumbing (2 classes)
 - Solids (4 classes)

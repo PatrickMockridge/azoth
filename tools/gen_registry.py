@@ -547,6 +547,10 @@ SELF_ASSERTED_EXPECTATIONS: frozenset[str] = frozenset(
         # `TestCase`. The calc's own test asserts it from the inputs' `MW > 30.07` and
         # `Tb > 0` gates, and `test_cross_impl` compares it on both results.
         "eligible",
+        # `amine_system`'s H2S flag, a boolean with no slot in `TestCase`. The model's own
+        # test asserts it from the loading the case states, and `test_cross_impl` compares
+        # it on both results.
+        "has_h2s",
     }
 )
 

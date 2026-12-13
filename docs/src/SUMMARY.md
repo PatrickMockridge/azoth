@@ -180,6 +180,7 @@
   - [Ion dosing to scale saturation](./eos/add_ion_to_scale_saturation.md)
   - [AGA8-DETAIL phase state](./eos/aga8_detail_phase.md)
   - [Aqueous amine effective diffusivities](./eos/amine_diffusivity.md)
+  - [An amine solvent's system slate and screening accessors](./eos/amine_system.md)
   - [Aqueous amine viscosity from the Weiland and Teng correlations](./eos/amine_viscosity.md)
   - [Ammonia reference phase state](./eos/ammonia_phase.md)
   - [Liquid viscosity of an aqueous phase](./eos/aqueous_viscosity.md)

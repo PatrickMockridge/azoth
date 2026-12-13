@@ -677,13 +677,16 @@ Port on demand, as a caller needs them:
 - **Sulfur.** Carried by five ids over `SulfurThermodynamics`:
   `eos.sulfur_allotrope_distribution`, `eos.sulfur_vapor_pressure`, `eos.sulfur_dew_point`,
   `eos.sulfur_s8_heat_capacity` and `eos.sulfur_species_data`.
-- **Amines.** Carried by five ids: `AmineKentEisenberg` as `eos.amine_molarity` and
-  `eos.amine_co2_partial_pressure`, and `AmineHeatOfAbsorption` as
+- **Amines.** Carried by six ids: `AmineKentEisenberg` as `eos.amine_molarity` and
+  `eos.amine_co2_partial_pressure`, `AmineHeatOfAbsorption` as
   `eos.amine_co2_heat_of_absorption`, `eos.amine_h2s_heat_of_absorption` and
-  `eos.amine_total_heat_released`. `AmineSystem` is the system builder and
-  electrolyte-CPA flash whose equilibrium and heat accessors delegate to those two
-  classes; the amine viscosity and diffusivity methods are already
-  `eos.amine_viscosity` and `eos.amine_diffusivity`.
+  `eos.amine_total_heat_released`, and `AmineSystem` as `eos.amine_system` - its
+  species slate, the 1e-10 reaction traces, and the Kent-Eisenberg and heat accessors
+  it delegates. The class's TP flash, bubble-point flash, pH and experimental rigorous
+  CO2 partial pressure read the electrolyte-CPA system flash, which is
+  `tier4.cpa.port`'s; its own javadoc calls that path experimental and uncalibrated.
+  The amine viscosity and diffusivity methods are `eos.amine_viscosity` and
+  `eos.amine_diffusivity`.
 - **Adsorption.** Carried by four ids over the vendored `AdsorptionParameters` table:
   `LangmuirAdsorption` as `eos.langmuir_adsorption`, `FreundlichAdsorption` as
   `eos.freundlich_adsorption`, `SipsAdsorption` as `eos.sips_adsorption` and
@@ -732,9 +735,11 @@ declares 32 unit operations of which **31 carry kernels**. The one that does not
 the executor refuses it by name. **`unit_ops.simple_absorber` is refused on measured
 evidence**: `SimpleAbsorber` is not the stage-wise absorber its ports describe but a fixed-point
 loop over MDEA/CO₂ loading whose `setNumberOfStages` writes a field its `run` never reads, and a
-faithful port needs the amine electrolyte chemistry P8 declined — `AmineSystem` and
-`AmineKentEisenberg` are the classes that would close it, and P8's tier is where it belongs.
-That names what would close it, which is the point: it is not "out of scope".
+faithful port needs the MDEA/CO₂ chemical-reaction TP flash P8 declined: `run` adds MDEA and
+water, calls `chemicalReactionInit()` and `setMixingRule(4)`, then flashes the chemical system.
+The ionic branch of `reactions.reactive_tp_flash` is what would close it; the screening
+correlations are already `eos.amine_system`'s, and the electrolyte-CPA flash sits in
+`tier4.cpa.port`. That names what would close it, which is the point: it is not "out of scope".
 
 **The distillation column is no longer parked, and the family it founded is ported.**
 `unit_ops.distillation_column` is the one entry that is a solver rather than a composition of

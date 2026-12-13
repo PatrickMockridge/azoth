@@ -187,6 +187,7 @@ from azoth.core.result_base import (
     HenryStatus,
     HydrateRiskLevel,
     HydrateStructure,
+    KentEisenbergAmineType,
     MultiflashSeedPath,
     NaphthenateRisk,
     OpenDrainVerdict,
@@ -1094,6 +1095,76 @@ class AmineMolarityResult(_HasWarnings):
 
     #: Amine molarity, the class's mol/L times 1000.
     molarity: Q
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class AmineSystemResult(_HasWarnings):
+    """Result of ``eos.amine_system``."""
+
+    CALC_ID: ClassVar[str] = "eos.amine_system"
+
+    #: the built system's temperature: the input, or the constructor's 313.15 K.
+    temperature: Q
+
+    #: the built system's pressure: the input, or the constructor's 1.01325 bara.
+    pressure: Q
+
+    #: the slate the class hands `SystemElectrolyteCPAstatoil`, including the reaction initialisation's 1e-10 traces at the end.
+    components: tuple[str, ...]
+
+    #: each component's added amount, not a mole fraction: the setters' fractions enter as moles, and the reaction traces are 1e-10.
+    component_moles: tuple[Q, ...]
+
+    #: the sum of `component_moles`, which is `SystemThermo`'s accumulated total.
+    total_moles: Q
+
+    #: the amine mole fraction the concentration setter stored, `(w/M)/(w/M + (1-w)/18.015)`.
+    amine_mol_fraction: float
+
+    #: `1 - amine_mol_fraction`, the concentration setter's stored water fraction before the 0.7 fallback.
+    water_mol_fraction: float
+
+    #: the water amount `createSystem` adds: `water_mol_fraction`, or 0.7 when it is not positive.
+    effective_water_mol_fraction: float
+
+    #: the CO2 amount the loading setter computed, `co2_loading * amine_mol_fraction`.
+    co2_mol_fraction: float
+
+    #: the H2S amount the loading setter computed, `h2s_loading * amine_mol_fraction`.
+    h2s_mol_fraction: float
+
+    #: the piperazine mole fraction the concentration setter computed against water alone; nonzero for every amine type.
+    piperazine_mol_fraction: float
+
+    #: the mass fraction the heat calculator holds: the input, or its own 0.30 default when absent.
+    heat_amine_mass_fraction: float
+
+    #: the loading the heat calculator holds: the input, or 0.0.
+    heat_co2_loading: float
+
+    #: the hardcoded amine molar mass: 61.08 g/mol for MEA, 105.14 for DEA, 119.16 for MDEA and for activated MDEA, whose primary amine is MDEA.
+    amine_molar_mass: Q
+
+    #: whether the H2S loading is positive, the flag the setter stores and the sulfide ions are added on.
+    has_h2s: bool
+
+    #: the amine type the Kent-Eisenberg call uses; activated MDEA maps to MDEA.
+    ke_amine_type: KentEisenbergAmineType
+
+    #: the equilibrium CO2 partial pressure from `getCO2PartialPressure`, absent where the class's Kent-Eisenberg call throws on a non-positive molarity.
+    co2_partial_pressure: Q | None
+
+    #: the differential CO2 heat of absorption from `getHeatOfAbsorptionCO2`, negative exothermic.
+    heat_of_absorption_co2: Q
+
+    #: the H2S heat of absorption from `getHeatOfAbsorptionH2S`, negative exothermic.
+    heat_of_absorption_h2s: Q
+
+    #: the integral heat released up to the loading, positive, per mole of amine.
+    total_heat_released: Q
 
     #: Caveats.
     warnings: tuple[Warning, ...]

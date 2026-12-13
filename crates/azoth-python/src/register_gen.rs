@@ -54,6 +54,7 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<crate::transport_gen::PyAmineDiffusivityResult>()?;
     m.add_class::<crate::transport_gen::PyAmineH2sHeatOfAbsorptionResult>()?;
     m.add_class::<crate::transport_gen::PyAmineMolarityResult>()?;
+    m.add_class::<crate::transport_gen::PyAmineSystemResult>()?;
     m.add_class::<crate::transport_gen::PyAmineTotalHeatReleasedResult>()?;
     m.add_class::<crate::transport_gen::PyAmineViscosityResult>()?;
     m.add_class::<crate::transport_gen::PyAmmoniaPhaseResult>()?;
@@ -847,6 +848,7 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
         m
     )?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::amine_molarity, m)?)?;
+    m.add_function(wrap_pyfunction!(crate::wrappers_gen::amine_system, m)?)?;
     m.add_function(wrap_pyfunction!(
         crate::wrappers_gen::amine_total_heat_released,
         m

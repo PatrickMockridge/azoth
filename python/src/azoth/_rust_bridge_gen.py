@@ -30,6 +30,7 @@ from azoth.core.result import (
     AmineDiffusivityResult,
     AmineH2sHeatOfAbsorptionResult,
     AmineMolarityResult,
+    AmineSystemResult,
     AmineTotalHeatReleasedResult,
     AmineViscosityResult,
     AmmoniaPhaseResult,
@@ -335,6 +336,7 @@ from azoth.core.result import (
     JetFireResult,
     KatzFiroozabadiBipResult,
     KComponent,
+    KentEisenbergAmineType,
     KentEisenbergPhaseResult,
     KFactorsResult,
     KineticRateLawResult,
@@ -813,6 +815,7 @@ __all__ = [
     "amine_diffusivity",
     "amine_h2s_heat_of_absorption",
     "amine_molarity",
+    "amine_system",
     "amine_total_heat_released",
     "amine_viscosity",
     "ammonia_phase",
@@ -2056,6 +2059,43 @@ def amine_molarity(amine_mass_fraction: float, amine_molar_mass: Q) -> AmineMola
     )
     return AmineMolarityResult(
         molarity=from_si(result.molarity.magnitude_si, result.molarity.unit),
+        warnings=_warnings(result.warnings),
+    )
+
+
+def amine_system(amine_type: str, temperature: Q | None=None, pressure: Q | None=None, amine_mass_fraction: float | None=None, co2_loading: float | None=None, h2s_loading: float | None=None, piperazine_mass_fraction: float | None=None) -> AmineSystemResult:
+    """``eos.amine_system``, computed in Rust."""
+    spec = _models_gen.model("eos.amine_system")
+    result = _core.amine_system(
+        amine_type,
+        None if temperature is None else input_to_si(spec, "temperature", temperature),
+        None if pressure is None else input_to_si(spec, "pressure", pressure),
+        None if amine_mass_fraction is None else amine_mass_fraction,
+        None if co2_loading is None else co2_loading,
+        None if h2s_loading is None else h2s_loading,
+        None if piperazine_mass_fraction is None else piperazine_mass_fraction,
+    )
+    return AmineSystemResult(
+        temperature=from_si(result.temperature.magnitude_si, result.temperature.unit),
+        pressure=from_si(result.pressure.magnitude_si, result.pressure.unit),
+        components=tuple(result.components),
+        component_moles=tuple(from_si(q.magnitude_si, q.unit) for q in result.component_moles),
+        total_moles=from_si(result.total_moles.magnitude_si, result.total_moles.unit),
+        amine_mol_fraction=result.amine_mol_fraction,
+        water_mol_fraction=result.water_mol_fraction,
+        effective_water_mol_fraction=result.effective_water_mol_fraction,
+        co2_mol_fraction=result.co2_mol_fraction,
+        h2s_mol_fraction=result.h2s_mol_fraction,
+        piperazine_mol_fraction=result.piperazine_mol_fraction,
+        heat_amine_mass_fraction=result.heat_amine_mass_fraction,
+        heat_co2_loading=result.heat_co2_loading,
+        amine_molar_mass=from_si(result.amine_molar_mass.magnitude_si, result.amine_molar_mass.unit),
+        has_h2s=result.has_h2s,
+        ke_amine_type=KentEisenbergAmineType(result.ke_amine_type),
+        co2_partial_pressure=None if result.co2_partial_pressure is None else from_si(result.co2_partial_pressure.magnitude_si, result.co2_partial_pressure.unit),
+        heat_of_absorption_co2=from_si(result.heat_of_absorption_co2.magnitude_si, result.heat_of_absorption_co2.unit),
+        heat_of_absorption_h2s=from_si(result.heat_of_absorption_h2s.magnitude_si, result.heat_of_absorption_h2s.unit),
+        total_heat_released=from_si(result.total_heat_released.magnitude_si, result.total_heat_released.unit),
         warnings=_warnings(result.warnings),
     )
 

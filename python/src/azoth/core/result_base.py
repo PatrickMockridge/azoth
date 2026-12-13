@@ -546,6 +546,22 @@ class HydrateStructure(StrEnum):
     STRUCTURE_II = "structure_ii"
 
 
+class KentEisenbergAmineType(StrEnum):
+    """The amine family the Kent-Eisenberg call uses.
+
+    **An output and not an echo of the input.** Activated MDEA is a four-component blend
+    and its solubility is the MDEA correlation's, so a caller who asks for ``amdea`` and
+    reads ``mdea`` is reading the mapping the class's ``mapToKentEisenbergType`` makes.
+    """
+
+    #: Monoethanolamine.
+    MEA = "mea"
+    #: Diethanolamine.
+    DEA = "dea"
+    #: Methyldiethanolamine, which activated MDEA is mapped to.
+    MDEA = "mdea"
+
+
 class PlusModel(StrEnum):
     """Which plus model a characterisation resolved to.
 

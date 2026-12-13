@@ -987,6 +987,38 @@ pub fn amine_molarity(
     .map_err(|e| to_pyerr(py, e))
 }
 
+/// An amine solvent's system slate and screening accessors.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (amine_type, temperature, pressure, amine_mass_fraction, co2_loading, h2s_loading, piperazine_mass_fraction))]
+#[pyo3(
+    text_signature = "(amine_type, temperature, pressure, amine_mass_fraction, co2_loading, h2s_loading, piperazine_mass_fraction)"
+)]
+#[allow(clippy::too_many_arguments)] // The signature is the spec's declared inputs.
+pub fn amine_system(
+    py: Python<'_>,
+    amine_type: &str,
+    temperature: Option<f64>,
+    pressure: Option<f64>,
+    amine_mass_fraction: Option<f64>,
+    co2_loading: Option<f64>,
+    h2s_loading: Option<f64>,
+    piperazine_mass_fraction: Option<f64>,
+) -> PyResult<crate::transport_gen::PyAmineSystemResult> {
+    azoth_eos::amine_system::amine_system(
+        amine_type,
+        temperature.map(kelvins),
+        pressure.map(pascals),
+        amine_mass_fraction,
+        co2_loading,
+        h2s_loading,
+        piperazine_mass_fraction,
+    )
+    .map(|r| crate::transport_gen::PyAmineSystemResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
 /// Total CO2 heat released in an aqueous amine solution.
 ///
 /// All arguments are SI magnitudes. See the module documentation for why.

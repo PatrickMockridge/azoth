@@ -47,6 +47,7 @@ from azoth.core.result_base import GoverningCriterion as GoverningCriterion
 from azoth.core.result_base import HenryStatus as HenryStatus
 from azoth.core.result_base import HydrateRiskLevel as HydrateRiskLevel
 from azoth.core.result_base import HydrateStructure as HydrateStructure
+from azoth.core.result_base import KentEisenbergAmineType as KentEisenbergAmineType
 from azoth.core.result_base import MultiflashSeedPath as MultiflashSeedPath
 from azoth.core.result_base import NaphthenateRisk as NaphthenateRisk
 from azoth.core.result_base import OpenDrainSeverity as OpenDrainSeverity

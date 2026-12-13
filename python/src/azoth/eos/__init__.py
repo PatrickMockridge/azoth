@@ -78,6 +78,7 @@ from azoth.core.result import (
     AmineDiffusivityResult,
     AmineH2sHeatOfAbsorptionResult,
     AmineMolarityResult,
+    AmineSystemResult,
     AmineTotalHeatReleasedResult,
     AmineViscosityResult,
     AmmoniaPhaseResult,
@@ -460,6 +461,7 @@ __all__ = [
     "amine_diffusivity",
     "amine_h2s_heat_of_absorption",
     "amine_molarity",
+    "amine_system",
     "amine_total_heat_released",
     "amine_viscosity",
     "ammonia_phase",
@@ -776,6 +778,7 @@ _AMMONIA_PHASE = "eos.ammonia_phase"
 _AMINE_VISCOSITY = "eos.amine_viscosity"
 _AMINE_DIFFUSIVITY = "eos.amine_diffusivity"
 _AMINE_MOLARITY = "eos.amine_molarity"
+_AMINE_SYSTEM = "eos.amine_system"
 _AMINE_CO2_PARTIAL_PRESSURE = "eos.amine_co2_partial_pressure"
 _AMINE_CO2_HEAT_OF_ABSORPTION = "eos.amine_co2_heat_of_absorption"
 _AMINE_H2S_HEAT_OF_ABSORPTION = "eos.amine_h2s_heat_of_absorption"
@@ -5677,6 +5680,39 @@ def amine_total_heat_released(
         amine_mass_fraction=amine_mass_fraction,
         co2_loading=co2_loading,
         T=T,
+    )
+
+
+def amine_system(
+    amine_type: str,
+    temperature: Q | None = None,
+    pressure: Q | None = None,
+    amine_mass_fraction: float | None = None,
+    co2_loading: float | None = None,
+    h2s_loading: float | None = None,
+    piperazine_mass_fraction: float | None = None,
+) -> AmineSystemResult:
+    """An amine solvent's system slate and screening values.
+
+    The components and molar amounts ``AmineSystem.createSystem`` adds for MEA, DEA, MDEA
+    or activated MDEA, including the reaction initialisation's 1e-10 traces, and the
+    Kent-Eisenberg partial pressure and absorption heats the class delegates.
+
+    Raises:
+        InvalidInputError: on an unknown amine type or a non-finite input.
+        OutOfRangeError: on a non-positive temperature or pressure, or a negative CO2
+            loading.
+
+    See :func:`azoth.eos.reference.amine_system`.
+    """
+    return resolve(_AMINE_SYSTEM)(  # type: ignore[no-any-return]
+        amine_type=amine_type,
+        temperature=temperature,
+        pressure=pressure,
+        amine_mass_fraction=amine_mass_fraction,
+        co2_loading=co2_loading,
+        h2s_loading=h2s_loading,
+        piperazine_mass_fraction=piperazine_mass_fraction,
     )
 
 

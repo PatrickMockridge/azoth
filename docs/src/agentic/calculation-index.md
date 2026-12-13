@@ -50,6 +50,7 @@ Every registered calculation and model, grouped by namespace, with what it is fo
 | [`eos.amine_diffusivity`](../eos/amine_diffusivity.md) | Aqueous amine effective diffusivities | `partially_verified` | — |
 | [`eos.amine_h2s_heat_of_absorption`](../eos/amine_h2s_heat_of_absorption.md) | The heat released per mole of H2S absorbed into an aqueous amine solution at a stated temperature, by the class's base heat with its Kirchhoff temperature correction. | `partially_verified` | — |
 | [`eos.amine_molarity`](../eos/amine_molarity.md) | The amine molarity of an aqueous amine solution from the amine mass fraction and the amine's molar mass, by the class's linear solution-density estimate. | `partially_verified` | — |
+| [`eos.amine_system`](../eos/amine_system.md) | The component slate and molar amounts AmineSystem builds for an MEA, DEA, MDEA or activated-MDEA solvent, and the Kent-Eisenberg partial pressure and absorption heats it delegates. | `partially_verified` | — |
 | [`eos.amine_total_heat_released`](../eos/amine_total_heat_released.md) | The integral heat released when CO2 is absorbed into an aqueous amine solution up to a stated loading, by a 50-step midpoint sum of the class's differential heat. | `partially_verified` | — |
 | [`eos.amine_viscosity`](../eos/amine_viscosity.md) | Aqueous amine viscosity from the Weiland and Teng correlations | `partially_verified` | — |
 | [`eos.ammonia_phase`](../eos/ammonia_phase.md) | Ammonia reference phase state | `partially_verified` | — |
