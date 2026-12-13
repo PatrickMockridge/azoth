@@ -502,6 +502,10 @@ fn state_at(
     })
 }
 
+/// The smallest approach and the curves it was taken on: the compressed common loads, and
+/// both curves' temperatures there.
+type PinchProfile = (f64, Vec<f64>, Vec<f64>, Vec<f64>);
+
 /// The outlet solve's working state: the class's `energyDiff`, `pinch` and their inputs.
 struct Solver<'a> {
     mixtures: Vec<Mixture>,
@@ -666,7 +670,7 @@ impl<'a> Solver<'a> {
 
     /// `pinch()` and the arrays it builds: the compressed common loads and both curves'
     /// temperatures there.
-    fn pinch_details(&mut self) -> Result<(f64, Vec<f64>, Vec<f64>, Vec<f64>)> {
+    fn pinch_details(&mut self) -> Result<PinchProfile> {
         self.energy_diff()?;
         let hot = self.composite_curve(true)?;
         let cold = self.composite_curve(false)?;
@@ -826,9 +830,7 @@ impl<'a> Solver<'a> {
         while lower_segment > 0 && !valid[lower_segment - 1] {
             lower_segment -= 1;
         }
-        if lower_segment > 0 {
-            lower_segment -= 1;
-        }
+        lower_segment = lower_segment.saturating_sub(1);
         let mut upper_segment = best_segment;
         while upper_segment < SCAN_SEGMENTS && !valid[upper_segment + 1] {
             upper_segment += 1;

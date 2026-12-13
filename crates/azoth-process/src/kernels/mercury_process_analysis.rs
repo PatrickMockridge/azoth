@@ -608,7 +608,7 @@ fn stream_outcome(
         free_mercury_state: "none".to_string(),
         phases: Vec::new(),
     };
-    if !(stream.mass_flow > MINIMUM_MASS_FLOW) {
+    if stream.mass_flow.is_nan() || stream.mass_flow <= MINIMUM_MASS_FLOW {
         outcome.mass_flow = 0.0;
         outcome.status = "no flow".to_string();
         return outcome;
@@ -618,7 +618,7 @@ fn stream_outcome(
         return outcome;
     };
     let total = stream.n * stream.z[mercury];
-    if !(total > 0.0) {
+    if total.is_nan() || total <= 0.0 {
         outcome.status = "no mercury".to_string();
         return outcome;
     }

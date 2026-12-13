@@ -234,14 +234,14 @@ fn the_sizing_and_cooldown_match_the_capture() {
     );
     close(
         result.core_weight,
-        1430.572_451_226_092_4,
+        1_430.572_451_226_092_4,
         1e-3,
         "core weight",
     );
     assert_eq!(result.core_layers, 87.0);
     close(
         result.core_thermal_mass,
-        1430.572_451_226_092_4 * 0.9e3,
+        1_430.572_451_226_092_4 * 0.9e3,
         1e-3,
         "thermal mass",
     );
