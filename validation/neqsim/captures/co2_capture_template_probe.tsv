@@ -1,0 +1,115 @@
+=== section=enum
+enum.mea.name	MEA
+enum.mea.typical_concentration	0.30000000000000000
+enum.mea.reboiler_temp_c	118.00000000000000
+enum.mea.reboiler_temp_k	391.15000000000000
+enum.mea.max_rich_loading	0.45000000000000000
+enum.dea.name	DEA
+enum.dea.typical_concentration	0.35000000000000000
+enum.dea.reboiler_temp_c	115.00000000000000
+enum.dea.reboiler_temp_k	388.15000000000000
+enum.dea.max_rich_loading	0.50000000000000000
+enum.mdea.name	MDEA
+enum.mdea.typical_concentration	0.45000000000000000
+enum.mdea.reboiler_temp_c	120.00000000000000
+enum.mdea.reboiler_temp_k	393.15000000000000
+enum.mdea.max_rich_loading	0.55000000000000000
+enum.mdea_pz.name	MDEA+PZ
+enum.mdea_pz.typical_concentration	0.40000000000000000
+enum.mdea_pz.reboiler_temp_c	118.00000000000000
+enum.mdea_pz.reboiler_temp_k	391.15000000000000
+enum.mdea_pz.max_rich_loading	0.60000000000000000
+=== section=parse
+parse.0.null.input	<null>
+parse.0.null.result	MDEA
+parse.1.blank.input	
+parse.1.blank.result	MDEA
+parse.2.__mdea__.input	  mdea  
+parse.2.__mdea__.result	MDEA
+parse.3.MEA.input	MEA
+parse.3.MEA.result	MEA
+parse.4.dea.input	dea
+parse.4.dea.result	DEA
+parse.5.MDEApPZ.input	MDEA+PZ
+parse.5.MDEApPZ.result	MDEA_PZ
+parse.6.mdeappz.input	mdea+pz
+parse.6.mdeappz.result	MDEA_PZ
+parse.7.unknown.input	unknown
+parse.7.unknown.result	MDEA
+parse.8.MDEA-PZ.input	MDEA-PZ
+parse.8.MDEA-PZ.result	MDEA
+=== section=applicable
+applicable.null	0
+applicable.no_co2	0
+applicable.co2	1
+applicable.co2_upper	1
+applicable.carbon_dioxide	1
+applicable.carbon_dioxide_mixed	1
+=== section=circulation
+circulation.mea.no_co2	304323.72505543235
+circulation.mea.co2	405764.96674057650
+circulation.dea.no_co2	368181.81818181823
+circulation.dea.co2	490909.09090909090
+circulation.mdea.no_co2	275038.52080123260
+circulation.mdea.co2	366718.02773497680
+circulation.mdea_pz.no_co2	268465.90909090900
+circulation.mdea_pz.co2	357954.54545454535
+circulation.carbon_dioxide	458397.53466872100
+circulation.target_half	203732.23763054270
+circulation.flow_double	733436.05546995360
+circulation.concentration_double	183359.01386748840
+circulation.negative_flow	-366718.02773497680
+circulation.zero_concentration	Infinity
+=== section=duty
+duty.mea.typical	3.1666666666666665
+duty.mea.normal_delta	3.8000000000000000
+duty.mea.small_delta	9.5000000000000000
+duty.mea.negative_delta	9.5000000000000000
+duty.dea.typical	3.2000000000000000
+duty.dea.normal_delta	3.2000000000000000
+duty.dea.small_delta	9.6000000000000000
+duty.dea.negative_delta	9.6000000000000000
+duty.mdea.typical	3.2666666666666666
+duty.mdea.normal_delta	2.8000000000000000
+duty.mdea.small_delta	9.7999999999999990
+duty.mdea.negative_delta	9.7999999999999990
+duty.mdea_pz.typical	3.3333333333333330
+duty.mdea_pz.normal_delta	2.5000000000000000
+duty.mdea_pz.small_delta	9.9999999999999980
+duty.mdea_pz.negative_delta	9.9999999999999980
+=== section=loss
+loss.mea.zero_flow	1.7999999999999998
+loss.mea.flow_100	1.7999999999999998
+loss.mea.flow_1000	1.7999999999999998
+loss.dea.zero_flow	1.5000000000000000
+loss.dea.flow_100	1.5000000000000000
+loss.dea.flow_1000	1.5000000000000000
+loss.mdea.zero_flow	1.3000000000000000
+loss.mdea.flow_100	1.3000000000000000
+loss.mdea.flow_1000	1.3000000000000000
+loss.mdea_pz.zero_flow	1.3000000000000000
+loss.mdea_pz.flow_100	1.3000000000000000
+loss.mdea_pz.flow_1000	1.3000000000000000
+=== section=create
+create.unit_count	10.000000000000000
+create.0.name	Feed Gas
+create.0.type	Stream
+create.1.name	Lean Amine
+create.1.type	Stream
+create.2.name	CO2 Absorber
+create.2.type	SimpleTEGAbsorber
+create.3.name	Rich Amine Valve
+create.3.type	ThrottlingValve
+create.4.name	Rich Amine Flash Drum
+create.4.type	Separator
+create.5.name	Rich Amine Heater
+create.5.type	Heater
+create.6.name	Regenerator Reboiler
+create.6.type	Heater
+create.7.name	Regenerator
+create.7.type	Separator
+create.8.name	Lean Amine Pump
+create.8.type	Pump
+create.9.name	Lean Amine Cooler
+create.9.type	Cooler
+create.null_basis	REFUSED	java.lang.NullPointerException: Cannot invoke "neqsim.process.design.ProcessBasis.getFeedFluid()" because "basis" is null

@@ -4246,3 +4246,18 @@ cd validation/neqsim
 ../../tools/gated.sh /tmp/jdk21/bin/java -cp .:neqsim-588eeac.jar AmineTreatingProbe \
   > captures/amine_treating_probe.tsv
 ```
+
+**`CO2CaptureTemplateProbe` is the amine capture template's screening surface.** It records the
+`AmineType` table and its kelvin conversion, `parseAmineType` (null, blank, padding, mixed
+case, `MDEA+PZ` and unknown), `isApplicable`, the private circulation estimate for every amine
+with and without CO2, the carbon-dioxide name match, target/flow/concentration variants and
+the zero-concentration infinity, the specific reboiler duty at typical, normal, small and
+negative loading deltas, the loss estimate at three gas flows (the argument is unread), and
+the `create` unit list and null-basis refusal.
+
+```bash
+cd validation/neqsim
+../../tools/gated.sh /tmp/jdk21/bin/javac -proc:none -cp neqsim-588eeac.jar CO2CaptureTemplateProbe.java
+../../tools/gated.sh /tmp/jdk21/bin/java -cp .:neqsim-588eeac.jar CO2CaptureTemplateProbe \
+  > captures/co2_capture_template_probe.tsv
+```
