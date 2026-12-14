@@ -147,8 +147,8 @@ fn the_pressure_correction_bites_and_can_be_switched_off() {
     };
     let on = run(true);
     let off = run(false);
-    assert!((on.k.value - 0.6203856060798368).abs() < 1e-15);
-    assert!((on.pressure_correction - 1.004347751464848).abs() < 1e-15);
+    assert!((on.k.value - 0.6331503357316149).abs() < 1e-15);
+    assert!((on.pressure_correction - 1.0250126853352999).abs() < 1e-15);
     assert!((off.k.value - 0.6177000000000002).abs() < 1e-15);
     assert_eq!(off.pressure_correction, 1.0);
 }

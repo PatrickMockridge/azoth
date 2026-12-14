@@ -55,6 +55,7 @@ pub fn result_fields(calc_id: &str) -> Vec<String> {
         "eos.amine_diffusivity" => azoth_eos::results::AmineDiffusivityResult::FIELDS.to_vec(),
         "eos.amine_h2s_heat_of_absorption" => azoth_eos::results::AmineH2sHeatOfAbsorptionResult::FIELDS.to_vec(),
         "eos.amine_molarity" => azoth_eos::results::AmineMolarityResult::FIELDS.to_vec(),
+        "eos.amine_physical_properties" => azoth_eos::results::AminePhysicalPropertiesResult::FIELDS.to_vec(),
         "eos.amine_system" => azoth_eos::results::AmineSystemResult::FIELDS.to_vec(),
         "eos.amine_total_heat_released" => azoth_eos::results::AmineTotalHeatReleasedResult::FIELDS.to_vec(),
         "eos.amine_viscosity" => azoth_eos::results::AmineViscosityResult::FIELDS.to_vec(),

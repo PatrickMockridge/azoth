@@ -987,6 +987,42 @@ pub fn amine_molarity(
     .map_err(|e| to_pyerr(py, e))
 }
 
+/// An amine phase's physical properties by NeqSim's AMINE model.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (components, T, P, z, molar_volume, volume_correction, use_volume_correction))]
+#[pyo3(
+    text_signature = "(components, T, P, z, molar_volume, volume_correction, use_volume_correction)"
+)]
+#[allow(non_snake_case)] // symbols from the published equation
+#[allow(clippy::too_many_arguments)] // The signature is the spec's declared inputs.
+pub fn amine_physical_properties(
+    py: Python<'_>,
+    components: Vec<String>,
+    T: f64,
+    P: f64,
+    z: Vec<f64>,
+    molar_volume: f64,
+    volume_correction: Vec<f64>,
+    use_volume_correction: bool,
+) -> PyResult<crate::transport_gen::PyAminePhysicalPropertiesResult> {
+    azoth_eos::amine_physical_properties::amine_physical_properties(
+        &components,
+        kelvins(T),
+        pascals(P),
+        &z,
+        cubic_meters_per_mole(molar_volume),
+        &volume_correction
+            .iter()
+            .map(|v| cubic_meters_per_mole(*v))
+            .collect::<Vec<_>>(),
+        use_volume_correction,
+    )
+    .map(|r| crate::transport_gen::PyAminePhysicalPropertiesResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
 /// An amine solvent's system slate and screening accessors.
 ///
 /// All arguments are SI magnitudes. See the module documentation for why.

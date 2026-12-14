@@ -30,6 +30,7 @@ from azoth.core.result import (
     AmineDiffusivityResult,
     AmineH2sHeatOfAbsorptionResult,
     AmineMolarityResult,
+    AminePhysicalPropertiesResult,
     AmineSystemResult,
     AmineTotalHeatReleasedResult,
     AmineViscosityResult,
@@ -815,6 +816,7 @@ __all__ = [
     "amine_diffusivity",
     "amine_h2s_heat_of_absorption",
     "amine_molarity",
+    "amine_physical_properties",
     "amine_system",
     "amine_total_heat_released",
     "amine_viscosity",
@@ -2059,6 +2061,31 @@ def amine_molarity(amine_mass_fraction: float, amine_molar_mass: Q) -> AmineMola
     )
     return AmineMolarityResult(
         molarity=from_si(result.molarity.magnitude_si, result.molarity.unit),
+        warnings=_warnings(result.warnings),
+    )
+
+
+def amine_physical_properties(components: Sequence[str], T: Q, P: Q, z: Sequence[float], molar_volume: Q, volume_correction: Sequence[Q], use_volume_correction: bool) -> AminePhysicalPropertiesResult:
+    """``eos.amine_physical_properties``, computed in Rust."""
+    spec = _models_gen.model("eos.amine_physical_properties")
+    result = _core.amine_physical_properties(
+        list(components),
+        input_to_si(spec, "T", T),
+        input_to_si(spec, "P", P),
+        list(z),
+        input_to_si(spec, "molar_volume", molar_volume),
+        [input_to_si(spec, "volume_correction", v) for v in volume_correction],
+        use_volume_correction,
+    )
+    return AminePhysicalPropertiesResult(
+        mu=from_si(result.mu.magnitude_si, result.mu.unit),
+        k=from_si(result.k.magnitude_si, result.k.unit),
+        density=from_si(result.density.magnitude_si, result.density.unit),
+        kinematic_viscosity=from_si(result.kinematic_viscosity.magnitude_si, result.kinematic_viscosity.unit),
+        d_co2=from_si(result.d_co2.magnitude_si, result.d_co2.unit),
+        d_mdea=from_si(result.d_mdea.magnitude_si, result.d_mdea.unit),
+        d_effective=tuple(from_si(q.magnitude_si, q.unit) for q in result.d_effective),
+        d_binary=tuple(tuple(from_si(v.magnitude_si, v.unit) for v in row) for row in result.d_binary),
         warnings=_warnings(result.warnings),
     )
 

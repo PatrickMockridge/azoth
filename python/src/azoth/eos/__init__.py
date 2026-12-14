@@ -78,6 +78,7 @@ from azoth.core.result import (
     AmineDiffusivityResult,
     AmineH2sHeatOfAbsorptionResult,
     AmineMolarityResult,
+    AminePhysicalPropertiesResult,
     AmineSystemResult,
     AmineTotalHeatReleasedResult,
     AmineViscosityResult,
@@ -461,6 +462,7 @@ __all__ = [
     "amine_diffusivity",
     "amine_h2s_heat_of_absorption",
     "amine_molarity",
+    "amine_physical_properties",
     "amine_system",
     "amine_total_heat_released",
     "amine_viscosity",
@@ -778,6 +780,7 @@ _AMMONIA_PHASE = "eos.ammonia_phase"
 _AMINE_VISCOSITY = "eos.amine_viscosity"
 _AMINE_DIFFUSIVITY = "eos.amine_diffusivity"
 _AMINE_MOLARITY = "eos.amine_molarity"
+_AMINE_PHYSICAL_PROPERTIES = "eos.amine_physical_properties"
 _AMINE_SYSTEM = "eos.amine_system"
 _AMINE_CO2_PARTIAL_PRESSURE = "eos.amine_co2_partial_pressure"
 _AMINE_CO2_HEAT_OF_ABSORPTION = "eos.amine_co2_heat_of_absorption"
@@ -5713,6 +5716,39 @@ def amine_system(
         co2_loading=co2_loading,
         h2s_loading=h2s_loading,
         piperazine_mass_fraction=piperazine_mass_fraction,
+    )
+
+
+def amine_physical_properties(
+    components: Sequence[str],
+    T: Q,
+    P: Q,
+    z: Sequence[float],
+    molar_volume: Q,
+    volume_correction: Sequence[Q],
+    use_volume_correction: bool,
+) -> AminePhysicalPropertiesResult:
+    """An amine phase's physical properties by NeqSim's AMINE model.
+
+    The four calculators ``AminePhysicalProperties`` installs - Filippov conductivity,
+    amine viscosity, amine diffusivity and the gas ``Density`` body - evaluated at one
+    phase state.
+
+    Raises:
+        InvalidInputError: if the vectors are not one entry per component, ``z`` is not a
+            composition, a component carries no molar mass, or the slate has no CO2.
+        OutOfRangeError: from a declared input range or a non-positive density denominator.
+
+    See :func:`azoth.eos.reference.amine_physical_properties`.
+    """
+    return resolve(_AMINE_PHYSICAL_PROPERTIES)(  # type: ignore[no-any-return]
+        components=components,
+        T=T,
+        P=P,
+        z=z,
+        molar_volume=molar_volume,
+        volume_correction=volume_correction,
+        use_volume_correction=use_volume_correction,
     )
 
 

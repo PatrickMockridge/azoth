@@ -54,6 +54,7 @@ pub mod amine_co2_partial_pressure;
 pub mod amine_diffusivity;
 pub mod amine_h2s_heat_of_absorption;
 pub mod amine_molarity;
+pub mod amine_physical_properties;
 pub mod amine_system;
 pub mod amine_total_heat_released;
 pub mod amine_viscosity;
@@ -487,6 +488,7 @@ pub use amine_co2_partial_pressure::amine_co2_partial_pressure;
 pub use amine_diffusivity::amine_diffusivity;
 pub use amine_h2s_heat_of_absorption::amine_h2s_heat_of_absorption;
 pub use amine_molarity::amine_molarity;
+pub use amine_physical_properties::amine_physical_properties;
 pub use amine_system::{KentEisenbergAmineType, amine_system};
 pub use amine_total_heat_released::amine_total_heat_released;
 pub use amine_viscosity::amine_viscosity;
@@ -719,27 +721,27 @@ pub use refractive_index_onset_from_sara::refractive_index_onset_from_sara;
 pub use refractive_index_stability::refractive_index_stability;
 pub use results::{
     AcidSolubilityInCo2PpmResult, AmineCo2HeatOfAbsorptionResult, AmineCo2PartialPressureResult,
-    AmineDiffusivityResult, AmineH2sHeatOfAbsorptionResult, AmineMolarityResult, AmineSystemResult,
-    AmineTotalHeatReleasedResult, AmineViscosityResult, AmmoniaPhaseResult,
-    AntoineVaporPressureResult, ArgonSolidPhaseResult, AsphalteneOnsetTemperatureResult,
-    AsphalteneSolidCalibrationResult, AsphalteneSolidModelResult, AsphalteneSolidOnsetResult,
-    BeggsBrillSegmentResult, BetAdsorptionResult, BnsCharacterizationResult, BnsLbcViscosityResult,
-    BnsPhaseResult, BrineMassFractionResult, BrineMixingPointRow, BrineMixingScaleEvaluatorResult,
-    BrineSalinityCorrectionResult, BubblePressureDerResult, BubblePressureResult,
-    BubbleTemperatureNoDerResult, BubbleTemperatureResult, BukacekWaterDewPointResult,
-    BukacekWaterInGasResult, BwrsPhaseResult, CalcIonicCompositionResult,
-    CalciumSulfatePhaseBoundaryQualificationResult, CdftSurfaceTensionResult,
-    ChapmanEnskogDiffusivityResult, ChemicalWarningRow, ChuehPrausnitzBipResult,
-    ChungConductivityResult, ChungDenseConductivityResult, ChungViscosityResult,
-    ClosedLoopDepositionSolverResult, Co2BrinePhaseEquilibriumResult, Co2ConductivityResult,
-    Co2NitricAcidKijFromDensityResult, Co2NitricAcidKijResult, Co2PhaseResult, Co2SrkDensityResult,
-    Co2SulfuricAcidKijResult, Co2ViscosityResult, Co2WaterDiffusivityResult,
-    ComponentSolubilityInCo2PpmResult, CooldownVerdict, CoolingWaterTransportResult,
-    CorrespondingStatesDiffusivityResult, CorrosionSeverity, CostaldMolarVolumeResult,
-    CpaWaterBoundaryRow, CpaWaterCaloricAlphaResult, CpaWaterPhaseBoundaryResult,
-    CriticalPointResult, CspPhaseResult, CubicComponentConstantsResult,
-    DeBoerAsphalteneScreeningResult, DeBoerBoundariesResult, DeBoerRisk,
-    DeWaardMilliamsCorrosionResult, DepositionSegmentRow, DesmukhMatherPhaseResult,
+    AmineDiffusivityResult, AmineH2sHeatOfAbsorptionResult, AmineMolarityResult,
+    AminePhysicalPropertiesResult, AmineSystemResult, AmineTotalHeatReleasedResult,
+    AmineViscosityResult, AmmoniaPhaseResult, AntoineVaporPressureResult, ArgonSolidPhaseResult,
+    AsphalteneOnsetTemperatureResult, AsphalteneSolidCalibrationResult, AsphalteneSolidModelResult,
+    AsphalteneSolidOnsetResult, BeggsBrillSegmentResult, BetAdsorptionResult,
+    BnsCharacterizationResult, BnsLbcViscosityResult, BnsPhaseResult, BrineMassFractionResult,
+    BrineMixingPointRow, BrineMixingScaleEvaluatorResult, BrineSalinityCorrectionResult,
+    BubblePressureDerResult, BubblePressureResult, BubbleTemperatureNoDerResult,
+    BubbleTemperatureResult, BukacekWaterDewPointResult, BukacekWaterInGasResult, BwrsPhaseResult,
+    CalcIonicCompositionResult, CalciumSulfatePhaseBoundaryQualificationResult,
+    CdftSurfaceTensionResult, ChapmanEnskogDiffusivityResult, ChemicalWarningRow,
+    ChuehPrausnitzBipResult, ChungConductivityResult, ChungDenseConductivityResult,
+    ChungViscosityResult, ClosedLoopDepositionSolverResult, Co2BrinePhaseEquilibriumResult,
+    Co2ConductivityResult, Co2NitricAcidKijFromDensityResult, Co2NitricAcidKijResult,
+    Co2PhaseResult, Co2SrkDensityResult, Co2SulfuricAcidKijResult, Co2ViscosityResult,
+    Co2WaterDiffusivityResult, ComponentSolubilityInCo2PpmResult, CooldownVerdict,
+    CoolingWaterTransportResult, CorrespondingStatesDiffusivityResult, CorrosionSeverity,
+    CostaldMolarVolumeResult, CpaWaterBoundaryRow, CpaWaterCaloricAlphaResult,
+    CpaWaterPhaseBoundaryResult, CriticalPointResult, CspPhaseResult,
+    CubicComponentConstantsResult, DeBoerAsphalteneScreeningResult, DeBoerBoundariesResult,
+    DeBoerRisk, DeWaardMilliamsCorrosionResult, DepositionSegmentRow, DesmukhMatherPhaseResult,
     DewPressureResult, DewTemperatureDerResult, DewTemperatureResult, EffectiveDiffusionResult,
     ElectrolyteCpaStatoilPhaseResult, ElectrolytePhaseBoundaryPressureResult,
     ElectrolyteScaleCalculatorResult, EmulsionType, EmulsionViscosityResult, EosCgPhaseResult,

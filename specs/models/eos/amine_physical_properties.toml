@@ -1,0 +1,147 @@
+id = "eos.amine_physical_properties"
+name = "An amine phase's physical properties by NeqSim's AMINE model"
+summary = "The four calculators AminePhysicalProperties installs for an aqueous amine phase, and the viscosity, conductivity, density, kinematic viscosity and diffusivities they answer."
+kind = "direct"
+assumptions = [
+    "**the class is its constructor's four assignments.** `AminePhysicalProperties` extends `LiquidPhysicalProperties` and installs `FilippovConductivityMethod`, `AmineViscosity`, `AmineDiffusivity` and the gas `Density`; the base constructor's own choices are overwritten.\n",
+    "**the delegated models keep their class settings.** Filippov runs at `filippovCoefficient = 0.72` with `usePressureCorrection = true`, the viscosity is `eos.amine_viscosity`'s answer (its Grunberg-Nissan super result is discarded), and the diffusivity is `eos.amine_diffusivity`'s.\n",
+    "**two densities, two formulas.** `Phase.getDensity()` is `M_mix / V`; the physical-properties `getDensity()` is the gas `Density` calculator's `M_mix / (V - sum z_i dv_i)`, whose body is identical to the liquid `Density`'s.\n",
+    "**the correction is weighted where the flag says.** `Density` sums each component's `getVolumeCorrection() + getVolumeCorrectionT() * (T - 288.15)` weighted by mole fraction while `useVolumeCorrection()` is true; `volume_correction` carries that evaluated summand.\n",
+    "**the diffusivity's three lookups are caught.** `AmineDiffusivity.calcEffectiveDiffusionCoefficients` resolves `MDEA`, `MDEA+` and `CO2` inside a `try`; a missing name leaves both coefficients zero and the matrix then all zero.\n",
+    "**a slate without CO2 is refused.** `calcDiffusionCoefficients` calls `getComponent(\"CO2\")` on every non-MDEA row outside that `try`, so a CO2-free slate throws from the class's `init`; this id refuses that state rather than returning its partial object.\n",
+    "**the matrix is row-constant.** `calcDiffusionCoefficients` writes the MDEA coefficient on every row of the MDEA component and the CO2 coefficient on every other row; it is not symmetric and not pair-specific.\n",
+    "**the stored effective vector is call-order dependent.** After one `init` it is zero outside the CO2 and MDEA slots; a repeated call fills every slot with its row's coefficient. `d_effective` is that row rule, and the capture holds both.\n",
+    "**the kinematic viscosity is `viscosity / Phase.getDensity()`**, as `calcKinematicViscosity` stores it; the getters floor a negative value at `1e-5`, which no installed correlation reaches.\n",
+    "**a density denominator that is not positive is refused.** The class divides by `V - sum z_i dv_i` unchecked; this id refuses a zero or negative denominator rather than reporting the quotient.\n",
+]
+references = [
+    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `physicalproperties/system/liquidphysicalproperties/AminePhysicalProperties.java` is the port source; its constructor installs `FilippovConductivityMethod`, `AmineViscosity`, `AmineDiffusivity` and the gas `Density`.",
+    "`validation/neqsim/captures/amine_physical_properties_probe.tsv` - eight SRK amine states and the electrolyte-CPA `AmineSystem` fluid, with the installed model classes, every input the models read, the calculator answers and the diffusivity matrix and effective vector after one and two calls.",
+]
+[source]
+standard = "NeqSim master `AminePhysicalProperties`"
+edition = "The constructor's four model assignments, over the delegated `FilippovConductivityMethod`, `AmineViscosity`, `AmineDiffusivity` and gas `Density` procedures that `eos.filippov_conductivity`, `eos.amine_viscosity` and `eos.amine_diffusivity` already carry."
+
+[source.neqsim]
+class = "AminePhysicalProperties"
+members = ["AminePhysicalProperties.AminePhysicalProperties"]
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
+
+[inputs]
+[inputs.components]
+type = "components"
+length = "one entry per component"
+description = "the aqueous phase's substances, by name, resolved against the component databank; the names select the amine correlation and the MDEA, MDEA+ and CO2 indices, and supply molar masses, critical constants and LIQCOND polynomials.\n"
+[inputs.T]
+unit = "K"
+description = "absolute temperature of the state.\n"
+[inputs.P]
+unit = "Pa"
+description = "absolute pressure; the Filippov pressure correction reads it.\n"
+[inputs.z]
+type = "vector"
+unit = "dimensionless"
+length = "one per component"
+description = "the phase's mole fractions, checked rather than renormalised.\n"
+[inputs.molar_volume]
+unit = "m**3/mol"
+description = "the phase's own molar volume from the EOS, `Phase.getMolarVolume()` in SI; `Phase.getDensity()` is `M_mix / molar_volume`.\n"
+[inputs.volume_correction]
+type = "vector"
+unit = "m**3/mol"
+length = "one per component"
+description = "each component's `Density` summand `getVolumeCorrection() + getVolumeCorrectionT() * (T - 288.15)`, evaluated at `T`; the class weights it by mole fraction.\n"
+[inputs.use_volume_correction]
+type = "boolean"
+description = "the phase's `useVolumeCorrection()` flag: false sets the density's correction sum to zero.\n"
+
+[outputs]
+[outputs.mu]
+unit = "Pa*s"
+description = "the aqueous amine dynamic viscosity, `AmineViscosity.calcViscosity`.\n"
+[outputs.k]
+unit = "W/(m*K)"
+description = "the liquid thermal conductivity, `FilippovConductivityMethod.calcConductivity` at the class's 0.72 interaction and Missenard correction.\n"
+[outputs.density]
+unit = "kg/m**3"
+description = "the physical-properties density, the gas `Density` calculator's `calcDensity`; with volume correction on it applies the weighted sum.\n"
+[outputs.kinematic_viscosity]
+unit = "m**2/s"
+description = "`calcKinematicViscosity`: the viscosity divided by the phase's own density `M_mix / molar_volume`.\n"
+[outputs.d_co2]
+unit = "m**2/s"
+description = "the CO2 coefficient `AmineDiffusivity` writes into `effectiveDiffusionCoefficient`; zero where the MDEA, MDEA+ or CO2 lookup fails.\n"
+[outputs.d_mdea]
+unit = "m**2/s"
+description = "the MDEA coefficient it writes; zero where a lookup fails.\n"
+[outputs.d_effective]
+type = "vector"
+unit = "m**2/s"
+length = "one per component"
+description = "the row rule a repeated `calcDiffusionCoefficients` answers: the MDEA coefficient on the MDEA component and the CO2 coefficient on every other.\n"
+[outputs.d_binary]
+type = "matrix"
+unit = "m**2/s"
+shape = "one row per component, one column per component"
+description = "the matrix `calcDiffusionCoefficients` builds: the MDEA coefficient on each MDEA row and the CO2 coefficient on every other row; zeros after a failed lookup.\n"
+[[valid_range]]
+quantity = "T"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute temperature; zero and below are not states.\n"
+[[valid_range]]
+quantity = "P"
+min = 0
+min_inclusive = true
+severity = "error"
+rationale = "an absolute pressure; zero simply takes `Pr < 0.01` and no Missenard correction.\n"
+[[valid_range]]
+quantity = "z"
+min = 0
+min_inclusive = true
+severity = "error"
+rationale = "a mole fraction cannot be negative, and the class reads one without checking it.\n"
+[[valid_range]]
+quantity = "molar_volume"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "`Phase.getDensity()` and the density calculator both divide by it.\n"
+[provenance.inputs]
+default = "caller"
+[provenance.inputs.overrides.molar_volume]
+source = "`Phase.getMolarVolume()`, converted to SI by 1e-5, and `Phase.getDensity()`"
+[provenance.inputs.overrides.volume_correction]
+source = "`Density.calcDensity`, each component's `getVolumeCorrection()` plus `getVolumeCorrectionT() * (T - 288.15)`"
+[provenance.inputs.overrides.use_volume_correction]
+source = "`Density.calcDensity` and `Phase.useVolumeCorrection()`"
+[provenance.outputs]
+default = "NeqSim AminePhysicalProperties"
+[provenance.outputs.overrides.mu]
+source = "`AminePhysicalProperties`'s `AmineViscosity.calcViscosity`, read through `PhysicalProperties.getViscosity`"
+[provenance.outputs.overrides.k]
+source = "`FilippovConductivityMethod.calcConductivity`, read through `PhysicalProperties.getConductivity`"
+[provenance.outputs.overrides.density]
+source = "`Density.calcDensity`, read through `PhysicalProperties.getDensity`"
+[provenance.outputs.overrides.kinematic_viscosity]
+source = "`PhysicalProperties.calcKinematicViscosity` and `getKinematicViscosity`"
+[provenance.outputs.overrides.d_co2]
+source = "`AmineDiffusivity.calcEffectiveDiffusionCoefficients`"
+[provenance.outputs.overrides.d_mdea]
+source = "`AmineDiffusivity.calcEffectiveDiffusionCoefficients`"
+[provenance.outputs.overrides.d_effective]
+source = "`Diffusivity.calcEffectiveDiffusionCoefficients` over the matrix `AmineDiffusivity.calcDiffusionCoefficients` writes, as a repeated call answers"
+[provenance.outputs.overrides.d_binary]
+source = "`AmineDiffusivity.calcDiffusionCoefficients`"
+[[provenance.constants]]
+name = "FILIPPOV_COEFFICIENT"
+value = 0.72
+source = "`FilippovConductivityMethod.filippovCoefficient` initializer, passed to `eos.filippov_conductivity`"
+[[provenance.constants]]
+name = "REFERENCE_TEMPERATURE"
+value = 288.15
+source = "`Density.calcDensity`'s `(getTemperature() - 288.15)` reference, inside the caller's `volume_correction` summand"
+[implementations]
+python = "azoth.eos.amine_physical_properties"
+rust = "azoth_eos::amine_physical_properties"

@@ -44,7 +44,7 @@ pure_component_conductivity = [1.0e-10, 0.0996579592]
 [[cases]]
 id = "water_300k_1000bara"
 tolerance = 1e-12
-source = "The capture's `water_300K_1000bara` row, where the Missenard correction is above one. The same state with the correction switched off answers `0.6177` W/(m K).\n\n  q = 0.98 + 0.0079*4.527140205532166*sqrt(0.4634636181059787) = 1.004347751464848\n  k = 0.6177000000000002*1.004347751464848 = 0.6203856060798368 W/(m K)\n"
+source = "The capture's `water_300K_1000bara` row, where the Missenard correction is above one. The same state with the correction switched off answers `0.6177` W/(m K).\n\n  tr = 0.4634636181059787, pr = 4.527140205532166\n  q = 0.98 + 0.0079*pr*tr**1.4 + 0.63*tr**1.2*pr/(30 + pr) = 1.0250126853352999\n  k = 0.6177000000000002*1.0250126853352999 = 0.6331503357316149 W/(m K)\n"
 [cases.inputs]
 liquid_conductivity = [[-0.384, 0.00525, -6.37e-6]]
 molar_mass = [0.018015]
@@ -56,6 +56,6 @@ P = 100000000.0
 filippov_coefficient = 0.72
 use_pressure_correction = true
 [cases.expected]
-k = 0.6203856060798368
-pressure_correction = 1.004347751464848
+k = 0.6331503357316149
+pressure_correction = 1.0250126853352999
 pure_component_conductivity = [0.6177000000000002]

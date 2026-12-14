@@ -400,6 +400,17 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
         "tests_active": 5,
         "tests_skipped": 0,
     },
+    'eos.amine_physical_properties': {
+        "calc_id": 'eos.amine_physical_properties',
+        "name": "An amine phase's physical properties by NeqSim's AMINE model",
+        "spec": {'path': 'specs/models/eos/amine_physical_properties.toml', 'sha256': '93d2b0ee4edbab1bdbec32bf284ef399e15ed59f756ce467916b979f9717c44f'},
+        "code": [{'path': 'python/src/azoth/eos/reference/amine_physical_properties.py', 'sha256': 'ad9dfcdb23cf92f040946b3fe8fcb2c6524b57fd379a3de95524ec628891605f'}, {'path': 'crates/azoth-eos/src/amine_physical_properties.rs', 'sha256': '729278351b33a09508841d76711ad2e5c331ca070f1c1c139e9dd23d10e2762f'}],
+        "source": 'NeqSim master `AminePhysicalProperties`',
+        "verification": 'partially_verified',
+        "validation_cases": 0,
+        "tests_active": 9,
+        "tests_skipped": 0,
+    },
     'eos.amine_system': {
         "calc_id": 'eos.amine_system',
         "name": "An amine solvent's system slate and screening accessors",
@@ -1283,8 +1294,8 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.filippov_conductivity': {
         "calc_id": 'eos.filippov_conductivity',
         "name": 'Liquid thermal conductivity from the Filippov mixing rule',
-        "spec": {'path': 'specs/models/eos/filippov_conductivity.toml', 'sha256': 'f81a2e5046f90b7377af36cdf304fbf6b0d63b5a39fcc52499dce38966edaf4e'},
-        "code": [{'path': 'python/src/azoth/eos/reference/filippov_conductivity.py', 'sha256': 'faa2c37075a16f9ee8c2db4d54f7752eb0b209e1974c7d9b0d4faa0984fc33b0'}, {'path': 'crates/azoth-eos/src/filippov_conductivity.rs', 'sha256': 'a9dc9fad4ecacfc5698192cabc71d6e049c5097a9b28a06410b463678c435649'}],
+        "spec": {'path': 'specs/models/eos/filippov_conductivity.toml', 'sha256': 'd44e9a8e3bf1119d58a953ef880e7bea542bfe24f03dbd9d9d4116a098d69f9d'},
+        "code": [{'path': 'python/src/azoth/eos/reference/filippov_conductivity.py', 'sha256': 'a7b09a5fb25ec11414c184c77dd9ff4574842304a39cca0e1b0618d558a0052a'}, {'path': 'crates/azoth-eos/src/filippov_conductivity.rs', 'sha256': 'd8d3805c2496c9357666f996d560f4b77b8131b83dfac33eb301fdaa392c6cad'}],
         "source": 'NeqSim master `FilippovConductivityMethod`',
         "verification": 'partially_verified',
         "validation_cases": 0,

@@ -1101,6 +1101,40 @@ class AmineMolarityResult(_HasWarnings):
 
 
 @dataclass(frozen=True, slots=True, eq=False)
+class AminePhysicalPropertiesResult(_HasWarnings):
+    """Result of ``eos.amine_physical_properties``."""
+
+    CALC_ID: ClassVar[str] = "eos.amine_physical_properties"
+
+    #: the aqueous amine dynamic viscosity, `AmineViscosity.calcViscosity`.
+    mu: Q
+
+    #: the liquid thermal conductivity, `FilippovConductivityMethod.calcConductivity` at the class's 0.72 interaction and Missenard correction.
+    k: Q
+
+    #: the physical-properties density, the gas `Density` calculator's `calcDensity`; with volume correction on it applies the weighted sum.
+    density: Q
+
+    #: `calcKinematicViscosity`: the viscosity divided by the phase's own density `M_mix / molar_volume`.
+    kinematic_viscosity: Q
+
+    #: the CO2 coefficient `AmineDiffusivity` writes into `effectiveDiffusionCoefficient`; zero where the MDEA, MDEA+ or CO2 lookup fails.
+    d_co2: Q
+
+    #: the MDEA coefficient it writes; zero where a lookup fails.
+    d_mdea: Q
+
+    #: the row rule a repeated `calcDiffusionCoefficients` answers: the MDEA coefficient on the MDEA component and the CO2 coefficient on every other.
+    d_effective: tuple[Q, ...]
+
+    #: the matrix `calcDiffusionCoefficients` builds: the MDEA coefficient on each MDEA row and the CO2 coefficient on every other row; zeros after a failed lookup.
+    d_binary: tuple[tuple[Q, ...], ...]
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
 class AmineSystemResult(_HasWarnings):
     """Result of ``eos.amine_system``."""
 

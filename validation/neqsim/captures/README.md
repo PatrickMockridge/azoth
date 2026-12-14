@@ -432,6 +432,26 @@ cd validation/neqsim
 ../../tools/gated.sh /tmp/jdk21/bin/java -cp .:neqsim-588eeac.jar AmineSystemProbe > captures/amine_system_probe.tsv
 ```
 
+## The amine physical properties
+
+**`AminePhysicalPropertiesProbe` records `AminePhysicalProperties`'s four model assignments,
+every input the installed calculators read, and their answers.** It drives eight SRK amine
+states - loaded, light-loaded and unloaded MDEA, the piperazine-activated blend, MEA, DEA,
+and two states varying temperature and pressure - through `PhysicalPropertyModel.AMINE`,
+printing the installed model classes, the state, each component's critical constants,
+LIQCOND polynomial, volume correction and Rackett compressibility, the initialized and
+re-initialized calculator outputs, and the diffusivity matrix and effective vector after
+one and two `calcDiffusionCoefficients` calls. The last scenario is evidence: the aqueous
+phase of `AmineSystem.createSystem()` for 50 wt% MDEA at loading 0.4, on the
+electrolyte-CPA fluid, with the same class installed and the water's non-zero
+`volcorrCPA_T` visible.
+
+```bash
+cd validation/neqsim
+../../tools/gated.sh /tmp/jdk21/bin/javac -proc:none -cp neqsim-588eeac.jar AminePhysicalPropertiesProbe.java
+../../tools/gated.sh /tmp/jdk21/bin/java -cp .:neqsim-588eeac.jar AminePhysicalPropertiesProbe > captures/amine_physical_properties_probe.tsv
+```
+
 ## Adsorption isotherms and parameters
 
 **`AdsorptionProbe` records the four `solidadsorption` isotherms that produce a number.**

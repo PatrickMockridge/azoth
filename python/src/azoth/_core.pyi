@@ -3396,6 +3396,18 @@ class AmineMolarityResult:
     warnings: list[Warning]
 
 @final
+class AminePhysicalPropertiesResult:
+    mu: Qty
+    k: Qty
+    density: Qty
+    kinematic_viscosity: Qty
+    d_co2: Qty
+    d_mdea: Qty
+    d_effective: list[Qty]
+    d_binary: list[list[Qty]]
+    warnings: list[Warning]
+
+@final
 class AmineSystemResult:
     temperature: Qty
     pressure: Qty
@@ -9758,6 +9770,15 @@ def amine_diffusivity(
 ) -> AmineDiffusivityResult: ...
 def amine_h2s_heat_of_absorption(T: float) -> AmineH2sHeatOfAbsorptionResult: ...
 def amine_molarity(amine_mass_fraction: float, amine_molar_mass: float) -> AmineMolarityResult: ...
+def amine_physical_properties(
+    components: list[str],
+    T: float,
+    P: float,
+    z: list[float],
+    molar_volume: float,
+    volume_correction: list[float],
+    use_volume_correction: bool,
+) -> AminePhysicalPropertiesResult: ...
 def amine_system(
     amine_type: str,
     temperature: float | None = None,
