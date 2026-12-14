@@ -619,6 +619,8 @@ Five sections, and the difference between them is the point:
 - [`process.settle_out_pressure`](./process/settle_out_pressure.md) — Settle-out pressure of connected gas volumes
 - [`process.shortcut_distillation_column`](./process/shortcut_distillation_column.md) — Shortcut distillation column
 - [`process.sil_verification`](./process/sil_verification.md) — SIL verification
+- [`process.simple_amine_absorber`](./process/simple_amine_absorber.md) — Simple amine absorber
+- [`process.simple_amine_regenerator`](./process/simple_amine_regenerator.md) — Simple amine regenerator
 - [`process.splitter`](./process/splitter.md) — Splitter
 - [`process.stirred_tank_reactor`](./process/stirred_tank_reactor.md) — Stirred-tank reactor
 - [`process.stripping_column`](./process/stripping_column.md) — Stripping column

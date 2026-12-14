@@ -9,6 +9,7 @@
 //! [`executor`]**, and a flowsheet is self-contained: its `[[inputs]]` declare the
 //! fluid and the state, so it runs with no argument but the document.
 
+pub(crate) mod amine_treating;
 pub mod channel;
 pub mod check;
 pub mod column;
@@ -87,10 +88,10 @@ pub use models::{
     S001SecondaryPressureProtectionResult, SafetyEnvelopeResult, SafetyInstrumentedFunctionResult,
     SafetySystemPerformanceResult, SelfHeatingInductionResult, SemenovSelfHeatingResult,
     SeparatorPerformanceResult, SeparatorResult, SettleOutPressureResult,
-    ShortcutDistillationColumnResult, SilVerificationResult, SplitterResult,
-    StirredTankReactorResult, StrippingColumnResult, Sts0131GateResult, TankResult,
-    ThreePhaseSeparatorResult, ThrottlingValveResult, TopsidesFacilityCostResult,
-    ToxicLibraryResult, Tr3001ComplianceResult, TrappedInventoryResult,
+    ShortcutDistillationColumnResult, SilVerificationResult, SimpleAmineAbsorberResult,
+    SimpleAmineRegeneratorResult, SplitterResult, StirredTankReactorResult, StrippingColumnResult,
+    Sts0131GateResult, TankResult, ThreePhaseSeparatorResult, ThrottlingValveResult,
+    TopsidesFacilityCostResult, ToxicLibraryResult, Tr3001ComplianceResult, TrappedInventoryResult,
     TrappedLiquidFireRuptureResult, TubeRuptureReliefResult, TurboExpanderResult,
     VacuumCollapseResult, VceResult, VesselFillingPoint, VesselFillingResult, VesselRuptureResult,
     absorption_column, acoustic_induced_vibration_screening, active_fire_protection_screening,
@@ -118,11 +119,11 @@ pub use models::{
     s001_secondary_pressure_protection, safety_envelope, safety_instrumented_function,
     safety_system_performance, self_heating_induction, semenov_self_heating, separator,
     separator_capacity_assessment, separator_performance, settle_out_pressure,
-    shortcut_distillation_column, sil_verification, splitter, stirred_tank_reactor,
-    stripping_column, sts0131_gate, tank, three_phase_separator, throttling_valve,
-    topsides_facility_cost, toxic_library, tr3001_compliance, trapped_inventory,
-    trapped_liquid_fire_rupture, tube_rupture_relief, turbo_expander_compressor, vacuum_collapse,
-    vce, vessel_filling, vessel_rupture,
+    shortcut_distillation_column, sil_verification, simple_amine_absorber,
+    simple_amine_regenerator, splitter, stirred_tank_reactor, stripping_column, sts0131_gate, tank,
+    three_phase_separator, throttling_valve, topsides_facility_cost, toxic_library,
+    tr3001_compliance, trapped_inventory, trapped_liquid_fire_rupture, tube_rupture_relief,
+    turbo_expander_compressor, vacuum_collapse, vce, vessel_filling, vessel_rupture,
 };
 pub use stream::Stream;
 pub use unit_op::{Param, Source, UnitOpSpec};

@@ -5273,6 +5273,17 @@ NO_INTERIOR: dict[str, str] = {
         "density-convention, two-phase, degraded, no-mercury, bypass-clamp, pressure-drop-off, "
         "design, cost and refusal blocks as that evidence"
     ),
+    "process.simple_amine_absorber": (
+        "every number the kernel forms - the outlet records, loadings, circulation rate, "
+        "packing height and sections, demister K, margin and booleans - is on the model's own "
+        "record, and the PR flash is the same Stream::from_pt route the outlet records carry. "
+        "The capture's default, clamp, screen, run and refusal blocks are the case evidence"
+    ),
+    "process.simple_amine_regenerator": (
+        "the loadings, outlet records, duty split and specific duty are the model's outputs, "
+        "and the only hidden step is the composed eos CO2 heat correlation, itself carried by "
+        "its own registered id. The capture's PR and SRK blocks are the case evidence"
+    ),
 }
 
 

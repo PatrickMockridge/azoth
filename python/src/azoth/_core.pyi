@@ -8653,6 +8653,54 @@ class SilVerificationResult:
     warnings: list[Warning]
 
 @final
+class SimpleAmineAbsorberResult:
+    sweet_gas_n: Qty | None
+    sweet_gas_z: list[float] | None
+    sweet_gas_p: Qty | None
+    sweet_gas_t: Qty | None
+    sweet_gas_h: Qty | None
+    rich_amine_n: Qty | None
+    rich_amine_z: list[float] | None
+    rich_amine_p: Qty | None
+    rich_amine_t: Qty | None
+    rich_amine_h: Qty | None
+    rich_amine_loading: float
+    required_circulation_rate: Qty
+    required_packing_height: Qty
+    number_of_packing_sections: int
+    calculated_demister_k_factor: Qty
+    demister_within_limit: bool
+    amine_temperature_adequate: bool
+    effective_gas_capacity: Qty | None
+    check_foaming_margin: bool
+    check_packing_height: bool | None
+    check_approach_to_equilibrium: bool
+    check_demister_kfactor: bool | None
+    check_amine_temperature: bool
+    warnings: list[Warning]
+
+@final
+class SimpleAmineRegeneratorResult:
+    rich_loading: float
+    lean_loading: float
+    lean_amine_n: Qty
+    lean_amine_z: list[float]
+    lean_amine_p: Qty
+    lean_amine_t: Qty
+    lean_amine_h: Qty
+    acid_gas_n: Qty | None
+    acid_gas_z: list[float] | None
+    acid_gas_p: Qty | None
+    acid_gas_t: Qty | None
+    acid_gas_h: Qty | None
+    desorption_duty: Qty
+    sensible_duty: Qty
+    stripping_duty: Qty
+    reboiler_duty: Qty
+    specific_reboiler_duty: Qty
+    warnings: list[Warning]
+
+@final
 class SplitterResult:
     products_n: list[Qty]
     products_z: list[list[float]]
@@ -14364,6 +14412,52 @@ def sil_verification(
     architecture: str,
     test_interval_hours: float,
 ) -> SilVerificationResult: ...
+def simple_amine_absorber(
+    sour_gas_components: list[str],
+    lean_amine_components: list[str],
+    sour_gas_n: float | None = None,
+    sour_gas_z: list[float] | None = None,
+    sour_gas_p: float | None = None,
+    sour_gas_t: float | None = None,
+    lean_amine_n: float | None = None,
+    lean_amine_z: list[float] | None = None,
+    lean_amine_p: float | None = None,
+    lean_amine_t: float | None = None,
+    amine_concentration_wt_pct: float | None = None,
+    co2_removal_efficiency: float | None = None,
+    h2s_removal_efficiency: float | None = None,
+    foaming_design_margin: float | None = None,
+    max_packing_height_per_section: float | None = None,
+    lean_amine_loading: float | None = None,
+    approach_to_equilibrium: float | None = None,
+    amine_temperature_margin: float | None = None,
+    equilibrium_loading: float | None = None,
+    acid_gas_mol_flow: float | None = None,
+    amine_solution_density: float | None = None,
+    amine_molar_mass: float | None = None,
+    htu: float | None = None,
+    ntu: float | None = None,
+    gas_velocity: float | None = None,
+    gas_density: float | None = None,
+    liquid_density: float | None = None,
+    gas_feed_temperature: float | None = None,
+    amine_inlet_temperature: float | None = None,
+    design_gas_flow: float | None = None,
+) -> SimpleAmineAbsorberResult: ...
+def simple_amine_regenerator(
+    rich_amine_components: list[str],
+    rich_amine_n: float,
+    rich_amine_z: list[float],
+    rich_amine_p: float,
+    rich_amine_t: float,
+    amine_type: str | None = None,
+    amine_concentration_wt_pct: float | None = None,
+    lean_loading_target: float | None = None,
+    regeneration_efficiency: float | None = None,
+    reboiler_temperature: float | None = None,
+    condenser_temperature: float | None = None,
+    stripping_steam_mol_ratio: float | None = None,
+) -> SimpleAmineRegeneratorResult: ...
 def splitter(
     components: list[str],
     feed_n: float,

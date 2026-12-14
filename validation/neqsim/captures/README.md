@@ -4230,3 +4230,19 @@ cd validation/neqsim
 ../../tools/gated.sh java -cp .:neqsim-588eeac.jar CpaWaterBoundaryProbe \
   > captures/cpa_water_boundary_probe.tsv
 ```
+
+**`AmineTreatingProbe` is the simple amine absorber and regenerator pair.** It drives
+`SimpleAmineAbsorber` and `SimpleAmineRegenerator` at the pin: their defaults, setter clamps
+(including the NaN-propagating Java arithmetic), every screening calculation and its
+guard/stale rows, the design-check map and its conditional keys, and the stream runs. SRK rows
+reproduce the classes' own test states; PR rows use the port's cubic (PR, mixing rule 2) with
+SI mol/s flows and are the port's oracle. It also records the zero-removal edge, missing
+components in the lean amine, an amine-free and an acid-free regenerator, every amine heat
+family, and the inherited getters that refuse.
+
+```bash
+cd validation/neqsim
+../../tools/gated.sh /tmp/jdk21/bin/javac -proc:none -cp neqsim-588eeac.jar AmineTreatingProbe.java
+../../tools/gated.sh /tmp/jdk21/bin/java -cp .:neqsim-588eeac.jar AmineTreatingProbe \
+  > captures/amine_treating_probe.tsv
+```

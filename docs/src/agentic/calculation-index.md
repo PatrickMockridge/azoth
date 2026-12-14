@@ -538,6 +538,8 @@ Every registered calculation and model, grouped by namespace, with what it is fo
 | [`process.settle_out_pressure`](../process/settle_out_pressure.md) | Settle-out pressure of connected gas volumes | `partially_verified` | `azoth-vacuum-collapse-screening` |
 | [`process.shortcut_distillation_column`](../process/shortcut_distillation_column.md) | Shortcut distillation column | `partially_verified` | — |
 | [`process.sil_verification`](../process/sil_verification.md) | SIL verification | `partially_verified` | — |
+| [`process.simple_amine_absorber`](../process/simple_amine_absorber.md) | The acid-gas removal run and design screening of NeqSim's SimpleAmineAbsorber: CO2/H2S removal into a lean amine, the rich-amine pickup, and the loading, circulation, packing, demister, temperature-margin and foaming checks. | `partially_verified` | — |
+| [`process.simple_amine_regenerator`](../process/simple_amine_regenerator.md) | The lean-amine outlet, acid-gas overhead and reboiler-duty split of NeqSim's SimpleAmineRegenerator: CO2/H2S stripping from a rich amine and desorption, sensible and stripping-steam duties. | `partially_verified` | — |
 | [`process.splitter`](../process/splitter.md) | Splitter | `partially_verified` | — |
 | [`process.stirred_tank_reactor`](../process/stirred_tank_reactor.md) | Stirred-tank reactor | `partially_verified` | — |
 | [`process.stripping_column`](../process/stripping_column.md) | Stripping column | `partially_verified` | — |

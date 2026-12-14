@@ -514,6 +514,8 @@
 //!   - specs/models/process/settle_out_pressure.toml
 //!   - specs/models/process/shortcut_distillation_column.toml
 //!   - specs/models/process/sil_verification.toml
+//!   - specs/models/process/simple_amine_absorber.toml
+//!   - specs/models/process/simple_amine_regenerator.toml
 //!   - specs/models/process/splitter.toml
 //!   - specs/models/process/stirred_tank_reactor.toml
 //!   - specs/models/process/stripping_column.toml
@@ -8430,6 +8432,172 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
     (
         "process.sil_verification",
         "test_interval_hours",
+        "dimensionless",
+    ),
+    ("process.simple_amine_absorber", "sour_gas_n", "molar_flow"),
+    (
+        "process.simple_amine_absorber",
+        "sour_gas_z",
+        "dimensionless",
+    ),
+    ("process.simple_amine_absorber", "sour_gas_p", "pressure"),
+    (
+        "process.simple_amine_absorber",
+        "sour_gas_t",
+        "thermodynamic_temperature",
+    ),
+    (
+        "process.simple_amine_absorber",
+        "lean_amine_n",
+        "molar_flow",
+    ),
+    (
+        "process.simple_amine_absorber",
+        "lean_amine_z",
+        "dimensionless",
+    ),
+    ("process.simple_amine_absorber", "lean_amine_p", "pressure"),
+    (
+        "process.simple_amine_absorber",
+        "lean_amine_t",
+        "thermodynamic_temperature",
+    ),
+    (
+        "process.simple_amine_absorber",
+        "amine_concentration_wt_pct",
+        "dimensionless",
+    ),
+    (
+        "process.simple_amine_absorber",
+        "co2_removal_efficiency",
+        "dimensionless",
+    ),
+    (
+        "process.simple_amine_absorber",
+        "h2s_removal_efficiency",
+        "dimensionless",
+    ),
+    (
+        "process.simple_amine_absorber",
+        "foaming_design_margin",
+        "dimensionless",
+    ),
+    (
+        "process.simple_amine_absorber",
+        "max_packing_height_per_section",
+        "length",
+    ),
+    (
+        "process.simple_amine_absorber",
+        "lean_amine_loading",
+        "dimensionless",
+    ),
+    (
+        "process.simple_amine_absorber",
+        "approach_to_equilibrium",
+        "dimensionless",
+    ),
+    (
+        "process.simple_amine_absorber",
+        "amine_temperature_margin",
+        "thermodynamic_temperature",
+    ),
+    (
+        "process.simple_amine_absorber",
+        "equilibrium_loading",
+        "dimensionless",
+    ),
+    (
+        "process.simple_amine_absorber",
+        "acid_gas_mol_flow",
+        "molar_flow",
+    ),
+    (
+        "process.simple_amine_absorber",
+        "amine_solution_density",
+        "mass_density",
+    ),
+    (
+        "process.simple_amine_absorber",
+        "amine_molar_mass",
+        "molar_mass",
+    ),
+    ("process.simple_amine_absorber", "htu", "length"),
+    ("process.simple_amine_absorber", "ntu", "dimensionless"),
+    ("process.simple_amine_absorber", "gas_velocity", "velocity"),
+    (
+        "process.simple_amine_absorber",
+        "gas_density",
+        "mass_density",
+    ),
+    (
+        "process.simple_amine_absorber",
+        "liquid_density",
+        "mass_density",
+    ),
+    (
+        "process.simple_amine_absorber",
+        "gas_feed_temperature",
+        "thermodynamic_temperature",
+    ),
+    (
+        "process.simple_amine_absorber",
+        "amine_inlet_temperature",
+        "thermodynamic_temperature",
+    ),
+    (
+        "process.simple_amine_absorber",
+        "design_gas_flow",
+        "volume_rate",
+    ),
+    (
+        "process.simple_amine_regenerator",
+        "rich_amine_n",
+        "molar_flow",
+    ),
+    (
+        "process.simple_amine_regenerator",
+        "rich_amine_z",
+        "dimensionless",
+    ),
+    (
+        "process.simple_amine_regenerator",
+        "rich_amine_p",
+        "pressure",
+    ),
+    (
+        "process.simple_amine_regenerator",
+        "rich_amine_t",
+        "thermodynamic_temperature",
+    ),
+    (
+        "process.simple_amine_regenerator",
+        "amine_concentration_wt_pct",
+        "dimensionless",
+    ),
+    (
+        "process.simple_amine_regenerator",
+        "lean_loading_target",
+        "dimensionless",
+    ),
+    (
+        "process.simple_amine_regenerator",
+        "regeneration_efficiency",
+        "dimensionless",
+    ),
+    (
+        "process.simple_amine_regenerator",
+        "reboiler_temperature",
+        "thermodynamic_temperature",
+    ),
+    (
+        "process.simple_amine_regenerator",
+        "condenser_temperature",
+        "thermodynamic_temperature",
+    ),
+    (
+        "process.simple_amine_regenerator",
+        "stripping_steam_mol_ratio",
         "dimensionless",
     ),
     ("process.splitter", "feed_n", "molar_flow"),

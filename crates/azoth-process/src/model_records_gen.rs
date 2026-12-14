@@ -127,6 +127,8 @@ use crate::models::separator_performance::SeparatorPerformanceResult;
 use crate::models::settle_out_pressure::SettleOutPressureResult;
 use crate::models::shortcut_distillation_column::ShortcutDistillationColumnResult;
 use crate::models::sil_verification::SilVerificationResult;
+use crate::models::simple_amine_absorber::SimpleAmineAbsorberResult;
+use crate::models::simple_amine_regenerator::SimpleAmineRegeneratorResult;
 use crate::models::splitter::SplitterResult;
 use crate::models::stirred_tank_reactor::StirredTankReactorResult;
 use crate::models::stripping_column::StrippingColumnResult;
@@ -2913,6 +2915,68 @@ impl CalcResult for SilVerificationResult {
         "warning_count",
         "verification_passed",
         "issues",
+        "warnings",
+    ];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+impl CalcResult for SimpleAmineAbsorberResult {
+    const CALC_ID: &'static str = "process.simple_amine_absorber";
+    const FIELDS: &'static [&'static str] = &[
+        "sweet_gas_n",
+        "sweet_gas_z",
+        "sweet_gas_p",
+        "sweet_gas_t",
+        "sweet_gas_h",
+        "rich_amine_n",
+        "rich_amine_z",
+        "rich_amine_p",
+        "rich_amine_t",
+        "rich_amine_h",
+        "rich_amine_loading",
+        "required_circulation_rate",
+        "required_packing_height",
+        "number_of_packing_sections",
+        "calculated_demister_k_factor",
+        "demister_within_limit",
+        "amine_temperature_adequate",
+        "effective_gas_capacity",
+        "check_foaming_margin",
+        "check_packing_height",
+        "check_approach_to_equilibrium",
+        "check_demister_kfactor",
+        "check_amine_temperature",
+        "warnings",
+    ];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+impl CalcResult for SimpleAmineRegeneratorResult {
+    const CALC_ID: &'static str = "process.simple_amine_regenerator";
+    const FIELDS: &'static [&'static str] = &[
+        "rich_loading",
+        "lean_loading",
+        "lean_amine_n",
+        "lean_amine_z",
+        "lean_amine_p",
+        "lean_amine_t",
+        "lean_amine_h",
+        "acid_gas_n",
+        "acid_gas_z",
+        "acid_gas_p",
+        "acid_gas_t",
+        "acid_gas_h",
+        "desorption_duty",
+        "sensible_duty",
+        "stripping_duty",
+        "reboiler_duty",
+        "specific_reboiler_duty",
         "warnings",
     ];
 

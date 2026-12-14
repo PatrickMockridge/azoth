@@ -6738,6 +6738,32 @@ lead = "azoth-lead-process"
 skills = []
 
 [[id]]
+id = "process.simple_amine_absorber"
+name = "Simple amine absorber"
+kind = "model"
+namespace = "process"
+summary = "The acid-gas removal run and design screening of NeqSim's SimpleAmineAbsorber: CO2/H2S removal into a lean amine, the rich-amine pickup, and the loading, circulation, packing, demister, temperature-margin and foaming checks."
+summary_source = "spec"
+verification = "partially_verified"
+source_standard = "NeqSim process/equipment/absorber/SimpleAmineAbsorber.java"
+group = "process"
+lead = "azoth-lead-process"
+skills = []
+
+[[id]]
+id = "process.simple_amine_regenerator"
+name = "Simple amine regenerator"
+kind = "model"
+namespace = "process"
+summary = "The lean-amine outlet, acid-gas overhead and reboiler-duty split of NeqSim's SimpleAmineRegenerator: CO2/H2S stripping from a rich amine and desorption, sensible and stripping-steam duties."
+summary_source = "spec"
+verification = "partially_verified"
+source_standard = "NeqSim process/equipment/absorber/SimpleAmineRegenerator.java"
+group = "process"
+lead = "azoth-lead-process"
+skills = []
+
+[[id]]
 id = "process.splitter"
 name = "Splitter"
 kind = "model"

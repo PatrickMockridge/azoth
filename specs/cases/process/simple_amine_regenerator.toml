@@ -1,0 +1,233 @@
+model = "process.simple_amine_regenerator"
+[[cases]]
+id = "standalone_pr"
+tolerance = 0.0002
+source = "`validation/neqsim/captures/amine_treating_probe.tsv` `regenerator_standalone_pr`: 100 mol/s CO2/water/MDEA (0.04/0.78/0.18) at 333.15 K and 2 bara, MDEA, lean target 0.02, reboiler 393.15 K, condenser 323.15 K, efficiency 0.95."
+[cases.inputs]
+rich_amine_components = ["co2", "water", "mdea"]
+rich_amine_n = 100.0
+rich_amine_z = [0.04, 0.78, 0.18]
+rich_amine_p = 200000.0
+rich_amine_t = 333.15
+amine_type = "MDEA"
+amine_concentration_wt_pct = 50.0
+lean_loading_target = 0.02
+regeneration_efficiency = 0.95
+reboiler_temperature = 393.15
+condenser_temperature = 323.15
+stripping_steam_mol_ratio = 1.5
+[cases.expected]
+rich_loading = 0.2222222222222222
+lean_loading = 0.030111111111111127
+lean_amine_n = 96.542
+lean_amine_z = [0.005614136852354418, 0.8079385138074621, 0.18644734934018353]
+lean_amine_p = 200000.0
+lean_amine_t = 393.15
+lean_amine_h = -16559.002419661676
+acid_gas_n = 3.8038
+acid_gas_z = [0.9090909090909091, 0.09090909090909091, 0.0]
+acid_gas_p = 200000.0
+acid_gas_t = 323.15
+acid_gas_h = 108.7433405381569
+desorption_duty = 161680.71111111113
+sensible_duty = 849561.6527999999
+stripping_duty = 211110.9
+reboiler_duty = 1222353.263911111
+specific_reboiler_duty = 8031938.584276689
+[[cases]]
+id = "co2_h2s_pr"
+tolerance = 0.0002
+source = "`validation/neqsim/captures/amine_treating_probe.tsv` `regenerator_co2_h2s_pr`: 100 mol/s CO2/H2S/water/MDEA (0.03/0.005/0.78/0.185) at 340 K and 2 bara with the class defaults; H2S strips without a lean target and does not enter loadings or duty."
+[cases.inputs]
+rich_amine_components = ["co2", "h2s", "water", "mdea"]
+rich_amine_n = 100.0
+rich_amine_z = [0.03, 0.005, 0.78, 0.185]
+rich_amine_p = 200000.0
+rich_amine_t = 340.0
+[cases.expected]
+rich_loading = 0.16216216216216217
+lean_loading = 0.01760810810810812
+lean_amine_n = 96.85075
+lean_amine_z = [0.0033634225857827656, 0.0002581291316794142, 0.8053628908397714, 0.1910155574427663]
+lean_amine_p = 200000.0
+lean_amine_t = 393.15
+lean_amine_h = -17101.586134271023
+acid_gas_n = 3.4166749999999997
+acid_gas_z = [0.7827054080355902, 0.13902405116085084, 0.07827054080355901, 0.0]
+acid_gas_p = 200000.0
+acid_gas_t = 323.15
+acid_gas_h = 687.3720980602365
+desorption_duty = 128248.35675675675
+sensible_duty = 759156.5956239996
+stripping_duty = 163262.9625
+reboiler_duty = 1050667.9148807563
+specific_reboiler_duty = 8927134.888932236
+[[cases]]
+id = "no_acid_pr"
+tolerance = 0.0002
+source = "`validation/neqsim/captures/amine_treating_probe.tsv` `regenerator_no_acid_pr`: 50 mol/s MDEA/water (0.50/0.50) at 10 bara with no CO2 or H2S; loadings and duties are zero and the zero-mole acid overhead is absent in the port."
+[cases.inputs]
+rich_amine_components = ["mdea", "water"]
+rich_amine_n = 50.0
+rich_amine_z = [0.50, 0.50]
+rich_amine_p = 1000000.0
+rich_amine_t = 333.15
+[cases.expected]
+rich_loading = 0.0
+lean_loading = 0.0
+lean_amine_n = 50.0
+lean_amine_z = [0.5, 0.5]
+lean_amine_p = 1000000.0
+lean_amine_t = 393.15
+lean_amine_h = -55581.952742968446
+desorption_duty = 0.0
+sensible_duty = 0.0
+stripping_duty = 0.0
+reboiler_duty = 0.0
+specific_reboiler_duty = 0.0
+[[cases]]
+id = "target_five_percent_pr"
+tolerance = 0.0002
+source = "`validation/neqsim/captures/amine_treating_probe.tsv` `regenerator_target_above_rich_pr`: rich CO2/water/MDEA 0.01/0.80/0.19 at 100 mol/s with `lean_loading_target = 0.05`; the rich loading is 0.05263, so a small 0.0475 mol/s strip remains."
+[cases.inputs]
+rich_amine_components = ["co2", "water", "mdea"]
+rich_amine_n = 100.0
+rich_amine_z = [0.01, 0.8, 0.19]
+rich_amine_p = 200000.0
+rich_amine_t = 333.15
+lean_loading_target = 0.05
+[cases.expected]
+rich_loading = 0.05263157894736842
+lean_loading = 0.05013157894736843
+lean_amine_n = 99.9525
+lean_amine_z = [0.009529526525099424, 0.8003801805857782, 0.19009029288912233]
+lean_amine_p = 200000.0
+lean_amine_t = 393.15
+lean_amine_h = -16890.75981797093
+acid_gas_n = 0.05224999999999992
+acid_gas_z = [0.9090909090909092, 0.09090909090909093, 0.0]
+acid_gas_p = 200000.0
+acid_gas_t = 323.15
+acid_gas_h = 108.74334053818644
+desorption_duty = 2381.9999999999964
+sensible_duty = 854842.8624000001
+stripping_duty = 2899.8749999999964
+reboiler_duty = 860124.7374
+specific_reboiler_duty = 411449425.32199675
+[[cases]]
+id = "zero_stripping_ratio_pr"
+tolerance = 0.0002
+source = "`validation/neqsim/captures/amine_treating_probe.tsv` `regenerator_zero_strip_ratio_pr`: the standalone PR state with `stripping_steam_mol_ratio = 0`; only the stripping-steam duty disappears."
+[cases.inputs]
+rich_amine_components = ["co2", "water", "mdea"]
+rich_amine_n = 100.0
+rich_amine_z = [0.04, 0.78, 0.18]
+rich_amine_p = 200000.0
+rich_amine_t = 333.15
+stripping_steam_mol_ratio = 0.0
+[cases.expected]
+rich_loading = 0.2222222222222222
+lean_loading = 0.020611111111111136
+desorption_duty = 169675.9111111111
+sensible_duty = 849561.6527999999
+stripping_duty = 0.0
+reboiler_duty = 1019237.563911111
+specific_reboiler_duty = 6381710.286109548
+[[cases]]
+id = "reboiler_below_inlet_pr"
+tolerance = 0.0002
+source = "`validation/neqsim/captures/amine_treating_probe.tsv` `regenerator_reboiler_below_inlet_pr`: rich inlet at 400 K with the default 393.15 K reboiler; `deltaT <= 0` zeroes the sensible duty."
+[cases.inputs]
+rich_amine_components = ["co2", "water", "mdea"]
+rich_amine_n = 100.0
+rich_amine_z = [0.04, 0.78, 0.18]
+rich_amine_p = 200000.0
+rich_amine_t = 400.0
+reboiler_temperature = 393.15
+[cases.expected]
+rich_loading = 0.2222222222222222
+lean_loading = 0.020611111111111136
+desorption_duty = 169675.9111111111
+sensible_duty = 0.0
+stripping_duty = 221550.44999999998
+reboiler_duty = 391226.36111111107
+specific_reboiler_duty = 2449569.542275746
+[[cases]]
+id = "mea_family_pr"
+tolerance = 0.0002
+source = "`validation/neqsim/captures/amine_treating_probe.tsv` `regenerator_mea_pr`: the standalone PR state with `amine_type = \"MEA\"`; only the desorption heat family changes."
+[cases.inputs]
+rich_amine_components = ["co2", "water", "mdea"]
+rich_amine_n = 100.0
+rich_amine_z = [0.04, 0.78, 0.18]
+rich_amine_p = 200000.0
+rich_amine_t = 333.15
+amine_type = "MEA"
+[cases.expected]
+desorption_duty = 288610.33777777775
+sensible_duty = 849561.6527999999
+stripping_duty = 221550.44999999998
+reboiler_duty = 1359722.4405777776
+specific_reboiler_duty = 8513574.256419327
+[[cases]]
+id = "dea_family_pr"
+tolerance = 0.0002
+source = "`validation/neqsim/captures/amine_treating_probe.tsv` `regenerator_dea_pr`: the standalone PR state with `amine_type = \"DEA\"`."
+[cases.inputs]
+rich_amine_components = ["co2", "water", "mdea"]
+rich_amine_n = 100.0
+rich_amine_z = [0.04, 0.78, 0.18]
+rich_amine_p = 200000.0
+rich_amine_t = 333.15
+amine_type = "DEA"
+[cases.expected]
+desorption_duty = 244413.15
+sensible_duty = 849561.6527999999
+stripping_duty = 221550.44999999998
+reboiler_duty = 1315525.2528
+specific_reboiler_duty = 8236844.22031642
+[[cases]]
+id = "amdea_family_pr"
+tolerance = 0.0002
+source = "`validation/neqsim/captures/amine_treating_probe.tsv` `regenerator_amdea_pr`: the standalone PR state with `amine_type = \"AMDEA\"`, the blend's heat family."
+[cases.inputs]
+rich_amine_components = ["co2", "water", "mdea"]
+rich_amine_n = 100.0
+rich_amine_z = [0.04, 0.78, 0.18]
+rich_amine_p = 200000.0
+rich_amine_t = 333.15
+amine_type = "AMDEA"
+[cases.expected]
+desorption_duty = 175177.87833333336
+sensible_duty = 849561.6527999999
+stripping_duty = 221550.44999999998
+reboiler_duty = 1246289.9811333332
+specific_reboiler_duty = 7803344.258186601
+[[cases]]
+id = "missing_water_pr"
+tolerance = 0.0002
+source = "`validation/neqsim/captures/amine_treating_probe.tsv` `regenerator_missing_water_pr`: rich CO2/MDEA 0.04/0.96 without water; the acid overhead carries no water vapour and the sensible duty is larger on the denser stream."
+[cases.inputs]
+rich_amine_components = ["co2", "mdea"]
+rich_amine_n = 100.0
+rich_amine_z = [0.04, 0.96]
+rich_amine_p = 200000.0
+rich_amine_t = 333.15
+[cases.expected]
+rich_loading = 0.041666666666666664
+lean_loading = 0.011583333333333334
+lean_amine_n = 97.112
+lean_amine_z = [0.011450696103468163, 0.9885493038965318]
+lean_amine_p = 200000.0
+lean_amine_t = 393.15
+lean_amine_h = -80718.45207345542
+acid_gas_n = 2.888
+acid_gas_z = [1.0, 0.0]
+acid_gas_p = 200000.0
+acid_gas_t = 323.15
+acid_gas_h = 1783.7551451780903
+desorption_duty = 145458.93333333335
+sensible_duty = 2648381.2416
+stripping_duty = 176312.4
+reboiler_duty = 2970152.574933333
+specific_reboiler_duty = 23368465.859035224

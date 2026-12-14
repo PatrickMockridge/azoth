@@ -551,6 +551,16 @@ SELF_ASSERTED_EXPECTATIONS: frozenset[str] = frozenset(
         # test asserts it from the loading the case states, and `test_cross_impl` compares
         # it on both results.
         "has_h2s",
+        # The simple amine absorber's boolean screening outputs and design-check flags, which
+        # have no slot in `TestCase`. Its model tests assert them against the capture and
+        # `test_cross_impl` compares them on both results.
+        "demister_within_limit",
+        "amine_temperature_adequate",
+        "check_foaming_margin",
+        "check_packing_height",
+        "check_approach_to_equilibrium",
+        "check_demister_kfactor",
+        "check_amine_temperature",
     }
 )
 

@@ -39640,6 +39640,349 @@ impl From<&azoth_process::models::sil_verification::SilVerificationResult>
         }
     }
 }
+/// Result of `process.simple_amine_absorber`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "SimpleAmineAbsorberResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PySimpleAmineAbsorberResult {
+    /// the sweet gas outlet's molar flow after CO2/H2S removal; absent when no sour gas is stated or the remaining total is zero.
+    #[pyo3(get)]
+    pub sweet_gas_n: Option<PyQty>,
+    /// the sweet gas outlet's mole fractions over the sour-gas component list.
+    #[pyo3(get)]
+    pub sweet_gas_z: Option<Vec<f64>>,
+    /// the sweet gas outlet's pressure, the sour gas pressure.
+    #[pyo3(get)]
+    pub sweet_gas_p: Option<PyQty>,
+    /// the sweet gas outlet's temperature, the sour gas temperature.
+    #[pyo3(get)]
+    pub sweet_gas_t: Option<PyQty>,
+    /// the sweet gas outlet's molar enthalpy from the PR TP flash.
+    #[pyo3(get)]
+    pub sweet_gas_h: Option<PyQty>,
+    /// the rich amine outlet's molar flow after acid-gas pickup; absent when no lean amine stream is stated (or the sour gas is absent and no lean clone exists).
+    #[pyo3(get)]
+    pub rich_amine_n: Option<PyQty>,
+    /// the rich amine outlet's mole fractions over the lean-amine component list.
+    #[pyo3(get)]
+    pub rich_amine_z: Option<Vec<f64>>,
+    /// the rich amine outlet's pressure, the lean amine pressure.
+    #[pyo3(get)]
+    pub rich_amine_p: Option<PyQty>,
+    /// the rich amine outlet's temperature, the lean amine temperature.
+    #[pyo3(get)]
+    pub rich_amine_t: Option<PyQty>,
+    /// the rich amine outlet's molar enthalpy from the PR TP flash.
+    #[pyo3(get)]
+    pub rich_amine_h: Option<PyQty>,
+    /// `calcRichAmineLoading`'s stored result, `lean + (equilibrium_loading - lean)*approach`; 0 when no equilibrium loading is stated.
+    #[pyo3(get)]
+    pub rich_amine_loading: f64,
+    /// `calcRequiredCirculationRate`'s stored result; 0 when the circulation triple is absent or its guard fires (nonpositive net loading, density or molar mass).
+    #[pyo3(get)]
+    pub required_circulation_rate: PyQty,
+    /// `calcPackingHeight`'s `htu*ntu`; 0 when the packaging pair is absent.
+    #[pyo3(get)]
+    pub required_packing_height: PyQty,
+    /// `ceil(required_packing_height/max_packing_height_per_section)` clamped at 1; default 1.
+    #[pyo3(get)]
+    pub number_of_packing_sections: usize,
+    /// `calcDemisterKFactor`'s `v*sqrt(rho_g/(rho_l-rho_g))`; 0 when the triple is absent or the liquid is no denser than the gas.
+    #[pyo3(get)]
+    pub calculated_demister_k_factor: PyQty,
+    /// `isDemisterWithinLimit`: `calculated_demister_k_factor <= 0.08`.
+    #[pyo3(get)]
+    pub demister_within_limit: bool,
+    /// `checkAmineTemperatureMargin`'s stored result, `(amine_inlet - gas_feed) >= margin`; false without the temperature pair.
+    #[pyo3(get)]
+    pub amine_temperature_adequate: bool,
+    /// `getEffectiveGasCapacityWithFoamingMargin`: `design_gas_flow*(1 + foaming_design_margin)`; absent without `design_gas_flow`.
+    #[pyo3(get)]
+    pub effective_gas_capacity: Option<PyQty>,
+    /// `validateDesign`'s `foaming_margin` check: `foaming_design_margin >= 0.10`.
+    #[pyo3(get)]
+    pub check_foaming_margin: bool,
+    /// `validateDesign`'s `packing_height` check: `height/sections <= max_packing_height_per_section`; absent when required height is not positive.
+    #[pyo3(get)]
+    pub check_packing_height: Option<bool>,
+    /// `validateDesign`'s `approach_to_equilibrium` check: `approach_to_equilibrium <= 0.80`.
+    #[pyo3(get)]
+    pub check_approach_to_equilibrium: bool,
+    /// `validateDesign`'s `demister_kfactor` check: `isDemisterWithinLimit`; absent when the calculated K-factor is not positive.
+    #[pyo3(get)]
+    pub check_demister_kfactor: Option<bool>,
+    /// `validateDesign`'s `amine_temperature` check: `amine_temperature_adequate`.
+    #[pyo3(get)]
+    pub check_amine_temperature: bool,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PySimpleAmineAbsorberResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "SimpleAmineAbsorberResult(sweet_gas_n={:?}, sweet_gas_z={:?}, sweet_gas_p={:?}, sweet_gas_t={:?}, sweet_gas_h={:?}, rich_amine_n={:?}, rich_amine_z={:?}, rich_amine_p={:?}, rich_amine_t={:?}, rich_amine_h={:?}, rich_amine_loading={:?}, required_circulation_rate={:?}, required_packing_height={:?}, number_of_packing_sections={:?}, calculated_demister_k_factor={:?}, demister_within_limit={:?}, amine_temperature_adequate={:?}, effective_gas_capacity={:?}, check_foaming_margin={:?}, check_packing_height={:?}, check_approach_to_equilibrium={:?}, check_demister_kfactor={:?}, check_amine_temperature={:?}, {} warning(s))",
+            self.sweet_gas_n,
+            self.sweet_gas_z,
+            self.sweet_gas_p,
+            self.sweet_gas_t,
+            self.sweet_gas_h,
+            self.rich_amine_n,
+            self.rich_amine_z,
+            self.rich_amine_p,
+            self.rich_amine_t,
+            self.rich_amine_h,
+            self.rich_amine_loading,
+            self.required_circulation_rate,
+            self.required_packing_height,
+            self.number_of_packing_sections,
+            self.calculated_demister_k_factor,
+            self.demister_within_limit,
+            self.amine_temperature_adequate,
+            self.effective_gas_capacity,
+            self.check_foaming_margin,
+            self.check_packing_height,
+            self.check_approach_to_equilibrium,
+            self.check_demister_kfactor,
+            self.check_amine_temperature,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_process::models::simple_amine_absorber::SimpleAmineAbsorberResult>
+    for PySimpleAmineAbsorberResult
+{
+    fn from(r: &azoth_process::models::simple_amine_absorber::SimpleAmineAbsorberResult) -> Self {
+        Self {
+            sweet_gas_n: r.sweet_gas_n.map(|v| PyQty {
+                magnitude_si: v,
+                unit: "mol/s".to_string(),
+            }),
+            sweet_gas_z: r.sweet_gas_z.as_ref().map(|values| values.to_vec()),
+            sweet_gas_p: r.sweet_gas_p.map(|v| PyQty {
+                magnitude_si: v.value,
+                unit: "Pa".to_string(),
+            }),
+            sweet_gas_t: r.sweet_gas_t.map(|v| PyQty {
+                magnitude_si: v.value,
+                unit: "K".to_string(),
+            }),
+            sweet_gas_h: r.sweet_gas_h.map(|v| PyQty {
+                magnitude_si: v.value,
+                unit: "J/mol".to_string(),
+            }),
+            rich_amine_n: r.rich_amine_n.map(|v| PyQty {
+                magnitude_si: v,
+                unit: "mol/s".to_string(),
+            }),
+            rich_amine_z: r.rich_amine_z.as_ref().map(|values| values.to_vec()),
+            rich_amine_p: r.rich_amine_p.map(|v| PyQty {
+                magnitude_si: v.value,
+                unit: "Pa".to_string(),
+            }),
+            rich_amine_t: r.rich_amine_t.map(|v| PyQty {
+                magnitude_si: v.value,
+                unit: "K".to_string(),
+            }),
+            rich_amine_h: r.rich_amine_h.map(|v| PyQty {
+                magnitude_si: v.value,
+                unit: "J/mol".to_string(),
+            }),
+            rich_amine_loading: r.rich_amine_loading,
+            required_circulation_rate: PyQty {
+                magnitude_si: r.required_circulation_rate.value,
+                unit: "m**3/h".to_string(),
+            },
+            required_packing_height: PyQty {
+                magnitude_si: r.required_packing_height.value,
+                unit: "m".to_string(),
+            },
+            number_of_packing_sections: r.number_of_packing_sections,
+            calculated_demister_k_factor: PyQty {
+                magnitude_si: r.calculated_demister_k_factor.value,
+                unit: "m/s".to_string(),
+            },
+            demister_within_limit: r.demister_within_limit,
+            amine_temperature_adequate: r.amine_temperature_adequate,
+            effective_gas_capacity: r.effective_gas_capacity.map(|v| PyQty {
+                magnitude_si: v.value,
+                unit: "m**3/s".to_string(),
+            }),
+            check_foaming_margin: r.check_foaming_margin,
+            check_packing_height: r.check_packing_height,
+            check_approach_to_equilibrium: r.check_approach_to_equilibrium,
+            check_demister_kfactor: r.check_demister_kfactor,
+            check_amine_temperature: r.check_amine_temperature,
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `process.simple_amine_regenerator`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "SimpleAmineRegeneratorResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PySimpleAmineRegeneratorResult {
+    /// CO2 moles over amine moles in the rich stream (`getRichLoading`); 0 when no amine is present.
+    #[pyo3(get)]
+    pub rich_loading: f64,
+    /// CO2 moles left over amine moles after stripping (`getLeanLoading`); the target only when efficiency is 1.
+    #[pyo3(get)]
+    pub lean_loading: f64,
+    /// the lean amine outlet's molar flow, the rich flow less stripped CO2 and H2S.
+    #[pyo3(get)]
+    pub lean_amine_n: PyQty,
+    /// the lean amine outlet's mole fractions over the rich component list.
+    #[pyo3(get)]
+    pub lean_amine_z: Vec<f64>,
+    /// the lean amine outlet's pressure, the rich pressure.
+    #[pyo3(get)]
+    pub lean_amine_p: PyQty,
+    /// the lean amine outlet's temperature, the reboiler temperature.
+    #[pyo3(get)]
+    pub lean_amine_t: PyQty,
+    /// the lean amine outlet's molar enthalpy from the PR TP flash at the reboiler temperature.
+    #[pyo3(get)]
+    pub lean_amine_h: PyQty,
+    /// the acid-gas overhead's molar flow, stripped CO2/H2S plus 0.10*co2ToStrip water when water is present; absent when nothing is stripped.
+    #[pyo3(get)]
+    pub acid_gas_n: Option<PyQty>,
+    /// the acid-gas overhead's mole fractions over the rich component list.
+    #[pyo3(get)]
+    pub acid_gas_z: Option<Vec<f64>>,
+    /// the acid-gas overhead's pressure, the rich pressure.
+    #[pyo3(get)]
+    pub acid_gas_p: Option<PyQty>,
+    /// the acid-gas overhead's temperature, the condenser temperature.
+    #[pyo3(get)]
+    pub acid_gas_t: Option<PyQty>,
+    /// the acid-gas overhead's molar enthalpy from the PR TP flash at the condenser temperature.
+    #[pyo3(get)]
+    pub acid_gas_h: Option<PyQty>,
+    /// the heat-of-desorption duty from the CO2 heat at `max(lean_loading_target, rich_loading)` and the reboiler temperature.
+    #[pyo3(get)]
+    pub desorption_duty: PyQty,
+    /// the sensible duty `mass_flow*3800*max(0, reboiler_t - rich_t)`; zero when the reboiler is not hotter.
+    #[pyo3(get)]
+    pub sensible_duty: PyQty,
+    /// the stripping-steam latent duty `stripping_steam_mol_ratio*40700*co2_strip_mol_per_s`.
+    #[pyo3(get)]
+    pub stripping_duty: PyQty,
+    /// the sum of the desorption, sensible and stripping duties; zero when no CO2 is stripped.
+    #[pyo3(get)]
+    pub reboiler_duty: PyQty,
+    /// `reboiler_duty/(co2_strip_mol_per_s*0.04401)`, the class's MJ/kg CO2 converted to J/kg.
+    #[pyo3(get)]
+    pub specific_reboiler_duty: PyQty,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PySimpleAmineRegeneratorResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "SimpleAmineRegeneratorResult(rich_loading={:?}, lean_loading={:?}, lean_amine_n={:?}, lean_amine_z={:?}, lean_amine_p={:?}, lean_amine_t={:?}, lean_amine_h={:?}, acid_gas_n={:?}, acid_gas_z={:?}, acid_gas_p={:?}, acid_gas_t={:?}, acid_gas_h={:?}, desorption_duty={:?}, sensible_duty={:?}, stripping_duty={:?}, reboiler_duty={:?}, specific_reboiler_duty={:?}, {} warning(s))",
+            self.rich_loading,
+            self.lean_loading,
+            self.lean_amine_n,
+            self.lean_amine_z,
+            self.lean_amine_p,
+            self.lean_amine_t,
+            self.lean_amine_h,
+            self.acid_gas_n,
+            self.acid_gas_z,
+            self.acid_gas_p,
+            self.acid_gas_t,
+            self.acid_gas_h,
+            self.desorption_duty,
+            self.sensible_duty,
+            self.stripping_duty,
+            self.reboiler_duty,
+            self.specific_reboiler_duty,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_process::models::simple_amine_regenerator::SimpleAmineRegeneratorResult>
+    for PySimpleAmineRegeneratorResult
+{
+    fn from(
+        r: &azoth_process::models::simple_amine_regenerator::SimpleAmineRegeneratorResult,
+    ) -> Self {
+        Self {
+            rich_loading: r.rich_loading,
+            lean_loading: r.lean_loading,
+            lean_amine_n: PyQty {
+                magnitude_si: r.lean_amine_n,
+                unit: "mol/s".to_string(),
+            },
+            lean_amine_z: r.lean_amine_z.clone(),
+            lean_amine_p: PyQty {
+                magnitude_si: r.lean_amine_p.value,
+                unit: "Pa".to_string(),
+            },
+            lean_amine_t: PyQty {
+                magnitude_si: r.lean_amine_t.value,
+                unit: "K".to_string(),
+            },
+            lean_amine_h: PyQty {
+                magnitude_si: r.lean_amine_h.value,
+                unit: "J/mol".to_string(),
+            },
+            acid_gas_n: r.acid_gas_n.map(|v| PyQty {
+                magnitude_si: v,
+                unit: "mol/s".to_string(),
+            }),
+            acid_gas_z: r.acid_gas_z.as_ref().map(|values| values.to_vec()),
+            acid_gas_p: r.acid_gas_p.map(|v| PyQty {
+                magnitude_si: v.value,
+                unit: "Pa".to_string(),
+            }),
+            acid_gas_t: r.acid_gas_t.map(|v| PyQty {
+                magnitude_si: v.value,
+                unit: "K".to_string(),
+            }),
+            acid_gas_h: r.acid_gas_h.map(|v| PyQty {
+                magnitude_si: v.value,
+                unit: "J/mol".to_string(),
+            }),
+            desorption_duty: PyQty {
+                magnitude_si: r.desorption_duty.value,
+                unit: "W".to_string(),
+            },
+            sensible_duty: PyQty {
+                magnitude_si: r.sensible_duty.value,
+                unit: "W".to_string(),
+            },
+            stripping_duty: PyQty {
+                magnitude_si: r.stripping_duty.value,
+                unit: "W".to_string(),
+            },
+            reboiler_duty: PyQty {
+                magnitude_si: r.reboiler_duty.value,
+                unit: "W".to_string(),
+            },
+            specific_reboiler_duty: PyQty {
+                magnitude_si: r.specific_reboiler_duty.value,
+                unit: "J/kg".to_string(),
+            },
+            warnings: transport(&r.warnings),
+        }
+    }
+}
 /// Result of `process.splitter`, transported.
 #[pyclass(
     frozen,

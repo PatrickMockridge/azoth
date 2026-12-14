@@ -694,6 +694,10 @@ Port on demand, as a caller needs them:
   as `eos.amine_buffered_ph` and `eos.amine_alkaline_reserve`: the in-situ pH temperature
   correction with its neutral-pH margin and verdict, and the fixed 60-step zero-margin
   bisection with the spent fraction, remaining acid capacity and derived amine inventory.
+  The simple treating pair `SimpleAmineAbsorber` and `SimpleAmineRegenerator` are
+  `process.simple_amine_absorber` and `process.simple_amine_regenerator`: the acid-gas
+  removal run and design screening, and the rich-amine stripping, lean and acid-gas
+  outlets and reboiler-duty split.
 - **Adsorption.** Carried by four ids over the vendored `AdsorptionParameters` table:
   `LangmuirAdsorption` as `eos.langmuir_adsorption`, `FreundlichAdsorption` as
   `eos.freundlich_adsorption`, `SipsAdsorption` as `eos.sips_adsorption` and

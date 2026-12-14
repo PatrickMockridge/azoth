@@ -1,0 +1,290 @@
+id = "process.simple_amine_regenerator"
+name = "Simple amine regenerator"
+summary = "The lean-amine outlet, acid-gas overhead and reboiler-duty split of NeqSim's SimpleAmineRegenerator: CO2/H2S stripping from a rich amine and desorption, sensible and stripping-steam duties."
+kind = "direct"
+assumptions = [
+    "**loadings and duty are CO2-only.** Loadings are CO2 per amine; H2S strips as `h2sMoles*regenerationEfficiency` with no lean target and never enters loadings or duty; all duties are zero when `co2ToStrip <= 0`.\n",
+    "**the class strips `max(0, co2Moles - leanLoadingTarget*amineMoles)*regenerationEfficiency`** when amine and CO2 are positive; `amineMoles` sums MDEA, DEA, MEA, AMDEA and Piperazine; azoth has no `amdea` component but `mapHeatType(\"AMDEA\")` works.\n",
+    "**outlet flows follow the clone's total moles**: lean loses stripped CO2/H2S and heats to reboiler T; acid is an empty clone with stripped CO2/H2S plus `0.10*co2ToStrip` water at condenser T (water not removed from lean); a zero-added acid outlet is absent.\n",
+    "**the duty split is class-exact**: desorption uses `max(leanLoadingTarget, richLoading)` at reboiler T, sensible only when reboiler is hotter than inlet, and stripping steam `ratio*40.7 kJ/mol`; `molarFlowMolPerSec/totalSystemMoles` is 1 on a mol/s record, so `co2StripMolPerSec = co2ToStrip`.\n",
+    "**the CO2 heat comes from the ported `AmineHeatOfAbsorption` correlation via the eos model.** Its warning range ends at 373.15 K while the default reboiler is 393.15 K; the class has no warning there, so the composed model discards the eos warning list and publishes only the heat value.\n",
+    "**setter clamps are carried, NaN is refused.** Concentration clamps `[10,60]`, lean loading target `>=0`, regeneration efficiency `[0,1]`, stripping steam ratio `>=0`, temperatures have no clamp; finite out-of-range values are clamped silently, non-finite inputs are refused.\n",
+    "**`mapHeatType` lowercases the trimmed string and matches prefixes MEA, DEA, AMDEA, else MDEA**; it is the only use of `amineType`, and the class's `getDesignSummary`, logs and write-only `strippedCO2Moles` are excluded.\n",
+    "**outlets are whole TP-flashed clones, not phases.** Flash failures are errors here where the class catches and logs them; feeds are single-phase states and component moles are total-system inventory (`n*z`).\n",
+]
+references = [
+    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `process/equipment/absorber/SimpleAmineRegenerator.java` is the port source; its duty delegates to `thermo/util/amines/AmineHeatOfAbsorption.java`, already carried as `eos.amine_co2_heat_of_absorption`.",
+    "`validation/neqsim/captures/amine_treating_probe.tsv` - defaults, clamps, heat-type mapping, SRK class-test rich stream, PR oracle rows, CO2+H2S, no amine, no acid, target above rich, zero efficiency/ratio, reboiler below inlet, amine families and missing water.",
+]
+[source]
+standard = "NeqSim process/equipment/absorber/SimpleAmineRegenerator.java"
+edition = "Its constructor, setters/getters, `countAmineMoles`, `mapHeatType`, `calcReboilerDuty` and `run`, with the PR stream flash as the port's cubic and the ported CO2 heat correlation for the desorption term."
+
+[source.neqsim]
+class = "SimpleAmineRegenerator"
+members = [
+    "SimpleAmineRegenerator.SimpleAmineRegenerator",
+    "SimpleAmineRegenerator.setRichAmineInStream",
+    "SimpleAmineRegenerator.setAmineType",
+    "SimpleAmineRegenerator.setAmineConcentrationWtPct",
+    "SimpleAmineRegenerator.setLeanLoadingTarget",
+    "SimpleAmineRegenerator.setRegenerationEfficiency",
+    "SimpleAmineRegenerator.setReboilerTemperatureC",
+    "SimpleAmineRegenerator.setCondenserTemperatureC",
+    "SimpleAmineRegenerator.setStrippingSteamMolRatio",
+    "SimpleAmineRegenerator.countAmineMoles",
+    "SimpleAmineRegenerator.mapHeatType",
+    "SimpleAmineRegenerator.calcReboilerDuty",
+    "SimpleAmineRegenerator.run",
+    "SimpleAmineRegenerator.getRichLoading",
+    "SimpleAmineRegenerator.getLeanLoading",
+    "SimpleAmineRegenerator.getDesorptionDutyKW",
+    "SimpleAmineRegenerator.getSensibleDutyKW",
+    "SimpleAmineRegenerator.getStrippingDutyKW",
+    "SimpleAmineRegenerator.getReboilerDutyKW",
+    "SimpleAmineRegenerator.getSpecificReboilerDutyMJperKgCO2",
+    "SimpleAmineRegenerator.getLeanAmineOutStream",
+    "SimpleAmineRegenerator.getAcidGasOutStream",
+]
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
+
+[inputs]
+[inputs.rich_amine_components]
+type = "components"
+description = "the rich amine's substances, by name; the acid overhead keeps this component list with zero fractions for absent species.\n"
+[inputs.rich_amine_n]
+unit = "mol/s"
+description = "the rich amine's molar flow, also the system's total moles for the duty's `mol/sec` flow.\n"
+[inputs.rich_amine_z]
+type = "vector"
+unit = "dimensionless"
+length = "one per rich_amine_components entry"
+description = "the rich amine's mole fractions.\n"
+[inputs.rich_amine_p]
+unit = "Pa"
+description = "the rich amine's absolute pressure, carried to both outlets.\n"
+[inputs.rich_amine_t]
+unit = "K"
+description = "the rich amine's absolute temperature, the inlet for the sensible duty and flash state.\n"
+[inputs.amine_type]
+type = "string"
+optional = true
+description = "the amine identifier mapped to the heat family by trimmed uppercase prefix MEA, DEA, AMDEA, else MDEA; absent is MDEA.\n"
+[inputs.amine_concentration_wt_pct]
+unit = "dimensionless"
+optional = true
+description = "the amine weight percent in the solvent; absent is 50.0, clamped to `[10,60]`.\n"
+[inputs.lean_loading_target]
+unit = "dimensionless"
+optional = true
+description = "the target lean acid-gas loading; absent is 0.01, clamped at zero below.\n"
+[inputs.regeneration_efficiency]
+unit = "dimensionless"
+optional = true
+description = "the fraction of strippable acid gas removed; absent is 0.95, clamped to `[0,1]`.\n"
+[inputs.reboiler_temperature]
+unit = "K"
+optional = true
+description = "the reboiler temperature; absent is 393.15 K (the class's 120.0 degC), absolute and positive.\n"
+[inputs.condenser_temperature]
+unit = "K"
+optional = true
+description = "the overhead condenser temperature; absent is 323.15 K (the class's 50.0 degC), absolute and positive.\n"
+[inputs.stripping_steam_mol_ratio]
+unit = "dimensionless"
+optional = true
+description = "moles of stripping steam per mole of CO2 stripped; absent is 1.5, clamped at zero below.\n"
+
+[outputs]
+[outputs.rich_loading]
+unit = "dimensionless"
+description = "CO2 moles over amine moles in the rich stream (`getRichLoading`); 0 when no amine is present.\n"
+[outputs.lean_loading]
+unit = "dimensionless"
+description = "CO2 moles left over amine moles after stripping (`getLeanLoading`); the target only when efficiency is 1.\n"
+[outputs.lean_amine_n]
+unit = "mol/s"
+description = "the lean amine outlet's molar flow, the rich flow less stripped CO2 and H2S.\n"
+[outputs.lean_amine_z]
+type = "vector"
+unit = "dimensionless"
+length = "one per rich_amine_components entry"
+description = "the lean amine outlet's mole fractions over the rich component list.\n"
+[outputs.lean_amine_p]
+unit = "Pa"
+description = "the lean amine outlet's pressure, the rich pressure.\n"
+[outputs.lean_amine_t]
+unit = "K"
+description = "the lean amine outlet's temperature, the reboiler temperature.\n"
+[outputs.lean_amine_h]
+unit = "J/mol"
+description = "the lean amine outlet's molar enthalpy from the PR TP flash at the reboiler temperature.\n"
+[outputs.acid_gas_n]
+unit = "mol/s"
+optional = true
+description = "the acid-gas overhead's molar flow, stripped CO2/H2S plus 0.10*co2ToStrip water when water is present; absent when nothing is stripped.\n"
+[outputs.acid_gas_z]
+type = "vector"
+unit = "dimensionless"
+length = "one per rich_amine_components entry"
+optional = true
+description = "the acid-gas overhead's mole fractions over the rich component list.\n"
+[outputs.acid_gas_p]
+unit = "Pa"
+optional = true
+description = "the acid-gas overhead's pressure, the rich pressure.\n"
+[outputs.acid_gas_t]
+unit = "K"
+optional = true
+description = "the acid-gas overhead's temperature, the condenser temperature.\n"
+[outputs.acid_gas_h]
+unit = "J/mol"
+optional = true
+description = "the acid-gas overhead's molar enthalpy from the PR TP flash at the condenser temperature.\n"
+[outputs.desorption_duty]
+unit = "W"
+description = "the heat-of-desorption duty from the CO2 heat at `max(lean_loading_target, rich_loading)` and the reboiler temperature.\n"
+[outputs.sensible_duty]
+unit = "W"
+description = "the sensible duty `mass_flow*3800*max(0, reboiler_t - rich_t)`; zero when the reboiler is not hotter.\n"
+[outputs.stripping_duty]
+unit = "W"
+description = "the stripping-steam latent duty `stripping_steam_mol_ratio*40700*co2_strip_mol_per_s`.\n"
+[outputs.reboiler_duty]
+unit = "W"
+description = "the sum of the desorption, sensible and stripping duties; zero when no CO2 is stripped.\n"
+[outputs.specific_reboiler_duty]
+unit = "J/kg"
+description = "`reboiler_duty/(co2_strip_mol_per_s*0.04401)`, the class's MJ/kg CO2 converted to J/kg.\n"
+[[valid_range]]
+quantity = "rich_amine_n"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "a stream's molar flow is positive.\n"
+[[valid_range]]
+quantity = "rich_amine_p"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "a stream's absolute pressure is positive.\n"
+[[valid_range]]
+quantity = "rich_amine_t"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "a stream's absolute temperature is positive.\n"
+[[valid_range]]
+quantity = "reboiler_temperature"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute temperature must be positive; the class adds 273.15 to its Celsius field.\n"
+[[valid_range]]
+quantity = "condenser_temperature"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute temperature must be positive; the class adds 273.15 to its Celsius field.\n"
+[provenance.inputs]
+default = "caller"
+[provenance.inputs.overrides.amine_type]
+source = "`SimpleAmineRegenerator.amineType` default \"MDEA\"; `setAmineType`"
+[provenance.inputs.overrides.amine_concentration_wt_pct]
+source = "`SimpleAmineRegenerator.amineConcentrationWtPct` default 50.0; `setAmineConcentrationWtPct`"
+[provenance.inputs.overrides.lean_loading_target]
+source = "`SimpleAmineRegenerator.leanLoadingTarget` default 0.01; `setLeanLoadingTarget`"
+[provenance.inputs.overrides.regeneration_efficiency]
+source = "`SimpleAmineRegenerator.regenerationEfficiency` default 0.95; `setRegenerationEfficiency`"
+[provenance.inputs.overrides.reboiler_temperature]
+source = "`SimpleAmineRegenerator.reboilerTemperatureC` default 120.0 C; `setReboilerTemperatureC`; kelvin input"
+[provenance.inputs.overrides.condenser_temperature]
+source = "`SimpleAmineRegenerator.condenserTemperatureC` default 50.0 C; `setCondenserTemperatureC`; kelvin input"
+[provenance.inputs.overrides.stripping_steam_mol_ratio]
+source = "`SimpleAmineRegenerator.strippingSteamMolRatio` default 1.5; `setStrippingSteamMolRatio`"
+[provenance.inputs.overrides.rich_amine_components]
+source = "`SimpleAmineRegenerator.setRichAmineInStream`"
+[provenance.outputs]
+default = "NeqSim SimpleAmineRegenerator getters and run"
+[provenance.outputs.overrides.rich_loading]
+source = "`SimpleAmineRegenerator.run`; `getRichLoading`"
+[provenance.outputs.overrides.lean_loading]
+source = "`SimpleAmineRegenerator.run`; `getLeanLoading`"
+[provenance.outputs.overrides.lean_amine_n]
+source = "`SimpleAmineRegenerator.run`; `getLeanAmineOutStream`"
+[provenance.outputs.overrides.lean_amine_z]
+source = "`SimpleAmineRegenerator.run`; `getLeanAmineOutStream`"
+[provenance.outputs.overrides.lean_amine_p]
+source = "`SimpleAmineRegenerator.run`; `getLeanAmineOutStream`"
+[provenance.outputs.overrides.lean_amine_t]
+source = "`SimpleAmineRegenerator.run`; `getLeanAmineOutStream`"
+[provenance.outputs.overrides.lean_amine_h]
+source = "`SimpleAmineRegenerator.run`; `getLeanAmineOutStream`"
+[provenance.outputs.overrides.acid_gas_n]
+source = "`SimpleAmineRegenerator.run`; `getAcidGasOutStream`"
+[provenance.outputs.overrides.acid_gas_z]
+source = "`SimpleAmineRegenerator.run`; `getAcidGasOutStream`"
+[provenance.outputs.overrides.acid_gas_p]
+source = "`SimpleAmineRegenerator.run`; `getAcidGasOutStream`"
+[provenance.outputs.overrides.acid_gas_t]
+source = "`SimpleAmineRegenerator.run`; `getAcidGasOutStream`"
+[provenance.outputs.overrides.acid_gas_h]
+source = "`SimpleAmineRegenerator.run`; `getAcidGasOutStream`"
+[provenance.outputs.overrides.desorption_duty]
+source = "`SimpleAmineRegenerator.calcReboilerDuty`; `getDesorptionDutyKW`"
+[provenance.outputs.overrides.sensible_duty]
+source = "`SimpleAmineRegenerator.calcReboilerDuty`; `getSensibleDutyKW`"
+[provenance.outputs.overrides.stripping_duty]
+source = "`SimpleAmineRegenerator.calcReboilerDuty`; `getStrippingDutyKW`"
+[provenance.outputs.overrides.reboiler_duty]
+source = "`SimpleAmineRegenerator.calcReboilerDuty`; `getReboilerDutyKW`"
+[provenance.outputs.overrides.specific_reboiler_duty]
+source = "`SimpleAmineRegenerator.calcReboilerDuty`; `getSpecificReboilerDutyMJperKgCO2`"
+[[provenance.constants]]
+name = "CO2_MOLAR_MASS_KG_PER_MOL"
+value = 0.04401
+source = "`SimpleAmineRegenerator.CO2_MOLAR_MASS_KG_PER_MOL`"
+[[provenance.constants]]
+name = "WATER_LATENT_HEAT_KJ_PER_MOL"
+value = 40.7
+source = "`SimpleAmineRegenerator.WATER_LATENT_HEAT_KJ_PER_MOL`"
+[[provenance.constants]]
+name = "AMINE_CP_KJ_PER_KG_K"
+value = 3.8
+source = "`SimpleAmineRegenerator.AMINE_CP_KJ_PER_KG_K`"
+[[provenance.constants]]
+name = "OVERHEAD_WATER_MOL_RATIO"
+value = 0.1
+source = "`SimpleAmineRegenerator.overheadWaterMolRatio` field default"
+[[provenance.constants]]
+name = "KELVIN_OFFSET"
+value = 273.15
+source = "`SimpleAmineRegenerator.run`/`calcReboilerDuty`'s `+273.15`"
+[[provenance.constants]]
+name = "WATTS_PER_KILOWATT"
+value = 1000.0
+source = "class kW duties converted to SI W"
+[[provenance.constants]]
+name = "J_PER_MJ"
+value = 1000000.0
+source = "class MJ/kg specific duty converted to SI J/kg; in the SI expression `reboiler_duty/(co2_strip_mol_per_s*0.04401)` the factor cancels"
+[[provenance.constants]]
+name = "CONCENTRATION_MIN"
+value = 10.0
+source = "`SimpleAmineRegenerator.setAmineConcentrationWtPct` lower clamp"
+[[provenance.constants]]
+name = "CONCENTRATION_MAX"
+value = 60.0
+source = "`SimpleAmineRegenerator.setAmineConcentrationWtPct` upper clamp"
+[[provenance.constants]]
+name = "EFFICIENCY_MIN"
+value = 0.0
+source = "`SimpleAmineRegenerator.setRegenerationEfficiency` lower clamp"
+[[provenance.constants]]
+name = "EFFICIENCY_MAX"
+value = 1.0
+source = "`SimpleAmineRegenerator.setRegenerationEfficiency` upper clamp"
+
+[implementations]
+python = "azoth.process.simple_amine_regenerator"
+rust = "azoth_process::simple_amine_regenerator"

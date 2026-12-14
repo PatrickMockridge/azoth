@@ -532,6 +532,8 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<crate::transport_gen::PySettleOutPressureResult>()?;
     m.add_class::<crate::transport_gen::PyShortcutDistillationColumnResult>()?;
     m.add_class::<crate::transport_gen::PySilVerificationResult>()?;
+    m.add_class::<crate::transport_gen::PySimpleAmineAbsorberResult>()?;
+    m.add_class::<crate::transport_gen::PySimpleAmineRegeneratorResult>()?;
     m.add_class::<crate::transport_gen::PySplitterResult>()?;
     m.add_class::<crate::transport_gen::PyStirredTankReactorResult>()?;
     m.add_class::<crate::transport_gen::PyStrippingColumnResult>()?;
@@ -2097,6 +2099,11 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
         m
     )?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::sil_verification, m)?)?;
+    m.add_function(wrap_pyfunction!(crate::process::simple_amine_absorber, m)?)?;
+    m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::simple_amine_regenerator,
+        m
+    )?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::splitter, m)?)?;
     m.add_function(wrap_pyfunction!(crate::process::stirred_tank_reactor, m)?)?;
     m.add_function(wrap_pyfunction!(crate::process::stripping_column, m)?)?;
