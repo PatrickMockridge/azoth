@@ -4261,3 +4261,42 @@ cd validation/neqsim
 ../../tools/gated.sh /tmp/jdk21/bin/java -cp .:neqsim-588eeac.jar CO2CaptureTemplateProbe \
   > captures/co2_capture_template_probe.tsv
 ```
+
+**`AmineElectrolyteProbe` pins `AmineSystem`'s electrolyte-CPA flash contracts.** It records
+the four reaction rows `chemicalReactionInit` enables for the MDEA/CO2/water slate
+(`CO2water`, `waterreac`, `carbonate`, `MDEAprot`, with their references, validation
+status, species, stoichiometry, four `ln K` coefficients, reference temperature, rate
+factor and activation energy), the pre-flash component slate and phase inventory, and after
+`runTPflash` every phase's type, beta, composition, fugacity coefficient, density, molar
+volume, enthalpy, entropy, Gibbs and internal energy, Helmholtz/residual terms, pH by all
+four methods, activity coefficient and reaction/charge/element residuals. The bubble-point
+and rigorous CO2 partial-pressure accessors are recorded on separately constructed fluids,
+before and after a flash, because the class reads the state a previous call left: the
+50 wt % MDEA loading-0.4 fluid's bubble-point flash fails with `IsNaNException` from the
+created state, while loading 0.2 converges to `13.793427274615881` bara from the created
+state and `13.722617294016123` from the flashed state. A raw eight-component slate is
+recorded separately from `AmineSystem.createSystem`'s order.
+
+```bash
+cd validation/neqsim
+../../tools/gated.sh /tmp/jdk21/bin/javac -proc:none -cp neqsim-588eeac.jar AmineElectrolyteProbe.java
+../../tools/gated.sh /tmp/jdk21/bin/java -cp .:neqsim-588eeac.jar AmineElectrolyteProbe \
+  > captures/amine_electrolyte_probe.tsv
+```
+
+**`SimpleAbsorberFixedPointProbe` records the fixed-point loading controller.** It builds
+the upstream test's 353.15 K / 50 bara `SystemFurstElectrolyteEos` methane/CO2 feed (120 and
+20 mol) and the `SimpleAbsorber` constructor's internally added solvent
+(`0.5 * mol_CO2` MDEA and five times that water), then prints the two outlets before and
+after `run` for target loadings 0.75, 0.50 and 0.00: component and phase inventories, the
+controller's iteration count, residual, convergence flag and exit reason, the final loading,
+and the raw phase-1 state the loop and loading formula still read after `getNumberOfPhases()`
+has dropped to one. All three targets hit `MAX_ITERATIONS` at 30 passes rather than
+converging.
+
+```bash
+cd validation/neqsim
+../../tools/gated.sh /tmp/jdk21/bin/javac -proc:none -cp neqsim-588eeac.jar SimpleAbsorberFixedPointProbe.java
+../../tools/gated.sh /tmp/jdk21/bin/java -cp .:neqsim-588eeac.jar SimpleAbsorberFixedPointProbe \
+  > captures/simple_absorber_fixed_point_probe.tsv
+```
