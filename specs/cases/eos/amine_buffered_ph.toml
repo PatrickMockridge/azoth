@@ -1,0 +1,233 @@
+model = "eos.amine_buffered_ph"
+
+[[cases]]
+id = "dea_8p7_at20_to150"
+tolerance = 1e-12
+source = "validation/neqsim/captures/amine_buffered_ph_probe.tsv, dea_8p7_at20_to150"
+[cases.inputs]
+measured_ph = 8.7
+measurement_temperature = 293.15
+operating_temperature = 423.15
+amine = "dea"
+[cases.expected]
+pka_at_measurement = 9.042150048722968
+pka_at_operating = 6.564701773324811
+ph_shift = -2.4774482753981575
+operating_ph = 6.222551724601842
+neutral_ph_at_measurement = 7.082591289186423
+neutral_ph_at_operating = 5.848704257178305
+margin_at_measurement = 1.6174087108135762
+margin_at_operating = 0.3738474674235368
+margin_loss = 1.2435612433900394
+verdict = "insufficient"
+
+[[cases]]
+id = "default_amine_dea_8p7_at20_to150"
+tolerance = 1e-12
+source = "validation/neqsim/captures/amine_buffered_ph_probe.tsv, default_amine_dea_8p7_at20_to150"
+[cases.inputs]
+measured_ph = 8.7
+measurement_temperature = 293.15
+operating_temperature = 423.15
+[cases.expected]
+pka_at_measurement = 9.042150048722968
+pka_at_operating = 6.564701773324811
+ph_shift = -2.4774482753981575
+operating_ph = 6.222551724601842
+neutral_ph_at_measurement = 7.082591289186423
+neutral_ph_at_operating = 5.848704257178305
+margin_at_measurement = 1.6174087108135762
+margin_at_operating = 0.3738474674235368
+margin_loss = 1.2435612433900394
+verdict = "insufficient"
+
+[[cases]]
+id = "mdea_8p7_at20_to150"
+tolerance = 1e-12
+source = "validation/neqsim/captures/amine_buffered_ph_probe.tsv, mdea_8p7_at20_to150"
+[cases.inputs]
+measured_ph = 8.7
+measurement_temperature = 293.15
+operating_temperature = 423.15
+amine = "mdea"
+[cases.expected]
+pka_at_measurement = 8.679680584455848
+pka_at_operating = 5.5877309348127495
+ph_shift = -3.091949649643099
+operating_ph = 5.6080503503569
+neutral_ph_at_measurement = 7.082591289186423
+neutral_ph_at_operating = 5.848704257178305
+margin_at_measurement = 1.6174087108135762
+margin_at_operating = -0.24065390682140464
+margin_loss = 1.8580626176349808
+verdict = "insufficient"
+
+[[cases]]
+id = "dea_9p0_at20_to100"
+tolerance = 1e-12
+source = "validation/neqsim/captures/amine_buffered_ph_probe.tsv, dea_9p0_at20_to100"
+[cases.inputs]
+measured_ph = 9.0
+measurement_temperature = 293.15
+operating_temperature = 373.15
+amine = "dea"
+[cases.expected]
+pka_at_measurement = 9.042150048722968
+pka_at_operating = 7.359239395065498
+ph_shift = -1.68291065365747
+operating_ph = 7.31708934634253
+neutral_ph_at_measurement = 7.082591289186423
+neutral_ph_at_operating = 6.130094483250703
+margin_at_measurement = 1.9174087108135769
+margin_at_operating = 1.1869948630918268
+margin_loss = 0.7304138477217501
+verdict = "marginal"
+
+[[cases]]
+id = "dea_10p0_at20_to150"
+tolerance = 1e-12
+source = "validation/neqsim/captures/amine_buffered_ph_probe.tsv, dea_10p0_at20_to150"
+[cases.inputs]
+measured_ph = 10.0
+measurement_temperature = 293.15
+operating_temperature = 423.15
+amine = "dea"
+[cases.expected]
+pka_at_measurement = 9.042150048722968
+pka_at_operating = 6.564701773324811
+ph_shift = -2.4774482753981575
+operating_ph = 7.5225517246018425
+neutral_ph_at_measurement = 7.082591289186423
+neutral_ph_at_operating = 5.848704257178305
+margin_at_measurement = 2.917408710813577
+margin_at_operating = 1.6738474674235375
+margin_loss = 1.2435612433900394
+verdict = "adequate"
+
+[[cases]]
+id = "dea_8p7_at20_to170_glycol45"
+tolerance = 1e-12
+source = "validation/neqsim/captures/amine_buffered_ph_probe.tsv, dea_8p7_at20_to170_glycol45"
+[cases.inputs]
+measured_ph = 8.7
+measurement_temperature = 293.15
+operating_temperature = 443.15
+amine = "dea"
+glycol_mass_fraction = 0.45
+[cases.expected]
+pka_at_measurement = 9.042150048722968
+pka_at_operating = 6.283544191024226
+ph_shift = -2.7586058576987424
+operating_ph = 5.941394142301257
+neutral_ph_at_measurement = 7.082591289186423
+neutral_ph_at_operating = 5.780875519406521
+margin_at_measurement = 1.6174087108135762
+margin_at_operating = 0.1605186228947355
+margin_loss = 1.4568900879188407
+verdict = "insufficient"
+
+[[cases]]
+id = "dea_8p7_at25_to150_glycol005"
+tolerance = 1e-12
+source = "validation/neqsim/captures/amine_buffered_ph_probe.tsv, dea_8p7_at25_to150_glycol005"
+[cases.inputs]
+measured_ph = 8.7
+measurement_temperature = 298.15
+operating_temperature = 423.15
+amine = "dea"
+glycol_mass_fraction = 0.05
+[cases.expected]
+pka_at_measurement = 8.915901939620966
+pka_at_operating = 6.564701773324811
+ph_shift = -2.351200166296155
+operating_ph = 6.348799833703844
+neutral_ph_at_measurement = 6.997356469646151
+neutral_ph_at_operating = 5.848704257178305
+margin_at_measurement = 1.702643530353848
+margin_at_operating = 0.5000955765255393
+margin_loss = 1.2025479538283088
+verdict = "insufficient"
+
+[[cases]]
+id = "dea_8p7_at25_to150_exact_limit"
+tolerance = 1e-12
+source = "validation/neqsim/captures/amine_buffered_ph_probe.tsv, dea_8p7_at25_to150_exact_limit"
+[cases.inputs]
+measured_ph = 8.7
+measurement_temperature = 298.15
+operating_temperature = 423.15
+amine = "dea"
+[cases.expected]
+pka_at_measurement = 8.915901939620966
+pka_at_operating = 6.564701773324811
+ph_shift = -2.351200166296155
+operating_ph = 6.348799833703844
+neutral_ph_at_measurement = 6.997356469646151
+neutral_ph_at_operating = 5.848704257178305
+margin_at_measurement = 1.702643530353848
+margin_at_operating = 0.5000955765255393
+margin_loss = 1.2025479538283088
+verdict = "insufficient"
+
+[[cases]]
+id = "dea_ph0_at20_to150"
+tolerance = 1e-12
+source = "validation/neqsim/captures/amine_buffered_ph_probe.tsv, dea_ph0_at20_to150"
+[cases.inputs]
+measured_ph = 0.0
+measurement_temperature = 293.15
+operating_temperature = 423.15
+amine = "dea"
+[cases.expected]
+pka_at_measurement = 9.042150048722968
+pka_at_operating = 6.564701773324811
+ph_shift = -2.4774482753981575
+operating_ph = -2.4774482753981575
+neutral_ph_at_measurement = 7.082591289186423
+neutral_ph_at_operating = 5.848704257178305
+margin_at_measurement = -7.082591289186423
+margin_at_operating = -8.326152532576462
+margin_loss = 1.2435612433900385
+verdict = "insufficient"
+
+[[cases]]
+id = "dea_ph14_at20_to150"
+tolerance = 1e-12
+source = "validation/neqsim/captures/amine_buffered_ph_probe.tsv, dea_ph14_at20_to150"
+[cases.inputs]
+measured_ph = 14.0
+measurement_temperature = 293.15
+operating_temperature = 423.15
+amine = "dea"
+[cases.expected]
+pka_at_measurement = 9.042150048722968
+pka_at_operating = 6.564701773324811
+ph_shift = -2.4774482753981575
+operating_ph = 11.522551724601843
+neutral_ph_at_measurement = 7.082591289186423
+neutral_ph_at_operating = 5.848704257178305
+margin_at_measurement = 6.917408710813577
+margin_at_operating = 5.673847467423538
+margin_loss = 1.2435612433900385
+verdict = "robust"
+
+[[cases]]
+id = "mdea_8p7_at20_to250_extrapolated"
+tolerance = 1e-12
+source = "validation/neqsim/captures/amine_buffered_ph_probe.tsv, mdea_8p7_at20_to250_extrapolated"
+[cases.inputs]
+measured_ph = 8.7
+measurement_temperature = 293.15
+operating_temperature = 523.15
+amine = "mdea"
+[cases.expected]
+pka_at_measurement = 8.679680584455848
+pka_at_operating = 4.071154586033788
+ph_shift = -4.608525998422061
+operating_ph = 4.091474001577939
+neutral_ph_at_measurement = 7.082591289186423
+neutral_ph_at_operating = 5.691862957899263
+margin_at_measurement = 1.6174087108135762
+margin_at_operating = -1.600388956321325
+margin_loss = 3.217797667134901
+verdict = "insufficient"

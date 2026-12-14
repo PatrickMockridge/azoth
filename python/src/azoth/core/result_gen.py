@@ -162,6 +162,7 @@ from azoth.core.record_outputs_gen import (
     ZoneRatingRow,
 )
 from azoth.core.result_base import (
+    AlkalineMarginVerdict,
     AsphalteneComparisonConfidence,
     AsphalteneComparisonVerdict,
     AsphalteneOnsetKind,
@@ -1024,6 +1025,83 @@ class Aga8DetailPhaseResult(_HasWarnings):
 
     #: the isentropic exponent
     kappa: float
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class AmineAlkalineReserveResult(_HasWarnings):
+    """Result of ``eos.amine_alkaline_reserve``."""
+
+    CALC_ID: ClassVar[str] = "eos.amine_alkaline_reserve"
+
+    #: the amine pKa at `measurement_temperature` (`AlkalineReserveResult.getPKaAtMeasurement`).
+    pka_at_measurement: float
+
+    #: the laboratory pH at which `margin_at_operating` reaches zero, from the fixed 60-step bisection (`getMeasuredPHAtZeroMargin`, `findMeasuredPHAtZeroMargin`).
+    measured_ph_at_zero_margin: float
+
+    #: the Henderson-Hasselbalch free-base fraction at `measured_ph` and the measurement-temperature pKa (`getFreeBaseFractionAsFound`, `freeBaseFraction`).
+    free_base_fraction_as_found: float
+
+    #: the free-base fraction at `measured_ph_at_zero_margin` and the measurement-temperature pKa (`getFreeBaseFractionAtZeroMargin`).
+    free_base_fraction_at_zero_margin: float
+
+    #: the consumed fraction `(1 - f_as_found)/(1 - f_at_zero)`; absent when `1 - f_at_zero <= 0`, the class's NaN (`getReserveSpentFraction`).
+    reserve_spent_fraction: float | None
+
+    #: `1 - reserve_spent_fraction`; absent with the spent fraction (`getReserveRemainingFraction`).
+    reserve_remaining_fraction: float | None
+
+    #: the further acid load the fluid can absorb before the operating margin reaches zero, `(f_as_found - f_at_zero)/(1 - f_as_found) * acid_load`; absent when no acid load or `1 - f_as_found <= 0` (`getRemainingAcidCapacityMgPerL`, class mg/L converted to SI).
+    remaining_acid_capacity: Q | None
+
+    #: the remaining capacity on a molar basis; absent when the mass capacity is absent or no molar mass was supplied (`getRemainingAcidCapacityMmolPerL`, class mmol/L equals mol/m**3).
+    remaining_acid_capacity_molar: Q | None
+
+    #: the amine inventory implied by the acid load and `1 - f_as_found`; absent under the same conditions as the molar capacity (`getDerivedAmineInventoryMmolPerL`).
+    derived_amine_inventory: Q | None
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class AmineBufferedPhResult(_HasWarnings):
+    """Result of ``eos.amine_buffered_ph``."""
+
+    CALC_ID: ClassVar[str] = "eos.amine_buffered_ph"
+
+    #: the amine pKa at `measurement_temperature`, `BufferAmine.getPKa` (`getPKaAtMeasurement`).
+    pka_at_measurement: float
+
+    #: the amine pKa at `operating_temperature` (`getPKaAtOperating`).
+    pka_at_operating: float
+
+    #: the pH shift from measurement to operating temperature, equal to `pka_at_operating - pka_at_measurement` (`getPHShift`).
+    ph_shift: float
+
+    #: the in-situ pH, `measured_ph + ph_shift` (`getOperatingPH`).
+    operating_ph: float
+
+    #: the neutral pH of water at `measurement_temperature`, `neutralPH` (`getNeutralPHAtMeasurement`).
+    neutral_ph_at_measurement: float
+
+    #: the neutral pH of water at `operating_temperature` (`getNeutralPHAtOperating`).
+    neutral_ph_at_operating: float
+
+    #: `measured_ph - neutral_ph_at_measurement` (`getMarginAtMeasurement`).
+    margin_at_measurement: float
+
+    #: `operating_ph - neutral_ph_at_operating`, the alkaline margin at the corrosion temperature (`getMarginAtOperating`).
+    margin_at_operating: float
+
+    #: the margin lost on heating, `margin_at_measurement - margin_at_operating` (`getMarginLoss`).
+    margin_loss: float
+
+    #: the screening band of `margin_at_operating`: robust at 2.0 or more, adequate at 1.5, marginal at 1.0, insufficient below (`classify`, `getVerdict`).
+    verdict: AlkalineMarginVerdict
 
     #: Caveats.
     warnings: tuple[Warning, ...]

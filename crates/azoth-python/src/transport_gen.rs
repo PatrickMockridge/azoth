@@ -2178,6 +2178,172 @@ impl From<&azoth_eos::results::Aga8DetailPhaseResult> for PyAga8DetailPhaseResul
         }
     }
 }
+/// Result of `eos.amine_alkaline_reserve`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "AmineAlkalineReserveResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyAmineAlkalineReserveResult {
+    /// the amine pKa at `measurement_temperature` (`AlkalineReserveResult.getPKaAtMeasurement`).
+    #[pyo3(get)]
+    pub pka_at_measurement: f64,
+    /// the laboratory pH at which `margin_at_operating` reaches zero, from the fixed 60-step bisection (`getMeasuredPHAtZeroMargin`, `findMeasuredPHAtZeroMargin`).
+    #[pyo3(get)]
+    pub measured_ph_at_zero_margin: f64,
+    /// the Henderson-Hasselbalch free-base fraction at `measured_ph` and the measurement-temperature pKa (`getFreeBaseFractionAsFound`, `freeBaseFraction`).
+    #[pyo3(get)]
+    pub free_base_fraction_as_found: f64,
+    /// the free-base fraction at `measured_ph_at_zero_margin` and the measurement-temperature pKa (`getFreeBaseFractionAtZeroMargin`).
+    #[pyo3(get)]
+    pub free_base_fraction_at_zero_margin: f64,
+    /// the consumed fraction `(1 - f_as_found)/(1 - f_at_zero)`; absent when `1 - f_at_zero <= 0`, the class's NaN (`getReserveSpentFraction`).
+    #[pyo3(get)]
+    pub reserve_spent_fraction: Option<f64>,
+    /// `1 - reserve_spent_fraction`; absent with the spent fraction (`getReserveRemainingFraction`).
+    #[pyo3(get)]
+    pub reserve_remaining_fraction: Option<f64>,
+    /// the further acid load the fluid can absorb before the operating margin reaches zero, `(f_as_found - f_at_zero)/(1 - f_as_found) * acid_load`; absent when no acid load or `1 - f_as_found <= 0` (`getRemainingAcidCapacityMgPerL`, class mg/L converted to SI).
+    #[pyo3(get)]
+    pub remaining_acid_capacity: Option<PyQty>,
+    /// the remaining capacity on a molar basis; absent when the mass capacity is absent or no molar mass was supplied (`getRemainingAcidCapacityMmolPerL`, class mmol/L equals mol/m**3).
+    #[pyo3(get)]
+    pub remaining_acid_capacity_molar: Option<PyQty>,
+    /// the amine inventory implied by the acid load and `1 - f_as_found`; absent under the same conditions as the molar capacity (`getDerivedAmineInventoryMmolPerL`).
+    #[pyo3(get)]
+    pub derived_amine_inventory: Option<PyQty>,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyAmineAlkalineReserveResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "AmineAlkalineReserveResult(pka_at_measurement={:?}, measured_ph_at_zero_margin={:?}, free_base_fraction_as_found={:?}, free_base_fraction_at_zero_margin={:?}, reserve_spent_fraction={:?}, reserve_remaining_fraction={:?}, remaining_acid_capacity={:?}, remaining_acid_capacity_molar={:?}, derived_amine_inventory={:?}, {} warning(s))",
+            self.pka_at_measurement,
+            self.measured_ph_at_zero_margin,
+            self.free_base_fraction_as_found,
+            self.free_base_fraction_at_zero_margin,
+            self.reserve_spent_fraction,
+            self.reserve_remaining_fraction,
+            self.remaining_acid_capacity,
+            self.remaining_acid_capacity_molar,
+            self.derived_amine_inventory,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::AmineAlkalineReserveResult> for PyAmineAlkalineReserveResult {
+    fn from(r: &azoth_eos::results::AmineAlkalineReserveResult) -> Self {
+        Self {
+            pka_at_measurement: r.pka_at_measurement,
+            measured_ph_at_zero_margin: r.measured_ph_at_zero_margin,
+            free_base_fraction_as_found: r.free_base_fraction_as_found,
+            free_base_fraction_at_zero_margin: r.free_base_fraction_at_zero_margin,
+            reserve_spent_fraction: r.reserve_spent_fraction,
+            reserve_remaining_fraction: r.reserve_remaining_fraction,
+            remaining_acid_capacity: r.remaining_acid_capacity.map(|v| PyQty {
+                magnitude_si: v.value,
+                unit: "kg/m**3".to_string(),
+            }),
+            remaining_acid_capacity_molar: r.remaining_acid_capacity_molar.map(|v| PyQty {
+                magnitude_si: v.value,
+                unit: "mol/m**3".to_string(),
+            }),
+            derived_amine_inventory: r.derived_amine_inventory.map(|v| PyQty {
+                magnitude_si: v.value,
+                unit: "mol/m**3".to_string(),
+            }),
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `eos.amine_buffered_ph`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "AmineBufferedPhResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyAmineBufferedPhResult {
+    /// the amine pKa at `measurement_temperature`, `BufferAmine.getPKa` (`getPKaAtMeasurement`).
+    #[pyo3(get)]
+    pub pka_at_measurement: f64,
+    /// the amine pKa at `operating_temperature` (`getPKaAtOperating`).
+    #[pyo3(get)]
+    pub pka_at_operating: f64,
+    /// the pH shift from measurement to operating temperature, equal to `pka_at_operating - pka_at_measurement` (`getPHShift`).
+    #[pyo3(get)]
+    pub ph_shift: f64,
+    /// the in-situ pH, `measured_ph + ph_shift` (`getOperatingPH`).
+    #[pyo3(get)]
+    pub operating_ph: f64,
+    /// the neutral pH of water at `measurement_temperature`, `neutralPH` (`getNeutralPHAtMeasurement`).
+    #[pyo3(get)]
+    pub neutral_ph_at_measurement: f64,
+    /// the neutral pH of water at `operating_temperature` (`getNeutralPHAtOperating`).
+    #[pyo3(get)]
+    pub neutral_ph_at_operating: f64,
+    /// `measured_ph - neutral_ph_at_measurement` (`getMarginAtMeasurement`).
+    #[pyo3(get)]
+    pub margin_at_measurement: f64,
+    /// `operating_ph - neutral_ph_at_operating`, the alkaline margin at the corrosion temperature (`getMarginAtOperating`).
+    #[pyo3(get)]
+    pub margin_at_operating: f64,
+    /// the margin lost on heating, `margin_at_measurement - margin_at_operating` (`getMarginLoss`).
+    #[pyo3(get)]
+    pub margin_loss: f64,
+    /// the screening band of `margin_at_operating`: robust at 2.0 or more, adequate at 1.5, marginal at 1.0, insufficient below (`classify`, `getVerdict`).
+    #[pyo3(get)]
+    pub verdict: String,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyAmineBufferedPhResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "AmineBufferedPhResult(pka_at_measurement={:?}, pka_at_operating={:?}, ph_shift={:?}, operating_ph={:?}, neutral_ph_at_measurement={:?}, neutral_ph_at_operating={:?}, margin_at_measurement={:?}, margin_at_operating={:?}, margin_loss={:?}, verdict={:?}, {} warning(s))",
+            self.pka_at_measurement,
+            self.pka_at_operating,
+            self.ph_shift,
+            self.operating_ph,
+            self.neutral_ph_at_measurement,
+            self.neutral_ph_at_operating,
+            self.margin_at_measurement,
+            self.margin_at_operating,
+            self.margin_loss,
+            self.verdict,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::AmineBufferedPhResult> for PyAmineBufferedPhResult {
+    fn from(r: &azoth_eos::results::AmineBufferedPhResult) -> Self {
+        Self {
+            pka_at_measurement: r.pka_at_measurement,
+            pka_at_operating: r.pka_at_operating,
+            ph_shift: r.ph_shift,
+            operating_ph: r.operating_ph,
+            neutral_ph_at_measurement: r.neutral_ph_at_measurement,
+            neutral_ph_at_operating: r.neutral_ph_at_operating,
+            margin_at_measurement: r.margin_at_measurement,
+            margin_at_operating: r.margin_at_operating,
+            margin_loss: r.margin_loss,
+            verdict: r.verdict.as_str().to_string(),
+            warnings: transport(&r.warnings),
+        }
+    }
+}
 /// Result of `eos.amine_co2_heat_of_absorption`, transported.
 #[pyclass(
     frozen,

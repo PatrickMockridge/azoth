@@ -49,6 +49,8 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<crate::transport_gen::PyAcidSolubilityInCo2PpmResult>()?;
     m.add_class::<crate::transport_gen::PyAddIonToScaleSaturationResult>()?;
     m.add_class::<crate::transport_gen::PyAga8DetailPhaseResult>()?;
+    m.add_class::<crate::transport_gen::PyAmineAlkalineReserveResult>()?;
+    m.add_class::<crate::transport_gen::PyAmineBufferedPhResult>()?;
     m.add_class::<crate::transport_gen::PyAmineCo2HeatOfAbsorptionResult>()?;
     m.add_class::<crate::transport_gen::PyAmineCo2PartialPressureResult>()?;
     m.add_class::<crate::transport_gen::PyAmineDiffusivityResult>()?;
@@ -835,6 +837,11 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
         m
     )?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::aga8_detail_phase, m)?)?;
+    m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::amine_alkaline_reserve,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(crate::wrappers_gen::amine_buffered_ph, m)?)?;
     m.add_function(wrap_pyfunction!(
         crate::wrappers_gen::amine_co2_heat_of_absorption,
         m

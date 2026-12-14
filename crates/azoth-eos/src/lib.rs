@@ -49,6 +49,8 @@ mod aga8_detail_data;
 pub mod aga8_detail_phase;
 pub mod alpha_term;
 mod amine_absorption;
+pub mod amine_alkaline_reserve;
+pub mod amine_buffered_ph;
 pub mod amine_co2_heat_of_absorption;
 pub mod amine_co2_partial_pressure;
 pub mod amine_diffusivity;
@@ -483,6 +485,8 @@ pub use acid_solubility_in_co2_ppm::acid_solubility_in_co2_ppm;
 pub use add_ion_to_scale_saturation::add_ion_to_scale_saturation;
 pub use aga8_detail_phase::aga8_detail_phase;
 pub use alpha_term::Alpha;
+pub use amine_alkaline_reserve::amine_alkaline_reserve;
+pub use amine_buffered_ph::amine_buffered_ph;
 pub use amine_co2_heat_of_absorption::amine_co2_heat_of_absorption;
 pub use amine_co2_partial_pressure::amine_co2_partial_pressure;
 pub use amine_diffusivity::amine_diffusivity;
@@ -720,7 +724,8 @@ pub use refractive_index_from_density::refractive_index_from_density;
 pub use refractive_index_onset_from_sara::refractive_index_onset_from_sara;
 pub use refractive_index_stability::refractive_index_stability;
 pub use results::{
-    AcidSolubilityInCo2PpmResult, AmineCo2HeatOfAbsorptionResult, AmineCo2PartialPressureResult,
+    AcidSolubilityInCo2PpmResult, AlkalineMarginVerdict, AmineAlkalineReserveResult,
+    AmineBufferedPhResult, AmineCo2HeatOfAbsorptionResult, AmineCo2PartialPressureResult,
     AmineDiffusivityResult, AmineH2sHeatOfAbsorptionResult, AmineMolarityResult,
     AminePhysicalPropertiesResult, AmineSystemResult, AmineTotalHeatReleasedResult,
     AmineViscosityResult, AmmoniaPhaseResult, AntoineVaporPressureResult, ArgonSolidPhaseResult,

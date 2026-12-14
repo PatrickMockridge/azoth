@@ -869,6 +869,65 @@ pub fn aga8_detail_phase(
         .map_err(|e| to_pyerr(py, e))
 }
 
+/// Alkaline reserve of an amine-buffered aqueous fluid.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (measured_ph, measurement_temperature, operating_temperature, amine, glycol_mass_fraction, acid_load, acid_molar_mass))]
+#[pyo3(
+    text_signature = "(measured_ph, measurement_temperature, operating_temperature, amine, glycol_mass_fraction, acid_load, acid_molar_mass)"
+)]
+#[allow(clippy::too_many_arguments)] // The signature is the spec's declared inputs.
+pub fn amine_alkaline_reserve(
+    py: Python<'_>,
+    measured_ph: f64,
+    measurement_temperature: f64,
+    operating_temperature: f64,
+    amine: Option<&str>,
+    glycol_mass_fraction: Option<f64>,
+    acid_load: Option<f64>,
+    acid_molar_mass: Option<f64>,
+) -> PyResult<crate::transport_gen::PyAmineAlkalineReserveResult> {
+    azoth_eos::amine_alkaline_reserve::amine_alkaline_reserve(
+        measured_ph,
+        kelvins(measurement_temperature),
+        kelvins(operating_temperature),
+        amine,
+        glycol_mass_fraction,
+        acid_load.map(kilograms_per_cubic_meter),
+        acid_molar_mass.map(kilograms_per_mole),
+    )
+    .map(|r| crate::transport_gen::PyAmineAlkalineReserveResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
+/// Buffered pH of an amine solution at operating temperature.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (measured_ph, measurement_temperature, operating_temperature, amine, glycol_mass_fraction))]
+#[pyo3(
+    text_signature = "(measured_ph, measurement_temperature, operating_temperature, amine, glycol_mass_fraction)"
+)]
+pub fn amine_buffered_ph(
+    py: Python<'_>,
+    measured_ph: f64,
+    measurement_temperature: f64,
+    operating_temperature: f64,
+    amine: Option<&str>,
+    glycol_mass_fraction: Option<f64>,
+) -> PyResult<crate::transport_gen::PyAmineBufferedPhResult> {
+    azoth_eos::amine_buffered_ph::amine_buffered_ph(
+        measured_ph,
+        kelvins(measurement_temperature),
+        kelvins(operating_temperature),
+        amine,
+        glycol_mass_fraction,
+    )
+    .map(|r| crate::transport_gen::PyAmineBufferedPhResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
 /// Differential CO2 heat of absorption in an aqueous amine solution.
 ///
 /// All arguments are SI magnitudes. See the module documentation for why.

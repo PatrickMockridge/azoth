@@ -1,0 +1,297 @@
+id = "eos.amine_alkaline_reserve"
+name = "Alkaline reserve of an amine-buffered aqueous fluid"
+summary = "The spent fraction and remaining acid capacity of a DEA- or MDEA-buffered aqueous fluid, from its laboratory pH, its zero-margin end point found by the class's fixed bisection, and an optional measured acid load and molar mass."
+kind = "procedure"
+assumptions = [
+    "**the fixed bisection is the class's.** `findMeasuredPHAtZeroMargin` starts at `[0, 14]` and runs 60 iterations with no convergence test or early stop; the declared tolerance is the final bracket width `14 / 2**60`, not a stopping rule. A root outside it returns an endpoint.\n",
+    "**both free-base fractions use the measurement-temperature pKa.** `free_base_fraction_as_found` is evaluated at `measured_ph` and `free_base_fraction_at_zero_margin` at `measured_ph_at_zero_margin`.\n",
+    "**the capacity guards are the class's.** Spent and remaining fractions are absent when `1 - f_at_zero <= 0`; the three capacity outputs require an acid load and `1 - f_as_found > 0`, and the molar and inventory outputs also require a molar mass. A molar mass without an acid load has no effect.\n",
+    "**the class outputs are unclamped.** A fluid already below neutrality returns a spent fraction above one, a negative remaining fraction and negative remaining capacity.\n",
+    "**units:** `acid_load` is SI `kg/m**3` (class mg/L multiplied by 1e-3, or 1000 mg/L per kg/m**3); `acid_molar_mass` is SI `kg/mol` (class g/mol multiplied by 1e-3); `remaining_acid_capacity` is class mg/L multiplied by 1e-3; molar concentrations in `mol/m**3` equal the class's mmol/L numbers.\n",
+    "**warnings** carry the class's negative-margin note when `margin_at_operating < 0`, the acid-load caveat and reserve ideal-solution note always, and the base ideal-solution buffer note, along with the declared range warnings. The acid caveat is added even when no acid load was supplied.\n",
+    "**the class result echoes the input state** through `getAmine`, `getMeasuredPH`, `getMeasurementTemperatureC`, `getOperatingTemperatureC`, `getMeasuredAcidMgPerL` and `getAcidMolarMassGPerMol`; azoth's inputs carry those values and the model does not repeat them as outputs.\n",
+    "**temperatures are absolute kelvin.** The class stores Celsius and adds 273.15 in `getPKa` and `neutralPH`; this model takes kelvin and requires `T > 0` K. The class field default of 25 C is unreachable through `setMeasuredPH`, which sets pH and measurement temperature together.\n",
+]
+references = [
+    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `process/corrosion/AmineBufferedPH.java`, `BufferAmine.java`, `AlkalineReserveResult.java` and `AmineBufferedPHResult.java` are the port sources.",
+    "Austgen, D. M. (1989). A model of vapor-liquid equilibria for acid gas-alkanolamine-water systems. PhD thesis, University of Texas at Austin; the `BufferAmine` pKa coefficients.",
+    "`validation/neqsim/captures/amine_buffered_ph_probe.tsv` - the reserve states with and without an acid load and molar mass, the negative-margin and high-pH branches, the zero-margin bisection and the refusals.",
+]
+[source]
+standard = "NeqSim master `AmineBufferedPH`"
+edition = "`calculateAlkalineReserve`, the `findMeasuredPHAtZeroMargin` bisection it runs, `calculate`, `freeBaseFraction`, `neutralPH`, `classify` and `BufferAmine.getPKa`, through the `AlkalineReserveResult` getters."
+
+[source.neqsim]
+class = "AmineBufferedPH"
+members = [
+    "AmineBufferedPH.AmineBufferedPH",
+    "AmineBufferedPH.setAmine",
+    "AmineBufferedPH.setMeasuredPH",
+    "AmineBufferedPH.setOperatingTemperature",
+    "AmineBufferedPH.setGlycolMassFraction",
+    "AmineBufferedPH.calculate",
+    "AmineBufferedPH.calculateAlkalineReserve",
+    "AmineBufferedPH.findMeasuredPHAtZeroMargin",
+    "AmineBufferedPH.neutralPH",
+    "AmineBufferedPH.classify",
+    "AmineBufferedPH.freeBaseFraction",
+    "BufferAmine.getPKa",
+    "AlkalineReserveResult.getPKaAtMeasurement",
+    "AlkalineReserveResult.getMeasuredPHAtZeroMargin",
+    "AlkalineReserveResult.getFreeBaseFractionAsFound",
+    "AlkalineReserveResult.getFreeBaseFractionAtZeroMargin",
+    "AlkalineReserveResult.getReserveSpentFraction",
+    "AlkalineReserveResult.getReserveRemainingFraction",
+    "AlkalineReserveResult.getRemainingAcidCapacityMgPerL",
+    "AlkalineReserveResult.getRemainingAcidCapacityMmolPerL",
+    "AlkalineReserveResult.getDerivedAmineInventoryMmolPerL",
+    "AlkalineReserveResult.getWarnings",
+    "AmineBufferedPHResult.getPKaAtMeasurement",
+    "AmineBufferedPHResult.getMarginAtOperating",
+    "AmineBufferedPHResult.getWarnings",
+    "AlkalineMarginVerdict",
+]
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
+
+[algorithm]
+scheme = "alkaline_margin_zero_fixed_bisection"
+initialisation = "bracket_0_to_14_ph"
+convergence = "absolute"
+tolerance = 1.2141801926356816e-17
+max_iterations = 60
+
+[inputs]
+[inputs.measured_ph]
+unit = "dimensionless"
+description = "the laboratory pH; 0 to 14 inclusive, refused outside and when non-finite (`setMeasuredPH`).\n"
+[inputs.measurement_temperature]
+unit = "K"
+description = "the temperature at which `measured_ph` was measured, in kelvin; `setMeasuredPH` stores the class's Celsius value and the arithmetic adds 273.15.\n"
+[inputs.operating_temperature]
+unit = "K"
+description = "the operating temperature, in kelvin; `setOperatingTemperature` stores Celsius. Above 150 C (423.15 K) the class warns that the amine correlation is extrapolated.\n"
+[inputs.amine]
+type = "enum"
+values = ["dea", "mdea"]
+optional = true
+description = "the buffering amine; absent is the class field's default `BufferAmine.DEA` (`setAmine`).\n"
+[inputs.glycol_mass_fraction]
+unit = "dimensionless"
+optional = true
+description = "the glycol mass fraction; absent is 0.0 (`setGlycolMassFraction`). Above 0.05 the class warns that the co-solvent effect is unmodelled; the fraction enters no arithmetic.\n"
+[inputs.acid_load]
+unit = "kg/m**3"
+optional = true
+description = "the measured total acid load as SI mass concentration; absent is the class's NaN and no capacity output is produced (`calculateAlkalineReserve` `measuredAcidMgPerL`).\n"
+[inputs.acid_molar_mass]
+unit = "kg/mol"
+optional = true
+description = "the acid's molar mass as SI molar mass; absent is the class's NaN (`calculateAlkalineReserve` `acidMolarMassGPerMol`).\n"
+
+[outputs]
+[outputs.pka_at_measurement]
+unit = "dimensionless"
+description = "the amine pKa at `measurement_temperature` (`AlkalineReserveResult.getPKaAtMeasurement`).\n"
+[outputs.measured_ph_at_zero_margin]
+unit = "dimensionless"
+description = "the laboratory pH at which `margin_at_operating` reaches zero, from the fixed 60-step bisection (`getMeasuredPHAtZeroMargin`, `findMeasuredPHAtZeroMargin`).\n"
+[outputs.free_base_fraction_as_found]
+unit = "dimensionless"
+description = "the Henderson-Hasselbalch free-base fraction at `measured_ph` and the measurement-temperature pKa (`getFreeBaseFractionAsFound`, `freeBaseFraction`).\n"
+[outputs.free_base_fraction_at_zero_margin]
+unit = "dimensionless"
+description = "the free-base fraction at `measured_ph_at_zero_margin` and the measurement-temperature pKa (`getFreeBaseFractionAtZeroMargin`).\n"
+[outputs.reserve_spent_fraction]
+unit = "dimensionless"
+optional = true
+description = "the consumed fraction `(1 - f_as_found)/(1 - f_at_zero)`; absent when `1 - f_at_zero <= 0`, the class's NaN (`getReserveSpentFraction`).\n"
+[outputs.reserve_remaining_fraction]
+unit = "dimensionless"
+optional = true
+description = "`1 - reserve_spent_fraction`; absent with the spent fraction (`getReserveRemainingFraction`).\n"
+[outputs.remaining_acid_capacity]
+unit = "kg/m**3"
+optional = true
+description = "the further acid load the fluid can absorb before the operating margin reaches zero, `(f_as_found - f_at_zero)/(1 - f_as_found) * acid_load`; absent when no acid load or `1 - f_as_found <= 0` (`getRemainingAcidCapacityMgPerL`, class mg/L converted to SI).\n"
+[outputs.remaining_acid_capacity_molar]
+unit = "mol/m**3"
+optional = true
+description = "the remaining capacity on a molar basis; absent when the mass capacity is absent or no molar mass was supplied (`getRemainingAcidCapacityMmolPerL`, class mmol/L equals mol/m**3).\n"
+[outputs.derived_amine_inventory]
+unit = "mol/m**3"
+optional = true
+description = "the amine inventory implied by the acid load and `1 - f_as_found`; absent under the same conditions as the molar capacity (`getDerivedAmineInventoryMmolPerL`).\n"
+[[valid_range]]
+quantity = "measured_ph"
+min = 0
+max = 14
+min_inclusive = true
+max_inclusive = true
+severity = "error"
+rationale = "`setMeasuredPH` refuses pH outside 0-14 and non-finite values.\n"
+[[valid_range]]
+quantity = "measurement_temperature"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "`getPKa` and `neutralPH` require the kelvin temperature above absolute zero.\n"
+[[valid_range]]
+quantity = "operating_temperature"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "`getPKa` and `neutralPH` require the kelvin temperature above absolute zero.\n"
+[[valid_range]]
+quantity = "operating_temperature"
+max = 423.15
+max_inclusive = true
+severity = "warning"
+rationale = "`CORRELATION_LIMIT_C = 150.0`: the class warns above 150 C (423.15 K) that the amine correlation is extrapolated and still evaluates it.\n"
+[[valid_range]]
+quantity = "glycol_mass_fraction"
+min = 0
+max = 1
+min_inclusive = true
+max_inclusive = true
+severity = "error"
+rationale = "`setGlycolMassFraction` refuses fractions outside 0-1 and NaN.\n"
+[[valid_range]]
+quantity = "glycol_mass_fraction"
+max = 0.05
+max_inclusive = true
+severity = "warning"
+rationale = "`GLYCOL_WARNING_FRACTION = 0.05`: the class warns above 0.05 that the co-solvent effect is unmodelled; the fraction enters no arithmetic.\n"
+[[valid_range]]
+quantity = "acid_load"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "`calculateAlkalineReserve` throws when a supplied acid load is not positive.\n"
+[[valid_range]]
+quantity = "acid_molar_mass"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "`calculateAlkalineReserve` throws when a supplied acid molar mass is not positive.\n"
+[provenance.inputs]
+default = "caller"
+[provenance.inputs.overrides.amine]
+source = "`AmineBufferedPH.amine` field default `BufferAmine.DEA`; `setAmine`"
+[provenance.inputs.overrides.glycol_mass_fraction]
+source = "`AmineBufferedPH.glycolMassFraction` field default 0.0; `setGlycolMassFraction`"
+[provenance.inputs.overrides.measurement_temperature]
+source = "`AmineBufferedPH.setMeasuredPH`, second argument `measurementTemperatureC`"
+[provenance.inputs.overrides.operating_temperature]
+source = "`AmineBufferedPH.setOperatingTemperature` (`operatingTemperatureC`)"
+[provenance.inputs.overrides.acid_load]
+source = "`AmineBufferedPH.calculateAlkalineReserve(double, double)` (`measuredAcidMgPerL`)"
+[provenance.inputs.overrides.acid_molar_mass]
+source = "`AmineBufferedPH.calculateAlkalineReserve(double, double)` (`acidMolarMassGPerMol`)"
+[provenance.outputs]
+default = "NeqSim AmineBufferedPH.calculateAlkalineReserve and AlkalineReserveResult"
+[provenance.outputs.overrides.measured_ph_at_zero_margin]
+source = "`AmineBufferedPH.findMeasuredPHAtZeroMargin` via `AlkalineReserveResult.getMeasuredPHAtZeroMargin`"
+[provenance.outputs.overrides.reserve_remaining_fraction]
+source = "`AlkalineReserveResult.getReserveRemainingFraction`"
+[[provenance.constants]]
+name = "DEA_K1"
+value = -13.34
+source = "`BufferAmine.DEA` k1"
+[[provenance.constants]]
+name = "DEA_K2"
+value = -4218.7
+source = "`BufferAmine.DEA` k2"
+[[provenance.constants]]
+name = "DEA_K3"
+value = 0.0
+source = "`BufferAmine.DEA` k3"
+[[provenance.constants]]
+name = "DEA_K4"
+value = 0.009872
+source = "`BufferAmine.DEA` k4"
+[[provenance.constants]]
+name = "DEA_BASIS_OFFSET"
+value = 1.7444
+source = "`BufferAmine.DEA` basisOffset, log10(1000/M_water)"
+[[provenance.constants]]
+name = "MDEA_K1"
+value = -50.77
+source = "`BufferAmine.MDEA` k1"
+[[provenance.constants]]
+name = "MDEA_K2"
+value = -4044.8
+source = "`BufferAmine.MDEA` k2"
+[[provenance.constants]]
+name = "MDEA_K3"
+value = 7.848
+source = "`BufferAmine.MDEA` k3"
+[[provenance.constants]]
+name = "MDEA_K4"
+value = 0.0
+source = "`BufferAmine.MDEA` k4"
+[[provenance.constants]]
+name = "MDEA_BASIS_OFFSET"
+value = 0.0
+source = "`BufferAmine.MDEA` basisOffset"
+[[provenance.constants]]
+name = "LN10"
+value = 2.302585092994046
+source = "`BufferAmine.LN10 = Math.log(10.0)`"
+[[provenance.constants]]
+name = "NEUTRAL_PH_C1"
+value = 4470.99
+source = "`AmineBufferedPH.neutralPH` first numerator coefficient"
+[[provenance.constants]]
+name = "NEUTRAL_PH_C2"
+value = -6.0875
+source = "`AmineBufferedPH.neutralPH` second numerator coefficient"
+[[provenance.constants]]
+name = "NEUTRAL_PH_C3"
+value = 0.01706
+source = "`AmineBufferedPH.neutralPH` third numerator coefficient"
+[[provenance.constants]]
+name = "CORRELATION_LIMIT_TEMPERATURE_K"
+value = 423.15
+source = "`AmineBufferedPH.CORRELATION_LIMIT_C = 150.0` expressed in kelvin"
+[[provenance.constants]]
+name = "GLYCOL_WARNING_FRACTION"
+value = 0.05
+source = "`AmineBufferedPH.GLYCOL_WARNING_FRACTION`"
+[[provenance.constants]]
+name = "ROBUST_MARGIN"
+value = 2.0
+source = "`AmineBufferedPH.classify` robust threshold"
+[[provenance.constants]]
+name = "ADEQUATE_MARGIN"
+value = 1.5
+source = "`AmineBufferedPH.classify` adequate threshold"
+[[provenance.constants]]
+name = "MARGINAL_MARGIN"
+value = 1.0
+source = "`AmineBufferedPH.classify` marginal threshold"
+[[provenance.constants]]
+name = "BISECTION_LOWER_PH"
+value = 0.0
+source = "`AmineBufferedPH.findMeasuredPHAtZeroMargin` lower bracket"
+[[provenance.constants]]
+name = "BISECTION_UPPER_PH"
+value = 14.0
+source = "`AmineBufferedPH.findMeasuredPHAtZeroMargin` upper bracket"
+[[provenance.constants]]
+name = "BISECTION_STEPS"
+value = 60
+source = "`AmineBufferedPH.BISECTION_STEPS`"
+[provenance.algorithm.scheme]
+source = "`AmineBufferedPH.findMeasuredPHAtZeroMargin`: fixed 60-step bisection on [0, 14]"
+[provenance.algorithm.initialisation]
+source = "`AmineBufferedPH.findMeasuredPHAtZeroMargin`: low = 0.0, high = 14.0"
+[provenance.algorithm.convergence]
+source = "`AmineBufferedPH.findMeasuredPHAtZeroMargin`: exactly 60 iterations, no early stop"
+[provenance.algorithm.tolerance]
+source = "`AmineBufferedPH.findMeasuredPHAtZeroMargin`: final bracket width 14 / 2**60"
+[provenance.algorithm.max_iterations]
+source = "`AmineBufferedPH.BISECTION_STEPS = 60`"
+
+[implementations]
+python = "azoth.eos.amine_alkaline_reserve"
+rust = "azoth_eos::amine_alkaline_reserve"

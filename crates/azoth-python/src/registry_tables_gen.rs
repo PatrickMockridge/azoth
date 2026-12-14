@@ -50,6 +50,8 @@ pub fn result_fields(calc_id: &str) -> Vec<String> {
         "eos.acid_solubility_in_co2_ppm" => azoth_eos::results::AcidSolubilityInCo2PpmResult::FIELDS.to_vec(),
         "eos.add_ion_to_scale_saturation" => azoth_eos::results::AddIonToScaleSaturationResult::FIELDS.to_vec(),
         "eos.aga8_detail_phase" => azoth_eos::results::Aga8DetailPhaseResult::FIELDS.to_vec(),
+        "eos.amine_alkaline_reserve" => azoth_eos::results::AmineAlkalineReserveResult::FIELDS.to_vec(),
+        "eos.amine_buffered_ph" => azoth_eos::results::AmineBufferedPhResult::FIELDS.to_vec(),
         "eos.amine_co2_heat_of_absorption" => azoth_eos::results::AmineCo2HeatOfAbsorptionResult::FIELDS.to_vec(),
         "eos.amine_co2_partial_pressure" => azoth_eos::results::AmineCo2PartialPressureResult::FIELDS.to_vec(),
         "eos.amine_diffusivity" => azoth_eos::results::AmineDiffusivityResult::FIELDS.to_vec(),

@@ -12,7 +12,7 @@ see `azoth._rust_bridge`.
 
 from typing import TypedDict, final
 
-from azoth.core.result_base import AsphalteneComparisonConfidence, AsphalteneComparisonVerdict, AsphalteneOnsetKind, AsphalteneOnsetStatus, AsphalteneRisk, BeggsBrillRegime, BenchmarkConsensus, BenchmarkMethod, BlowbyVerdict, ConvergenceReason, CooldownVerdict, CorrosionSeverity, DeBoerRisk, DeadheadVerdict, EmulsionType, ErosionRiskLevel, FailureMode, FeSMorphology, FivLikelihood, FlowRegime, FluidBasis, GoverningCriterion, HenryStatus, HydrateRiskLevel, HydrateStructure, KentEisenbergAmineType, MultiflashSeedPath, NaphthenateRisk, OpenDrainVerdict, OverallVerdict, PerformanceVerdict, Phase, PlusModel, ReliefPhase, RiStability, RootStructure, RunawayVerdict, RuptureStatus, SelfHeatingGeometry, SelfHeatingVerdict, SettleOutVerdict, SpeciesPhase, SpeciesPressureModel, StabilityVerdict, Sts0131PressureCategory, SupplyVerdict, TpMultiflashSeed, VacuumVerdict
+from azoth.core.result_base import AlkalineMarginVerdict, AsphalteneComparisonConfidence, AsphalteneComparisonVerdict, AsphalteneOnsetKind, AsphalteneOnsetStatus, AsphalteneRisk, BeggsBrillRegime, BenchmarkConsensus, BenchmarkMethod, BlowbyVerdict, ConvergenceReason, CooldownVerdict, CorrosionSeverity, DeBoerRisk, DeadheadVerdict, EmulsionType, ErosionRiskLevel, FailureMode, FeSMorphology, FivLikelihood, FlowRegime, FluidBasis, GoverningCriterion, HenryStatus, HydrateRiskLevel, HydrateStructure, KentEisenbergAmineType, MultiflashSeedPath, NaphthenateRisk, OpenDrainVerdict, OverallVerdict, PerformanceVerdict, Phase, PlusModel, ReliefPhase, RiStability, RootStructure, RunawayVerdict, RuptureStatus, SelfHeatingGeometry, SelfHeatingVerdict, SettleOutVerdict, SpeciesPhase, SpeciesPressureModel, StabilityVerdict, Sts0131PressureCategory, SupplyVerdict, TpMultiflashSeed, VacuumVerdict
 
 # --- transport types ------------------------------------------------------
 # The values that cross the boundary and are not results. Hand-written here
@@ -3366,6 +3366,33 @@ class Aga8DetailPhaseResult:
     g: Qty
     jt: Qty
     kappa: float
+    warnings: list[Warning]
+
+@final
+class AmineAlkalineReserveResult:
+    pka_at_measurement: float
+    measured_ph_at_zero_margin: float
+    free_base_fraction_as_found: float
+    free_base_fraction_at_zero_margin: float
+    reserve_spent_fraction: float | None
+    reserve_remaining_fraction: float | None
+    remaining_acid_capacity: Qty | None
+    remaining_acid_capacity_molar: Qty | None
+    derived_amine_inventory: Qty | None
+    warnings: list[Warning]
+
+@final
+class AmineBufferedPhResult:
+    pka_at_measurement: float
+    pka_at_operating: float
+    ph_shift: float
+    operating_ph: float
+    neutral_ph_at_measurement: float
+    neutral_ph_at_operating: float
+    margin_at_measurement: float
+    margin_at_operating: float
+    margin_loss: float
+    verdict: AlkalineMarginVerdict
     warnings: list[Warning]
 
 @final
@@ -9746,6 +9773,22 @@ def aga8_detail_phase(
     P: float,
     z: list[float],
 ) -> Aga8DetailPhaseResult: ...
+def amine_alkaline_reserve(
+    measured_ph: float,
+    measurement_temperature: float,
+    operating_temperature: float,
+    amine: str | None = None,
+    glycol_mass_fraction: float | None = None,
+    acid_load: float | None = None,
+    acid_molar_mass: float | None = None,
+) -> AmineAlkalineReserveResult: ...
+def amine_buffered_ph(
+    measured_ph: float,
+    measurement_temperature: float,
+    operating_temperature: float,
+    amine: str | None = None,
+    glycol_mass_fraction: float | None = None,
+) -> AmineBufferedPhResult: ...
 def amine_co2_heat_of_absorption(
     amine_type: str,
     amine_mass_fraction: float,

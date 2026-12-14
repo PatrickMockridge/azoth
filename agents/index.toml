@@ -459,6 +459,32 @@ lead = "azoth-lead-core"
 skills = []
 
 [[id]]
+id = "eos.amine_alkaline_reserve"
+name = "Alkaline reserve of an amine-buffered aqueous fluid"
+kind = "model"
+namespace = "eos"
+summary = "The spent fraction and remaining acid capacity of a DEA- or MDEA-buffered aqueous fluid, from its laboratory pH, its zero-margin end point found by the class's fixed bisection, and an optional measured acid load and molar mass."
+summary_source = "spec"
+verification = "partially_verified"
+source_standard = "NeqSim master `AmineBufferedPH`"
+group = "core"
+lead = "azoth-lead-core"
+skills = []
+
+[[id]]
+id = "eos.amine_buffered_ph"
+name = "Buffered pH of an amine solution at operating temperature"
+kind = "model"
+namespace = "eos"
+summary = "The in-situ pH, neutral-pH shift, alkaline margin and screening verdict of a DEA- or MDEA-buffered aqueous fluid from a laboratory pH measured at another temperature, by NeqSim's AmineBufferedPH."
+summary_source = "spec"
+verification = "partially_verified"
+source_standard = "NeqSim master `AmineBufferedPH`"
+group = "core"
+lead = "azoth-lead-core"
+skills = []
+
+[[id]]
 id = "eos.amine_co2_heat_of_absorption"
 name = "Differential CO2 heat of absorption in an aqueous amine solution"
 kind = "calc"

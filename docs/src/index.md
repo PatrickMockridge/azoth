@@ -263,6 +263,8 @@ Five sections, and the difference between them is the point:
 - [`eos.acid_solubility_in_co2_ppm`](./eos/acid_solubility_in_co2_ppm.md) — Acid solubility in a CO2 carrier
 - [`eos.add_ion_to_scale_saturation`](./eos/add_ion_to_scale_saturation.md) — Ion dosing to scale saturation
 - [`eos.aga8_detail_phase`](./eos/aga8_detail_phase.md) — AGA8-DETAIL phase state
+- [`eos.amine_alkaline_reserve`](./eos/amine_alkaline_reserve.md) — Alkaline reserve of an amine-buffered aqueous fluid
+- [`eos.amine_buffered_ph`](./eos/amine_buffered_ph.md) — Buffered pH of an amine solution at operating temperature
 - [`eos.amine_diffusivity`](./eos/amine_diffusivity.md) — Aqueous amine effective diffusivities
 - [`eos.amine_physical_properties`](./eos/amine_physical_properties.md) — An amine phase's physical properties by NeqSim's AMINE model
 - [`eos.amine_system`](./eos/amine_system.md) — An amine solvent's system slate and screening accessors
