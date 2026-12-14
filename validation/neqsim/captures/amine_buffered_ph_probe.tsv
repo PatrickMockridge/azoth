@@ -1,0 +1,644 @@
+=== helpers=buffer_amine
+pka.DEA.273.15	9.5855138318178740
+pka.DEA.293.15	9.0421500487229680
+pka.DEA.298.15	8.9159019396209660
+pka.DEA.313.15	8.5572396177708610
+pka.DEA.373.15	7.3592393950654980
+pka.DEA.423.15	6.5647017733248110
+pka.DEA.473.15	5.8927827430399470
+full_name.DEA	diethanolamine
+pka_refuse.DEA.zero	REFUSED	java.lang.IllegalArgumentException: Temperature must be positive
+pka_refuse.DEA.negative	REFUSED	java.lang.IllegalArgumentException: Temperature must be positive
+pka_refuse.DEA.nan	REFUSED	java.lang.IllegalArgumentException: Temperature must be positive
+pka.MDEA.273.15	9.3592786108508000
+pka.MDEA.293.15	8.6796805844558480
+pka.MDEA.298.15	8.5215468088067430
+pka.MDEA.313.15	8.0720278216266000
+pka.MDEA.373.15	6.5725718225853220
+pka.MDEA.423.15	5.5877309348127495
+pka.MDEA.473.15	4.7683771769249830
+full_name.MDEA	methyldiethanolamine
+pka_refuse.MDEA.zero	REFUSED	java.lang.IllegalArgumentException: Temperature must be positive
+pka_refuse.MDEA.negative	REFUSED	java.lang.IllegalArgumentException: Temperature must be positive
+pka_refuse.MDEA.nan	REFUSED	java.lang.IllegalArgumentException: Temperature must be positive
+=== helpers=neutral_ph
+neutral_ph.-100.0	11.343961631100203
+neutral_ph.0.0	7.4703490991213620
+neutral_ph.20.0	7.0825912891864230
+neutral_ph.25.0	6.9973564696461510
+neutral_ph.100.0	6.1300944832507030
+neutral_ph.150.0	5.8487042571783050
+neutral_ph.170.0	5.7808755194065210
+neutral_ph.200.0	5.7169262526154485
+neutral_ph.300.0	5.7455858962313520
+neutral_ph_refuse.absolute_zero	REFUSED	java.lang.IllegalArgumentException: Temperature must be above absolute zero
+neutral_ph_refuse.below_absolute_zero	REFUSED	java.lang.IllegalArgumentException: Temperature must be above absolute zero
+neutral_ph_refuse.nan	REFUSED	java.lang.IllegalArgumentException: Temperature must be above absolute zero
+=== helpers=classify
+classify.2.4	ROBUST
+classify.2.0	ROBUST
+classify.1.9	ADEQUATE
+classify.1.5	ADEQUATE
+classify.1.4	MARGINAL
+classify.1.0	MARGINAL
+classify.0.9	INSUFFICIENT
+classify.0.4	INSUFFICIENT
+classify.0.0	INSUFFICIENT
+classify.-1.0	INSUFFICIENT
+classify.nan	INSUFFICIENT
+=== helpers=free_base_fraction
+free_base_fraction.9.0.9.0	0.50000000000000000
+free_base_fraction.10.0.9.0	0.90909090909090910
+free_base_fraction.8.0.9.0	0.090909090909090910
+free_base_fraction.9.5.9.0	0.75974692664795780
+free_base_fraction.8.7.8.9159	0.37821580786293350
+free_base_fraction.14.0.8.9159	0.99999176058416820
+free_base_fraction.0.0.8.9159	1.2136682742686827e-09
+=== scenario=dea_8p7_at20_to150
+input.amine	DEA
+input.measured_ph	8.7000000000000000
+input.measurement_temperature_c	20.000000000000000
+input.measurement_temperature_k	293.15000000000000
+input.operating_temperature_c	150.00000000000000
+input.operating_temperature_k	423.15000000000000
+input.glycol_mass_fraction	0.0000000000000000
+result.amine	DEA
+result.measured_ph	8.7000000000000000
+result.measurement_temperature_c	20.000000000000000
+result.operating_temperature_c	150.00000000000000
+result.pka_at_measurement	9.0421500487229680
+result.pka_at_operating	6.5647017733248110
+result.ph_shift	-2.4774482753981575
+result.operating_ph	6.2225517246018420
+result.neutral_ph_at_measurement	7.0825912891864230
+result.neutral_ph_at_operating	5.8487042571783050
+result.margin_at_measurement	1.6174087108135762
+result.margin_at_operating	0.37384746742353680
+result.margin_loss	1.2435612433900394
+result.verdict	INSUFFICIENT
+warnings.count	1.0000000000000000
+warnings.0	Ideal-solution buffer shift: activity coefficients are not included, so this is a screening estimate; a rigorous electrolyte flash on the same reaction data gives a smaller shift at high temperature and the true value is bracketed between the two
+=== scenario=default_amine_dea_8p7_at20_to150
+input.amine	DEA
+input.measured_ph	8.7000000000000000
+input.measurement_temperature_c	20.000000000000000
+input.measurement_temperature_k	293.15000000000000
+input.operating_temperature_c	150.00000000000000
+input.operating_temperature_k	423.15000000000000
+input.glycol_mass_fraction	0.0000000000000000
+result.amine	DEA
+result.measured_ph	8.7000000000000000
+result.measurement_temperature_c	20.000000000000000
+result.operating_temperature_c	150.00000000000000
+result.pka_at_measurement	9.0421500487229680
+result.pka_at_operating	6.5647017733248110
+result.ph_shift	-2.4774482753981575
+result.operating_ph	6.2225517246018420
+result.neutral_ph_at_measurement	7.0825912891864230
+result.neutral_ph_at_operating	5.8487042571783050
+result.margin_at_measurement	1.6174087108135762
+result.margin_at_operating	0.37384746742353680
+result.margin_loss	1.2435612433900394
+result.verdict	INSUFFICIENT
+warnings.count	1.0000000000000000
+warnings.0	Ideal-solution buffer shift: activity coefficients are not included, so this is a screening estimate; a rigorous electrolyte flash on the same reaction data gives a smaller shift at high temperature and the true value is bracketed between the two
+=== scenario=mdea_8p7_at20_to150
+input.amine	MDEA
+input.measured_ph	8.7000000000000000
+input.measurement_temperature_c	20.000000000000000
+input.measurement_temperature_k	293.15000000000000
+input.operating_temperature_c	150.00000000000000
+input.operating_temperature_k	423.15000000000000
+input.glycol_mass_fraction	0.0000000000000000
+result.amine	MDEA
+result.measured_ph	8.7000000000000000
+result.measurement_temperature_c	20.000000000000000
+result.operating_temperature_c	150.00000000000000
+result.pka_at_measurement	8.6796805844558480
+result.pka_at_operating	5.5877309348127495
+result.ph_shift	-3.0919496496430990
+result.operating_ph	5.6080503503569000
+result.neutral_ph_at_measurement	7.0825912891864230
+result.neutral_ph_at_operating	5.8487042571783050
+result.margin_at_measurement	1.6174087108135762
+result.margin_at_operating	-0.24065390682140464
+result.margin_loss	1.8580626176349808
+result.verdict	INSUFFICIENT
+warnings.count	1.0000000000000000
+warnings.0	Ideal-solution buffer shift: activity coefficients are not included, so this is a screening estimate; a rigorous electrolyte flash on the same reaction data gives a smaller shift at high temperature and the true value is bracketed between the two
+=== scenario=dea_9p0_at20_to100
+input.amine	DEA
+input.measured_ph	9.0000000000000000
+input.measurement_temperature_c	20.000000000000000
+input.measurement_temperature_k	293.15000000000000
+input.operating_temperature_c	100.00000000000000
+input.operating_temperature_k	373.15000000000000
+input.glycol_mass_fraction	0.0000000000000000
+result.amine	DEA
+result.measured_ph	9.0000000000000000
+result.measurement_temperature_c	20.000000000000000
+result.operating_temperature_c	100.00000000000000
+result.pka_at_measurement	9.0421500487229680
+result.pka_at_operating	7.3592393950654980
+result.ph_shift	-1.6829106536574700
+result.operating_ph	7.3170893463425300
+result.neutral_ph_at_measurement	7.0825912891864230
+result.neutral_ph_at_operating	6.1300944832507030
+result.margin_at_measurement	1.9174087108135769
+result.margin_at_operating	1.1869948630918268
+result.margin_loss	0.73041384772175010
+result.verdict	MARGINAL
+warnings.count	1.0000000000000000
+warnings.0	Ideal-solution buffer shift: activity coefficients are not included, so this is a screening estimate; a rigorous electrolyte flash on the same reaction data gives a smaller shift at high temperature and the true value is bracketed between the two
+=== scenario=dea_10p0_at20_to150
+input.amine	DEA
+input.measured_ph	10.000000000000000
+input.measurement_temperature_c	20.000000000000000
+input.measurement_temperature_k	293.15000000000000
+input.operating_temperature_c	150.00000000000000
+input.operating_temperature_k	423.15000000000000
+input.glycol_mass_fraction	0.0000000000000000
+result.amine	DEA
+result.measured_ph	10.000000000000000
+result.measurement_temperature_c	20.000000000000000
+result.operating_temperature_c	150.00000000000000
+result.pka_at_measurement	9.0421500487229680
+result.pka_at_operating	6.5647017733248110
+result.ph_shift	-2.4774482753981575
+result.operating_ph	7.5225517246018425
+result.neutral_ph_at_measurement	7.0825912891864230
+result.neutral_ph_at_operating	5.8487042571783050
+result.margin_at_measurement	2.9174087108135770
+result.margin_at_operating	1.6738474674235375
+result.margin_loss	1.2435612433900394
+result.verdict	ADEQUATE
+warnings.count	1.0000000000000000
+warnings.0	Ideal-solution buffer shift: activity coefficients are not included, so this is a screening estimate; a rigorous electrolyte flash on the same reaction data gives a smaller shift at high temperature and the true value is bracketed between the two
+=== scenario=dea_8p7_at20_to170_glycol45
+input.amine	DEA
+input.measured_ph	8.7000000000000000
+input.measurement_temperature_c	20.000000000000000
+input.measurement_temperature_k	293.15000000000000
+input.operating_temperature_c	170.00000000000000
+input.operating_temperature_k	443.15000000000000
+input.glycol_mass_fraction	0.45000000000000000
+result.amine	DEA
+result.measured_ph	8.7000000000000000
+result.measurement_temperature_c	20.000000000000000
+result.operating_temperature_c	170.00000000000000
+result.pka_at_measurement	9.0421500487229680
+result.pka_at_operating	6.2835441910242260
+result.ph_shift	-2.7586058576987424
+result.operating_ph	5.9413941423012570
+result.neutral_ph_at_measurement	7.0825912891864230
+result.neutral_ph_at_operating	5.7808755194065210
+result.margin_at_measurement	1.6174087108135762
+result.margin_at_operating	0.16051862289473550
+result.margin_loss	1.4568900879188407
+result.verdict	INSUFFICIENT
+warnings.count	3.0000000000000000
+warnings.0	Operating temperature 170.0 C is above the range over which the amine correlation is well established (150.0 C); treat the result as indicative
+warnings.1	Glycol mass fraction 0.45 lowers the dielectric constant and raises the apparent pKa; this co-solvent effect is not corrected, and a glycol/water sample measured with an aqueous-calibrated electrode carries a further offset
+warnings.2	Ideal-solution buffer shift: activity coefficients are not included, so this is a screening estimate; a rigorous electrolyte flash on the same reaction data gives a smaller shift at high temperature and the true value is bracketed between the two
+=== scenario=dea_8p7_at25_to150_glycol005
+input.amine	DEA
+input.measured_ph	8.7000000000000000
+input.measurement_temperature_c	25.000000000000000
+input.measurement_temperature_k	298.15000000000000
+input.operating_temperature_c	150.00000000000000
+input.operating_temperature_k	423.15000000000000
+input.glycol_mass_fraction	0.050000000000000000
+result.amine	DEA
+result.measured_ph	8.7000000000000000
+result.measurement_temperature_c	25.000000000000000
+result.operating_temperature_c	150.00000000000000
+result.pka_at_measurement	8.9159019396209660
+result.pka_at_operating	6.5647017733248110
+result.ph_shift	-2.3512001662961550
+result.operating_ph	6.3487998337038440
+result.neutral_ph_at_measurement	6.9973564696461510
+result.neutral_ph_at_operating	5.8487042571783050
+result.margin_at_measurement	1.7026435303538480
+result.margin_at_operating	0.50009557652553930
+result.margin_loss	1.2025479538283088
+result.verdict	INSUFFICIENT
+warnings.count	1.0000000000000000
+warnings.0	Ideal-solution buffer shift: activity coefficients are not included, so this is a screening estimate; a rigorous electrolyte flash on the same reaction data gives a smaller shift at high temperature and the true value is bracketed between the two
+=== scenario=dea_8p7_at25_to150_exact_limit
+input.amine	DEA
+input.measured_ph	8.7000000000000000
+input.measurement_temperature_c	25.000000000000000
+input.measurement_temperature_k	298.15000000000000
+input.operating_temperature_c	150.00000000000000
+input.operating_temperature_k	423.15000000000000
+input.glycol_mass_fraction	0.0000000000000000
+result.amine	DEA
+result.measured_ph	8.7000000000000000
+result.measurement_temperature_c	25.000000000000000
+result.operating_temperature_c	150.00000000000000
+result.pka_at_measurement	8.9159019396209660
+result.pka_at_operating	6.5647017733248110
+result.ph_shift	-2.3512001662961550
+result.operating_ph	6.3487998337038440
+result.neutral_ph_at_measurement	6.9973564696461510
+result.neutral_ph_at_operating	5.8487042571783050
+result.margin_at_measurement	1.7026435303538480
+result.margin_at_operating	0.50009557652553930
+result.margin_loss	1.2025479538283088
+result.verdict	INSUFFICIENT
+warnings.count	1.0000000000000000
+warnings.0	Ideal-solution buffer shift: activity coefficients are not included, so this is a screening estimate; a rigorous electrolyte flash on the same reaction data gives a smaller shift at high temperature and the true value is bracketed between the two
+=== scenario=dea_ph0_at20_to150
+input.amine	DEA
+input.measured_ph	0.0000000000000000
+input.measurement_temperature_c	20.000000000000000
+input.measurement_temperature_k	293.15000000000000
+input.operating_temperature_c	150.00000000000000
+input.operating_temperature_k	423.15000000000000
+input.glycol_mass_fraction	0.0000000000000000
+result.amine	DEA
+result.measured_ph	0.0000000000000000
+result.measurement_temperature_c	20.000000000000000
+result.operating_temperature_c	150.00000000000000
+result.pka_at_measurement	9.0421500487229680
+result.pka_at_operating	6.5647017733248110
+result.ph_shift	-2.4774482753981575
+result.operating_ph	-2.4774482753981575
+result.neutral_ph_at_measurement	7.0825912891864230
+result.neutral_ph_at_operating	5.8487042571783050
+result.margin_at_measurement	-7.0825912891864230
+result.margin_at_operating	-8.3261525325764620
+result.margin_loss	1.2435612433900385
+result.verdict	INSUFFICIENT
+warnings.count	1.0000000000000000
+warnings.0	Ideal-solution buffer shift: activity coefficients are not included, so this is a screening estimate; a rigorous electrolyte flash on the same reaction data gives a smaller shift at high temperature and the true value is bracketed between the two
+=== scenario=dea_ph14_at20_to150
+input.amine	DEA
+input.measured_ph	14.000000000000000
+input.measurement_temperature_c	20.000000000000000
+input.measurement_temperature_k	293.15000000000000
+input.operating_temperature_c	150.00000000000000
+input.operating_temperature_k	423.15000000000000
+input.glycol_mass_fraction	0.0000000000000000
+result.amine	DEA
+result.measured_ph	14.000000000000000
+result.measurement_temperature_c	20.000000000000000
+result.operating_temperature_c	150.00000000000000
+result.pka_at_measurement	9.0421500487229680
+result.pka_at_operating	6.5647017733248110
+result.ph_shift	-2.4774482753981575
+result.operating_ph	11.522551724601843
+result.neutral_ph_at_measurement	7.0825912891864230
+result.neutral_ph_at_operating	5.8487042571783050
+result.margin_at_measurement	6.9174087108135770
+result.margin_at_operating	5.6738474674235380
+result.margin_loss	1.2435612433900385
+result.verdict	ROBUST
+warnings.count	1.0000000000000000
+warnings.0	Ideal-solution buffer shift: activity coefficients are not included, so this is a screening estimate; a rigorous electrolyte flash on the same reaction data gives a smaller shift at high temperature and the true value is bracketed between the two
+=== scenario=mdea_8p7_at20_to250_extrapolated
+input.amine	MDEA
+input.measured_ph	8.7000000000000000
+input.measurement_temperature_c	20.000000000000000
+input.measurement_temperature_k	293.15000000000000
+input.operating_temperature_c	250.00000000000000
+input.operating_temperature_k	523.15000000000000
+input.glycol_mass_fraction	0.0000000000000000
+result.amine	MDEA
+result.measured_ph	8.7000000000000000
+result.measurement_temperature_c	20.000000000000000
+result.operating_temperature_c	250.00000000000000
+result.pka_at_measurement	8.6796805844558480
+result.pka_at_operating	4.0711545860337880
+result.ph_shift	-4.6085259984220610
+result.operating_ph	4.0914740015779385
+result.neutral_ph_at_measurement	7.0825912891864230
+result.neutral_ph_at_operating	5.6918629578992630
+result.margin_at_measurement	1.6174087108135762
+result.margin_at_operating	-1.6003889563213250
+result.margin_loss	3.2177976671349010
+result.verdict	INSUFFICIENT
+warnings.count	2.0000000000000000
+warnings.0	Operating temperature 250.0 C is above the range over which the amine correlation is well established (150.0 C); treat the result as indicative
+warnings.1	Ideal-solution buffer shift: activity coefficients are not included, so this is a screening estimate; a rigorous electrolyte flash on the same reaction data gives a smaller shift at high temperature and the true value is bracketed between the two
+=== scenario=zero_margin_dea_20_to150
+input.amine	DEA
+input.measured_ph	8.7000000000000000
+input.measurement_temperature_c	20.000000000000000
+input.measurement_temperature_k	293.15000000000000
+input.operating_temperature_c	150.00000000000000
+input.operating_temperature_k	423.15000000000000
+result.measured_ph_at_zero_margin	8.3261525325764620
+result.margin_at_operating_after_restore	0.37384746742353680
+result.operating_ph_after_restore	6.2225517246018420
+=== scenario=zero_margin_mdea_20_to150
+input.amine	MDEA
+input.measured_ph	8.7000000000000000
+input.measurement_temperature_c	20.000000000000000
+input.measurement_temperature_k	293.15000000000000
+input.operating_temperature_c	150.00000000000000
+input.operating_temperature_k	423.15000000000000
+result.measured_ph_at_zero_margin	8.9406539068214030
+result.margin_at_operating_after_restore	-0.24065390682140464
+result.operating_ph_after_restore	5.6080503503569000
+=== scenario=zero_margin_dea_20_to100
+input.amine	DEA
+input.measured_ph	8.7000000000000000
+input.measurement_temperature_c	20.000000000000000
+input.measurement_temperature_k	293.15000000000000
+input.operating_temperature_c	100.00000000000000
+input.operating_temperature_k	373.15000000000000
+result.measured_ph_at_zero_margin	7.8130051369081720
+result.margin_at_operating_after_restore	0.88699486309182610
+result.operating_ph_after_restore	7.0170893463425290
+=== scenario=zero_margin_no_measured_ph
+result.measured_ph_at_zero_margin	8.1999044234744610
+=== scenario=dea_ref_acid310_M52p03
+input.amine	DEA
+input.measured_ph	8.7000000000000000
+input.measurement_temperature_c	20.000000000000000
+input.measurement_temperature_k	293.15000000000000
+input.operating_temperature_c	150.00000000000000
+input.operating_temperature_k	423.15000000000000
+input.glycol_mass_fraction	0.0000000000000000
+input.acid_load_mg_per_l	310.00000000000000
+input.acid_molar_mass_g_per_mol	52.030000000000000
+result.amine	DEA
+result.measured_ph	8.7000000000000000
+result.measurement_temperature_c	20.000000000000000
+result.operating_temperature_c	150.00000000000000
+result.pka_at_measurement	9.0421500487229680
+result.measured_ph_at_zero_margin	8.3261525325764620
+result.free_base_fraction_as_found	0.31263488588562455
+result.free_base_fraction_at_zero_margin	0.16129213775788281
+result.reserve_spent_fraction	0.81955248669881650
+result.reserve_remaining_fraction	0.18044751330118347
+result.measured_acid_mg_per_l	310.00000000000000
+result.acid_molar_mass_g_per_mol	52.030000000000000
+result.remaining_acid_capacity_mg_per_l	68.255212486377670
+result.remaining_acid_capacity_mmol_per_l	1.3118434073876160
+result.derived_amine_inventory_mmol_per_l	8.6680295132499300
+warnings.count	3.0000000000000000
+warnings.0	The measured acid load is taken as the dominant titrant and the amine as the only buffer; dissolved CO2 and the corrosion reaction also protonate the amine, which would make the true amine inventory larger and the remaining capacity in mg/L larger, so the spent fraction is the more robust of the two numbers
+warnings.1	Ideal solution: activity coefficients are not included, and the acids are treated as fully dissociated monoprotic acids
+warnings.2	Ideal-solution buffer shift: activity coefficients are not included, so this is a screening estimate; a rigorous electrolyte flash on the same reaction data gives a smaller shift at high temperature and the true value is bracketed between the two
+=== scenario=dea_ref_no_acid
+input.amine	DEA
+input.measured_ph	8.7000000000000000
+input.measurement_temperature_c	20.000000000000000
+input.measurement_temperature_k	293.15000000000000
+input.operating_temperature_c	150.00000000000000
+input.operating_temperature_k	423.15000000000000
+input.glycol_mass_fraction	0.0000000000000000
+input.acid_load_mg_per_l	absent
+input.acid_molar_mass_g_per_mol	absent
+result.amine	DEA
+result.measured_ph	8.7000000000000000
+result.measurement_temperature_c	20.000000000000000
+result.operating_temperature_c	150.00000000000000
+result.pka_at_measurement	9.0421500487229680
+result.measured_ph_at_zero_margin	8.3261525325764620
+result.free_base_fraction_as_found	0.31263488588562455
+result.free_base_fraction_at_zero_margin	0.16129213775788281
+result.reserve_spent_fraction	0.81955248669881650
+result.reserve_remaining_fraction	0.18044751330118347
+result.measured_acid_mg_per_l	NaN
+result.acid_molar_mass_g_per_mol	NaN
+result.remaining_acid_capacity_mg_per_l	NaN
+result.remaining_acid_capacity_mmol_per_l	NaN
+result.derived_amine_inventory_mmol_per_l	NaN
+warnings.count	3.0000000000000000
+warnings.0	The measured acid load is taken as the dominant titrant and the amine as the only buffer; dissolved CO2 and the corrosion reaction also protonate the amine, which would make the true amine inventory larger and the remaining capacity in mg/L larger, so the spent fraction is the more robust of the two numbers
+warnings.1	Ideal solution: activity coefficients are not included, and the acids are treated as fully dissociated monoprotic acids
+warnings.2	Ideal-solution buffer shift: activity coefficients are not included, so this is a screening estimate; a rigorous electrolyte flash on the same reaction data gives a smaller shift at high temperature and the true value is bracketed between the two
+=== scenario=dea_ref_acid_only
+input.amine	DEA
+input.measured_ph	8.7000000000000000
+input.measurement_temperature_c	20.000000000000000
+input.measurement_temperature_k	293.15000000000000
+input.operating_temperature_c	150.00000000000000
+input.operating_temperature_k	423.15000000000000
+input.glycol_mass_fraction	0.0000000000000000
+input.acid_load_mg_per_l	310.00000000000000
+input.acid_molar_mass_g_per_mol	absent
+result.amine	DEA
+result.measured_ph	8.7000000000000000
+result.measurement_temperature_c	20.000000000000000
+result.operating_temperature_c	150.00000000000000
+result.pka_at_measurement	9.0421500487229680
+result.measured_ph_at_zero_margin	8.3261525325764620
+result.free_base_fraction_as_found	0.31263488588562455
+result.free_base_fraction_at_zero_margin	0.16129213775788281
+result.reserve_spent_fraction	0.81955248669881650
+result.reserve_remaining_fraction	0.18044751330118347
+result.measured_acid_mg_per_l	310.00000000000000
+result.acid_molar_mass_g_per_mol	NaN
+result.remaining_acid_capacity_mg_per_l	68.255212486377670
+result.remaining_acid_capacity_mmol_per_l	NaN
+result.derived_amine_inventory_mmol_per_l	NaN
+warnings.count	3.0000000000000000
+warnings.0	The measured acid load is taken as the dominant titrant and the amine as the only buffer; dissolved CO2 and the corrosion reaction also protonate the amine, which would make the true amine inventory larger and the remaining capacity in mg/L larger, so the spent fraction is the more robust of the two numbers
+warnings.1	Ideal solution: activity coefficients are not included, and the acids are treated as fully dissociated monoprotic acids
+warnings.2	Ideal-solution buffer shift: activity coefficients are not included, so this is a screening estimate; a rigorous electrolyte flash on the same reaction data gives a smaller shift at high temperature and the true value is bracketed between the two
+=== scenario=dea_ref_molar_mass_only
+input.amine	DEA
+input.measured_ph	8.7000000000000000
+input.measurement_temperature_c	20.000000000000000
+input.measurement_temperature_k	293.15000000000000
+input.operating_temperature_c	150.00000000000000
+input.operating_temperature_k	423.15000000000000
+input.glycol_mass_fraction	0.0000000000000000
+input.acid_load_mg_per_l	absent
+input.acid_molar_mass_g_per_mol	52.030000000000000
+result.amine	DEA
+result.measured_ph	8.7000000000000000
+result.measurement_temperature_c	20.000000000000000
+result.operating_temperature_c	150.00000000000000
+result.pka_at_measurement	9.0421500487229680
+result.measured_ph_at_zero_margin	8.3261525325764620
+result.free_base_fraction_as_found	0.31263488588562455
+result.free_base_fraction_at_zero_margin	0.16129213775788281
+result.reserve_spent_fraction	0.81955248669881650
+result.reserve_remaining_fraction	0.18044751330118347
+result.measured_acid_mg_per_l	NaN
+result.acid_molar_mass_g_per_mol	52.030000000000000
+result.remaining_acid_capacity_mg_per_l	NaN
+result.remaining_acid_capacity_mmol_per_l	NaN
+result.derived_amine_inventory_mmol_per_l	NaN
+warnings.count	3.0000000000000000
+warnings.0	The measured acid load is taken as the dominant titrant and the amine as the only buffer; dissolved CO2 and the corrosion reaction also protonate the amine, which would make the true amine inventory larger and the remaining capacity in mg/L larger, so the spent fraction is the more robust of the two numbers
+warnings.1	Ideal solution: activity coefficients are not included, and the acids are treated as fully dissociated monoprotic acids
+warnings.2	Ideal-solution buffer shift: activity coefficients are not included, so this is a screening estimate; a rigorous electrolyte flash on the same reaction data gives a smaller shift at high temperature and the true value is bracketed between the two
+=== scenario=mdea_8p52_at25_to150_acid200_M60
+input.amine	MDEA
+input.measured_ph	8.5200000000000000
+input.measurement_temperature_c	25.000000000000000
+input.measurement_temperature_k	298.15000000000000
+input.operating_temperature_c	150.00000000000000
+input.operating_temperature_k	423.15000000000000
+input.glycol_mass_fraction	0.0000000000000000
+input.acid_load_mg_per_l	200.00000000000000
+input.acid_molar_mass_g_per_mol	60.000000000000000
+result.amine	MDEA
+result.measured_ph	8.5200000000000000
+result.measurement_temperature_c	25.000000000000000
+result.operating_temperature_c	150.00000000000000
+result.pka_at_measurement	8.5215468088067430
+result.measured_ph_at_zero_margin	8.7825201311722980
+result.free_base_fraction_as_found	0.49910958621624220
+result.free_base_fraction_at_zero_margin	0.64586522289113530
+result.reserve_spent_fraction	1.4144061700830328
+result.reserve_remaining_fraction	-0.41440617008303280
+result.measured_acid_mg_per_l	200.00000000000000
+result.acid_molar_mass_g_per_mol	60.000000000000000
+result.remaining_acid_capacity_mg_per_l	-58.597901910835880
+result.remaining_acid_capacity_mmol_per_l	-0.97663169851393130
+result.derived_amine_inventory_mmol_per_l	6.6548155876115160
+warnings.count	4.0000000000000000
+warnings.0	The fluid is already below neutrality at the operating temperature, so the usable reserve is exhausted and the remaining capacity is reported as negative or zero
+warnings.1	The measured acid load is taken as the dominant titrant and the amine as the only buffer; dissolved CO2 and the corrosion reaction also protonate the amine, which would make the true amine inventory larger and the remaining capacity in mg/L larger, so the spent fraction is the more robust of the two numbers
+warnings.2	Ideal solution: activity coefficients are not included, and the acids are treated as fully dissociated monoprotic acids
+warnings.3	Ideal-solution buffer shift: activity coefficients are not included, so this is a screening estimate; a rigorous electrolyte flash on the same reaction data gives a smaller shift at high temperature and the true value is bracketed between the two
+=== scenario=dea_highph9p5_acid310_M52p03
+input.amine	DEA
+input.measured_ph	9.5000000000000000
+input.measurement_temperature_c	20.000000000000000
+input.measurement_temperature_k	293.15000000000000
+input.operating_temperature_c	150.00000000000000
+input.operating_temperature_k	423.15000000000000
+input.glycol_mass_fraction	0.0000000000000000
+input.acid_load_mg_per_l	310.00000000000000
+input.acid_molar_mass_g_per_mol	52.030000000000000
+result.amine	DEA
+result.measured_ph	9.5000000000000000
+result.measurement_temperature_c	20.000000000000000
+result.operating_temperature_c	150.00000000000000
+result.pka_at_measurement	9.0421500487229680
+result.measured_ph_at_zero_margin	8.3261525325764620
+result.free_base_fraction_as_found	0.74158797129423470
+result.free_base_fraction_at_zero_margin	0.16129213775788281
+result.reserve_spent_fraction	0.30810731643191300
+result.reserve_remaining_fraction	0.69189268356808700
+result.measured_acid_mg_per_l	310.00000000000000
+result.acid_molar_mass_g_per_mol	52.030000000000000
+result.remaining_acid_capacity_mg_per_l	696.14293613668630
+result.remaining_acid_capacity_mmol_per_l	13.379645130437943
+result.derived_amine_inventory_mmol_per_l	23.056593477333300
+warnings.count	3.0000000000000000
+warnings.0	The measured acid load is taken as the dominant titrant and the amine as the only buffer; dissolved CO2 and the corrosion reaction also protonate the amine, which would make the true amine inventory larger and the remaining capacity in mg/L larger, so the spent fraction is the more robust of the two numbers
+warnings.1	Ideal solution: activity coefficients are not included, and the acids are treated as fully dissociated monoprotic acids
+warnings.2	Ideal-solution buffer shift: activity coefficients are not included, so this is a screening estimate; a rigorous electrolyte flash on the same reaction data gives a smaller shift at high temperature and the true value is bracketed between the two
+=== scenario=dea_lowph6p5_acid310_M52p03
+input.amine	DEA
+input.measured_ph	6.5000000000000000
+input.measurement_temperature_c	20.000000000000000
+input.measurement_temperature_k	293.15000000000000
+input.operating_temperature_c	150.00000000000000
+input.operating_temperature_k	423.15000000000000
+input.glycol_mass_fraction	0.0000000000000000
+input.acid_load_mg_per_l	310.00000000000000
+input.acid_molar_mass_g_per_mol	52.030000000000000
+result.amine	DEA
+result.measured_ph	6.5000000000000000
+result.measurement_temperature_c	20.000000000000000
+result.operating_temperature_c	150.00000000000000
+result.pka_at_measurement	9.0421500487229680
+result.measured_ph_at_zero_margin	8.3261525325764620
+result.free_base_fraction_as_found	0.0028615767775232457
+result.free_base_fraction_at_zero_margin	0.16129213775788281
+result.reserve_spent_fraction	1.1888983853767954
+result.reserve_remaining_fraction	-0.18889838537679537
+result.measured_acid_mg_per_l	310.00000000000000
+result.acid_molar_mass_g_per_mol	52.030000000000000
+result.remaining_acid_capacity_mg_per_l	-49.254419206102050
+result.remaining_acid_capacity_mmol_per_l	-0.94665422268118470
+result.derived_amine_inventory_mmol_per_l	5.9751995879036250
+warnings.count	4.0000000000000000
+warnings.0	The fluid is already below neutrality at the operating temperature, so the usable reserve is exhausted and the remaining capacity is reported as negative or zero
+warnings.1	The measured acid load is taken as the dominant titrant and the amine as the only buffer; dissolved CO2 and the corrosion reaction also protonate the amine, which would make the true amine inventory larger and the remaining capacity in mg/L larger, so the spent fraction is the more robust of the two numbers
+warnings.2	Ideal solution: activity coefficients are not included, and the acids are treated as fully dissociated monoprotic acids
+warnings.3	Ideal-solution buffer shift: activity coefficients are not included, so this is a screening estimate; a rigorous electrolyte flash on the same reaction data gives a smaller shift at high temperature and the true value is bracketed between the two
+=== scenario=dea_ph14_acid310_M52p03
+input.amine	DEA
+input.measured_ph	14.000000000000000
+input.measurement_temperature_c	20.000000000000000
+input.measurement_temperature_k	293.15000000000000
+input.operating_temperature_c	150.00000000000000
+input.operating_temperature_k	423.15000000000000
+input.glycol_mass_fraction	0.0000000000000000
+input.acid_load_mg_per_l	310.00000000000000
+input.acid_molar_mass_g_per_mol	52.030000000000000
+result.amine	DEA
+result.measured_ph	14.000000000000000
+result.measurement_temperature_c	20.000000000000000
+result.operating_temperature_c	150.00000000000000
+result.pka_at_measurement	9.0421500487229680
+result.measured_ph_at_zero_margin	8.3261525325764620
+result.free_base_fraction_as_found	0.99998898092185060
+result.free_base_fraction_at_zero_margin	0.16129213775788281
+result.reserve_spent_fraction	1.3138160073901735e-05
+result.reserve_remaining_fraction	0.99998686183992610
+result.measured_acid_mg_per_l	310.00000000000000
+result.acid_molar_mass_g_per_mol	52.030000000000000
+result.remaining_acid_capacity_mg_per_l	23595079.175977446
+result.remaining_acid_capacity_mmol_per_l	453489.89383004885
+result.derived_amine_inventory_mmol_per_l	540707.76291379240
+warnings.count	3.0000000000000000
+warnings.0	The measured acid load is taken as the dominant titrant and the amine as the only buffer; dissolved CO2 and the corrosion reaction also protonate the amine, which would make the true amine inventory larger and the remaining capacity in mg/L larger, so the spent fraction is the more robust of the two numbers
+warnings.1	Ideal solution: activity coefficients are not included, and the acids are treated as fully dissociated monoprotic acids
+warnings.2	Ideal-solution buffer shift: activity coefficients are not included, so this is a screening estimate; a rigorous electrolyte flash on the same reaction data gives a smaller shift at high temperature and the true value is bracketed between the two
+=== scenario=dea_8p7_at20_to170_glycol45_acid310_M52p03
+input.amine	DEA
+input.measured_ph	8.7000000000000000
+input.measurement_temperature_c	20.000000000000000
+input.measurement_temperature_k	293.15000000000000
+input.operating_temperature_c	170.00000000000000
+input.operating_temperature_k	443.15000000000000
+input.glycol_mass_fraction	0.45000000000000000
+input.acid_load_mg_per_l	310.00000000000000
+input.acid_molar_mass_g_per_mol	52.030000000000000
+result.amine	DEA
+result.measured_ph	8.7000000000000000
+result.measurement_temperature_c	20.000000000000000
+result.operating_temperature_c	170.00000000000000
+result.pka_at_measurement	9.0421500487229680
+result.measured_ph_at_zero_margin	8.5394813771052650
+result.free_base_fraction_as_found	0.31263488588562455
+result.free_base_fraction_at_zero_margin	0.23913323654384688
+result.reserve_spent_fraction	0.90339747657276480
+result.reserve_remaining_fraction	0.096602523427235190
+result.measured_acid_mg_per_l	310.00000000000000
+result.acid_molar_mass_g_per_mol	52.030000000000000
+result.remaining_acid_capacity_mg_per_l	33.149065653860980
+result.remaining_acid_capacity_mmol_per_l	0.63711446576707610
+result.derived_amine_inventory_mmol_per_l	8.6680295132499300
+warnings.count	5.0000000000000000
+warnings.0	The measured acid load is taken as the dominant titrant and the amine as the only buffer; dissolved CO2 and the corrosion reaction also protonate the amine, which would make the true amine inventory larger and the remaining capacity in mg/L larger, so the spent fraction is the more robust of the two numbers
+warnings.1	Ideal solution: activity coefficients are not included, and the acids are treated as fully dissociated monoprotic acids
+warnings.2	Operating temperature 170.0 C is above the range over which the amine correlation is well established (150.0 C); treat the result as indicative
+warnings.3	Glycol mass fraction 0.45 lowers the dielectric constant and raises the apparent pKa; this co-solvent effect is not corrected, and a glycol/water sample measured with an aqueous-calibrated electrode carries a further offset
+warnings.4	Ideal-solution buffer shift: activity coefficients are not included, so this is a screening estimate; a rigorous electrolyte flash on the same reaction data gives a smaller shift at high temperature and the true value is bracketed between the two
+=== refusals=ph_calculator
+refuse.set_measured_ph.negative	REFUSED	java.lang.IllegalArgumentException: Measured pH must be between 0 and 14
+refuse.set_measured_ph.above_14	REFUSED	java.lang.IllegalArgumentException: Measured pH must be between 0 and 14
+refuse.set_measured_ph.nan	REFUSED	java.lang.IllegalArgumentException: Measured pH must be between 0 and 14
+refuse.set_glycol.negative	REFUSED	java.lang.IllegalArgumentException: Glycol mass fraction must be between 0 and 1
+refuse.set_glycol.above_one	REFUSED	java.lang.IllegalArgumentException: Glycol mass fraction must be between 0 and 1
+refuse.set_glycol.nan	REFUSED	java.lang.IllegalArgumentException: Glycol mass fraction must be between 0 and 1
+refuse.set_amine.null	REFUSED	java.lang.IllegalArgumentException: Amine must not be null
+refuse.calculate.no_measured_ph	REFUSED	java.lang.IllegalStateException: Measured pH must be set
+refuse.calculate.no_operating_temperature	REFUSED	java.lang.IllegalStateException: Operating temperature must be set
+refuse.calculate.measurement_at_absolute_zero	REFUSED	java.lang.IllegalArgumentException: Temperature must be positive
+refuse.calculate.measurement_below_absolute_zero	REFUSED	java.lang.IllegalArgumentException: Temperature must be positive
+refuse.calculate.measurement_nan	REFUSED	java.lang.IllegalArgumentException: Temperature must be positive
+refuse.calculate.operating_at_absolute_zero	REFUSED	java.lang.IllegalArgumentException: Temperature must be positive
+refuse.calculate.operating_below_absolute_zero	REFUSED	java.lang.IllegalArgumentException: Temperature must be positive
+refuse.calculate.operating_nan	REFUSED	java.lang.IllegalStateException: Operating temperature must be set
+refuse.zero_margin.no_operating_temperature	REFUSED	java.lang.IllegalStateException: Operating temperature must be set
+=== refusals=alkaline_reserve
+refuse.reserve.no_measured_ph	REFUSED	java.lang.IllegalStateException: Measured pH must be set
+refuse.reserve.no_operating_temperature	REFUSED	java.lang.IllegalStateException: Operating temperature must be set
+refuse.reserve.acid_zero	REFUSED	java.lang.IllegalArgumentException: Measured acid load must be positive
+refuse.reserve.acid_negative	REFUSED	java.lang.IllegalArgumentException: Measured acid load must be positive
+refuse.reserve.molar_mass_zero	REFUSED	java.lang.IllegalArgumentException: Acid molar mass must be positive
+refuse.reserve.molar_mass_negative	REFUSED	java.lang.IllegalArgumentException: Acid molar mass must be positive

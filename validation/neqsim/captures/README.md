@@ -452,6 +452,23 @@ cd validation/neqsim
 ../../tools/gated.sh /tmp/jdk21/bin/java -cp .:neqsim-588eeac.jar AminePhysicalPropertiesProbe > captures/amine_physical_properties_probe.tsv
 ```
 
+## The amine-buffered pH screening
+
+**`AmineBufferedPHProbe` records the `BufferAmine` pKa correlations, the water neutral-pH
+correlation, the verdict bands and free-base fractions, the buffered-pH temperature
+correction with its warning boundaries, the fixed 60-step zero-margin bisection, and the
+alkaline-reserve calculation with and without an acid load and molar mass.** Each scenario
+prints Celsius and kelvin inputs, the class's mg/L and g/mol acid inputs, every result
+getter, and the warning list; absent or undefined result values are the class's `NaN`.
+The refusal block records every out-of-range setter and missing-state exception, and the
+zero-margin block records the state restored after bisection.
+
+```bash
+cd validation/neqsim
+../../tools/gated.sh /tmp/jdk21/bin/javac -proc:none -cp neqsim-588eeac.jar AmineBufferedPHProbe.java
+../../tools/gated.sh /tmp/jdk21/bin/java -cp .:neqsim-588eeac.jar AmineBufferedPHProbe > captures/amine_buffered_ph_probe.tsv
+```
+
 ## Adsorption isotherms and parameters
 
 **`AdsorptionProbe` records the four `solidadsorption` isotherms that produce a number.**
