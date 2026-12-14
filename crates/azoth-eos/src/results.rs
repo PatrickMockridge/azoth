@@ -5936,6 +5936,48 @@ impl CalcResult for AmineDiffusivityResult {
     }
 }
 
+/// Result of `eos.amine_physical_properties`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct AminePhysicalPropertiesResult {
+    /// The aqueous amine dynamic viscosity.
+    pub mu: DynamicViscosity,
+    /// The liquid thermal conductivity.
+    pub k: ThermalConductivity,
+    /// The physical-properties density.
+    pub density: MassDensity,
+    /// The kinematic viscosity, viscosity over the phase's own density.
+    pub kinematic_viscosity: DiffusionCoefficient,
+    /// The CO2 effective diffusion coefficient the class overwrites.
+    pub d_co2: DiffusionCoefficient,
+    /// The MDEA effective diffusion coefficient the class overwrites.
+    pub d_mdea: DiffusionCoefficient,
+    /// Each component's effective coefficient, the row rule a repeated call answers.
+    pub d_effective: Vec<f64>,
+    /// The matrix the class builds.
+    pub d_binary: Vec<Vec<f64>>,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for AminePhysicalPropertiesResult {
+    const CALC_ID: &'static str = "eos.amine_physical_properties";
+    const FIELDS: &'static [&'static str] = &[
+        "mu",
+        "k",
+        "density",
+        "kinematic_viscosity",
+        "d_co2",
+        "d_mdea",
+        "d_effective",
+        "d_binary",
+        "warnings",
+    ];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
 /// Result of `eos.wilke_viscosity`.
 #[derive(Debug, Clone, PartialEq)]
 pub struct WilkeViscosityResult {

@@ -18,9 +18,9 @@ const MIN_PURE_CONDUCTIVITY: f64 = 1.0e-10;
 ///
 /// The pure conductivities are the LIQCOND polynomials at `T`, each floored at
 /// [`MIN_PURE_CONDUCTIVITY`]. They are mixed by **mass** fraction:
-/// `k = sum_i w_i k_i - c sum_{i<j} w_i w_j |k_i - k_j|`. The Missenard factor
-/// `0.98 + 0.0079 Pr sqrt(Tr)` is applied where `use_pressure_correction` is set and the
-/// state is inside its window (`Tr < 0.95` and `Pr >= 0.01`); it is never below one.
+/// `k = sum_i w_i k_i - c sum_{i<j} w_i w_j |k_i - k_j|`. The CHEMPAK Missenard-derived
+/// factor is applied where `use_pressure_correction` is set and the state is inside its
+/// window (`Tr < 0.95` and `Pr >= 0.01`, with `Pr <= 0.5` bypassed); it is never below one.
 ///
 /// # Errors
 /// * [`azoth_core::AzothError::InvalidInput`] if the vectors differ in length or the
@@ -163,10 +163,14 @@ pub fn filippov_conductivity(
     })
 }
 
-/// `getMissenardPressureCorrection`: `0.98 + 0.0079 Pr sqrt(Tr)`, clamped up to one and
-/// switched off outside `Tr < 0.95` and `Pr >= 0.01`.
+/// `getMissenardPressureCorrection`, the CHEMPAK Missenard-derived factor:
+/// `0.98 + 0.0079 Pr Tr**1.4 + 0.63 Tr**1.2 Pr/(30 + Pr)`, clamped up to one and
+/// switched off outside `Tr < 0.95` and `Pr >= 0.01`, with the `Pr <= 0.5` bypass.
 fn missenard_pressure_correction(temperature: f64, pressure: f64, tc_mix: f64, pc_mix: f64) -> f64 {
-    if pc_mix <= 0.0 || tc_mix <= 0.0 {
+    if !pc_mix.is_finite() || !tc_mix.is_finite() {
+        return f64::NAN;
+    }
+    if pc_mix < 1.0e-10 || tc_mix < 1.0e-10 {
         return 1.0;
     }
     let reduced_temperature = temperature / tc_mix;
@@ -174,6 +178,13 @@ fn missenard_pressure_correction(temperature: f64, pressure: f64, tc_mix: f64, p
     if reduced_temperature >= 0.95 || reduced_pressure < 0.01 {
         return 1.0;
     }
-    let factor = 0.98 + 0.0079 * reduced_pressure * reduced_temperature.sqrt();
+    if reduced_temperature > 0.0 && reduced_pressure <= 0.5 {
+        return 1.0;
+    }
+    let tr_fifth = reduced_temperature.powf(0.2);
+    let tr_six_fifths = reduced_temperature * tr_fifth;
+    let factor = 0.98
+        + 0.0079 * reduced_pressure * tr_six_fifths * tr_fifth
+        + 0.63 * tr_six_fifths * (reduced_pressure / (30.0 + reduced_pressure));
     factor.max(1.0)
 }

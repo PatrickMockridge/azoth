@@ -2401,6 +2401,113 @@ impl From<&azoth_eos::results::AmineMolarityResult> for PyAmineMolarityResult {
         }
     }
 }
+/// Result of `eos.amine_physical_properties`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "AminePhysicalPropertiesResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyAminePhysicalPropertiesResult {
+    /// the aqueous amine dynamic viscosity, `AmineViscosity.calcViscosity`.
+    #[pyo3(get)]
+    pub mu: PyQty,
+    /// the liquid thermal conductivity, `FilippovConductivityMethod.calcConductivity` at the class's 0.72 interaction and Missenard correction.
+    #[pyo3(get)]
+    pub k: PyQty,
+    /// the physical-properties density, the gas `Density` calculator's `calcDensity`; with volume correction on it applies the weighted sum.
+    #[pyo3(get)]
+    pub density: PyQty,
+    /// `calcKinematicViscosity`: the viscosity divided by the phase's own density `M_mix / molar_volume`.
+    #[pyo3(get)]
+    pub kinematic_viscosity: PyQty,
+    /// the CO2 coefficient `AmineDiffusivity` writes into `effectiveDiffusionCoefficient`; zero where the MDEA, MDEA+ or CO2 lookup fails.
+    #[pyo3(get)]
+    pub d_co2: PyQty,
+    /// the MDEA coefficient it writes; zero where a lookup fails.
+    #[pyo3(get)]
+    pub d_mdea: PyQty,
+    /// the row rule a repeated `calcDiffusionCoefficients` answers: the MDEA coefficient on the MDEA component and the CO2 coefficient on every other.
+    #[pyo3(get)]
+    pub d_effective: Vec<PyQty>,
+    /// the matrix `calcDiffusionCoefficients` builds: the MDEA coefficient on each MDEA row and the CO2 coefficient on every other row; zeros after a failed lookup.
+    #[pyo3(get)]
+    pub d_binary: Vec<Vec<PyQty>>,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyAminePhysicalPropertiesResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "AminePhysicalPropertiesResult(mu={:?}, k={:?}, density={:?}, kinematic_viscosity={:?}, d_co2={:?}, d_mdea={:?}, d_effective={:?}, d_binary={:?}, {} warning(s))",
+            self.mu,
+            self.k,
+            self.density,
+            self.kinematic_viscosity,
+            self.d_co2,
+            self.d_mdea,
+            self.d_effective,
+            self.d_binary,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::AminePhysicalPropertiesResult> for PyAminePhysicalPropertiesResult {
+    fn from(r: &azoth_eos::results::AminePhysicalPropertiesResult) -> Self {
+        Self {
+            mu: PyQty {
+                magnitude_si: r.mu.value,
+                unit: "Pa*s".to_string(),
+            },
+            k: PyQty {
+                magnitude_si: r.k.value,
+                unit: "W/(m*K)".to_string(),
+            },
+            density: PyQty {
+                magnitude_si: r.density.value,
+                unit: "kg/m**3".to_string(),
+            },
+            kinematic_viscosity: PyQty {
+                magnitude_si: r.kinematic_viscosity.value,
+                unit: "m**2/s".to_string(),
+            },
+            d_co2: PyQty {
+                magnitude_si: r.d_co2.value,
+                unit: "m**2/s".to_string(),
+            },
+            d_mdea: PyQty {
+                magnitude_si: r.d_mdea.value,
+                unit: "m**2/s".to_string(),
+            },
+            d_effective: r
+                .d_effective
+                .iter()
+                .map(|v| PyQty {
+                    magnitude_si: *v,
+                    unit: "m**2/s".to_string(),
+                })
+                .collect(),
+            d_binary: r
+                .d_binary
+                .iter()
+                .map(|row| {
+                    row.iter()
+                        .map(|v| PyQty {
+                            magnitude_si: *v,
+                            unit: "m**2/s".to_string(),
+                        })
+                        .collect()
+                })
+                .collect(),
+            warnings: transport(&r.warnings),
+        }
+    }
+}
 /// Result of `eos.amine_system`, transported.
 #[pyclass(
     frozen,

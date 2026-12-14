@@ -53,9 +53,9 @@ A **direct** model: a computation over vectors, with no iteration and therefore 
 
 - **the mixing rule weights by mass fraction**, NeqSim's `getWtFrac(i)` formed from `z` and the pure molar masses: `k = sum_i w_i k_i - c sum_{i<j} w_i w_j |k_i - k_j|`, with `c = 0.72` in the class.
 
-- the Missenard correction is `q = 0.98 + 0.0079 Pr sqrt(Tr)`, with `Tc` and `Pc` the **mole-fraction** means, `Tr = T/Tc_mix`, `Pr = P/Pc_mix`; it is `1.0` at `Tr >= 0.95` or `Pr < 0.01`, is never allowed below `1.0`, and is applied only where `use_pressure_correction` is set.
+- the pressure factor is CHEMPAK's `q = 0.98 + 0.0079 Pr Tr**1.4 + 0.63 Tr**1.2 Pr/(30 + Pr)`, with `Tc` and `Pc` the **mole-fraction** means (`Tr = T/Tc_mix`, `Pr = P/Pc_mix`), `1.0` at `Tr >= 0.95`, `Pr < 0.01` or `Pr <= 0.5`, floored at `1.0`.
 
-- **the correction uses the absolute pressure, not `P - Psat`.** The class's javadoc says the latter; its code reads `getPressure()`, and the port carries the code.
+- **the correction uses the absolute pressure, not `P - Psat`.** The class's javadoc writes the ratio to `lambda(T, Psat)`; its code reads `getPressure()`, and the port carries the code.
 
 - `Pc` and `P` must be in the same unit for the ratio; this id takes both in Pa, and the capture's bar values are converted at the boundary.
 
@@ -68,7 +68,7 @@ A **direct** model: a computation over vectors, with no iteration and therefore 
 |---|---|---|
 | `co2_water_aqueous_phase` | liquid_conductivity = [[0.251502, 0.0005238919, -3.82111e-06], [-0.384, 0.00525, -6.37e-06]], molar_mass = [0.04401, 0.018015], z = [0.0006691762234084198, 0.9993308237765915], tc = [304.19, 647.3], pc = [7381500.0, 22089000.0], T = 313.15, P = 5000000.0, filippov_coefficient = 0.72, use_pressure_correction = True | k = 0.6337077403924924, pressure_correction = 1.0, pure_component_conductivity = [0.040849534691025036, 0.6353766836750003] |
 | `methane_nbutane_oil_phase` | liquid_conductivity = [[0.290304, -0.0004720407, -4.320339e-06], [0.24688, -0.0004719916, -6.249512e-08]], molar_mass = [0.016043, 0.058123], z = [0.09542082642782022, 0.9045791735721797], tc = [190.55999999999997, 425.12], pc = [4599000.0, 3796000.0], T = 300.0, P = 2000000.0, filippov_coefficient = 0.72, use_pressure_correction = True | k = 0.09486574751651838, pressure_correction = 1.0, pure_component_conductivity = [1e-10, 0.0996579592] |
-| `water_300k_1000bara` | liquid_conductivity = [[-0.384, 0.00525, -6.37e-06]], molar_mass = [0.018015], z = [1.0], tc = [647.3], pc = [22089000.0], T = 300.0, P = 100000000.0, filippov_coefficient = 0.72, use_pressure_correction = True | k = 0.6203856060798368, pressure_correction = 1.004347751464848, pure_component_conductivity = [0.6177000000000002] |
+| `water_300k_1000bara` | liquid_conductivity = [[-0.384, 0.00525, -6.37e-06]], molar_mass = [0.018015], z = [1.0], tc = [647.3], pc = [22089000.0], T = 300.0, P = 100000000.0, filippov_coefficient = 0.72, use_pressure_correction = True | k = 0.6331503357316149, pressure_correction = 1.0250126853352999, pure_component_conductivity = [0.6177000000000002] |
 
 ## How far this is checked
 **`partially_verified`** — exercised against expectations pinned in its own spec, with no independent oracle recorded for it - **the normal case rather than a defect**.
@@ -83,6 +83,6 @@ declared checks *that call* could not evaluate.
 ## References
 
 - Filippov, L. P. (1955). "Teploprovodnost' zhidkikh smesey." Vestnik Moskovskogo Universiteta, Seriya Fiziko-Matematicheskikh i Estestvennykh Nauk 8, 67-69.
-- Missenard, F. A. (1965). Comptes Rendus 260, 5521. The pressure correction.
+- CHEMPAK Operating and Reference Manual, version 4 (January 1998), section 8.6.5 (Danner and Daubert). The pressure factor the class implements.
 - Poling, B. E.; Prausnitz, J. M.; O'Connell, J. P. (2001). "The Properties of Gases and Liquids", 5th edition, Chapter 10.
 - NeqSim master, `physicalproperties/methods/liquidphysicalproperties/conductivity/FilippovConductivityMethod.java`, Apache-2.0, commit 588eeac33876026318887e4ef4a5697e0cfe9a80.

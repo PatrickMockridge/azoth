@@ -4,14 +4,14 @@ kind = "direct"
 assumptions = [
     "each pure component's conductivity is the LIQCOND polynomial `c0 + c1 T + c2 T^2`, floored at `1e-10` W/(m K) where it would go negative - NeqSim's own floor, and reachable: methane's polynomial crosses zero near 290 K.\n",
     "**the mixing rule weights by mass fraction**, NeqSim's `getWtFrac(i)` formed from `z` and the pure molar masses: `k = sum_i w_i k_i - c sum_{i<j} w_i w_j |k_i - k_j|`, with `c = 0.72` in the class.\n",
-    "the Missenard correction is `q = 0.98 + 0.0079 Pr sqrt(Tr)`, with `Tc` and `Pc` the **mole-fraction** means, `Tr = T/Tc_mix`, `Pr = P/Pc_mix`; it is `1.0` at `Tr >= 0.95` or `Pr < 0.01`, is never allowed below `1.0`, and is applied only where `use_pressure_correction` is set.\n",
-    "**the correction uses the absolute pressure, not `P - Psat`.** The class's javadoc says the latter; its code reads `getPressure()`, and the port carries the code.\n",
+    "the pressure factor is CHEMPAK's `q = 0.98 + 0.0079 Pr Tr**1.4 + 0.63 Tr**1.2 Pr/(30 + Pr)`, with `Tc` and `Pc` the **mole-fraction** means (`Tr = T/Tc_mix`, `Pr = P/Pc_mix`), `1.0` at `Tr >= 0.95`, `Pr < 0.01` or `Pr <= 0.5`, floored at `1.0`.\n",
+    "**the correction uses the absolute pressure, not `P - Psat`.** The class's javadoc writes the ratio to `lambda(T, Psat)`; its code reads `getPressure()`, and the port carries the code.\n",
     "`Pc` and `P` must be in the same unit for the ratio; this id takes both in Pa, and the capture's bar values are converted at the boundary.\n",
     "the final conductivity is floored at `1e-10` W/(m K) as well, so a mixture of negative polynomials cannot answer a negative conductivity.\n",
 ]
 references = [
     "Filippov, L. P. (1955). \"Teploprovodnost' zhidkikh smesey.\" Vestnik Moskovskogo Universiteta, Seriya Fiziko-Matematicheskikh i Estestvennykh Nauk 8, 67-69.",
-    "Missenard, F. A. (1965). Comptes Rendus 260, 5521. The pressure correction.",
+    "CHEMPAK Operating and Reference Manual, version 4 (January 1998), section 8.6.5 (Danner and Daubert). The pressure factor the class implements.",
     "Poling, B. E.; Prausnitz, J. M.; O'Connell, J. P. (2001). \"The Properties of Gases and Liquids\", 5th edition, Chapter 10.",
     "NeqSim master, `physicalproperties/methods/liquidphysicalproperties/conductivity/FilippovConductivityMethod.java`, Apache-2.0, commit 588eeac33876026318887e4ef4a5697e0cfe9a80.",
 ]

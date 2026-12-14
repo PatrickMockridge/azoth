@@ -7,6 +7,7 @@ NeqSim's ``FilippovConductivityMethod.calcConductivity`` and its two helpers.
 
 from __future__ import annotations
 
+import math
 from collections.abc import Sequence
 from typing import Any
 
@@ -20,6 +21,29 @@ CALC_ID = "eos.filippov_conductivity"
 
 #: The floor NeqSim puts under a pure component's polynomial, in W/(m K).
 MIN_PURE_CONDUCTIVITY = 1.0e-10
+
+
+def _missenard_pressure_correction(
+    temperature: float, pressure: float, tc_mix: float, pc_mix: float
+) -> float:
+    if not math.isfinite(tc_mix) or not math.isfinite(pc_mix):
+        return math.nan
+    if pc_mix < 1.0e-10 or tc_mix < 1.0e-10:
+        return 1.0
+    reduced_temperature = temperature / tc_mix
+    reduced_pressure = pressure / pc_mix
+    if reduced_temperature >= 0.95 or reduced_pressure < 0.01:
+        return 1.0
+    if reduced_temperature > 0.0 and reduced_pressure <= 0.5:
+        return 1.0
+    tr_fifth = math.pow(reduced_temperature, 0.2)
+    tr_six_fifths = reduced_temperature * tr_fifth
+    factor = (
+        0.98
+        + 0.0079 * reduced_pressure * tr_six_fifths * tr_fifth
+        + 0.63 * tr_six_fifths * (reduced_pressure / (30.0 + reduced_pressure))
+    )
+    return max(factor, 1.0)
 
 
 def filippov_conductivity(
@@ -37,10 +61,10 @@ def filippov_conductivity(
 
     The pure conductivities are the LIQCOND polynomials at ``T``, each floored at
     ``1e-10`` W/(m K), mixed by **mass** fraction:
-    ``k = sum_i w_i k_i - c sum_{i<j} w_i w_j |k_i - k_j|``. The Missenard factor
-    ``0.98 + 0.0079 Pr sqrt(Tr)`` is applied where ``use_pressure_correction`` is set
-    and the state is inside its window (``Tr < 0.95`` and ``Pr >= 0.01``); it is never
-    below one.
+    ``k = sum_i w_i k_i - c sum_{i<j} w_i w_j |k_i - k_j|``. The CHEMPAK
+    Missenard-derived factor is applied where ``use_pressure_correction`` is set and the
+    state is inside its window (``Tr < 0.95`` and ``Pr >= 0.01``, with ``Pr <= 0.5``
+    bypassed); it is never below one.
 
     Args:
         liquid_conductivity: one row of three coefficients (``LIQCOND1``-``LIQCOND3``)
@@ -133,11 +157,8 @@ def filippov_conductivity(
     tc_mix = sum(float(z[i]) * critical_temperatures[i] for i in range(count))
     pc_mix = sum(float(z[i]) * critical_pressures[i] for i in range(count))
     applied = 1.0
-    if use_pressure_correction and tc_mix > 0.0 and pc_mix > 0.0:
-        reduced_temperature = temperature / tc_mix
-        reduced_pressure = pressure / pc_mix
-        if reduced_temperature < 0.95 and reduced_pressure >= 0.01:
-            applied = max(0.98 + 0.0079 * reduced_pressure * reduced_temperature**0.5, 1.0)
+    if use_pressure_correction:
+        applied = _missenard_pressure_correction(temperature, pressure, tc_mix, pc_mix)
     k *= applied
 
     apply_checks(checks.derived, lambda name: k if name == "k" else None, warnings)

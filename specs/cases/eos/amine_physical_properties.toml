@@ -1,0 +1,191 @@
+model = "eos.amine_physical_properties"
+
+
+[[cases]]
+id = "mdea_loaded_313k_10bar"
+tolerance = 1e-12
+source = "NeqSim master `AminePhysicalProperties` at pin 588eeac: SRK state `mdea_loaded_313k_10bar` from `validation/neqsim/AminePhysicalPropertiesProbe.java`, captured in `validation/neqsim/captures/amine_physical_properties_probe.tsv`."
+[cases.inputs]
+components = ["MDEA", "MDEA+", "CO2", "water"]
+T = 313.15
+P = 1000000.0
+z = [0.15, 0.05, 0.05, 0.75]
+molar_volume = 4.8445440855176645e-05
+volume_correction = [2.0161862647449125e-05, 0.0, 3.3275935232260905e-06, 5.835437709502681e-06]
+use_volume_correction = true
+[cases.expected]
+mu = 1.0316716892671983e+152
+k = 0.5798674957316389
+density = 968.5941800309753
+kinematic_viscosity = 1.2622947292370015e+149
+d_co2 = 2.5981000399706326e-92
+d_mdea = 3.9689863331445584e-10
+d_effective = [3.9689863331445584e-10, 2.5981000399706326e-92, 2.5981000399706326e-92, 2.5981000399706322e-92]
+
+[[cases]]
+id = "mdea_light_loading_313k_10bar"
+tolerance = 1e-12
+source = "NeqSim master `AminePhysicalProperties` at pin 588eeac: SRK state `mdea_light_loading_313k_10bar` from `validation/neqsim/AminePhysicalPropertiesProbe.java`, captured in `validation/neqsim/captures/amine_physical_properties_probe.tsv`."
+[cases.inputs]
+components = ["MDEA", "MDEA+", "CO2", "water"]
+T = 313.15
+P = 1000000.0
+z = [0.15, 0.0001, 0.0499, 0.8]
+molar_volume = 4.267437561175469e-05
+volume_correction = [2.0161862647449125e-05, 0.0, 3.3275935232260905e-06, 5.835437709502681e-06]
+use_volume_correction = true
+[cases.expected]
+mu = 0.00532924127512007
+k = 0.5720087098805056
+density = 990.7770397192048
+kinematic_viscosity = 6.592976139896352e-06
+d_co2 = 3.1695919887238185e-08
+d_mdea = 4.616321576598657e-10
+d_effective = [4.616321576598657e-10, 3.1695919887238185e-08, 3.1695919887238185e-08, 3.169591988723818e-08]
+
+[[cases]]
+id = "mdea_unloaded_313k_10bar"
+tolerance = 1e-12
+source = "NeqSim master `AminePhysicalProperties` at pin 588eeac: SRK state `mdea_unloaded_313k_10bar` from `validation/neqsim/AminePhysicalPropertiesProbe.java`, captured in `validation/neqsim/captures/amine_physical_properties_probe.tsv`."
+[cases.inputs]
+components = ["MDEA", "CO2", "water"]
+T = 313.15
+P = 1000000.0
+z = [0.15, 0.05, 0.8]
+molar_volume = 4.2664417568460464e-05
+volume_correction = [2.0161862647449125e-05, 3.3275935232260905e-06, 5.835437709502681e-06]
+use_volume_correction = true
+[cases.expected]
+mu = 0.005323550803106683
+k = 0.571871568658221
+density = 990.8511825351201
+kinematic_viscosity = 6.585853397736089e-06
+d_co2 = 0.0
+d_mdea = 0.0
+d_effective = [0.0, 0.0, 0.0]
+
+[[cases]]
+id = "amdea_pz_313k_10bar"
+tolerance = 1e-12
+source = "NeqSim master `AminePhysicalProperties` at pin 588eeac: SRK state `amdea_pz_313k_10bar` from `validation/neqsim/AminePhysicalPropertiesProbe.java`, captured in `validation/neqsim/captures/amine_physical_properties_probe.tsv`."
+[cases.inputs]
+components = ["MDEA", "MDEA+", "Piperazine", "Piperazine+", "CO2", "water"]
+T = 313.15
+P = 1000000.0
+z = [0.12, 0.03, 0.03, 0.02, 0.05, 0.75]
+molar_volume = 4.675489953654459e-05
+volume_correction = [2.0161862647449125e-05, 0.0, 1.5712411001372697e-05, 0.0, 3.3275935232260905e-06, 5.835437709502681e-06]
+use_volume_correction = true
+[cases.expected]
+mu = 5.686655993075793e+74
+k = 0.5933681739296806
+density = 964.9535712930276
+kinematic_viscosity = 7.007312786815087e+71
+d_co2 = 3.316186542985695e-50
+d_mdea = 4.983002615971267e-10
+d_effective = [4.983002615971267e-10, 3.3161865429856953e-50, 3.3161865429856953e-50, 3.3161865429856953e-50, 3.316186542985695e-50, 3.316186542985695e-50]
+
+[[cases]]
+id = "mea_loaded_313k_10bar"
+tolerance = 1e-12
+source = "NeqSim master `AminePhysicalProperties` at pin 588eeac: SRK state `mea_loaded_313k_10bar` from `validation/neqsim/AminePhysicalPropertiesProbe.java`, captured in `validation/neqsim/captures/amine_physical_properties_probe.tsv`."
+[cases.inputs]
+components = ["MEA", "MEA+", "CO2", "water"]
+T = 313.15
+P = 1000000.0
+z = [0.15, 0.05, 0.05, 0.75]
+molar_volume = 3.522997894699336e-05
+volume_correction = [1.0719874306013377e-05, 0.0, 3.3275935232260905e-06, 5.835437709502681e-06]
+use_volume_correction = true
+[cases.expected]
+mu = 1.1594284769453256e+110
+k = 0.5575980994395898
+density = 962.1490307536599
+kinematic_viscosity = 1.4599364020608918e+107
+d_co2 = 0.0
+d_mdea = 0.0
+d_effective = [0.0, 0.0, 0.0, 0.0]
+
+[[cases]]
+id = "dea_loaded_313k_10bar"
+tolerance = 1e-12
+source = "NeqSim master `AminePhysicalProperties` at pin 588eeac: SRK state `dea_loaded_313k_10bar` from `validation/neqsim/AminePhysicalPropertiesProbe.java`, captured in `validation/neqsim/captures/amine_physical_properties_probe.tsv`."
+[cases.inputs]
+components = ["DEA", "DEA+", "CO2", "water"]
+T = 313.15
+P = 1000000.0
+z = [0.15, 0.05, 0.05, 0.75]
+molar_volume = 4.535457386768831e-05
+volume_correction = [1.712459215464927e-05, 0.0, 3.3275935232260905e-06, 5.835437709502681e-06]
+use_volume_correction = true
+[cases.expected]
+mu = 5.1138748772148366e+203
+k = 0.5768304132255431
+density = 980.3185283253554
+kinematic_viscosity = 6.186611608851789e+200
+d_co2 = 0.0
+d_mdea = 0.0
+d_effective = [0.0, 0.0, 0.0, 0.0]
+
+[[cases]]
+id = "mdea_light_loading_353k_10bar"
+tolerance = 1e-12
+source = "NeqSim master `AminePhysicalProperties` at pin 588eeac: SRK state `mdea_light_loading_353k_10bar` from `validation/neqsim/AminePhysicalPropertiesProbe.java`, captured in `validation/neqsim/captures/amine_physical_properties_probe.tsv`."
+[cases.inputs]
+components = ["MDEA", "MDEA+", "CO2", "water"]
+T = 353.15
+P = 1000000.0
+z = [0.15, 0.0001, 0.0499, 0.8]
+molar_volume = 4.429040474296359e-05
+volume_correction = [2.0161862647449125e-05, 0.0, 3.3275935232260905e-06, 5.835437709502681e-06]
+use_volume_correction = true
+[cases.expected]
+mu = 0.0014356083277979683
+k = 0.6035939124347626
+density = 946.828409359716
+kinematic_viscosity = 1.8432938059045813e-06
+d_co2 = 7.317009989448049e-08
+d_mdea = 1.119197579513926e-09
+d_effective = [1.119197579513926e-09, 7.317009989448049e-08, 7.317009989448049e-08, 7.317009989448048e-08]
+
+[[cases]]
+id = "mdea_light_loading_313k_1000bar"
+tolerance = 1e-12
+source = "NeqSim master `AminePhysicalProperties` at pin 588eeac: SRK state `mdea_light_loading_313k_1000bar` from `validation/neqsim/AminePhysicalPropertiesProbe.java`, captured in `validation/neqsim/captures/amine_physical_properties_probe.tsv`."
+[cases.inputs]
+components = ["MDEA", "MDEA+", "CO2", "water"]
+T = 313.15
+P = 100000000.0
+z = [0.15, 0.0001, 0.0499, 0.8]
+molar_volume = 4.160603996908366e-05
+volume_correction = [2.0161862647449125e-05, 0.0, 3.3275935232260905e-06, 5.835437709502681e-06]
+use_volume_correction = true
+[cases.expected]
+mu = 0.00532924127512007
+k = 0.5930359605549037
+density = 1022.141932145911
+kinematic_viscosity = 6.427923662840524e-06
+d_co2 = 3.1695919887238185e-08
+d_mdea = 4.514370472809276e-10
+d_effective = [4.514370472809276e-10, 3.1695919887238185e-08, 3.1695919887238185e-08, 3.169591988723818e-08]
+
+[[cases]]
+id = "cpa_amine_system_mdea_50wt_l0_4"
+tolerance = 1e-12
+source = "NeqSim master `AminePhysicalProperties` at pin 588eeac: the aqueous phase of `AmineSystem.createSystem()` for `mdea_50wt_l0_4` from `validation/neqsim/AminePhysicalPropertiesProbe.java`, captured in `validation/neqsim/captures/amine_physical_properties_probe.tsv`."
+[cases.inputs]
+components = ["CO2", "water", "MDEA", "MDEA+", "H3O+", "OH-", "HCO3-", "CO3--"]
+T = 313.15
+P = 101325.0
+z = [2.473170485488408e-06, 0.8676372561305287, 0.1316759153900927, 7.158128819382891e-05, 0.00027059640190158553, 3.00270897781011e-09, 0.00034217454479078117, 7.129783230484439e-11]
+molar_volume = 3.180435475757997e-05
+volume_correction = [0.0, -7.17999415933307e-08, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+use_volume_correction = true
+[cases.expected]
+mu = 0.004912121833137698
+k = 0.6353731340509438
+density = 983.9797183615561
+kinematic_viscosity = 4.9823375478980824e-06
+d_co2 = 3.313556028142401e-08
+d_mdea = 3.9551917842847726e-10
+d_effective = [3.313556028142401e-08, 3.3135560281424035e-08, 3.9551917842847726e-10, 3.313556028142401e-08, 3.313556028142401e-08, 3.313556028142401e-08, 3.3135560281424015e-08, 3.313556028142401e-08]

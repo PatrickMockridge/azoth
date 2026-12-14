@@ -524,6 +524,19 @@ lead = "azoth-lead-core"
 skills = []
 
 [[id]]
+id = "eos.amine_physical_properties"
+name = "An amine phase's physical properties by NeqSim's AMINE model"
+kind = "model"
+namespace = "eos"
+summary = "The four calculators AminePhysicalProperties installs for an aqueous amine phase, and the viscosity, conductivity, density, kinematic viscosity and diffusivities they answer."
+summary_source = "spec"
+verification = "partially_verified"
+source_standard = "NeqSim master `AminePhysicalProperties`"
+group = "core"
+lead = "azoth-lead-core"
+skills = []
+
+[[id]]
 id = "eos.amine_system"
 name = "An amine solvent's system slate and screening accessors"
 kind = "model"
