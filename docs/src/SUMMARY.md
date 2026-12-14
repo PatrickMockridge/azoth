@@ -428,6 +428,7 @@
   - [Bow-tie risk](./process/bow_tie.md)
   - [Predictive bubble transfer-zone orifice release](./process/bubble_transfer_zone_release.md)
   - [Check valve leak relief](./process/check_valve_leak_relief.md)
+  - [CO2 capture template screening](./process/co2_capture_template.md)
   - [Component-selective drift-flux orifice release](./process/component_selective_release.md)
   - [Component splitter](./process/component_splitter.md)
   - [Compressor](./process/compressor.md)

@@ -105,6 +105,7 @@ ARGUMENT_DEFAULTS: dict[tuple[str, str], str] = {
     ("process.rate_based_packed_column", "transfer_components"): "[]",
     ("process.simple_amine_absorber", "sour_gas_components"): "[]",
     ("process.simple_amine_absorber", "lean_amine_components"): "[]",
+    ("process.co2_capture_template", "feed_components"): "[]",
     # The fluid is stated by names or by a record slate, exactly one; an absent name list is
     # the empty one, which the wrapper maps back to `None` so the alternative can be read.
     ("eos.umr_pru_mc_flash", "components"): "[]",

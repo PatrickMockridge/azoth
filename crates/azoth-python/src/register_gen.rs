@@ -432,6 +432,7 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<crate::transport_gen::PyBowTieResult>()?;
     m.add_class::<crate::transport_gen::PyBubbleTransferZoneReleaseResult>()?;
     m.add_class::<crate::transport_gen::PyCheckValveLeakReliefResult>()?;
+    m.add_class::<crate::transport_gen::PyCo2CaptureTemplateResult>()?;
     m.add_class::<crate::transport_gen::PyComponentSelectiveReleaseResult>()?;
     m.add_class::<crate::transport_gen::PyComponentSplitterResult>()?;
     m.add_class::<crate::transport_gen::PyCompressorResult>()?;
@@ -1864,6 +1865,7 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
         crate::wrappers_gen::check_valve_leak_relief,
         m
     )?)?;
+    m.add_function(wrap_pyfunction!(crate::process::co2_capture_template, m)?)?;
     m.add_function(wrap_pyfunction!(
         crate::wrappers_gen::component_selective_release,
         m

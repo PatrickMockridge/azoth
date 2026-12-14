@@ -1,0 +1,178 @@
+model = "process.co2_capture_template"
+[[cases]]
+id = "mdea_co2_circulation_pr"
+tolerance = 1e-12
+source = "`validation/neqsim/captures/co2_capture_template_probe.tsv` `circulation.mdea.co2`: 100000 kg/hr flue gas (nitrogen/co2 0.80/0.20), 0.45 mass fraction, 0.90 target, with the class's kg/hr result converted to kg/s."
+[cases.inputs]
+amine_type = "MDEA"
+feed_components = ["nitrogen", "co2"]
+feed_z = [0.80, 0.20]
+gas_flow_rate = 27.77777777777778
+amine_mass_fraction = 0.45
+co2_removal_target = 0.90
+[cases.expected]
+amine_name = "MDEA"
+typical_concentration = 0.45
+reboiler_temperature = 393.15
+max_rich_loading = 0.55
+amine_loss = 4.590906673793517e-05
+is_applicable = true
+co2_fraction = 0.20
+amine_circulation_rate = 101.86611881527125
+[[cases]]
+id = "no_co2_circulation_pr"
+tolerance = 1e-12
+source = "`validation/neqsim/captures/co2_capture_template_probe.tsv` `circulation.mdea.no_co2`: a feed without a CO2 component uses the 0.15 fallback fraction and still returns a circulation rate."
+[cases.inputs]
+feed_components = ["nitrogen", "oxygen"]
+feed_z = [0.80, 0.20]
+gas_flow_rate = 27.77777777777778
+amine_mass_fraction = 0.45
+co2_removal_target = 0.90
+[cases.expected]
+amine_name = "MDEA"
+typical_concentration = 0.45
+reboiler_temperature = 393.15
+max_rich_loading = 0.55
+amine_loss = 4.590906673793517e-05
+is_applicable = false
+co2_fraction = 0.15
+amine_circulation_rate = 76.3995891114535
+[[cases]]
+id = "carbon_dioxide_feed_pr"
+tolerance = 1e-12
+source = "`validation/neqsim/captures/co2_capture_template_probe.tsv` `circulation.carbon_dioxide`: the lowercased `carbon dioxide` name matches the CO2 test and supplies z = 0.25."
+[cases.inputs]
+feed_components = ["nitrogen", "carbon dioxide"]
+feed_z = [0.75, 0.25]
+gas_flow_rate = 27.77777777777778
+amine_mass_fraction = 0.45
+co2_removal_target = 0.90
+[cases.expected]
+amine_name = "MDEA"
+typical_concentration = 0.45
+reboiler_temperature = 393.15
+max_rich_loading = 0.55
+amine_loss = 4.590906673793517e-05
+is_applicable = true
+co2_fraction = 0.25
+amine_circulation_rate = 127.33264851908918
+[[cases]]
+id = "small_delta_duty_pr"
+tolerance = 1e-12
+source = "`validation/neqsim/captures/co2_capture_template_probe.tsv` `duty.mdea.small_delta`: rich 0.25 and lean 0.22 gives a 0.03 delta below the 0.1 floor, so the factor is 0.35/0.1 and the class duty 9.8 GJ/tonne converts to 9.8e6 J/kg."
+[cases.inputs]
+feed_components = ["nitrogen", "oxygen"]
+feed_z = [0.80, 0.20]
+rich_loading = 0.25
+lean_loading = 0.22
+[cases.expected]
+amine_name = "MDEA"
+typical_concentration = 0.45
+reboiler_temperature = 393.15
+max_rich_loading = 0.55
+amine_loss = 4.590906673793517e-05
+is_applicable = false
+co2_fraction = 0.15
+specific_reboiler_duty = 9799999.999999998
+[[cases]]
+id = "negative_delta_duty_pr"
+tolerance = 1e-12
+source = "`validation/neqsim/captures/co2_capture_template_probe.tsv` `duty.mdea.negative_delta`: a negative rich-lean delta is also below the floor and returns the same positive class duty."
+[cases.inputs]
+feed_components = ["nitrogen", "oxygen"]
+feed_z = [0.80, 0.20]
+rich_loading = 0.18
+lean_loading = 0.20
+[cases.expected]
+amine_name = "MDEA"
+typical_concentration = 0.45
+reboiler_temperature = 393.15
+max_rich_loading = 0.55
+amine_loss = 4.590906673793517e-05
+is_applicable = false
+co2_fraction = 0.15
+specific_reboiler_duty = 9799999.999999998
+[[cases]]
+id = "mdea_pz_parse_pr"
+tolerance = 1e-12
+source = "`validation/neqsim/captures/co2_capture_template_probe.tsv` `parse.6.mdeappz`, `enum.mdea_pz.*`: padded lowercase `mdea+pz` resolves to the activated-MDEA row."
+[cases.inputs]
+feed_components = ["nitrogen", "oxygen"]
+feed_z = [0.80, 0.20]
+amine_type = "  mdea+pz  "
+[cases.expected]
+amine_name = "MDEA+PZ"
+typical_concentration = 0.40
+reboiler_temperature = 391.15
+max_rich_loading = 0.60
+amine_loss = 4.590906673793517e-05
+is_applicable = false
+co2_fraction = 0.15
+[[cases]]
+id = "unknown_amine_parse_pr"
+tolerance = 1e-12
+source = "`validation/neqsim/captures/co2_capture_template_probe.tsv` `parse.8.MDEA-PZ`: an unknown name silently resolves to the MDEA row."
+[cases.inputs]
+feed_components = ["nitrogen", "oxygen"]
+feed_z = [0.80, 0.20]
+amine_type = "MDEA-PZ"
+[cases.expected]
+amine_name = "MDEA"
+typical_concentration = 0.45
+reboiler_temperature = 393.15
+max_rich_loading = 0.55
+amine_loss = 4.590906673793517e-05
+is_applicable = false
+co2_fraction = 0.15
+[[cases]]
+id = "mea_family_pr"
+tolerance = 1e-12
+source = "`validation/neqsim/captures/co2_capture_template_probe.tsv` `enum.mea.*`, `loss.mea.*`: the MEA row and its 1.8 kg/MMscf loss converted to kg/m**3."
+[cases.inputs]
+feed_components = ["nitrogen", "oxygen"]
+feed_z = [0.80, 0.20]
+amine_type = "MEA"
+[cases.expected]
+amine_name = "MEA"
+typical_concentration = 0.30
+reboiler_temperature = 391.15
+max_rich_loading = 0.45
+amine_loss = 6.356640009867946e-05
+is_applicable = false
+co2_fraction = 0.15
+[[cases]]
+id = "dea_family_pr"
+tolerance = 1e-12
+source = "`validation/neqsim/captures/co2_capture_template_probe.tsv` `enum.dea.*`, `loss.dea.*`: the DEA row and its 1.5 kg/MMscf loss converted to kg/m**3."
+[cases.inputs]
+feed_components = ["nitrogen", "oxygen"]
+feed_z = [0.80, 0.20]
+amine_type = "DEA"
+[cases.expected]
+amine_name = "DEA"
+typical_concentration = 0.35
+reboiler_temperature = 388.15
+max_rich_loading = 0.50
+amine_loss = 5.297200008223288e-05
+is_applicable = false
+co2_fraction = 0.15
+[[cases]]
+id = "negative_flow_circulation_pr"
+tolerance = 1e-12
+source = "`validation/neqsim/captures/co2_capture_template_probe.tsv` `circulation.negative_flow`: finite negative gas flow is carried through the formula and gives a negative class rate."
+[cases.inputs]
+feed_components = ["nitrogen", "co2"]
+feed_z = [0.80, 0.20]
+gas_flow_rate = -27.77777777777778
+amine_mass_fraction = 0.45
+co2_removal_target = 0.90
+[cases.expected]
+amine_name = "MDEA"
+typical_concentration = 0.45
+reboiler_temperature = 393.15
+max_rich_loading = 0.55
+amine_loss = 4.590906673793517e-05
+is_applicable = true
+co2_fraction = 0.20
+amine_circulation_rate = -101.86611881527125

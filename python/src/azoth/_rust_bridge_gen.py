@@ -119,6 +119,7 @@ from azoth.core.result import (
     ChungViscosityResult,
     ClosedLoopDepositionSolverResult,
     Co2BrinePhaseEquilibriumResult,
+    Co2CaptureTemplateResult,
     Co2ConductivityResult,
     Co2NitricAcidKijFromDensityResult,
     Co2NitricAcidKijResult,
@@ -888,6 +889,7 @@ __all__ = [
     "chung_viscosity",
     "closed_loop_deposition_solver",
     "co2_brine_phase_equilibrium",
+    "co2_capture_template",
     "co2_conductivity",
     "co2_nitric_acid_kij",
     "co2_nitric_acid_kij_from_density",
@@ -10295,6 +10297,33 @@ def check_valve_leak_relief(components: list[str], mole_fractions: list[float], 
         compressibility=result.compressibility,
         specific_heat_ratio=result.specific_heat_ratio,
         assumptions=tuple(result.assumptions),
+        warnings=_warnings(result.warnings),
+    )
+
+
+def co2_capture_template(amine_type: str | None=None, feed_components: list[str] | None=None, feed_z: list[float] | None=None, gas_flow_rate: Q | None=None, amine_mass_fraction: float | None=None, co2_removal_target: float | None=None, rich_loading: float | None=None, lean_loading: float | None=None) -> Co2CaptureTemplateResult:
+    """``process.co2_capture_template``, computed in Rust."""
+    spec = _models_gen.model("process.co2_capture_template")
+    result = _core.co2_capture_template(
+        amine_type,
+        None if feed_components is None else list(feed_components),
+        None if feed_z is None else list(feed_z),
+        None if gas_flow_rate is None else input_to_si(spec, "gas_flow_rate", gas_flow_rate),
+        None if amine_mass_fraction is None else amine_mass_fraction,
+        None if co2_removal_target is None else co2_removal_target,
+        None if rich_loading is None else rich_loading,
+        None if lean_loading is None else lean_loading,
+    )
+    return Co2CaptureTemplateResult(
+        amine_name=result.amine_name,
+        typical_concentration=result.typical_concentration,
+        reboiler_temperature=from_si(result.reboiler_temperature.magnitude_si, result.reboiler_temperature.unit),
+        max_rich_loading=result.max_rich_loading,
+        amine_loss=from_si(result.amine_loss.magnitude_si, result.amine_loss.unit),
+        is_applicable=result.is_applicable,
+        co2_fraction=result.co2_fraction,
+        amine_circulation_rate=None if result.amine_circulation_rate is None else from_si(result.amine_circulation_rate.magnitude_si, result.amine_circulation_rate.unit),
+        specific_reboiler_duty=None if result.specific_reboiler_duty is None else from_si(result.specific_reboiler_duty.magnitude_si, result.specific_reboiler_duty.unit),
         warnings=_warnings(result.warnings),
     )
 

@@ -26615,6 +26615,96 @@ impl From<&azoth_process::models::check_valve_leak_relief::CheckValveLeakReliefR
         }
     }
 }
+/// Result of `process.co2_capture_template`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "Co2CaptureTemplateResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyCo2CaptureTemplateResult {
+    /// the resolved canonical amine display name, MEA, DEA, MDEA or MDEA+PZ.
+    #[pyo3(get)]
+    pub amine_name: String,
+    /// the selected amine row's typical mass fraction, 0.30/0.35/0.45/0.40.
+    #[pyo3(get)]
+    pub typical_concentration: f64,
+    /// the selected amine row's recommended reboiler temperature, the class Celsius value plus 273.15.
+    #[pyo3(get)]
+    pub reboiler_temperature: PyQty,
+    /// the selected amine row's maximum rich loading, 0.45/0.50/0.55/0.60.
+    #[pyo3(get)]
+    pub max_rich_loading: f64,
+    /// `estimateAmineLoss` for the selected amine, the class kg/MMscf converted to kg/m**3; its gas-flow argument is unread.
+    #[pyo3(get)]
+    pub amine_loss: PyQty,
+    /// whether the feed's component names contain a CO2-like component; false when no feed is supplied.
+    #[pyo3(get)]
+    pub is_applicable: bool,
+    /// the first CO2-like feed component's z, or 0.15 when none matches; present with the feed group.
+    #[pyo3(get)]
+    pub co2_fraction: Option<f64>,
+    /// `estimateAmineCirculationRate`, the class kg/hr converted to kg/s; present with the circulation group.
+    #[pyo3(get)]
+    pub amine_circulation_rate: Option<PyQty>,
+    /// `calculateSpecificReboilerDuty`, the class GJ/tonne CO2 converted to J/kg; present with the duty pair.
+    #[pyo3(get)]
+    pub specific_reboiler_duty: Option<PyQty>,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyCo2CaptureTemplateResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "Co2CaptureTemplateResult(amine_name={:?}, typical_concentration={:?}, reboiler_temperature={:?}, max_rich_loading={:?}, amine_loss={:?}, is_applicable={:?}, co2_fraction={:?}, amine_circulation_rate={:?}, specific_reboiler_duty={:?}, {} warning(s))",
+            self.amine_name,
+            self.typical_concentration,
+            self.reboiler_temperature,
+            self.max_rich_loading,
+            self.amine_loss,
+            self.is_applicable,
+            self.co2_fraction,
+            self.amine_circulation_rate,
+            self.specific_reboiler_duty,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_process::models::co2_capture_template::Co2CaptureTemplateResult>
+    for PyCo2CaptureTemplateResult
+{
+    fn from(r: &azoth_process::models::co2_capture_template::Co2CaptureTemplateResult) -> Self {
+        Self {
+            amine_name: r.amine_name.clone(),
+            typical_concentration: r.typical_concentration,
+            reboiler_temperature: PyQty {
+                magnitude_si: r.reboiler_temperature.value,
+                unit: "K".to_string(),
+            },
+            max_rich_loading: r.max_rich_loading,
+            amine_loss: PyQty {
+                magnitude_si: r.amine_loss.value,
+                unit: "kg/m**3".to_string(),
+            },
+            is_applicable: r.is_applicable,
+            co2_fraction: r.co2_fraction,
+            amine_circulation_rate: r.amine_circulation_rate.map(|v| PyQty {
+                magnitude_si: v.value,
+                unit: "kg/s".to_string(),
+            }),
+            specific_reboiler_duty: r.specific_reboiler_duty.map(|v| PyQty {
+                magnitude_si: v.value,
+                unit: "J/kg".to_string(),
+            }),
+            warnings: transport(&r.warnings),
+        }
+    }
+}
 /// Result of `process.component_selective_release`, transported.
 #[pyclass(
     frozen,

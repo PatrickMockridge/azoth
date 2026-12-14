@@ -577,6 +577,9 @@ NON_UNIT_MODELS = {
     "process.simple_amine_regenerator": (
         "the rich-amine stripping and reboiler-duty split over a stream, not a unit"
     ),
+    "process.co2_capture_template": (
+        "the CO2 capture template solvent table and screening estimates, not a unit"
+    ),
 }
 
 

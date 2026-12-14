@@ -697,7 +697,11 @@ Port on demand, as a caller needs them:
   The simple treating pair `SimpleAmineAbsorber` and `SimpleAmineRegenerator` are
   `process.simple_amine_absorber` and `process.simple_amine_regenerator`: the acid-gas
   removal run and design screening, and the rich-amine stripping, lean and acid-gas
-  outlets and reboiler-duty split.
+  outlets and reboiler-duty split. `CO2CaptureTemplate` is
+  `process.co2_capture_template`: the four-row amine table, parsing, applicability,
+  circulation estimate, specific reboiler duty and amine loss; its `create` flowsheet
+  constructor composes `SimpleTEGAbsorber` and the equipment train, and its unit list is
+  recorded in the capture.
 - **Adsorption.** Carried by four ids over the vendored `AdsorptionParameters` table:
   `LangmuirAdsorption` as `eos.langmuir_adsorption`, `FreundlichAdsorption` as
   `eos.freundlich_adsorption`, `SipsAdsorption` as `eos.sips_adsorption` and

@@ -5438,6 +5438,19 @@ lead = "azoth-lead-process"
 skills = ["azoth-relief-load-screening"]
 
 [[id]]
+id = "process.co2_capture_template"
+name = "CO2 capture template screening"
+kind = "model"
+namespace = "process"
+summary = "The amine solvent table, CO2 applicability test, circulation estimate, specific reboiler duty and amine-loss estimate of NeqSim's CO2CaptureTemplate."
+summary_source = "spec"
+verification = "partially_verified"
+source_standard = "NeqSim process/design/template/CO2CaptureTemplate.java"
+group = "process"
+lead = "azoth-lead-process"
+skills = []
+
+[[id]]
 id = "process.component_selective_release"
 name = "Component-selective drift-flux orifice release"
 kind = "model"

@@ -561,6 +561,7 @@ SELF_ASSERTED_EXPECTATIONS: frozenset[str] = frozenset(
         "check_approach_to_equilibrium",
         "check_demister_kfactor",
         "check_amine_temperature",
+        "is_applicable",
     }
 )
 

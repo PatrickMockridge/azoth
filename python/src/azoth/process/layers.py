@@ -5273,6 +5273,12 @@ NO_INTERIOR: dict[str, str] = {
         "density-convention, two-phase, degraded, no-mercury, bypass-clamp, pressure-drop-off, "
         "design, cost and refusal blocks as that evidence"
     ),
+    "process.co2_capture_template": (
+        "the amine table, applicability and screening estimates are the model's outputs; "
+        "the template's flowsheet composition is recorded in the capture and is not a model "
+        "output. The capture's enum, parse, circulation, duty and loss blocks are the case "
+        "evidence"
+    ),
     "process.simple_amine_absorber": (
         "every number the kernel forms - the outlet records, loadings, circulation rate, "
         "packing height and sections, demister K, margin and booleans - is on the model's own "

@@ -127,8 +127,9 @@ BINDING = REPO_ROOT / "crates" / "azoth-python" / "src"
 #: `eos.asphaltene_solid_calibration`, whose optional `fit_components` is the same shape.
 #: 86 -> 87 for `process.simple_amine_absorber`: the bridge passes its two stream
 #: component lists before the record fields, an order the spec does not declare, so the
-#: generated wrapper would emit the wrong places; its regenerator sibling derives.
-KNOWN_HAND_WRITTEN = 87
+#: generated wrapper would emit the wrong places; its regenerator sibling derives. 87 -> 88 for
+#: `process.co2_capture_template`: its optional feed component list has the same boundary shape.
+KNOWN_HAND_WRITTEN = 88
 
 
 def _tools_module(name: str) -> ModuleType:

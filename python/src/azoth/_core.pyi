@@ -6832,6 +6832,19 @@ class CheckValveLeakReliefResult:
     warnings: list[Warning]
 
 @final
+class Co2CaptureTemplateResult:
+    amine_name: str
+    typical_concentration: float
+    reboiler_temperature: Qty
+    max_rich_loading: float
+    amine_loss: Qty
+    is_applicable: bool
+    co2_fraction: float | None
+    amine_circulation_rate: Qty | None
+    specific_reboiler_duty: Qty | None
+    warnings: list[Warning]
+
+@final
 class ComponentSelectiveReleaseResult:
     status: str
     mass_flow_rate: Qty | None
@@ -12979,6 +12992,16 @@ def check_valve_leak_relief(
     discharge_coefficient: float | None = None,
     scenario_name: str | None = None,
 ) -> CheckValveLeakReliefResult: ...
+def co2_capture_template(
+    feed_components: list[str],
+    amine_type: str | None = None,
+    feed_z: list[float] | None = None,
+    gas_flow_rate: float | None = None,
+    amine_mass_fraction: float | None = None,
+    co2_removal_target: float | None = None,
+    rich_loading: float | None = None,
+    lean_loading: float | None = None,
+) -> Co2CaptureTemplateResult: ...
 def component_selective_release(
     components: list[str],
     upstream_z: list[float],

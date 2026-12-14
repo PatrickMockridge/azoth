@@ -10654,6 +10654,43 @@ class CheckValveLeakReliefResult(_HasWarnings):
 
 
 @dataclass(frozen=True, slots=True, eq=False)
+class Co2CaptureTemplateResult(_HasWarnings):
+    """Result of ``process.co2_capture_template``."""
+
+    CALC_ID: ClassVar[str] = "process.co2_capture_template"
+
+    #: the resolved canonical amine display name, MEA, DEA, MDEA or MDEA+PZ.
+    amine_name: str
+
+    #: the selected amine row's typical mass fraction, 0.30/0.35/0.45/0.40.
+    typical_concentration: float
+
+    #: the selected amine row's recommended reboiler temperature, the class Celsius value plus 273.15.
+    reboiler_temperature: Q
+
+    #: the selected amine row's maximum rich loading, 0.45/0.50/0.55/0.60.
+    max_rich_loading: float
+
+    #: `estimateAmineLoss` for the selected amine, the class kg/MMscf converted to kg/m**3; its gas-flow argument is unread.
+    amine_loss: Q
+
+    #: whether the feed's component names contain a CO2-like component; false when no feed is supplied.
+    is_applicable: bool
+
+    #: the first CO2-like feed component's z, or 0.15 when none matches; present with the feed group.
+    co2_fraction: float | None
+
+    #: `estimateAmineCirculationRate`, the class kg/hr converted to kg/s; present with the circulation group.
+    amine_circulation_rate: Q | None
+
+    #: `calculateSpecificReboilerDuty`, the class GJ/tonne CO2 converted to J/kg; present with the duty pair.
+    specific_reboiler_duty: Q | None
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
 class ComponentSelectiveReleaseResult(_HasWarnings):
     """Result of ``process.component_selective_release``."""
 

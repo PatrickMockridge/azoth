@@ -4558,6 +4558,17 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
         "tests_active": 4,
         "tests_skipped": 0,
     },
+    'process.co2_capture_template': {
+        "calc_id": 'process.co2_capture_template',
+        "name": 'CO2 capture template screening',
+        "spec": {'path': 'specs/models/process/co2_capture_template.toml', 'sha256': '26e2a3edd039a5c76b0f7ad9e54199a6f623f13f1105a0be69d8d835d905086f'},
+        "code": [{'path': 'python/src/azoth/process/reference/co2_capture_template.py', 'sha256': '55e8d0871481c7e4977c3c9877531ea4913ca84e57e1f8eca36bc4f852ea8c31'}, {'path': 'crates/azoth-process/src/models/co2_capture_template.rs', 'sha256': '9a7107be0a3d8552b2f8c433acefc874bfc220d490d94578d5cde0390dff90cb'}],
+        "source": 'NeqSim process/design/template/CO2CaptureTemplate.java',
+        "verification": 'partially_verified',
+        "validation_cases": 0,
+        "tests_active": 10,
+        "tests_skipped": 0,
+    },
     'process.component_selective_release': {
         "calc_id": 'process.component_selective_release',
         "name": 'Component-selective drift-flux orifice release',

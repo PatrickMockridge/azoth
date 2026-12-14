@@ -433,6 +433,7 @@ pub fn result_fields(calc_id: &str) -> Vec<String> {
         "process.bow_tie" => azoth_process::models::bow_tie::BowTieResult::FIELDS.to_vec(),
         "process.bubble_transfer_zone_release" => azoth_process::models::bubble_transfer_zone_release::BubbleTransferZoneReleaseResult::FIELDS.to_vec(),
         "process.check_valve_leak_relief" => azoth_process::models::check_valve_leak_relief::CheckValveLeakReliefResult::FIELDS.to_vec(),
+        "process.co2_capture_template" => azoth_process::models::co2_capture_template::Co2CaptureTemplateResult::FIELDS.to_vec(),
         "process.component_selective_release" => azoth_process::models::component_selective_release::ComponentSelectiveReleaseResult::FIELDS.to_vec(),
         "process.component_splitter" => azoth_process::models::component_splitter::ComponentSplitterResult::FIELDS.to_vec(),
         "process.compressor" => azoth_process::models::compressor::CompressorResult::FIELDS.to_vec(),

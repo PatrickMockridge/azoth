@@ -438,6 +438,7 @@ Every registered calculation and model, grouped by namespace, with what it is fo
 | [`process.bow_tie`](../process/bow_tie.md) | Bow-tie risk | `partially_verified` | — |
 | [`process.bubble_transfer_zone_release`](../process/bubble_transfer_zone_release.md) | Predictive bubble transfer-zone orifice release | `partially_verified` | — |
 | [`process.check_valve_leak_relief`](../process/check_valve_leak_relief.md) | Check valve leak relief | `partially_verified` | `azoth-relief-load-screening` |
+| [`process.co2_capture_template`](../process/co2_capture_template.md) | The amine solvent table, CO2 applicability test, circulation estimate, specific reboiler duty and amine-loss estimate of NeqSim's CO2CaptureTemplate. | `partially_verified` | — |
 | [`process.component_selective_release`](../process/component_selective_release.md) | Component-selective drift-flux orifice release | `partially_verified` | — |
 | [`process.component_splitter`](../process/component_splitter.md) | Component splitter | `partially_verified` | — |
 | [`process.compressor`](../process/compressor.md) | Compressor | `partially_verified` | — |

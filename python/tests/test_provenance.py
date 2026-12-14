@@ -232,8 +232,9 @@ def test_the_block_exists_for_every_registered_id() -> None:
     # temperature. The base tree registers 575 and this count had read 574, so the
     # number below is the generated table's own; 576: the amine system slate; 577: the
     # amine physical-properties model; 578-579: the amine-buffered pH correction and the
-    # alkaline reserve; 580-581: the simple amine absorber and regenerator.
-    assert len(registered) == 581
+    # alkaline reserve; 580-581: the simple amine absorber and regenerator; 582: the CO2
+    # capture template screening surface.
+    assert len(registered) == 582
 
 
 def test_the_rust_table_carries_exactly_the_same_ids() -> None:

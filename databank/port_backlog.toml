@@ -1089,3 +1089,16 @@ classes = [
     "SimpleAmineAbsorber",
     "SimpleAmineRegenerator",
 ]
+[[package]]
+id = "tier4.co2_capture_template.internal"
+tier = 4
+title = "CO2 capture template screening"
+state = "internal"
+loc = 511
+deps = 0
+capture = "validation/neqsim/CO2CaptureTemplateProbe.java"
+new_solver = false
+size = "S"
+classes = [
+    "CO2CaptureTemplate",
+]

@@ -414,6 +414,7 @@
 //!   - specs/models/process/bow_tie.toml
 //!   - specs/models/process/bubble_transfer_zone_release.toml
 //!   - specs/models/process/check_valve_leak_relief.toml
+//!   - specs/models/process/co2_capture_template.toml
 //!   - specs/models/process/component_selective_release.toml
 //!   - specs/models/process/component_splitter.toml
 //!   - specs/models/process/compressor.toml
@@ -5347,6 +5348,28 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
     (
         "process.check_valve_leak_relief",
         "discharge_coefficient",
+        "dimensionless",
+    ),
+    ("process.co2_capture_template", "feed_z", "dimensionless"),
+    ("process.co2_capture_template", "gas_flow_rate", "mass_rate"),
+    (
+        "process.co2_capture_template",
+        "amine_mass_fraction",
+        "dimensionless",
+    ),
+    (
+        "process.co2_capture_template",
+        "co2_removal_target",
+        "dimensionless",
+    ),
+    (
+        "process.co2_capture_template",
+        "rich_loading",
+        "dimensionless",
+    ),
+    (
+        "process.co2_capture_template",
+        "lean_loading",
         "dimensionless",
     ),
     (
