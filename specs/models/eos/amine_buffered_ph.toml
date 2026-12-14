@@ -1,0 +1,236 @@
+id = "eos.amine_buffered_ph"
+name = "Buffered pH of an amine solution at operating temperature"
+summary = "The in-situ pH, neutral-pH shift, alkaline margin and screening verdict of a DEA- or MDEA-buffered aqueous fluid from a laboratory pH measured at another temperature, by NeqSim's AmineBufferedPH."
+kind = "direct"
+assumptions = [
+    "**the formulas are ideal-solution buffer screening.** The pKa is the `BufferAmine` correlation (DEA on the Austgen mole-fraction basis with its 1.7444 pK offset, MDEA on the molality basis), and neutral pH is the class's water ion-product correlation; activity coefficients are not included.\n",
+    "**temperatures are absolute kelvin.** The class stores Celsius and adds 273.15 in `getPKa` and `neutralPH`; this model takes kelvin and requires `T > 0` K. The field default of 25 C is unreachable through `setMeasuredPH`, which sets pH and temperature together, so both are required inputs.\n",
+    "**`measured_ph` is 0 to 14 inclusive** and non-finite values are refused, as `setMeasuredPH` does. `glycol_mass_fraction` is 0 to 1 and enters no arithmetic; it only raises the class warning above 0.05.\n",
+    "**the verdict classifies the operating-temperature margin**, at 2.0, 1.5 and 1.0 pH units above the operating-temperature neutral pH.\n",
+    "**the warnings are the class's three conditions**: operating temperature above 150 C (423.15 K), glycol mass fraction above 0.05, and the always-present ideal-solution basis note. The two range conditions are declared warning bounds; the basis note is a field-less warning.\n",
+    "**the class result echoes the inputs** through `getAmine`, `getMeasuredPH`, `getMeasurementTemperatureC` and `getOperatingTemperatureC`; azoth's inputs carry those values and the model does not repeat them as outputs.\n",
+]
+references = [
+    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `process/corrosion/AmineBufferedPH.java`, `BufferAmine.java`, `AmineBufferedPHResult.java` and `AlkalineMarginVerdict.java` are the port sources.",
+    "Austgen, D. M. (1989). A model of vapor-liquid equilibria for acid gas-alkanolamine-water systems. PhD thesis, University of Texas at Austin; the `BufferAmine` pKa coefficients.",
+    "`validation/neqsim/captures/amine_buffered_ph_probe.tsv` - the helper values and the pKa, neutral-pH, margin, warning and verdict states, plus the refusals and the fixed bisection.",
+]
+[source]
+standard = "NeqSim master `AmineBufferedPH`"
+edition = "The constructor and setters, `BufferAmine.getPKa`, `neutralPH`, `classify`, `calculate`, and the `AmineBufferedPHResult` getters; `eos.amine_alkaline_reserve` carries the reserve and the zero-margin bisection."
+
+[source.neqsim]
+class = "AmineBufferedPH"
+members = [
+    "AmineBufferedPH.AmineBufferedPH",
+    "AmineBufferedPH.setAmine",
+    "AmineBufferedPH.setMeasuredPH",
+    "AmineBufferedPH.setOperatingTemperature",
+    "AmineBufferedPH.setGlycolMassFraction",
+    "AmineBufferedPH.calculate",
+    "AmineBufferedPH.neutralPH",
+    "AmineBufferedPH.classify",
+    "BufferAmine.getPKa",
+    "AmineBufferedPHResult.getPKaAtMeasurement",
+    "AmineBufferedPHResult.getPKaAtOperating",
+    "AmineBufferedPHResult.getPHShift",
+    "AmineBufferedPHResult.getOperatingPH",
+    "AmineBufferedPHResult.getNeutralPHAtMeasurement",
+    "AmineBufferedPHResult.getNeutralPHAtOperating",
+    "AmineBufferedPHResult.getMarginAtMeasurement",
+    "AmineBufferedPHResult.getMarginAtOperating",
+    "AmineBufferedPHResult.getMarginLoss",
+    "AmineBufferedPHResult.getVerdict",
+    "AmineBufferedPHResult.getWarnings",
+    "AlkalineMarginVerdict",
+]
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
+
+[inputs]
+[inputs.measured_ph]
+unit = "dimensionless"
+description = "the laboratory pH; 0 to 14 inclusive, refused outside and when non-finite (`setMeasuredPH`).\n"
+[inputs.measurement_temperature]
+unit = "K"
+description = "the temperature at which `measured_ph` was measured, in kelvin; `setMeasuredPH` stores the class's Celsius value and the arithmetic adds 273.15.\n"
+[inputs.operating_temperature]
+unit = "K"
+description = "the operating temperature, in kelvin; `setOperatingTemperature` stores Celsius. Above 150 C (423.15 K) the class warns that the amine correlation is extrapolated.\n"
+[inputs.amine]
+type = "enum"
+values = ["dea", "mdea"]
+optional = true
+description = "the buffering amine; absent is the class field's default `BufferAmine.DEA` (`setAmine`).\n"
+[inputs.glycol_mass_fraction]
+unit = "dimensionless"
+optional = true
+description = "the glycol mass fraction; absent is 0.0 (`setGlycolMassFraction`). Above 0.05 the class warns that the co-solvent effect is unmodelled; the fraction enters no arithmetic.\n"
+
+[outputs]
+[outputs.pka_at_measurement]
+unit = "dimensionless"
+description = "the amine pKa at `measurement_temperature`, `BufferAmine.getPKa` (`getPKaAtMeasurement`).\n"
+[outputs.pka_at_operating]
+unit = "dimensionless"
+description = "the amine pKa at `operating_temperature` (`getPKaAtOperating`).\n"
+[outputs.ph_shift]
+unit = "dimensionless"
+description = "the pH shift from measurement to operating temperature, equal to `pka_at_operating - pka_at_measurement` (`getPHShift`).\n"
+[outputs.operating_ph]
+unit = "dimensionless"
+description = "the in-situ pH, `measured_ph + ph_shift` (`getOperatingPH`).\n"
+[outputs.neutral_ph_at_measurement]
+unit = "dimensionless"
+description = "the neutral pH of water at `measurement_temperature`, `neutralPH` (`getNeutralPHAtMeasurement`).\n"
+[outputs.neutral_ph_at_operating]
+unit = "dimensionless"
+description = "the neutral pH of water at `operating_temperature` (`getNeutralPHAtOperating`).\n"
+[outputs.margin_at_measurement]
+unit = "dimensionless"
+description = "`measured_ph - neutral_ph_at_measurement` (`getMarginAtMeasurement`).\n"
+[outputs.margin_at_operating]
+unit = "dimensionless"
+description = "`operating_ph - neutral_ph_at_operating`, the alkaline margin at the corrosion temperature (`getMarginAtOperating`).\n"
+[outputs.margin_loss]
+unit = "dimensionless"
+description = "the margin lost on heating, `margin_at_measurement - margin_at_operating` (`getMarginLoss`).\n"
+[outputs.verdict]
+type = "enum"
+values = ["robust", "adequate", "marginal", "insufficient"]
+description = "the screening band of `margin_at_operating`: robust at 2.0 or more, adequate at 1.5, marginal at 1.0, insufficient below (`classify`, `getVerdict`).\n"
+[[valid_range]]
+quantity = "measured_ph"
+min = 0
+max = 14
+min_inclusive = true
+max_inclusive = true
+severity = "error"
+rationale = "`setMeasuredPH` refuses pH outside 0-14 and non-finite values.\n"
+[[valid_range]]
+quantity = "measurement_temperature"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "`getPKa` and `neutralPH` require the kelvin temperature above absolute zero.\n"
+[[valid_range]]
+quantity = "operating_temperature"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "`getPKa` and `neutralPH` require the kelvin temperature above absolute zero.\n"
+[[valid_range]]
+quantity = "operating_temperature"
+max = 423.15
+max_inclusive = true
+severity = "warning"
+rationale = "`CORRELATION_LIMIT_C = 150.0`: the class warns above 150 C (423.15 K) that the amine correlation is extrapolated and still evaluates it.\n"
+[[valid_range]]
+quantity = "glycol_mass_fraction"
+min = 0
+max = 1
+min_inclusive = true
+max_inclusive = true
+severity = "error"
+rationale = "`setGlycolMassFraction` refuses fractions outside 0-1 and NaN.\n"
+[[valid_range]]
+quantity = "glycol_mass_fraction"
+max = 0.05
+max_inclusive = true
+severity = "warning"
+rationale = "`GLYCOL_WARNING_FRACTION = 0.05`: the class warns above 0.05 that the co-solvent effect is unmodelled; the fraction enters no arithmetic.\n"
+[provenance.inputs]
+default = "caller"
+[provenance.inputs.overrides.amine]
+source = "`AmineBufferedPH.amine` field default `BufferAmine.DEA`; `setAmine`"
+[provenance.inputs.overrides.glycol_mass_fraction]
+source = "`AmineBufferedPH.glycolMassFraction` field default 0.0; `setGlycolMassFraction`"
+[provenance.inputs.overrides.measurement_temperature]
+source = "`AmineBufferedPH.setMeasuredPH`, second argument `measurementTemperatureC`"
+[provenance.inputs.overrides.operating_temperature]
+source = "`AmineBufferedPH.setOperatingTemperature` (`operatingTemperatureC`)"
+[provenance.outputs]
+default = "NeqSim AmineBufferedPH.calculate and AmineBufferedPHResult"
+[provenance.outputs.overrides.verdict]
+source = "`AmineBufferedPH.classify` via `AmineBufferedPHResult.getVerdict`"
+[provenance.outputs.overrides.margin_loss]
+source = "`AmineBufferedPHResult.getMarginLoss`"
+[[provenance.constants]]
+name = "DEA_K1"
+value = -13.34
+source = "`BufferAmine.DEA` k1"
+[[provenance.constants]]
+name = "DEA_K2"
+value = -4218.7
+source = "`BufferAmine.DEA` k2"
+[[provenance.constants]]
+name = "DEA_K3"
+value = 0.0
+source = "`BufferAmine.DEA` k3"
+[[provenance.constants]]
+name = "DEA_K4"
+value = 0.009872
+source = "`BufferAmine.DEA` k4"
+[[provenance.constants]]
+name = "DEA_BASIS_OFFSET"
+value = 1.7444
+source = "`BufferAmine.DEA` basisOffset, log10(1000/M_water)"
+[[provenance.constants]]
+name = "MDEA_K1"
+value = -50.77
+source = "`BufferAmine.MDEA` k1"
+[[provenance.constants]]
+name = "MDEA_K2"
+value = -4044.8
+source = "`BufferAmine.MDEA` k2"
+[[provenance.constants]]
+name = "MDEA_K3"
+value = 7.848
+source = "`BufferAmine.MDEA` k3"
+[[provenance.constants]]
+name = "MDEA_K4"
+value = 0.0
+source = "`BufferAmine.MDEA` k4"
+[[provenance.constants]]
+name = "MDEA_BASIS_OFFSET"
+value = 0.0
+source = "`BufferAmine.MDEA` basisOffset"
+[[provenance.constants]]
+name = "LN10"
+value = 2.302585092994046
+source = "`BufferAmine.LN10 = Math.log(10.0)`"
+[[provenance.constants]]
+name = "NEUTRAL_PH_C1"
+value = 4470.99
+source = "`AmineBufferedPH.neutralPH` first numerator coefficient"
+[[provenance.constants]]
+name = "NEUTRAL_PH_C2"
+value = -6.0875
+source = "`AmineBufferedPH.neutralPH` second numerator coefficient"
+[[provenance.constants]]
+name = "NEUTRAL_PH_C3"
+value = 0.01706
+source = "`AmineBufferedPH.neutralPH` third numerator coefficient"
+[[provenance.constants]]
+name = "CORRELATION_LIMIT_TEMPERATURE_K"
+value = 423.15
+source = "`AmineBufferedPH.CORRELATION_LIMIT_C = 150.0` expressed in kelvin"
+[[provenance.constants]]
+name = "GLYCOL_WARNING_FRACTION"
+value = 0.05
+source = "`AmineBufferedPH.GLYCOL_WARNING_FRACTION`"
+[[provenance.constants]]
+name = "ROBUST_MARGIN"
+value = 2.0
+source = "`AmineBufferedPH.classify` robust threshold"
+[[provenance.constants]]
+name = "ADEQUATE_MARGIN"
+value = 1.5
+source = "`AmineBufferedPH.classify` adequate threshold"
+[[provenance.constants]]
+name = "MARGINAL_MARGIN"
+value = 1.0
+source = "`AmineBufferedPH.classify` marginal threshold"
+
+[implementations]
+python = "azoth.eos.amine_buffered_ph"
+rust = "azoth_eos::amine_buffered_ph"

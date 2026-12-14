@@ -25,6 +25,9 @@ from azoth.core.result import (
     Aga8DetailPhaseResult,
     AlarpAuditResult,
     AlarpEvaluationResult,
+    AlkalineMarginVerdict,
+    AmineAlkalineReserveResult,
+    AmineBufferedPhResult,
     AmineCo2HeatOfAbsorptionResult,
     AmineCo2PartialPressureResult,
     AmineDiffusivityResult,
@@ -811,6 +814,8 @@ __all__ = [
     "add_ion_to_scale_saturation",
     "aga8_detail_phase",
     "alarp_audit",
+    "amine_alkaline_reserve",
+    "amine_buffered_ph",
     "amine_co2_heat_of_absorption",
     "amine_co2_partial_pressure",
     "amine_diffusivity",
@@ -1985,6 +1990,57 @@ def aga8_detail_phase(components: list[str], T: Q, P: Q, z: list[float]) -> Aga8
         g=from_si(result.g.magnitude_si, result.g.unit),
         jt=from_si(result.jt.magnitude_si, result.jt.unit),
         kappa=result.kappa,
+        warnings=_warnings(result.warnings),
+    )
+
+
+def amine_alkaline_reserve(measured_ph: float, measurement_temperature: Q, operating_temperature: Q, amine: str | None=None, glycol_mass_fraction: float | None=None, acid_load: Q | None=None, acid_molar_mass: Q | None=None) -> AmineAlkalineReserveResult:
+    """``eos.amine_alkaline_reserve``, computed in Rust."""
+    spec = _models_gen.model("eos.amine_alkaline_reserve")
+    result = _core.amine_alkaline_reserve(
+        measured_ph,
+        input_to_si(spec, "measurement_temperature", measurement_temperature),
+        input_to_si(spec, "operating_temperature", operating_temperature),
+        amine,
+        None if glycol_mass_fraction is None else glycol_mass_fraction,
+        None if acid_load is None else input_to_si(spec, "acid_load", acid_load),
+        None if acid_molar_mass is None else input_to_si(spec, "acid_molar_mass", acid_molar_mass),
+    )
+    return AmineAlkalineReserveResult(
+        pka_at_measurement=result.pka_at_measurement,
+        measured_ph_at_zero_margin=result.measured_ph_at_zero_margin,
+        free_base_fraction_as_found=result.free_base_fraction_as_found,
+        free_base_fraction_at_zero_margin=result.free_base_fraction_at_zero_margin,
+        reserve_spent_fraction=result.reserve_spent_fraction,
+        reserve_remaining_fraction=result.reserve_remaining_fraction,
+        remaining_acid_capacity=None if result.remaining_acid_capacity is None else from_si(result.remaining_acid_capacity.magnitude_si, result.remaining_acid_capacity.unit),
+        remaining_acid_capacity_molar=None if result.remaining_acid_capacity_molar is None else from_si(result.remaining_acid_capacity_molar.magnitude_si, result.remaining_acid_capacity_molar.unit),
+        derived_amine_inventory=None if result.derived_amine_inventory is None else from_si(result.derived_amine_inventory.magnitude_si, result.derived_amine_inventory.unit),
+        warnings=_warnings(result.warnings),
+    )
+
+
+def amine_buffered_ph(measured_ph: float, measurement_temperature: Q, operating_temperature: Q, amine: str | None=None, glycol_mass_fraction: float | None=None) -> AmineBufferedPhResult:
+    """``eos.amine_buffered_ph``, computed in Rust."""
+    spec = _models_gen.model("eos.amine_buffered_ph")
+    result = _core.amine_buffered_ph(
+        measured_ph,
+        input_to_si(spec, "measurement_temperature", measurement_temperature),
+        input_to_si(spec, "operating_temperature", operating_temperature),
+        amine,
+        None if glycol_mass_fraction is None else glycol_mass_fraction,
+    )
+    return AmineBufferedPhResult(
+        pka_at_measurement=result.pka_at_measurement,
+        pka_at_operating=result.pka_at_operating,
+        ph_shift=result.ph_shift,
+        operating_ph=result.operating_ph,
+        neutral_ph_at_measurement=result.neutral_ph_at_measurement,
+        neutral_ph_at_operating=result.neutral_ph_at_operating,
+        margin_at_measurement=result.margin_at_measurement,
+        margin_at_operating=result.margin_at_operating,
+        margin_loss=result.margin_loss,
+        verdict=AlkalineMarginVerdict(result.verdict),
         warnings=_warnings(result.warnings),
     )
 

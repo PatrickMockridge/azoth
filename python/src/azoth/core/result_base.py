@@ -546,6 +546,23 @@ class HydrateStructure(StrEnum):
     STRUCTURE_II = "structure_ii"
 
 
+class AlkalineMarginVerdict(StrEnum):
+    """The screening band of an operating-temperature alkaline margin.
+
+    The margin is ``pH(T) - pH_neutral(T)``, so the band is classified at the
+    corrosion temperature rather than on the laboratory pH.
+    """
+
+    #: Margin of 2.0 pH units or more above neutrality; comfortable reserve.
+    ROBUST = "robust"
+    #: Margin between 1.5 and 2.0 pH units.
+    ADEQUATE = "adequate"
+    #: Margin between 1.0 and 1.5 pH units.
+    MARGINAL = "marginal"
+    #: Margin below 1.0 pH unit.
+    INSUFFICIENT = "insufficient"
+
+
 class KentEisenbergAmineType(StrEnum):
     """The amine family the Kent-Eisenberg call uses.
 

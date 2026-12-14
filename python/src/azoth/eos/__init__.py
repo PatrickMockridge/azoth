@@ -73,6 +73,8 @@ from azoth.core.result import (
     AcidSolubilityInCo2PpmResult,
     AddIonToScaleSaturationResult,
     Aga8DetailPhaseResult,
+    AmineAlkalineReserveResult,
+    AmineBufferedPhResult,
     AmineCo2HeatOfAbsorptionResult,
     AmineCo2PartialPressureResult,
     AmineDiffusivityResult,
@@ -457,6 +459,8 @@ __all__ = [
     "acid_solubility_in_co2_ppm",
     "add_ion_to_scale_saturation",
     "aga8_detail_phase",
+    "amine_alkaline_reserve",
+    "amine_buffered_ph",
     "amine_co2_heat_of_absorption",
     "amine_co2_partial_pressure",
     "amine_diffusivity",
@@ -780,6 +784,8 @@ _AMMONIA_PHASE = "eos.ammonia_phase"
 _AMINE_VISCOSITY = "eos.amine_viscosity"
 _AMINE_DIFFUSIVITY = "eos.amine_diffusivity"
 _AMINE_MOLARITY = "eos.amine_molarity"
+_AMINE_ALKALINE_RESERVE = "eos.amine_alkaline_reserve"
+_AMINE_BUFFERED_PH = "eos.amine_buffered_ph"
 _AMINE_PHYSICAL_PROPERTIES = "eos.amine_physical_properties"
 _AMINE_SYSTEM = "eos.amine_system"
 _AMINE_CO2_PARTIAL_PRESSURE = "eos.amine_co2_partial_pressure"
@@ -5464,6 +5470,66 @@ def pfct_mod86_viscosity(
     """
     return resolve(_PFCT_MOD86_VISCOSITY)(  # type: ignore[no-any-return]
         mixture=mixture, T=T, P=P, z=z, csp_factors=csp_factors
+    )
+
+
+def amine_alkaline_reserve(
+    measured_ph: float,
+    measurement_temperature: Q,
+    operating_temperature: Q,
+    amine: str | None = None,
+    glycol_mass_fraction: float | None = None,
+    acid_load: Q | None = None,
+    acid_molar_mass: Q | None = None,
+) -> AmineAlkalineReserveResult:
+    """The spent fraction and remaining acid capacity of an amine-buffered fluid.
+
+    The zero-margin laboratory pH is located by the class's fixed 60-step bisection and
+    the reserve is read from the Henderson-Hasselbalch free-base fractions. An optional
+    acid load and molar mass scale the remaining capacity; ``None`` is the class's NaN.
+
+    Raises:
+        InvalidInputError: on an unknown amine.
+        OutOfRangeError: from the declared input ranges.
+
+    See :func:`azoth.eos.reference.amine_alkaline_reserve`.
+    """
+    return resolve(_AMINE_ALKALINE_RESERVE)(  # type: ignore[no-any-return]
+        measured_ph=measured_ph,
+        measurement_temperature=measurement_temperature,
+        operating_temperature=operating_temperature,
+        amine=amine,
+        glycol_mass_fraction=glycol_mass_fraction,
+        acid_load=acid_load,
+        acid_molar_mass=acid_molar_mass,
+    )
+
+
+def amine_buffered_ph(
+    measured_ph: float,
+    measurement_temperature: Q,
+    operating_temperature: Q,
+    amine: str | None = None,
+    glycol_mass_fraction: float | None = None,
+) -> AmineBufferedPhResult:
+    """The in-situ pH, neutral-pH shift, margins and verdict of an amine-buffered fluid.
+
+    The measurement-temperature pH is shifted by the amine pKa change, and the margin
+    is measured against water's neutral pH at the operating temperature. Glycol is not
+    in the arithmetic and only raises the class warning above 0.05.
+
+    Raises:
+        InvalidInputError: on an unknown amine.
+        OutOfRangeError: from the declared input ranges.
+
+    See :func:`azoth.eos.reference.amine_buffered_ph`.
+    """
+    return resolve(_AMINE_BUFFERED_PH)(  # type: ignore[no-any-return]
+        measured_ph=measured_ph,
+        measurement_temperature=measurement_temperature,
+        operating_temperature=operating_temperature,
+        amine=amine,
+        glycol_mass_fraction=glycol_mass_fraction,
     )
 
 

@@ -677,7 +677,9 @@ Port on demand, as a caller needs them:
 - **Sulfur.** Carried by five ids over `SulfurThermodynamics`:
   `eos.sulfur_allotrope_distribution`, `eos.sulfur_vapor_pressure`, `eos.sulfur_dew_point`,
   `eos.sulfur_s8_heat_capacity` and `eos.sulfur_species_data`.
-- **Amines.** Carried by seven ids: `AmineKentEisenberg` as `eos.amine_molarity` and
+- **Amines.** Carried by seven ids over `thermo/util/amines/`, the two transport models,
+  and two buffered-pH screening ids over `process/corrosion`: `AmineKentEisenberg` as
+  `eos.amine_molarity` and
   `eos.amine_co2_partial_pressure`, `AmineHeatOfAbsorption` as
   `eos.amine_co2_heat_of_absorption`, `eos.amine_h2s_heat_of_absorption` and
   `eos.amine_total_heat_released`, `AmineSystem` as `eos.amine_system` - its
@@ -688,7 +690,10 @@ Port on demand, as a caller needs them:
   bubble-point flash, pH and experimental rigorous CO2 partial pressure read the
   electrolyte-CPA system flash, which is `tier4.cpa.port`'s; its own javadoc calls that
   path experimental and uncalibrated. The amine viscosity and diffusivity methods are
-  `eos.amine_viscosity` and `eos.amine_diffusivity`.
+  `eos.amine_viscosity` and `eos.amine_diffusivity`. `AmineBufferedPH` and `BufferAmine`
+  as `eos.amine_buffered_ph` and `eos.amine_alkaline_reserve`: the in-situ pH temperature
+  correction with its neutral-pH margin and verdict, and the fixed 60-step zero-margin
+  bisection with the spent fraction, remaining acid capacity and derived amine inventory.
 - **Adsorption.** Carried by four ids over the vendored `AdsorptionParameters` table:
   `LangmuirAdsorption` as `eos.langmuir_adsorption`, `FreundlichAdsorption` as
   `eos.freundlich_adsorption`, `SipsAdsorption` as `eos.sips_adsorption` and

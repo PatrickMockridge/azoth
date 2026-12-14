@@ -11756,3 +11756,122 @@ impl CalcResult for ReservoirMercurySaturationTemperatureResult {
         &self.warnings
     }
 }
+
+/// The screening band of an operating-temperature alkaline margin.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum AlkalineMarginVerdict {
+    /// Margin of 2.0 pH units or more above neutrality.
+    Robust,
+    /// Margin between 1.5 and 2.0 pH units.
+    Adequate,
+    /// Margin between 1.0 and 1.5 pH units.
+    Marginal,
+    /// Margin below 1.0 pH unit.
+    Insufficient,
+}
+
+impl AlkalineMarginVerdict {
+    /// The spec's spelling.
+    #[must_use]
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Self::Robust => "robust",
+            Self::Adequate => "adequate",
+            Self::Marginal => "marginal",
+            Self::Insufficient => "insufficient",
+        }
+    }
+}
+
+/// Result of `eos.amine_buffered_ph`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct AmineBufferedPhResult {
+    /// The amine pKa at the measurement temperature.
+    pub pka_at_measurement: f64,
+    /// The amine pKa at the operating temperature.
+    pub pka_at_operating: f64,
+    /// The pH shift from measurement to operating temperature.
+    pub ph_shift: f64,
+    /// The in-situ pH at the operating temperature.
+    pub operating_ph: f64,
+    /// The neutral pH of water at the measurement temperature.
+    pub neutral_ph_at_measurement: f64,
+    /// The neutral pH of water at the operating temperature.
+    pub neutral_ph_at_operating: f64,
+    /// The alkaline margin at the measurement temperature.
+    pub margin_at_measurement: f64,
+    /// The alkaline margin at the operating temperature.
+    pub margin_at_operating: f64,
+    /// The margin lost between measurement and operating temperature.
+    pub margin_loss: f64,
+    /// The screening band of the operating-temperature margin.
+    pub verdict: AlkalineMarginVerdict,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for AmineBufferedPhResult {
+    const CALC_ID: &'static str = "eos.amine_buffered_ph";
+    const FIELDS: &'static [&'static str] = &[
+        "pka_at_measurement",
+        "pka_at_operating",
+        "ph_shift",
+        "operating_ph",
+        "neutral_ph_at_measurement",
+        "neutral_ph_at_operating",
+        "margin_at_measurement",
+        "margin_at_operating",
+        "margin_loss",
+        "verdict",
+        "warnings",
+    ];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// Result of `eos.amine_alkaline_reserve`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct AmineAlkalineReserveResult {
+    /// The amine pKa at the measurement temperature.
+    pub pka_at_measurement: f64,
+    /// The laboratory pH at which the operating margin reaches zero.
+    pub measured_ph_at_zero_margin: f64,
+    /// The free-base fraction at the measured pH.
+    pub free_base_fraction_as_found: f64,
+    /// The free-base fraction at the zero-margin pH.
+    pub free_base_fraction_at_zero_margin: f64,
+    /// The consumed fraction of the usable reserve; absent where the denominator is not positive.
+    pub reserve_spent_fraction: Option<f64>,
+    /// The remaining fraction of the usable reserve; absent with the spent fraction.
+    pub reserve_remaining_fraction: Option<f64>,
+    /// The further acid load the fluid can absorb; absent without an acid load or a positive guard.
+    pub remaining_acid_capacity: Option<MassDensity>,
+    /// The remaining capacity on a molar basis; absent additionally without a molar mass.
+    pub remaining_acid_capacity_molar: Option<MolarConcentration>,
+    /// The amine inventory implied by the acid load; absent under the same conditions.
+    pub derived_amine_inventory: Option<MolarConcentration>,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for AmineAlkalineReserveResult {
+    const CALC_ID: &'static str = "eos.amine_alkaline_reserve";
+    const FIELDS: &'static [&'static str] = &[
+        "pka_at_measurement",
+        "measured_ph_at_zero_margin",
+        "free_base_fraction_as_found",
+        "free_base_fraction_at_zero_margin",
+        "reserve_spent_fraction",
+        "reserve_remaining_fraction",
+        "remaining_acid_capacity",
+        "remaining_acid_capacity_molar",
+        "derived_amine_inventory",
+        "warnings",
+    ];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}

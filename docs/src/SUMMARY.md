@@ -179,6 +179,8 @@
   - [Acid solubility in a CO2 carrier](./eos/acid_solubility_in_co2_ppm.md)
   - [Ion dosing to scale saturation](./eos/add_ion_to_scale_saturation.md)
   - [AGA8-DETAIL phase state](./eos/aga8_detail_phase.md)
+  - [Alkaline reserve of an amine-buffered aqueous fluid](./eos/amine_alkaline_reserve.md)
+  - [Buffered pH of an amine solution at operating temperature](./eos/amine_buffered_ph.md)
   - [Aqueous amine effective diffusivities](./eos/amine_diffusivity.md)
   - [An amine phase's physical properties by NeqSim's AMINE model](./eos/amine_physical_properties.md)
   - [An amine solvent's system slate and screening accessors](./eos/amine_system.md)

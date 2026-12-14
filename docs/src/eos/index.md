@@ -152,6 +152,8 @@ The calculations above are equations; these are *procedures*. A model's spec fix
 | [`eos.acid_solubility_in_co2_ppm`](./acid_solubility_in_co2_ppm.md) | `direct composition` | NeqSim master `SystemVanLaarActivitySRK.acidSolubilityInCarbonDioxidePpm` |
 | [`eos.add_ion_to_scale_saturation`](./add_ion_to_scale_saturation.md) | `signed_ion_dose_bracket` | NeqSim master `AddIonToScaleSaturation` over the COMPSALT correlations |
 | [`eos.aga8_detail_phase`](./aga8_detail_phase.md) | `log_volume_newton` | AGA Report No. 8 (1992) |
+| [`eos.amine_alkaline_reserve`](./amine_alkaline_reserve.md) | `alkaline_margin_zero_fixed_bisection` | NeqSim master `AmineBufferedPH` |
+| [`eos.amine_buffered_ph`](./amine_buffered_ph.md) | `direct composition` | NeqSim master `AmineBufferedPH` |
 | [`eos.amine_diffusivity`](./amine_diffusivity.md) | `direct composition` | NeqSim master `AmineDiffusivity` |
 | [`eos.amine_physical_properties`](./amine_physical_properties.md) | `direct composition` | NeqSim master `AminePhysicalProperties` |
 | [`eos.amine_system`](./amine_system.md) | `direct composition` | NeqSim master `AmineSystem` |

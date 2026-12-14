@@ -22,6 +22,7 @@ from azoth.core.record_outputs_gen import *  # noqa: F403
 from azoth.core.result_base import LAMINAR_MAX as LAMINAR_MAX
 from azoth.core.result_base import TURBULENT_MIN as TURBULENT_MIN
 from azoth.core.result_base import AlarpVerdict as AlarpVerdict
+from azoth.core.result_base import AlkalineMarginVerdict as AlkalineMarginVerdict
 from azoth.core.result_base import AsphalteneComparisonConfidence as AsphalteneComparisonConfidence
 from azoth.core.result_base import AsphalteneComparisonVerdict as AsphalteneComparisonVerdict
 from azoth.core.result_base import AsphalteneOnsetKind as AsphalteneOnsetKind

@@ -31,6 +31,8 @@
 //!   - specs/models/eos/acid_solubility_in_co2_ppm.toml
 //!   - specs/models/eos/add_ion_to_scale_saturation.toml
 //!   - specs/models/eos/aga8_detail_phase.toml
+//!   - specs/models/eos/amine_alkaline_reserve.toml
+//!   - specs/models/eos/amine_buffered_ph.toml
 //!   - specs/calcs/eos/amine_co2_heat_of_absorption.toml
 //!   - specs/calcs/eos/amine_co2_partial_pressure.toml
 //!   - specs/models/eos/amine_diffusivity.toml
@@ -1051,6 +1053,44 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
     ("eos.aga8_detail_phase", "T", "thermodynamic_temperature"),
     ("eos.aga8_detail_phase", "P", "pressure"),
     ("eos.aga8_detail_phase", "z", "dimensionless"),
+    ("eos.amine_alkaline_reserve", "measured_ph", "dimensionless"),
+    (
+        "eos.amine_alkaline_reserve",
+        "measurement_temperature",
+        "thermodynamic_temperature",
+    ),
+    (
+        "eos.amine_alkaline_reserve",
+        "operating_temperature",
+        "thermodynamic_temperature",
+    ),
+    (
+        "eos.amine_alkaline_reserve",
+        "glycol_mass_fraction",
+        "dimensionless",
+    ),
+    ("eos.amine_alkaline_reserve", "acid_load", "mass_density"),
+    (
+        "eos.amine_alkaline_reserve",
+        "acid_molar_mass",
+        "molar_mass",
+    ),
+    ("eos.amine_buffered_ph", "measured_ph", "dimensionless"),
+    (
+        "eos.amine_buffered_ph",
+        "measurement_temperature",
+        "thermodynamic_temperature",
+    ),
+    (
+        "eos.amine_buffered_ph",
+        "operating_temperature",
+        "thermodynamic_temperature",
+    ),
+    (
+        "eos.amine_buffered_ph",
+        "glycol_mass_fraction",
+        "dimensionless",
+    ),
     (
         "eos.amine_co2_heat_of_absorption",
         "amine_mass_fraction",

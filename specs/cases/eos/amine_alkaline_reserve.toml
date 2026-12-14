@@ -1,0 +1,188 @@
+model = "eos.amine_alkaline_reserve"
+
+[[cases]]
+id = "dea_ref_acid310_m52p03"
+tolerance = 1e-12
+source = "validation/neqsim/captures/amine_buffered_ph_probe.tsv, dea_ref_acid310_M52p03"
+[cases.inputs]
+measured_ph = 8.7
+measurement_temperature = 293.15
+operating_temperature = 423.15
+amine = "dea"
+acid_load = 0.31
+acid_molar_mass = 0.05203
+[cases.expected]
+pka_at_measurement = 9.042150048722968
+measured_ph_at_zero_margin = 8.326152532576462
+free_base_fraction_as_found = 0.31263488588562455
+free_base_fraction_at_zero_margin = 0.16129213775788281
+reserve_spent_fraction = 0.8195524866988165
+reserve_remaining_fraction = 0.18044751330118347
+remaining_acid_capacity = 0.06825521248637767
+remaining_acid_capacity_molar = 1.311843407387616
+derived_amine_inventory = 8.66802951324993
+
+[[cases]]
+id = "dea_ref_no_acid"
+tolerance = 1e-12
+source = "validation/neqsim/captures/amine_buffered_ph_probe.tsv, dea_ref_no_acid"
+[cases.inputs]
+measured_ph = 8.7
+measurement_temperature = 293.15
+operating_temperature = 423.15
+amine = "dea"
+[cases.expected]
+pka_at_measurement = 9.042150048722968
+measured_ph_at_zero_margin = 8.326152532576462
+free_base_fraction_as_found = 0.31263488588562455
+free_base_fraction_at_zero_margin = 0.16129213775788281
+reserve_spent_fraction = 0.8195524866988165
+reserve_remaining_fraction = 0.18044751330118347
+
+[[cases]]
+id = "dea_ref_acid_only"
+tolerance = 1e-12
+source = "validation/neqsim/captures/amine_buffered_ph_probe.tsv, dea_ref_acid_only"
+[cases.inputs]
+measured_ph = 8.7
+measurement_temperature = 293.15
+operating_temperature = 423.15
+amine = "dea"
+acid_load = 0.31
+[cases.expected]
+pka_at_measurement = 9.042150048722968
+measured_ph_at_zero_margin = 8.326152532576462
+free_base_fraction_as_found = 0.31263488588562455
+free_base_fraction_at_zero_margin = 0.16129213775788281
+reserve_spent_fraction = 0.8195524866988165
+reserve_remaining_fraction = 0.18044751330118347
+remaining_acid_capacity = 0.06825521248637767
+
+[[cases]]
+id = "dea_ref_molar_mass_only"
+tolerance = 1e-12
+source = "validation/neqsim/captures/amine_buffered_ph_probe.tsv, dea_ref_molar_mass_only"
+[cases.inputs]
+measured_ph = 8.7
+measurement_temperature = 293.15
+operating_temperature = 423.15
+amine = "dea"
+acid_molar_mass = 0.05203
+[cases.expected]
+pka_at_measurement = 9.042150048722968
+measured_ph_at_zero_margin = 8.326152532576462
+free_base_fraction_as_found = 0.31263488588562455
+free_base_fraction_at_zero_margin = 0.16129213775788281
+reserve_spent_fraction = 0.8195524866988165
+reserve_remaining_fraction = 0.18044751330118347
+
+[[cases]]
+id = "mdea_8p52_at25_to150_acid200_m60"
+tolerance = 1e-12
+source = "validation/neqsim/captures/amine_buffered_ph_probe.tsv, mdea_8p52_at25_to150_acid200_M60"
+[cases.inputs]
+measured_ph = 8.52
+measurement_temperature = 298.15
+operating_temperature = 423.15
+amine = "mdea"
+acid_load = 0.2
+acid_molar_mass = 0.06
+[cases.expected]
+pka_at_measurement = 8.521546808806743
+measured_ph_at_zero_margin = 8.782520131172298
+free_base_fraction_as_found = 0.4991095862162422
+free_base_fraction_at_zero_margin = 0.6458652228911353
+reserve_spent_fraction = 1.4144061700830328
+reserve_remaining_fraction = -0.4144061700830328
+remaining_acid_capacity = -0.05859790191083588
+remaining_acid_capacity_molar = -0.9766316985139313
+derived_amine_inventory = 6.654815587611516
+
+[[cases]]
+id = "dea_highph9p5_acid310_m52p03"
+tolerance = 1e-12
+source = "validation/neqsim/captures/amine_buffered_ph_probe.tsv, dea_highph9p5_acid310_M52p03"
+[cases.inputs]
+measured_ph = 9.5
+measurement_temperature = 293.15
+operating_temperature = 423.15
+amine = "dea"
+acid_load = 0.31
+acid_molar_mass = 0.05203
+[cases.expected]
+pka_at_measurement = 9.042150048722968
+measured_ph_at_zero_margin = 8.326152532576462
+free_base_fraction_as_found = 0.7415879712942347
+free_base_fraction_at_zero_margin = 0.16129213775788281
+reserve_spent_fraction = 0.308107316431913
+reserve_remaining_fraction = 0.691892683568087
+remaining_acid_capacity = 0.6961429361366863
+remaining_acid_capacity_molar = 13.379645130437943
+derived_amine_inventory = 23.0565934773333
+
+[[cases]]
+id = "dea_lowph6p5_acid310_m52p03"
+tolerance = 1e-12
+source = "validation/neqsim/captures/amine_buffered_ph_probe.tsv, dea_lowph6p5_acid310_M52p03"
+[cases.inputs]
+measured_ph = 6.5
+measurement_temperature = 293.15
+operating_temperature = 423.15
+amine = "dea"
+acid_load = 0.31
+acid_molar_mass = 0.05203
+[cases.expected]
+pka_at_measurement = 9.042150048722968
+measured_ph_at_zero_margin = 8.326152532576462
+free_base_fraction_as_found = 0.0028615767775232457
+free_base_fraction_at_zero_margin = 0.16129213775788281
+reserve_spent_fraction = 1.1888983853767954
+reserve_remaining_fraction = -0.18889838537679537
+remaining_acid_capacity = -0.04925441920610205
+remaining_acid_capacity_molar = -0.9466542226811847
+derived_amine_inventory = 5.975199587903625
+
+[[cases]]
+id = "dea_ph14_acid310_m52p03"
+tolerance = 1e-12
+source = "validation/neqsim/captures/amine_buffered_ph_probe.tsv, dea_ph14_acid310_M52p03"
+[cases.inputs]
+measured_ph = 14.0
+measurement_temperature = 293.15
+operating_temperature = 423.15
+amine = "dea"
+acid_load = 0.31
+acid_molar_mass = 0.05203
+[cases.expected]
+pka_at_measurement = 9.042150048722968
+measured_ph_at_zero_margin = 8.326152532576462
+free_base_fraction_as_found = 0.9999889809218506
+free_base_fraction_at_zero_margin = 0.16129213775788281
+reserve_spent_fraction = 1.3138160073901735e-05
+reserve_remaining_fraction = 0.9999868618399261
+remaining_acid_capacity = 23595.079175977446
+remaining_acid_capacity_molar = 453489.89383004885
+derived_amine_inventory = 540707.7629137924
+
+[[cases]]
+id = "dea_8p7_at20_to170_glycol45_acid310_m52p03"
+tolerance = 1e-12
+source = "validation/neqsim/captures/amine_buffered_ph_probe.tsv, dea_8p7_at20_to170_glycol45_acid310_M52p03"
+[cases.inputs]
+measured_ph = 8.7
+measurement_temperature = 293.15
+operating_temperature = 443.15
+amine = "dea"
+glycol_mass_fraction = 0.45
+acid_load = 0.31
+acid_molar_mass = 0.05203
+[cases.expected]
+pka_at_measurement = 9.042150048722968
+measured_ph_at_zero_margin = 8.539481377105265
+free_base_fraction_as_found = 0.31263488588562455
+free_base_fraction_at_zero_margin = 0.23913323654384688
+reserve_spent_fraction = 0.9033974765727648
+reserve_remaining_fraction = 0.09660252342723519
+remaining_acid_capacity = 0.03314906565386098
+remaining_acid_capacity_molar = 0.6371144657670761
+derived_amine_inventory = 8.66802951324993

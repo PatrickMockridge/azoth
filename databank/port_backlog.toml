@@ -1056,3 +1056,21 @@ size = "S"
 classes = [
     "ComponentWax",
 ]
+
+[[package]]
+id = "tier4.corrosion.amine_ph.internal"
+tier = 4
+title = "Amine-buffered pH screening"
+state = "internal"
+loc = 964
+deps = 0
+capture = "validation/neqsim/AmineBufferedPHProbe.java"
+new_solver = false
+size = "M"
+classes = [
+    "AlkalineMarginVerdict",
+    "AlkalineReserveResult",
+    "AmineBufferedPH",
+    "AmineBufferedPHResult",
+    "BufferAmine",
+]
