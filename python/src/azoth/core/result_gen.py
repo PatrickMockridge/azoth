@@ -15917,6 +15917,146 @@ class SilVerificationResult(_HasWarnings):
 
 
 @dataclass(frozen=True, slots=True, eq=False)
+class SimpleAmineAbsorberResult(_HasWarnings):
+    """Result of ``process.simple_amine_absorber``."""
+
+    CALC_ID: ClassVar[str] = "process.simple_amine_absorber"
+
+    #: the sweet gas outlet's molar flow after CO2/H2S removal; absent when no sour gas is stated or the remaining total is zero.
+    sweet_gas_n: Q | None
+
+    #: the sweet gas outlet's mole fractions over the sour-gas component list.
+    sweet_gas_z: tuple[float, ...] | None
+
+    #: the sweet gas outlet's pressure, the sour gas pressure.
+    sweet_gas_p: Q | None
+
+    #: the sweet gas outlet's temperature, the sour gas temperature.
+    sweet_gas_t: Q | None
+
+    #: the sweet gas outlet's molar enthalpy from the PR TP flash.
+    sweet_gas_h: Q | None
+
+    #: the rich amine outlet's molar flow after acid-gas pickup; absent when no lean amine stream is stated (or the sour gas is absent and no lean clone exists).
+    rich_amine_n: Q | None
+
+    #: the rich amine outlet's mole fractions over the lean-amine component list.
+    rich_amine_z: tuple[float, ...] | None
+
+    #: the rich amine outlet's pressure, the lean amine pressure.
+    rich_amine_p: Q | None
+
+    #: the rich amine outlet's temperature, the lean amine temperature.
+    rich_amine_t: Q | None
+
+    #: the rich amine outlet's molar enthalpy from the PR TP flash.
+    rich_amine_h: Q | None
+
+    #: `calcRichAmineLoading`'s stored result, `lean + (equilibrium_loading - lean)*approach`; 0 when no equilibrium loading is stated.
+    rich_amine_loading: float
+
+    #: `calcRequiredCirculationRate`'s stored result; 0 when the circulation triple is absent or its guard fires (nonpositive net loading, density or molar mass).
+    required_circulation_rate: Q
+
+    #: `calcPackingHeight`'s `htu*ntu`; 0 when the packaging pair is absent.
+    required_packing_height: Q
+
+    #: `ceil(required_packing_height/max_packing_height_per_section)` clamped at 1; default 1.
+    number_of_packing_sections: int
+
+    #: `calcDemisterKFactor`'s `v*sqrt(rho_g/(rho_l-rho_g))`; 0 when the triple is absent or the liquid is no denser than the gas.
+    calculated_demister_k_factor: Q
+
+    #: `isDemisterWithinLimit`: `calculated_demister_k_factor <= 0.08`.
+    demister_within_limit: bool
+
+    #: `checkAmineTemperatureMargin`'s stored result, `(amine_inlet - gas_feed) >= margin`; false without the temperature pair.
+    amine_temperature_adequate: bool
+
+    #: `getEffectiveGasCapacityWithFoamingMargin`: `design_gas_flow*(1 + foaming_design_margin)`; absent without `design_gas_flow`.
+    effective_gas_capacity: Q | None
+
+    #: `validateDesign`'s `foaming_margin` check: `foaming_design_margin >= 0.10`.
+    check_foaming_margin: bool
+
+    #: `validateDesign`'s `packing_height` check: `height/sections <= max_packing_height_per_section`; absent when required height is not positive.
+    check_packing_height: bool | None
+
+    #: `validateDesign`'s `approach_to_equilibrium` check: `approach_to_equilibrium <= 0.80`.
+    check_approach_to_equilibrium: bool
+
+    #: `validateDesign`'s `demister_kfactor` check: `isDemisterWithinLimit`; absent when the calculated K-factor is not positive.
+    check_demister_kfactor: bool | None
+
+    #: `validateDesign`'s `amine_temperature` check: `amine_temperature_adequate`.
+    check_amine_temperature: bool
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class SimpleAmineRegeneratorResult(_HasWarnings):
+    """Result of ``process.simple_amine_regenerator``."""
+
+    CALC_ID: ClassVar[str] = "process.simple_amine_regenerator"
+
+    #: CO2 moles over amine moles in the rich stream (`getRichLoading`); 0 when no amine is present.
+    rich_loading: float
+
+    #: CO2 moles left over amine moles after stripping (`getLeanLoading`); the target only when efficiency is 1.
+    lean_loading: float
+
+    #: the lean amine outlet's molar flow, the rich flow less stripped CO2 and H2S.
+    lean_amine_n: Q
+
+    #: the lean amine outlet's mole fractions over the rich component list.
+    lean_amine_z: tuple[float, ...]
+
+    #: the lean amine outlet's pressure, the rich pressure.
+    lean_amine_p: Q
+
+    #: the lean amine outlet's temperature, the reboiler temperature.
+    lean_amine_t: Q
+
+    #: the lean amine outlet's molar enthalpy from the PR TP flash at the reboiler temperature.
+    lean_amine_h: Q
+
+    #: the acid-gas overhead's molar flow, stripped CO2/H2S plus 0.10*co2ToStrip water when water is present; absent when nothing is stripped.
+    acid_gas_n: Q | None
+
+    #: the acid-gas overhead's mole fractions over the rich component list.
+    acid_gas_z: tuple[float, ...] | None
+
+    #: the acid-gas overhead's pressure, the rich pressure.
+    acid_gas_p: Q | None
+
+    #: the acid-gas overhead's temperature, the condenser temperature.
+    acid_gas_t: Q | None
+
+    #: the acid-gas overhead's molar enthalpy from the PR TP flash at the condenser temperature.
+    acid_gas_h: Q | None
+
+    #: the heat-of-desorption duty from the CO2 heat at `max(lean_loading_target, rich_loading)` and the reboiler temperature.
+    desorption_duty: Q
+
+    #: the sensible duty `mass_flow*3800*max(0, reboiler_t - rich_t)`; zero when the reboiler is not hotter.
+    sensible_duty: Q
+
+    #: the stripping-steam latent duty `stripping_steam_mol_ratio*40700*co2_strip_mol_per_s`.
+    stripping_duty: Q
+
+    #: the sum of the desorption, sensible and stripping duties; zero when no CO2 is stripped.
+    reboiler_duty: Q
+
+    #: `reboiler_duty/(co2_strip_mol_per_s*0.04401)`, the class's MJ/kg CO2 converted to J/kg.
+    specific_reboiler_duty: Q
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
 class SplitterResult(_HasWarnings):
     """Result of ``process.splitter``."""
 

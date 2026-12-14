@@ -23,11 +23,11 @@
 //! take the whole envelope with it, which is the failure `run_error` exists to prevent.
 
 use azoth_core::units::{
-    AmountOfSubstance, Area, DiffusionCoefficient, DynamicViscosity, Energy, Force, Frequency,
-    HeatFluxDensity, HeatTransfer, Length, Mass, MassDensity, MassFlux, MassRate, MolarEnergy,
-    MolarHeatCapacity, MolarMass, Power, Pressure, SpecificHeatCapacity, TemperatureInterval,
-    ThermalConductance, ThermalConductivity, ThermodynamicTemperature, Time, Velocity, Volume,
-    VolumeRate,
+    AmountOfSubstance, Area, AvailableEnergy, DiffusionCoefficient, DynamicViscosity, Energy,
+    Force, Frequency, HeatFluxDensity, HeatTransfer, Length, Mass, MassDensity, MassFlux, MassRate,
+    MolarEnergy, MolarHeatCapacity, MolarMass, Power, Pressure, SpecificHeatCapacity,
+    TemperatureInterval, ThermalConductance, ThermalConductivity, ThermodynamicTemperature, Time,
+    Velocity, Volume, VolumeRate,
 };
 use azoth_core::{AzothError, Result, Warning};
 use serde::ser::SerializeSeq;
@@ -224,6 +224,13 @@ impl WireScalar for MassFlux {
 
 impl WireScalar for MolarHeatCapacity {
     const UNIT: &'static str = "J/(mol*K)";
+    fn magnitude(&self) -> f64 {
+        self.value
+    }
+}
+
+impl WireScalar for AvailableEnergy {
+    const UNIT: &'static str = "J/kg";
     fn magnitude(&self) -> f64 {
         self.value
     }

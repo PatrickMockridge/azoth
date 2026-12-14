@@ -34,6 +34,8 @@ from azoth.process.reference.pump import pump
 from azoth.process.reference.rate_based_packed_column import rate_based_packed_column
 from azoth.process.reference.separator import separator
 from azoth.process.reference.shortcut_distillation_column import shortcut_distillation_column
+from azoth.process.reference.simple_amine_absorber import simple_amine_absorber
+from azoth.process.reference.simple_amine_regenerator import simple_amine_regenerator
 from azoth.process.reference.splitter import splitter
 from azoth.process.reference.stirred_tank_reactor import stirred_tank_reactor
 from azoth.process.reference.stripping_column import stripping_column
@@ -64,6 +66,8 @@ __all__ = [
     "rate_based_packed_column",
     "separator",
     "shortcut_distillation_column",
+    "simple_amine_absorber",
+    "simple_amine_regenerator",
     "splitter",
     "stirred_tank_reactor",
     "stripping_column",

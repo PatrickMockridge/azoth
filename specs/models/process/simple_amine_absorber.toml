@@ -1,0 +1,470 @@
+id = "process.simple_amine_absorber"
+name = "Simple amine absorber"
+summary = "The acid-gas removal run and design screening of NeqSim's SimpleAmineAbsorber: CO2/H2S removal into a lean amine, the rich-amine pickup, and the loading, circulation, packing, demister, temperature-margin and foaming checks."
+kind = "direct"
+assumptions = [
+    "**the class removes a stated fraction, not a target.** `run` subtracts `CO2_moles*co2RemovalEfficiency` and `H2S_moles*h2sRemovalEfficiency` from the sour gas clone; `targetCO2MolFraction` and `targetH2SPpmv` are never read.\n",
+    "**component moles are total-system inventory.** `getPhase(0).getComponent(name).getNumberOfmoles()` is `totalNumberOfMoles*z`; the port uses the stream's `n*z` on the single-phase feeds the class states.\n",
+    "**rich-amine pickup is the same removed amount.** It is added only to an amine clone that already carries that component; otherwise the class logs a warning and leaves the clone unchanged, which the port publishes as a field-less out-of-valid-range warning in CO2-then-H2S order.\n",
+    "**absence is the class's null-stream state.** A stream is present when its four record fields and component list are all stated; partial groups are refused. `run` with no sour gas returns before touching outlets, so a lean clone alone stays as stated.\n",
+    "**outlets are whole flashed systems, not phases.** Both outlets are cloned systems set after TPflash; a zero-total outlet is reported absent rather than with an undefined composition. Flash failures are errors here where the class catches and logs them.\n",
+    "**the screening calls apply in the documented order from fresh defaults**: rich loading, circulation, packing, demister, temperature margin, then `validateDesign`. Guards return 0 and leave the default in one fresh call; cross-call stale state is not exposed.\n",
+    "**setter clamps are carried, NaN is refused.** Concentration clamps `[10,60]`, efficiencies `[0,1]`, foaming `[0,0.5]`, approach `[0.1,1]`, lean loading `>=0`; finite out-of-range values are clamped silently, non-finite inputs are refused rather than stored as the Java class's NaN.\n",
+    "**packing divides by `max_packing_height_per_section` with no guard in Java.** The port refuses a nonpositive maximum; negative finite `htu`/`ntu` keep the signed height with sections clamped at 1. The class's zero/negative-max rows are capture evidence.\n",
+    "**demister K guards `rho_l <= rho_g` and returns 0 without assigning; the port refuses negative densities rather than assigning NaN.** `isDemisterWithinLimit` is `calculated_demister_k_factor <= 0.08`, true at the default 0.\n",
+    "**`getEffectiveGasCapacityWithFoamingMargin` multiplies by `(1 + margin)`**, an oversizing factor despite the javadoc. `validateDesign` keys are `foaming_margin`, conditional `packing_height` (>0 height), `approach_to_equilibrium`, conditional `demister_kfactor` (>0 K), `amine_temperature`.\n",
+    "**dead/presentation state is excluded.** `amineType`, `targetCO2MolFraction`, `targetH2SPpmv`, `maxReboilerTemperatureC`, `gasCarryUnder`, `calculatedTheoreticalStages`, `heatOfAbsorption`, `amineLossRate`, summaries, logs and inherited `SimpleAbsorber` fields are not outputs; HTU/NTU are legacy.\n",
+]
+references = [
+    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `process/equipment/absorber/SimpleAmineAbsorber.java` is the port source; it extends `SimpleAbsorber` but overrides `run` and never calls its fixed-point loop.",
+    "`validation/neqsim/captures/amine_treating_probe.tsv` - defaults, clamps, screening and guard/stale rows, design checks, SRK class-test runs, PR oracle runs, missing-component and zero-outlet states, and inherited getter refusals.",
+]
+[source]
+standard = "NeqSim process/equipment/absorber/SimpleAmineAbsorber.java"
+edition = "Its constructors, setters/getters, screening methods (`calcRichAmineLoading`, `calcRequiredCirculationRate`, `calcPackingHeight`, `calcDemisterKFactor`, `checkAmineTemperatureMargin`, `getEffectiveGasCapacityWithFoamingMargin`, `validateDesign`) and `run`, with the PR stream flash."
+
+[source.neqsim]
+class = "SimpleAmineAbsorber"
+members = [
+    "SimpleAmineAbsorber.SimpleAmineAbsorber",
+    "SimpleAmineAbsorber.setSourGasInStream",
+    "SimpleAmineAbsorber.setLeanAmineInStream",
+    "SimpleAmineAbsorber.setAmineConcentrationWtPct",
+    "SimpleAmineAbsorber.setCO2RemovalEfficiency",
+    "SimpleAmineAbsorber.setH2SRemovalEfficiency",
+    "SimpleAmineAbsorber.setFoamingDesignMargin",
+    "SimpleAmineAbsorber.setMaxPackingHeightPerSection",
+    "SimpleAmineAbsorber.setApproachToEquilibrium",
+    "SimpleAmineAbsorber.setLeanAmineLoading",
+    "SimpleAmineAbsorber.setAmineTemperatureMarginC",
+    "SimpleAmineAbsorber.calcRichAmineLoading",
+    "SimpleAmineAbsorber.calcRequiredCirculationRate",
+    "SimpleAmineAbsorber.calcPackingHeight",
+    "SimpleAmineAbsorber.calcDemisterKFactor",
+    "SimpleAmineAbsorber.isDemisterWithinLimit",
+    "SimpleAmineAbsorber.checkAmineTemperatureMargin",
+    "SimpleAmineAbsorber.isAmineTemperatureAdequate",
+    "SimpleAmineAbsorber.getEffectiveGasCapacityWithFoamingMargin",
+    "SimpleAmineAbsorber.validateDesign",
+    "SimpleAmineAbsorber.run",
+    "SimpleAmineAbsorber.getSweetGasOutStream",
+    "SimpleAmineAbsorber.getRichAmineOutStream",
+    "SimpleAmineAbsorber.getRichAmineLoading",
+    "SimpleAmineAbsorber.getRequiredCirculationRate",
+    "SimpleAmineAbsorber.getRequiredPackingHeight",
+    "SimpleAmineAbsorber.getNumberOfPackingSections",
+    "SimpleAmineAbsorber.getCalculatedDemisterKFactor",
+    "SimpleAmineAbsorber.getMaxDemisterKFactor",
+]
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
+
+[inputs]
+[inputs.sour_gas_components]
+type = "components"
+optional = true
+description = "the sour gas's substances, by name; absent with the rest of the group is no sour gas stream.\n"
+[inputs.sour_gas_n]
+unit = "mol/s"
+optional = true
+description = "the sour gas's molar flow; the group of five fields is stated together or not at all.\n"
+[inputs.sour_gas_z]
+type = "vector"
+unit = "dimensionless"
+length = "one per sour_gas_components entry"
+optional = true
+description = "the sour gas's mole fractions.\n"
+[inputs.sour_gas_p]
+unit = "Pa"
+optional = true
+description = "the sour gas's absolute pressure, carried through to the flashed outlet.\n"
+[inputs.sour_gas_t]
+unit = "K"
+optional = true
+description = "the sour gas's temperature, carried through to the flashed outlet.\n"
+[inputs.lean_amine_components]
+type = "components"
+optional = true
+description = "the lean amine's substances, by name; absent with the rest of the group is no lean amine stream.\n"
+[inputs.lean_amine_n]
+unit = "mol/s"
+optional = true
+description = "the lean amine's molar flow; the group of five fields is stated together or not at all.\n"
+[inputs.lean_amine_z]
+type = "vector"
+unit = "dimensionless"
+length = "one per lean_amine_components entry"
+optional = true
+description = "the lean amine's mole fractions.\n"
+[inputs.lean_amine_p]
+unit = "Pa"
+optional = true
+description = "the lean amine's absolute pressure.\n"
+[inputs.lean_amine_t]
+unit = "K"
+optional = true
+description = "the lean amine's temperature.\n"
+[inputs.amine_concentration_wt_pct]
+unit = "dimensionless"
+optional = true
+description = "the amine weight percent in the lean solvent; absent is 50.0, clamped to `[10,60]` as `setAmineConcentrationWtPct` does.\n"
+[inputs.co2_removal_efficiency]
+unit = "dimensionless"
+optional = true
+description = "the fraction of CO2 removed from the sour gas; absent is 0.90, clamped to `[0,1]`.\n"
+[inputs.h2s_removal_efficiency]
+unit = "dimensionless"
+optional = true
+description = "the fraction of H2S removed from the sour gas; absent is 0.99, clamped to `[0,1]`.\n"
+[inputs.foaming_design_margin]
+unit = "dimensionless"
+optional = true
+description = "the foaming design margin; absent is 0.20, clamped to `[0,0.5]`.\n"
+[inputs.max_packing_height_per_section]
+unit = "m"
+optional = true
+description = "the maximum packing height per section; absent is 5.5 m. Must be positive when stated; Java divides by it with no guard.\n"
+[inputs.lean_amine_loading]
+unit = "dimensionless"
+optional = true
+description = "the lean amine acid-gas loading; absent is 0.01, clamped at zero below.\n"
+[inputs.approach_to_equilibrium]
+unit = "dimensionless"
+optional = true
+description = "the fraction of equilibrium loading reached; absent is 0.70, clamped to `[0.1,1]`.\n"
+[inputs.amine_temperature_margin]
+unit = "K"
+interval = true
+optional = true
+description = "the required lean amine temperature above the gas feed; absent is 6.0 K, the class's 6.0 degC difference.\n"
+[inputs.equilibrium_loading]
+unit = "dimensionless"
+optional = true
+description = "the equilibrium acid-gas loading passed to `calcRichAmineLoading`; absent leaves the rich loading at 0.\n"
+[inputs.acid_gas_mol_flow]
+unit = "mol/s"
+optional = true
+description = "the acid gas molar flow for `calcRequiredCirculationRate`; stated with its density and molar mass, all three or none. A negative finite value is carried as the class's negative rate.\n"
+[inputs.amine_solution_density]
+unit = "kg/m**3"
+optional = true
+description = "the lean amine solution density for `calcRequiredCirculationRate`; nonpositive triggers the class's zero guard.\n"
+[inputs.amine_molar_mass]
+unit = "kg/mol"
+optional = true
+description = "the amine's molar mass for `calcRequiredCirculationRate`; nonpositive triggers the class's zero guard.\n"
+[inputs.htu]
+unit = "m"
+optional = true
+description = "the height of a transfer unit for `calcPackingHeight`; stated with `ntu`, both or neither.\n"
+[inputs.ntu]
+unit = "dimensionless"
+optional = true
+description = "the number of transfer units for `calcPackingHeight`; stated with `htu`, both or neither.\n"
+[inputs.gas_velocity]
+unit = "m/s"
+optional = true
+description = "the superficial velocity through the demister for `calcDemisterKFactor`; stated with both densities, all three or none.\n"
+[inputs.gas_density]
+unit = "kg/m**3"
+optional = true
+description = "the gas density at the demister; nonnegative when stated.\n"
+[inputs.liquid_density]
+unit = "kg/m**3"
+optional = true
+description = "the liquid density at the demister; nonnegative when stated.\n"
+[inputs.gas_feed_temperature]
+unit = "K"
+optional = true
+description = "the gas feed temperature for `checkAmineTemperatureMargin`; stated with the amine inlet temperature, both or neither.\n"
+[inputs.amine_inlet_temperature]
+unit = "K"
+optional = true
+description = "the lean amine inlet temperature for `checkAmineTemperatureMargin`.\n"
+[inputs.design_gas_flow]
+unit = "m**3/s"
+optional = true
+description = "the design gas flow passed to `getEffectiveGasCapacityWithFoamingMargin`; when stated the effective capacity is published.\n"
+
+[outputs]
+[outputs.sweet_gas_n]
+unit = "mol/s"
+optional = true
+description = "the sweet gas outlet's molar flow after CO2/H2S removal; absent when no sour gas is stated or the remaining total is zero.\n"
+[outputs.sweet_gas_z]
+type = "vector"
+unit = "dimensionless"
+length = "one per sour_gas_components entry"
+optional = true
+description = "the sweet gas outlet's mole fractions over the sour-gas component list.\n"
+[outputs.sweet_gas_p]
+unit = "Pa"
+optional = true
+description = "the sweet gas outlet's pressure, the sour gas pressure.\n"
+[outputs.sweet_gas_t]
+unit = "K"
+optional = true
+description = "the sweet gas outlet's temperature, the sour gas temperature.\n"
+[outputs.sweet_gas_h]
+unit = "J/mol"
+optional = true
+description = "the sweet gas outlet's molar enthalpy from the PR TP flash.\n"
+[outputs.rich_amine_n]
+unit = "mol/s"
+optional = true
+description = "the rich amine outlet's molar flow after acid-gas pickup; absent when no lean amine stream is stated (or the sour gas is absent and no lean clone exists).\n"
+[outputs.rich_amine_z]
+type = "vector"
+unit = "dimensionless"
+length = "one per lean_amine_components entry"
+optional = true
+description = "the rich amine outlet's mole fractions over the lean-amine component list.\n"
+[outputs.rich_amine_p]
+unit = "Pa"
+optional = true
+description = "the rich amine outlet's pressure, the lean amine pressure.\n"
+[outputs.rich_amine_t]
+unit = "K"
+optional = true
+description = "the rich amine outlet's temperature, the lean amine temperature.\n"
+[outputs.rich_amine_h]
+unit = "J/mol"
+optional = true
+description = "the rich amine outlet's molar enthalpy from the PR TP flash.\n"
+[outputs.rich_amine_loading]
+unit = "dimensionless"
+description = "`calcRichAmineLoading`'s stored result, `lean + (equilibrium_loading - lean)*approach`; 0 when no equilibrium loading is stated.\n"
+[outputs.required_circulation_rate]
+unit = "m**3/h"
+description = "`calcRequiredCirculationRate`'s stored result; 0 when the circulation triple is absent or its guard fires (nonpositive net loading, density or molar mass).\n"
+[outputs.required_packing_height]
+unit = "m"
+description = "`calcPackingHeight`'s `htu*ntu`; 0 when the packaging pair is absent.\n"
+[outputs.number_of_packing_sections]
+unit = "dimensionless"
+description = "`ceil(required_packing_height/max_packing_height_per_section)` clamped at 1; default 1.\n"
+[outputs.calculated_demister_k_factor]
+unit = "m/s"
+description = "`calcDemisterKFactor`'s `v*sqrt(rho_g/(rho_l-rho_g))`; 0 when the triple is absent or the liquid is no denser than the gas.\n"
+[outputs.demister_within_limit]
+type = "boolean"
+description = "`isDemisterWithinLimit`: `calculated_demister_k_factor <= 0.08`.\n"
+[outputs.amine_temperature_adequate]
+type = "boolean"
+description = "`checkAmineTemperatureMargin`'s stored result, `(amine_inlet - gas_feed) >= margin`; false without the temperature pair.\n"
+[outputs.effective_gas_capacity]
+unit = "m**3/s"
+optional = true
+description = "`getEffectiveGasCapacityWithFoamingMargin`: `design_gas_flow*(1 + foaming_design_margin)`; absent without `design_gas_flow`.\n"
+[outputs.check_foaming_margin]
+type = "boolean"
+description = "`validateDesign`'s `foaming_margin` check: `foaming_design_margin >= 0.10`.\n"
+[outputs.check_packing_height]
+type = "boolean"
+optional = true
+description = "`validateDesign`'s `packing_height` check: `height/sections <= max_packing_height_per_section`; absent when required height is not positive.\n"
+[outputs.check_approach_to_equilibrium]
+type = "boolean"
+description = "`validateDesign`'s `approach_to_equilibrium` check: `approach_to_equilibrium <= 0.80`.\n"
+[outputs.check_demister_kfactor]
+type = "boolean"
+optional = true
+description = "`validateDesign`'s `demister_kfactor` check: `isDemisterWithinLimit`; absent when the calculated K-factor is not positive.\n"
+[outputs.check_amine_temperature]
+type = "boolean"
+description = "`validateDesign`'s `amine_temperature` check: `amine_temperature_adequate`.\n"
+[[valid_range]]
+quantity = "sour_gas_n"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "a present stream's molar flow is positive.\n"
+[[valid_range]]
+quantity = "sour_gas_p"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "a present stream's absolute pressure is positive.\n"
+[[valid_range]]
+quantity = "sour_gas_t"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "a present stream's absolute temperature is positive.\n"
+[[valid_range]]
+quantity = "lean_amine_n"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "a present stream's molar flow is positive.\n"
+[[valid_range]]
+quantity = "lean_amine_p"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "a present stream's absolute pressure is positive.\n"
+[[valid_range]]
+quantity = "lean_amine_t"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "a present stream's absolute temperature is positive.\n"
+[[valid_range]]
+quantity = "max_packing_height_per_section"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "`calcPackingHeight` divides by it with no guard; Java's infinite cast is refused instead.\n"
+[[valid_range]]
+quantity = "gas_density"
+min = 0
+min_inclusive = true
+severity = "error"
+rationale = "a negative gas density can make the demister radicand negative and Java assign NaN.\n"
+[[valid_range]]
+quantity = "liquid_density"
+min = 0
+min_inclusive = true
+severity = "error"
+rationale = "a negative liquid density can make the demister radicand negative and Java assign NaN.\n"
+[provenance.inputs]
+default = "caller"
+[provenance.inputs.overrides.sour_gas_components]
+source = "`SimpleAmineAbsorber.setSourGasInStream`; absent is the class's null stream"
+[provenance.inputs.overrides.lean_amine_components]
+source = "`SimpleAmineAbsorber.setLeanAmineInStream`; absent is the class's null stream"
+[provenance.inputs.overrides.amine_concentration_wt_pct]
+source = "`SimpleAmineAbsorber.amineConcentrationWtPct` default 50.0; `setAmineConcentrationWtPct`"
+[provenance.inputs.overrides.co2_removal_efficiency]
+source = "`SimpleAmineAbsorber.co2RemovalEfficiency` default 0.90; `setCO2RemovalEfficiency`"
+[provenance.inputs.overrides.h2s_removal_efficiency]
+source = "`SimpleAmineAbsorber.h2sRemovalEfficiency` default 0.99; `setH2SRemovalEfficiency`"
+[provenance.inputs.overrides.foaming_design_margin]
+source = "`SimpleAmineAbsorber.foamingDesignMargin` default 0.20; `setFoamingDesignMargin`"
+[provenance.inputs.overrides.max_packing_height_per_section]
+source = "`SimpleAmineAbsorber.maxPackingHeightPerSection` default 5.5; `setMaxPackingHeightPerSection`"
+[provenance.inputs.overrides.lean_amine_loading]
+source = "`SimpleAmineAbsorber.leanAmineLoading` default 0.01; `setLeanAmineLoading`"
+[provenance.inputs.overrides.approach_to_equilibrium]
+source = "`SimpleAmineAbsorber.approachToEquilibrium` default 0.70; `setApproachToEquilibrium`"
+[provenance.inputs.overrides.amine_temperature_margin]
+source = "`SimpleAmineAbsorber.amineTemperatureMarginC` default 6.0; `setAmineTemperatureMarginC`; kelvin difference"
+[provenance.inputs.overrides.equilibrium_loading]
+source = "`SimpleAmineAbsorber.calcRichAmineLoading` argument"
+[provenance.inputs.overrides.acid_gas_mol_flow]
+source = "`SimpleAmineAbsorber.calcRequiredCirculationRate` first argument"
+[provenance.inputs.overrides.amine_solution_density]
+source = "`SimpleAmineAbsorber.calcRequiredCirculationRate` second argument"
+[provenance.inputs.overrides.amine_molar_mass]
+source = "`SimpleAmineAbsorber.calcRequiredCirculationRate` third argument"
+[provenance.inputs.overrides.htu]
+source = "`SimpleAmineAbsorber.calcPackingHeight` first argument"
+[provenance.inputs.overrides.ntu]
+source = "`SimpleAmineAbsorber.calcPackingHeight` second argument"
+[provenance.inputs.overrides.gas_velocity]
+source = "`SimpleAmineAbsorber.calcDemisterKFactor` first argument"
+[provenance.inputs.overrides.gas_density]
+source = "`SimpleAmineAbsorber.calcDemisterKFactor` second argument"
+[provenance.inputs.overrides.liquid_density]
+source = "`SimpleAmineAbsorber.calcDemisterKFactor` third argument"
+[provenance.inputs.overrides.gas_feed_temperature]
+source = "`SimpleAmineAbsorber.checkAmineTemperatureMargin` first argument"
+[provenance.inputs.overrides.amine_inlet_temperature]
+source = "`SimpleAmineAbsorber.checkAmineTemperatureMargin` second argument"
+[provenance.inputs.overrides.design_gas_flow]
+source = "`SimpleAmineAbsorber.getEffectiveGasCapacityWithFoamingMargin` argument"
+[provenance.outputs]
+default = "NeqSim SimpleAmineAbsorber getters and screening calculations"
+[provenance.outputs.overrides.sweet_gas_n]
+source = "`SimpleAmineAbsorber.run`; `getSweetGasOutStream`"
+[provenance.outputs.overrides.sweet_gas_z]
+source = "`SimpleAmineAbsorber.run`; `getSweetGasOutStream`"
+[provenance.outputs.overrides.sweet_gas_p]
+source = "`SimpleAmineAbsorber.run`; `getSweetGasOutStream`"
+[provenance.outputs.overrides.sweet_gas_t]
+source = "`SimpleAmineAbsorber.run`; `getSweetGasOutStream`"
+[provenance.outputs.overrides.sweet_gas_h]
+source = "`SimpleAmineAbsorber.run`; `getSweetGasOutStream`"
+[provenance.outputs.overrides.rich_amine_n]
+source = "`SimpleAmineAbsorber.run`; `getRichAmineOutStream`"
+[provenance.outputs.overrides.rich_amine_z]
+source = "`SimpleAmineAbsorber.run`; `getRichAmineOutStream`"
+[provenance.outputs.overrides.rich_amine_p]
+source = "`SimpleAmineAbsorber.run`; `getRichAmineOutStream`"
+[provenance.outputs.overrides.rich_amine_t]
+source = "`SimpleAmineAbsorber.run`; `getRichAmineOutStream`"
+[provenance.outputs.overrides.rich_amine_h]
+source = "`SimpleAmineAbsorber.run`; `getRichAmineOutStream`"
+[provenance.outputs.overrides.rich_amine_loading]
+source = "`SimpleAmineAbsorber.calcRichAmineLoading`; `getRichAmineLoading`"
+[provenance.outputs.overrides.required_circulation_rate]
+source = "`SimpleAmineAbsorber.calcRequiredCirculationRate`; `getRequiredCirculationRate`"
+[provenance.outputs.overrides.required_packing_height]
+source = "`SimpleAmineAbsorber.calcPackingHeight`; `getRequiredPackingHeight`"
+[provenance.outputs.overrides.number_of_packing_sections]
+source = "`SimpleAmineAbsorber.calcPackingHeight`; `getNumberOfPackingSections`"
+[provenance.outputs.overrides.calculated_demister_k_factor]
+source = "`SimpleAmineAbsorber.calcDemisterKFactor`; `getCalculatedDemisterKFactor`"
+[provenance.outputs.overrides.demister_within_limit]
+source = "`SimpleAmineAbsorber.isDemisterWithinLimit`"
+[provenance.outputs.overrides.amine_temperature_adequate]
+source = "`SimpleAmineAbsorber.checkAmineTemperatureMargin`; `isAmineTemperatureAdequate`"
+[provenance.outputs.overrides.effective_gas_capacity]
+source = "`SimpleAmineAbsorber.getEffectiveGasCapacityWithFoamingMargin`"
+[provenance.outputs.overrides.check_foaming_margin]
+source = "`SimpleAmineAbsorber.validateDesign` key `foaming_margin`"
+[provenance.outputs.overrides.check_packing_height]
+source = "`SimpleAmineAbsorber.validateDesign` key `packing_height`"
+[provenance.outputs.overrides.check_approach_to_equilibrium]
+source = "`SimpleAmineAbsorber.validateDesign` key `approach_to_equilibrium`"
+[provenance.outputs.overrides.check_demister_kfactor]
+source = "`SimpleAmineAbsorber.validateDesign` key `demister_kfactor`"
+[provenance.outputs.overrides.check_amine_temperature]
+source = "`SimpleAmineAbsorber.validateDesign` key `amine_temperature`"
+[[provenance.constants]]
+name = "MAX_DEMISTER_K_FACTOR"
+value = 0.08
+source = "`SimpleAmineAbsorber.maxDemisterKFactor` field default"
+[[provenance.constants]]
+name = "SECONDS_PER_HOUR"
+value = 3600.0
+source = "`SimpleAmineAbsorber.calcRequiredCirculationRate`'s `3600.0`"
+[[provenance.constants]]
+name = "FOAMING_MARGIN_MINIMUM"
+value = 0.10
+source = "`SimpleAmineAbsorber.validateDesign`'s `foamingDesignMargin >= 0.10`"
+[[provenance.constants]]
+name = "APPROACH_MAXIMUM"
+value = 0.80
+source = "`SimpleAmineAbsorber.validateDesign`'s `approachToEquilibrium <= 0.80`"
+[[provenance.constants]]
+name = "CONCENTRATION_MIN"
+value = 10.0
+source = "`SimpleAmineAbsorber.setAmineConcentrationWtPct` lower clamp"
+[[provenance.constants]]
+name = "CONCENTRATION_MAX"
+value = 60.0
+source = "`SimpleAmineAbsorber.setAmineConcentrationWtPct` upper clamp"
+[[provenance.constants]]
+name = "EFFICIENCY_MIN"
+value = 0.0
+source = "`SimpleAmineAbsorber.setCO2RemovalEfficiency`/`setH2SRemovalEfficiency` lower clamp"
+[[provenance.constants]]
+name = "EFFICIENCY_MAX"
+value = 1.0
+source = "`SimpleAmineAbsorber.setCO2RemovalEfficiency`/`setH2SRemovalEfficiency` upper clamp"
+[[provenance.constants]]
+name = "FOAMING_MARGIN_MAX"
+value = 0.5
+source = "`SimpleAmineAbsorber.setFoamingDesignMargin` upper clamp"
+[[provenance.constants]]
+name = "APPROACH_MIN"
+value = 0.1
+source = "`SimpleAmineAbsorber.setApproachToEquilibrium` lower clamp"
+[[provenance.constants]]
+name = "APPROACH_MAX"
+value = 1.0
+source = "`SimpleAmineAbsorber.setApproachToEquilibrium` upper clamp"
+
+[implementations]
+python = "azoth.process.simple_amine_absorber"
+rust = "azoth_process::simple_amine_absorber"

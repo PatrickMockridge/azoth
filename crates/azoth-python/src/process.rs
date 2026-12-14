@@ -9,9 +9,9 @@ use std::path::Path;
 
 use azoth_core::units::{
     cubic_meters, cubic_meters_per_second, hours, joules_per_kilogram_kelvin, joules_per_mole,
-    kelvin_intervals, kelvins, kilograms, kilograms_per_cubic_meter, kilograms_per_second, meters,
-    meters_per_second, pascal_seconds, pascals, per_second, seconds, square_meters,
-    square_meters_per_second, watts, watts_per_cubic_meter, watts_per_kelvin,
+    kelvin_intervals, kelvins, kilograms, kilograms_per_cubic_meter, kilograms_per_mole,
+    kilograms_per_second, meters, meters_per_second, pascal_seconds, pascals, per_second, seconds,
+    square_meters, square_meters_per_second, watts, watts_per_cubic_meter, watts_per_kelvin,
     watts_per_meter_kelvin, watts_per_square_meter_kelvin,
 };
 use azoth_process::executor::Session;
@@ -2551,5 +2551,83 @@ pub fn topsides_facility_cost(
         estimate_class,
     )
     .map(|r| crate::transport_gen::PyTopsidesFacilityCostResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
+/// `process.simple_amine_absorber` - NeqSim's SimpleAmineAbsorber.
+#[pyfunction]
+#[pyo3(
+    signature = (sour_gas_components, lean_amine_components, sour_gas_n = None, sour_gas_z = None, sour_gas_p = None, sour_gas_t = None, lean_amine_n = None, lean_amine_z = None, lean_amine_p = None, lean_amine_t = None, amine_concentration_wt_pct = None, co2_removal_efficiency = None, h2s_removal_efficiency = None, foaming_design_margin = None, max_packing_height_per_section = None, lean_amine_loading = None, approach_to_equilibrium = None, amine_temperature_margin = None, equilibrium_loading = None, acid_gas_mol_flow = None, amine_solution_density = None, amine_molar_mass = None, htu = None, ntu = None, gas_velocity = None, gas_density = None, liquid_density = None, gas_feed_temperature = None, amine_inlet_temperature = None, design_gas_flow = None)
+)]
+#[pyo3(
+    text_signature = "(sour_gas_components, lean_amine_components, sour_gas_n=None, sour_gas_z=None, sour_gas_p=None, sour_gas_t=None, lean_amine_n=None, lean_amine_z=None, lean_amine_p=None, lean_amine_t=None, amine_concentration_wt_pct=None, co2_removal_efficiency=None, h2s_removal_efficiency=None, foaming_design_margin=None, max_packing_height_per_section=None, lean_amine_loading=None, approach_to_equilibrium=None, amine_temperature_margin=None, equilibrium_loading=None, acid_gas_mol_flow=None, amine_solution_density=None, amine_molar_mass=None, htu=None, ntu=None, gas_velocity=None, gas_density=None, liquid_density=None, gas_feed_temperature=None, amine_inlet_temperature=None, design_gas_flow=None)"
+)]
+#[allow(clippy::too_many_arguments)]
+pub fn simple_amine_absorber(
+    py: Python<'_>,
+    sour_gas_components: Vec<String>,
+    lean_amine_components: Vec<String>,
+    sour_gas_n: Option<f64>,
+    sour_gas_z: Option<Vec<f64>>,
+    sour_gas_p: Option<f64>,
+    sour_gas_t: Option<f64>,
+    lean_amine_n: Option<f64>,
+    lean_amine_z: Option<Vec<f64>>,
+    lean_amine_p: Option<f64>,
+    lean_amine_t: Option<f64>,
+    amine_concentration_wt_pct: Option<f64>,
+    co2_removal_efficiency: Option<f64>,
+    h2s_removal_efficiency: Option<f64>,
+    foaming_design_margin: Option<f64>,
+    max_packing_height_per_section: Option<f64>,
+    lean_amine_loading: Option<f64>,
+    approach_to_equilibrium: Option<f64>,
+    amine_temperature_margin: Option<f64>,
+    equilibrium_loading: Option<f64>,
+    acid_gas_mol_flow: Option<f64>,
+    amine_solution_density: Option<f64>,
+    amine_molar_mass: Option<f64>,
+    htu: Option<f64>,
+    ntu: Option<f64>,
+    gas_velocity: Option<f64>,
+    gas_density: Option<f64>,
+    liquid_density: Option<f64>,
+    gas_feed_temperature: Option<f64>,
+    amine_inlet_temperature: Option<f64>,
+    design_gas_flow: Option<f64>,
+) -> PyResult<crate::transport_gen::PySimpleAmineAbsorberResult> {
+    azoth_process::simple_amine_absorber(
+        &sour_gas_components,
+        sour_gas_n,
+        sour_gas_z.as_deref(),
+        sour_gas_p.map(pascals),
+        sour_gas_t.map(kelvins),
+        &lean_amine_components,
+        lean_amine_n,
+        lean_amine_z.as_deref(),
+        lean_amine_p.map(pascals),
+        lean_amine_t.map(kelvins),
+        amine_concentration_wt_pct,
+        co2_removal_efficiency,
+        h2s_removal_efficiency,
+        foaming_design_margin,
+        max_packing_height_per_section.map(meters),
+        lean_amine_loading,
+        approach_to_equilibrium,
+        amine_temperature_margin.map(kelvin_intervals),
+        equilibrium_loading,
+        acid_gas_mol_flow,
+        amine_solution_density.map(kilograms_per_cubic_meter),
+        amine_molar_mass.map(kilograms_per_mole),
+        htu.map(meters),
+        ntu,
+        gas_velocity.map(meters_per_second),
+        gas_density.map(kilograms_per_cubic_meter),
+        liquid_density.map(kilograms_per_cubic_meter),
+        gas_feed_temperature.map(kelvins),
+        amine_inlet_temperature.map(kelvins),
+        design_gas_flow.map(cubic_meters_per_second),
+    )
+    .map(|r| crate::transport_gen::PySimpleAmineAbsorberResult::from(&r))
     .map_err(|e| to_pyerr(py, e))
 }

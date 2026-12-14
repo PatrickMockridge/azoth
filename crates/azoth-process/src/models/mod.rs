@@ -159,6 +159,8 @@ pub mod separator_performance;
 pub mod settle_out_pressure;
 pub mod shortcut_distillation_column;
 pub mod sil_verification;
+pub mod simple_amine_absorber;
+pub mod simple_amine_regenerator;
 pub mod splitter;
 pub mod stirred_tank_reactor;
 pub mod stripping_column;
@@ -417,6 +419,8 @@ pub use shortcut_distillation_column::{
 pub use sil_verification::{
     IssueCategory, IssueSeverity, SilIssue, SilVerificationResult, sil_verification,
 };
+pub use simple_amine_absorber::{SimpleAmineAbsorberResult, simple_amine_absorber};
+pub use simple_amine_regenerator::{SimpleAmineRegeneratorResult, simple_amine_regenerator};
 pub use splitter::{SplitterResult, splitter};
 pub use stirred_tank_reactor::{StirredTankReactorResult, stirred_tank_reactor};
 pub use stripping_column::{StrippingColumnResult, stripping_column};

@@ -571,6 +571,12 @@ NON_UNIT_MODELS = {
     "process.topsides_facility_cost": (
         "a topsides facility stack over process summary rows, not a unit"
     ),
+    "process.simple_amine_absorber": (
+        "the acid-gas absorber screening arithmetic over streams and scalars, not a unit"
+    ),
+    "process.simple_amine_regenerator": (
+        "the rich-amine stripping and reboiler-duty split over a stream, not a unit"
+    ),
 }
 
 

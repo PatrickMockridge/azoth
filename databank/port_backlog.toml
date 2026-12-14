@@ -1074,3 +1074,18 @@ classes = [
     "AmineBufferedPHResult",
     "BufferAmine",
 ]
+
+[[package]]
+id = "tier4.amine_equipment.internal"
+tier = 4
+title = "Simple amine absorber and regenerator"
+state = "internal"
+loc = 1475
+deps = 0
+capture = "validation/neqsim/AmineTreatingProbe.java"
+new_solver = false
+size = "M"
+classes = [
+    "SimpleAmineAbsorber",
+    "SimpleAmineRegenerator",
+]

@@ -135,6 +135,8 @@ from azoth.core.result import (
     SettleOutPressureResult,
     ShortcutDistillationColumnResult,
     SilVerificationResult,
+    SimpleAmineAbsorberResult,
+    SimpleAmineRegeneratorResult,
     SplitterResult,
     StirredTankReactorResult,
     StrippingColumnResult,
@@ -295,6 +297,8 @@ __all__ = [
     "settle_out_pressure",
     "shortcut_distillation_column",
     "sil_verification",
+    "simple_amine_absorber",
+    "simple_amine_regenerator",
     "splitter",
     "stirred_tank_reactor",
     "stripping_column",
@@ -408,6 +412,8 @@ _MULTI_VESSEL_BLOWDOWN_STUDY = "process.multi_vessel_blowdown_study"
 _NON_EQUILIBRIUM_BLOWDOWN = "process.non_equilibrium_blowdown"
 _SEPARATOR = "process.separator"
 _SEPARATOR_CAPACITY_ASSESSMENT = "process.separator_capacity_assessment"
+_SIMPLE_AMINE_ABSORBER = "process.simple_amine_absorber"
+_SIMPLE_AMINE_REGENERATOR = "process.simple_amine_regenerator"
 _SEPARATOR_PERFORMANCE = "process.separator_performance"
 _SETTLE_OUT_PRESSURE = "process.settle_out_pressure"
 _SHORTCUT_DISTILLATION_COLUMN = "process.shortcut_distillation_column"
@@ -6244,4 +6250,108 @@ def vessel_rupture(
         tensile_strength=tensile_strength,
         grade=grade,
         tensile_strength_factor=tensile_strength_factor,
+    )
+
+
+def simple_amine_absorber(
+    sour_gas_components: list[str] | None = None,
+    sour_gas_n: Q | None = None,
+    sour_gas_z: list[float] | None = None,
+    sour_gas_p: Q | None = None,
+    sour_gas_t: Q | None = None,
+    lean_amine_components: list[str] | None = None,
+    lean_amine_n: Q | None = None,
+    lean_amine_z: list[float] | None = None,
+    lean_amine_p: Q | None = None,
+    lean_amine_t: Q | None = None,
+    amine_concentration_wt_pct: float | None = None,
+    co2_removal_efficiency: float | None = None,
+    h2s_removal_efficiency: float | None = None,
+    foaming_design_margin: float | None = None,
+    max_packing_height_per_section: Q | None = None,
+    lean_amine_loading: float | None = None,
+    approach_to_equilibrium: float | None = None,
+    amine_temperature_margin: Q | None = None,
+    equilibrium_loading: float | None = None,
+    acid_gas_mol_flow: Q | None = None,
+    amine_solution_density: Q | None = None,
+    amine_molar_mass: Q | None = None,
+    htu: Q | None = None,
+    ntu: float | None = None,
+    gas_velocity: Q | None = None,
+    gas_density: Q | None = None,
+    liquid_density: Q | None = None,
+    gas_feed_temperature: Q | None = None,
+    amine_inlet_temperature: Q | None = None,
+    design_gas_flow: Q | None = None,
+) -> SimpleAmineAbsorberResult:
+    """Run the simple amine absorber and its design screens.
+
+    See :func:`azoth.process.reference.simple_amine_absorber`.
+    """
+    return resolve(_SIMPLE_AMINE_ABSORBER)(  # type: ignore[no-any-return]
+        sour_gas_components=sour_gas_components,
+        sour_gas_n=sour_gas_n,
+        sour_gas_z=sour_gas_z,
+        sour_gas_p=sour_gas_p,
+        sour_gas_t=sour_gas_t,
+        lean_amine_components=lean_amine_components,
+        lean_amine_n=lean_amine_n,
+        lean_amine_z=lean_amine_z,
+        lean_amine_p=lean_amine_p,
+        lean_amine_t=lean_amine_t,
+        amine_concentration_wt_pct=amine_concentration_wt_pct,
+        co2_removal_efficiency=co2_removal_efficiency,
+        h2s_removal_efficiency=h2s_removal_efficiency,
+        foaming_design_margin=foaming_design_margin,
+        max_packing_height_per_section=max_packing_height_per_section,
+        lean_amine_loading=lean_amine_loading,
+        approach_to_equilibrium=approach_to_equilibrium,
+        amine_temperature_margin=amine_temperature_margin,
+        equilibrium_loading=equilibrium_loading,
+        acid_gas_mol_flow=acid_gas_mol_flow,
+        amine_solution_density=amine_solution_density,
+        amine_molar_mass=amine_molar_mass,
+        htu=htu,
+        ntu=ntu,
+        gas_velocity=gas_velocity,
+        gas_density=gas_density,
+        liquid_density=liquid_density,
+        gas_feed_temperature=gas_feed_temperature,
+        amine_inlet_temperature=amine_inlet_temperature,
+        design_gas_flow=design_gas_flow,
+    )
+
+
+def simple_amine_regenerator(
+    rich_amine_components: list[str],
+    rich_amine_n: Q,
+    rich_amine_z: list[float],
+    rich_amine_p: Q,
+    rich_amine_t: Q,
+    amine_type: str | None = None,
+    amine_concentration_wt_pct: float | None = None,
+    lean_loading_target: float | None = None,
+    regeneration_efficiency: float | None = None,
+    reboiler_temperature: Q | None = None,
+    condenser_temperature: Q | None = None,
+    stripping_steam_mol_ratio: float | None = None,
+) -> SimpleAmineRegeneratorResult:
+    """Strip CO2/H2S from a rich amine and split the reboiler duty.
+
+    See :func:`azoth.process.reference.simple_amine_regenerator`.
+    """
+    return resolve(_SIMPLE_AMINE_REGENERATOR)(  # type: ignore[no-any-return]
+        rich_amine_components=rich_amine_components,
+        rich_amine_n=rich_amine_n,
+        rich_amine_z=rich_amine_z,
+        rich_amine_p=rich_amine_p,
+        rich_amine_t=rich_amine_t,
+        amine_type=amine_type,
+        amine_concentration_wt_pct=amine_concentration_wt_pct,
+        lean_loading_target=lean_loading_target,
+        regeneration_efficiency=regeneration_efficiency,
+        reboiler_temperature=reboiler_temperature,
+        condenser_temperature=condenser_temperature,
+        stripping_steam_mol_ratio=stripping_steam_mol_ratio,
     )

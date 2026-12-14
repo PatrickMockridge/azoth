@@ -14313,6 +14313,48 @@ pub fn sil_verification(
     .map_err(|e| to_pyerr(py, e))
 }
 
+/// Simple amine regenerator.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (rich_amine_components, rich_amine_n, rich_amine_z, rich_amine_p, rich_amine_t, amine_type, amine_concentration_wt_pct, lean_loading_target, regeneration_efficiency, reboiler_temperature, condenser_temperature, stripping_steam_mol_ratio))]
+#[pyo3(
+    text_signature = "(rich_amine_components, rich_amine_n, rich_amine_z, rich_amine_p, rich_amine_t, amine_type, amine_concentration_wt_pct, lean_loading_target, regeneration_efficiency, reboiler_temperature, condenser_temperature, stripping_steam_mol_ratio)"
+)]
+#[allow(clippy::too_many_arguments)] // The signature is the spec's declared inputs.
+pub fn simple_amine_regenerator(
+    py: Python<'_>,
+    rich_amine_components: Vec<String>,
+    rich_amine_n: f64,
+    rich_amine_z: Vec<f64>,
+    rich_amine_p: f64,
+    rich_amine_t: f64,
+    amine_type: Option<&str>,
+    amine_concentration_wt_pct: Option<f64>,
+    lean_loading_target: Option<f64>,
+    regeneration_efficiency: Option<f64>,
+    reboiler_temperature: Option<f64>,
+    condenser_temperature: Option<f64>,
+    stripping_steam_mol_ratio: Option<f64>,
+) -> PyResult<crate::transport_gen::PySimpleAmineRegeneratorResult> {
+    azoth_process::models::simple_amine_regenerator::simple_amine_regenerator(
+        &rich_amine_components,
+        rich_amine_n,
+        &rich_amine_z,
+        pascals(rich_amine_p),
+        kelvins(rich_amine_t),
+        amine_type,
+        amine_concentration_wt_pct,
+        lean_loading_target,
+        regeneration_efficiency,
+        reboiler_temperature.map(kelvins),
+        condenser_temperature.map(kelvins),
+        stripping_steam_mol_ratio,
+    )
+    .map(|r| crate::transport_gen::PySimpleAmineRegeneratorResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
 /// Splitter.
 ///
 /// All arguments are SI magnitudes. See the module documentation for why.

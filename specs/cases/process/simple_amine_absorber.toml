@@ -1,0 +1,151 @@
+model = "process.simple_amine_absorber"
+[[cases]]
+id = "full_pr_screen"
+tolerance = 0.0002
+source = "`validation/neqsim/captures/amine_treating_probe.tsv` `absorber_run_full_pr_screen`: PR-classic sour gas 25 mol/s (methane/CO2/H2S 0.85/0.10/0.05) at 308.15 K and 60 bara against 50 mol/s lean MDEA/water/CO2 (0.50/0.495/0.005) at 315.15 K, with the class's screening methods called after `run`."
+[cases.inputs]
+sour_gas_components = ["methane", "co2", "h2s"]
+sour_gas_n = 25.0
+sour_gas_z = [0.85, 0.10, 0.05]
+sour_gas_p = 6000000.0
+sour_gas_t = 308.15
+lean_amine_components = ["mdea", "water", "co2"]
+lean_amine_n = 50.0
+lean_amine_z = [0.50, 0.495, 0.005]
+lean_amine_p = 6000000.0
+lean_amine_t = 315.15
+co2_removal_efficiency = 0.95
+h2s_removal_efficiency = 0.99
+amine_concentration_wt_pct = 50.0
+foaming_design_margin = 0.20
+max_packing_height_per_section = 5.0
+lean_amine_loading = 0.01
+approach_to_equilibrium = 0.70
+amine_temperature_margin = 6.0
+equilibrium_loading = 0.50
+acid_gas_mol_flow = 10.0
+amine_solution_density = 1050.0
+amine_molar_mass = 0.119
+htu = 1.0
+ntu = 12.0
+gas_velocity = 2.0
+gas_density = 50.0
+liquid_density = 1050.0
+gas_feed_temperature = 303.15
+amine_inlet_temperature = 310.15
+design_gas_flow = 100.0
+[cases.expected]
+sweet_gas_n = 21.387499999999996
+sweet_gas_z = [0.9935710111046174, 0.005844535359438926, 0.0005844535359438905]
+sweet_gas_p = 6000000.0
+sweet_gas_t = 308.15
+sweet_gas_h = 211.1125711348728
+rich_amine_n = 52.37499999999999
+rich_amine_z = [0.47732696897374716, 0.4725536992840096, 0.05011933174224344]
+rich_amine_p = 6000000.0
+rich_amine_t = 315.15
+rich_amine_h = -61003.45318995852
+rich_amine_loading = 0.353
+required_circulation_rate = 23.79008746355685
+required_packing_height = 12.0
+number_of_packing_sections = 3
+calculated_demister_k_factor = 0.4472135954999579
+demister_within_limit = false
+amine_temperature_adequate = true
+effective_gas_capacity = 120.0
+check_foaming_margin = true
+check_packing_height = true
+check_approach_to_equilibrium = true
+check_demister_kfactor = false
+check_amine_temperature = true
+[[cases]]
+id = "gas_only_pr"
+tolerance = 0.0002
+source = "`validation/neqsim/captures/amine_treating_probe.tsv` `absorber_run_gas_only_pr`: 20 mol/s methane/CO2 (0.90/0.10) at 313.15 K and 70 bara with 0.90 CO2 removal and no lean amine stream; defaults stay for the screen."
+[cases.inputs]
+sour_gas_components = ["methane", "co2"]
+sour_gas_n = 20.0
+sour_gas_z = [0.90, 0.10]
+sour_gas_p = 7000000.0
+sour_gas_t = 313.15
+lean_amine_components = ["mdea", "water"]
+co2_removal_efficiency = 0.90
+[cases.expected]
+sweet_gas_n = 18.2
+sweet_gas_z = [0.989010989010989, 0.010989010989010986]
+sweet_gas_p = 7000000.0
+sweet_gas_t = 313.15
+sweet_gas_h = 259.76247282692736
+rich_amine_loading = 0.0
+required_circulation_rate = 0.0
+required_packing_height = 0.0
+number_of_packing_sections = 1
+calculated_demister_k_factor = 0.0
+demister_within_limit = true
+amine_temperature_adequate = false
+check_foaming_margin = true
+check_approach_to_equilibrium = true
+check_amine_temperature = false
+[[cases]]
+id = "missing_components_pr"
+tolerance = 0.0002
+source = "`validation/neqsim/captures/amine_treating_probe.tsv` `absorber_run_missing_components_pr`: the full sour gas against a lean MEA/water stream without CO2 or H2S components; the removed acid gases are left out of the rich amine and the class logs warnings."
+[cases.inputs]
+sour_gas_components = ["methane", "co2", "h2s"]
+sour_gas_n = 25.0
+sour_gas_z = [0.85, 0.10, 0.05]
+sour_gas_p = 6000000.0
+sour_gas_t = 308.15
+lean_amine_components = ["mea", "water"]
+lean_amine_n = 50.0
+lean_amine_z = [0.50, 0.50]
+lean_amine_p = 6000000.0
+lean_amine_t = 315.15
+co2_removal_efficiency = 0.95
+h2s_removal_efficiency = 0.99
+[cases.expected]
+sweet_gas_n = 21.387499999999996
+sweet_gas_z = [0.9935710111046174, 0.005844535359438926, 0.0005844535359438905]
+sweet_gas_p = 6000000.0
+sweet_gas_t = 308.15
+sweet_gas_h = 211.1125711348728
+rich_amine_n = 50.0
+rich_amine_z = [0.5, 0.5]
+rich_amine_p = 6000000.0
+rich_amine_t = 315.15
+rich_amine_h = -52135.77070523931
+[[cases]]
+id = "lean_without_sour_pr"
+tolerance = 0.0002
+source = "`validation/neqsim/captures/amine_treating_probe.tsv` `absorber_run_lean_without_sour_pr`: a lean amine stream with no sour gas; `run` returns early and the rich outlet is the lean clone unchanged."
+[cases.inputs]
+sour_gas_components = ["methane", "co2"]
+lean_amine_components = ["mdea", "water", "co2"]
+lean_amine_n = 50.0
+lean_amine_z = [0.50, 0.495, 0.005]
+lean_amine_p = 6000000.0
+lean_amine_t = 315.15
+[cases.expected]
+rich_amine_n = 49.99999999999999
+rich_amine_z = [0.5000000000000001, 0.49500000000000005, 0.005000000000000001]
+rich_amine_p = 6000000.0
+rich_amine_t = 315.15
+rich_amine_h = -63669.15245031292
+[[cases]]
+id = "no_streams_defaults"
+tolerance = 1.0e-12
+source = "`validation/neqsim/captures/amine_treating_probe.tsv` `absorber_defaults`: a fresh instance with no streams and default screening fields, the state the class's design tests exercise."
+[cases.inputs]
+sour_gas_components = ["methane", "co2"]
+lean_amine_components = ["mdea", "water"]
+[cases.expected]
+rich_amine_loading = 0.0
+required_circulation_rate = 0.0
+required_packing_height = 0.0
+number_of_packing_sections = 1
+calculated_demister_k_factor = 0.0
+demister_within_limit = true
+amine_temperature_adequate = false
+check_foaming_margin = true
+check_approach_to_equilibrium = true
+check_amine_temperature = false

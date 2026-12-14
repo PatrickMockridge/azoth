@@ -125,7 +125,10 @@ BINDING = REPO_ROOT / "crates" / "azoth-python" / "src"
 #: record lists, which the deriver refuses (a required slice it can build, an absent one it
 #: cannot), so the binding maps each row field by field in `eos.rs`. 85 -> 86 for
 #: `eos.asphaltene_solid_calibration`, whose optional `fit_components` is the same shape.
-KNOWN_HAND_WRITTEN = 86
+#: 86 -> 87 for `process.simple_amine_absorber`: the bridge passes its two stream
+#: component lists before the record fields, an order the spec does not declare, so the
+#: generated wrapper would emit the wrong places; its regenerator sibling derives.
+KNOWN_HAND_WRITTEN = 87
 
 
 def _tools_module(name: str) -> ModuleType:
