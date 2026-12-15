@@ -157,7 +157,7 @@ pub static PROCESS_UNITS: &[UnitMapping] = &[
         azoth_id: "unit_ops.simple_absorber",
         disposition: Disposition::Refused,
         dexpi_types: &[],
-        note: "This unit is UNRUNNABLE in this port (its chemistry is outside the port’s kernels), so it cannot be exported as a calculated step.",
+        note: "This unit is UNRUNNABLE in this port (the SimpleAbsorber fixed-point loop does not converge in the NeqSim oracle, so no fixed-point state exists to carry), so it cannot be exported as a calculated step.",
     },
     UnitMapping {
         azoth_id: "unit_ops.simple_teg_absorber",

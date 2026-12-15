@@ -306,7 +306,10 @@ pub const UNRUNNABLE: &[(&str, &str)] = &[
     (
         "unit_ops.simple_absorber",
         "refused on measured evidence: `SimpleAbsorber` is a fixed-point loop over MDEA/CO2 \
-         loading and a faithful port needs the amine electrolyte chemistry P8 declined",
+         loading whose NeqSim oracle does not converge on the upstream test's feed - all three \
+         captured targets hit the 30-iteration cap, and targets 0.75 and 0.50 lose the aqueous \
+         phase while the loading reads a stale phase 1; `process.simple_amine_absorber` and \
+         `unit_ops.simple_teg_absorber` are the separate absorber ports",
     ),
     (
         "unit_ops.simple_teg_absorber",

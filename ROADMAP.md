@@ -749,12 +749,16 @@ types, the stream record, the palette loader, the checker and the executor, and 
 declares 33 unit operations of which **31 carry kernels**. The two that do not say why, and
 the executor refuses them by name. **`unit_ops.simple_absorber` is refused on measured
 evidence**: `SimpleAbsorber` is not the stage-wise absorber its ports describe but a fixed-point
-loop over MDEA/CO₂ loading whose `setNumberOfStages` writes a field its `run` never reads, and a
-faithful port needs the MDEA/CO₂ chemical-reaction TP flash P8 declined: `run` adds MDEA and
-water, calls `chemicalReactionInit()` and `setMixingRule(4)`, then flashes the chemical system.
-The ionic branch of `reactions.reactive_tp_flash` is what would close it; the screening
-correlations are already `eos.amine_system`'s, and the electrolyte-CPA flash sits in
-`tier4.cpa.port`. That names what would close it, which is the point: it is not "out of scope".
+loop over MDEA/CO₂ loading whose `setNumberOfStages` writes a field its `run` never reads:
+`run` adds MDEA and water, calls `chemicalReactionInit()` and `setMixingRule(4)`, then flashes
+the chemical system. **The amine electrolyte chemistry has since landed** as
+`reactions.amine_electrolyte_tp_flash`, `reactions.amine_electrolyte_bubble_pressure`,
+`reactions.amine_system_flash` and `reactions.amine_system_bubble_point`, but the fixed-point
+block is not built because the oracle fails: the NeqSim probe captures no fixed-point state -
+all three targets hit the 30-iteration cap (target 0.00 ends at residual `-0.01809`), and
+targets 0.75 and 0.50 lose the aqueous phase while the loading reads a stale phase 1. The
+class failure is recorded and no convergence path is invented. `process.simple_amine_absorber`
+and `unit_ops.simple_teg_absorber` are the separate absorber ports.
 **`unit_ops.simple_teg_absorber` is declared with its four ports and stage parameter, and its
 `SimpleTEGAbsorber` kernel is a separate unit-op port**: the CO2 capture template plan's preflight
 reports the contactor as unimplemented and the plan as not runnable.

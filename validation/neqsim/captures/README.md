@@ -4292,7 +4292,15 @@ after `run` for target loadings 0.75, 0.50 and 0.00: component and phase invento
 controller's iteration count, residual, convergence flag and exit reason, the final loading,
 and the raw phase-1 state the loop and loading formula still read after `getNumberOfPhases()`
 has dropped to one. All three targets hit `MAX_ITERATIONS` at 30 passes rather than
-converging.
+converging: the final residuals against the `1e-4` tolerance are `-7233.4415` at target
+0.75, `-4369.2876` at target 0.50 and `-0.01809` at target 0.00. At targets 0.75 and 0.50
+the aqueous phase is lost (`after_run.outlet1.phase_count` 1, the remaining phase gas), and
+`getPhase(1)` still returns a stale gas phase (`beta` `1e-12`, `1.4e-10` mol) whose CO2 and
+MDEA moles give loadings 7234.19 and 4369.79; at target 0.00 both phases remain and the
+loading is 0.01809 against a target of 0.00. **No converged fixed-point state is captured**,
+so the fixed-point block is not built and `unit_ops.simple_absorber` stays refused on this
+class failure, with this capture named in its `[unported]` row. A second run of the probe
+reproduces the capture byte for byte.
 
 ```bash
 cd validation/neqsim
