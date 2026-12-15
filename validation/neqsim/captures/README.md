@@ -4300,3 +4300,19 @@ cd validation/neqsim
 ../../tools/gated.sh /tmp/jdk21/bin/java -cp .:neqsim-588eeac.jar SimpleAbsorberFixedPointProbe \
   > captures/simple_absorber_fixed_point_probe.tsv
 ```
+
+**`AmineFlashConsistencyProbe` records the phase-equilibrium residual `runTPflash` leaves.**
+For three MDEA/CO2/water states it prints per component the stored `K`, the final
+`phi1/phi0`, `y/x`, and the log residual: on the 50 wt % loading-0.4 and 0.2 states and the
+30 wt % loading-0.1 state, `K` matches `phi1/phi0` (2735.6 against 2735.5) while `y/x` is
+`381084.8`, a neutral CO2 residual of 4.94 natural-log units. The cause is in the pin's
+`TPflash.runInternal`: its final post-ordering `solveChemEq` rewrites the aqueous CO2 amount
+without re-running the vapour-liquid substitution, so the captured flash state satisfies
+chemical equilibrium (`max_reaction_log_residual` ~1e-10) but not phase-fugacity equality.
+
+```bash
+cd validation/neqsim
+../../tools/gated.sh /tmp/jdk21/bin/javac -proc:none -cp neqsim-588eeac.jar AmineFlashConsistencyProbe.java
+../../tools/gated.sh /tmp/jdk21/bin/java -cp .:neqsim-588eeac.jar AmineFlashConsistencyProbe \
+  > captures/amine_flash_consistency_probe.tsv
+```
