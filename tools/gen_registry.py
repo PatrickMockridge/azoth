@@ -446,6 +446,12 @@ SELF_ASSERTED_EXPECTATIONS: frozenset[str] = frozenset(
         # reads it against the capture's `F_<component>_mol_s` columns, and `test_cross_impl`
         # compares the field on both results.
         "molar_flow_profile",
+        # The amine electrolyte flash's per-phase amount and composition matrices. They are
+        # matrices for the same reason `x` is: `TestCase` has no matrix-expectation slot, so
+        # `python/tests/models/test_model_cases.py` compares them on both backends and the
+        # model's own Rust test checks their shapes and phase ordering.
+        "phase_moles",
+        "phase_composition",
         # `splitter`'s per-outlet compositions, which are a matrix because a `many` port
         # writes its `z` one row per outlet. The Python runner compares the values, as it
         # does for `a_matrix`; the two kernels are compared with each other by

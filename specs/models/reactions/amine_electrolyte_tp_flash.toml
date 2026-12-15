@@ -1,0 +1,253 @@
+id = "reactions.amine_electrolyte_tp_flash"
+name = "Coupled MDEA/CO2/water electrolyte TP flash"
+summary = "The coupled vapour-aqueous phase split and MDEA electrolyte chemistry of NeqSim's AmineSystem.runTPflash with the reactive-amine inventory refinement intended by issue #5950."
+kind = "procedure"
+assumptions = [
+    "**one closed slate.** The components are the eight species CO2, water, MDEA, MDEA+, H3O+, OH-, HCO3- and CO3-- in any order; another amine, H2S or piperazine is refused by the chemistry selector or the slate check.\n",
+    "**the phase split is the ionic Rachford-Rice projection.** Molecular K-values are phi_aqueous/phi_gas from the electrolyte-CPA roots, ions have K=0 and stay in the aqueous phase, and beta is a bisection on the constrained Rachford-Rice over [1e-12, 1-1e-12].\n",
+    "**the chemistry alternates with the phase split.** Each pass checks the reaction residual on the phase-equilibrated state, applies one fixed-activity reaction step on the aqueous phase, and updates the overall inventory; every fourth update is extrapolated by min(12, 1/(1-lambda)).\n",
+    "**a result is certified only on both equilibria.** Reaction log residual <= 2e-6, molecular phase log-fugacity residual <= 1e-8, net charge <= 1e-10 mol, element residual <= 1e-8 mol and gas ion fraction <= 1e-40 must all hold on the returned state.\n",
+    "**the tangent-plane screen is derivative-free.** Normalised weight iteration tests both roots; on a two-phase state the trial matching the known gas is ignored, and a negative, unresolved, seed-disagreeing or tolerance-inside distance is refused.\n",
+    "**supported phase patterns are gas+aqueous and one aqueous.** A gas-free feed is checked by the vapour trial and the second-liquid screen; any other phase pattern is refused. No solid, hydrate or wax phase is formed for this slate.\n",
+    "**pH, CO2 partial pressure and enthalpy are properties of the returned state.** pH is the aqueous activity branch, CO2 partial pressure is x_CO2(phase 0) times pressure, and molar enthalpy is the phase-mole weighted eos.molar_enthalpy_entropy value.\n",
+]
+references = [
+    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `AmineSystem.runTPflash`, `TPflash.refineIonicGasAqueousEndpoint` and `ReactiveAmineFlash.solve` (issue #5950, PR #5951 commit 2644bcddcbd9a3d5dfcffd940852284c13bf617e).",
+    "`validation/neqsim/captures/amine_electrolyte_probe.tsv` and `validation/neqsim/captures/coupled_amine_flash_probe.tsv` - the pinned phase/chemistry states and the PR-refined coupled states for the three two-phase loadings.",
+]
+[source]
+standard = "NeqSim master `ReactiveAmineFlash` and `TPflash` (PR #5951)"
+edition = "`ReactiveAmineFlash.solve`: the corrected-inventory alternating loop, the ionic Rachford-Rice phase projection, the per-pass residual gate and the bounded vector extrapolation; `AmineSystem.runTPflash` at pin 588eeac defines the slate and reaction set."
+
+[source.neqsim]
+class = "TPflash"
+members = [
+    "TPflash.refineIonicGasAqueousEndpoint",
+    "AmineSystem.runTPflash",
+    "AmineSystem.createSystem",
+    "ChemicalReactionOperations.solveChemEq",
+]
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
+
+[algorithm]
+scheme = "alternating_ionic_phase_projection_and_reaction_substitution"
+initialisation = "plain_molecular_seed"
+convergence = "absolute"
+tolerance = 2e-6
+max_iterations = 200
+[inputs]
+[inputs.chemistry]
+type = "enum"
+values = ["mdea_co2_water", "mea_co2_water", "dea_co2_water", "mdea_co2_h2s_water", "mdea_piperazine_co2_water"]
+description = "the closed electrolyte chemistry; only `mdea_co2_water` is carried, and the other four values are refused.\n"
+[inputs.components]
+type = "components"
+description = "the eight species in any order; outputs are indexed in this order.\n"
+[inputs.moles]
+type = "vector"
+unit = "mol"
+length = "one per component"
+description = "the overall component amounts; every entry is positive and finite.\n"
+[inputs.T]
+unit = "K"
+description = "absolute temperature\n"
+[inputs.P]
+unit = "Pa"
+description = "absolute pressure\n"
+[outputs]
+[outputs.phase_count]
+unit = "dimensionless"
+description = "number of phases: two for gas plus aqueous, one for aqueous alone.\n"
+[outputs.phase_type]
+type = "vector_string"
+length = "one per phase"
+description = "`gas` then `aqueous`, or `aqueous` alone.\n"
+[outputs.phase_fractions]
+type = "vector"
+unit = "dimensionless"
+length = "one per phase"
+description = "phase mole fractions summing to one.\n"
+[outputs.phase_moles]
+type = "matrix"
+unit = "mol"
+shape = "one row per phase, one column per component"
+description = "component amounts in each phase, in the caller's component order.\n"
+[outputs.phase_composition]
+type = "matrix"
+unit = "dimensionless"
+shape = "one row per phase, one column per component"
+description = "each phase's mole fractions; ions are zero in the gas phase.\n"
+[outputs.vapour_fraction]
+unit = "dimensionless"
+description = "gas-phase fraction, or zero for the single aqueous phase.\n"
+[outputs.molar_enthalpy]
+unit = "J/mol"
+description = "phase-mole weighted eos.molar_enthalpy_entropy enthalpy of the returned phases.\n"
+[outputs.aqueous_ph]
+unit = "dimensionless"
+description = "`-log10(x_H3O+ * gamma_H3O+)` of the aqueous phase.\n"
+[outputs.co2_partial_pressure]
+unit = "Pa"
+description = "x_CO2 of phase 0 (gas when two-phase, aqueous when one-phase) times pressure.\n"
+[outputs.max_log_fugacity_residual]
+unit = "dimensionless"
+description = "largest molecular `|ln(x_g phi_g / x_a phi_a)|`; zero for one phase.\n"
+[outputs.max_reaction_log_residual]
+unit = "dimensionless"
+description = "largest `|ln Q - ln K|` over the active standard reaction rows at the answer.\n"
+[outputs.max_element_residual]
+unit = "mol"
+description = "largest non-charge element-balance residual against the feed inventory.\n"
+[outputs.max_charge_moles]
+unit = "mol"
+description = "absolute net charge of the returned phase inventory.\n"
+[outputs.iterations]
+unit = "dimensionless"
+description = "chemistry updates applied by the coupled loop; single-aqueous path reports the speciation passes.\n"
+[[valid_range]]
+quantity = "T"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute temperature; zero and below are not states"
+[[valid_range]]
+quantity = "P"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute pressure; zero and below are not states"
+[[unported]]
+parameter = "chemistry"
+value = "mea_co2_water"
+class = "AmineSystem"
+capture = "validation/neqsim/captures/amine_electrolyte_probe.tsv"
+[[unported]]
+parameter = "chemistry"
+value = "dea_co2_water"
+class = "AmineSystem"
+capture = "validation/neqsim/captures/amine_electrolyte_probe.tsv"
+[[unported]]
+parameter = "chemistry"
+value = "mdea_co2_h2s_water"
+class = "AmineSystem"
+capture = "validation/neqsim/captures/amine_electrolyte_probe.tsv"
+[[unported]]
+parameter = "chemistry"
+value = "mdea_piperazine_co2_water"
+class = "AmineSystem"
+capture = "validation/neqsim/captures/amine_electrolyte_probe.tsv"
+[provenance.inputs]
+default = "caller"
+[provenance.outputs]
+default = "NeqSim coupled ionic gas-aqueous MDEA flash (PR #5951)"
+[provenance.outputs.overrides.molar_enthalpy]
+source = "`eos.molar_enthalpy_entropy` at each phase's returned state, mole-weighted"
+[provenance.outputs.overrides.aqueous_ph]
+source = "`Phase.getpH` activity branch on the returned aqueous phase"
+[provenance.outputs.overrides.co2_partial_pressure]
+source = "`Phase(0).getComponent(\"CO2\").getx() * pressure`"
+[provenance.outputs.overrides.max_log_fugacity_residual]
+source = "`TPflash.isValidIonicGasAqueousEndpoint` molecular log-fugacity check"
+[provenance.outputs.overrides.max_reaction_log_residual]
+source = "`ChemicalReactionOperations.getMaximumAbsoluteReactionLogResidual` on the returned state"
+[provenance.algorithm.convergence]
+source = "`ChemicalReactionOperations.solveChemEq` certification thresholds"
+[provenance.algorithm.scheme]
+source = "`ReactiveAmineFlash.solve` and `TPflash.refineIonicGasAqueousEndpoint` at PR #5951"
+[provenance.algorithm.initialisation]
+source = "overall composition with ions removed from the gas seed"
+[provenance.algorithm.max_iterations]
+source = "`ReactiveAmineFlash.solve` 200-pass cap"
+[provenance.algorithm.tolerance]
+source = "`ChemicalReactionOperations.REACTION_LOG_RESIDUAL_TOLERANCE`"
+[[provenance.constants]]
+name = "MAX_COUPLED_ITERATIONS"
+value = 200
+source = "`ReactiveAmineFlash.solve` loop cap"
+[[provenance.constants]]
+name = "INNER_PHASE_ITERATIONS"
+value = 100
+source = "`TPflash.refineIonicGasAqueousEndpoint` iteration cap"
+[[provenance.constants]]
+name = "INNER_PHASE_TOLERANCE"
+value = 1.0e-12
+source = "`TPflash.refineIonicGasAqueousEndpoint` change tolerance"
+[[provenance.constants]]
+name = "PHASE_FRACTION_FLOOR"
+value = 1.0e-12
+source = "`ThermodynamicModelSettings.phaseFractionMinimumLimit`"
+[[provenance.constants]]
+name = "K_FLOOR"
+value = 1.0e-50
+source = "`TPflash.refineIonicGasAqueousEndpoint` K lower clamp"
+[[provenance.constants]]
+name = "K_CEILING"
+value = 1.0e50
+source = "`TPflash.refineIonicGasAqueousEndpoint` K upper clamp"
+[[provenance.constants]]
+name = "REACTION_LOG_RESIDUAL_TOLERANCE"
+value = 2.0e-6
+source = "`ChemicalReactionOperations.REACTION_LOG_RESIDUAL_TOLERANCE`"
+[[provenance.constants]]
+name = "CHARGE_TOLERANCE_MOLES"
+value = 1.0e-10
+source = "`ReactiveAmineFlash.solve` charge gate"
+[[provenance.constants]]
+name = "ELEMENT_BALANCE_TOLERANCE_MOLES"
+value = 1.0e-8
+source = "`ChemicalReactionOperations.ELEMENT_BALANCE_RESIDUAL_TOLERANCE_MOLES`"
+[[provenance.constants]]
+name = "PHASE_LOG_FUGACITY_TOLERANCE"
+value = 1.0e-8
+source = "`TPflash.isValidIonicGasAqueousEndpoint` log-fugacity gate"
+[[provenance.constants]]
+name = "EXTRAPOLATION_PERIOD"
+value = 4
+source = "`ReactiveAmineFlash.solve` step % 4 == 3 extrapolation cadence"
+[[provenance.constants]]
+name = "MAX_EXTRAPOLATION_FACTOR"
+value = 12.0
+source = "`ReactiveAmineFlash.extrapolationFactor` upper bound"
+[[provenance.constants]]
+name = "SCREEN_MAX_STEPS"
+value = 300
+source = "tangent-plane trial iteration cap"
+[[provenance.constants]]
+name = "SCREEN_FLOOR"
+value = 1.0e-50
+source = "`CO2BrinePhaseEquilibrium.FLOOR`"
+[[provenance.constants]]
+name = "SCREEN_CHANGE_TOLERANCE"
+value = 1.0e-10
+source = "tangent-plane trial composition tolerance"
+[[provenance.constants]]
+name = "SCREEN_DISTANCE_CHANGE_TOLERANCE"
+value = 1.0e-11
+source = "tangent-plane distance change tolerance for a positive early stop"
+[[provenance.constants]]
+name = "SCREEN_DISTANCE_TOLERANCE"
+value = 1.0e-8
+source = "tangent-plane distance tolerance"
+[[provenance.constants]]
+name = "SCREEN_AMBIGUITY_TOLERANCE"
+value = 1.0e-6
+source = "maximum seed spread accepted by the screen"
+[[provenance.constants]]
+name = "SCREEN_EARLY_CHANGE"
+value = 1.0e-6
+source = "early positive-screen composition change tolerance"
+[[provenance.constants]]
+name = "SCREEN_EARLY_DISTANCE"
+value = 1.0e-4
+source = "early positive-screen distance floor"
+[[provenance.constants]]
+name = "SCREEN_PHASE_MATCH_TOLERANCE"
+value = 1.0e-5
+source = "trial composition match tolerance against a known coexisting phase"
+[[provenance.constants]]
+name = "GAS_ION_TOLERANCE"
+value = 1.0e-40
+source = "`TPflash.isValidIonicGasAqueousEndpoint` ion-confinement gate"
+[implementations]
+python = "azoth.reactions.amine_electrolyte_tp_flash"
+rust = "azoth_reactions::amine_electrolyte_tp_flash"

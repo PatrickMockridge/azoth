@@ -19,7 +19,9 @@ from collections.abc import Sequence
 
 from azoth._dispatch import resolve
 from azoth.core.result import (
+    AmineElectrolyteBubblePressureResult,
     AmineElectrolyteSpeciationResult,
+    AmineElectrolyteTpFlashResult,
     ChemicalEquilibriumResult,
     EquilibriumConstantResult,
     KineticRateLawResult,
@@ -34,7 +36,9 @@ from azoth.core.result import (
 from azoth.core.units import Q
 
 __all__ = [
+    "amine_electrolyte_bubble_pressure",
     "amine_electrolyte_speciation",
+    "amine_electrolyte_tp_flash",
     "chemical_equilibrium",
     "equilibrium_constant",
     "kinetic_rate_law",
@@ -48,7 +52,9 @@ __all__ = [
 ]
 
 _CHEMICAL_EQUILIBRIUM = "reactions.chemical_equilibrium"
+_AMINE_ELECTROLYTE_BUBBLE_PRESSURE = "reactions.amine_electrolyte_bubble_pressure"
 _AMINE_ELECTROLYTE_SPECIATION = "reactions.amine_electrolyte_speciation"
+_AMINE_ELECTROLYTE_TP_FLASH = "reactions.amine_electrolyte_tp_flash"
 _REACTIVE_CO2_BRINE_PHASE_EQUILIBRIUM = "reactions.reactive_co2_brine_phase_equilibrium"
 _EQUILIBRIUM_CONSTANT = "reactions.equilibrium_constant"
 _REACTIVE_HYBRID_EOS_GE_FLASH = "reactions.reactive_hybrid_eos_ge_flash"
@@ -83,6 +89,69 @@ def amine_electrolyte_speciation(
     """
     return resolve(_AMINE_ELECTROLYTE_SPECIATION)(  # type: ignore[no-any-return]
         components=list(components), moles=list(moles), T=T, P=P
+    )
+
+
+def amine_electrolyte_tp_flash(
+    chemistry: str,
+    components: Sequence[str],
+    moles: Sequence[Q],
+    T: Q,
+    P: Q,
+) -> AmineElectrolyteTpFlashResult:
+    """Coupled vapour-aqueous flash of the closed MDEA/CO2/water electrolyte slate.
+
+    ``moles`` is the overall species inventory, including the ionic species the feed
+    carries. The answer carries the phase split and compositions, molar enthalpy,
+    aqueous activity pH, CO2 partial pressure and the phase, reaction, element and
+    charge residuals on the returned state.
+
+    Raises:
+        InvalidInputError: for another chemistry or slate, a length mismatch, or a
+            non-positive or non-finite amount.
+        PropertyUnavailableError: for an unstable second liquid, an unresolved phase
+            split or an out-of-band pH.
+        SolverNotConvergedError: when the coupled loop or a screen does not settle.
+        OutOfRangeError: for a non-positive temperature or pressure.
+
+    See :func:`azoth.reactions.reference.amine_electrolyte_tp_flash`.
+    """
+    return resolve(_AMINE_ELECTROLYTE_TP_FLASH)(  # type: ignore[no-any-return]
+        chemistry=chemistry,
+        components=list(components),
+        moles=list(moles),
+        T=T,
+        P=P,
+    )
+
+
+def amine_electrolyte_bubble_pressure(
+    chemistry: str,
+    components: Sequence[str],
+    moles: Sequence[Q],
+    T: Q,
+) -> AmineElectrolyteBubblePressureResult:
+    """Incipient-vapour pressure of a chemically equilibrated MDEA/CO2/water liquid.
+
+    ``moles`` is the analytical liquid component inventory. The answer carries the
+    bubble pressure, incipient vapour and equilibrated liquid compositions and the
+    saturation residual.
+
+    Raises:
+        InvalidInputError: for another chemistry or slate, a length mismatch, or a
+            non-positive or non-finite amount.
+        PropertyUnavailableError: for an unstable liquid screen or a missing bracket.
+        SolverNotConvergedError: when no bracket exists or the refinement does not
+            settle.
+        OutOfRangeError: for a non-positive temperature.
+
+    See :func:`azoth.reactions.reference.amine_electrolyte_bubble_pressure`.
+    """
+    return resolve(_AMINE_ELECTROLYTE_BUBBLE_PRESSURE)(  # type: ignore[no-any-return]
+        chemistry=chemistry,
+        components=list(components),
+        moles=list(moles),
+        T=T,
     )
 
 

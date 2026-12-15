@@ -89,7 +89,7 @@ fn the_initial_unloaded_slate_reaches_the_captured_unloaded_aqueous_state() {
     .map(|name| (*name).to_string())
     .collect();
     let initial = [
-        0.86867140513942040,
+        0.8686714051394204,
         0.13132859486057957,
         1.0e-20,
         1.0e-20,
@@ -104,7 +104,7 @@ fn the_initial_unloaded_slate_reaches_the_captured_unloaded_aqueous_state() {
 
     // From the capture's `flash_mdea_50wt_l0.0_313K_1bar.after_tpflash.phase.0`.
     common::assert_close(result.ph, 10.953449103546841, 1.0e-05, "pH");
-    common::assert_close(result.amounts[0], 0.86866981460913320, 1.0e-10, "water");
+    common::assert_close(result.amounts[0], 0.8686698146091332, 1.0e-10, "water");
     common::assert_close(result.amounts[1], 0.13132840245969982, 1.0e-10, "MDEA");
     assert!(result.max_reaction_log_residual <= 2.0e-6);
     assert!(result.net_charge_moles.abs() <= 1.0e-8);

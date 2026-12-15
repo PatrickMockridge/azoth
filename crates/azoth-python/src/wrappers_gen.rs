@@ -16163,6 +16163,30 @@ pub fn water_correlations(
         .map_err(|e| to_pyerr(py, e))
 }
 
+/// MDEA/CO2/water electrolyte bubble-point pressure.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (chemistry, components, moles, T))]
+#[pyo3(text_signature = "(chemistry, components, moles, T)")]
+#[allow(non_snake_case)] // symbols from the published equation
+pub fn amine_electrolyte_bubble_pressure(
+    py: Python<'_>,
+    chemistry: &str,
+    components: Vec<String>,
+    moles: Vec<f64>,
+    T: f64,
+) -> PyResult<crate::transport_gen::PyAmineElectrolyteBubblePressureResult> {
+    azoth_reactions::amine_electrolyte_bubble_pressure::amine_electrolyte_bubble_pressure(
+        chemistry,
+        &components,
+        &moles,
+        kelvins(T),
+    )
+    .map(|r| crate::transport_gen::PyAmineElectrolyteBubblePressureResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
 /// Closed MDEA/CO2/water aqueous electrolyte speciation.
 ///
 /// All arguments are SI magnitudes. See the module documentation for why.
@@ -16184,6 +16208,32 @@ pub fn amine_electrolyte_speciation(
         pascals(P),
     )
     .map(|r| crate::transport_gen::PyAmineElectrolyteSpeciationResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
+/// Coupled MDEA/CO2/water electrolyte TP flash.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (chemistry, components, moles, T, P))]
+#[pyo3(text_signature = "(chemistry, components, moles, T, P)")]
+#[allow(non_snake_case)] // symbols from the published equation
+pub fn amine_electrolyte_tp_flash(
+    py: Python<'_>,
+    chemistry: &str,
+    components: Vec<String>,
+    moles: Vec<f64>,
+    T: f64,
+    P: f64,
+) -> PyResult<crate::transport_gen::PyAmineElectrolyteTpFlashResult> {
+    azoth_reactions::amine_electrolyte_tp_flash::amine_electrolyte_tp_flash(
+        chemistry,
+        &components,
+        &moles,
+        kelvins(T),
+        pascals(P),
+    )
+    .map(|r| crate::transport_gen::PyAmineElectrolyteTpFlashResult::from(&r))
     .map_err(|e| to_pyerr(py, e))
 }
 

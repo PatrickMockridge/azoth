@@ -7323,6 +7323,19 @@ lead = "azoth-lead-pvt"
 skills = []
 
 [[id]]
+id = "reactions.amine_electrolyte_bubble_pressure"
+name = "MDEA/CO2/water electrolyte bubble-point pressure"
+kind = "model"
+namespace = "reactions"
+summary = "The bracketed incipient-vapour pressure of a chemically equilibrated MDEA/CO2/water liquid on the electrolyte-CPA equation of state."
+summary_source = "spec"
+verification = "partially_verified"
+source_standard = "NeqSim master `AmineSystem` bubble-point accessors and `ThermodynamicOperations.bubblePointPressureFlash`"
+group = "core"
+lead = "azoth-lead-core"
+skills = []
+
+[[id]]
 id = "reactions.amine_electrolyte_speciation"
 name = "Closed MDEA/CO2/water aqueous electrolyte speciation"
 kind = "model"
@@ -7331,6 +7344,19 @@ summary = "The chemical-equilibrium species amounts, mole fractions, activity co
 summary_source = "spec"
 verification = "partially_verified"
 source_standard = "NeqSim master `AmineSystem` electrolyte-CPA chemistry"
+group = "core"
+lead = "azoth-lead-core"
+skills = []
+
+[[id]]
+id = "reactions.amine_electrolyte_tp_flash"
+name = "Coupled MDEA/CO2/water electrolyte TP flash"
+kind = "model"
+namespace = "reactions"
+summary = "The coupled vapour-aqueous phase split and MDEA electrolyte chemistry of NeqSim's AmineSystem.runTPflash with the reactive-amine inventory refinement intended by issue #5950."
+summary_source = "spec"
+verification = "partially_verified"
+source_standard = "NeqSim master `ReactiveAmineFlash` and `TPflash` (PR #5951)"
 group = "core"
 lead = "azoth-lead-core"
 skills = []

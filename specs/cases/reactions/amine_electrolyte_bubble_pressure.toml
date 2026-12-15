@@ -1,0 +1,29 @@
+model = "reactions.amine_electrolyte_bubble_pressure"
+
+[[cases]]
+id = "bubble_mdea_50wt_l0_2_313k_1bar"
+tolerance = 1e-4
+source = "`amine_electrolyte_probe.tsv` block `bubble_mdea_50wt_l0.2_313K_1bar`: the analytical feed `bubble_mdea_50wt_l0.2_313K_1bar.before_bubble`, the captured bubble pressure `1379342.727461588` Pa, the incipient gas composition and the equilibrated aqueous composition. Gas-phase ions are confined to zero, as the capture records at its 1e-42 floor."
+[cases.inputs]
+chemistry = "mdea_co2_water"
+components = ["CO2", "water", "MDEA", "MDEA+", "H3O+", "OH-", "HCO3-", "CO3--"]
+moles = [0.026265718972115916, 0.8686714051394204, 0.13132859486057957, 1e-20, 1e-20, 1e-20, 1e-20, 1e-20]
+T = 313.15
+[cases.expected]
+bubble_pressure = 1379342.727461588
+incipient_vapour_composition = [0.9948663968778939, 0.00513335243791258, 2.510113729276965e-07, 0.0, 0.0, 0.0, 0.0, 0.0]
+equilibrated_liquid_composition = [0.0038029825674369255, 0.8218097611703845, 0.12966155881056524, 0.001167595693046704, 0.021195253316145135, 1.0909942465537561e-10, 0.022362847766556695, 5.667652547496341e-10]
+
+[[cases]]
+id = "bubble_mdea_30wt_l0_1_313k_1bar"
+tolerance = 1e-4
+source = "`amine_electrolyte_probe.tsv` block `bubble_mdea_30wt_l0.1_313K_1bar`: the analytical feed `bubble_mdea_30wt_l0.1_313K_1bar.before_bubble`, the captured bubble pressure `304637.26476132` Pa, the incipient gas composition and the equilibrated aqueous composition. Gas-phase ions are confined to zero, as the capture records at its 1e-42 floor."
+[cases.inputs]
+chemistry = "mdea_co2_water"
+components = ["CO2", "water", "MDEA", "MDEA+", "H3O+", "OH-", "HCO3-", "CO3--"]
+moles = [0.006085017986522775, 0.9391498201347722, 0.06085017986522775, 1e-20, 1e-20, 1e-20, 1e-20, 1e-20]
+T = 313.15
+[cases.expected]
+bubble_pressure = 304637.26476132
+incipient_vapour_composition = [0.9780068624771262, 0.021992579055082943, 5.582927868360279e-07, 0.0, 0.0, 0.0, 0.0, 0.0]
+equilibrated_liquid_composition = [0.0008386192807158412, 0.9330223339116555, 0.0556564550033351, 0.005142694727811556, 9.860124851399482e-05, 1.3561036843583143e-10, 0.005241295544003083, 1.4835454932045273e-10]

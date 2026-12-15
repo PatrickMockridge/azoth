@@ -14,7 +14,9 @@ The calculations above are equations; these are *procedures*. A model's spec fix
 
 | Model | Scheme | Source |
 |---|---|---|
+| [`reactions.amine_electrolyte_bubble_pressure`](./amine_electrolyte_bubble_pressure.md) | `bracketed_incipient_vapour_with_coupled_liquid_speciation` | NeqSim master `AmineSystem` bubble-point accessors and `ThermodynamicOperations.bubblePointPressureFlash` |
 | [`reactions.amine_electrolyte_speciation`](./amine_electrolyte_speciation.md) | `successive_substitution_electrolyte_phase` | NeqSim master `AmineSystem` electrolyte-CPA chemistry |
+| [`reactions.amine_electrolyte_tp_flash`](./amine_electrolyte_tp_flash.md) | `alternating_ionic_phase_projection_and_reaction_substitution` | NeqSim master `ReactiveAmineFlash` and `TPflash` (PR #5951) |
 | [`reactions.chemical_equilibrium`](./chemical_equilibrium.md) | `smith_missen_newton` | NeqSim master `ChemicalEquilibrium` |
 | [`reactions.kinetic_rate_law`](./kinetic_rate_law.md) | `direct composition` | NeqSim master `ChemicalReaction` |
 | [`reactions.kinetics`](./kinetics.md) | `direct composition` | NeqSim master `Kinetics` |

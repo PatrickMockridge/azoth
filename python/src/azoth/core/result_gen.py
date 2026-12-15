@@ -17759,6 +17759,40 @@ class WaterCorrelationsResult(_HasWarnings):
 
 
 @dataclass(frozen=True, slots=True, eq=False)
+class AmineElectrolyteBubblePressureResult(_HasWarnings):
+    """Result of ``reactions.amine_electrolyte_bubble_pressure``."""
+
+    CALC_ID: ClassVar[str] = "reactions.amine_electrolyte_bubble_pressure"
+
+    #: the pressure at which the incipient-vapour saturation residual is zero.
+    bubble_pressure: Q
+
+    #: the incipient vapour mole fractions, ions zero, summing to one.
+    incipient_vapour_composition: tuple[float, ...]
+
+    #: the chemically equilibrated liquid mole fractions at the returned pressure.
+    equilibrated_liquid_composition: tuple[float, ...]
+
+    #: `sum_i x_i phi_i^liquid / phi_i^vapour - 1` at the returned pressure.
+    saturation_residual: float
+
+    #: largest `|ln Q - ln K|` over the active standard reactions in the liquid.
+    max_reaction_log_residual: float
+
+    #: largest non-charge element-balance residual of the liquid against the analytical amounts.
+    max_element_residual: Q
+
+    #: absolute net charge of the equilibrium liquid.
+    max_charge_moles: Q
+
+    #: pressure-scan and refinement evaluations taken.
+    iterations: int
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
 class AmineElectrolyteSpeciationResult(_HasWarnings):
     """Result of ``reactions.amine_electrolyte_speciation``."""
 
@@ -17786,6 +17820,58 @@ class AmineElectrolyteSpeciationResult(_HasWarnings):
     max_reaction_log_residual: float
 
     #: outer activity/chemistry passes taken before certification
+    iterations: int
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class AmineElectrolyteTpFlashResult(_HasWarnings):
+    """Result of ``reactions.amine_electrolyte_tp_flash``."""
+
+    CALC_ID: ClassVar[str] = "reactions.amine_electrolyte_tp_flash"
+
+    #: number of phases: two for gas plus aqueous, one for aqueous alone.
+    phase_count: int
+
+    #: `gas` then `aqueous`, or `aqueous` alone.
+    phase_type: tuple[str, ...]
+
+    #: phase mole fractions summing to one.
+    phase_fractions: tuple[float, ...]
+
+    #: component amounts in each phase, in the caller's component order.
+    phase_moles: tuple[tuple[Q, ...], ...]
+
+    #: each phase's mole fractions; ions are zero in the gas phase.
+    phase_composition: tuple[tuple[float, ...], ...]
+
+    #: gas-phase fraction, or zero for the single aqueous phase.
+    vapour_fraction: float
+
+    #: phase-mole weighted eos.molar_enthalpy_entropy enthalpy of the returned phases.
+    molar_enthalpy: Q
+
+    #: `-log10(x_H3O+ * gamma_H3O+)` of the aqueous phase.
+    aqueous_ph: float
+
+    #: x_CO2 of phase 0 (gas when two-phase, aqueous when one-phase) times pressure.
+    co2_partial_pressure: Q
+
+    #: largest molecular `|ln(x_g phi_g / x_a phi_a)|`; zero for one phase.
+    max_log_fugacity_residual: float
+
+    #: largest `|ln Q - ln K|` over the active standard reaction rows at the answer.
+    max_reaction_log_residual: float
+
+    #: largest non-charge element-balance residual against the feed inventory.
+    max_element_residual: Q
+
+    #: absolute net charge of the returned phase inventory.
+    max_charge_moles: Q
+
+    #: chemistry updates applied by the coupled loop; single-aqueous path reports the speciation passes.
     iterations: int
 
     #: Caveats.

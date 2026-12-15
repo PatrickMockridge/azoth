@@ -1,4 +1,4 @@
-"""``eos.amine_electrolyte_speciation`` - closed MDEA/CO2/water aqueous speciation.
+"""``reactions.amine_electrolyte_speciation`` - closed MDEA/CO2/water aqueous speciation.
 
 Spec: ``specs/models/reactions/amine_electrolyte_speciation.toml``. Python twin of
 ``crates/azoth-reactions/src/amine_electrolyte_speciation.rs``.
@@ -8,6 +8,8 @@ from __future__ import annotations
 
 import math
 from collections.abc import Sequence
+from dataclasses import dataclass
+from typing import Any
 
 from azoth import _models_gen
 from azoth.core.errors import InvalidInputError, PropertyUnavailableError
@@ -89,51 +91,243 @@ def _active_reactions(
     return out
 
 
-def _evaluate(
-    mixture: object,
-    reduced: object,
-    references: list[float],
-    components: Sequence[str],
-    charges: list[float],
-    a_matrix: list[list[float]],
-    initial: list[float],
-    active: list[tuple[_tables.ReactionRow, tuple[tuple[str, float], ...]]],
-    temperature: float,
-    moles: Sequence[float],
-) -> tuple[list[float], list[float], float, float, float]:
-    total = sum(moles)
-    if total <= 0.0:
-        raise InvalidInputError("moles", "the equilibrium composition has no positive total amount")
-    x = [m / total for m in moles]
-    kij = mixture.effective_kij(temperature)  # type: ignore[attr-defined]
-    state = phase_state(reduced, kij, x, liquid=True)  # type: ignore[arg-type]
-    ln_gamma = [
-        ln_phi - reference for ln_phi, reference in zip(state.ln_phi, references, strict=True)
-    ]
+@dataclass(frozen=True, slots=True)
+class _Diagnostics:
+    x: list[float]
+    ln_gamma: list[float]
+    net_charge_moles: float
+    max_element_residual: float
+    max_reaction_log_residual: float
 
-    net_charge = sum(charge * amount for charge, amount in zip(charges, moles, strict=True))
-    charge_row = len(a_matrix) - 1
-    max_element = 0.0
-    for row in range(charge_row):
-        now = sum(a * amount for a, amount in zip(a_matrix[row], moles, strict=True))
-        before = sum(a * amount for a, amount in zip(a_matrix[row], initial, strict=True))
-        max_element = max(max_element, abs(now - before))
 
-    max_reaction = 0.0
-    for reaction, species in active:
-        k1, k2, k3, k4 = reaction.coefficients
-        ln_k = k1 + k2 / temperature + k3 * math.log(temperature) + k4 * temperature
-        ln_q = 0.0
-        for name, coefficient in species:
-            if name not in components:
+class _Context:
+    """The fixed-slate electrolyte phase context at one ``(T, P)``.
+
+    Shared with the coupled flash and bubble models so the mixture, reduced state,
+    reference fugacities, charges, element matrix and active reactions are built once.
+    """
+
+    def __init__(self, components: Sequence[str], t_si: float, p_si: float) -> None:
+        _validate_slate(components)
+        names = list(components)
+        entries = [entry(name) for name in names]
+        fluid, ideal_gas = electrolyte_cpa_statoil_mixture_of(names)
+        reduced = reduced_parameters(fluid, t_si, p_si)
+        references = [
+            pure_log_fugacity(name, t_si, p_si)
+            if component_entry.reference_state == SOLVENT
+            else infinite_dilute_log_fugacity(name, "water", t_si, p_si)
+            for name, component_entry in zip(names, entries, strict=True)
+        ]
+        charges: list[float] = []
+        for name in names:
+            charge = _tables.ionic_charge(name)
+            if charge is None:
                 raise InvalidInputError(
                     "components",
-                    f"the reaction `{reaction.name}` names {name}, which this fluid does not carry",
+                    f"`{name}` has no ionic-charge row in the component databank",
                 )
-            index = list(components).index(name)
-            ln_q += coefficient * (math.log(max(x[index], MIN_MOLES)) + ln_gamma[index])
-        max_reaction = max(max_reaction, abs(ln_q - ln_k))
-    return x, ln_gamma, net_charge, max_element, max_reaction
+            charges.append(charge)
+        self.components = names
+        self.entries = entries
+        self.fluid = fluid
+        self.ideal_gas = ideal_gas
+        self.reduced = reduced
+        self.kij = fluid.effective_kij(t_si)
+        self.references = references
+        self.charges = charges
+        self.a_matrix = _element_matrix(names)
+        self.active = _active_reactions(names)
+        self.temperature = t_si
+        self.pressure = p_si
+        self.preflight_warnings: list[Warning] = list(reduced.warnings)
+
+    def ln_gamma(self, ln_phi: Sequence[float]) -> list[float]:
+        return [
+            ln_phi - reference for ln_phi, reference in zip(ln_phi, self.references, strict=True)
+        ]
+
+    def phase_state(self, x: Sequence[float], *, liquid: bool) -> Any:
+        return phase_state(self.reduced, self.kij, list(x), liquid=liquid)
+
+    def evaluate(self, moles: Sequence[float], initial: Sequence[float]) -> _Diagnostics:
+        total = sum(moles)
+        if total <= 0.0:
+            raise InvalidInputError(
+                "moles", "the equilibrium composition has no positive total amount"
+            )
+        x = [m / total for m in moles]
+        state = phase_state(self.reduced, self.kij, x, liquid=True)
+        ln_gamma = self.ln_gamma(state.ln_phi)
+        return self.evaluate_with_ln_gamma(moles, initial, x, ln_gamma)
+
+    def evaluate_with_ln_gamma(
+        self,
+        moles: Sequence[float],
+        initial: Sequence[float],
+        x: Sequence[float],
+        ln_gamma: Sequence[float],
+    ) -> _Diagnostics:
+        net_charge = sum(
+            charge * amount for charge, amount in zip(self.charges, moles, strict=True)
+        )
+        charge_row = len(self.a_matrix) - 1
+        max_element = 0.0
+        for row in range(charge_row):
+            now = sum(a * amount for a, amount in zip(self.a_matrix[row], moles, strict=True))
+            before = sum(a * amount for a, amount in zip(self.a_matrix[row], initial, strict=True))
+            max_element = max(max_element, abs(now - before))
+
+        max_reaction = 0.0
+        for reaction, species in self.active:
+            k1, k2, k3, k4 = reaction.coefficients
+            ln_k = (
+                k1 + k2 / self.temperature + k3 * math.log(self.temperature) + k4 * self.temperature
+            )
+            ln_q = 0.0
+            for name, coefficient in species:
+                if name not in self.components:
+                    raise InvalidInputError(
+                        "components",
+                        f"the reaction `{reaction.name}` names {name}, "
+                        "which this fluid does not carry",
+                    )
+                index = self.components.index(name)
+                ln_q += coefficient * (math.log(max(x[index], MIN_MOLES)) + ln_gamma[index])
+            max_reaction = max(max_reaction, abs(ln_q - ln_k))
+        return _Diagnostics(
+            x=list(x),
+            ln_gamma=list(ln_gamma),
+            net_charge_moles=net_charge,
+            max_element_residual=max_element,
+            max_reaction_log_residual=max_reaction,
+        )
+
+    def reaction_step(self, current: Sequence[float], ln_gamma: Sequence[float]) -> list[float]:
+        phase_charge = sum(
+            charge * amount for charge, amount in zip(self.charges, current, strict=True)
+        )
+        total = sum(current)
+        solved = reactive_phase_equilibrium(
+            self.components,
+            "standard",
+            "aqueous",
+            [from_si(m, "mol") for m in current],
+            from_si(phase_charge, "mol"),
+            from_si(total, "mol"),
+            True,
+            list(ln_gamma),
+            from_si(self.temperature, "K"),
+            float(MAX_OUTER_ITERATIONS),
+            CHEMICAL_TOLERANCE,
+            concentration_basis="mole_fraction",
+            seed="none",
+        )
+        if solved.skipped:
+            raise PropertyUnavailableError(
+                "amine electrolyte",
+                "a reactive aqueous phase",
+                "the phase operation skipped the solve",
+            )
+        return [float(value.to("mol").magnitude) for value in solved.moles]
+
+    def solve_certified(
+        self, initial: Sequence[float]
+    ) -> tuple[list[float], _Diagnostics, int, tuple[Warning, ...]]:
+        return self.solve_certified_from(initial, initial)
+
+    def solve_certified_from(
+        self, initial: Sequence[float], start: Sequence[float]
+    ) -> tuple[list[float], _Diagnostics, int, tuple[Warning, ...]]:
+        current = list(start)
+        iterations = 0
+        diagnostics: _Diagnostics | None = None
+        last_warnings: tuple[Warning, ...] = ()
+        for outer in range(MAX_OUTER_ITERATIONS):
+            iterations = outer + 1
+            total = sum(current)
+            x = [m / total for m in current]
+            state = phase_state(self.reduced, self.kij, x, liquid=True)
+            ln_gamma = self.ln_gamma(state.ln_phi)
+            phase_charge = sum(
+                charge * amount for charge, amount in zip(self.charges, current, strict=True)
+            )
+            solved = reactive_phase_equilibrium(
+                self.components,
+                "standard",
+                "aqueous",
+                [from_si(m, "mol") for m in current],
+                from_si(phase_charge, "mol"),
+                from_si(total, "mol"),
+                True,
+                ln_gamma,
+                from_si(self.temperature, "K"),
+                float(MAX_OUTER_ITERATIONS),
+                CHEMICAL_TOLERANCE,
+                concentration_basis="mole_fraction",
+                seed="none",
+            )
+            if solved.skipped:
+                raise PropertyUnavailableError(
+                    "amine electrolyte",
+                    "a reactive aqueous phase",
+                    "the phase operation skipped the solve",
+                )
+            current = [float(value.to("mol").magnitude) for value in solved.moles]
+            last_warnings = solved.warnings
+            diagnostics = self.evaluate(current, initial)
+            certified = (
+                diagnostics.max_reaction_log_residual <= REACTION_LOG_RESIDUAL_TOLERANCE
+                and abs(diagnostics.net_charge_moles) <= REACTIVE_PHASE_CHARGE_TOLERANCE_MOLES
+                and diagnostics.max_element_residual <= ELEMENT_BALANCE_RESIDUAL_TOLERANCE_MOLES
+            )
+            if certified:
+                break
+            if outer + 1 == MAX_OUTER_ITERATIONS:
+                raise PropertyUnavailableError(
+                    "amine electrolyte",
+                    "a converged chemical equilibrium",
+                    f"no certification within {MAX_OUTER_ITERATIONS} outer passes; the "
+                    f"remaining reaction residual is {diagnostics.max_reaction_log_residual}",
+                )
+        if diagnostics is None:
+            raise PropertyUnavailableError(
+                "amine electrolyte",
+                "a converged chemical equilibrium",
+                "the solve produced no state",
+            )
+        certified = (
+            diagnostics.max_reaction_log_residual <= REACTION_LOG_RESIDUAL_TOLERANCE
+            and abs(diagnostics.net_charge_moles) <= REACTIVE_PHASE_CHARGE_TOLERANCE_MOLES
+            and diagnostics.max_element_residual <= ELEMENT_BALANCE_RESIDUAL_TOLERANCE_MOLES
+        )
+        if not certified:
+            raise PropertyUnavailableError(
+                "amine electrolyte",
+                "a converged chemical equilibrium",
+                f"reaction residual {diagnostics.max_reaction_log_residual}, charge "
+                f"{diagnostics.net_charge_moles} mol, element residual "
+                f"{diagnostics.max_element_residual} mol",
+            )
+        return current, diagnostics, iterations, last_warnings
+
+    def activity_ph(self, x: Sequence[float], ln_gamma: Sequence[float]) -> float:
+        h3o = self.components.index("H3O+")
+        activity = x[h3o] * math.exp(ln_gamma[h3o])
+        if not (activity > 1.0e-20) or not math.isfinite(activity):
+            raise PropertyUnavailableError(
+                "H3O+",
+                "an activity-based pH",
+                f"the H3O+ activity is {activity}, below the class's 1e-20 branch",
+            )
+        ph = -math.log10(activity)
+        if not -2.0 <= ph <= 16.0:
+            raise PropertyUnavailableError(
+                "H3O+",
+                "an activity-based pH",
+                f"pH {ph} is outside the class's -2 to 16 band",
+            )
+        return ph
 
 
 def amine_electrolyte_speciation(
@@ -184,136 +378,19 @@ def amine_electrolyte_speciation(
                 f"positive and finite",
             )
 
-    names = list(components)
-    entries = [entry(name) for name in names]
-    fluid, _ = electrolyte_cpa_statoil_mixture_of(names)
-    reduced = reduced_parameters(fluid, t_si, p_si)
-    warnings.extend(reduced.warnings)
-    references = [
-        pure_log_fugacity(name, t_si, p_si)
-        if component_entry.reference_state == SOLVENT
-        else infinite_dilute_log_fugacity(name, "water", t_si, p_si)
-        for name, component_entry in zip(names, entries, strict=True)
-    ]
-    charges: list[float] = []
-    for name in names:
-        charge = _tables.ionic_charge(name)
-        if charge is None:
-            raise InvalidInputError(
-                "components",
-                f"`{name}` has no ionic-charge row in the component databank",
-            )
-        charges.append(charge)
-    a_matrix = _element_matrix(names)
-    active = _active_reactions(names)
-
-    current = list(initial)
-    iterations = 0
-    diagnostics: tuple[list[float], list[float], float, float, float] | None = None
-    last_warnings: tuple[Warning, ...] = ()
-    for outer in range(MAX_OUTER_ITERATIONS):
-        iterations = outer + 1
-        total = sum(current)
-        x = [m / total for m in current]
-        state = phase_state(reduced, fluid.effective_kij(t_si), x, liquid=True)
-        ln_gamma = [
-            ln_phi - reference for ln_phi, reference in zip(state.ln_phi, references, strict=True)
-        ]
-        phase_charge = sum(charge * amount for charge, amount in zip(charges, current, strict=True))
-        solved = reactive_phase_equilibrium(
-            names,
-            "standard",
-            "aqueous",
-            [from_si(m, "mol") for m in current],
-            from_si(phase_charge, "mol"),
-            from_si(total, "mol"),
-            True,
-            ln_gamma,
-            from_si(t_si, "K"),
-            float(MAX_OUTER_ITERATIONS),
-            CHEMICAL_TOLERANCE,
-            concentration_basis="mole_fraction",
-            seed="none",
-        )
-        if solved.skipped:
-            raise PropertyUnavailableError(
-                "amine electrolyte",
-                "a reactive aqueous phase",
-                "the phase operation skipped the solve",
-            )
-        current = [float(value.to("mol").magnitude) for value in solved.moles]
-        last_warnings = solved.warnings
-        evaluated = _evaluate(
-            fluid,
-            reduced,
-            references,
-            names,
-            charges,
-            a_matrix,
-            initial,
-            active,
-            t_si,
-            current,
-        )
-        x_final, ln_gamma_final, net_charge, max_element, max_reaction = evaluated
-        diagnostics = evaluated
-        certified = (
-            max_reaction <= REACTION_LOG_RESIDUAL_TOLERANCE
-            and abs(net_charge) <= REACTIVE_PHASE_CHARGE_TOLERANCE_MOLES
-            and max_element <= ELEMENT_BALANCE_RESIDUAL_TOLERANCE_MOLES
-        )
-        if certified:
-            break
-        if outer + 1 == MAX_OUTER_ITERATIONS:
-            raise PropertyUnavailableError(
-                "amine electrolyte",
-                "a converged chemical equilibrium",
-                f"no certification within {MAX_OUTER_ITERATIONS} outer passes; the "
-                f"remaining reaction residual is {max_reaction}",
-            )
-    if diagnostics is None:
-        raise PropertyUnavailableError(
-            "amine electrolyte", "a converged chemical equilibrium", "the solve produced no state"
-        )
-    x_final, ln_gamma_final, net_charge, max_element, max_reaction = diagnostics
-    certified = (
-        max_reaction <= REACTION_LOG_RESIDUAL_TOLERANCE
-        and abs(net_charge) <= REACTIVE_PHASE_CHARGE_TOLERANCE_MOLES
-        and max_element <= ELEMENT_BALANCE_RESIDUAL_TOLERANCE_MOLES
-    )
-    if not certified:
-        raise PropertyUnavailableError(
-            "amine electrolyte",
-            "a converged chemical equilibrium",
-            f"reaction residual {max_reaction}, charge {net_charge} mol, "
-            f"element residual {max_element} mol",
-        )
-
-    h3o = names.index("H3O+")
-    activity = x_final[h3o] * math.exp(ln_gamma_final[h3o])
-    if not (activity > 1.0e-20) or not math.isfinite(activity):
-        raise PropertyUnavailableError(
-            "H3O+",
-            "an activity-based pH",
-            f"the H3O+ activity is {activity}, below the class's 1e-20 branch",
-        )
-    ph = -math.log10(activity)
-    if not -2.0 <= ph <= 16.0:
-        raise PropertyUnavailableError(
-            "H3O+",
-            "an activity-based pH",
-            f"pH {ph} is outside the class's -2 to 16 band",
-        )
-
+    context = _Context(components, t_si, p_si)
+    warnings.extend(context.preflight_warnings)
+    current, diagnostics, iterations, last_warnings = context.solve_certified(initial)
+    ph = context.activity_ph(diagnostics.x, diagnostics.ln_gamma)
     warnings.extend(last_warnings)
     return AmineElectrolyteSpeciationResult(
         amounts=tuple(from_si(value, "mol") for value in current),
-        mole_fractions=tuple(x_final),
-        activity_coefficients=tuple(math.exp(value) for value in ln_gamma_final),
+        mole_fractions=tuple(diagnostics.x),
+        activity_coefficients=tuple(math.exp(value) for value in diagnostics.ln_gamma),
         ph=ph,
-        net_charge_moles=from_si(net_charge, "mol"),
-        max_element_residual=from_si(max_element, "mol"),
-        max_reaction_log_residual=max_reaction,
+        net_charge_moles=from_si(diagnostics.net_charge_moles, "mol"),
+        max_element_residual=from_si(diagnostics.max_element_residual, "mol"),
+        max_reaction_log_residual=diagnostics.max_reaction_log_residual,
         iterations=iterations,
         warnings=tuple(warnings),
     )

@@ -9297,6 +9297,18 @@ class WaterCorrelationsResult:
     warnings: list[Warning]
 
 @final
+class AmineElectrolyteBubblePressureResult:
+    bubble_pressure: Qty
+    incipient_vapour_composition: list[float]
+    equilibrated_liquid_composition: list[float]
+    saturation_residual: float
+    max_reaction_log_residual: float
+    max_element_residual: Qty
+    max_charge_moles: Qty
+    iterations: int
+    warnings: list[Warning]
+
+@final
 class AmineElectrolyteSpeciationResult:
     amounts: list[Qty]
     mole_fractions: list[float]
@@ -9305,6 +9317,24 @@ class AmineElectrolyteSpeciationResult:
     net_charge_moles: Qty
     max_element_residual: Qty
     max_reaction_log_residual: float
+    iterations: int
+    warnings: list[Warning]
+
+@final
+class AmineElectrolyteTpFlashResult:
+    phase_count: int
+    phase_type: list[str]
+    phase_fractions: list[float]
+    phase_moles: list[list[Qty]]
+    phase_composition: list[list[float]]
+    vapour_fraction: float
+    molar_enthalpy: Qty
+    aqueous_ph: float
+    co2_partial_pressure: Qty
+    max_log_fugacity_residual: float
+    max_reaction_log_residual: float
+    max_element_residual: Qty
+    max_charge_moles: Qty
     iterations: int
     warnings: list[Warning]
 
@@ -15081,12 +15111,25 @@ def van_everdingen_hurst_aquifer(
     pressure_drop: list[float] | None = None,
 ) -> VanEverdingenHurstAquiferResult: ...
 def water_correlations(queries: list[WaterQuery]) -> WaterCorrelationsResult: ...
+def amine_electrolyte_bubble_pressure(
+    components: list[str],
+    chemistry: str,
+    moles: list[float],
+    T: float,
+) -> AmineElectrolyteBubblePressureResult: ...
 def amine_electrolyte_speciation(
     components: list[str],
     moles: list[float],
     T: float,
     P: float,
 ) -> AmineElectrolyteSpeciationResult: ...
+def amine_electrolyte_tp_flash(
+    components: list[str],
+    chemistry: str,
+    moles: list[float],
+    T: float,
+    P: float,
+) -> AmineElectrolyteTpFlashResult: ...
 def chemical_equilibrium(
     a_matrix: list[list[float]],
     b: list[float],

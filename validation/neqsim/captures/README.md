@@ -4317,6 +4317,23 @@ cd validation/neqsim
   > captures/amine_flash_consistency_probe.tsv
 ```
 
+**`CoupledAmineFlashProbe` records the coupled phase/chemistry refinement of issue #5950.**
+It applies the alternating loop of PR #5951 (`ReactiveAmineFlash.solve` and
+`TPflash.refineIonicGasAqueousEndpoint`, commit `2644bcd`) on the pinned jar's own phase
+and chemistry arithmetic: the ionic Rachford-Rice projection alternates with
+`solveChemEq(1,1)` and the bounded vector extrapolation until both the phase-fugacity and
+reaction gates pass. For the 50 wt % loading-0.4, 50 wt % loading-0.2 and 30 wt %
+loading-0.1 feeds at 313.15 K and 1.01325 bara it prints the feed amounts and the coupled
+phase split, compositions, phase amounts, molar enthalpy, aqueous activity pH, CO2 partial
+pressure and residuals.
+
+```bash
+cd validation/neqsim
+../../tools/gated.sh /tmp/jdk21/bin/javac -proc:none -cp neqsim-588eeac.jar CoupledAmineFlashProbe.java
+../../tools/gated.sh /tmp/jdk21/bin/java -cp .:neqsim-588eeac.jar CoupledAmineFlashProbe \
+  > captures/coupled_amine_flash_probe.tsv
+```
+
 **`CO2CaptureTemplateCreateProbe` records `CO2CaptureTemplate.create`'s topology and defaults.**
 Three scenarios cover an explicit basis (1.1 bara, 313.15 K, 100000 kg/hr), the class
 fallbacks (1.5 bara, 313.15 K, 100000 kg/hr), and a custom basis (MEA 30 wt %, 2 bara,

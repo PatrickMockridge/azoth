@@ -31,7 +31,9 @@ from azoth.core.result import (
     AmineCo2HeatOfAbsorptionResult,
     AmineCo2PartialPressureResult,
     AmineDiffusivityResult,
+    AmineElectrolyteBubblePressureResult,
     AmineElectrolyteSpeciationResult,
+    AmineElectrolyteTpFlashResult,
     AmineH2sHeatOfAbsorptionResult,
     AmineMolarityResult,
     AminePhysicalPropertiesResult,
@@ -823,7 +825,9 @@ __all__ = [
     "amine_co2_heat_of_absorption",
     "amine_co2_partial_pressure",
     "amine_diffusivity",
+    "amine_electrolyte_bubble_pressure",
     "amine_electrolyte_speciation",
+    "amine_electrolyte_tp_flash",
     "amine_h2s_heat_of_absorption",
     "amine_molarity",
     "amine_physical_properties",
@@ -15375,6 +15379,28 @@ def water_correlations(queries: Sequence[Mapping[str, Any]]) -> WaterCorrelation
     )
 
 
+def amine_electrolyte_bubble_pressure(chemistry: str, components: Sequence[str], moles: Sequence[Q], T: Q) -> AmineElectrolyteBubblePressureResult:
+    """``reactions.amine_electrolyte_bubble_pressure``, computed in Rust."""
+    spec = _models_gen.model("reactions.amine_electrolyte_bubble_pressure")
+    result = _core.amine_electrolyte_bubble_pressure(
+        chemistry,
+        list(components),
+        [input_to_si(spec, "moles", v) for v in moles],
+        input_to_si(spec, "T", T),
+    )
+    return AmineElectrolyteBubblePressureResult(
+        bubble_pressure=from_si(result.bubble_pressure.magnitude_si, result.bubble_pressure.unit),
+        incipient_vapour_composition=tuple(result.incipient_vapour_composition),
+        equilibrated_liquid_composition=tuple(result.equilibrated_liquid_composition),
+        saturation_residual=result.saturation_residual,
+        max_reaction_log_residual=result.max_reaction_log_residual,
+        max_element_residual=from_si(result.max_element_residual.magnitude_si, result.max_element_residual.unit),
+        max_charge_moles=from_si(result.max_charge_moles.magnitude_si, result.max_charge_moles.unit),
+        iterations=result.iterations,
+        warnings=_warnings(result.warnings),
+    )
+
+
 def amine_electrolyte_speciation(components: Sequence[str], moles: Sequence[Q], T: Q, P: Q) -> AmineElectrolyteSpeciationResult:
     """``reactions.amine_electrolyte_speciation``, computed in Rust."""
     spec = _models_gen.model("reactions.amine_electrolyte_speciation")
@@ -15392,6 +15418,35 @@ def amine_electrolyte_speciation(components: Sequence[str], moles: Sequence[Q], 
         net_charge_moles=from_si(result.net_charge_moles.magnitude_si, result.net_charge_moles.unit),
         max_element_residual=from_si(result.max_element_residual.magnitude_si, result.max_element_residual.unit),
         max_reaction_log_residual=result.max_reaction_log_residual,
+        iterations=result.iterations,
+        warnings=_warnings(result.warnings),
+    )
+
+
+def amine_electrolyte_tp_flash(chemistry: str, components: Sequence[str], moles: Sequence[Q], T: Q, P: Q) -> AmineElectrolyteTpFlashResult:
+    """``reactions.amine_electrolyte_tp_flash``, computed in Rust."""
+    spec = _models_gen.model("reactions.amine_electrolyte_tp_flash")
+    result = _core.amine_electrolyte_tp_flash(
+        chemistry,
+        list(components),
+        [input_to_si(spec, "moles", v) for v in moles],
+        input_to_si(spec, "T", T),
+        input_to_si(spec, "P", P),
+    )
+    return AmineElectrolyteTpFlashResult(
+        phase_count=result.phase_count,
+        phase_type=tuple(result.phase_type),
+        phase_fractions=tuple(result.phase_fractions),
+        phase_moles=tuple(tuple(from_si(v.magnitude_si, v.unit) for v in row) for row in result.phase_moles),
+        phase_composition=tuple(tuple(row) for row in result.phase_composition),
+        vapour_fraction=result.vapour_fraction,
+        molar_enthalpy=from_si(result.molar_enthalpy.magnitude_si, result.molar_enthalpy.unit),
+        aqueous_ph=result.aqueous_ph,
+        co2_partial_pressure=from_si(result.co2_partial_pressure.magnitude_si, result.co2_partial_pressure.unit),
+        max_log_fugacity_residual=result.max_log_fugacity_residual,
+        max_reaction_log_residual=result.max_reaction_log_residual,
+        max_element_residual=from_si(result.max_element_residual.magnitude_si, result.max_element_residual.unit),
+        max_charge_moles=from_si(result.max_charge_moles.magnitude_si, result.max_charge_moles.unit),
         iterations=result.iterations,
         warnings=_warnings(result.warnings),
     )

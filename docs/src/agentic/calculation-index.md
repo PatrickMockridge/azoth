@@ -593,7 +593,9 @@ Every registered calculation and model, grouped by namespace, with what it is fo
 
 | id | Purpose | Verification | Covering skill |
 |---|---|---|---|
+| [`reactions.amine_electrolyte_bubble_pressure`](../reactions/amine_electrolyte_bubble_pressure.md) | The bracketed incipient-vapour pressure of a chemically equilibrated MDEA/CO2/water liquid on the electrolyte-CPA equation of state. | `partially_verified` | — |
 | [`reactions.amine_electrolyte_speciation`](../reactions/amine_electrolyte_speciation.md) | The chemical-equilibrium species amounts, mole fractions, activity coefficients and activity-based pH of the closed MDEA/CO2/water aqueous slate on the electrolyte-CPA liquid root. | `partially_verified` | — |
+| [`reactions.amine_electrolyte_tp_flash`](../reactions/amine_electrolyte_tp_flash.md) | The coupled vapour-aqueous phase split and MDEA electrolyte chemistry of NeqSim's AmineSystem.runTPflash with the reactive-amine inventory refinement intended by issue #5950. | `partially_verified` | — |
 | [`reactions.chemical_equilibrium`](../reactions/chemical_equilibrium.md) | Reactive chemical equilibrium by the Smith-Missen method | `partially_verified` | — |
 | [`reactions.equilibrium_constant`](../reactions/equilibrium_constant.md) | Equilibrium constant of one reaction from its fitted coefficients at a temperature. Use it to check reaction direction and extent before a reactive flash. | `partially_verified` | — |
 | [`reactions.kinetic_rate_law`](../reactions/kinetic_rate_law.md) | A reaction's kinetic rate factor | `partially_verified` | — |

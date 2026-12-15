@@ -182,6 +182,8 @@ SENTINELS = (
     "python/src/azoth/process/reference/_unported.py",
     "crates/azoth-characterization/src/unported.rs",
     "python/src/azoth/characterization/reference/_unported.py",
+    "crates/azoth-reactions/src/unported.rs",
+    "python/src/azoth/reactions/reference/_unported.py",
 )
 
 
