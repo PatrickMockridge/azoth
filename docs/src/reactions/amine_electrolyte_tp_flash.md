@@ -28,8 +28,8 @@ not an equation, and both implementations read it from here.
 
 | Name | Unit | Description |
 |---|---|---|
-| `chemistry` | mdea_co2_water / mea_co2_water / dea_co2_water / mdea_co2_h2s_water / mdea_piperazine_co2_water | the closed electrolyte chemistry; only `mdea_co2_water` is carried, and the other four values are refused. |
 | `components` | - | the eight species in any order; outputs are indexed in this order. |
+| `chemistry` | mdea_co2_water / mea_co2_water / dea_co2_water / mdea_co2_h2s_water / mdea_piperazine_co2_water | the closed electrolyte chemistry; only `mdea_co2_water` is carried, and the other four values are refused. |
 | `moles` | mol | the overall component amounts; every entry is positive and finite. |
 | `T` | K | absolute temperature |
 | `P` | Pa | absolute pressure |

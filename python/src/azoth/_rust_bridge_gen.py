@@ -10315,7 +10315,7 @@ def co2_capture_template(amine_type: str | None=None, feed_components: list[str]
     """``process.co2_capture_template``, computed in Rust."""
     spec = _models_gen.model("process.co2_capture_template")
     result = _core.co2_capture_template(
-        None if feed_components is None else list(feed_components),
+        list(feed_components) if feed_components is not None else [],
         amine_type,
         None if feed_z is None else list(feed_z),
         None if gas_flow_rate is None else input_to_si(spec, "gas_flow_rate", gas_flow_rate),
@@ -15387,8 +15387,8 @@ def amine_electrolyte_bubble_pressure(chemistry: str, components: Sequence[str],
     """``reactions.amine_electrolyte_bubble_pressure``, computed in Rust."""
     spec = _models_gen.model("reactions.amine_electrolyte_bubble_pressure")
     result = _core.amine_electrolyte_bubble_pressure(
-        chemistry,
         list(components),
+        chemistry,
         [input_to_si(spec, "moles", v) for v in moles],
         input_to_si(spec, "T", T),
     )
@@ -15431,8 +15431,8 @@ def amine_electrolyte_tp_flash(chemistry: str, components: Sequence[str], moles:
     """``reactions.amine_electrolyte_tp_flash``, computed in Rust."""
     spec = _models_gen.model("reactions.amine_electrolyte_tp_flash")
     result = _core.amine_electrolyte_tp_flash(
-        chemistry,
         list(components),
+        chemistry,
         [input_to_si(spec, "moles", v) for v in moles],
         input_to_si(spec, "T", T),
         input_to_si(spec, "P", P),

@@ -35,13 +35,13 @@ convergence = "absolute"
 tolerance = 1.0e-9
 max_iterations = 60
 [inputs]
+[inputs.components]
+type = "components"
+description = "the eight MDEA-slate species in any order; outputs are indexed in this order.\n"
 [inputs.chemistry]
 type = "enum"
 values = ["mdea_co2_water", "mea_co2_water", "dea_co2_water", "mdea_co2_h2s_water", "mdea_piperazine_co2_water"]
 description = "the closed electrolyte chemistry; only `mdea_co2_water` is carried, and the other four values are refused.\n"
-[inputs.components]
-type = "components"
-description = "the eight MDEA-slate species in any order; outputs are indexed in this order.\n"
 [inputs.moles]
 type = "vector"
 unit = "mol"

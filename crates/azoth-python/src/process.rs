@@ -2675,12 +2675,12 @@ pub fn simple_amine_absorber(
 /// `process.co2_capture_template` - NeqSim's CO2CaptureTemplate screening surface.
 #[pyfunction]
 #[pyo3(
-    signature = (feed_components = None, amine_type = None, feed_z = None, gas_flow_rate = None, amine_mass_fraction = None, co2_removal_target = None, rich_loading = None, lean_loading = None)
+    signature = (feed_components, amine_type = None, feed_z = None, gas_flow_rate = None, amine_mass_fraction = None, co2_removal_target = None, rich_loading = None, lean_loading = None)
 )]
 #[allow(clippy::too_many_arguments)]
 pub fn co2_capture_template(
     py: Python<'_>,
-    feed_components: Option<Vec<String>>,
+    feed_components: Vec<String>,
     amine_type: Option<&str>,
     feed_z: Option<Vec<f64>>,
     gas_flow_rate: Option<f64>,
@@ -2689,10 +2689,9 @@ pub fn co2_capture_template(
     rich_loading: Option<f64>,
     lean_loading: Option<f64>,
 ) -> PyResult<crate::transport_gen::PyCo2CaptureTemplateResult> {
-    let components = feed_components.unwrap_or_default();
     azoth_process::co2_capture_template(
         amine_type,
-        &components,
+        &feed_components,
         feed_z.as_deref(),
         gas_flow_rate.map(kilograms_per_second),
         amine_mass_fraction,

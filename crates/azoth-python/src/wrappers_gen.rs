@@ -16167,13 +16167,13 @@ pub fn water_correlations(
 ///
 /// All arguments are SI magnitudes. See the module documentation for why.
 #[pyfunction]
-#[pyo3(signature = (chemistry, components, moles, T))]
-#[pyo3(text_signature = "(chemistry, components, moles, T)")]
+#[pyo3(signature = (components, chemistry, moles, T))]
+#[pyo3(text_signature = "(components, chemistry, moles, T)")]
 #[allow(non_snake_case)] // symbols from the published equation
 pub fn amine_electrolyte_bubble_pressure(
     py: Python<'_>,
-    chemistry: &str,
     components: Vec<String>,
+    chemistry: &str,
     moles: Vec<f64>,
     T: f64,
 ) -> PyResult<crate::transport_gen::PyAmineElectrolyteBubblePressureResult> {
@@ -16215,13 +16215,13 @@ pub fn amine_electrolyte_speciation(
 ///
 /// All arguments are SI magnitudes. See the module documentation for why.
 #[pyfunction]
-#[pyo3(signature = (chemistry, components, moles, T, P))]
-#[pyo3(text_signature = "(chemistry, components, moles, T, P)")]
+#[pyo3(signature = (components, chemistry, moles, T, P))]
+#[pyo3(text_signature = "(components, chemistry, moles, T, P)")]
 #[allow(non_snake_case)] // symbols from the published equation
 pub fn amine_electrolyte_tp_flash(
     py: Python<'_>,
-    chemistry: &str,
     components: Vec<String>,
+    chemistry: &str,
     moles: Vec<f64>,
     T: f64,
     P: f64,
