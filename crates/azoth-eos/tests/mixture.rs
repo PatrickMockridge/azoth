@@ -1276,3 +1276,93 @@ fn a_mixture_carrying_two_pressure_terms_is_the_sum() {
         alone.z
     );
 }
+
+/// The electrolyte phase's residual enthalpy and entropy include the Fürst terms.
+///
+/// The captured aqueous phase from `AmineElectrolyteProbe` gives `hres_tp` and
+/// `sres_tp`; dividing by `N R T` and `N R` gives the dimensionless departures the
+/// phase state carries. The 313.15 K loading-0.4 and unloaded states pin both signs,
+/// and a finite difference of `furst.solve`'s Helmholtz energy at fixed molar volume
+/// checks the stored temperature derivative against the term it differentiates.
+#[test]
+fn the_furst_residual_enthalpy_and_entropy_match_the_amine_capture() {
+    let states: [(&[&str], &[f64], f64, f64); 2] = [
+        (
+            &[
+                "CO2", "water", "MDEA", "MDEA+", "H3O+", "OH-", "HCO3-", "CO3--",
+            ],
+            &[
+                2.4731704854884080e-06,
+                0.86763725613052870,
+                0.13167591539009270,
+                7.1581288193828910e-05,
+                0.00027059640190158553,
+                3.0027089778101100e-09,
+                0.00034217454479078117,
+                7.1297832304844390e-11,
+            ],
+            -18.761469326726836,
+            -14.96353773495984,
+        ),
+        (
+            &[
+                "water", "MDEA", "MDEA+", "H3O+", "OH-", "HCO3-", "CO3--", "CO2",
+            ],
+            &[
+                0.86866981461150950,
+                0.13132840246005908,
+                1.9240070270696976e-07,
+                6.9906351419831590e-07,
+                8.9136388015720700e-07,
+                1.0032705716618692e-10,
+                4.8406809802510220e-15,
+                2.4425180811600894e-15,
+            ],
+            -18.655718952736233,
+            -14.96829707428533,
+        ),
+    ];
+    for (names, x, want_h, want_s) in states {
+        let (mixture, _) =
+            azoth_eos::furst_electrolyte::electrolyte_cpa_statoil_mixture_of(names, None)
+                .expect("the electrolyte-CPA fluid resolves");
+        let t = 313.15;
+        let p = 101_325.0;
+        let reduced = mixture
+            .reduced_parameters(kelvins(t), pascals(p))
+            .expect("the state reduces");
+        let state = mixture
+            .phase_state(&reduced, x, RootSide::Liquid)
+            .expect("the electrolyte phase solves");
+        assert!(
+            (state.h_dep_rt - want_h).abs() <= 1.0e-6 * want_h.abs(),
+            "h_dep_rt {} against capture {want_h}",
+            state.h_dep_rt
+        );
+        assert!(
+            (state.s_dep_r - want_s).abs() <= 1.0e-6 * want_s.abs(),
+            "s_dep_r {} against capture {want_s}",
+            state.s_dep_r
+        );
+
+        let furst = mixture.furst().expect("the electrolyte term is present");
+        let molar_volume = state.z * 8.3144621 * t / p;
+        let base = furst
+            .solve(t, x, molar_volume)
+            .expect("the term solves at the root");
+        let step = 1.0e-3;
+        let above = furst
+            .solve(t + step, x, molar_volume)
+            .expect("the term solves above");
+        let below = furst
+            .solve(t - step, x, molar_volume)
+            .expect("the term solves below");
+        let finite_difference = t * (above.helmholtz_rt - below.helmholtz_rt) / (2.0 * step);
+        assert!(
+            (base.t_d_helmholtz_dt - finite_difference).abs()
+                <= 1.0e-7 * finite_difference.abs().max(1.0),
+            "T dF/dT {} against finite difference {finite_difference}",
+            base.t_d_helmholtz_dt
+        );
+    }
+}

@@ -41,7 +41,7 @@ use crate::furst_mixing::{
 };
 use crate::furst_terms::{
     ComponentDerivatives, ComponentState, FurstState, StateInputs, build_state, fborn, flr, flr_dv,
-    fsr2, fsr2_dv, ln_phi_contributions,
+    fsr2, fsr2_dv, ln_phi_contributions, t_d_fborn_dt, t_d_flr_dt, t_d_fsr2_dt,
 };
 
 /// The static description of one component in a Fürst mixture.
@@ -149,6 +149,9 @@ pub struct FurstSolution {
     /// The three terms' contribution to `dFdN_i`, one per component, which adds to the
     /// cubic's `ln phi`.
     pub ln_phi: Vec<f64>,
+    /// `T dF/dT` at constant volume and composition, NeqSim's `dFdT` times `T`, for the
+    /// electrolyte part alone. The residual enthalpy takes its negative.
+    pub t_d_helmholtz_dt: f64,
     /// The state the terms were evaluated at, for introspection and for the layer diff.
     pub state: FurstState,
 }
@@ -361,10 +364,12 @@ impl FurstElectrolyte {
             state.xlr_dt = 0.0;
         }
 
+        let t_d_helmholtz_dt = t_d_fsr2_dt(&state) + t_d_flr_dt(&state) + t_d_fborn_dt(&state);
         Ok(FurstSolution {
             helmholtz_rt,
             helmholtz_rt_dv,
             ln_phi: contributions.iter().map(|c| c.total()).collect(),
+            t_d_helmholtz_dt,
             state,
         })
     }

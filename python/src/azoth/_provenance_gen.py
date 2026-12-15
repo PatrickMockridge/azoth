@@ -1217,8 +1217,8 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.electrolyte_cpa_statoil_phase': {
         "calc_id": 'eos.electrolyte_cpa_statoil_phase',
         "name": 'Phase state of an electrolyte-CPA fluid',
-        "spec": {'path': 'specs/models/eos/electrolyte_cpa_statoil_phase.toml', 'sha256': 'b68e8bd20427d40116a4156278ea267708f51ec79e8f4ec1925f35b142ac6ad9'},
-        "code": [{'path': 'python/src/azoth/eos/reference/electrolyte_cpa_statoil_phase.py', 'sha256': '0de0c5a24ffda658753e7565b4b66f9136ba6c4f09ef22ff15891ac23af493ef'}, {'path': 'crates/azoth-eos/src/electrolyte_cpa_statoil_phase.rs', 'sha256': '39c3ba7e8c141e47bf0444e24463e2eede76e4cd576ccc066d5b1043c3c5418e'}],
+        "spec": {'path': 'specs/models/eos/electrolyte_cpa_statoil_phase.toml', 'sha256': 'd1fafd4de484c107c1720930dc2d4b8ffe8916959d8af34114e6496467c49e23'},
+        "code": [{'path': 'python/src/azoth/eos/reference/electrolyte_cpa_statoil_phase.py', 'sha256': '0de0c5a24ffda658753e7565b4b66f9136ba6c4f09ef22ff15891ac23af493ef'}, {'path': 'crates/azoth-eos/src/electrolyte_cpa_statoil_phase.rs', 'sha256': '964e3ae9ba16f23ea316e23fa8e2b9e50a517a878a0d6b50dbb03df734935074'}],
         "source": 'NeqSim master `SystemElectrolyteCPAstatoil`',
         "verification": 'partially_verified',
         "validation_cases": 0,
@@ -1426,8 +1426,8 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.furst_electrolyte_mod2004_phase': {
         "calc_id": 'eos.furst_electrolyte_mod2004_phase',
         "name": 'Phase state of a Furst electrolyte fluid, 2004 revision',
-        "spec": {'path': 'specs/models/eos/furst_electrolyte_mod2004_phase.toml', 'sha256': '9069eab3c933e7bfbf4e1ece259601e1ea3572caa45a4c777c6cdf33e931137c'},
-        "code": [{'path': 'python/src/azoth/eos/reference/furst_electrolyte_mod2004_phase.py', 'sha256': '314993cd30d1fbae09ad1fe0ece7e531d90d1449e987ff3678a762c164761d14'}, {'path': 'crates/azoth-eos/src/furst_electrolyte_mod2004_phase.rs', 'sha256': 'fcd927ef4d1a7a0f122e9d15bdea01f0871d0585f885289ff3356f23b1075c16'}],
+        "spec": {'path': 'specs/models/eos/furst_electrolyte_mod2004_phase.toml', 'sha256': 'fbfce7ebc36cea80f45d6aaadbe6150cd2497db053393d0f68bc66900db2c4a6'},
+        "code": [{'path': 'python/src/azoth/eos/reference/furst_electrolyte_mod2004_phase.py', 'sha256': '314993cd30d1fbae09ad1fe0ece7e531d90d1449e987ff3678a762c164761d14'}, {'path': 'crates/azoth-eos/src/furst_electrolyte_mod2004_phase.rs', 'sha256': 'b3cbc7620b592e064c7f1c4696a6acfc943cabe1d280291915e8df5be2f081dc'}],
         "source": 'NeqSim master `SystemFurstElectrolyteEosMod2004`',
         "verification": 'partially_verified',
         "validation_cases": 0,
@@ -1437,8 +1437,8 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.furst_electrolyte_phase': {
         "calc_id": 'eos.furst_electrolyte_phase',
         "name": 'Phase state of a Furst electrolyte fluid',
-        "spec": {'path': 'specs/models/eos/furst_electrolyte_phase.toml', 'sha256': '2459d73780baff2d4b72c8e7ea5c2e0f17905191f3242bdafc14b9657ba12d0c'},
-        "code": [{'path': 'python/src/azoth/eos/reference/furst_electrolyte_phase.py', 'sha256': '60fcf6e233ea287eb7523ad9f9ab0b060ec43da0ea652d2b2cd0510f5c43061b'}, {'path': 'crates/azoth-eos/src/furst_electrolyte_phase.rs', 'sha256': 'b48d9a49dd50b9faa5bc130871234bc181bd986c358ca961320eaa84933c8d5b'}],
+        "spec": {'path': 'specs/models/eos/furst_electrolyte_phase.toml', 'sha256': '491de6914d2782a6ef67f1da47bb0f9a1d267720a1da866f627d52f1f40b7b58'},
+        "code": [{'path': 'python/src/azoth/eos/reference/furst_electrolyte_phase.py', 'sha256': '60fcf6e233ea287eb7523ad9f9ab0b060ec43da0ea652d2b2cd0510f5c43061b'}, {'path': 'crates/azoth-eos/src/furst_electrolyte_phase.rs', 'sha256': 'b784a7bf96107accecff5e0113e8ec4973ba7129d87e7ade20bb364c07349f37'}],
         "source": 'NeqSim master `SystemFurstElectrolyteEos`',
         "verification": 'verified',
         "validation_cases": 1,

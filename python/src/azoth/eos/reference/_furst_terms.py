@@ -401,6 +401,8 @@ class FurstSolution(NamedTuple):
     helmholtz_rt_dv: float
     #: The three terms' contribution to ``dFdN_i``, one per component.
     ln_phi: list[float]
+    #: ``T dF/dT`` at constant volume and composition for the electrolyte part alone.
+    t_d_helmholtz_dt: float
 
 
 class CompositionContribution:

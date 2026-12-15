@@ -23,8 +23,9 @@
 //! derivative. The boundary is the one `eos.umr_cpa_phase` and `eos.soreide_whitson_phase`
 //! sit behind, so the cases record phase states at compositions NeqSim reports.
 //!
-//! **And no `h_res` or `s_res`.** The departure is not assembled, so a model reporting one
-//! would be reporting the cubic's.
+//! **The caloric departure includes the electrolyte terms.** `h_dep_rt` adds the negative
+//! `T d(F_FSR2 + F_FLR + F_FBorn)/dT` at constant volume, and `s_dep_r` follows from the
+//! Gibbs identity.
 
 use azoth_core::Result;
 use azoth_core::units::{Pressure, ThermodynamicTemperature};

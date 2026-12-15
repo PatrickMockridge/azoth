@@ -11,7 +11,7 @@ assumptions = [
     "**the CO2/K+ short-range pair is `-2.2981e-4`, not the gas-ion default `+1.27e-4`.** The phase's `getWij` matrix keeps that value with zero temperature coefficients; it decides the reactive brine's gas fraction.",
     "**and the rule is temperature-dependent.** `cpakijT_SRK` is added as `kij + kijT * T`, so `CO2`/`water` is `+0.04055` at 283.15 K against the constant column's `-0.27686`. The `PhaseSrkCPA` family is owed the same term.",
     "**there is no flash.** `eos.pt_flash`'s Jacobian is `d ln phi / d n`, which the mixing rule this system installs refuses. The cases record phase states at compositions NeqSim's own flash reports.",
-    "no `h_res` or `s_res`: the departure is not assembled, so one reported here would be the cubic's alone.",
+    "**the residual enthalpy and entropy include all three terms.** The association and Fürst contributions add their `-T dF/dT` pieces to `h_dep_rt`; `s_dep_r` is the Gibbs identity and `cp_dep_r` remains the cubic/association assembly.",
     "`x` is checked rather than renormalised.",
 ]
 references = [

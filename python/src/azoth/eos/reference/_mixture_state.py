@@ -97,6 +97,15 @@ from azoth.eos.reference._furst_terms import (
 from azoth.eos.reference._furst_terms import (
     ln_phi_contributions as _furst_ln_phi_contributions,
 )
+from azoth.eos.reference._furst_terms import (
+    t_d_fborn_dt as _furst_t_d_fborn_dt,
+)
+from azoth.eos.reference._furst_terms import (
+    t_d_flr_dt as _furst_t_d_flr_dt,
+)
+from azoth.eos.reference._furst_terms import (
+    t_d_fsr2_dt as _furst_t_d_fsr2_dt,
+)
 from azoth.eos.reference._hv_ge import hv_ln_gamma as _hv_ln_gamma
 from azoth.eos.reference.pr78_kappa import pr78_kappa
 from azoth.eos.reference.pr_alpha_ab import pr_alpha_ab
@@ -1060,6 +1069,9 @@ def _furst_solve(reduced: ReducedParameters, x: list[float], molar_volume: float
         helmholtz_rt=_furst_fsr2(state) + _furst_flr(state) + _furst_fborn(state),
         helmholtz_rt_dv=1.0e5 * (_furst_fsr2_dv(state) + _furst_flr_dv(state)),
         ln_phi=[c.total() for c in contributions],
+        t_d_helmholtz_dt=_furst_t_d_fsr2_dt(state)
+        + _furst_t_d_flr_dt(state)
+        + _furst_t_d_fborn_dt(state),
     )
 
 
@@ -1378,6 +1390,7 @@ def phase_state_at(
     # mixture's `h` and `cp` are not consistent and a model that reads `cp` must refuse
     # rather than report the cubic's.
     assoc_dep_rt = 0.0
+    furst_dep_rt = 0.0
     if reduced.association is not None:
         r_t = R * reduced.t_kelvin
         covolumes = [b_i * r_t / reduced.pressure for b_i in b]
@@ -1401,6 +1414,7 @@ def phase_state_at(
         solution = _furst_solve(reduced, x, z * R * reduced.t_kelvin / reduced.pressure)
         for index, addition in enumerate(solution.ln_phi):
             ln_phi[index] += addition
+        furst_dep_rt = -solution.t_d_helmholtz_dt
 
     # The mixture's departure functions. `psi_bar` is the composition-weighted average
     # of the components' `psi`, and the two lines below are then `pr_departure`'s
@@ -1439,7 +1453,7 @@ def phase_state_at(
         excess = t_d_alpha / c.delta_diff
     else:
         excess = coefficient * (psi_bar - 1.0)
-    h_dep_rt = (z - 1.0) + excess * i_term + assoc_dep_rt
+    h_dep_rt = (z - 1.0) + excess * i_term + assoc_dep_rt + furst_dep_rt
     s_dep_r = h_dep_rt - sum(xi * lp for xi, lp in zip(x, ln_phi, strict=True))
 
     # The heat-capacity departure. ``a_mix`` moves with temperature exactly as ``A``
