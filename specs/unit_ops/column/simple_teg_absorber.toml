@@ -1,0 +1,47 @@
+id = "unit_ops.simple_teg_absorber"
+name = "Simple TEG absorber"
+[source]
+standard = "NeqSim process/equipment/absorber/SimpleTEGAbsorber.java"
+[parameters.number_of_stages]
+required = true
+unit = "dimensionless"
+description = "the stage count `SimpleAbsorber.setNumberOfStages` stores; the class default is 5 and the CO2 capture template sets 20 or its `absorberStages` parameter"
+[[ports]]
+name = "gas_in"
+direction = "in"
+[ports.fields]
+n = { dimension = "molar_flow" }
+z = { dimension = "dimensionless", shape = "vector" }
+P = { dimension = "pressure" }
+T = { dimension = "thermodynamic_temperature" }
+h = { dimension = "molar_energy" }
+[[ports]]
+name = "solvent_in"
+direction = "in"
+[ports.fields]
+n = { dimension = "molar_flow" }
+z = { dimension = "dimensionless", shape = "vector" }
+P = { dimension = "pressure" }
+T = { dimension = "thermodynamic_temperature" }
+h = { dimension = "molar_energy" }
+[[ports]]
+name = "gas_out"
+direction = "out"
+[ports.fields]
+n = { dimension = "molar_flow" }
+z = { dimension = "dimensionless", shape = "vector" }
+P = { dimension = "pressure" }
+T = { dimension = "thermodynamic_temperature" }
+h = { dimension = "molar_energy" }
+[[ports]]
+name = "solvent_out"
+direction = "out"
+[ports.fields]
+n = { dimension = "molar_flow" }
+z = { dimension = "dimensionless", shape = "vector" }
+P = { dimension = "pressure" }
+T = { dimension = "thermodynamic_temperature" }
+h = { dimension = "molar_energy" }
+[unported]
+class = "SimpleTEGAbsorber"
+capture = "validation/neqsim/captures/co2_capture_template_create_probe.tsv"

@@ -10,6 +10,7 @@
 //! fluid and the state, so it runs with no argument but the document.
 
 pub(crate) mod amine_treating;
+pub mod capture_template;
 pub mod channel;
 pub mod check;
 pub mod column;
@@ -41,6 +42,10 @@ pub mod unported;
 pub mod unported_gen;
 pub mod valve;
 
+pub use capture_template::{
+    Co2CaptureBasis, Co2CapturePlan, PlanPreflight, UnimplementedUnit, co2_capture_template_plan,
+    preflight,
+};
 pub use channel::{Direction, FieldType, Multiplicity, Port, Shape};
 pub use check::{
     Diagnostic, Location, NodeRole, Severity, Target, split_node_id, validate, validate_palette,

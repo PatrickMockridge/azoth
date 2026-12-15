@@ -272,7 +272,7 @@ def _demo() -> str:
 def test_the_palette_comes_back_as_a_form_per_entry() -> None:
     """The declaration a unit-op window *is*, and the embedded bundle is the shipped palette."""
     entries = process.forms()
-    assert len(entries) == 32
+    assert len(entries) == 33
     assert sum(1 for entry in entries if entry["model"]) == 31
     assert sum(1 for entry in entries if entry["runnable"]) == 31
 
@@ -300,7 +300,7 @@ def test_the_agent_tools_are_the_command_model() -> None:
     add = process.tools()[0]["input_schema"]
     assert add["additionalProperties"] is False
     assert add["properties"]["command"]["const"] == "add_instance"
-    assert len(add["properties"]["unit"]["enum"]) == 32
+    assert len(add["properties"]["unit"]["enum"]) == 33
 
 
 def test_a_session_holds_a_document_and_marks_its_values_stale() -> None:
@@ -590,3 +590,106 @@ def test_the_column_capacity_reads_a_single_phase_at_the_feeds_root() -> None:
     flow = capacity.system_volumetric_flow(components, t, p, z, feed.n, from_feed=True)
     expected = flow / (math.pi / 4.0) * math.sqrt(feed_root)
     assert limits["fs_factor"] == pytest.approx(expected, rel=1e-12)
+
+
+def test_co2_capture_template_plan_returns_declared_toml_and_preflight() -> None:
+    """The typed template builder: canonical TOML, defaults from the capture, and preflight."""
+    import tomllib
+
+    q = azoth.ureg.Quantity
+    plan = process.co2_capture_template_plan(
+        ["nitrogen", "CO2", "water"],
+        [0.75, 0.15, 0.10],
+        feed_pressure=q(1.1, "bar"),
+        feed_temperature=q(313.15, "K"),
+        feed_flow_rate=q(100000.0, "kg/hr"),
+    )
+
+    assert plan.flowsheet_id == "flowsheets.co2_capture_template"
+    assert plan.flowsheet_name == "Amine-Based CO2 Capture"
+    assert plan.to_toml() == plan.toml
+
+    document = tomllib.loads(plan.toml)
+    assert [entry["name"] for entry in document["inputs"]] == ["feed_gas", "lean_amine"]
+    feed, lean = document["inputs"]
+    assert feed["n"] == pytest.approx(944.4007659090212, rel=1e-12)
+    assert feed["z"] == pytest.approx([0.75, 0.15, 0.10])
+    assert feed["P"] == pytest.approx(1.1e5)
+    assert feed["T"] == pytest.approx(313.15)
+    assert lean["components"] == ["MDEA", "water", "CO2"]
+    assert lean["z"] == pytest.approx(
+        [0.4495504495504496, 0.5494505494505496, 0.0009990009990009992]
+    )
+    assert lean["n"] == pytest.approx(1202.9122557921498, rel=1e-12)
+    assert lean["T"] == pytest.approx(313.15)
+    assert len(document["instances"]) == 8
+    assert document["instances"][0]["id"] == "co2_absorber"
+    assert document["instances"][0]["unit"] == "unit_ops.simple_teg_absorber"
+    assert document["instances"][0]["parameters"]["number_of_stages"] == 20
+    assert document["instances"][3]["parameters"]["outlet_temperature"] == pytest.approx(378.15)
+    assert document["instances"][4]["parameters"]["outlet_temperature"] == pytest.approx(393.15)
+    assert document["instances"][6]["parameters"]["outlet_pressure"] == pytest.approx(2.1e5)
+    assert document["instances"][6]["parameters"]["isentropic_efficiency"] == 1.0
+
+    assert plan.preflight.valid is True
+    assert plan.preflight.runnable is False
+    assert plan.preflight.diagnostics == ()
+    assert len(plan.preflight.unimplemented) == 1
+    unit = plan.preflight.unimplemented[0]
+    assert unit.instance == "co2_absorber"
+    assert unit.unit == "unit_ops.simple_teg_absorber"
+    assert unit.neqsim_class == "SimpleTEGAbsorber"
+    assert "SimpleTEGAbsorber" in unit.reason
+
+    palette = str(REPO_ROOT / "specs" / "unit_ops")
+    assert process.validate(plan.to_toml(), palette) == []
+
+
+def test_co2_capture_template_plan_custom_basis_and_refusals() -> None:
+    import tomllib
+
+    q = azoth.ureg.Quantity
+    plan = process.co2_capture_template_plan(
+        ["nitrogen", "CO2", "water"],
+        [0.75, 0.15, 0.10],
+        feed_pressure=q(2.0, "bar"),
+        feed_temperature=q(300.0, "K"),
+        feed_flow_rate=q(50000.0, "kg/hr"),
+        amine_type="MEA",
+        amine_concentration=0.30,
+        reboiler_temperature=q(130.0, "degC"),
+        lean_amine_temperature=q(50.0, "degC"),
+        co2_removal_target=0.80,
+        absorber_stages=12,
+    )
+    document = tomllib.loads(plan.toml)
+    lean = document["inputs"][1]
+    assert lean["components"] == ["MEA", "water", "CO2"]
+    assert lean["z"] == pytest.approx(
+        [0.2997002997002997, 0.6993006993006994, 0.0009990009990009992]
+    )
+    assert lean["n"] == pytest.approx(1213.9793709638022, rel=1e-12)
+    assert lean["P"] == pytest.approx(2.0e5)
+    assert lean["T"] == pytest.approx(323.15)
+    assert document["instances"][0]["parameters"]["number_of_stages"] == 12
+    assert document["instances"][4]["parameters"]["outlet_temperature"] == pytest.approx(403.15)
+    assert document["instances"][6]["parameters"]["outlet_pressure"] == pytest.approx(3.0e5)
+
+    from azoth.core.errors import AzothError
+
+    refused: list[dict[str, Any]] = [
+        {"feed_z": [0.75, 0.15]},
+        {"feed_z": [0.75, -0.15, 0.40]},
+        {"amine_concentration": 0.0},
+        {"amine_concentration": 1.1},
+        {"absorber_stages": 0},
+        {"co2_removal_target": float("nan")},
+    ]
+    for overrides in refused:
+        arguments: dict[str, Any] = {
+            "feed_components": ["nitrogen", "CO2", "water"],
+            "feed_z": [0.75, 0.15, 0.10],
+        }
+        arguments.update(overrides)
+        with pytest.raises(AzothError):
+            process.co2_capture_template_plan(**arguments)

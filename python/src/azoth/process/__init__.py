@@ -159,12 +159,16 @@ from azoth.core.result import (
 )
 from azoth.core.units import Q
 from azoth.process.flowsheet import (
+    Co2CapturePlan,
     FlowsheetResult,
     FlowsheetStream,
+    PlanPreflight,
     Residuals,
     Session,
     TearResult,
+    UnimplementedUnit,
     catalogue,
+    co2_capture_template_plan,
     forms,
     run_flowsheet,
     tools,
@@ -172,12 +176,15 @@ from azoth.process.flowsheet import (
 from azoth.process.kernels import Stream
 
 __all__ = [
+    "Co2CapturePlan",
     "FlowsheetResult",
     "FlowsheetStream",
+    "PlanPreflight",
     "Residuals",
     "Session",
     "Stream",
     "TearResult",
+    "UnimplementedUnit",
     "absorption_column",
     "acoustic_induced_vibration_screening",
     "active_fire_protection_screening",
@@ -195,6 +202,7 @@ __all__ = [
     "bubble_transfer_zone_release",
     "catalogue",
     "check_valve_leak_relief",
+    "co2_capture_template_plan",
     "component_selective_release",
     "component_splitter",
     "compressor",

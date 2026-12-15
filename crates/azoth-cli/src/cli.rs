@@ -33,6 +33,9 @@ pub enum Command {
     /// Run a flowsheet to its steady state.
     Run(RunArgs),
 
+    /// Build the CO2 capture template flowsheet plan.
+    Template(TemplateArgs),
+
     /// Print the unit-operation palette as a form per entry.
     Forms(FormsArgs),
 
@@ -477,6 +480,62 @@ pub struct RunArgs {
     pub palette: std::path::PathBuf,
 
     /// Print the result as JSON rather than as a report.
+    #[arg(long)]
+    pub json: bool,
+}
+
+#[derive(Debug, clap::Args)]
+pub struct TemplateArgs {
+    /// Flue-gas component names, comma-separated.
+    #[arg(long, value_delimiter = ',', required = true)]
+    pub feed_components: Vec<String>,
+
+    /// Flue-gas mole fractions, comma-separated.
+    #[arg(
+        long,
+        value_delimiter = ',',
+        required = true,
+        allow_hyphen_values = true
+    )]
+    pub feed_z: Vec<f64>,
+
+    /// Feed pressure in Pa; absent or non-positive takes the class default 1.5 bara.
+    #[arg(long, allow_hyphen_values = true)]
+    pub feed_pressure: Option<f64>,
+
+    /// Feed temperature in K; absent or non-positive takes the class default 313.15 K.
+    #[arg(long, allow_hyphen_values = true)]
+    pub feed_temperature: Option<f64>,
+
+    /// Feed mass flow in kg/s; absent or non-positive takes the class default 100000 kg/hr.
+    #[arg(long, allow_hyphen_values = true)]
+    pub feed_flow_rate: Option<f64>,
+
+    /// Amine display name: MEA, DEA, MDEA, MDEA+PZ or the class's MDEA fallback.
+    #[arg(long)]
+    pub amine_type: Option<String>,
+
+    /// Amine mass fraction.
+    #[arg(long, allow_hyphen_values = true)]
+    pub amine_concentration: Option<f64>,
+
+    /// Reboiler temperature in K; absent takes the amine row's Celsius default plus 273.15.
+    #[arg(long, allow_hyphen_values = true)]
+    pub reboiler_temperature: Option<f64>,
+
+    /// Lean amine temperature in K; absent takes the class default 313.15 K.
+    #[arg(long, allow_hyphen_values = true)]
+    pub lean_amine_temperature: Option<f64>,
+
+    /// CO2 removal target; absent takes 0.90.
+    #[arg(long, allow_hyphen_values = true)]
+    pub co2_removal_target: Option<f64>,
+
+    /// Absorber stages; absent takes 20.
+    #[arg(long, allow_hyphen_values = true)]
+    pub absorber_stages: Option<u32>,
+
+    /// Print the plan and preflight as JSON rather than the canonical flowsheet TOML.
     #[arg(long)]
     pub json: bool,
 }

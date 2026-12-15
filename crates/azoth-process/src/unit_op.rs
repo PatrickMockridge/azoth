@@ -84,10 +84,11 @@ pub struct UnitOpSpec {
     /// The NeqSim capability this entry does not carry, where no model spec can say it.
     ///
     /// **A palette entry declares one only when `specs/models/process/<leaf>.toml` does
-    /// not exist**, and `spec_lint.py` refuses the pair. The entry with no model is
-    /// `unit_ops.simple_absorber`: its NeqSim class is a fixed-point loop over MDEA/CO₂
-    /// loading rather than the stage-wise absorber its name and its ports describe, so
-    /// there is no `process.` id for the row to live in.
+    /// not exist**, and `spec_lint.py` refuses the pair. The entries with no model are
+    /// `unit_ops.simple_absorber` (a fixed-point loop over MDEA/CO₂ loading rather than the
+    /// stage-wise absorber its name describes) and `unit_ops.simple_teg_absorber` (the
+    /// three-phase contactor whose kernel is a separate port), so neither has a `process.`
+    /// id for the row to live in.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub unported: Option<UnportedEntry>,
     /// The palette directory this entry was read from, e.g. `two_port`.

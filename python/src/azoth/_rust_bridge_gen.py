@@ -10307,8 +10307,8 @@ def co2_capture_template(amine_type: str | None=None, feed_components: list[str]
     """``process.co2_capture_template``, computed in Rust."""
     spec = _models_gen.model("process.co2_capture_template")
     result = _core.co2_capture_template(
-        amine_type,
         None if feed_components is None else list(feed_components),
+        amine_type,
         None if feed_z is None else list(feed_z),
         None if gas_flow_rate is None else input_to_si(spec, "gas_flow_rate", gas_flow_rate),
         None if amine_mass_fraction is None else amine_mass_fraction,

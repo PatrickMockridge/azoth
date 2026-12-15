@@ -4316,3 +4316,24 @@ cd validation/neqsim
 ../../tools/gated.sh /tmp/jdk21/bin/java -cp .:neqsim-588eeac.jar AmineFlashConsistencyProbe \
   > captures/amine_flash_consistency_probe.tsv
 ```
+
+**`CO2CaptureTemplateCreateProbe` records `CO2CaptureTemplate.create`'s topology and defaults.**
+Three scenarios cover an explicit basis (1.1 bara, 313.15 K, 100000 kg/hr), the class
+fallbacks (1.5 bara, 313.15 K, 100000 kg/hr), and a custom basis (MEA 30 wt %, 2 bara,
+300 K, 50000 kg/hr, 130 C reboiler, 50 C lean amine, 0.80 removal, 12 absorber stages):
+the ten units `create` adds, every stream getter on each unit with stream name, molar and
+mass flow, T, P and component moles/z, the absorber stage count, the valve outlet pressure,
+the declared heater/cooler outlet temperatures (`getSpecifiedOutletTemperature` and the
+`temperatureOut` field), and the pump's declared outlet pressure and isentropic efficiency.
+`getOutletPressure`/`getOutletTemperature` on the two-port units report the un-run outlet
+stream's cloned state (3 bara, the feed's temperature) rather than the setpoint, so the
+declared fields are recorded beside them. The two input `Stream` units are the two boundary
+inputs of the flowsheet plan; the absorber's outlets feed the valve and the treated-gas
+boundary, and the cooler's outlet is open because `create` declares no lean-amine recycle.
+
+```bash
+cd validation/neqsim
+../../tools/gated.sh /tmp/jdk21/bin/javac -proc:none -cp neqsim-588eeac.jar CO2CaptureTemplateCreateProbe.java
+../../tools/gated.sh /tmp/jdk21/bin/java -cp .:neqsim-588eeac.jar CO2CaptureTemplateCreateProbe \
+  > captures/co2_capture_template_create_probe.tsv
+```

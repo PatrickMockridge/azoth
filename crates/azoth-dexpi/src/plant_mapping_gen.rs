@@ -218,6 +218,13 @@ pub static PLANT_UNITS: &[PlantMapping] = &[
         note: "This unit is UNRUNNABLE in this port, so it cannot be exported as a plant item.",
     },
     PlantMapping {
+        azoth_id: "unit_ops.simple_teg_absorber",
+        write: Disposition::Refused,
+        plant_types: &[],
+        reader_types: &[],
+        note: "This unit is UNRUNNABLE in this port, so it cannot be exported as a plant item.",
+    },
+    PlantMapping {
         azoth_id: "unit_ops.splitter",
         write: Disposition::Faithful,
         plant_types: &["Plant/Piping.PipeTee"],
@@ -470,8 +477,8 @@ pub const PLANT_FAITHFUL_COUNT: usize = 7;
 /// Lossy writes: 5.
 pub const PLANT_LOSSY_COUNT: usize = 5;
 
-/// Refused writes: 20.
-pub const PLANT_REFUSED_COUNT: usize = 20;
+/// Refused writes: 21.
+pub const PLANT_REFUSED_COUNT: usize = 21;
 
 /// Rows with at least one readable class name: 23.
 pub const PLANT_READABLE_COUNT: usize = 23;

@@ -746,8 +746,8 @@ complete rather than silent about them:
 unit-operation tier, which the specification puts at tranche P11, and the flowsheet executor
 at P12. It is founded on the process calculus — `crates/azoth-process` carries the channel
 types, the stream record, the palette loader, the checker and the executor, and `specs/unit_ops/`
-declares 32 unit operations of which **31 carry kernels**. The one that does not says why, and
-the executor refuses it by name. **`unit_ops.simple_absorber` is refused on measured
+declares 33 unit operations of which **31 carry kernels**. The two that do not say why, and
+the executor refuses them by name. **`unit_ops.simple_absorber` is refused on measured
 evidence**: `SimpleAbsorber` is not the stage-wise absorber its ports describe but a fixed-point
 loop over MDEA/CO₂ loading whose `setNumberOfStages` writes a field its `run` never reads, and a
 faithful port needs the MDEA/CO₂ chemical-reaction TP flash P8 declined: `run` adds MDEA and
@@ -755,6 +755,9 @@ water, calls `chemicalReactionInit()` and `setMixingRule(4)`, then flashes the c
 The ionic branch of `reactions.reactive_tp_flash` is what would close it; the screening
 correlations are already `eos.amine_system`'s, and the electrolyte-CPA flash sits in
 `tier4.cpa.port`. That names what would close it, which is the point: it is not "out of scope".
+**`unit_ops.simple_teg_absorber` is declared with its four ports and stage parameter, and its
+`SimpleTEGAbsorber` kernel is a separate unit-op port**: the CO2 capture template plan's preflight
+reports the contactor as unimplemented and the plan as not runnable.
 
 **The distillation column is no longer parked, and the family it founded is ported.**
 `unit_ops.distillation_column` is the one entry that is a solver rather than a composition of

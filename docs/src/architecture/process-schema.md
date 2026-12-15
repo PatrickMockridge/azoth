@@ -270,18 +270,22 @@ the checker's `UnknownInstance` explains, and which is reported rather than repa
 ## The kernels
 
 A kernel is a unit operation's arithmetic, a pure function of its inlets. **Thirty-one of the
-32 palette entries carry a registered `process.*` id** — a spec, a kernel, a Python reference, a
+33 palette entries carry a registered `process.*` id** — a spec, a kernel, a Python reference, a
 case set and a NeqSim capture — composing the calculations in `azoth-eos` rather than adding new
-physics. One does not: `unit_ops.simple_absorber` is refused on measured evidence, because a
-faithful port needs the amine electrolyte chemistry P8 declined.
+physics. Two do not: `unit_ops.simple_absorber` is refused on measured evidence, because a
+faithful port needs the amine electrolyte chemistry P8 declined; and `unit_ops.simple_teg_absorber`
+declares the three-phase TEG contactor's ports and `number_of_stages` parameter while the
+`SimpleTEGAbsorber` kernel is a separate unit-op port, so the CO2 capture template plan's
+preflight reports it as unimplemented and the plan as not runnable.
 
 **The flowsheet executor is built**, and it is `crates/azoth-process`'s `executor` module: the
 `unit_ops.*` → kernel dispatch table, the execution order, the tear with `Recycle`'s own four
 tolerances, a session whose every value has a stable path, a JSON codec and structured
 diagnostics. It runs `specs/flowsheets/demo.toml` and converges its recycle, held to a NeqSim
 `ProcessSystem` capture, and the document runs from three places — the library, `azoth run
---flowsheet` and `azoth.process.run_flowsheet` — with no argument but the file. The one entry it refuses by name is
+--flowsheet` and `azoth.process.run_flowsheet` — with no argument but the file. The two entries it refuses by name are
 `unit_ops.simple_absorber`, whose fixed-point loop over MDEA/CO₂ loading needs the amine
-electrolyte chemistry P8 declined. What is still owed is named in `ROADMAP.md`.
+electrolyte chemistry P8 declined, and `unit_ops.simple_teg_absorber`, whose three-phase
+contactor kernel is a separate unit-op port. What is still owed is named in `ROADMAP.md`.
 
 *Enforcement: construction — the Rust type is the schema: `crates/azoth-process/src/channel.rs` declares the port record and `crates/azoth-process/src/flowsheet.rs` the document, so a flowsheet that disagrees with the declaration cannot be read, and `crates/azoth-process/src/check.rs`'s `validate` rules on what was read.*

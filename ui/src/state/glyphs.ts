@@ -2,7 +2,7 @@
  * What each unit operation is drawn as, and which side of it a port leaves from.
  *
  * **Two tables, and both are keyed on the leaf of `unit_ops.<leaf>`.** The leaf is unique across
- * all thirty-two entries, which the *id* is not useful for: every id is `unit_ops.<thing>`, so
+ * all thirty-three entries, which the *id* is not useful for: every id is `unit_ops.<thing>`, so
  * splitting it takes the thing for a family. The family is on the wire now (`Form.family`, from the
  * palette directory) and this is deliberately not that - a pump and a compressor are both
  * `two_port` and are drawn as different machines.
@@ -72,6 +72,7 @@ export const GLYPHS: Readonly<Record<string, GlyphKind>> = {
   separator: "separator",
   shortcut_distillation_column: "column",
   simple_absorber: "column",
+  simple_teg_absorber: "column",
   splitter: "splitter",
   stirred_tank_reactor: "stirred",
   stripping_column: "column",
@@ -124,6 +125,7 @@ export const PORT_SIDES: Readonly<Record<string, Readonly<Record<string, Side>>>
   absorption_column: { gas_out: "top", liquid_out: "bottom" },
   stripping_column: { overhead_gas: "top", lean_liquid: "bottom" },
   simple_absorber: { gas: "top", liquid: "bottom" },
+  simple_teg_absorber: { gas_out: "top", solvent_out: "bottom" },
   gas_scrubber: { gas: "top", liquid: "bottom" },
   three_phase_separator: { vapour: "top", heavy_liquid: "bottom" },
   separator: { vapour: "top", liquid: "bottom" },

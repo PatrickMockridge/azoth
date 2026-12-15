@@ -38497,6 +38497,7 @@
               "unit_ops.rate_based_packed_column",
               "unit_ops.shortcut_distillation_column",
               "unit_ops.simple_absorber",
+              "unit_ops.simple_teg_absorber",
               "unit_ops.stripping_column",
               "unit_ops.heat_exchanger",
               "unit_ops.map_turbo_expander_compressor",
@@ -43050,6 +43051,159 @@
       "refusal": "refused on measured evidence: `SimpleAbsorber` is a fixed-point loop over MDEA/CO2 loading and a faithful port needs the amine electrolyte chemistry P8 declined",
       "runnable": false,
       "source": "NeqSim process/equipment/absorber/SimpleAbsorber.java",
+      "unmodelled_ranges": []
+    },
+    {
+      "family": "column",
+      "id": "unit_ops.simple_teg_absorber",
+      "model": null,
+      "name": "Simple TEG absorber",
+      "outputs": [],
+      "parameters": [
+        {
+          "description": "the stage count `SimpleAbsorber.setNumberOfStages` stores; the class default is 5 and the CO2 capture template sets 20 or its `absorberStages` parameter",
+          "dimension": "dimensionless",
+          "kind": "unknown",
+          "name": "number_of_stages",
+          "range": [],
+          "required": true,
+          "unit": "dimensionless",
+          "values": []
+        }
+      ],
+      "ports": [
+        {
+          "direction": "in",
+          "fields": [
+            {
+              "dimension": "pressure",
+              "name": "P",
+              "shape": "scalar"
+            },
+            {
+              "dimension": "thermodynamic_temperature",
+              "name": "T",
+              "shape": "scalar"
+            },
+            {
+              "dimension": "molar_energy",
+              "name": "h",
+              "shape": "scalar"
+            },
+            {
+              "dimension": "molar_flow",
+              "name": "n",
+              "shape": "scalar"
+            },
+            {
+              "dimension": "dimensionless",
+              "name": "z",
+              "shape": "vector"
+            }
+          ],
+          "multiplicity": "one",
+          "name": "gas_in"
+        },
+        {
+          "direction": "in",
+          "fields": [
+            {
+              "dimension": "pressure",
+              "name": "P",
+              "shape": "scalar"
+            },
+            {
+              "dimension": "thermodynamic_temperature",
+              "name": "T",
+              "shape": "scalar"
+            },
+            {
+              "dimension": "molar_energy",
+              "name": "h",
+              "shape": "scalar"
+            },
+            {
+              "dimension": "molar_flow",
+              "name": "n",
+              "shape": "scalar"
+            },
+            {
+              "dimension": "dimensionless",
+              "name": "z",
+              "shape": "vector"
+            }
+          ],
+          "multiplicity": "one",
+          "name": "solvent_in"
+        },
+        {
+          "direction": "out",
+          "fields": [
+            {
+              "dimension": "pressure",
+              "name": "P",
+              "shape": "scalar"
+            },
+            {
+              "dimension": "thermodynamic_temperature",
+              "name": "T",
+              "shape": "scalar"
+            },
+            {
+              "dimension": "molar_energy",
+              "name": "h",
+              "shape": "scalar"
+            },
+            {
+              "dimension": "molar_flow",
+              "name": "n",
+              "shape": "scalar"
+            },
+            {
+              "dimension": "dimensionless",
+              "name": "z",
+              "shape": "vector"
+            }
+          ],
+          "multiplicity": "one",
+          "name": "gas_out"
+        },
+        {
+          "direction": "out",
+          "fields": [
+            {
+              "dimension": "pressure",
+              "name": "P",
+              "shape": "scalar"
+            },
+            {
+              "dimension": "thermodynamic_temperature",
+              "name": "T",
+              "shape": "scalar"
+            },
+            {
+              "dimension": "molar_energy",
+              "name": "h",
+              "shape": "scalar"
+            },
+            {
+              "dimension": "molar_flow",
+              "name": "n",
+              "shape": "scalar"
+            },
+            {
+              "dimension": "dimensionless",
+              "name": "z",
+              "shape": "vector"
+            }
+          ],
+          "multiplicity": "one",
+          "name": "solvent_out"
+        }
+      ],
+      "refusal": "not implemented: `SimpleTEGAbsorber` is a three-phase TP/PH contactor with its own water K-value and hydrocarbon-liquid routing, a separate unit-op port; the CO2 capture template plan declares it and is not runnable",
+      "runnable": false,
+      "source": "NeqSim process/equipment/absorber/SimpleTEGAbsorber.java",
       "unmodelled_ranges": []
     },
     {

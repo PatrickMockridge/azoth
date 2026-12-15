@@ -17,10 +17,11 @@
 
 use azoth_cli::cli::{
     CheckArgs, Cli, Command, CrosscheckArgs, DexpiArgs, DexpiCommand, EditArgs, FormsArgs, McpArgs,
-    PipeArgs, PnidArgs, PnidCommand, RunArgs, SafetyArgs, ServeArgs, SheetsArgs,
+    PipeArgs, PnidArgs, PnidCommand, RunArgs, SafetyArgs, ServeArgs, SheetsArgs, TemplateArgs,
 };
 use azoth_cli::{
     check, crosscheck, dexpi, edit, forms, mcp, pipe, pnid, report, run, safety, serve, sheets,
+    template,
 };
 use clap::Parser;
 
@@ -34,6 +35,7 @@ fn main() -> std::process::ExitCode {
         },
         Command::Check(args) => run_check(args),
         Command::Run(args) => run_flowsheet(args),
+        Command::Template(args) => run_template(args),
         Command::Forms(args) => run_forms(args),
         Command::Edit(args) => run_edit(args),
         Command::Mcp(args) => run_mcp(args),
@@ -43,6 +45,22 @@ fn main() -> std::process::ExitCode {
         Command::Crosscheck(args) => run_crosscheck(args),
         Command::Dexpi(args) => run_dexpi(args),
         Command::Pnid(args) => run_pnid(args),
+    }
+}
+
+fn run_template(args: TemplateArgs) -> std::process::ExitCode {
+    match template::build(&args) {
+        Ok(outcome) => {
+            print!("{}", outcome.text);
+            if let Some(warning) = outcome.warning {
+                eprintln!("azoth: {warning}");
+            }
+            std::process::ExitCode::SUCCESS
+        }
+        Err(message) => {
+            eprintln!("azoth: {message}");
+            std::process::ExitCode::from(2)
+        }
     }
 }
 

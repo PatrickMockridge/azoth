@@ -368,21 +368,19 @@ fn every_palette_entry_has_a_form_and_every_form_a_palette_entry() {
 
 /// **The count of entries a form can render, three ways.**
 ///
-/// Thirty-two palette entries, thirty-one with a model, thirty-one with a kernel - **and one
-/// that is not runnable**, which declares no parameter at all. The count of refusals is the
-/// measurement this test exists for: it fell from three to two when the rate-based column's id
-/// landed, and from two to one when `unit_ops.packed_column`'s declaration was made to describe
-/// the machine its notes said it did.
+/// Thirty-three palette entries, thirty-one with a model, thirty-one with a kernel - **and two
+/// that are not runnable**. `unit_ops.simple_absorber` declares no parameter at all;
+/// `unit_ops.simple_teg_absorber` declares its stage count and four ports.
 #[test]
-fn the_one_entry_that_does_not_run_declares_no_parameter() {
+fn the_two_entries_that_do_not_run_declare_their_refusals() {
     let palette = palette();
     let forms = forms(&palette);
-    assert_eq!(forms.len(), 32);
+    assert_eq!(forms.len(), 33);
     assert_eq!(forms.iter().filter(|f| f.model.is_some()).count(), 31);
     assert_eq!(forms.iter().filter(|f| f.runnable).count(), 31);
 
     let refused: Vec<&FormSpec> = forms.iter().filter(|f| !f.runnable).collect();
-    assert_eq!(refused.len(), 1);
+    assert_eq!(refused.len(), 2);
     for form in &refused {
         assert!(
             form.refusal.is_some(),
@@ -403,6 +401,11 @@ fn the_one_entry_that_does_not_run_declares_no_parameter() {
     assert!(absorber.model.is_none());
     assert!(absorber.parameters.is_empty());
     assert_eq!(absorber.ports.len(), 4);
+    let teg = by_id("unit_ops.simple_teg_absorber");
+    assert!(teg.model.is_none());
+    assert!(!teg.runnable);
+    assert_eq!(teg.parameters.len(), 1);
+    assert_eq!(teg.ports.len(), 4);
 }
 
 #[test]
@@ -416,10 +419,13 @@ fn every_parameter_of_a_modelled_entry_has_a_kind_and_the_other_two_do_not() {
         }
     }
     // Measured: the kinds are the five `executor::dispatch` has a reader for, so the kind rule
-    // covers every parameter of every entry that has a model - and **after the rate-based
-    // column's id landed, no parameter of any entry says `unknown`**: the one entry without a
-    // model declares no parameter at all, only its four ports.
-    assert_eq!(unknown, Vec::<String>::new());
+    // covers every parameter of every entry that has a model. The one unmodelled entry that
+    // declares a parameter, `unit_ops.simple_teg_absorber`, has no model input to take a kind
+    // from and says `unknown` until its kernel and model land.
+    assert_eq!(
+        unknown,
+        vec!["unit_ops.simple_teg_absorber.number_of_stages".to_string()]
+    );
 
     // Every other kind is one the shim reads, which is what makes the rule total.
     let readable = ["quantity", "vector", "boolean", "enum", "string"];
@@ -1698,7 +1704,7 @@ fn the_embedded_palette_is_the_directory() {
         bundled, files,
         "the bundle and the directory list the same files"
     );
-    assert_eq!(bundled.len(), 32);
+    assert_eq!(bundled.len(), 33);
 }
 
 /// And the two sources parse to one palette, which is what makes the loader shared rather than
@@ -1710,5 +1716,5 @@ fn the_two_palette_loaders_agree() {
     let from_disk = load_palette(&root().join("specs/unit_ops")).expect("the palette loads");
     let from_text = azoth_process::load_palette_text(PALETTE).expect("the bundle parses");
     assert_eq!(from_disk, from_text);
-    assert_eq!(from_text.len(), 32);
+    assert_eq!(from_text.len(), 33);
 }

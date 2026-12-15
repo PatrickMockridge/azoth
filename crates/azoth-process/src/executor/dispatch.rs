@@ -302,11 +302,19 @@ pub use crate::executor::dispatch_gen::DISPATCH;
 
 /// **The entries this executor does not run, and what would close each.** A palette entry with no
 /// kernel is refused by name here rather than missing, so a flowsheet naming one is told why.
-pub const UNRUNNABLE: &[(&str, &str)] = &[(
-    "unit_ops.simple_absorber",
-    "refused on measured evidence: `SimpleAbsorber` is a fixed-point loop over MDEA/CO2 \
+pub const UNRUNNABLE: &[(&str, &str)] = &[
+    (
+        "unit_ops.simple_absorber",
+        "refused on measured evidence: `SimpleAbsorber` is a fixed-point loop over MDEA/CO2 \
          loading and a faithful port needs the amine electrolyte chemistry P8 declined",
-)];
+    ),
+    (
+        "unit_ops.simple_teg_absorber",
+        "not implemented: `SimpleTEGAbsorber` is a three-phase TP/PH contactor with its own \
+         water K-value and hydrocarbon-liquid routing, a separate unit-op port; the CO2 capture \
+         template plan declares it and is not runnable",
+    ),
+];
 
 /// The kernel a palette id names, or the reason it has none.
 ///

@@ -6217,7 +6217,7 @@ pub static ALL_PROVENANCE: &[ProvenanceStatic] = &[
         python_path: "python/src/azoth/process/reference/co2_capture_template.py",
         python_sha256: "55e8d0871481c7e4977c3c9877531ea4913ca84e57e1f8eca36bc4f852ea8c31",
         rust_path: "crates/azoth-process/src/models/co2_capture_template.rs",
-        rust_sha256: "9a7107be0a3d8552b2f8c433acefc874bfc220d490d94578d5cde0390dff90cb",
+        rust_sha256: "b28675998bb659225ee4967ae702b3c1222b0bb10c95b1d8073a7d390ce3d6b4",
         source: "NeqSim process/design/template/CO2CaptureTemplate.java",
         verification: VerificationStatus::PartiallyVerified,
         validation_cases: 0,

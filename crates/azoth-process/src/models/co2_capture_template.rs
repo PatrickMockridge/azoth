@@ -36,18 +36,18 @@ const CUBIC_METERS_PER_MMSCF: f64 = 28316.846592;
 /// Class GJ/tonne CO2 to SI J/kg.
 const J_PER_GJ_PER_TONNE: f64 = 1_000_000.0;
 /// Seconds per hour for the class's kg/hr flow unit.
-const SECONDS_PER_HOUR: f64 = 3600.0;
+pub(crate) const SECONDS_PER_HOUR: f64 = 3600.0;
 /// Celsius to kelvin offset.
-const KELVIN_OFFSET: f64 = 273.15;
+pub(crate) const KELVIN_OFFSET: f64 = 273.15;
 
 /// One row of the class's `AmineType` table.
-struct AmineRow {
-    name: &'static str,
-    typical_concentration: f64,
-    reboiler_temperature_c: f64,
-    max_rich_loading: f64,
+pub(crate) struct AmineRow {
+    pub(crate) name: &'static str,
+    pub(crate) typical_concentration: f64,
+    pub(crate) reboiler_temperature_c: f64,
+    pub(crate) max_rich_loading: f64,
     base_duty_gj_per_tonne: f64,
-    amine_molecular_weight: f64,
+    pub(crate) amine_molecular_weight: f64,
     amine_loss_kg_per_mmscf: f64,
 }
 
@@ -89,7 +89,7 @@ const MDEA_PZ: AmineRow = AmineRow {
 };
 
 /// `CO2CaptureTemplate.parseAmineType`: trim, uppercase, exact display name, else MDEA.
-fn parse_amine_type(amine_type: Option<&str>) -> &'static AmineRow {
+pub(crate) fn parse_amine_type(amine_type: Option<&str>) -> &'static AmineRow {
     let upper = amine_type.unwrap_or("MDEA").trim().to_ascii_uppercase();
     match upper.as_str() {
         "MEA" => &MEA,
@@ -103,6 +103,32 @@ fn parse_amine_type(amine_type: Option<&str>) -> &'static AmineRow {
 fn is_co2_name(name: &str) -> bool {
     let lower = name.to_ascii_lowercase();
     lower == "co2" || lower.contains("carbon dioxide")
+}
+
+/// The first CO2-like feed component's fraction and whether one matched.
+pub(crate) fn co2_fraction(components: &[String], z: &[f64]) -> (f64, bool) {
+    match components.iter().position(|name| is_co2_name(name)) {
+        Some(index) => (z[index], true),
+        None => (DEFAULT_CO2_FRACTION, false),
+    }
+}
+
+/// `estimateAmineCirculationRate`, in the class's kg/hr.
+pub(crate) fn estimate_circulation_kg_per_hr(
+    row: &AmineRow,
+    co2_fraction: f64,
+    gas_flow_kg_per_hr: f64,
+    amine_concentration: f64,
+    removal_target: f64,
+) -> f64 {
+    let rich_loading = RICH_LOADING_FRACTION * row.max_rich_loading;
+    let delta_loading = rich_loading - DEFAULT_LEAN_LOADING;
+    let mol_amine_per_mol_co2 = 1.0 / delta_loading;
+    let co2_removed = gas_flow_kg_per_hr * co2_fraction * removal_target;
+    let mol_co2 = co2_removed / CO2_MOLECULAR_WEIGHT;
+    let mol_amine = mol_co2 * mol_amine_per_mol_co2;
+    let pure_amine_rate = mol_amine * row.amine_molecular_weight;
+    pure_amine_rate / amine_concentration
 }
 
 /// Result of `process.co2_capture_template`.
@@ -214,10 +240,8 @@ pub fn co2_capture_template(
                 "the composition sums to no positive finite amount",
             ));
         }
-        match feed_components.iter().position(|name| is_co2_name(name)) {
-            Some(index) => (Some(z[index]), true),
-            None => (Some(DEFAULT_CO2_FRACTION), false),
-        }
+        let (fraction, applicable) = co2_fraction(feed_components, z);
+        (Some(fraction), applicable)
     } else {
         (None, false)
     };
@@ -253,14 +277,13 @@ pub fn co2_capture_template(
             ));
         }
         let gas_flow_kg_per_hr = gas_flow.value * SECONDS_PER_HOUR;
-        let rich_loading = RICH_LOADING_FRACTION * row.max_rich_loading;
-        let delta_loading = rich_loading - DEFAULT_LEAN_LOADING;
-        let mol_amine_per_mol_co2 = 1.0 / delta_loading;
-        let co2_removed = gas_flow_kg_per_hr * fraction * target;
-        let mol_co2 = co2_removed / CO2_MOLECULAR_WEIGHT;
-        let mol_amine = mol_co2 * mol_amine_per_mol_co2;
-        let pure_amine_rate = mol_amine * row.amine_molecular_weight;
-        let circulation_kg_per_hr = pure_amine_rate / concentration;
+        let circulation_kg_per_hr = estimate_circulation_kg_per_hr(
+            row,
+            fraction,
+            gas_flow_kg_per_hr,
+            concentration,
+            target,
+        );
         Some(kilograms_per_second(
             circulation_kg_per_hr / SECONDS_PER_HOUR,
         ))

@@ -24,17 +24,21 @@ from types import MappingProxyType
 from typing import Any
 
 from azoth import _core
-from azoth.core.units import Q, from_si
+from azoth.core.units import Q, from_si, to_count, to_si
 from azoth.process.kernels import Stream
 
 __all__ = [
     "EMBEDDED_PALETTE",
+    "Co2CapturePlan",
     "FlowsheetResult",
     "FlowsheetStream",
+    "PlanPreflight",
     "Residuals",
     "Session",
     "TearResult",
+    "UnimplementedUnit",
     "catalogue",
+    "co2_capture_template_plan",
     "forms",
     "run_flowsheet",
     "tools",
@@ -242,9 +246,104 @@ def run_flowsheet(
 
 
 #: What a document is opened against when a caller names no palette. ``None`` is the bundle
-#: the extension carries, which is what makes a notebook need no path: the same 29 specs are
+#: the extension carries, which is what makes a notebook need no path: the same 33 specs are
 #: compiled in, and a test in the Rust crate holds the bundle to the tree byte for byte.
 EMBEDDED_PALETTE: None = None
+
+
+@dataclass(frozen=True, slots=True)
+class UnimplementedUnit:
+    """One instance whose palette entry has no kernel in this build."""
+
+    instance: str
+    unit: str
+    neqsim_class: str
+    reason: str
+
+
+@dataclass(frozen=True, slots=True)
+class PlanPreflight:
+    """Validation diagnostics and kernel availability for a flowsheet plan."""
+
+    valid: bool
+    runnable: bool
+    diagnostics: tuple[str, ...]
+    unimplemented: tuple[UnimplementedUnit, ...]
+
+
+@dataclass(frozen=True, slots=True)
+class Co2CapturePlan:
+    """The declared flowsheet plan for ``CO2CaptureTemplate.create``."""
+
+    flowsheet_id: str
+    flowsheet_name: str
+    toml: str
+    preflight: PlanPreflight
+
+    def to_toml(self) -> str:
+        """The canonical TOML serialisation of the declared flowsheet."""
+        return self.toml
+
+
+def co2_capture_template_plan(
+    feed_components: list[str],
+    feed_z: list[float],
+    feed_pressure: Q | None = None,
+    feed_temperature: Q | None = None,
+    feed_flow_rate: Q | None = None,
+    amine_type: str | None = None,
+    amine_concentration: float | None = None,
+    reboiler_temperature: Q | None = None,
+    lean_amine_temperature: Q | None = None,
+    co2_removal_target: float | None = None,
+    absorber_stages: int | None = None,
+) -> Co2CapturePlan:
+    """Build the typed CO2 capture template flowsheet plan.
+
+    SI quantities are accepted as pint quantities; the builder is Rust and this wrapper
+    reads its JSON document. The plan is declared data, not a run: preflight reports the
+    ``SimpleTEGAbsorber`` contactor as unimplemented and the plan as not runnable.
+    """
+    document = _document(
+        _core.co2_capture_template_plan(
+            list(feed_components),
+            [float(value) for value in feed_z],
+            None if feed_pressure is None else to_si(feed_pressure, "Pa", "feed_pressure"),
+            None if feed_temperature is None else to_si(feed_temperature, "K", "feed_temperature"),
+            None if feed_flow_rate is None else to_si(feed_flow_rate, "kg/s", "feed_flow_rate"),
+            amine_type,
+            None if amine_concentration is None else float(amine_concentration),
+            None
+            if reboiler_temperature is None
+            else to_si(reboiler_temperature, "K", "reboiler_temperature"),
+            None
+            if lean_amine_temperature is None
+            else to_si(lean_amine_temperature, "K", "lean_amine_temperature"),
+            None if co2_removal_target is None else float(co2_removal_target),
+            None if absorber_stages is None else to_count(absorber_stages, "absorber_stages"),
+        )
+    )
+    preflight = document["preflight"]
+    unimplemented = tuple(
+        UnimplementedUnit(
+            instance=str(row["instance"]),
+            unit=str(row["unit"]),
+            neqsim_class=str(row["neqsim_class"]),
+            reason=str(row["reason"]),
+        )
+        for row in preflight["unimplemented"]
+    )
+    return Co2CapturePlan(
+        flowsheet_id=str(document["flowsheet_id"]),
+        flowsheet_name=str(document["flowsheet_name"]),
+        toml=str(document["toml"]),
+        preflight=PlanPreflight(
+            valid=bool(preflight["valid"]),
+            runnable=bool(preflight["runnable"]),
+            diagnostics=tuple(str(line) for line in preflight["diagnostics"]),
+            unimplemented=unimplemented,
+        ),
+    )
 
 
 def forms(palette_dir: str | None = EMBEDDED_PALETTE) -> list[dict[str, Any]]:
@@ -253,7 +352,7 @@ def forms(palette_dir: str | None = EMBEDDED_PALETTE) -> list[dict[str, Any]]:
     This is the declaration a unit-op window *is*: each entry's ports and parameters, the
     unit and dimension of each, and the model's own bounds with the rationale a field shows
     on a violation. ``kind`` is what picks a widget — ``quantity``, ``vector``, ``boolean``,
-    ``enum``, ``string``, or ``unknown`` for the two entries no model declares.
+    ``enum``, ``string``, or ``unknown`` for an unmodelled entry that declares a parameter.
 
     The document is the middleware's, not this module's: :func:`azoth.process.catalogue`
     returns what the CLI prints and the browser renders.

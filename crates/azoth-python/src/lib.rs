@@ -140,6 +140,7 @@ fn _core(py: Python<'_>, m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(process::heat_exchanger_stream, m)?)?;
     m.add_function(wrap_pyfunction!(process::pump_stream, m)?)?;
     m.add_function(wrap_pyfunction!(process::validate_flowsheet, m)?)?;
+    m.add_function(wrap_pyfunction!(process::co2_capture_template_plan, m)?)?;
     m.add_function(wrap_pyfunction!(process::run_flowsheet, m)?)?;
     m.add_function(wrap_pyfunction!(process::catalogue, m)?)?;
     m.add_class::<process::PySession>()?;

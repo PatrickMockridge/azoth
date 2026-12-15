@@ -37,7 +37,7 @@ tabs and its catalogue from the library's answer rather than a second list.
 | read *and* write a flowsheet | **yes** — `Flowsheet::to_toml`, with a test over `specs/flowsheets/` that the value survives and that writing is a fixed point of itself |
 | a form per unit op (ports + parameters) | **yes** — `middleware::form`, one object per palette entry: the ports, the parameters with their units and dimensions, the *kind* that chooses a widget (from the model's input declaration, via `model_inputs_gen`), the model's own bounds with the sentence that explains each, and the model's **declared outputs** with their units, kinds, descriptions and `optional` flags (via `model_outputs_gen`), so a result sheet can explain a value from the declaration rather than a second label table. The bounds the model states on inputs no parameter carries are listed rather than dropped |
 | structured, locatable diagnostics | **yes** — every `Diagnostic` carries a `Severity`, a `Location` **and a `Target`**: a stable code and the node, handle, parameter or edge a front-end puts a mark on, both derived from the variant's own fields |
-| dispatch an instance to its kernel | **yes** — the `DISPATCH` table, 31 entries and **1** refusal by name |
+| dispatch an instance to its kernel | **yes** — the `DISPATCH` table, 31 entries and **2** refusals by name |
 | an edit as one typed command | **yes** — `middleware::command`, fifteen variants, each a structure edit that leaves the checker to rule on the result |
 | a graph a canvas draws | **yes** — `middleware::graph`, in xyflow's own node/edge shape, with the layout in one `[layout]` table the document carries |
 | the whole of it as one document | **yes** — `middleware::envelope`, which is what every binding answers with |
