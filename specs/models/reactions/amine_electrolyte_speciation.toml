@@ -1,0 +1,145 @@
+id = "reactions.amine_electrolyte_speciation"
+name = "Closed MDEA/CO2/water aqueous electrolyte speciation"
+summary = "The chemical-equilibrium species amounts, mole fractions, activity coefficients and activity-based pH of the closed MDEA/CO2/water aqueous slate on the electrolyte-CPA liquid root."
+kind = "procedure"
+assumptions = [
+    "**one closed slate.** The inputs are the eight species `AmineSystem.createSystem` builds for MDEA: CO2, water, MDEA, MDEA+, H3O+, OH-, HCO3- and CO3--. Another amine, H2S, piperazine, a missing species or an extra species is refused rather than dropped.\n",
+    "**activity coefficients come from the electrolyte-CPA liquid root.** `ln gamma_i = ln phi_i - ln phi_i^reference`; a `solvent` reference is pure, every other is the `1e-10` mol + `10` mol water binary at the same `T` and `P`. This is `Phase.getLogActivityCoefficient`.\n",
+    "**the reactions are the standard table's active MDEA rows**: `CO2water`, `waterreac`, `carbonate` and the enabled `Huttenhuis2005` `MDEAprot`; the disabled `Austgen1989` duplicate is not loaded.\n",
+    "**the outer loop is an explicit alternating map.** Evaluate the phase state and `ln gamma`, solve one `reactive_phase_equilibrium` at that fixed activity vector, and repeat. There is no `d ln phi/dn`; NeqSim refreshes `ln gamma` inside its Newton loop.\n",
+    "**the stop is NeqSim's certification.** The answer is accepted when the reaction log residual is at most `2e-6`, the phase net charge at most `1e-8` mol and the element residual at most `1e-8` mol; otherwise the model refuses rather than returning an unconverged speciation.\n",
+    "**trace species are conditioned by the major ratio.** A `1e-10` relative shift in MDEA/MDEA+ moves the `1e-10`-mol bicarbonate by percent while reaction residuals stay at `1e-10`; the captured comparison pins major species and pH tightly, trace species at the certified tolerance.\n",
+    "**the pH is the activity branch only.** `pH = -log10(x_H3O+ * gamma_H3O+)`; an H3O+ activity at or below `1e-20` or a pH outside `[-2, 16]` is refused because the class's acid-gas fallback is not part of this closed chemistry.\n",
+]
+references = [
+    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `AmineSystem.createSystem` and `runTPflash`, `ChemicalReactionOperations.solveChemEq`, `ChemicalEquilibrium`, `Phase.getLogActivityCoefficient`, `Phase.getLogPureComponentFugacity`, `Phase.getLogInfiniteDiluteFugacity` and `Phase.getpH`.",
+    "NeqSim master `ChemicalReactionOperations` and `ChemicalEquilibrium`; `validation/neqsim/captures/amine_electrolyte_probe.tsv` carries the reaction rows, phase states, pH and residual measurements at pin 588eeac.",
+]
+[source]
+standard = "NeqSim master `AmineSystem` electrolyte-CPA chemistry"
+edition = "The MDEA component slate and standard reaction set, the electrolyte-CPA activity coefficients and the activity-based pH; the alternating activity/chemistry update and the certification thresholds of `ChemicalReactionOperations.solveChemEq`."
+
+[source.neqsim]
+class = "AmineSystem"
+members = [
+    "AmineSystem.createSystem",
+    "AmineSystem.runTPflash",
+    "AmineSystem.getpH",
+    "ChemicalReactionOperations.solveChemEq",
+    "ChemicalEquilibrium.solve",
+    "Phase.getActivityCoefficient",
+    "Phase.getpH",
+]
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
+
+[algorithm]
+scheme = "successive_substitution_electrolyte_phase"
+initialisation = "caller_supplied"
+convergence = "absolute"
+tolerance = 2e-6
+max_iterations = 100
+[inputs]
+[inputs.components]
+type = "components"
+description = "the closed MDEA/CO2/water aqueous slate: exactly CO2, water, MDEA, MDEA+, H3O+, OH-, HCO3- and CO3--, in any order. `amounts`, `mole_fractions` and `activity_coefficients` are indexed in this order.\n"
+[inputs.moles]
+type = "vector"
+unit = "mol"
+length = "one per component"
+description = "the starting amounts of each species; every amount is positive and finite, and their sum is the phase's total moles.\n"
+[inputs.T]
+unit = "K"
+description = "absolute temperature\n"
+[inputs.P]
+unit = "Pa"
+description = "absolute pressure\n"
+[outputs]
+[outputs.amounts]
+type = "vector"
+unit = "mol"
+length = "one per component, in the caller's order"
+description = "the certified equilibrium species amounts\n"
+[outputs.mole_fractions]
+type = "vector"
+unit = "dimensionless"
+length = "one per component"
+description = "the equilibrium mole fractions `amounts / sum(amounts)`\n"
+[outputs.activity_coefficients]
+type = "vector"
+unit = "dimensionless"
+length = "one per component"
+description = "`gamma_i = exp(ln phi_i - ln phi_i^reference)` at the answer, with the component databank's reference state\n"
+[outputs.ph]
+unit = "dimensionless"
+description = "`-log10(x_H3O+ * gamma_H3O+)`, the activity-based pH of `Phase.getpH`\n"
+[outputs.net_charge_moles]
+unit = "mol"
+description = "the phase's `sum(z_i n_i)` at the answer, in moles of elementary charge\n"
+[outputs.max_element_residual]
+unit = "mol"
+description = "the largest absolute element-balance residual `|A n - A n0|` over the non-charge element rows\n"
+[outputs.max_reaction_log_residual]
+unit = "dimensionless"
+description = "the largest `|ln Q - ln K|` over the active standard reaction set, evaluated with the final activity coefficients\n"
+[outputs.iterations]
+unit = "dimensionless"
+description = "outer activity/chemistry passes taken before certification\n"
+[[valid_range]]
+quantity = "T"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute temperature; zero and below are not states\n"
+[[valid_range]]
+quantity = "P"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute pressure; zero and below are not states\n"
+[provenance.inputs]
+default = "caller"
+[provenance.outputs]
+default = "NeqSim AmineSystem electrolyte-CPA chemistry"
+[provenance.outputs.overrides.ph]
+source = "`Phase.getpH` activity branch, `H3O+` mole fraction times its water-referenced activity coefficient"
+[provenance.outputs.overrides.max_reaction_log_residual]
+source = "`ChemicalReactionOperations.getMaximumAbsoluteReactionLogResidual` over the enabled rows"
+
+[provenance.algorithm.convergence]
+source = "`ChemicalReactionOperations.solveChemEq` certification thresholds"
+
+[provenance.algorithm.initialisation]
+source = "caller's starting amounts"
+
+[provenance.algorithm.max_iterations]
+source = "`ChemicalEquilibrium.MAX_ITERATIONS`"
+
+[provenance.algorithm.scheme]
+source = "`TPflash` alternating `init(1)` and `solveChemEq`"
+
+[provenance.algorithm.tolerance]
+source = "`ChemicalReactionOperations.REACTION_LOG_RESIDUAL_TOLERANCE`"
+[[provenance.constants]]
+name = "MAX_OUTER_ITERATIONS"
+value = 100
+source = "`ChemicalEquilibrium.MAX_ITERATIONS`"
+[[provenance.constants]]
+name = "CHEMICAL_TOLERANCE"
+value = 1.0e-8
+source = "`ChemicalEquilibrium.convergenceTolerance` default"
+[[provenance.constants]]
+name = "REACTION_LOG_RESIDUAL_TOLERANCE"
+value = 2.0e-6
+source = "`ChemicalReactionOperations.REACTION_LOG_RESIDUAL_TOLERANCE`"
+[[provenance.constants]]
+name = "REACTIVE_PHASE_CHARGE_TOLERANCE_MOLES"
+value = 1.0e-8
+source = "`ChemicalReactionOperations.REACTIVE_PHASE_CHARGE_TOLERANCE_MOLES`"
+[[provenance.constants]]
+name = "ELEMENT_BALANCE_RESIDUAL_TOLERANCE_MOLES"
+value = 1.0e-8
+source = "`ChemicalReactionOperations.ELEMENT_BALANCE_RESIDUAL_TOLERANCE_MOLES`"
+
+[implementations]
+python = "azoth.reactions.amine_electrolyte_speciation"
+rust = "azoth_reactions::amine_electrolyte_speciation"

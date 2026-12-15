@@ -19,6 +19,7 @@ from collections.abc import Sequence
 
 from azoth._dispatch import resolve
 from azoth.core.result import (
+    AmineElectrolyteSpeciationResult,
     ChemicalEquilibriumResult,
     EquilibriumConstantResult,
     KineticRateLawResult,
@@ -33,6 +34,7 @@ from azoth.core.result import (
 from azoth.core.units import Q
 
 __all__ = [
+    "amine_electrolyte_speciation",
     "chemical_equilibrium",
     "equilibrium_constant",
     "kinetic_rate_law",
@@ -46,6 +48,7 @@ __all__ = [
 ]
 
 _CHEMICAL_EQUILIBRIUM = "reactions.chemical_equilibrium"
+_AMINE_ELECTROLYTE_SPECIATION = "reactions.amine_electrolyte_speciation"
 _REACTIVE_CO2_BRINE_PHASE_EQUILIBRIUM = "reactions.reactive_co2_brine_phase_equilibrium"
 _EQUILIBRIUM_CONSTANT = "reactions.equilibrium_constant"
 _REACTIVE_HYBRID_EOS_GE_FLASH = "reactions.reactive_hybrid_eos_ge_flash"
@@ -55,6 +58,32 @@ _REACTIVE_TP_FLASH = "reactions.reactive_tp_flash"
 _REFERENCE_POTENTIALS = "reactions.reference_potentials"
 _KINETIC_RATE_LAW = "reactions.kinetic_rate_law"
 _KINETICS = "reactions.kinetics"
+
+
+def amine_electrolyte_speciation(
+    components: Sequence[str],
+    moles: Sequence[Q],
+    T: Q,
+    P: Q,
+) -> AmineElectrolyteSpeciationResult:
+    """Closed MDEA/CO2/water aqueous electrolyte speciation.
+
+    The inputs are the eight supported species, their positive starting amounts, and
+    the temperature and pressure. The answer carries the certified amounts, mole
+    fractions, activity coefficients, activity-based pH and the three residuals.
+
+    Raises:
+        InvalidInputError: for another slate, a length mismatch, or a non-positive or
+            non-finite amount.
+        PropertyUnavailableError: when certification is not reached or the H3O+
+            activity leaves the activity-pH branch.
+        OutOfRangeError: for a non-positive temperature or pressure.
+
+    See :func:`azoth.reactions.reference.amine_electrolyte_speciation`.
+    """
+    return resolve(_AMINE_ELECTROLYTE_SPECIATION)(  # type: ignore[no-any-return]
+        components=list(components), moles=list(moles), T=T, P=P
+    )
 
 
 def equilibrium_constant(source: str, reaction: str, T: Q) -> EquilibriumConstantResult:

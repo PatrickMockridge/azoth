@@ -593,6 +593,7 @@ Every registered calculation and model, grouped by namespace, with what it is fo
 
 | id | Purpose | Verification | Covering skill |
 |---|---|---|---|
+| [`reactions.amine_electrolyte_speciation`](../reactions/amine_electrolyte_speciation.md) | The chemical-equilibrium species amounts, mole fractions, activity coefficients and activity-based pH of the closed MDEA/CO2/water aqueous slate on the electrolyte-CPA liquid root. | `partially_verified` | — |
 | [`reactions.chemical_equilibrium`](../reactions/chemical_equilibrium.md) | Reactive chemical equilibrium by the Smith-Missen method | `partially_verified` | — |
 | [`reactions.equilibrium_constant`](../reactions/equilibrium_constant.md) | Equilibrium constant of one reaction from its fitted coefficients at a temperature. Use it to check reaction direction and extent before a reactive flash. | `partially_verified` | — |
 | [`reactions.kinetic_rate_law`](../reactions/kinetic_rate_law.md) | A reaction's kinetic rate factor | `partially_verified` | — |

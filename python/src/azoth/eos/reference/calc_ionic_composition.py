@@ -24,15 +24,13 @@ from azoth.core.result import CalcIonicCompositionResult
 from azoth.core.units import Q, from_si, input_to_si
 from azoth.core.warnings import Warning
 from azoth.eos.components import SOLVENT, electrolyte_cpa_statoil_mixture_of, entry
+from azoth.eos.reference._electrolyte_activity import (
+    infinite_dilute_log_fugacity,
+    pure_log_fugacity,
+)
 from azoth.eos.reference._mixture_state import phase_state, reduced_parameters
 
 MODEL_ID = "eos.calc_ionic_composition"
-
-#: The solute's amount in the reference binary, the class's own.
-_DILUTE_MOLES = 1.0e-10
-
-#: The solvent's amount beside it, the class's own.
-_SOLVENT_MOLES = 10.0
 
 
 def calc_ionic_composition(
@@ -123,9 +121,9 @@ def calc_ionic_composition(
             )
         mass_ratio.append(per_kg * molar_mass.to("kg/mol").magnitude)
         reference = (
-            _pure_log_fugacity(components[i], t_si, p_si)
+            pure_log_fugacity(components[i], t_si, p_si)
             if entries[i].reference_state == SOLVENT
-            else _infinite_dilute_log_fugacity(components[i], components[water], t_si, p_si)
+            else infinite_dilute_log_fugacity(components[i], components[water], t_si, p_si)
         )
         activity.append(math.exp(state.ln_phi[i] - reference))
 
@@ -135,28 +133,6 @@ def calc_ionic_composition(
         activity_coefficient=tuple(activity),
         warnings=tuple(warnings),
     )
-
-
-def _pure_log_fugacity(name: str, t_si: float, p_si: float) -> float:
-    """``ln phi`` of one component in a phase of itself, at the same ``T`` and ``P``."""
-    fluid, _ = electrolyte_cpa_statoil_mixture_of([name])
-    reduced = reduced_parameters(fluid, t_si, p_si)
-    state = phase_state(reduced, fluid.effective_kij(t_si), [1.0], liquid=True)
-    return state.ln_phi[0]
-
-
-def _infinite_dilute_log_fugacity(name: str, solvent: str, t_si: float, p_si: float) -> float:
-    """``ln phi`` of one component at infinite dilution in the solvent, at the same state.
-
-    The binary is ``1e-10`` mol of the component beside ``10`` mol of the solvent, so the
-    composition is that ratio and not a limit: the phase is solved there.
-    """
-    total = _DILUTE_MOLES + _SOLVENT_MOLES
-    x = [_DILUTE_MOLES / total, _SOLVENT_MOLES / total]
-    fluid, _ = electrolyte_cpa_statoil_mixture_of([name, solvent])
-    reduced = reduced_parameters(fluid, t_si, p_si)
-    state = phase_state(reduced, fluid.effective_kij(t_si), x, liquid=True)
-    return state.ln_phi[0]
 
 
 __all__ = ["calc_ionic_composition"]

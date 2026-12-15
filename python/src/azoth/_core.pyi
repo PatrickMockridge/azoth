@@ -9297,6 +9297,18 @@ class WaterCorrelationsResult:
     warnings: list[Warning]
 
 @final
+class AmineElectrolyteSpeciationResult:
+    amounts: list[Qty]
+    mole_fractions: list[float]
+    activity_coefficients: list[float]
+    ph: float
+    net_charge_moles: Qty
+    max_element_residual: Qty
+    max_reaction_log_residual: float
+    iterations: int
+    warnings: list[Warning]
+
+@final
 class ChemicalEquilibriumResult:
     moles: list[Qty]
     iterations: int
@@ -15069,6 +15081,12 @@ def van_everdingen_hurst_aquifer(
     pressure_drop: list[float] | None = None,
 ) -> VanEverdingenHurstAquiferResult: ...
 def water_correlations(queries: list[WaterQuery]) -> WaterCorrelationsResult: ...
+def amine_electrolyte_speciation(
+    components: list[str],
+    moles: list[float],
+    T: float,
+    P: float,
+) -> AmineElectrolyteSpeciationResult: ...
 def chemical_equilibrium(
     a_matrix: list[list[float]],
     b: list[float],

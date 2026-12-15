@@ -16163,6 +16163,30 @@ pub fn water_correlations(
         .map_err(|e| to_pyerr(py, e))
 }
 
+/// Closed MDEA/CO2/water aqueous electrolyte speciation.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (components, moles, T, P))]
+#[pyo3(text_signature = "(components, moles, T, P)")]
+#[allow(non_snake_case)] // symbols from the published equation
+pub fn amine_electrolyte_speciation(
+    py: Python<'_>,
+    components: Vec<String>,
+    moles: Vec<f64>,
+    T: f64,
+    P: f64,
+) -> PyResult<crate::transport_gen::PyAmineElectrolyteSpeciationResult> {
+    azoth_reactions::amine_electrolyte_speciation::amine_electrolyte_speciation(
+        &components,
+        &moles,
+        kelvins(T),
+        pascals(P),
+    )
+    .map(|r| crate::transport_gen::PyAmineElectrolyteSpeciationResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
 /// Reactive chemical equilibrium by the Smith-Missen method.
 ///
 /// All arguments are SI magnitudes. See the module documentation for why.

@@ -7323,6 +7323,19 @@ lead = "azoth-lead-pvt"
 skills = []
 
 [[id]]
+id = "reactions.amine_electrolyte_speciation"
+name = "Closed MDEA/CO2/water aqueous electrolyte speciation"
+kind = "model"
+namespace = "reactions"
+summary = "The chemical-equilibrium species amounts, mole fractions, activity coefficients and activity-based pH of the closed MDEA/CO2/water aqueous slate on the electrolyte-CPA liquid root."
+summary_source = "spec"
+verification = "partially_verified"
+source_standard = "NeqSim master `AmineSystem` electrolyte-CPA chemistry"
+group = "core"
+lead = "azoth-lead-core"
+skills = []
+
+[[id]]
 id = "reactions.chemical_equilibrium"
 name = "Reactive chemical equilibrium by the Smith-Missen method"
 kind = "model"

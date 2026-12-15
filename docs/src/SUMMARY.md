@@ -576,6 +576,7 @@
   - [Water and brine correlation table](./pvt/water_correlations.md)
 - [Reactions](./reactions/index.md)
   - [Equilibrium constant of one reaction](./reactions/equilibrium_constant.md)
+  - [Closed MDEA/CO2/water aqueous electrolyte speciation](./reactions/amine_electrolyte_speciation.md)
   - [Reactive chemical equilibrium by the Smith-Missen method](./reactions/chemical_equilibrium.md)
   - [A reaction's kinetic rate factor](./reactions/kinetic_rate_law.md)
   - [The Krishna-Standart mass-transfer rate matrix](./reactions/kinetics.md)

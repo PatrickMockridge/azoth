@@ -44216,6 +44216,94 @@ impl From<&azoth_pvt::water_correlations::WaterCorrelationsResult> for PyWaterCo
         }
     }
 }
+/// Result of `reactions.amine_electrolyte_speciation`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "AmineElectrolyteSpeciationResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyAmineElectrolyteSpeciationResult {
+    /// the certified equilibrium species amounts
+    #[pyo3(get)]
+    pub amounts: Vec<PyQty>,
+    /// the equilibrium mole fractions `amounts / sum(amounts)`
+    #[pyo3(get)]
+    pub mole_fractions: Vec<f64>,
+    /// `gamma_i = exp(ln phi_i - ln phi_i^reference)` at the answer, with the component databank's reference state
+    #[pyo3(get)]
+    pub activity_coefficients: Vec<f64>,
+    /// `-log10(x_H3O+ * gamma_H3O+)`, the activity-based pH of `Phase.getpH`
+    #[pyo3(get)]
+    pub ph: f64,
+    /// the phase's `sum(z_i n_i)` at the answer, in moles of elementary charge
+    #[pyo3(get)]
+    pub net_charge_moles: PyQty,
+    /// the largest absolute element-balance residual `|A n - A n0|` over the non-charge element rows
+    #[pyo3(get)]
+    pub max_element_residual: PyQty,
+    /// the largest `|ln Q - ln K|` over the active standard reaction set, evaluated with the final activity coefficients
+    #[pyo3(get)]
+    pub max_reaction_log_residual: f64,
+    /// outer activity/chemistry passes taken before certification
+    #[pyo3(get)]
+    pub iterations: u32,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyAmineElectrolyteSpeciationResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "AmineElectrolyteSpeciationResult(amounts={:?}, mole_fractions={:?}, activity_coefficients={:?}, ph={:?}, net_charge_moles={:?}, max_element_residual={:?}, max_reaction_log_residual={:?}, iterations={:?}, {} warning(s))",
+            self.amounts,
+            self.mole_fractions,
+            self.activity_coefficients,
+            self.ph,
+            self.net_charge_moles,
+            self.max_element_residual,
+            self.max_reaction_log_residual,
+            self.iterations,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_reactions::amine_electrolyte_speciation::AmineElectrolyteSpeciationResult>
+    for PyAmineElectrolyteSpeciationResult
+{
+    fn from(
+        r: &azoth_reactions::amine_electrolyte_speciation::AmineElectrolyteSpeciationResult,
+    ) -> Self {
+        Self {
+            amounts: r
+                .amounts
+                .iter()
+                .map(|v| PyQty {
+                    magnitude_si: *v,
+                    unit: "mol".to_string(),
+                })
+                .collect(),
+            mole_fractions: r.mole_fractions.clone(),
+            activity_coefficients: r.activity_coefficients.clone(),
+            ph: r.ph,
+            net_charge_moles: PyQty {
+                magnitude_si: r.net_charge_moles,
+                unit: "mol".to_string(),
+            },
+            max_element_residual: PyQty {
+                magnitude_si: r.max_element_residual,
+                unit: "mol".to_string(),
+            },
+            max_reaction_log_residual: r.max_reaction_log_residual,
+            iterations: r.iterations,
+            warnings: transport(&r.warnings),
+        }
+    }
+}
 /// Result of `reactions.chemical_equilibrium`, transported.
 #[pyclass(
     frozen,

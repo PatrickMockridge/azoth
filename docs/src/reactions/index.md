@@ -14,6 +14,7 @@ The calculations above are equations; these are *procedures*. A model's spec fix
 
 | Model | Scheme | Source |
 |---|---|---|
+| [`reactions.amine_electrolyte_speciation`](./amine_electrolyte_speciation.md) | `successive_substitution_electrolyte_phase` | NeqSim master `AmineSystem` electrolyte-CPA chemistry |
 | [`reactions.chemical_equilibrium`](./chemical_equilibrium.md) | `smith_missen_newton` | NeqSim master `ChemicalEquilibrium` |
 | [`reactions.kinetic_rate_law`](./kinetic_rate_law.md) | `direct composition` | NeqSim master `ChemicalReaction` |
 | [`reactions.kinetics`](./kinetics.md) | `direct composition` | NeqSim master `Kinetics` |

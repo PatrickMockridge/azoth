@@ -21,6 +21,7 @@
 //! * [`reactive_ph_flash`] - that search as a model, over the same two
 //! * [`ph_flash_loop`] - the temperature search itself, at fixed enthalpy
 
+pub mod amine_electrolyte_speciation;
 pub mod chemical_equilibrium;
 pub mod databank;
 pub mod diis;

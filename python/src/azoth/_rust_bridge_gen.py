@@ -31,6 +31,7 @@ from azoth.core.result import (
     AmineCo2HeatOfAbsorptionResult,
     AmineCo2PartialPressureResult,
     AmineDiffusivityResult,
+    AmineElectrolyteSpeciationResult,
     AmineH2sHeatOfAbsorptionResult,
     AmineMolarityResult,
     AminePhysicalPropertiesResult,
@@ -822,6 +823,7 @@ __all__ = [
     "amine_co2_heat_of_absorption",
     "amine_co2_partial_pressure",
     "amine_diffusivity",
+    "amine_electrolyte_speciation",
     "amine_h2s_heat_of_absorption",
     "amine_molarity",
     "amine_physical_properties",
@@ -15369,6 +15371,28 @@ def water_correlations(queries: Sequence[Mapping[str, Any]]) -> WaterCorrelation
     )
     return WaterCorrelationsResult(
         queries=tuple(WaterResultRow(calculation=c.calculation, fvf=c.fvf, viscosity=None if c.viscosity is None else from_si(c.viscosity.magnitude_si, c.viscosity.unit), compressibility=c.compressibility, density=None if c.density is None else from_si(c.density.magnitude_si, c.density.unit), rsw=c.rsw, surface_tension=None if c.surface_tension is None else from_si(c.surface_tension.magnitude_si, c.surface_tension.unit)) for c in result.queries),
+        warnings=_warnings(result.warnings),
+    )
+
+
+def amine_electrolyte_speciation(components: Sequence[str], moles: Sequence[Q], T: Q, P: Q) -> AmineElectrolyteSpeciationResult:
+    """``reactions.amine_electrolyte_speciation``, computed in Rust."""
+    spec = _models_gen.model("reactions.amine_electrolyte_speciation")
+    result = _core.amine_electrolyte_speciation(
+        list(components),
+        [input_to_si(spec, "moles", v) for v in moles],
+        input_to_si(spec, "T", T),
+        input_to_si(spec, "P", P),
+    )
+    return AmineElectrolyteSpeciationResult(
+        amounts=tuple(from_si(q.magnitude_si, q.unit) for q in result.amounts),
+        mole_fractions=tuple(result.mole_fractions),
+        activity_coefficients=tuple(result.activity_coefficients),
+        ph=result.ph,
+        net_charge_moles=from_si(result.net_charge_moles.magnitude_si, result.net_charge_moles.unit),
+        max_element_residual=from_si(result.max_element_residual.magnitude_si, result.max_element_residual.unit),
+        max_reaction_log_residual=result.max_reaction_log_residual,
+        iterations=result.iterations,
         warnings=_warnings(result.warnings),
     )
 

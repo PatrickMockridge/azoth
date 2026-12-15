@@ -559,6 +559,7 @@
 //!   - specs/models/pvt/tune_to_saturation.toml
 //!   - specs/models/pvt/van_everdingen_hurst_aquifer.toml
 //!   - specs/models/pvt/water_correlations.toml
+//!   - specs/models/reactions/amine_electrolyte_speciation.toml
 //!   - specs/models/reactions/chemical_equilibrium.toml
 //!   - specs/calcs/reactions/equilibrium_constant.toml
 //!   - specs/models/reactions/kinetic_rate_law.toml
@@ -9703,6 +9704,13 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
         "pressure_drop",
         "pressure",
     ),
+    ("reactions.amine_electrolyte_speciation", "moles", "amount"),
+    (
+        "reactions.amine_electrolyte_speciation",
+        "T",
+        "thermodynamic_temperature",
+    ),
+    ("reactions.amine_electrolyte_speciation", "P", "pressure"),
     (
         "reactions.chemical_equilibrium",
         "a_matrix",

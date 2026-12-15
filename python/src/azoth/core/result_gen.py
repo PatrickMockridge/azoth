@@ -17759,6 +17759,40 @@ class WaterCorrelationsResult(_HasWarnings):
 
 
 @dataclass(frozen=True, slots=True, eq=False)
+class AmineElectrolyteSpeciationResult(_HasWarnings):
+    """Result of ``reactions.amine_electrolyte_speciation``."""
+
+    CALC_ID: ClassVar[str] = "reactions.amine_electrolyte_speciation"
+
+    #: the certified equilibrium species amounts
+    amounts: tuple[Q, ...]
+
+    #: the equilibrium mole fractions `amounts / sum(amounts)`
+    mole_fractions: tuple[float, ...]
+
+    #: `gamma_i = exp(ln phi_i - ln phi_i^reference)` at the answer, with the component databank's reference state
+    activity_coefficients: tuple[float, ...]
+
+    #: `-log10(x_H3O+ * gamma_H3O+)`, the activity-based pH of `Phase.getpH`
+    ph: float
+
+    #: the phase's `sum(z_i n_i)` at the answer, in moles of elementary charge
+    net_charge_moles: Q
+
+    #: the largest absolute element-balance residual `|A n - A n0|` over the non-charge element rows
+    max_element_residual: Q
+
+    #: the largest `|ln Q - ln K|` over the active standard reaction set, evaluated with the final activity coefficients
+    max_reaction_log_residual: float
+
+    #: outer activity/chemistry passes taken before certification
+    iterations: int
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
 class ChemicalEquilibriumResult(_HasWarnings):
     """Result of ``reactions.chemical_equilibrium``."""
 

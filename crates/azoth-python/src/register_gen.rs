@@ -577,6 +577,7 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<crate::transport_gen::PyTuneToSaturationResult>()?;
     m.add_class::<crate::transport_gen::PyVanEverdingenHurstAquiferResult>()?;
     m.add_class::<crate::transport_gen::PyWaterCorrelationsResult>()?;
+    m.add_class::<crate::transport_gen::PyAmineElectrolyteSpeciationResult>()?;
     m.add_class::<crate::transport_gen::PyChemicalEquilibriumResult>()?;
     m.add_class::<crate::transport_gen::PyEquilibriumConstantResult>()?;
     m.add_class::<crate::transport_gen::PyKineticRateLawResult>()?;
@@ -2200,6 +2201,10 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     )?)?;
     m.add_function(wrap_pyfunction!(
         crate::wrappers_gen::water_correlations,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::amine_electrolyte_speciation,
         m
     )?)?;
     m.add_function(wrap_pyfunction!(
