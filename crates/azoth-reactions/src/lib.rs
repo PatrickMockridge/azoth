@@ -21,6 +21,13 @@
 //! * [`reactive_ph_flash`] - that search as a model, over the same two
 //! * [`ph_flash_loop`] - the temperature search itself, at fixed enthalpy
 
+pub mod amine_electrolyte_bubble_pressure;
+pub(crate) mod amine_electrolyte_coupled;
+pub mod amine_electrolyte_speciation;
+pub mod amine_electrolyte_tp_flash;
+pub mod amine_system_bubble_point;
+pub mod amine_system_flash;
+pub(crate) mod amine_system_state;
 pub mod chemical_equilibrium;
 pub mod databank;
 pub mod diis;
@@ -43,6 +50,8 @@ pub mod reactive_stability;
 pub mod reactive_tp_flash;
 pub mod reference_potentials;
 pub mod spec_gen;
+pub(crate) mod unported;
+mod unported_gen;
 
 pub use chemical_equilibrium::{ChemicalEquilibriumResult, chemical_equilibrium};
 pub use equilibrium_constant::{EquilibriumConstantResult, equilibrium_constant};

@@ -29,15 +29,10 @@ use azoth_core::Result;
 use azoth_core::units::{Pressure, ThermodynamicTemperature};
 
 use crate::databank::Entry;
+use crate::electrolyte_activity::{infinite_dilute_log_fugacity, pure_log_fugacity};
 use crate::mixture::RootSide;
 use crate::model_gen;
 use crate::results::CalcIonicCompositionResult;
-
-/// The solute's amount in the reference binary, the class's own.
-const DILUTE_MOLES: f64 = 1.0e-10;
-
-/// The solvent's amount beside it, the class's own.
-const SOLVENT_MOLES: f64 = 10.0;
 
 /// The three columns of `CalcIonicComposition`'s table, per component.
 ///
@@ -149,38 +144,4 @@ pub fn calc_ionic_composition(
         activity_coefficient,
         warnings,
     })
-}
-
-/// `ln phi` of one component in a phase of itself, at the same `T` and `P`.
-///
-/// The class's `getLogPureComponentFugacity`, which builds a one-component phase and reads
-/// its fugacity coefficient. The root is the liquid one because the phase being asked about
-/// is an aqueous one - `initRefPhases` copies `this.getType()`.
-#[allow(non_snake_case)] // `T` and `P` are the symbols in the chemistry
-fn pure_log_fugacity(name: &str, T: ThermodynamicTemperature, P: Pressure) -> Result<f64> {
-    let (mixture, _) = crate::furst_electrolyte::electrolyte_cpa_statoil_mixture_of(&[name], None)?;
-    let reduced = mixture.reduced_parameters(T, P)?;
-    let state = mixture.phase_state(&reduced, &[1.0], RootSide::Liquid)?;
-    Ok(state.ln_phi[0])
-}
-
-/// `ln phi` of one component at infinite dilution in the solvent, at the same `T` and `P`.
-///
-/// The class's `getLogInfiniteDiluteFugacity(k, p)`, whose binary is `1e-10` mol of the
-/// component beside `10` mol of the solvent. The composition is that ratio and not a limit:
-/// the phase is solved there.
-#[allow(non_snake_case)] // `T` and `P` are the symbols in the chemistry
-fn infinite_dilute_log_fugacity(
-    name: &str,
-    solvent: &str,
-    T: ThermodynamicTemperature,
-    P: Pressure,
-) -> Result<f64> {
-    let total = DILUTE_MOLES + SOLVENT_MOLES;
-    let x = [DILUTE_MOLES / total, SOLVENT_MOLES / total];
-    let (mixture, _) =
-        crate::furst_electrolyte::electrolyte_cpa_statoil_mixture_of(&[name, solvent], None)?;
-    let reduced = mixture.reduced_parameters(T, P)?;
-    let state = mixture.phase_state(&reduced, &x, RootSide::Liquid)?;
-    Ok(state.ln_phi[0])
 }

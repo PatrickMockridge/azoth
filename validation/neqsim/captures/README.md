@@ -4246,3 +4246,119 @@ cd validation/neqsim
 ../../tools/gated.sh /tmp/jdk21/bin/java -cp .:neqsim-588eeac.jar AmineTreatingProbe \
   > captures/amine_treating_probe.tsv
 ```
+
+**`CO2CaptureTemplateProbe` is the amine capture template's screening surface.** It records the
+`AmineType` table and its kelvin conversion, `parseAmineType` (null, blank, padding, mixed
+case, `MDEA+PZ` and unknown), `isApplicable`, the private circulation estimate for every amine
+with and without CO2, the carbon-dioxide name match, target/flow/concentration variants and
+the zero-concentration infinity, the specific reboiler duty at typical, normal, small and
+negative loading deltas, the loss estimate at three gas flows (the argument is unread), and
+the `create` unit list and null-basis refusal.
+
+```bash
+cd validation/neqsim
+../../tools/gated.sh /tmp/jdk21/bin/javac -proc:none -cp neqsim-588eeac.jar CO2CaptureTemplateProbe.java
+../../tools/gated.sh /tmp/jdk21/bin/java -cp .:neqsim-588eeac.jar CO2CaptureTemplateProbe \
+  > captures/co2_capture_template_probe.tsv
+```
+
+**`AmineElectrolyteProbe` pins `AmineSystem`'s electrolyte-CPA flash contracts.** It records
+the four reaction rows `chemicalReactionInit` enables for the MDEA/CO2/water slate
+(`CO2water`, `waterreac`, `carbonate`, `MDEAprot`, with their references, validation
+status, species, stoichiometry, four `ln K` coefficients, reference temperature, rate
+factor and activation energy), the pre-flash component slate and phase inventory, and after
+`runTPflash` every phase's type, beta, composition, fugacity coefficient, density, molar
+volume, enthalpy, entropy, Gibbs and internal energy, Helmholtz/residual terms, pH by all
+four methods, activity coefficient and reaction/charge/element residuals. The bubble-point
+and rigorous CO2 partial-pressure accessors are recorded on separately constructed fluids,
+before and after a flash, because the class reads the state a previous call left: the
+50 wt % MDEA loading-0.4 fluid's bubble-point flash fails with `IsNaNException` from the
+created state, while loading 0.2 converges to `13.793427274615881` bara from the created
+state and `13.722617294016123` from the flashed state. A raw eight-component slate is
+recorded separately from `AmineSystem.createSystem`'s order.
+
+```bash
+cd validation/neqsim
+../../tools/gated.sh /tmp/jdk21/bin/javac -proc:none -cp neqsim-588eeac.jar AmineElectrolyteProbe.java
+../../tools/gated.sh /tmp/jdk21/bin/java -cp .:neqsim-588eeac.jar AmineElectrolyteProbe \
+  > captures/amine_electrolyte_probe.tsv
+```
+
+**`SimpleAbsorberFixedPointProbe` records the fixed-point loading controller.** It builds
+the upstream test's 353.15 K / 50 bara `SystemFurstElectrolyteEos` methane/CO2 feed (120 and
+20 mol) and the `SimpleAbsorber` constructor's internally added solvent
+(`0.5 * mol_CO2` MDEA and five times that water), then prints the two outlets before and
+after `run` for target loadings 0.75, 0.50 and 0.00: component and phase inventories, the
+controller's iteration count, residual, convergence flag and exit reason, the final loading,
+and the raw phase-1 state the loop and loading formula still read after `getNumberOfPhases()`
+has dropped to one. All three targets hit `MAX_ITERATIONS` at 30 passes rather than
+converging: the final residuals against the `1e-4` tolerance are `-7233.4415` at target
+0.75, `-4369.2876` at target 0.50 and `-0.01809` at target 0.00. At targets 0.75 and 0.50
+the aqueous phase is lost (`after_run.outlet1.phase_count` 1, the remaining phase gas), and
+`getPhase(1)` still returns a stale gas phase (`beta` `1e-12`, `1.4e-10` mol) whose CO2 and
+MDEA moles give loadings 7234.19 and 4369.79; at target 0.00 both phases remain and the
+loading is 0.01809 against a target of 0.00. **No converged fixed-point state is captured**,
+so the fixed-point block is not built and `unit_ops.simple_absorber` stays refused on this
+class failure, with this capture named in its `[unported]` row. A second run of the probe
+reproduces the capture byte for byte.
+
+```bash
+cd validation/neqsim
+../../tools/gated.sh /tmp/jdk21/bin/javac -proc:none -cp neqsim-588eeac.jar SimpleAbsorberFixedPointProbe.java
+../../tools/gated.sh /tmp/jdk21/bin/java -cp .:neqsim-588eeac.jar SimpleAbsorberFixedPointProbe \
+  > captures/simple_absorber_fixed_point_probe.tsv
+```
+
+**`AmineFlashConsistencyProbe` records the phase-equilibrium residual `runTPflash` leaves.**
+For three MDEA/CO2/water states it prints per component the stored `K`, the final
+`phi1/phi0`, `y/x`, and the log residual: on the 50 wt % loading-0.4 and 0.2 states and the
+30 wt % loading-0.1 state, `K` matches `phi1/phi0` (2735.6 against 2735.5) while `y/x` is
+`381084.8`, a neutral CO2 residual of 4.94 natural-log units. The cause is in the pin's
+`TPflash.runInternal`: its final post-ordering `solveChemEq` rewrites the aqueous CO2 amount
+without re-running the vapour-liquid substitution, so the captured flash state satisfies
+chemical equilibrium (`max_reaction_log_residual` ~1e-10) but not phase-fugacity equality.
+
+```bash
+cd validation/neqsim
+../../tools/gated.sh /tmp/jdk21/bin/javac -proc:none -cp neqsim-588eeac.jar AmineFlashConsistencyProbe.java
+../../tools/gated.sh /tmp/jdk21/bin/java -cp .:neqsim-588eeac.jar AmineFlashConsistencyProbe \
+  > captures/amine_flash_consistency_probe.tsv
+```
+
+**`CoupledAmineFlashProbe` records the coupled phase/chemistry refinement of issue #5950.**
+It applies the alternating loop of PR #5951 (`ReactiveAmineFlash.solve` and
+`TPflash.refineIonicGasAqueousEndpoint`, commit `2644bcd`) on the pinned jar's own phase
+and chemistry arithmetic: the ionic Rachford-Rice projection alternates with
+`solveChemEq(1,1)` and the bounded vector extrapolation until both the phase-fugacity and
+reaction gates pass. For the 50 wt % loading-0.4, 50 wt % loading-0.2 and 30 wt %
+loading-0.1 feeds at 313.15 K and 1.01325 bara it prints the feed amounts and the coupled
+phase split, compositions, phase amounts, molar enthalpy, aqueous activity pH, CO2 partial
+pressure and residuals.
+
+```bash
+cd validation/neqsim
+../../tools/gated.sh /tmp/jdk21/bin/javac -proc:none -cp neqsim-588eeac.jar CoupledAmineFlashProbe.java
+../../tools/gated.sh /tmp/jdk21/bin/java -cp .:neqsim-588eeac.jar CoupledAmineFlashProbe \
+  > captures/coupled_amine_flash_probe.tsv
+```
+
+**`CO2CaptureTemplateCreateProbe` records `CO2CaptureTemplate.create`'s topology and defaults.**
+Three scenarios cover an explicit basis (1.1 bara, 313.15 K, 100000 kg/hr), the class
+fallbacks (1.5 bara, 313.15 K, 100000 kg/hr), and a custom basis (MEA 30 wt %, 2 bara,
+300 K, 50000 kg/hr, 130 C reboiler, 50 C lean amine, 0.80 removal, 12 absorber stages):
+the ten units `create` adds, every stream getter on each unit with stream name, molar and
+mass flow, T, P and component moles/z, the absorber stage count, the valve outlet pressure,
+the declared heater/cooler outlet temperatures (`getSpecifiedOutletTemperature` and the
+`temperatureOut` field), and the pump's declared outlet pressure and isentropic efficiency.
+`getOutletPressure`/`getOutletTemperature` on the two-port units report the un-run outlet
+stream's cloned state (3 bara, the feed's temperature) rather than the setpoint, so the
+declared fields are recorded beside them. The two input `Stream` units are the two boundary
+inputs of the flowsheet plan; the absorber's outlets feed the valve and the treated-gas
+boundary, and the cooler's outlet is open because `create` declares no lean-amine recycle.
+
+```bash
+cd validation/neqsim
+../../tools/gated.sh /tmp/jdk21/bin/javac -proc:none -cp neqsim-588eeac.jar CO2CaptureTemplateCreateProbe.java
+../../tools/gated.sh /tmp/jdk21/bin/java -cp .:neqsim-588eeac.jar CO2CaptureTemplateCreateProbe \
+  > captures/co2_capture_template_create_probe.tsv
+```

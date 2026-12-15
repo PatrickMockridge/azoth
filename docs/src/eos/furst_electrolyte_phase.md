@@ -50,7 +50,7 @@ A **direct** model: a computation over vectors, with no iteration and therefore 
 - **the gamma chain is absent from `dFLRdN`**, upstream: the term that would carry it is written and commented out. Reproduced, because completing it would be a different fugacity coefficient.
 - `dFLRdTdT` and `dFBorndTdT` are NeqSim's own *simplifications* and not second derivatives - the source says so for the first - so they are reproduced rather than completed.
 - **there is no flash.** `eos.pt_flash`'s Jacobian is `d ln phi / d n`, which the Huron-Vidal rule refuses because that derivative is the excess Gibbs energy's second derivative. The cases record phase states at compositions NeqSim's own flash reports.
-- no `h_res` or `s_res`: the departure is not assembled, so one reported here would be the cubic's and not the electrolyte's.
+- **the residual enthalpy includes the Fürst temperature derivative.** `h_dep_rt` adds `-T d(F_FSR2+F_FLR+F_FBorn)/dT` at constant volume, and `s_dep_r` follows from the Gibbs identity; the departure heat capacity remains the cubic/association assembly.
 - `x` is checked rather than renormalised.
 
 ## Cases

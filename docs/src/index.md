@@ -76,7 +76,7 @@ Five sections, and the difference between them is the point:
   quantities with units.
 - **Hydraulics** — a kernel of correlations over a geometry, through Darcy-Weisbach
   pressure drop.
-- **Unit operations** — the palette and the flowsheet: 32 unit operations declared on
+- **Unit operations** — the palette and the flowsheet: 33 unit operations declared on
   typed channels, 31 of them with kernels, and the checker that holds a flowsheet to the
   calculus's rules. **The executor that runs one is built** — it converges the shipped
   flowsheet's recycle, against a NeqSim `ProcessSystem` capture.
@@ -519,6 +519,7 @@ Five sections, and the difference between them is the point:
 - [`process.bow_tie`](./process/bow_tie.md) — Bow-tie risk
 - [`process.bubble_transfer_zone_release`](./process/bubble_transfer_zone_release.md) — Predictive bubble transfer-zone orifice release
 - [`process.check_valve_leak_relief`](./process/check_valve_leak_relief.md) — Check valve leak relief
+- [`process.co2_capture_template`](./process/co2_capture_template.md) — CO2 capture template screening
 - [`process.component_selective_release`](./process/component_selective_release.md) — Component-selective drift-flux orifice release
 - [`process.component_splitter`](./process/component_splitter.md) — Component splitter
 - [`process.compressor`](./process/compressor.md) — Compressor
@@ -676,6 +677,11 @@ Five sections, and the difference between them is the point:
 
 *Models* — whose specs fix a procedure rather than an equation:
 
+- [`reactions.amine_electrolyte_bubble_pressure`](./reactions/amine_electrolyte_bubble_pressure.md) — MDEA/CO2/water electrolyte bubble-point pressure
+- [`reactions.amine_electrolyte_speciation`](./reactions/amine_electrolyte_speciation.md) — Closed MDEA/CO2/water aqueous electrolyte speciation
+- [`reactions.amine_electrolyte_tp_flash`](./reactions/amine_electrolyte_tp_flash.md) — Coupled MDEA/CO2/water electrolyte TP flash
+- [`reactions.amine_system_bubble_point`](./reactions/amine_system_bubble_point.md) — AmineSystem bubble point and rigorous CO2 partial pressure
+- [`reactions.amine_system_flash`](./reactions/amine_system_flash.md) — AmineSystem runTPflash on the coupled electrolyte slate
 - [`reactions.chemical_equilibrium`](./reactions/chemical_equilibrium.md) — Reactive chemical equilibrium by the Smith-Missen method
 - [`reactions.kinetic_rate_law`](./reactions/kinetic_rate_law.md) — A reaction's kinetic rate factor
 - [`reactions.kinetics`](./reactions/kinetics.md) — The Krishna-Standart mass-transfer rate matrix

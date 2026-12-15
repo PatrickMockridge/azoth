@@ -432,6 +432,7 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<crate::transport_gen::PyBowTieResult>()?;
     m.add_class::<crate::transport_gen::PyBubbleTransferZoneReleaseResult>()?;
     m.add_class::<crate::transport_gen::PyCheckValveLeakReliefResult>()?;
+    m.add_class::<crate::transport_gen::PyCo2CaptureTemplateResult>()?;
     m.add_class::<crate::transport_gen::PyComponentSelectiveReleaseResult>()?;
     m.add_class::<crate::transport_gen::PyComponentSplitterResult>()?;
     m.add_class::<crate::transport_gen::PyCompressorResult>()?;
@@ -576,6 +577,11 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<crate::transport_gen::PyTuneToSaturationResult>()?;
     m.add_class::<crate::transport_gen::PyVanEverdingenHurstAquiferResult>()?;
     m.add_class::<crate::transport_gen::PyWaterCorrelationsResult>()?;
+    m.add_class::<crate::transport_gen::PyAmineElectrolyteBubblePressureResult>()?;
+    m.add_class::<crate::transport_gen::PyAmineElectrolyteSpeciationResult>()?;
+    m.add_class::<crate::transport_gen::PyAmineElectrolyteTpFlashResult>()?;
+    m.add_class::<crate::transport_gen::PyAmineSystemBubblePointResult>()?;
+    m.add_class::<crate::transport_gen::PyAmineSystemFlashResult>()?;
     m.add_class::<crate::transport_gen::PyChemicalEquilibriumResult>()?;
     m.add_class::<crate::transport_gen::PyEquilibriumConstantResult>()?;
     m.add_class::<crate::transport_gen::PyKineticRateLawResult>()?;
@@ -1864,6 +1870,7 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
         crate::wrappers_gen::check_valve_leak_relief,
         m
     )?)?;
+    m.add_function(wrap_pyfunction!(crate::process::co2_capture_template, m)?)?;
     m.add_function(wrap_pyfunction!(
         crate::wrappers_gen::component_selective_release,
         m
@@ -2198,6 +2205,26 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     )?)?;
     m.add_function(wrap_pyfunction!(
         crate::wrappers_gen::water_correlations,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::amine_electrolyte_bubble_pressure,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::amine_electrolyte_speciation,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::amine_electrolyte_tp_flash,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::amine_system_bubble_point,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::amine_system_flash,
         m
     )?)?;
     m.add_function(wrap_pyfunction!(

@@ -48,7 +48,7 @@ A **direct** model: a computation over vectors, with no iteration and therefore 
 - the mixing rule is Huron-Vidal, as it is for the base model; the alpha is Schwartzentruber for every component, with each row's own fitted parameters.
 - the short-range table, the MSA long-range term and the Born term are the base model's, so each glycol reads its own parameter set as it does there.
 - **there is no flash**, for the reason the base model gives: `eos.pt_flash`'s Jacobian is `d ln phi / d n`, which the Huron-Vidal rule refuses.
-- no `h_res` or `s_res`: the departure is not assembled.
+- **the residual enthalpy includes the Fürst temperature derivative** with the 2004 zeroings applied: the Born term's solvent dielectric derivative is zero and the long-range derivative follows the zeroed dielectric derivative.
 - `x` is checked rather than renormalised.
 
 ## Cases

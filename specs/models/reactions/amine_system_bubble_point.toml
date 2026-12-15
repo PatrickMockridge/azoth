@@ -1,0 +1,178 @@
+id = "reactions.amine_system_bubble_point"
+name = "AmineSystem bubble point and rigorous CO2 partial pressure"
+summary = "`AmineSystem.calcBubblePointPressure` and `getCO2PartialPressureRigorous` over the closed MDEA/CO2/water electrolyte slate."
+kind = "procedure"
+assumptions = [
+    "**the slate is the class's own builder.** The inputs are `AmineSystem`'s constructor temperature and pressure and its setters in class order: concentration, CO2 loading, H2S loading, piperazine. `eos.amine_system` builds the component slate and amounts.\n",
+    "**the bubble pressure is the coupled incipient-vapour search.** The closed eight-species MDEA/CO2/water slate is solved by `reactions.amine_electrolyte_bubble_pressure` at the builder temperature; the constructor pressure does not enter the bracketed search.\n",
+    "**the rigorous CO2 partial pressure is `x_CO2` of phase 0 times the bubble pressure.** It uses the returned incipient vapour's CO2 fraction and the solved pressure, in pascals.\n",
+    "**a failed or refused bubble point is an absent answer.** A bubble solve that cannot bracket, does not converge or is refused by the phase screen reports both outputs absent, matching the class's NaN/exception convention.\n",
+    "**one closed chemistry.** Only MDEA without H2S or piperazine is supported; the other amine types and the H2S and piperazine setters are refused.\n",
+]
+references = [
+    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `AmineSystem.calcBubblePointPressure`, `AmineSystem.getCO2PartialPressureRigorous` and `ThermodynamicOperations.bubblePointPressureFlash`.",
+    "`validation/neqsim/captures/amine_electrolyte_probe.tsv` - the bubble-point states and the failed loading-0.4 state; `coupled_amine_flash_probe.tsv` - the coupled chemistry reference.",
+]
+[source]
+standard = "NeqSim master `AmineSystem` bubble-point accessors and `ThermodynamicOperations.bubblePointPressureFlash`"
+edition = "The connected liquid and incipient vapour state with the coupled chemistry of issue #5950; the pressure is the bracketed saturation root rather than a tiny-beta flash."
+[source.neqsim]
+class = "AmineSystem"
+members = [
+    "AmineSystem.calcBubblePointPressure",
+    "AmineSystem.getCO2PartialPressureRigorous",
+    "AmineSystem.createSystem",
+    "ThermodynamicOperations.bubblePointPressureFlash",
+]
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
+[algorithm]
+scheme = "amine_system_builder_with_bracketed_incipient_vapour"
+initialisation = "amine_system_create_system_slate"
+convergence = "absolute"
+tolerance = 1.0e-9
+max_iterations = 60
+[inputs]
+[inputs.amine_type]
+type = "enum"
+values = ["mea", "dea", "mdea", "amdea"]
+description = "the solvent's amine family; only `mdea` without H2S or piperazine is carried.\n"
+[inputs.temperature]
+unit = "K"
+optional = true
+description = "the system's absolute temperature; absent is the constructor's 313.15 K.\n"
+[inputs.pressure]
+unit = "Pa"
+optional = true
+description = "the system's constructor pressure; absent is the constructor's 1.01325 bara.\n"
+[inputs.amine_mass_fraction]
+unit = "dimensionless"
+optional = true
+description = "the amine's mass fraction of the aqueous solution; absent follows the builder's zero concentration and 0.7 water fallback.\n"
+[inputs.co2_loading]
+unit = "dimensionless"
+optional = true
+description = "moles of CO2 per mole of amine; absent is the class's zero.\n"
+[inputs.h2s_loading]
+unit = "dimensionless"
+optional = true
+description = "moles of H2S per mole of amine; its presence is refused because the carried chemistry has no H2S.\n"
+[inputs.piperazine_mass_fraction]
+unit = "dimensionless"
+optional = true
+description = "piperazine's mass fraction of the solution; its presence is refused because the carried chemistry has no piperazine.\n"
+[outputs]
+[outputs.bubble_pressure]
+unit = "Pa"
+optional = true
+description = "the bubble-point pressure, absent when the bubble solve fails or is refused.\n"
+[outputs.co2_partial_pressure_rigorous]
+unit = "Pa"
+optional = true
+description = "`x_CO2` of phase 0 times the bubble pressure, absent on the same failure.\n"
+[[valid_range]]
+quantity = "temperature"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute temperature; zero and below are not states."
+[[valid_range]]
+quantity = "temperature"
+min = 273.15
+max = 373.15
+min_inclusive = true
+max_inclusive = true
+severity = "warning"
+rationale = "the Kent-Eisenberg engineering window, 0-100 C, where its regression anchors sit."
+[[valid_range]]
+quantity = "pressure"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute pressure; zero and below are not states."
+[[valid_range]]
+quantity = "co2_loading"
+min = 0.0
+min_inclusive = true
+severity = "error"
+rationale = "the Kent-Eisenberg call refuses a negative loading."
+[[valid_range]]
+quantity = "co2_loading"
+max = 1.0
+severity = "warning"
+rationale = "one mole of CO2 per mole of amine is the speciation's stoichiometric ceiling; the class does not bound it."
+[[valid_range]]
+quantity = "amine_mass_fraction"
+min = 0.0
+max = 1.0
+severity = "warning"
+rationale = "the class documents 0-1 and neither refuses nor clamps; outside it the molarity estimate extrapolates."
+[[valid_range]]
+quantity = "h2s_loading"
+min = 0.0
+max = 1.0
+severity = "warning"
+rationale = "a negative loading sets the flag false and adds no sulfide; the class does not guard it."
+[[valid_range]]
+quantity = "piperazine_mass_fraction"
+min = 0.0
+max = 1.0
+severity = "warning"
+rationale = "a mass fraction; the class neither refuses nor clamps it."
+[[unported]]
+parameter = "amine_type"
+value = "mea"
+class = "AmineSystem"
+capture = "validation/neqsim/captures/amine_electrolyte_probe.tsv"
+[[unported]]
+parameter = "amine_type"
+value = "dea"
+class = "AmineSystem"
+capture = "validation/neqsim/captures/amine_electrolyte_probe.tsv"
+[[unported]]
+parameter = "amine_type"
+value = "amdea"
+class = "AmineSystem"
+capture = "validation/neqsim/captures/amine_electrolyte_probe.tsv"
+[[unported]]
+parameter = "h2s_loading"
+when = [{ parameter = "amine_type", value = "mdea" }]
+class = "AmineSystem"
+capture = "validation/neqsim/captures/amine_electrolyte_probe.tsv"
+[[unported]]
+parameter = "piperazine_mass_fraction"
+when = [{ parameter = "amine_type", value = "mdea" }]
+class = "AmineSystem"
+capture = "validation/neqsim/captures/amine_electrolyte_probe.tsv"
+[provenance.inputs]
+default = "caller"
+[provenance.inputs.overrides.temperature]
+source = "`AmineSystem(AmineType)` constructor, `273.15 + 40.0`"
+[provenance.inputs.overrides.pressure]
+source = "`AmineSystem(AmineType)` constructor, 1.01325 bara"
+[provenance.inputs.overrides.amine_mass_fraction]
+source = "`AmineSystem.setAmineConcentration`; absent leaves the setter uncalled"
+[provenance.inputs.overrides.co2_loading]
+source = "`AmineSystem.setCO2Loading`; absent is the class field's zero"
+[provenance.inputs.overrides.h2s_loading]
+source = "`AmineSystem.setH2SLoading`; refused on this closed chemistry"
+[provenance.inputs.overrides.piperazine_mass_fraction]
+source = "`AmineSystem.setPiperazineConcentration`; refused on this closed chemistry"
+[provenance.outputs]
+default = "`AmineSystem.calcBubblePointPressure` and `getCO2PartialPressureRigorous`"
+[provenance.outputs.overrides.bubble_pressure]
+source = "`ThermodynamicOperations.bubblePointPressureFlash(false)` saturation pressure"
+[provenance.outputs.overrides.co2_partial_pressure_rigorous]
+source = "`system.getPhase(0).getComponent(\"CO2\").getx() * system.getPressure()`"
+[provenance.algorithm.scheme]
+source = "`AmineSystem.calcBubblePointPressure` and the coupled `ReactiveAmineFlash` chemistry"
+[provenance.algorithm.initialisation]
+source = "`AmineSystem.createSystem` component slate and amounts"
+[provenance.algorithm.convergence]
+source = "bracketed saturation-residual refinement in this port"
+[provenance.algorithm.tolerance]
+source = "saturation residual tolerance"
+[provenance.algorithm.max_iterations]
+source = "modified false-position refinement cap"
+[implementations]
+python = "azoth.reactions.amine_system_bubble_point"
+rust = "azoth_reactions::amine_system_bubble_point"

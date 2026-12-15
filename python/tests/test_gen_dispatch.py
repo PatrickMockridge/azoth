@@ -65,7 +65,7 @@ def test_the_table_is_the_palette_less_what_it_refuses() -> None:
         for line in (REPO_ROOT / "crates" / "azoth-process" / "src" / "executor" / "dispatch.rs")
         .read_text(encoding="utf-8")
         .splitlines()
-        if line.startswith('    "unit_ops.')
+        if line.strip().startswith('"unit_ops.')
     }
     assert not dispatched & refused, f"both dispatched and refused: {sorted(dispatched & refused)}"
     assert dispatched | refused == set(ids), (

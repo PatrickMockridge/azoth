@@ -137,6 +137,10 @@ NAMESPACE_SUPPORT = {
         # is recorded once here rather than once per model. `pt_flash.rs` and
         # `pure_saturation.rs` are picked up by the per-model naming convention.
         "crates/azoth-eos/src/mixture.rs",
+        # The reference fugacities both the activity-coefficient model and the reactive
+        # amine models read, in Rust and Python.
+        "crates/azoth-eos/src/electrolyte_activity.rs",
+        "python/src/azoth/eos/reference/_electrolyte_activity.py",
         # The pressure iteration the two phase-boundary models share. Recorded once
         # here rather than twice under their names, for the same reason `mixture.rs`
         # is: it is one piece of code that both answers depend on.

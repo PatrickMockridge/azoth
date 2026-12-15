@@ -41,7 +41,7 @@ fn the_palette_comes_back_as_a_form_per_entry() {
     assert!(output.status.success(), "it should print");
     let document = json(&output);
     let entries = document["unit_ops"].as_array().expect("an array");
-    assert_eq!(entries.len(), 32);
+    assert_eq!(entries.len(), 33);
     assert_eq!(
         entries
             .iter()
@@ -203,7 +203,7 @@ fn the_tool_schema_is_the_command_model() {
             .as_array()
             .expect("an array")
             .len(),
-        32
+        33
     );
     assert_eq!(
         add["required"],

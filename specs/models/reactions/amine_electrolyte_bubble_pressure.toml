@@ -1,0 +1,196 @@
+id = "reactions.amine_electrolyte_bubble_pressure"
+name = "MDEA/CO2/water electrolyte bubble-point pressure"
+summary = "The bracketed incipient-vapour pressure of a chemically equilibrated MDEA/CO2/water liquid on the electrolyte-CPA equation of state."
+kind = "procedure"
+assumptions = [
+    "**one closed slate.** The analytical liquid carries the eight MDEA-slate species CO2, water, MDEA, MDEA+, H3O+, OH-, HCO3- and CO3-- in any order; another chemistry or slate is refused.\n",
+    "**the liquid is chemically equilibrated at every trial pressure.** The closed speciation is solved first at that `(T, P)`, warm-started from the previous pressure's species amounts; its reaction and charge residuals are gated before the trial is read.\n",
+    "**the incipient vapour is a fixed-point trial, not a small-beta flash.** Ions are zero in the vapour and y_i = x_i phi_i^liquid / phi_i^vapour is iterated from a CO2-rich seed; the saturation residual is sum_i x_i phi_i^liquid / phi_i^vapour - 1.\n",
+    "**pressure is bracketed and refined without derivatives.** A factor-10 scan from 1e5 Pa finds a sign change and the modified false-position iteration refines it to a residual of 1e-9 or a relative bracket of 1e-9; the result is refused if no bracket exists.\n",
+    "**the liquid is screened against a second liquid.** The normalised liquid-root screen ignores the incipient-vapour trial and refuses a negative, unresolved, seed-disagreeing or tolerance-inside distance; the 353.15 K l0.4 liquid has a negative trial.\n",
+    "**no solid, hydrate or wax phase is formed.** The model returns a vapour-saturated liquid and refuses a screened second liquid; solid, hydrate and wax phases are outside this slate.\n",
+]
+references = [
+    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `AmineSystem.calcBubblePointPressure`, `AmineSystem.getCO2PartialPressureRigorous`, `ThermodynamicOperations.bubblePointPressureFlash` and the coupled `ReactiveAmineFlash` refinement of issue #5950 / PR #5951.",
+    "`validation/neqsim/captures/amine_electrolyte_probe.tsv` - the captured bubble-point blocks for 50 wt% loading 0.2 at 313.15 K, 30 wt% loading 0.1 at 313.15 K and 50 wt% loading 0.4 at 353.15 K.",
+]
+[source]
+standard = "NeqSim master `AmineSystem` bubble-point accessors and `ThermodynamicOperations.bubblePointPressureFlash`"
+edition = "The connected liquid and incipient vapour state of `bubblePointPressureFlash(false)`, with the intended coupled reaction/phase equilibrium of issue #5950; the pressure search here is a bracket on the saturation residual rather than a tiny-beta flash."
+
+[source.neqsim]
+class = "AmineSystem"
+members = [
+    "AmineSystem.calcBubblePointPressure",
+    "AmineSystem.getCO2PartialPressureRigorous",
+    "ThermodynamicOperations.bubblePointPressureFlash",
+    "ChemicalReactionOperations.solveChemEq",
+]
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
+
+[algorithm]
+scheme = "bracketed_incipient_vapour_with_coupled_liquid_speciation"
+initialisation = "pressure_scan_from_1e5_pa"
+convergence = "absolute"
+tolerance = 1.0e-9
+max_iterations = 60
+[inputs]
+[inputs.components]
+type = "components"
+description = "the eight MDEA-slate species in any order; outputs are indexed in this order.\n"
+[inputs.chemistry]
+type = "enum"
+values = ["mdea_co2_water", "mea_co2_water", "dea_co2_water", "mdea_co2_h2s_water", "mdea_piperazine_co2_water"]
+description = "the closed electrolyte chemistry; only `mdea_co2_water` is carried, and the other four values are refused.\n"
+[inputs.moles]
+type = "vector"
+unit = "mol"
+length = "one per component"
+description = "the analytical liquid component amounts; every entry is positive and finite.\n"
+[inputs.T]
+unit = "K"
+description = "absolute temperature\n"
+[outputs]
+[outputs.bubble_pressure]
+unit = "Pa"
+description = "the pressure at which the incipient-vapour saturation residual is zero.\n"
+[outputs.incipient_vapour_composition]
+type = "vector"
+unit = "dimensionless"
+length = "one per component"
+description = "the incipient vapour mole fractions, ions zero, summing to one.\n"
+[outputs.equilibrated_liquid_composition]
+type = "vector"
+unit = "dimensionless"
+length = "one per component"
+description = "the chemically equilibrated liquid mole fractions at the returned pressure.\n"
+[outputs.saturation_residual]
+unit = "dimensionless"
+description = "`sum_i x_i phi_i^liquid / phi_i^vapour - 1` at the returned pressure.\n"
+[outputs.max_reaction_log_residual]
+unit = "dimensionless"
+description = "largest `|ln Q - ln K|` over the active standard reactions in the liquid.\n"
+[outputs.max_element_residual]
+unit = "mol"
+description = "largest non-charge element-balance residual of the liquid against the analytical amounts.\n"
+[outputs.max_charge_moles]
+unit = "mol"
+description = "absolute net charge of the equilibrium liquid.\n"
+[outputs.iterations]
+unit = "dimensionless"
+description = "pressure-scan and refinement evaluations taken.\n"
+[[valid_range]]
+quantity = "T"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute temperature; zero and below are not states"
+[[unported]]
+parameter = "chemistry"
+value = "mea_co2_water"
+class = "AmineSystem"
+capture = "validation/neqsim/captures/amine_electrolyte_probe.tsv"
+[[unported]]
+parameter = "chemistry"
+value = "dea_co2_water"
+class = "AmineSystem"
+capture = "validation/neqsim/captures/amine_electrolyte_probe.tsv"
+[[unported]]
+parameter = "chemistry"
+value = "mdea_co2_h2s_water"
+class = "AmineSystem"
+capture = "validation/neqsim/captures/amine_electrolyte_probe.tsv"
+[[unported]]
+parameter = "chemistry"
+value = "mdea_piperazine_co2_water"
+class = "AmineSystem"
+capture = "validation/neqsim/captures/amine_electrolyte_probe.tsv"
+[provenance.inputs]
+default = "caller"
+[provenance.outputs]
+default = "NeqSim bubble-point state and the coupled MDEA phase/chemistry equilibrium"
+[provenance.outputs.overrides.saturation_residual]
+source = "incipient-vapour fugacity balance `sum_i x_i phi_i^liquid / phi_i^vapour - 1`"
+[provenance.outputs.overrides.max_reaction_log_residual]
+source = "`ChemicalReactionOperations.getMaximumAbsoluteReactionLogResidual` on the equilibrated liquid"
+[provenance.algorithm.convergence]
+source = "bracketed saturation-residual refinement in this port"
+[provenance.algorithm.scheme]
+source = "`ThermodynamicOperations.bubblePointPressureFlash(false)` incipient-vapour state plus the coupled `ReactiveAmineFlash` chemistry"
+[provenance.algorithm.initialisation]
+source = "pressure scan from 1e5 Pa"
+[provenance.algorithm.max_iterations]
+source = "modified false-position refinement cap"
+[provenance.algorithm.tolerance]
+source = "saturation residual tolerance"
+[[provenance.constants]]
+name = "INCIPIENT_VAPOUR_ITERATIONS"
+value = 100
+source = "incipient-vapour fixed-point cap"
+[[provenance.constants]]
+name = "INCIPIENT_VAPOUR_TOLERANCE"
+value = 1.0e-12
+source = "incipient-vapour composition change tolerance"
+[[provenance.constants]]
+name = "BUBBLE_PRESSURE_ITERATIONS"
+value = 60
+source = "modified false-position refinement cap"
+[[provenance.constants]]
+name = "BUBBLE_RESIDUAL_TOLERANCE"
+value = 1.0e-9
+source = "saturation residual tolerance"
+[[provenance.constants]]
+name = "BUBBLE_BRACKET_RELATIVE_TOLERANCE"
+value = 1.0e-9
+source = "relative pressure bracket tolerance"
+[[provenance.constants]]
+name = "PRESSURE_SCAN_FACTOR"
+value = 10.0
+source = "factor-10 pressure bracket scan"
+[[provenance.constants]]
+name = "PRESSURE_LOW_LIMIT"
+value = 1.0e-2
+source = "lower pressure bracket scan limit"
+[[provenance.constants]]
+name = "PRESSURE_HIGH_LIMIT"
+value = 1.0e9
+source = "upper pressure bracket scan limit"
+[[provenance.constants]]
+name = "SCREEN_MAX_STEPS"
+value = 300
+source = "tangent-plane trial iteration cap"
+[[provenance.constants]]
+name = "SCREEN_FLOOR"
+value = 1.0e-50
+source = "`CO2BrinePhaseEquilibrium.FLOOR`"
+[[provenance.constants]]
+name = "SCREEN_CHANGE_TOLERANCE"
+value = 1.0e-10
+source = "tangent-plane trial composition tolerance"
+[[provenance.constants]]
+name = "SCREEN_DISTANCE_CHANGE_TOLERANCE"
+value = 1.0e-11
+source = "tangent-plane distance change tolerance for a positive early stop"
+[[provenance.constants]]
+name = "SCREEN_DISTANCE_TOLERANCE"
+value = 1.0e-8
+source = "tangent-plane distance tolerance"
+[[provenance.constants]]
+name = "SCREEN_AMBIGUITY_TOLERANCE"
+value = 1.0e-6
+source = "maximum seed spread accepted by the screen"
+[[provenance.constants]]
+name = "SCREEN_EARLY_CHANGE"
+value = 1.0e-6
+source = "early positive-screen composition change tolerance"
+[[provenance.constants]]
+name = "SCREEN_EARLY_DISTANCE"
+value = 1.0e-4
+source = "early positive-screen distance floor"
+[[provenance.constants]]
+name = "SCREEN_PHASE_MATCH_TOLERANCE"
+value = 1.0e-5
+source = "trial composition match tolerance against a known coexisting phase"
+[implementations]
+python = "azoth.reactions.amine_electrolyte_bubble_pressure"
+rust = "azoth_reactions::amine_electrolyte_bubble_pressure"

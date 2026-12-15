@@ -55,7 +55,7 @@ outlets `c'₁ … c'ₙ`, with `n(c)` the molar-flow field of a channel:
              Σᵢ ḣ(cᵢ)  =  Σⱼ ḣ(c'ⱼ) + duty    enthalpy
 ```
 
-*Status: **specified**. The `ports` layer exists: `specs/unit_ops/` declares 32 unit
+*Status: **specified**. The `ports` layer exists: `specs/unit_ops/` declares 33 unit
 operations, each with typed channels carrying a polarity and a multiplicity, and
 `azoth_process::validate` holds a flowsheet to the discipline above in Rust — a `one` port
 consumed exactly once, a `many` port at least its declared minimum (one by default), every feed

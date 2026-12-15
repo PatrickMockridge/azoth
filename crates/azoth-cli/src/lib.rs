@@ -29,3 +29,4 @@ pub mod safety;
 pub mod serve;
 pub mod session;
 pub mod sheets;
+pub mod template;

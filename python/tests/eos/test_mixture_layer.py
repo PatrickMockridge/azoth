@@ -502,3 +502,64 @@ def test_the_composition_derivative_obeys_gibbs_duhem_and_is_symmetric(
         for j in range(len(n)):
             gap = abs(d.d_ln_phi_dn[i][j] - d.d_ln_phi_dn[j][i])
             assert gap < 1e-12, f"symmetry {i},{j} is off by {gap}"
+
+
+def test_the_furst_residual_enthalpy_and_entropy_match_the_amine_capture() -> None:
+    """The electrolyte phase's residual enthalpy and entropy include the Fürst terms.
+
+    The captured aqueous phase from ``AmineElectrolyteProbe`` gives ``hres_tp`` and
+    ``sres_tp``; dividing by ``N R T`` and ``N R`` gives the dimensionless departures
+    the phase state carries. The loading-0.4 and unloaded states pin both signs, and a
+    finite difference of ``furst.solve``'s Helmholtz energy checks the stored
+    temperature derivative.
+    """
+    from azoth.eos.components import electrolyte_cpa_statoil_mixture_of
+    from azoth.eos.reference import _mixture_state
+
+    states = [
+        (
+            ["CO2", "water", "MDEA", "MDEA+", "H3O+", "OH-", "HCO3-", "CO3--"],
+            [
+                2.4731704854884080e-06,
+                0.86763725613052870,
+                0.13167591539009270,
+                7.1581288193828910e-05,
+                0.00027059640190158553,
+                3.0027089778101100e-09,
+                0.00034217454479078117,
+                7.1297832304844390e-11,
+            ],
+            -18.761469326726836,
+            -14.96353773495984,
+        ),
+        (
+            ["water", "MDEA", "MDEA+", "H3O+", "OH-", "HCO3-", "CO3--", "CO2"],
+            [
+                0.86866981461150950,
+                0.13132840246005908,
+                1.9240070270696976e-07,
+                6.9906351419831590e-07,
+                8.9136388015720700e-07,
+                1.0032705716618692e-10,
+                4.8406809802510220e-15,
+                2.4425180811600894e-15,
+            ],
+            -18.655718952736233,
+            -14.96829707428533,
+        ),
+    ]
+    t, p = 313.15, 101_325.0
+    for names, x, want_h, want_s in states:
+        fluid, _ = electrolyte_cpa_statoil_mixture_of(names)
+        reduced = reduced_parameters(fluid, t, p)
+        state = phase_state(reduced, fluid.effective_kij(t), x, liquid=True)
+        assert state.h_dep_rt == pytest.approx(want_h, rel=1e-6)
+        assert state.s_dep_r == pytest.approx(want_s, rel=1e-6)
+
+        molar_volume = state.z * 8.3144621 * t / p
+        base = _mixture_state._furst_solve(reduced, x, molar_volume)
+        step = 1e-3
+        above = _mixture_state._furst_solve(reduced_parameters(fluid, t + step, p), x, molar_volume)
+        below = _mixture_state._furst_solve(reduced_parameters(fluid, t - step, p), x, molar_volume)
+        finite_difference = t * (above.helmholtz_rt - below.helmholtz_rt) / (2.0 * step)
+        assert base.t_d_helmholtz_dt == pytest.approx(finite_difference, rel=1e-7, abs=1e-7)

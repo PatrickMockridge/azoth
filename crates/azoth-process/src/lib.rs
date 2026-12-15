@@ -10,6 +10,7 @@
 //! fluid and the state, so it runs with no argument but the document.
 
 pub(crate) mod amine_treating;
+pub mod capture_template;
 pub mod channel;
 pub mod check;
 pub mod column;
@@ -41,6 +42,10 @@ pub mod unported;
 pub mod unported_gen;
 pub mod valve;
 
+pub use capture_template::{
+    Co2CaptureBasis, Co2CapturePlan, PlanPreflight, UnimplementedUnit, co2_capture_template_plan,
+    preflight,
+};
 pub use channel::{Direction, FieldType, Multiplicity, Port, Shape};
 pub use check::{
     Diagnostic, Location, NodeRole, Severity, Target, split_node_id, validate, validate_palette,
@@ -60,14 +65,14 @@ pub use models::{
     BarrierRegisterValidationResult, BasketTestRegressionResult, BleveResult,
     BlockedOutletOverpressureResult, BlockedOutletReliefResult, BlowdownPressureProfileResult,
     BowTieResult, BubbleTransferZoneReleaseResult, CheckValveLeakReliefResult,
-    ComponentSelectiveReleaseResult, ComponentSplitterResult, CompressorResult,
-    ConsequenceAnalysisResult, ControlValveFailureReliefResult, CoolerResult, CostBomRow,
-    CostEstimationQuery, CostEstimationResult, CostEstimationResultRow, DelugeNozzleLayoutResult,
-    DepressurizationAcceptancePoint, DepressurizationAcceptanceResult, DepressurizationPoint,
-    DepressurizationResult, DistillationColumnResult, DriftFluxReleaseResult,
-    DynamicPsvSizingResult, EjectorResult, EquipmentCostEstimateResult, EscalationGraphResult,
-    EsdResponseTimeResult, EventTreeResult, ExpanderResult, FaultTreeResult, FilterResult,
-    FiniteRateReleaseResult, FireCaseReliefResult, FireMonitorCoverageResult,
+    Co2CaptureTemplateResult, ComponentSelectiveReleaseResult, ComponentSplitterResult,
+    CompressorResult, ConsequenceAnalysisResult, ControlValveFailureReliefResult, CoolerResult,
+    CostBomRow, CostEstimationQuery, CostEstimationResult, CostEstimationResultRow,
+    DelugeNozzleLayoutResult, DepressurizationAcceptancePoint, DepressurizationAcceptanceResult,
+    DepressurizationPoint, DepressurizationResult, DistillationColumnResult,
+    DriftFluxReleaseResult, DynamicPsvSizingResult, EjectorResult, EquipmentCostEstimateResult,
+    EscalationGraphResult, EsdResponseTimeResult, EventTreeResult, ExpanderResult, FaultTreeResult,
+    FilterResult, FiniteRateReleaseResult, FireCaseReliefResult, FireMonitorCoverageResult,
     FireWaterCoverageAssessmentResult, FireWaterDemandResult, FlareResult,
     FlowInducedPulsationResult, FmeaWorksheetResult, GasDispersionResult, GasScrubberResult,
     GaussianPlumeResult, GibbsReactorResult, HazardousAreaResult, HazopConsequencePopulationResult,
@@ -98,18 +103,19 @@ pub use models::{
     alarp_audit, anti_surge_recycle, api14c_safe_chart, api537_flare_flame_model,
     barrier_register_validation, basket_test_regression, bleve, blocked_outlet_relief,
     blowdown_pressure_profile, bow_tie, bubble_transfer_zone_release, check_valve_leak_relief,
-    component_selective_release, component_splitter, compressor, consequence_analysis,
-    control_valve_failure_relief, cooler, cost_estimation, deluge_nozzle_layout, depressurization,
-    depressurization_acceptance, distillation_column, drift_flux_release, dynamic_psv_sizing,
-    ejector, equipment_cost_estimate, escalation_graph, esd_response_time, event_tree, expander,
-    fault_tree, filter, finite_rate_release, fire_case_relief, fire_monitor_coverage,
-    fire_water_coverage_assessment, fire_water_demand, flare, flow_induced_pulsation_screening,
-    fmea_worksheet, gas_blowby, gas_dispersion, gas_scrubber, gaussian_plume, gibbs_reactor,
-    hazardous_area, hazop_consequence_population, hazop_template, heat_exchanger, heater,
-    heavy_gas_dispersion, hem_release, ideal_gas_fanno_release, ideal_gas_release, inherent_safety,
-    jet_fire, leak_blowdown, legacy_screening_release, lopa, mah_bow_tie_skeleton, manifold,
-    map_turbo_expander_compressor, mass_balance_leak_detection, mdmt, mercury_removal_bed, mixer,
-    nog070_sil_determination, norsok_p002_compliance, open_drain_review, overpressure_acceptance,
+    co2_capture_template, component_selective_release, component_splitter, compressor,
+    consequence_analysis, control_valve_failure_relief, cooler, cost_estimation,
+    deluge_nozzle_layout, depressurization, depressurization_acceptance, distillation_column,
+    drift_flux_release, dynamic_psv_sizing, ejector, equipment_cost_estimate, escalation_graph,
+    esd_response_time, event_tree, expander, fault_tree, filter, finite_rate_release,
+    fire_case_relief, fire_monitor_coverage, fire_water_coverage_assessment, fire_water_demand,
+    flare, flow_induced_pulsation_screening, fmea_worksheet, gas_blowby, gas_dispersion,
+    gas_scrubber, gaussian_plume, gibbs_reactor, hazardous_area, hazop_consequence_population,
+    hazop_template, heat_exchanger, heater, heavy_gas_dispersion, hem_release,
+    ideal_gas_fanno_release, ideal_gas_release, inherent_safety, jet_fire, leak_blowdown,
+    legacy_screening_release, lopa, mah_bow_tie_skeleton, manifold, map_turbo_expander_compressor,
+    mass_balance_leak_detection, mdmt, mercury_removal_bed, mixer, nog070_sil_determination,
+    norsok_p002_compliance, open_drain_review, overpressure_acceptance,
     overpressure_protection_study, packed_column, pfp_demand, pipe, pipe_fire_rupture,
     pipe_fire_rupture_material, pipeline_pressure_protection, piping_fiv_gas, piping_fiv_liquid,
     plug_flow_reactor, pool_fire, porous_media_self_heating, prescribed_slip_release, probit,

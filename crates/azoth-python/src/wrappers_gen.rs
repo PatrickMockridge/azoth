@@ -16163,6 +16163,144 @@ pub fn water_correlations(
         .map_err(|e| to_pyerr(py, e))
 }
 
+/// MDEA/CO2/water electrolyte bubble-point pressure.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (components, chemistry, moles, T))]
+#[pyo3(text_signature = "(components, chemistry, moles, T)")]
+#[allow(non_snake_case)] // symbols from the published equation
+pub fn amine_electrolyte_bubble_pressure(
+    py: Python<'_>,
+    components: Vec<String>,
+    chemistry: &str,
+    moles: Vec<f64>,
+    T: f64,
+) -> PyResult<crate::transport_gen::PyAmineElectrolyteBubblePressureResult> {
+    azoth_reactions::amine_electrolyte_bubble_pressure::amine_electrolyte_bubble_pressure(
+        chemistry,
+        &components,
+        &moles,
+        kelvins(T),
+    )
+    .map(|r| crate::transport_gen::PyAmineElectrolyteBubblePressureResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
+/// Closed MDEA/CO2/water aqueous electrolyte speciation.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (components, moles, T, P))]
+#[pyo3(text_signature = "(components, moles, T, P)")]
+#[allow(non_snake_case)] // symbols from the published equation
+pub fn amine_electrolyte_speciation(
+    py: Python<'_>,
+    components: Vec<String>,
+    moles: Vec<f64>,
+    T: f64,
+    P: f64,
+) -> PyResult<crate::transport_gen::PyAmineElectrolyteSpeciationResult> {
+    azoth_reactions::amine_electrolyte_speciation::amine_electrolyte_speciation(
+        &components,
+        &moles,
+        kelvins(T),
+        pascals(P),
+    )
+    .map(|r| crate::transport_gen::PyAmineElectrolyteSpeciationResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
+/// Coupled MDEA/CO2/water electrolyte TP flash.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (components, chemistry, moles, T, P))]
+#[pyo3(text_signature = "(components, chemistry, moles, T, P)")]
+#[allow(non_snake_case)] // symbols from the published equation
+pub fn amine_electrolyte_tp_flash(
+    py: Python<'_>,
+    components: Vec<String>,
+    chemistry: &str,
+    moles: Vec<f64>,
+    T: f64,
+    P: f64,
+) -> PyResult<crate::transport_gen::PyAmineElectrolyteTpFlashResult> {
+    azoth_reactions::amine_electrolyte_tp_flash::amine_electrolyte_tp_flash(
+        chemistry,
+        &components,
+        &moles,
+        kelvins(T),
+        pascals(P),
+    )
+    .map(|r| crate::transport_gen::PyAmineElectrolyteTpFlashResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
+/// AmineSystem bubble point and rigorous CO2 partial pressure.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (amine_type, temperature, pressure, amine_mass_fraction, co2_loading, h2s_loading, piperazine_mass_fraction))]
+#[pyo3(
+    text_signature = "(amine_type, temperature, pressure, amine_mass_fraction, co2_loading, h2s_loading, piperazine_mass_fraction)"
+)]
+#[allow(clippy::too_many_arguments)] // The signature is the spec's declared inputs.
+pub fn amine_system_bubble_point(
+    py: Python<'_>,
+    amine_type: &str,
+    temperature: Option<f64>,
+    pressure: Option<f64>,
+    amine_mass_fraction: Option<f64>,
+    co2_loading: Option<f64>,
+    h2s_loading: Option<f64>,
+    piperazine_mass_fraction: Option<f64>,
+) -> PyResult<crate::transport_gen::PyAmineSystemBubblePointResult> {
+    azoth_reactions::amine_system_bubble_point::amine_system_bubble_point(
+        amine_type,
+        temperature.map(kelvins),
+        pressure.map(pascals),
+        amine_mass_fraction,
+        co2_loading,
+        h2s_loading,
+        piperazine_mass_fraction,
+    )
+    .map(|r| crate::transport_gen::PyAmineSystemBubblePointResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
+/// AmineSystem runTPflash on the coupled electrolyte slate.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (amine_type, temperature, pressure, amine_mass_fraction, co2_loading, h2s_loading, piperazine_mass_fraction))]
+#[pyo3(
+    text_signature = "(amine_type, temperature, pressure, amine_mass_fraction, co2_loading, h2s_loading, piperazine_mass_fraction)"
+)]
+#[allow(clippy::too_many_arguments)] // The signature is the spec's declared inputs.
+pub fn amine_system_flash(
+    py: Python<'_>,
+    amine_type: &str,
+    temperature: Option<f64>,
+    pressure: Option<f64>,
+    amine_mass_fraction: Option<f64>,
+    co2_loading: Option<f64>,
+    h2s_loading: Option<f64>,
+    piperazine_mass_fraction: Option<f64>,
+) -> PyResult<crate::transport_gen::PyAmineSystemFlashResult> {
+    azoth_reactions::amine_system_flash::amine_system_flash(
+        amine_type,
+        temperature.map(kelvins),
+        pressure.map(pascals),
+        amine_mass_fraction,
+        co2_loading,
+        h2s_loading,
+        piperazine_mass_fraction,
+    )
+    .map(|r| crate::transport_gen::PyAmineSystemFlashResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
 /// Reactive chemical equilibrium by the Smith-Missen method.
 ///
 /// All arguments are SI magnitudes. See the module documentation for why.

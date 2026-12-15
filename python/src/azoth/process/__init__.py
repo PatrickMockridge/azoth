@@ -35,6 +35,7 @@ from azoth.core.result import (
     BowTieResult,
     BubbleTransferZoneReleaseResult,
     CheckValveLeakReliefResult,
+    Co2CaptureTemplateResult,
     ComponentSelectiveReleaseResult,
     ComponentSplitterResult,
     CompressorResult,
@@ -158,12 +159,16 @@ from azoth.core.result import (
 )
 from azoth.core.units import Q
 from azoth.process.flowsheet import (
+    Co2CapturePlan,
     FlowsheetResult,
     FlowsheetStream,
+    PlanPreflight,
     Residuals,
     Session,
     TearResult,
+    UnimplementedUnit,
     catalogue,
+    co2_capture_template_plan,
     forms,
     run_flowsheet,
     tools,
@@ -171,12 +176,15 @@ from azoth.process.flowsheet import (
 from azoth.process.kernels import Stream
 
 __all__ = [
+    "Co2CapturePlan",
     "FlowsheetResult",
     "FlowsheetStream",
+    "PlanPreflight",
     "Residuals",
     "Session",
     "Stream",
     "TearResult",
+    "UnimplementedUnit",
     "absorption_column",
     "acoustic_induced_vibration_screening",
     "active_fire_protection_screening",
@@ -194,6 +202,7 @@ __all__ = [
     "bubble_transfer_zone_release",
     "catalogue",
     "check_valve_leak_relief",
+    "co2_capture_template_plan",
     "component_selective_release",
     "component_splitter",
     "compressor",
@@ -412,6 +421,7 @@ _MULTI_VESSEL_BLOWDOWN_STUDY = "process.multi_vessel_blowdown_study"
 _NON_EQUILIBRIUM_BLOWDOWN = "process.non_equilibrium_blowdown"
 _SEPARATOR = "process.separator"
 _SEPARATOR_CAPACITY_ASSESSMENT = "process.separator_capacity_assessment"
+_CO2_CAPTURE_TEMPLATE = "process.co2_capture_template"
 _SIMPLE_AMINE_ABSORBER = "process.simple_amine_absorber"
 _SIMPLE_AMINE_REGENERATOR = "process.simple_amine_regenerator"
 _SEPARATOR_PERFORMANCE = "process.separator_performance"
@@ -1797,6 +1807,32 @@ def check_valve_leak_relief(
         downstream_pressure=downstream_pressure,
         discharge_coefficient=discharge_coefficient,
         scenario_name=scenario_name,
+    )
+
+
+def co2_capture_template(
+    amine_type: str | None = None,
+    feed_components: list[str] | None = None,
+    feed_z: list[float] | None = None,
+    gas_flow_rate: Q | None = None,
+    amine_mass_fraction: float | None = None,
+    co2_removal_target: float | None = None,
+    rich_loading: float | None = None,
+    lean_loading: float | None = None,
+) -> Co2CaptureTemplateResult:
+    """Run the CO2 capture template's solvent screening estimates.
+
+    See :func:`azoth.process.reference.co2_capture_template`.
+    """
+    return resolve(_CO2_CAPTURE_TEMPLATE)(  # type: ignore[no-any-return]
+        amine_type=amine_type,
+        feed_components=feed_components,
+        feed_z=feed_z,
+        gas_flow_rate=gas_flow_rate,
+        amine_mass_fraction=amine_mass_fraction,
+        co2_removal_target=co2_removal_target,
+        rich_loading=rich_loading,
+        lean_loading=lean_loading,
     )
 
 

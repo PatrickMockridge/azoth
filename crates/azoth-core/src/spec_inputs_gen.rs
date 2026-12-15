@@ -414,6 +414,7 @@
 //!   - specs/models/process/bow_tie.toml
 //!   - specs/models/process/bubble_transfer_zone_release.toml
 //!   - specs/models/process/check_valve_leak_relief.toml
+//!   - specs/models/process/co2_capture_template.toml
 //!   - specs/models/process/component_selective_release.toml
 //!   - specs/models/process/component_splitter.toml
 //!   - specs/models/process/compressor.toml
@@ -558,6 +559,11 @@
 //!   - specs/models/pvt/tune_to_saturation.toml
 //!   - specs/models/pvt/van_everdingen_hurst_aquifer.toml
 //!   - specs/models/pvt/water_correlations.toml
+//!   - specs/models/reactions/amine_electrolyte_bubble_pressure.toml
+//!   - specs/models/reactions/amine_electrolyte_speciation.toml
+//!   - specs/models/reactions/amine_electrolyte_tp_flash.toml
+//!   - specs/models/reactions/amine_system_bubble_point.toml
+//!   - specs/models/reactions/amine_system_flash.toml
 //!   - specs/models/reactions/chemical_equilibrium.toml
 //!   - specs/calcs/reactions/equilibrium_constant.toml
 //!   - specs/models/reactions/kinetic_rate_law.toml
@@ -5349,6 +5355,28 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
         "discharge_coefficient",
         "dimensionless",
     ),
+    ("process.co2_capture_template", "feed_z", "dimensionless"),
+    ("process.co2_capture_template", "gas_flow_rate", "mass_rate"),
+    (
+        "process.co2_capture_template",
+        "amine_mass_fraction",
+        "dimensionless",
+    ),
+    (
+        "process.co2_capture_template",
+        "co2_removal_target",
+        "dimensionless",
+    ),
+    (
+        "process.co2_capture_template",
+        "rich_loading",
+        "dimensionless",
+    ),
+    (
+        "process.co2_capture_template",
+        "lean_loading",
+        "dimensionless",
+    ),
     (
         "process.component_selective_release",
         "upstream_z",
@@ -9679,6 +9707,86 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
         "pvt.van_everdingen_hurst_aquifer",
         "pressure_drop",
         "pressure",
+    ),
+    (
+        "reactions.amine_electrolyte_bubble_pressure",
+        "moles",
+        "amount",
+    ),
+    (
+        "reactions.amine_electrolyte_bubble_pressure",
+        "T",
+        "thermodynamic_temperature",
+    ),
+    ("reactions.amine_electrolyte_speciation", "moles", "amount"),
+    (
+        "reactions.amine_electrolyte_speciation",
+        "T",
+        "thermodynamic_temperature",
+    ),
+    ("reactions.amine_electrolyte_speciation", "P", "pressure"),
+    ("reactions.amine_electrolyte_tp_flash", "moles", "amount"),
+    (
+        "reactions.amine_electrolyte_tp_flash",
+        "T",
+        "thermodynamic_temperature",
+    ),
+    ("reactions.amine_electrolyte_tp_flash", "P", "pressure"),
+    (
+        "reactions.amine_system_bubble_point",
+        "temperature",
+        "thermodynamic_temperature",
+    ),
+    (
+        "reactions.amine_system_bubble_point",
+        "pressure",
+        "pressure",
+    ),
+    (
+        "reactions.amine_system_bubble_point",
+        "amine_mass_fraction",
+        "dimensionless",
+    ),
+    (
+        "reactions.amine_system_bubble_point",
+        "co2_loading",
+        "dimensionless",
+    ),
+    (
+        "reactions.amine_system_bubble_point",
+        "h2s_loading",
+        "dimensionless",
+    ),
+    (
+        "reactions.amine_system_bubble_point",
+        "piperazine_mass_fraction",
+        "dimensionless",
+    ),
+    (
+        "reactions.amine_system_flash",
+        "temperature",
+        "thermodynamic_temperature",
+    ),
+    ("reactions.amine_system_flash", "pressure", "pressure"),
+    (
+        "reactions.amine_system_flash",
+        "amine_mass_fraction",
+        "dimensionless",
+    ),
+    (
+        "reactions.amine_system_flash",
+        "co2_loading",
+        "dimensionless",
+    ),
+    (
+        "reactions.amine_system_flash",
+        "h2s_loading",
+        "dimensionless",
+    ),
+    (
+        "reactions.amine_system_flash",
+        "piperazine_mass_fraction",
+        "dimensionless",
     ),
     (
         "reactions.chemical_equilibrium",

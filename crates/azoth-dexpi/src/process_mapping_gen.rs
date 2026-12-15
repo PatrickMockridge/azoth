@@ -157,7 +157,13 @@ pub static PROCESS_UNITS: &[UnitMapping] = &[
         azoth_id: "unit_ops.simple_absorber",
         disposition: Disposition::Refused,
         dexpi_types: &[],
-        note: "This unit is UNRUNNABLE in this port (its chemistry is outside the port’s kernels), so it cannot be exported as a calculated step.",
+        note: "This unit is UNRUNNABLE in this port (the SimpleAbsorber fixed-point loop does not converge in the NeqSim oracle, so no fixed-point state exists to carry), so it cannot be exported as a calculated step.",
+    },
+    UnitMapping {
+        azoth_id: "unit_ops.simple_teg_absorber",
+        disposition: Disposition::Refused,
+        dexpi_types: &[],
+        note: "This unit is UNRUNNABLE in this port (its three-phase contactor kernel is outside the port’s kernels), so it cannot be exported as a calculated step.",
     },
     UnitMapping {
         azoth_id: "unit_ops.splitter",
@@ -256,5 +262,5 @@ pub const FAITHFUL_COUNT: usize = 11;
 /// Lossy mappings: 10.
 pub const LOSSY_COUNT: usize = 10;
 
-/// Refused mappings: 11.
-pub const REFUSED_COUNT: usize = 11;
+/// Refused mappings: 12.
+pub const REFUSED_COUNT: usize = 12;

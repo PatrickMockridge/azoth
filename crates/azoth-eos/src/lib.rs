@@ -132,6 +132,7 @@ pub mod dew_temperature_der;
 pub mod dual;
 pub mod effective_diffusion;
 pub mod electrolyte;
+pub mod electrolyte_activity;
 pub mod electrolyte_cpa_statoil_phase;
 pub mod electrolyte_phase_boundary_pressure;
 pub mod electrolyte_scale_calculator;

@@ -10654,6 +10654,43 @@ class CheckValveLeakReliefResult(_HasWarnings):
 
 
 @dataclass(frozen=True, slots=True, eq=False)
+class Co2CaptureTemplateResult(_HasWarnings):
+    """Result of ``process.co2_capture_template``."""
+
+    CALC_ID: ClassVar[str] = "process.co2_capture_template"
+
+    #: the resolved canonical amine display name, MEA, DEA, MDEA or MDEA+PZ.
+    amine_name: str
+
+    #: the selected amine row's typical mass fraction, 0.30/0.35/0.45/0.40.
+    typical_concentration: float
+
+    #: the selected amine row's recommended reboiler temperature, the class Celsius value plus 273.15.
+    reboiler_temperature: Q
+
+    #: the selected amine row's maximum rich loading, 0.45/0.50/0.55/0.60.
+    max_rich_loading: float
+
+    #: `estimateAmineLoss` for the selected amine, the class kg/MMscf converted to kg/m**3; its gas-flow argument is unread.
+    amine_loss: Q
+
+    #: whether the feed's component names contain a CO2-like component; false when no feed is supplied.
+    is_applicable: bool
+
+    #: the first CO2-like feed component's z, or 0.15 when none matches; present with the feed group.
+    co2_fraction: float | None
+
+    #: `estimateAmineCirculationRate`, the class kg/hr converted to kg/s; present with the circulation group.
+    amine_circulation_rate: Q | None
+
+    #: `calculateSpecificReboilerDuty`, the class GJ/tonne CO2 converted to J/kg; present with the duty pair.
+    specific_reboiler_duty: Q | None
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
 class ComponentSelectiveReleaseResult(_HasWarnings):
     """Result of ``process.component_selective_release``."""
 
@@ -17716,6 +17753,191 @@ class WaterCorrelationsResult(_HasWarnings):
 
     #: one row per input row, in caller order; only the fields the calculation answers are present.
     queries: tuple[WaterResultRow, ...]
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class AmineElectrolyteBubblePressureResult(_HasWarnings):
+    """Result of ``reactions.amine_electrolyte_bubble_pressure``."""
+
+    CALC_ID: ClassVar[str] = "reactions.amine_electrolyte_bubble_pressure"
+
+    #: the pressure at which the incipient-vapour saturation residual is zero.
+    bubble_pressure: Q
+
+    #: the incipient vapour mole fractions, ions zero, summing to one.
+    incipient_vapour_composition: tuple[float, ...]
+
+    #: the chemically equilibrated liquid mole fractions at the returned pressure.
+    equilibrated_liquid_composition: tuple[float, ...]
+
+    #: `sum_i x_i phi_i^liquid / phi_i^vapour - 1` at the returned pressure.
+    saturation_residual: float
+
+    #: largest `|ln Q - ln K|` over the active standard reactions in the liquid.
+    max_reaction_log_residual: float
+
+    #: largest non-charge element-balance residual of the liquid against the analytical amounts.
+    max_element_residual: Q
+
+    #: absolute net charge of the equilibrium liquid.
+    max_charge_moles: Q
+
+    #: pressure-scan and refinement evaluations taken.
+    iterations: int
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class AmineElectrolyteSpeciationResult(_HasWarnings):
+    """Result of ``reactions.amine_electrolyte_speciation``."""
+
+    CALC_ID: ClassVar[str] = "reactions.amine_electrolyte_speciation"
+
+    #: the certified equilibrium species amounts
+    amounts: tuple[Q, ...]
+
+    #: the equilibrium mole fractions `amounts / sum(amounts)`
+    mole_fractions: tuple[float, ...]
+
+    #: `gamma_i = exp(ln phi_i - ln phi_i^reference)` at the answer, with the component databank's reference state
+    activity_coefficients: tuple[float, ...]
+
+    #: `-log10(x_H3O+ * gamma_H3O+)`, the activity-based pH of `Phase.getpH`
+    ph: float
+
+    #: the phase's `sum(z_i n_i)` at the answer, in moles of elementary charge
+    net_charge_moles: Q
+
+    #: the largest absolute element-balance residual `|A n - A n0|` over the non-charge element rows
+    max_element_residual: Q
+
+    #: the largest `|ln Q - ln K|` over the active standard reaction set, evaluated with the final activity coefficients
+    max_reaction_log_residual: float
+
+    #: outer activity/chemistry passes taken before certification
+    iterations: int
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class AmineElectrolyteTpFlashResult(_HasWarnings):
+    """Result of ``reactions.amine_electrolyte_tp_flash``."""
+
+    CALC_ID: ClassVar[str] = "reactions.amine_electrolyte_tp_flash"
+
+    #: number of phases: two for gas plus aqueous, one for aqueous alone.
+    phase_count: int
+
+    #: `gas` then `aqueous`, or `aqueous` alone.
+    phase_type: tuple[str, ...]
+
+    #: phase mole fractions summing to one.
+    phase_fractions: tuple[float, ...]
+
+    #: component amounts in each phase, in the caller's component order.
+    phase_moles: tuple[tuple[Q, ...], ...]
+
+    #: each phase's mole fractions; ions are zero in the gas phase.
+    phase_composition: tuple[tuple[float, ...], ...]
+
+    #: gas-phase fraction, or zero for the single aqueous phase.
+    vapour_fraction: float
+
+    #: phase-mole weighted eos.molar_enthalpy_entropy enthalpy of the returned phases.
+    molar_enthalpy: Q
+
+    #: `-log10(x_H3O+ * gamma_H3O+)` of the aqueous phase.
+    aqueous_ph: float
+
+    #: x_CO2 of phase 0 (gas when two-phase, aqueous when one-phase) times pressure.
+    co2_partial_pressure: Q
+
+    #: largest molecular `|ln(x_g phi_g / x_a phi_a)|`; zero for one phase.
+    max_log_fugacity_residual: float
+
+    #: largest `|ln Q - ln K|` over the active standard reaction rows at the answer.
+    max_reaction_log_residual: float
+
+    #: largest non-charge element-balance residual against the feed inventory.
+    max_element_residual: Q
+
+    #: absolute net charge of the returned phase inventory.
+    max_charge_moles: Q
+
+    #: chemistry updates applied by the coupled loop; single-aqueous path reports the speciation passes.
+    iterations: int
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class AmineSystemBubblePointResult(_HasWarnings):
+    """Result of ``reactions.amine_system_bubble_point``."""
+
+    CALC_ID: ClassVar[str] = "reactions.amine_system_bubble_point"
+
+    #: the bubble-point pressure, absent when the bubble solve fails or is refused.
+    bubble_pressure: Q | None
+
+    #: `x_CO2` of phase 0 times the bubble pressure, absent on the same failure.
+    co2_partial_pressure_rigorous: Q | None
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class AmineSystemFlashResult(_HasWarnings):
+    """Result of ``reactions.amine_system_flash``."""
+
+    CALC_ID: ClassVar[str] = "reactions.amine_system_flash"
+
+    #: number of phases: two for gas plus aqueous, one for aqueous alone.
+    phase_count: int
+
+    #: `gas` then `aqueous`, or `aqueous` alone.
+    phase_type: tuple[str, ...]
+
+    #: phase mole fractions summing to one.
+    phase_fractions: tuple[float, ...]
+
+    #: component amounts in each phase, in the builder's component order.
+    phase_moles: tuple[tuple[Q, ...], ...]
+
+    #: each phase's mole fractions; ions are zero in the gas phase.
+    phase_composition: tuple[tuple[float, ...], ...]
+
+    #: gas-phase fraction, or zero for the one-aqueous state.
+    vapour_fraction: float
+
+    #: activity pH of the aqueous phase: phase 1 in the two-phase state, phase 0 in the one-aqueous state.
+    aqueous_ph: float
+
+    #: phase-mole weighted molar enthalpy of the returned phases.
+    molar_enthalpy: Q
+
+    #: largest molecular `|ln(x_g phi_g / x_a phi_a)|`; zero for one phase.
+    max_log_fugacity_residual: float
+
+    #: largest `|ln Q - ln K|` over the active standard reactions at the answer.
+    max_reaction_log_residual: float
+
+    #: largest non-charge element-balance residual against the feed inventory.
+    max_element_residual: Q
+
+    #: absolute net charge of the returned phase inventory.
+    max_charge_moles: Q
+
+    #: chemistry updates applied by the coupled loop.
+    iterations: int
 
     #: Caveats.
     warnings: tuple[Warning, ...]

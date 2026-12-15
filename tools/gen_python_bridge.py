@@ -105,6 +105,7 @@ ARGUMENT_DEFAULTS: dict[tuple[str, str], str] = {
     ("process.rate_based_packed_column", "transfer_components"): "[]",
     ("process.simple_amine_absorber", "sour_gas_components"): "[]",
     ("process.simple_amine_absorber", "lean_amine_components"): "[]",
+    ("process.co2_capture_template", "feed_components"): "[]",
     # The fluid is stated by names or by a record slate, exactly one; an absent name list is
     # the empty one, which the wrapper maps back to `None` so the alternative can be read.
     ("eos.umr_pru_mc_flash", "components"): "[]",
@@ -194,6 +195,7 @@ def _blank(text: str) -> str:
     return rust_index._blank_comments(text)
 
 
+@cache
 def public_signatures() -> dict[str, ast.FunctionDef]:
     """Every public wrapper, by the name it is called by.
 
@@ -211,6 +213,7 @@ def public_signatures() -> dict[str, ast.FunctionDef]:
     return out
 
 
+@cache
 def wrapper_forwards() -> dict[str, dict[str, str]]:
     """What each public wrapper passes to `resolve(id)(...)`, by argument name.
 
@@ -252,6 +255,7 @@ def wrapper_forwards() -> dict[str, dict[str, str]]:
     return out
 
 
+@cache
 def namespace_imports() -> dict[str, str]:
     """Every name the public wrappers import, and a one-name import line for each.
 
@@ -273,6 +277,7 @@ def namespace_imports() -> dict[str, str]:
     return out
 
 
+@cache
 def core_signatures() -> dict[str, tuple[list[str], str]]:
     """`_core.pyi`: each function's parameters, and the result class it answers with."""
     tree = ast.parse(CORE_PYI.read_text(encoding="utf-8"), filename=str(CORE_PYI))
@@ -285,6 +290,7 @@ def core_signatures() -> dict[str, tuple[list[str], str]]:
     return out
 
 
+@cache
 def transport_fields() -> dict[str, dict[str, str]]:
     """`transport_gen.rs`: field name -> Rust transport type, by class name without the `Py`."""
     text = _blank(TRANSPORT.read_text(encoding="utf-8"))
@@ -297,6 +303,7 @@ def transport_fields() -> dict[str, dict[str, str]]:
     return out
 
 
+@cache
 def wrapper_types() -> dict[str, dict[str, str]]:
     """The extension's own parameters, by wrapper name, as the Rust types pyo3 publishes.
 
@@ -450,41 +457,39 @@ def _reference_scan(path: Path) -> tuple[frozenset[str], frozenset[str], dict[st
     return frozenset(calls), frozenset(sentences), imports
 
 
-def _molar_mass_reason(calc_id: str, seen: set[str]) -> str | None:
-    """The sentence for `calc_id`, from its own guard or the guard of the id it delegates to.
-
-    Two sentences in one file is a question this cannot answer - which guard the boundary is
-    reproducing - and two delegations that both carry one is the same question one level out, so
-    either stops rather than picking.
-    """
-    if calc_id in seen:
-        return None
+def _molar_mass_reason(calc_id: str, _seen: set[str]) -> str | None:
     path = _reference_path(calc_id)
     if path is None:
         return None
-    return _reason_in_file(path, seen | {calc_id}, set())
+    reasons = _reasons_in_file(path, frozenset())
+    return next(iter(reasons)) if len(reasons) == 1 else None
 
 
-def _reason_in_file(path: Path, seen: set[str], seen_files: set[Path]) -> str | None:
-    """The guard sentence in one reference file, following its calls and imports."""
-    if path in seen_files:
-        return None
-    seen_files = seen_files | {path}
+_REASONS: dict[Path, frozenset[str]] = {}
+
+
+def _reasons_in_file(path: Path, stack: frozenset[Path]) -> frozenset[str]:
+    cached = _REASONS.get(path)
+    if cached is not None:
+        return cached
+    if path in stack:
+        return frozenset()
     calls, sentences, imports = _reference_scan(path)
     if sentences:
-        return next(iter(sentences)) if len(sentences) == 1 else None
+        result = frozenset(sentences)
+        _REASONS[path] = result
+        return result
     delegations = function_ids()
-    below = {
-        reason
-        for name in sorted(calls & set(delegations))
-        if (reason := _molar_mass_reason(delegations[name], seen)) is not None
-    }
-    below |= {
-        reason
-        for name in sorted(set(calls) & set(imports))
-        if (reason := _reason_in_file(imports[name], seen, seen_files)) is not None
-    }
-    return next(iter(below)) if len(below) == 1 else None
+    out: set[str] = set()
+    for name in sorted(calls & set(delegations)):
+        below = _reference_path(delegations[name])
+        if below is not None:
+            out |= _reasons_in_file(below, stack | {path})
+    for name in sorted(set(calls) & set(imports)):
+        out |= _reasons_in_file(imports[name], stack | {path})
+    result = frozenset(out)
+    _REASONS[path] = result
+    return result
 
 
 def rust_result(calc_id: str) -> rust_index.ResultType:

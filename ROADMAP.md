@@ -697,7 +697,11 @@ Port on demand, as a caller needs them:
   The simple treating pair `SimpleAmineAbsorber` and `SimpleAmineRegenerator` are
   `process.simple_amine_absorber` and `process.simple_amine_regenerator`: the acid-gas
   removal run and design screening, and the rich-amine stripping, lean and acid-gas
-  outlets and reboiler-duty split.
+  outlets and reboiler-duty split. `CO2CaptureTemplate` is
+  `process.co2_capture_template`: the four-row amine table, parsing, applicability,
+  circulation estimate, specific reboiler duty and amine loss; its `create` flowsheet
+  constructor composes `SimpleTEGAbsorber` and the equipment train, and its unit list is
+  recorded in the capture.
 - **Adsorption.** Carried by four ids over the vendored `AdsorptionParameters` table:
   `LangmuirAdsorption` as `eos.langmuir_adsorption`, `FreundlichAdsorption` as
   `eos.freundlich_adsorption`, `SipsAdsorption` as `eos.sips_adsorption` and
@@ -742,15 +746,22 @@ complete rather than silent about them:
 unit-operation tier, which the specification puts at tranche P11, and the flowsheet executor
 at P12. It is founded on the process calculus — `crates/azoth-process` carries the channel
 types, the stream record, the palette loader, the checker and the executor, and `specs/unit_ops/`
-declares 32 unit operations of which **31 carry kernels**. The one that does not says why, and
-the executor refuses it by name. **`unit_ops.simple_absorber` is refused on measured
+declares 33 unit operations of which **31 carry kernels**. The two that do not say why, and
+the executor refuses them by name. **`unit_ops.simple_absorber` is refused on measured
 evidence**: `SimpleAbsorber` is not the stage-wise absorber its ports describe but a fixed-point
-loop over MDEA/CO₂ loading whose `setNumberOfStages` writes a field its `run` never reads, and a
-faithful port needs the MDEA/CO₂ chemical-reaction TP flash P8 declined: `run` adds MDEA and
-water, calls `chemicalReactionInit()` and `setMixingRule(4)`, then flashes the chemical system.
-The ionic branch of `reactions.reactive_tp_flash` is what would close it; the screening
-correlations are already `eos.amine_system`'s, and the electrolyte-CPA flash sits in
-`tier4.cpa.port`. That names what would close it, which is the point: it is not "out of scope".
+loop over MDEA/CO₂ loading whose `setNumberOfStages` writes a field its `run` never reads:
+`run` adds MDEA and water, calls `chemicalReactionInit()` and `setMixingRule(4)`, then flashes
+the chemical system. **The amine electrolyte chemistry has since landed** as
+`reactions.amine_electrolyte_tp_flash`, `reactions.amine_electrolyte_bubble_pressure`,
+`reactions.amine_system_flash` and `reactions.amine_system_bubble_point`, but the fixed-point
+block is not built because the oracle fails: the NeqSim probe captures no fixed-point state -
+all three targets hit the 30-iteration cap (target 0.00 ends at residual `-0.01809`), and
+targets 0.75 and 0.50 lose the aqueous phase while the loading reads a stale phase 1. The
+class failure is recorded and no convergence path is invented. `process.simple_amine_absorber`
+and `unit_ops.simple_teg_absorber` are the separate absorber ports.
+**`unit_ops.simple_teg_absorber` is declared with its four ports and stage parameter, and its
+`SimpleTEGAbsorber` kernel is a separate unit-op port**: the CO2 capture template plan's preflight
+reports the contactor as unimplemented and the plan as not runnable.
 
 **The distillation column is no longer parked, and the family it founded is ported.**
 `unit_ops.distillation_column` is the one entry that is a solver rather than a composition of

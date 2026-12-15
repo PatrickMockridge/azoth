@@ -1672,6 +1672,7 @@ impl Mixture {
         // enthalpy's association term is `A/(RT) - T d(A/RT)/dT`, which is why the
         // kernel carries that derivative at all.
         let mut assoc_dep_rt = 0.0;
+        let mut furst_dep_rt = 0.0;
         if let Some(association) = self.association() {
             let r_t = R * reduced.t_kelvin;
             // `reduced.b[i]` is `b_i P/(R T)`, so this is the covolume in m3/mol. The
@@ -1704,6 +1705,7 @@ impl Mixture {
             for (value, addition) in ln_phi.iter_mut().zip(&solution.ln_phi) {
                 *value += addition;
             }
+            furst_dep_rt = -solution.t_d_helmholtz_dt;
         }
 
         // The mixture's departure functions. `psi_bar` is the composition-weighted
@@ -1747,7 +1749,7 @@ impl Mixture {
             Some(state) => state.t_d_alpha_mix / self.cubic.delta_diff(),
             None => coefficient * (psi_bar - 1.0),
         };
-        let h_dep_rt = (z - 1.0) + excess * i_term + assoc_dep_rt;
+        let h_dep_rt = (z - 1.0) + excess * i_term + assoc_dep_rt + furst_dep_rt;
         let s_dep_r = h_dep_rt
             - ln_phi
                 .iter()

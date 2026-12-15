@@ -46,6 +46,7 @@ pub mod blowdown_pressure_profile;
 pub mod bow_tie;
 pub mod bubble_transfer_zone_release;
 pub mod check_valve_leak_relief;
+pub mod co2_capture_template;
 pub mod component_selective_release;
 pub mod component_splitter;
 pub mod compressor;
@@ -223,6 +224,7 @@ pub use bubble_transfer_zone_release::{
     BubbleTransferZoneReleaseResult, bubble_transfer_zone_release,
 };
 pub use check_valve_leak_relief::{CheckValveLeakReliefResult, check_valve_leak_relief};
+pub use co2_capture_template::{Co2CaptureTemplateResult, co2_capture_template};
 pub use component_selective_release::{
     ComponentSelectiveReleaseResult, component_selective_release,
 };

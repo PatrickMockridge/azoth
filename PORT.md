@@ -36,7 +36,7 @@ Do not edit. A row is checked when every class it names is named by a spec.
 
 No checkbox: these classes are plumbing, dead, or excluded.
 
-### internal — 279 classes
+### internal — 280 classes
 - Cubic EOS breadth (4 classes)
 - Plumbing (125 classes)
 - the gas diffusivity method (1 classes)
@@ -67,6 +67,7 @@ No checkbox: these classes are plumbing, dead, or excluded.
 - Adsorption (3 classes)
 - Adsorption — phase-coupled models (2 classes) — capillary condensation reads the phase's surface tension, density and saturation pressure through the internal FluidPropertyEstimator and a SystemInterface; the potential theory integrates 500 layers over a cloned system, re-initialising its fugacity coefficients each step
 - Simple amine absorber and regenerator (2 classes)
+- CO2 capture template screening (1 classes)
 - Amine-buffered pH screening (5 classes)
 - CPA (1 classes)
 - Plumbing (2 classes)

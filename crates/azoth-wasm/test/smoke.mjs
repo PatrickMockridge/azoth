@@ -28,11 +28,12 @@ const check = (what, condition, detail = "") => {
 
 // 1. The palette the module carries, with no filesystem anywhere in sight.
 const catalogue = JSON.parse(azoth.palette_json(false));
-check("32 palette entries", catalogue.unit_ops.length === 32, `${catalogue.unit_ops.length}`);
+check("33 palette entries", catalogue.unit_ops.length === 33, `${catalogue.unit_ops.length}`);
 // **Two censuses, and both print what they found rather than only what they wanted.**
-// `unit_ops.simple_absorber` is the one entry with neither a model nor a kernel, so both counts
-// sit one short of the entry count. A census has to move when the palette grows; a failure that
-// named only the expected number is how these two went stale unnoticed.
+// `unit_ops.simple_absorber` and `unit_ops.simple_teg_absorber` are the two entries with neither
+// a model nor a kernel, so both counts sit two short of the entry count. A census has to move when
+// the palette grows; a failure that named only the expected number is how these two went stale
+// unnoticed.
 const withModel = catalogue.unit_ops.filter((entry) => entry.model !== null).length;
 const runnable = catalogue.unit_ops.filter((entry) => entry.runnable).length;
 check("31 with a model", withModel === 31, `${withModel}`);
@@ -189,5 +190,5 @@ if (failures.length > 0) {
   process.exit(1);
 }
 console.log(
-  "wasm smoke: OK (32 palette entries, 20 tools, 164 calculations, 96 safety ids, 32 native, 6 nodes, 43 values)",
+  "wasm smoke: OK (33 palette entries, 20 tools, 164 calculations, 96 safety ids, 32 native, 6 nodes, 43 values)",
 );

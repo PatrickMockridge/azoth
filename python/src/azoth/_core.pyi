@@ -6832,6 +6832,19 @@ class CheckValveLeakReliefResult:
     warnings: list[Warning]
 
 @final
+class Co2CaptureTemplateResult:
+    amine_name: str
+    typical_concentration: float
+    reboiler_temperature: Qty
+    max_rich_loading: float
+    amine_loss: Qty
+    is_applicable: bool
+    co2_fraction: float | None
+    amine_circulation_rate: Qty | None
+    specific_reboiler_duty: Qty | None
+    warnings: list[Warning]
+
+@final
 class ComponentSelectiveReleaseResult:
     status: str
     mass_flow_rate: Qty | None
@@ -9281,6 +9294,71 @@ class VanEverdingenHurstAquiferResult:
 @final
 class WaterCorrelationsResult:
     queries: list[WaterResultRow]
+    warnings: list[Warning]
+
+@final
+class AmineElectrolyteBubblePressureResult:
+    bubble_pressure: Qty
+    incipient_vapour_composition: list[float]
+    equilibrated_liquid_composition: list[float]
+    saturation_residual: float
+    max_reaction_log_residual: float
+    max_element_residual: Qty
+    max_charge_moles: Qty
+    iterations: int
+    warnings: list[Warning]
+
+@final
+class AmineElectrolyteSpeciationResult:
+    amounts: list[Qty]
+    mole_fractions: list[float]
+    activity_coefficients: list[float]
+    ph: float
+    net_charge_moles: Qty
+    max_element_residual: Qty
+    max_reaction_log_residual: float
+    iterations: int
+    warnings: list[Warning]
+
+@final
+class AmineElectrolyteTpFlashResult:
+    phase_count: int
+    phase_type: list[str]
+    phase_fractions: list[float]
+    phase_moles: list[list[Qty]]
+    phase_composition: list[list[float]]
+    vapour_fraction: float
+    molar_enthalpy: Qty
+    aqueous_ph: float
+    co2_partial_pressure: Qty
+    max_log_fugacity_residual: float
+    max_reaction_log_residual: float
+    max_element_residual: Qty
+    max_charge_moles: Qty
+    iterations: int
+    warnings: list[Warning]
+
+@final
+class AmineSystemBubblePointResult:
+    bubble_pressure: Qty | None
+    co2_partial_pressure_rigorous: Qty | None
+    warnings: list[Warning]
+
+@final
+class AmineSystemFlashResult:
+    phase_count: int
+    phase_type: list[str]
+    phase_fractions: list[float]
+    phase_moles: list[list[Qty]]
+    phase_composition: list[list[float]]
+    vapour_fraction: float
+    aqueous_ph: float
+    molar_enthalpy: Qty
+    max_log_fugacity_residual: float
+    max_reaction_log_residual: float
+    max_element_residual: Qty
+    max_charge_moles: Qty
+    iterations: int
     warnings: list[Warning]
 
 @final
@@ -12979,6 +13057,16 @@ def check_valve_leak_relief(
     discharge_coefficient: float | None = None,
     scenario_name: str | None = None,
 ) -> CheckValveLeakReliefResult: ...
+def co2_capture_template(
+    feed_components: list[str],
+    amine_type: str | None = None,
+    feed_z: list[float] | None = None,
+    gas_flow_rate: float | None = None,
+    amine_mass_fraction: float | None = None,
+    co2_removal_target: float | None = None,
+    rich_loading: float | None = None,
+    lean_loading: float | None = None,
+) -> Co2CaptureTemplateResult: ...
 def component_selective_release(
     components: list[str],
     upstream_z: list[float],
@@ -15046,6 +15134,43 @@ def van_everdingen_hurst_aquifer(
     pressure_drop: list[float] | None = None,
 ) -> VanEverdingenHurstAquiferResult: ...
 def water_correlations(queries: list[WaterQuery]) -> WaterCorrelationsResult: ...
+def amine_electrolyte_bubble_pressure(
+    components: list[str],
+    chemistry: str,
+    moles: list[float],
+    T: float,
+) -> AmineElectrolyteBubblePressureResult: ...
+def amine_electrolyte_speciation(
+    components: list[str],
+    moles: list[float],
+    T: float,
+    P: float,
+) -> AmineElectrolyteSpeciationResult: ...
+def amine_electrolyte_tp_flash(
+    components: list[str],
+    chemistry: str,
+    moles: list[float],
+    T: float,
+    P: float,
+) -> AmineElectrolyteTpFlashResult: ...
+def amine_system_bubble_point(
+    amine_type: str,
+    temperature: float | None = None,
+    pressure: float | None = None,
+    amine_mass_fraction: float | None = None,
+    co2_loading: float | None = None,
+    h2s_loading: float | None = None,
+    piperazine_mass_fraction: float | None = None,
+) -> AmineSystemBubblePointResult: ...
+def amine_system_flash(
+    amine_type: str,
+    temperature: float | None = None,
+    pressure: float | None = None,
+    amine_mass_fraction: float | None = None,
+    co2_loading: float | None = None,
+    h2s_loading: float | None = None,
+    piperazine_mass_fraction: float | None = None,
+) -> AmineSystemFlashResult: ...
 def chemical_equilibrium(
     a_matrix: list[list[float]],
     b: list[float],
@@ -15406,6 +15531,7 @@ def throttling_valve_stream(feed: Stream, outlet_pressure: float) -> Stream: ...
 def heat_exchanger_stream(hot: Stream, cold: Stream, ua: float | None = ..., flow_arrangement: str = ..., hot_outlet_temperature: float | None = ..., cold_outlet_temperature: float | None = ...) -> tuple[Stream, Stream]: ...
 def pump_stream(feed: Stream, outlet_pressure: float, efficiency: float) -> Stream: ...
 def validate_flowsheet(flowsheet: str, palette_dir: str) -> list[str]: ...
+def co2_capture_template_plan(feed_components: list[str], feed_z: list[float], feed_pressure: float | None = ..., feed_temperature: float | None = ..., feed_flow_rate: float | None = ..., amine_type: str | None = ..., amine_concentration: float | None = ..., reboiler_temperature: float | None = ..., lean_amine_temperature: float | None = ..., co2_removal_target: float | None = ..., absorber_stages: int | None = ...) -> str: ...
 def run_flowsheet(flowsheet: str, feeds: dict[str, Stream] | None = ..., palette_dir: str = ..., execution_order: str = ...) -> str: ...
 def catalogue(palette_dir: str | None = ..., with_tools: bool = ...) -> str: ...
 def dexpi_export(flowsheet: str, palette_dir: str = ..., allow_lossy_mappings: bool = ..., project_recycles: bool = ..., with_azoth_extensions: bool = ..., topology_only: bool = ..., allow_unconverged: bool = ..., drawing: bool = ..., maps: dict[str, str] | None = ...) -> tuple[str, str]: ...

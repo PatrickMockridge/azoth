@@ -388,6 +388,15 @@ INTROSPECTION: tuple[tuple[str, str], ...] = (
     ),
     ("pump_stream(feed: Stream, outlet_pressure: float, efficiency: float)", "Stream"),
     ("validate_flowsheet(flowsheet: str, palette_dir: str)", "list[str]"),
+    (
+        "co2_capture_template_plan(feed_components: list[str], feed_z: list[float],"
+        " feed_pressure: float | None = ..., feed_temperature: float | None = ...,"
+        " feed_flow_rate: float | None = ..., amine_type: str | None = ...,"
+        " amine_concentration: float | None = ..., reboiler_temperature: float | None = ...,"
+        " lean_amine_temperature: float | None = ..., co2_removal_target: float | None = ...,"
+        " absorber_stages: int | None = ...)",
+        "str",
+    ),
     # The executor. Its return is the JSON document `executor::json` writes rather than a
     # transport type: `azoth.process.run_flowsheet` is what reads it into dataclasses, and
     # `FlowsheetResult.document` hands the same string back.

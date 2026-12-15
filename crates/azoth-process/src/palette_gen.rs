@@ -7,6 +7,7 @@
 //!   - specs/unit_ops/column/rate_based_packed_column.toml
 //!   - specs/unit_ops/column/shortcut_distillation_column.toml
 //!   - specs/unit_ops/column/simple_absorber.toml
+//!   - specs/unit_ops/column/simple_teg_absorber.toml
 //!   - specs/unit_ops/column/stripping_column.toml
 //!   - specs/unit_ops/heat_exchanger/heat_exchanger.toml
 //!   - specs/unit_ops/machine/map_turbo_expander_compressor.toml
@@ -67,6 +68,10 @@ pub static PALETTE: &[(&str, &str)] = &[
     (
         "column/simple_absorber.toml",
         include_str!("../../../specs/unit_ops/column/simple_absorber.toml"),
+    ),
+    (
+        "column/simple_teg_absorber.toml",
+        include_str!("../../../specs/unit_ops/column/simple_teg_absorber.toml"),
     ),
     (
         "column/stripping_column.toml",

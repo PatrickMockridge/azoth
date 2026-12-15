@@ -27,6 +27,7 @@ use crate::models::blowdown_pressure_profile::BlowdownPressureProfileResult;
 use crate::models::bow_tie::BowTieResult;
 use crate::models::bubble_transfer_zone_release::BubbleTransferZoneReleaseResult;
 use crate::models::check_valve_leak_relief::CheckValveLeakReliefResult;
+use crate::models::co2_capture_template::Co2CaptureTemplateResult;
 use crate::models::component_selective_release::ComponentSelectiveReleaseResult;
 use crate::models::component_splitter::ComponentSplitterResult;
 use crate::models::compressor::CompressorResult;
@@ -436,6 +437,26 @@ impl CalcResult for CheckValveLeakReliefResult {
         "compressibility",
         "specific_heat_ratio",
         "assumptions",
+        "warnings",
+    ];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+impl CalcResult for Co2CaptureTemplateResult {
+    const CALC_ID: &'static str = "process.co2_capture_template";
+    const FIELDS: &'static [&'static str] = &[
+        "amine_name",
+        "typical_concentration",
+        "reboiler_temperature",
+        "max_rich_loading",
+        "amine_loss",
+        "is_applicable",
+        "co2_fraction",
+        "amine_circulation_rate",
+        "specific_reboiler_duty",
         "warnings",
     ];
 

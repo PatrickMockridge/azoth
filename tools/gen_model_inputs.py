@@ -177,8 +177,8 @@ def emit_rust(
         "}\n\n"
         "/// One entry's model inputs, or `None` for an entry with no model.\n"
         "///\n"
-        "/// One of the thirty is in that state and `executor::dispatch::UNRUNNABLE` names\n"
-        "/// it, so `None` here and a refusal there are the same fact stated twice.\n"
+        "/// The entries with no model are in that state and `executor::dispatch::UNRUNNABLE`\n"
+        "/// names them, so `None` here and a refusal there are the same fact stated twice.\n"
         "#[must_use]\n"
         "pub fn inputs_for(unit_op: &str) -> Option<&'static ModelInputs> {\n"
         "    ALL.iter().find(|entry| entry.unit_op == unit_op)\n"
@@ -576,6 +576,9 @@ NON_UNIT_MODELS = {
     ),
     "process.simple_amine_regenerator": (
         "the rich-amine stripping and reboiler-duty split over a stream, not a unit"
+    ),
+    "process.co2_capture_template": (
+        "the CO2 capture template solvent table and screening estimates, not a unit"
     ),
 }
 

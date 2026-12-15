@@ -1,0 +1,173 @@
+model = "reactions.amine_electrolyte_speciation"
+
+# `validation/neqsim/captures/amine_electrolyte_probe.tsv`: the aqueous phase of the
+# `AmineSystem` TP flash at 313.15 K and 1.01325 bara, for 50 wt % MDEA at loadings
+# 0.4, 0.2, 30 wt % at 0.1 and 50 wt % at 0.0. The inputs are the captured phase
+# amounts; the expected amounts, mole fractions and pH are the same capture's rows.
+# **The tolerance is 1e-3 because the trace species are ill-conditioned**: a 1e-10
+# relative shift in the MDEA/MDEA+ ratio moves the 1e-10-mol bicarbonate by percent
+# while every reaction residual stays at 1e-10.
+
+[[cases]]
+id = "mdea_50wt_loading_0_4_aqueous_phase"
+tolerance = 1e-03
+source = "`amine_electrolyte_probe.tsv`, `flash_mdea_50wt_l0.4_313K_1bar.after_tpflash.phase.1`: the aqueous phase amounts and composition, with activity pH 8.427317149065878 and residual 1.017e-10. The phase is closed and the same eight-species slate is re-equilibrated at the same T and P."
+[cases.inputs]
+components = ["CO2", "water", "MDEA", "MDEA+", "H3O+", "OH-", "HCO3-", "CO3--"]
+moles = [
+    2.4653005111000056e-06,
+    0.86487631303168590,
+    0.13125690421081090,
+    7.1353506523264850e-05,
+    0.00026973532630447043,
+    2.9931539378766116e-09,
+    0.00034108569753190130,
+    7.1070952630563900e-11,
+]
+T = 313.15
+P = 101325.0
+[cases.expected]
+amounts = [
+    2.4653005111000056e-06,
+    0.86487631303168590,
+    0.13125690421081090,
+    7.1353506523264850e-05,
+    0.00026973532630447043,
+    2.9931539378766116e-09,
+    0.00034108569753190130,
+    7.1070952630563900e-11,
+]
+mole_fractions = [
+    2.4731704854884080e-06,
+    0.86763725613052870,
+    0.13167591539009270,
+    7.1581288193828910e-05,
+    0.00027059640190158553,
+    3.0027089778101100e-09,
+    0.00034217454479078117,
+    7.1297832304844390e-11,
+]
+ph = 8.4273171490658780
+
+[[cases]]
+id = "mdea_50wt_loading_0_2_aqueous_phase"
+tolerance = 1e-03
+source = "`amine_electrolyte_probe.tsv`, `flash_mdea_50wt_l0.2_313K_1bar.after_tpflash.phase.1`: the same slate half loaded, activity pH 8.424172180369691 and residual 9.283e-11."
+[cases.inputs]
+components = ["CO2", "water", "MDEA", "MDEA+", "H3O+", "OH-", "HCO3-", "CO3--"]
+moles = [
+    2.4837975012016442e-06,
+    0.86647837960693830,
+    0.13125634137892540,
+    7.2086403235772530e-05,
+    0.00026936152367386950,
+    2.9768370091595120e-09,
+    0.00034144480862956445,
+    7.0721555476969840e-11,
+]
+T = 313.15
+P = 101325.0
+[cases.expected]
+amounts = [
+    2.4837975012016442e-06,
+    0.86647837960693830,
+    0.13125634137892540,
+    7.2086403235772530e-05,
+    0.00026936152367386950,
+    2.9768370091595120e-09,
+    0.00034144480862956445,
+    7.0721555476969840e-11,
+]
+mole_fractions = [
+    2.4877278610400965e-06,
+    0.86784949453174460,
+    0.13146404134337430,
+    7.2200472721726720e-05,
+    0.00026978776120497250,
+    2.9815475544518550e-09,
+    0.00034198511071225696,
+    7.0833465228559920e-11,
+]
+ph = 8.4241721803696910
+
+[[cases]]
+id = "mdea_30wt_loading_0_1_aqueous_phase"
+tolerance = 1e-03
+source = "`amine_electrolyte_probe.tsv`, `flash_mdea_30wt_l0.1_313K_1bar.after_tpflash.phase.1`: the 30 wt % solution at loading 0.1, activity pH 7.987624898843254 and residual 4.971e-10."
+[cases.inputs]
+components = ["CO2", "water", "MDEA", "MDEA+", "H3O+", "OH-", "HCO3-", "CO3--"]
+moles = [
+    4.6453068707290420e-06,
+    0.93844052947959910,
+    0.060565455884643990,
+    0.00028471399952822833,
+    8.7724678695572030e-06,
+    1.1278552074026482e-09,
+    0.00029348527189814773,
+    3.3822198066946820e-11,
+]
+T = 313.15
+P = 101325.0
+[cases.expected]
+amounts = [
+    4.6453068707290420e-06,
+    0.93844052947959910,
+    0.060565455884643990,
+    0.00028471399952822833,
+    8.7724678695572030e-06,
+    1.1278552074026482e-09,
+    0.00029348527189814773,
+    3.3822198066946820e-11,
+]
+mole_fractions = [
+    4.6471768781046710e-06,
+    0.93881830661263920,
+    0.060589837018628100,
+    0.00028482861354488617,
+    8.7759993003270200e-06,
+    1.1283092350083965e-09,
+    0.00029360341686431697,
+    3.3835813477425660e-11,
+]
+ph = 7.9876248988432540
+
+[[cases]]
+id = "mdea_50wt_unloaded_single_aqueous_phase"
+tolerance = 1e-03
+source = "`amine_electrolyte_probe.tsv`, `flash_mdea_50wt_l0.0_313K_1bar.after_tpflash.phase.0`: the one-phase unloaded solution, with the capture's component order (water first and CO2 last) and activity pH 10.953449103546841. **The class's `AmineSystem.getpH()` reads phase 1 and reports 6.754435758075355 on this one-phase state**; the aqueous phase's own pH is the phase-0 activity value used here."
+[cases.inputs]
+components = ["water", "MDEA", "MDEA+", "H3O+", "OH-", "HCO3-", "CO3--", "CO2"]
+moles = [
+    0.86866981460913320,
+    0.13132840245969982,
+    1.9240070270644343e-07,
+    6.9906351419640350e-07,
+    8.9136388015476860e-07,
+    1.0032705716591247e-10,
+    4.8406809802377800e-15,
+    2.4425180811534078e-15,
+]
+T = 313.15
+P = 101325.0
+[cases.expected]
+amounts = [
+    0.86866981460913320,
+    0.13132840245969982,
+    1.9240070270644343e-07,
+    6.9906351419640350e-07,
+    8.9136388015476860e-07,
+    1.0032705716591247e-10,
+    4.8406809802377800e-15,
+    2.4425180811534078e-15,
+]
+mole_fractions = [
+    0.86866981461150950,
+    0.13132840246005908,
+    1.9240070270696976e-07,
+    6.9906351419831590e-07,
+    8.9136388015720700e-07,
+    1.0032705716618692e-10,
+    4.8406809802510220e-15,
+    2.4425180811600894e-15,
+]
+ph = 10.953449103546841

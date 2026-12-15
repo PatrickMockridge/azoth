@@ -7,6 +7,7 @@
 //!   - specs/unit_ops/column/rate_based_packed_column.toml
 //!   - specs/unit_ops/column/shortcut_distillation_column.toml
 //!   - specs/unit_ops/column/simple_absorber.toml
+//!   - specs/unit_ops/column/simple_teg_absorber.toml
 //!   - specs/unit_ops/column/stripping_column.toml
 //!   - specs/unit_ops/heat_exchanger/heat_exchanger.toml
 //!   - specs/unit_ops/machine/map_turbo_expander_compressor.toml
@@ -5875,8 +5876,8 @@ pub fn model_inputs() -> &'static [ModelInputs] {
 
 /// One entry's model inputs, or `None` for an entry with no model.
 ///
-/// One of the thirty is in that state and `executor::dispatch::UNRUNNABLE` names
-/// it, so `None` here and a refusal there are the same fact stated twice.
+/// The entries with no model are in that state and `executor::dispatch::UNRUNNABLE`
+/// names them, so `None` here and a refusal there are the same fact stated twice.
 #[must_use]
 pub fn inputs_for(unit_op: &str) -> Option<&'static ModelInputs> {
     ALL.iter().find(|entry| entry.unit_op == unit_op)

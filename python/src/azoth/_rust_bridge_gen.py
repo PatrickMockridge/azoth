@@ -31,9 +31,14 @@ from azoth.core.result import (
     AmineCo2HeatOfAbsorptionResult,
     AmineCo2PartialPressureResult,
     AmineDiffusivityResult,
+    AmineElectrolyteBubblePressureResult,
+    AmineElectrolyteSpeciationResult,
+    AmineElectrolyteTpFlashResult,
     AmineH2sHeatOfAbsorptionResult,
     AmineMolarityResult,
     AminePhysicalPropertiesResult,
+    AmineSystemBubblePointResult,
+    AmineSystemFlashResult,
     AmineSystemResult,
     AmineTotalHeatReleasedResult,
     AmineViscosityResult,
@@ -119,6 +124,7 @@ from azoth.core.result import (
     ChungViscosityResult,
     ClosedLoopDepositionSolverResult,
     Co2BrinePhaseEquilibriumResult,
+    Co2CaptureTemplateResult,
     Co2ConductivityResult,
     Co2NitricAcidKijFromDensityResult,
     Co2NitricAcidKijResult,
@@ -821,10 +827,15 @@ __all__ = [
     "amine_co2_heat_of_absorption",
     "amine_co2_partial_pressure",
     "amine_diffusivity",
+    "amine_electrolyte_bubble_pressure",
+    "amine_electrolyte_speciation",
+    "amine_electrolyte_tp_flash",
     "amine_h2s_heat_of_absorption",
     "amine_molarity",
     "amine_physical_properties",
     "amine_system",
+    "amine_system_bubble_point",
+    "amine_system_flash",
     "amine_total_heat_released",
     "amine_viscosity",
     "ammonia_phase",
@@ -888,6 +899,7 @@ __all__ = [
     "chung_viscosity",
     "closed_loop_deposition_solver",
     "co2_brine_phase_equilibrium",
+    "co2_capture_template",
     "co2_conductivity",
     "co2_nitric_acid_kij",
     "co2_nitric_acid_kij_from_density",
@@ -10299,6 +10311,33 @@ def check_valve_leak_relief(components: list[str], mole_fractions: list[float], 
     )
 
 
+def co2_capture_template(amine_type: str | None=None, feed_components: list[str] | None=None, feed_z: list[float] | None=None, gas_flow_rate: Q | None=None, amine_mass_fraction: float | None=None, co2_removal_target: float | None=None, rich_loading: float | None=None, lean_loading: float | None=None) -> Co2CaptureTemplateResult:
+    """``process.co2_capture_template``, computed in Rust."""
+    spec = _models_gen.model("process.co2_capture_template")
+    result = _core.co2_capture_template(
+        list(feed_components) if feed_components is not None else [],
+        amine_type,
+        None if feed_z is None else list(feed_z),
+        None if gas_flow_rate is None else input_to_si(spec, "gas_flow_rate", gas_flow_rate),
+        None if amine_mass_fraction is None else amine_mass_fraction,
+        None if co2_removal_target is None else co2_removal_target,
+        None if rich_loading is None else rich_loading,
+        None if lean_loading is None else lean_loading,
+    )
+    return Co2CaptureTemplateResult(
+        amine_name=result.amine_name,
+        typical_concentration=result.typical_concentration,
+        reboiler_temperature=from_si(result.reboiler_temperature.magnitude_si, result.reboiler_temperature.unit),
+        max_rich_loading=result.max_rich_loading,
+        amine_loss=from_si(result.amine_loss.magnitude_si, result.amine_loss.unit),
+        is_applicable=result.is_applicable,
+        co2_fraction=result.co2_fraction,
+        amine_circulation_rate=None if result.amine_circulation_rate is None else from_si(result.amine_circulation_rate.magnitude_si, result.amine_circulation_rate.unit),
+        specific_reboiler_duty=None if result.specific_reboiler_duty is None else from_si(result.specific_reboiler_duty.magnitude_si, result.specific_reboiler_duty.unit),
+        warnings=_warnings(result.warnings),
+    )
+
+
 def component_selective_release(components: list[str], upstream_z: list[float], upstream_t: Q, upstream_p: Q, diameter: Q, discharge_coefficient: float, back_pressure: Q, surface_tension: Q, component_relaxation_times: list[Q], residence_time: Q, parameter_provenance: str) -> ComponentSelectiveReleaseResult:
     """``process.component_selective_release``, computed in Rust."""
     spec = _models_gen.model("process.component_selective_release")
@@ -15340,6 +15379,128 @@ def water_correlations(queries: Sequence[Mapping[str, Any]]) -> WaterCorrelation
     )
     return WaterCorrelationsResult(
         queries=tuple(WaterResultRow(calculation=c.calculation, fvf=c.fvf, viscosity=None if c.viscosity is None else from_si(c.viscosity.magnitude_si, c.viscosity.unit), compressibility=c.compressibility, density=None if c.density is None else from_si(c.density.magnitude_si, c.density.unit), rsw=c.rsw, surface_tension=None if c.surface_tension is None else from_si(c.surface_tension.magnitude_si, c.surface_tension.unit)) for c in result.queries),
+        warnings=_warnings(result.warnings),
+    )
+
+
+def amine_electrolyte_bubble_pressure(chemistry: str, components: Sequence[str], moles: Sequence[Q], T: Q) -> AmineElectrolyteBubblePressureResult:
+    """``reactions.amine_electrolyte_bubble_pressure``, computed in Rust."""
+    spec = _models_gen.model("reactions.amine_electrolyte_bubble_pressure")
+    result = _core.amine_electrolyte_bubble_pressure(
+        list(components),
+        chemistry,
+        [input_to_si(spec, "moles", v) for v in moles],
+        input_to_si(spec, "T", T),
+    )
+    return AmineElectrolyteBubblePressureResult(
+        bubble_pressure=from_si(result.bubble_pressure.magnitude_si, result.bubble_pressure.unit),
+        incipient_vapour_composition=tuple(result.incipient_vapour_composition),
+        equilibrated_liquid_composition=tuple(result.equilibrated_liquid_composition),
+        saturation_residual=result.saturation_residual,
+        max_reaction_log_residual=result.max_reaction_log_residual,
+        max_element_residual=from_si(result.max_element_residual.magnitude_si, result.max_element_residual.unit),
+        max_charge_moles=from_si(result.max_charge_moles.magnitude_si, result.max_charge_moles.unit),
+        iterations=result.iterations,
+        warnings=_warnings(result.warnings),
+    )
+
+
+def amine_electrolyte_speciation(components: Sequence[str], moles: Sequence[Q], T: Q, P: Q) -> AmineElectrolyteSpeciationResult:
+    """``reactions.amine_electrolyte_speciation``, computed in Rust."""
+    spec = _models_gen.model("reactions.amine_electrolyte_speciation")
+    result = _core.amine_electrolyte_speciation(
+        list(components),
+        [input_to_si(spec, "moles", v) for v in moles],
+        input_to_si(spec, "T", T),
+        input_to_si(spec, "P", P),
+    )
+    return AmineElectrolyteSpeciationResult(
+        amounts=tuple(from_si(q.magnitude_si, q.unit) for q in result.amounts),
+        mole_fractions=tuple(result.mole_fractions),
+        activity_coefficients=tuple(result.activity_coefficients),
+        ph=result.ph,
+        net_charge_moles=from_si(result.net_charge_moles.magnitude_si, result.net_charge_moles.unit),
+        max_element_residual=from_si(result.max_element_residual.magnitude_si, result.max_element_residual.unit),
+        max_reaction_log_residual=result.max_reaction_log_residual,
+        iterations=result.iterations,
+        warnings=_warnings(result.warnings),
+    )
+
+
+def amine_electrolyte_tp_flash(chemistry: str, components: Sequence[str], moles: Sequence[Q], T: Q, P: Q) -> AmineElectrolyteTpFlashResult:
+    """``reactions.amine_electrolyte_tp_flash``, computed in Rust."""
+    spec = _models_gen.model("reactions.amine_electrolyte_tp_flash")
+    result = _core.amine_electrolyte_tp_flash(
+        list(components),
+        chemistry,
+        [input_to_si(spec, "moles", v) for v in moles],
+        input_to_si(spec, "T", T),
+        input_to_si(spec, "P", P),
+    )
+    return AmineElectrolyteTpFlashResult(
+        phase_count=result.phase_count,
+        phase_type=tuple(result.phase_type),
+        phase_fractions=tuple(result.phase_fractions),
+        phase_moles=tuple(tuple(from_si(v.magnitude_si, v.unit) for v in row) for row in result.phase_moles),
+        phase_composition=tuple(tuple(row) for row in result.phase_composition),
+        vapour_fraction=result.vapour_fraction,
+        molar_enthalpy=from_si(result.molar_enthalpy.magnitude_si, result.molar_enthalpy.unit),
+        aqueous_ph=result.aqueous_ph,
+        co2_partial_pressure=from_si(result.co2_partial_pressure.magnitude_si, result.co2_partial_pressure.unit),
+        max_log_fugacity_residual=result.max_log_fugacity_residual,
+        max_reaction_log_residual=result.max_reaction_log_residual,
+        max_element_residual=from_si(result.max_element_residual.magnitude_si, result.max_element_residual.unit),
+        max_charge_moles=from_si(result.max_charge_moles.magnitude_si, result.max_charge_moles.unit),
+        iterations=result.iterations,
+        warnings=_warnings(result.warnings),
+    )
+
+
+def amine_system_bubble_point(amine_type: str, temperature: Q | None=None, pressure: Q | None=None, amine_mass_fraction: float | None=None, co2_loading: float | None=None, h2s_loading: float | None=None, piperazine_mass_fraction: float | None=None) -> AmineSystemBubblePointResult:
+    """``reactions.amine_system_bubble_point``, computed in Rust."""
+    spec = _models_gen.model("reactions.amine_system_bubble_point")
+    result = _core.amine_system_bubble_point(
+        amine_type,
+        None if temperature is None else input_to_si(spec, "temperature", temperature),
+        None if pressure is None else input_to_si(spec, "pressure", pressure),
+        None if amine_mass_fraction is None else amine_mass_fraction,
+        None if co2_loading is None else co2_loading,
+        None if h2s_loading is None else h2s_loading,
+        None if piperazine_mass_fraction is None else piperazine_mass_fraction,
+    )
+    return AmineSystemBubblePointResult(
+        bubble_pressure=None if result.bubble_pressure is None else from_si(result.bubble_pressure.magnitude_si, result.bubble_pressure.unit),
+        co2_partial_pressure_rigorous=None if result.co2_partial_pressure_rigorous is None else from_si(result.co2_partial_pressure_rigorous.magnitude_si, result.co2_partial_pressure_rigorous.unit),
+        warnings=_warnings(result.warnings),
+    )
+
+
+def amine_system_flash(amine_type: str, temperature: Q | None=None, pressure: Q | None=None, amine_mass_fraction: float | None=None, co2_loading: float | None=None, h2s_loading: float | None=None, piperazine_mass_fraction: float | None=None) -> AmineSystemFlashResult:
+    """``reactions.amine_system_flash``, computed in Rust."""
+    spec = _models_gen.model("reactions.amine_system_flash")
+    result = _core.amine_system_flash(
+        amine_type,
+        None if temperature is None else input_to_si(spec, "temperature", temperature),
+        None if pressure is None else input_to_si(spec, "pressure", pressure),
+        None if amine_mass_fraction is None else amine_mass_fraction,
+        None if co2_loading is None else co2_loading,
+        None if h2s_loading is None else h2s_loading,
+        None if piperazine_mass_fraction is None else piperazine_mass_fraction,
+    )
+    return AmineSystemFlashResult(
+        phase_count=result.phase_count,
+        phase_type=tuple(result.phase_type),
+        phase_fractions=tuple(result.phase_fractions),
+        phase_moles=tuple(tuple(from_si(v.magnitude_si, v.unit) for v in row) for row in result.phase_moles),
+        phase_composition=tuple(tuple(row) for row in result.phase_composition),
+        vapour_fraction=result.vapour_fraction,
+        aqueous_ph=result.aqueous_ph,
+        molar_enthalpy=from_si(result.molar_enthalpy.magnitude_si, result.molar_enthalpy.unit),
+        max_log_fugacity_residual=result.max_log_fugacity_residual,
+        max_reaction_log_residual=result.max_reaction_log_residual,
+        max_element_residual=from_si(result.max_element_residual.magnitude_si, result.max_element_residual.unit),
+        max_charge_moles=from_si(result.max_charge_moles.magnitude_si, result.max_charge_moles.unit),
+        iterations=result.iterations,
         warnings=_warnings(result.warnings),
     )
 

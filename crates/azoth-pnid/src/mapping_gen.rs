@@ -165,6 +165,12 @@ pub static UNIT_SYMBOLS: &[UnitSymbol] = &[
         note: "The column symbol carries the shell; the absorber internals are a datasheet item.",
     },
     UnitSymbol {
+        azoth_id: "unit_ops.simple_teg_absorber",
+        symbol: "ProcessColumn",
+        disposition: "lossy",
+        note: "The column symbol carries the shell; the contactor internals are a datasheet item.",
+    },
+    UnitSymbol {
         azoth_id: "unit_ops.splitter",
         symbol: "PipeTee",
         disposition: "faithful",

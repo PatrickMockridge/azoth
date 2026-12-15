@@ -26615,6 +26615,96 @@ impl From<&azoth_process::models::check_valve_leak_relief::CheckValveLeakReliefR
         }
     }
 }
+/// Result of `process.co2_capture_template`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "Co2CaptureTemplateResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyCo2CaptureTemplateResult {
+    /// the resolved canonical amine display name, MEA, DEA, MDEA or MDEA+PZ.
+    #[pyo3(get)]
+    pub amine_name: String,
+    /// the selected amine row's typical mass fraction, 0.30/0.35/0.45/0.40.
+    #[pyo3(get)]
+    pub typical_concentration: f64,
+    /// the selected amine row's recommended reboiler temperature, the class Celsius value plus 273.15.
+    #[pyo3(get)]
+    pub reboiler_temperature: PyQty,
+    /// the selected amine row's maximum rich loading, 0.45/0.50/0.55/0.60.
+    #[pyo3(get)]
+    pub max_rich_loading: f64,
+    /// `estimateAmineLoss` for the selected amine, the class kg/MMscf converted to kg/m**3; its gas-flow argument is unread.
+    #[pyo3(get)]
+    pub amine_loss: PyQty,
+    /// whether the feed's component names contain a CO2-like component; false when no feed is supplied.
+    #[pyo3(get)]
+    pub is_applicable: bool,
+    /// the first CO2-like feed component's z, or 0.15 when none matches; present with the feed group.
+    #[pyo3(get)]
+    pub co2_fraction: Option<f64>,
+    /// `estimateAmineCirculationRate`, the class kg/hr converted to kg/s; present with the circulation group.
+    #[pyo3(get)]
+    pub amine_circulation_rate: Option<PyQty>,
+    /// `calculateSpecificReboilerDuty`, the class GJ/tonne CO2 converted to J/kg; present with the duty pair.
+    #[pyo3(get)]
+    pub specific_reboiler_duty: Option<PyQty>,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyCo2CaptureTemplateResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "Co2CaptureTemplateResult(amine_name={:?}, typical_concentration={:?}, reboiler_temperature={:?}, max_rich_loading={:?}, amine_loss={:?}, is_applicable={:?}, co2_fraction={:?}, amine_circulation_rate={:?}, specific_reboiler_duty={:?}, {} warning(s))",
+            self.amine_name,
+            self.typical_concentration,
+            self.reboiler_temperature,
+            self.max_rich_loading,
+            self.amine_loss,
+            self.is_applicable,
+            self.co2_fraction,
+            self.amine_circulation_rate,
+            self.specific_reboiler_duty,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_process::models::co2_capture_template::Co2CaptureTemplateResult>
+    for PyCo2CaptureTemplateResult
+{
+    fn from(r: &azoth_process::models::co2_capture_template::Co2CaptureTemplateResult) -> Self {
+        Self {
+            amine_name: r.amine_name.clone(),
+            typical_concentration: r.typical_concentration,
+            reboiler_temperature: PyQty {
+                magnitude_si: r.reboiler_temperature.value,
+                unit: "K".to_string(),
+            },
+            max_rich_loading: r.max_rich_loading,
+            amine_loss: PyQty {
+                magnitude_si: r.amine_loss.value,
+                unit: "kg/m**3".to_string(),
+            },
+            is_applicable: r.is_applicable,
+            co2_fraction: r.co2_fraction,
+            amine_circulation_rate: r.amine_circulation_rate.map(|v| PyQty {
+                magnitude_si: v.value,
+                unit: "kg/s".to_string(),
+            }),
+            specific_reboiler_duty: r.specific_reboiler_duty.map(|v| PyQty {
+                magnitude_si: v.value,
+                unit: "J/kg".to_string(),
+            }),
+            warnings: transport(&r.warnings),
+        }
+    }
+}
 /// Result of `process.component_selective_release`, transported.
 #[pyclass(
     frozen,
@@ -44122,6 +44212,473 @@ impl From<&azoth_pvt::water_correlations::WaterCorrelationsResult> for PyWaterCo
     fn from(r: &azoth_pvt::water_correlations::WaterCorrelationsResult) -> Self {
         Self {
             queries: r.queries.iter().map(PyWaterResultRow::from).collect(),
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `reactions.amine_electrolyte_bubble_pressure`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "AmineElectrolyteBubblePressureResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyAmineElectrolyteBubblePressureResult {
+    /// the pressure at which the incipient-vapour saturation residual is zero.
+    #[pyo3(get)]
+    pub bubble_pressure: PyQty,
+    /// the incipient vapour mole fractions, ions zero, summing to one.
+    #[pyo3(get)]
+    pub incipient_vapour_composition: Vec<f64>,
+    /// the chemically equilibrated liquid mole fractions at the returned pressure.
+    #[pyo3(get)]
+    pub equilibrated_liquid_composition: Vec<f64>,
+    /// `sum_i x_i phi_i^liquid / phi_i^vapour - 1` at the returned pressure.
+    #[pyo3(get)]
+    pub saturation_residual: f64,
+    /// largest `|ln Q - ln K|` over the active standard reactions in the liquid.
+    #[pyo3(get)]
+    pub max_reaction_log_residual: f64,
+    /// largest non-charge element-balance residual of the liquid against the analytical amounts.
+    #[pyo3(get)]
+    pub max_element_residual: PyQty,
+    /// absolute net charge of the equilibrium liquid.
+    #[pyo3(get)]
+    pub max_charge_moles: PyQty,
+    /// pressure-scan and refinement evaluations taken.
+    #[pyo3(get)]
+    pub iterations: u32,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyAmineElectrolyteBubblePressureResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "AmineElectrolyteBubblePressureResult(bubble_pressure={:?}, incipient_vapour_composition={:?}, equilibrated_liquid_composition={:?}, saturation_residual={:?}, max_reaction_log_residual={:?}, max_element_residual={:?}, max_charge_moles={:?}, iterations={:?}, {} warning(s))",
+            self.bubble_pressure,
+            self.incipient_vapour_composition,
+            self.equilibrated_liquid_composition,
+            self.saturation_residual,
+            self.max_reaction_log_residual,
+            self.max_element_residual,
+            self.max_charge_moles,
+            self.iterations,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_reactions::amine_electrolyte_bubble_pressure::AmineElectrolyteBubblePressureResult>
+    for PyAmineElectrolyteBubblePressureResult
+{
+    fn from(
+        r: &azoth_reactions::amine_electrolyte_bubble_pressure::AmineElectrolyteBubblePressureResult,
+    ) -> Self {
+        Self {
+            bubble_pressure: PyQty {
+                magnitude_si: r.bubble_pressure.value,
+                unit: "Pa".to_string(),
+            },
+            incipient_vapour_composition: r.incipient_vapour_composition.clone(),
+            equilibrated_liquid_composition: r.equilibrated_liquid_composition.clone(),
+            saturation_residual: r.saturation_residual,
+            max_reaction_log_residual: r.max_reaction_log_residual,
+            max_element_residual: PyQty {
+                magnitude_si: r.max_element_residual,
+                unit: "mol".to_string(),
+            },
+            max_charge_moles: PyQty {
+                magnitude_si: r.max_charge_moles,
+                unit: "mol".to_string(),
+            },
+            iterations: r.iterations,
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `reactions.amine_electrolyte_speciation`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "AmineElectrolyteSpeciationResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyAmineElectrolyteSpeciationResult {
+    /// the certified equilibrium species amounts
+    #[pyo3(get)]
+    pub amounts: Vec<PyQty>,
+    /// the equilibrium mole fractions `amounts / sum(amounts)`
+    #[pyo3(get)]
+    pub mole_fractions: Vec<f64>,
+    /// `gamma_i = exp(ln phi_i - ln phi_i^reference)` at the answer, with the component databank's reference state
+    #[pyo3(get)]
+    pub activity_coefficients: Vec<f64>,
+    /// `-log10(x_H3O+ * gamma_H3O+)`, the activity-based pH of `Phase.getpH`
+    #[pyo3(get)]
+    pub ph: f64,
+    /// the phase's `sum(z_i n_i)` at the answer, in moles of elementary charge
+    #[pyo3(get)]
+    pub net_charge_moles: PyQty,
+    /// the largest absolute element-balance residual `|A n - A n0|` over the non-charge element rows
+    #[pyo3(get)]
+    pub max_element_residual: PyQty,
+    /// the largest `|ln Q - ln K|` over the active standard reaction set, evaluated with the final activity coefficients
+    #[pyo3(get)]
+    pub max_reaction_log_residual: f64,
+    /// outer activity/chemistry passes taken before certification
+    #[pyo3(get)]
+    pub iterations: u32,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyAmineElectrolyteSpeciationResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "AmineElectrolyteSpeciationResult(amounts={:?}, mole_fractions={:?}, activity_coefficients={:?}, ph={:?}, net_charge_moles={:?}, max_element_residual={:?}, max_reaction_log_residual={:?}, iterations={:?}, {} warning(s))",
+            self.amounts,
+            self.mole_fractions,
+            self.activity_coefficients,
+            self.ph,
+            self.net_charge_moles,
+            self.max_element_residual,
+            self.max_reaction_log_residual,
+            self.iterations,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_reactions::amine_electrolyte_speciation::AmineElectrolyteSpeciationResult>
+    for PyAmineElectrolyteSpeciationResult
+{
+    fn from(
+        r: &azoth_reactions::amine_electrolyte_speciation::AmineElectrolyteSpeciationResult,
+    ) -> Self {
+        Self {
+            amounts: r
+                .amounts
+                .iter()
+                .map(|v| PyQty {
+                    magnitude_si: *v,
+                    unit: "mol".to_string(),
+                })
+                .collect(),
+            mole_fractions: r.mole_fractions.clone(),
+            activity_coefficients: r.activity_coefficients.clone(),
+            ph: r.ph,
+            net_charge_moles: PyQty {
+                magnitude_si: r.net_charge_moles,
+                unit: "mol".to_string(),
+            },
+            max_element_residual: PyQty {
+                magnitude_si: r.max_element_residual,
+                unit: "mol".to_string(),
+            },
+            max_reaction_log_residual: r.max_reaction_log_residual,
+            iterations: r.iterations,
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `reactions.amine_electrolyte_tp_flash`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "AmineElectrolyteTpFlashResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyAmineElectrolyteTpFlashResult {
+    /// number of phases: two for gas plus aqueous, one for aqueous alone.
+    #[pyo3(get)]
+    pub phase_count: u32,
+    /// `gas` then `aqueous`, or `aqueous` alone.
+    #[pyo3(get)]
+    pub phase_type: Vec<String>,
+    /// phase mole fractions summing to one.
+    #[pyo3(get)]
+    pub phase_fractions: Vec<f64>,
+    /// component amounts in each phase, in the caller's component order.
+    #[pyo3(get)]
+    pub phase_moles: Vec<Vec<PyQty>>,
+    /// each phase's mole fractions; ions are zero in the gas phase.
+    #[pyo3(get)]
+    pub phase_composition: Vec<Vec<f64>>,
+    /// gas-phase fraction, or zero for the single aqueous phase.
+    #[pyo3(get)]
+    pub vapour_fraction: f64,
+    /// phase-mole weighted eos.molar_enthalpy_entropy enthalpy of the returned phases.
+    #[pyo3(get)]
+    pub molar_enthalpy: PyQty,
+    /// `-log10(x_H3O+ * gamma_H3O+)` of the aqueous phase.
+    #[pyo3(get)]
+    pub aqueous_ph: f64,
+    /// x_CO2 of phase 0 (gas when two-phase, aqueous when one-phase) times pressure.
+    #[pyo3(get)]
+    pub co2_partial_pressure: PyQty,
+    /// largest molecular `|ln(x_g phi_g / x_a phi_a)|`; zero for one phase.
+    #[pyo3(get)]
+    pub max_log_fugacity_residual: f64,
+    /// largest `|ln Q - ln K|` over the active standard reaction rows at the answer.
+    #[pyo3(get)]
+    pub max_reaction_log_residual: f64,
+    /// largest non-charge element-balance residual against the feed inventory.
+    #[pyo3(get)]
+    pub max_element_residual: PyQty,
+    /// absolute net charge of the returned phase inventory.
+    #[pyo3(get)]
+    pub max_charge_moles: PyQty,
+    /// chemistry updates applied by the coupled loop; single-aqueous path reports the speciation passes.
+    #[pyo3(get)]
+    pub iterations: u32,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyAmineElectrolyteTpFlashResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "AmineElectrolyteTpFlashResult(phase_count={:?}, phase_type={:?}, phase_fractions={:?}, phase_moles={:?}, phase_composition={:?}, vapour_fraction={:?}, molar_enthalpy={:?}, aqueous_ph={:?}, co2_partial_pressure={:?}, max_log_fugacity_residual={:?}, max_reaction_log_residual={:?}, max_element_residual={:?}, max_charge_moles={:?}, iterations={:?}, {} warning(s))",
+            self.phase_count,
+            self.phase_type,
+            self.phase_fractions,
+            self.phase_moles,
+            self.phase_composition,
+            self.vapour_fraction,
+            self.molar_enthalpy,
+            self.aqueous_ph,
+            self.co2_partial_pressure,
+            self.max_log_fugacity_residual,
+            self.max_reaction_log_residual,
+            self.max_element_residual,
+            self.max_charge_moles,
+            self.iterations,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_reactions::amine_electrolyte_tp_flash::AmineElectrolyteTpFlashResult>
+    for PyAmineElectrolyteTpFlashResult
+{
+    fn from(
+        r: &azoth_reactions::amine_electrolyte_tp_flash::AmineElectrolyteTpFlashResult,
+    ) -> Self {
+        Self {
+            phase_count: r.phase_count,
+            phase_type: r.phase_type.clone(),
+            phase_fractions: r.phase_fractions.clone(),
+            phase_moles: r
+                .phase_moles
+                .iter()
+                .map(|row| {
+                    row.iter()
+                        .map(|v| PyQty {
+                            magnitude_si: *v,
+                            unit: "mol".to_string(),
+                        })
+                        .collect()
+                })
+                .collect(),
+            phase_composition: r.phase_composition.clone(),
+            vapour_fraction: r.vapour_fraction,
+            molar_enthalpy: PyQty {
+                magnitude_si: r.molar_enthalpy.value,
+                unit: "J/mol".to_string(),
+            },
+            aqueous_ph: r.aqueous_ph,
+            co2_partial_pressure: PyQty {
+                magnitude_si: r.co2_partial_pressure.value,
+                unit: "Pa".to_string(),
+            },
+            max_log_fugacity_residual: r.max_log_fugacity_residual,
+            max_reaction_log_residual: r.max_reaction_log_residual,
+            max_element_residual: PyQty {
+                magnitude_si: r.max_element_residual,
+                unit: "mol".to_string(),
+            },
+            max_charge_moles: PyQty {
+                magnitude_si: r.max_charge_moles,
+                unit: "mol".to_string(),
+            },
+            iterations: r.iterations,
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `reactions.amine_system_bubble_point`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "AmineSystemBubblePointResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyAmineSystemBubblePointResult {
+    /// the bubble-point pressure, absent when the bubble solve fails or is refused.
+    #[pyo3(get)]
+    pub bubble_pressure: Option<PyQty>,
+    /// `x_CO2` of phase 0 times the bubble pressure, absent on the same failure.
+    #[pyo3(get)]
+    pub co2_partial_pressure_rigorous: Option<PyQty>,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyAmineSystemBubblePointResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "AmineSystemBubblePointResult(bubble_pressure={:?}, co2_partial_pressure_rigorous={:?}, {} warning(s))",
+            self.bubble_pressure,
+            self.co2_partial_pressure_rigorous,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_reactions::amine_system_bubble_point::AmineSystemBubblePointResult>
+    for PyAmineSystemBubblePointResult
+{
+    fn from(r: &azoth_reactions::amine_system_bubble_point::AmineSystemBubblePointResult) -> Self {
+        Self {
+            bubble_pressure: r.bubble_pressure.map(|v| PyQty {
+                magnitude_si: v.value,
+                unit: "Pa".to_string(),
+            }),
+            co2_partial_pressure_rigorous: r.co2_partial_pressure_rigorous.map(|v| PyQty {
+                magnitude_si: v.value,
+                unit: "Pa".to_string(),
+            }),
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `reactions.amine_system_flash`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "AmineSystemFlashResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyAmineSystemFlashResult {
+    /// number of phases: two for gas plus aqueous, one for aqueous alone.
+    #[pyo3(get)]
+    pub phase_count: u32,
+    /// `gas` then `aqueous`, or `aqueous` alone.
+    #[pyo3(get)]
+    pub phase_type: Vec<String>,
+    /// phase mole fractions summing to one.
+    #[pyo3(get)]
+    pub phase_fractions: Vec<f64>,
+    /// component amounts in each phase, in the builder's component order.
+    #[pyo3(get)]
+    pub phase_moles: Vec<Vec<PyQty>>,
+    /// each phase's mole fractions; ions are zero in the gas phase.
+    #[pyo3(get)]
+    pub phase_composition: Vec<Vec<f64>>,
+    /// gas-phase fraction, or zero for the one-aqueous state.
+    #[pyo3(get)]
+    pub vapour_fraction: f64,
+    /// activity pH of the aqueous phase: phase 1 in the two-phase state, phase 0 in the one-aqueous state.
+    #[pyo3(get)]
+    pub aqueous_ph: f64,
+    /// phase-mole weighted molar enthalpy of the returned phases.
+    #[pyo3(get)]
+    pub molar_enthalpy: PyQty,
+    /// largest molecular `|ln(x_g phi_g / x_a phi_a)|`; zero for one phase.
+    #[pyo3(get)]
+    pub max_log_fugacity_residual: f64,
+    /// largest `|ln Q - ln K|` over the active standard reactions at the answer.
+    #[pyo3(get)]
+    pub max_reaction_log_residual: f64,
+    /// largest non-charge element-balance residual against the feed inventory.
+    #[pyo3(get)]
+    pub max_element_residual: PyQty,
+    /// absolute net charge of the returned phase inventory.
+    #[pyo3(get)]
+    pub max_charge_moles: PyQty,
+    /// chemistry updates applied by the coupled loop.
+    #[pyo3(get)]
+    pub iterations: u32,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyAmineSystemFlashResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "AmineSystemFlashResult(phase_count={:?}, phase_type={:?}, phase_fractions={:?}, phase_moles={:?}, phase_composition={:?}, vapour_fraction={:?}, aqueous_ph={:?}, molar_enthalpy={:?}, max_log_fugacity_residual={:?}, max_reaction_log_residual={:?}, max_element_residual={:?}, max_charge_moles={:?}, iterations={:?}, {} warning(s))",
+            self.phase_count,
+            self.phase_type,
+            self.phase_fractions,
+            self.phase_moles,
+            self.phase_composition,
+            self.vapour_fraction,
+            self.aqueous_ph,
+            self.molar_enthalpy,
+            self.max_log_fugacity_residual,
+            self.max_reaction_log_residual,
+            self.max_element_residual,
+            self.max_charge_moles,
+            self.iterations,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_reactions::amine_system_flash::AmineSystemFlashResult>
+    for PyAmineSystemFlashResult
+{
+    fn from(r: &azoth_reactions::amine_system_flash::AmineSystemFlashResult) -> Self {
+        Self {
+            phase_count: r.phase_count,
+            phase_type: r.phase_type.clone(),
+            phase_fractions: r.phase_fractions.clone(),
+            phase_moles: r
+                .phase_moles
+                .iter()
+                .map(|row| {
+                    row.iter()
+                        .map(|v| PyQty {
+                            magnitude_si: *v,
+                            unit: "mol".to_string(),
+                        })
+                        .collect()
+                })
+                .collect(),
+            phase_composition: r.phase_composition.clone(),
+            vapour_fraction: r.vapour_fraction,
+            aqueous_ph: r.aqueous_ph,
+            molar_enthalpy: PyQty {
+                magnitude_si: r.molar_enthalpy.value,
+                unit: "J/mol".to_string(),
+            },
+            max_log_fugacity_residual: r.max_log_fugacity_residual,
+            max_reaction_log_residual: r.max_reaction_log_residual,
+            max_element_residual: PyQty {
+                magnitude_si: r.max_element_residual,
+                unit: "mol".to_string(),
+            },
+            max_charge_moles: PyQty {
+                magnitude_si: r.max_charge_moles,
+                unit: "mol".to_string(),
+            },
+            iterations: r.iterations,
             warnings: transport(&r.warnings),
         }
     }

@@ -1,0 +1,278 @@
+id = "process.co2_capture_template"
+name = "CO2 capture template screening"
+summary = "The amine solvent table, CO2 applicability test, circulation estimate, specific reboiler duty and amine-loss estimate of NeqSim's CO2CaptureTemplate."
+kind = "direct"
+assumptions = [
+    "**the amine table and parsing are class-exact.** Four rows: MEA, DEA, MDEA, MDEA+PZ; parse trims then uppercases and maps null, blank or unknown to MDEA; only the display names match.\n",
+    "**applicability scans lowercased names for `co2` or a name containing `carbon dioxide`; null or no match is false.** The same test picks the first CO2-like component for the circulation fraction; no match falls back to 0.15.\n",
+    "**circulation keeps the class arithmetic**: `gasFlow*co2Fraction*target` with gas flow in kg/hr and z used directly; rich is `0.9*maxRichLoading`, lean 0.20, amine MW 61/105/119, CO2 MW 44, divided by concentration unguarded.\n",
+    "**a non-positive amine mass fraction is refused** because the class divides without a guard and returns Infinity or NaN; finite negative gas flow and target carry through the formula. Flow converts by 3600 between kg/s and the class kg/hr.\n",
+    "**specific duty is `base*normalDelta/max(rich-lean,0.1)`** with base 3.8/3.2/2.8/2.5 GJ/tonne and `normalDelta=maxRichLoading-0.20`; the 0.1 floor makes any smaller delta, including negative, positive. Output J/kg is class GJ/tonne times 1e6.\n",
+    "**amine loss ignores its gas-flow argument** and is 1.8/1.5/1.3/1.3 kg/MMscf for MEA/DEA/MDEA/MDEA+PZ; output kg/m**3 divides by 28316.846592, one MMscf in cubic metres.\n",
+    "**`create` is flowsheet composition, not a model output.** It resolves basis defaults and wires SimpleTEGAbsorber, valve, separator, heaters, pump and cooler; azoth flowsheets are data. Its mass-fraction-as-moles solvent build is recorded in the capture.\n",
+    "**presentation and dead state are excluded.** Summary, description, equipment and output strings, unused constants (20/12 stages, 120 C, 0.30, 40 C, 10 K), and unreachable switch defaults are not outputs; only `DEFAULT_LEAN_LOADING=0.20` enters the arithmetic.\n",
+    "**groups are all-or-none.** The feed needs components and z with matching length, finite nonnegative entries and a positive total; circulation also needs flow, concentration and target; duty needs both loadings. Partial groups are refused.\n",
+]
+references = [
+    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `process/design/template/CO2CaptureTemplate.java` is the port source; `create` composes `SimpleTEGAbsorber` and process equipment into a `ProcessSystem`.",
+    "`validation/neqsim/captures/co2_capture_template_probe.tsv` - the amine table, parsing, applicability, circulation variants, duty loadings, loss at three gas flows and the create unit list.",
+]
+[source]
+standard = "NeqSim process/design/template/CO2CaptureTemplate.java"
+edition = "The `AmineType` table and `parseAmineType`, `isApplicable`, `estimateAmineCirculationRate`, `calculateSpecificReboilerDuty` and `estimateAmineLoss`; `create` is a flowsheet composition recorded in the assumptions."
+
+[source.neqsim]
+class = "CO2CaptureTemplate"
+members = [
+    "CO2CaptureTemplate.CO2CaptureTemplate",
+    "CO2CaptureTemplate.AmineType.getAmineName",
+    "CO2CaptureTemplate.AmineType.getTypicalConcentration",
+    "CO2CaptureTemplate.AmineType.getReboilerTemp",
+    "CO2CaptureTemplate.AmineType.getMaxRichLoading",
+    "CO2CaptureTemplate.parseAmineType",
+    "CO2CaptureTemplate.isApplicable",
+    "CO2CaptureTemplate.estimateAmineCirculationRate",
+    "CO2CaptureTemplate.calculateSpecificReboilerDuty",
+    "CO2CaptureTemplate.estimateAmineLoss",
+]
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
+
+[inputs]
+[inputs.amine_type]
+type = "string"
+optional = true
+description = "the amine identifier matched by trimmed uppercase display name MEA, DEA, MDEA, MDEA+PZ; absent, blank or unknown is MDEA.\n"
+[inputs.feed_components]
+type = "components"
+optional = true
+description = "the feed's substances, by name; a lowercased `co2` or a name containing `carbon dioxide` is the CO2 match.\n"
+[inputs.feed_z]
+type = "vector"
+unit = "dimensionless"
+length = "one per feed_components entry"
+optional = true
+description = "the feed mole fractions; the first CO2-like component's value is used as supplied, without renormalising.\n"
+[inputs.gas_flow_rate]
+unit = "kg/s"
+optional = true
+description = "the gas mass flow; the class uses kg/hr and treats the CO2 mole fraction as a mass fraction in the estimate.\n"
+[inputs.amine_mass_fraction]
+unit = "dimensionless"
+optional = true
+description = "the amine mass fraction of the solution; the class divides by it unguarded, so zero and below are refused.\n"
+[inputs.co2_removal_target]
+unit = "dimensionless"
+optional = true
+description = "the fraction of feed CO2 removed; no clamp in the class.\n"
+[inputs.rich_loading]
+unit = "dimensionless"
+optional = true
+description = "the rich amine CO2 loading used by the specific-duty correlation; no clamp.\n"
+[inputs.lean_loading]
+unit = "dimensionless"
+optional = true
+description = "the lean amine CO2 loading used by the specific-duty correlation; no clamp.\n"
+
+[outputs]
+[outputs.amine_name]
+type = "string"
+description = "the resolved canonical amine display name, MEA, DEA, MDEA or MDEA+PZ.\n"
+[outputs.typical_concentration]
+unit = "dimensionless"
+description = "the selected amine row's typical mass fraction, 0.30/0.35/0.45/0.40.\n"
+[outputs.reboiler_temperature]
+unit = "K"
+description = "the selected amine row's recommended reboiler temperature, the class Celsius value plus 273.15.\n"
+[outputs.max_rich_loading]
+unit = "dimensionless"
+description = "the selected amine row's maximum rich loading, 0.45/0.50/0.55/0.60.\n"
+[outputs.amine_loss]
+unit = "kg/m**3"
+description = "`estimateAmineLoss` for the selected amine, the class kg/MMscf converted to kg/m**3; its gas-flow argument is unread.\n"
+[outputs.is_applicable]
+type = "boolean"
+description = "whether the feed's component names contain a CO2-like component; false when no feed is supplied.\n"
+[outputs.co2_fraction]
+unit = "dimensionless"
+optional = true
+description = "the first CO2-like feed component's z, or 0.15 when none matches; present with the feed group.\n"
+[outputs.amine_circulation_rate]
+unit = "kg/s"
+optional = true
+description = "`estimateAmineCirculationRate`, the class kg/hr converted to kg/s; present with the circulation group.\n"
+[outputs.specific_reboiler_duty]
+unit = "J/kg"
+optional = true
+description = "`calculateSpecificReboilerDuty`, the class GJ/tonne CO2 converted to J/kg; present with the duty pair.\n"
+[[valid_range]]
+quantity = "amine_mass_fraction"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "the class divides by the amine mass fraction unguarded; zero yields Infinity.\n"
+[provenance.inputs]
+default = "caller"
+[provenance.inputs.overrides.amine_type]
+source = "`CO2CaptureTemplate.amineType` default MDEA; `CO2CaptureTemplate.parseAmineType`"
+[provenance.inputs.overrides.feed_components]
+source = "`CO2CaptureTemplate.estimateAmineCirculationRate` feed fluid; `CO2CaptureTemplate.isApplicable`"
+[provenance.inputs.overrides.feed_z]
+source = "`CO2CaptureTemplate.estimateAmineCirculationRate` feed component z"
+[provenance.inputs.overrides.gas_flow_rate]
+source = "`CO2CaptureTemplate.estimateAmineCirculationRate` gasFlowRate in kg/hr; SI kg/s"
+[provenance.inputs.overrides.amine_mass_fraction]
+source = "`CO2CaptureTemplate.estimateAmineCirculationRate` amineConcentration"
+[provenance.inputs.overrides.co2_removal_target]
+source = "`CO2CaptureTemplate.estimateAmineCirculationRate` removalTarget"
+[provenance.inputs.overrides.rich_loading]
+source = "`CO2CaptureTemplate.calculateSpecificReboilerDuty` richLoading"
+[provenance.inputs.overrides.lean_loading]
+source = "`CO2CaptureTemplate.calculateSpecificReboilerDuty` leanLoading"
+[provenance.outputs]
+default = "NeqSim CO2CaptureTemplate screening methods"
+[provenance.outputs.overrides.amine_name]
+source = "`CO2CaptureTemplate.AmineType.getAmineName`; `CO2CaptureTemplate.parseAmineType`"
+[provenance.outputs.overrides.typical_concentration]
+source = "`CO2CaptureTemplate.AmineType.getTypicalConcentration`"
+[provenance.outputs.overrides.reboiler_temperature]
+source = "`CO2CaptureTemplate.AmineType.getReboilerTemp` plus 273.15"
+[provenance.outputs.overrides.max_rich_loading]
+source = "`CO2CaptureTemplate.AmineType.getMaxRichLoading`"
+[provenance.outputs.overrides.amine_loss]
+source = "`CO2CaptureTemplate.estimateAmineLoss`"
+[provenance.outputs.overrides.is_applicable]
+source = "`CO2CaptureTemplate.isApplicable`"
+[provenance.outputs.overrides.co2_fraction]
+source = "`CO2CaptureTemplate.estimateAmineCirculationRate` co2Fraction"
+[provenance.outputs.overrides.amine_circulation_rate]
+source = "`CO2CaptureTemplate.estimateAmineCirculationRate`; SI kg/s"
+[provenance.outputs.overrides.specific_reboiler_duty]
+source = "`CO2CaptureTemplate.calculateSpecificReboilerDuty`; SI J/kg"
+[[provenance.constants]]
+name = "MEA_TYPICAL_CONCENTRATION"
+value = 0.30
+source = "`CO2CaptureTemplate.AmineType.MEA` typicalConcentration"
+[[provenance.constants]]
+name = "MEA_REBOILER_TEMP_C"
+value = 118.0
+source = "`CO2CaptureTemplate.AmineType.MEA` reboilerTemp"
+[[provenance.constants]]
+name = "MEA_MAX_RICH_LOADING"
+value = 0.45
+source = "`CO2CaptureTemplate.AmineType.MEA` maxRichLoading"
+[[provenance.constants]]
+name = "DEA_TYPICAL_CONCENTRATION"
+value = 0.35
+source = "`CO2CaptureTemplate.AmineType.DEA` typicalConcentration"
+[[provenance.constants]]
+name = "DEA_REBOILER_TEMP_C"
+value = 115.0
+source = "`CO2CaptureTemplate.AmineType.DEA` reboilerTemp"
+[[provenance.constants]]
+name = "DEA_MAX_RICH_LOADING"
+value = 0.50
+source = "`CO2CaptureTemplate.AmineType.DEA` maxRichLoading"
+[[provenance.constants]]
+name = "MDEA_TYPICAL_CONCENTRATION"
+value = 0.45
+source = "`CO2CaptureTemplate.AmineType.MDEA` typicalConcentration"
+[[provenance.constants]]
+name = "MDEA_REBOILER_TEMP_C"
+value = 120.0
+source = "`CO2CaptureTemplate.AmineType.MDEA` reboilerTemp"
+[[provenance.constants]]
+name = "MDEA_MAX_RICH_LOADING"
+value = 0.55
+source = "`CO2CaptureTemplate.AmineType.MDEA` maxRichLoading"
+[[provenance.constants]]
+name = "MDEA_PZ_TYPICAL_CONCENTRATION"
+value = 0.40
+source = "`CO2CaptureTemplate.AmineType.MDEA_PZ` typicalConcentration"
+[[provenance.constants]]
+name = "MDEA_PZ_REBOILER_TEMP_C"
+value = 118.0
+source = "`CO2CaptureTemplate.AmineType.MDEA_PZ` reboilerTemp"
+[[provenance.constants]]
+name = "MDEA_PZ_MAX_RICH_LOADING"
+value = 0.60
+source = "`CO2CaptureTemplate.AmineType.MDEA_PZ` maxRichLoading"
+[[provenance.constants]]
+name = "DEFAULT_LEAN_LOADING"
+value = 0.20
+source = "`CO2CaptureTemplate.DEFAULT_LEAN_LOADING`"
+[[provenance.constants]]
+name = "DEFAULT_CO2_FRACTION"
+value = 0.15
+source = "`CO2CaptureTemplate.estimateAmineCirculationRate` initial co2Fraction"
+[[provenance.constants]]
+name = "RICH_LOADING_FRACTION"
+value = 0.9
+source = "`CO2CaptureTemplate.estimateAmineCirculationRate` richLoading multiplier"
+[[provenance.constants]]
+name = "MEA_MOLECULAR_WEIGHT"
+value = 61.0
+source = "`CO2CaptureTemplate.estimateAmineCirculationRate` MEA amineMW"
+[[provenance.constants]]
+name = "DEA_MOLECULAR_WEIGHT"
+value = 105.0
+source = "`CO2CaptureTemplate.estimateAmineCirculationRate` DEA amineMW"
+[[provenance.constants]]
+name = "MDEA_MOLECULAR_WEIGHT"
+value = 119.0
+source = "`CO2CaptureTemplate.estimateAmineCirculationRate` default amineMW"
+[[provenance.constants]]
+name = "CO2_MOLECULAR_WEIGHT"
+value = 44.0
+source = "`CO2CaptureTemplate.estimateAmineCirculationRate` co2MW"
+[[provenance.constants]]
+name = "MEA_BASE_DUTY_GJ_PER_TONNE"
+value = 3.8
+source = "`CO2CaptureTemplate.calculateSpecificReboilerDuty` MEA base duty"
+[[provenance.constants]]
+name = "DEA_BASE_DUTY_GJ_PER_TONNE"
+value = 3.2
+source = "`CO2CaptureTemplate.calculateSpecificReboilerDuty` DEA base duty"
+[[provenance.constants]]
+name = "MDEA_BASE_DUTY_GJ_PER_TONNE"
+value = 2.8
+source = "`CO2CaptureTemplate.calculateSpecificReboilerDuty` MDEA base duty"
+[[provenance.constants]]
+name = "MDEA_PZ_BASE_DUTY_GJ_PER_TONNE"
+value = 2.5
+source = "`CO2CaptureTemplate.calculateSpecificReboilerDuty` MDEA_PZ base duty"
+[[provenance.constants]]
+name = "LOADING_FLOOR"
+value = 0.1
+source = "`CO2CaptureTemplate.calculateSpecificReboilerDuty` Math.max denominator floor"
+[[provenance.constants]]
+name = "MEA_AMINE_LOSS_KG_PER_MMSCF"
+value = 1.8
+source = "`CO2CaptureTemplate.estimateAmineLoss` MEA mechanical+vapor+degradation"
+[[provenance.constants]]
+name = "DEA_AMINE_LOSS_KG_PER_MMSCF"
+value = 1.5
+source = "`CO2CaptureTemplate.estimateAmineLoss` DEA mechanical+vapor+degradation"
+[[provenance.constants]]
+name = "MDEA_AMINE_LOSS_KG_PER_MMSCF"
+value = 1.3
+source = "`CO2CaptureTemplate.estimateAmineLoss` MDEA and MDEA_PZ loss"
+[[provenance.constants]]
+name = "SECONDS_PER_HOUR"
+value = 3600.0
+source = "class kg/hr flow converted to SI kg/s"
+[[provenance.constants]]
+name = "J_PER_GJ_PER_TONNE"
+value = 1000000.0
+source = "class GJ/tonne CO2 converted to SI J/kg"
+[[provenance.constants]]
+name = "CUBIC_METERS_PER_MMSCF"
+value = 28316.846592
+source = "one million cubic feet converted to cubic metres"
+[[provenance.constants]]
+name = "KELVIN_OFFSET"
+value = 273.15
+source = "class Celsius reboiler temperatures converted to K"
+
+[implementations]
+python = "azoth.process.co2_capture_template"
+rust = "azoth_process::co2_capture_template"

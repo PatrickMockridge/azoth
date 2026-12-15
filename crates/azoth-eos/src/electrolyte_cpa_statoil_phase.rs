@@ -16,9 +16,8 @@
 //! [`crate::furst_electrolyte_phase`] sits behind. The cases record phase states at
 //! compositions NeqSim reports.
 //!
-//! **And no `h_res` or `s_res`.** The association's departure is `A/(RT) - T d(A/RT)/dT` and
-//! the electrolyte terms' is not assembled, so a model reporting one would be reporting part
-//! of it.
+//! **The caloric departure includes the association and the electrolyte terms.** Both add
+//! their `-T d(A/(RT))/dT` piece to `h_dep_rt`; `s_dep_r` follows from the Gibbs identity.
 
 use azoth_core::Result;
 use azoth_core::units::{Pressure, ThermodynamicTemperature};

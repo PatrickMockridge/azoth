@@ -61,16 +61,17 @@ const refused = decodeEnvelope(brokenJson);
 const safety = decodeSafetyEnvelope(safetyJson);
 
 describe("the catalogue", () => {
-  it("is the palette, with a model for all but one and a kernel for all but one", () => {
-    // **The two counts move together, and that is the entry that moved them.** The mercury bed
-    // was the last palette entry to land, so thirty-one of the thirty-two carry a model and a
-    // kernel - and `simple_absorber` is the one entry left with neither, refused on measured
-    // evidence rather than for want of a port.
-    expect(catalogue.unit_ops).toHaveLength(32);
+  it("is the palette, with a model for all but two and a kernel for all but two", () => {
+    // **The two counts move together, and that is the entries that moved them.** Thirty-one of
+    // the thirty-three carry a model and a kernel - and `simple_absorber` and
+    // `simple_teg_absorber` are the two entries left with neither, refused on measured evidence
+    // rather than for want of a port.
+    expect(catalogue.unit_ops).toHaveLength(33);
     expect(catalogue.unit_ops.filter((entry) => entry.model !== null)).toHaveLength(31);
     expect(catalogue.unit_ops.filter((entry) => entry.runnable)).toHaveLength(31);
     expect(catalogue.unit_ops.filter((entry) => entry.model === null).map((e) => e.id)).toEqual([
       "unit_ops.simple_absorber",
+      "unit_ops.simple_teg_absorber",
     ]);
     expect(catalogue.tools).toHaveLength(20);
   });
@@ -253,20 +254,23 @@ describe("the catalogue", () => {
     expect(pressure?.required).toBe(true);
     expect(controlFor(pressure?.kind ?? "unknown")).toBe("number");
 
-    // **And every declared parameter now has a kind**, which is a stronger statement than the one
-    // this assertion used to make. It read "the entries no model declares are the only ones a
-    // field cannot choose a widget for", and there was a parameter in that state; the one entry
-    // left without a model declares no parameters at all, so nothing is left needing a guess. A
-    // parameter whose kind the library cannot name would be a widget chosen by `unknown`.
+    // **One unmodelled entry declares a parameter**, `unit_ops.simple_teg_absorber`'s
+    // `number_of_stages`, and it says `unknown` until its kernel and model land - the same fact
+    // `crates/azoth-process/tests/middleware.rs` pins on the form. Every other declared parameter
+    // has a kind, so no other widget is chosen by `unknown`.
     const unknown = catalogue.unit_ops.flatMap((entry) =>
-      entry.parameters.filter((parameter) => parameter.kind === "unknown"),
+      entry.parameters
+        .filter((parameter) => parameter.kind === "unknown")
+        .map((parameter) => `${entry.id}.${parameter.name}`),
     );
-    expect(unknown).toEqual([]);
+    expect(unknown).toEqual(["unit_ops.simple_teg_absorber.number_of_stages"]);
     expect(
       catalogue.unit_ops
         .filter((entry) => entry.model === null)
-        .flatMap((entry) => entry.parameters),
-    ).toEqual([]);
+        .flatMap((entry) =>
+          entry.parameters.map((parameter) => `${entry.id}.${parameter.name}`),
+        ),
+    ).toEqual(["unit_ops.simple_teg_absorber.number_of_stages"]);
   });
 
   it("carries a model's bound with the sentence that explains it", () => {

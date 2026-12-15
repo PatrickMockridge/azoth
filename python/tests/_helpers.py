@@ -101,6 +101,10 @@ _DIAGNOSTIC_FIELDS: frozenset[str] = frozenset(
         # *ratio* is a factor of six. The class's own gate is `1e-8` and the case records it.
         "charge_residual",
         "max_element_residual",
+        # The coupled amine electrolyte models' charge is a cancellation to machine zero, and
+        # the bubble saturation residual is the root the bracket drove to its 1e-9 tolerance.
+        "max_charge_moles",
+        "saturation_residual",
         # `eos.hybrid_eos_ge_flash`'s two. Both are of order `1e-13`: one is a material
         # balance that is zero **by construction** and carries only the last ulp of the two
         # kernels' arithmetic, the other a cross-role fugacity spread the same size. The

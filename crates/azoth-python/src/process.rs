@@ -1972,6 +1972,46 @@ pub fn ejector(
     .map_err(|e| to_pyerr(py, e))
 }
 
+/// Build the typed `CO2CaptureTemplate.create` flowsheet plan as JSON: canonical TOML
+/// and the preflight report.
+#[pyfunction]
+#[pyo3(signature = (feed_components, feed_z, feed_pressure = None, feed_temperature = None, feed_flow_rate = None, amine_type = None, amine_concentration = None, reboiler_temperature = None, lean_amine_temperature = None, co2_removal_target = None, absorber_stages = None))]
+#[pyo3(
+    text_signature = "(feed_components, feed_z, feed_pressure=None, feed_temperature=None, feed_flow_rate=None, amine_type=None, amine_concentration=None, reboiler_temperature=None, lean_amine_temperature=None, co2_removal_target=None, absorber_stages=None)"
+)]
+#[allow(clippy::too_many_arguments)] // one argument per basis field
+pub fn co2_capture_template_plan(
+    py: Python<'_>,
+    feed_components: Vec<String>,
+    feed_z: Vec<f64>,
+    feed_pressure: Option<f64>,
+    feed_temperature: Option<f64>,
+    feed_flow_rate: Option<f64>,
+    amine_type: Option<String>,
+    amine_concentration: Option<f64>,
+    reboiler_temperature: Option<f64>,
+    lean_amine_temperature: Option<f64>,
+    co2_removal_target: Option<f64>,
+    absorber_stages: Option<u32>,
+) -> PyResult<String> {
+    let basis = azoth_process::Co2CaptureBasis {
+        feed_components,
+        feed_z,
+        feed_pressure: feed_pressure.map(pascals),
+        feed_temperature: feed_temperature.map(kelvins),
+        feed_flow_rate: feed_flow_rate.map(kilograms_per_second),
+        amine_type,
+        amine_concentration,
+        reboiler_temperature: reboiler_temperature.map(kelvins),
+        lean_amine_temperature: lean_amine_temperature.map(kelvins),
+        co2_removal_target,
+        absorber_stages,
+    };
+    azoth_process::co2_capture_template_plan(&basis)
+        .and_then(|plan| plan.to_json())
+        .map_err(|e| to_pyerr(py, e))
+}
+
 /// Validate a flowsheet's TOML against a palette directory, returning the
 /// diagnostic lines (empty when the flowsheet is clean).
 #[pyfunction]
@@ -2629,5 +2669,36 @@ pub fn simple_amine_absorber(
         design_gas_flow.map(cubic_meters_per_second),
     )
     .map(|r| crate::transport_gen::PySimpleAmineAbsorberResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
+/// `process.co2_capture_template` - NeqSim's CO2CaptureTemplate screening surface.
+#[pyfunction]
+#[pyo3(
+    signature = (feed_components, amine_type = None, feed_z = None, gas_flow_rate = None, amine_mass_fraction = None, co2_removal_target = None, rich_loading = None, lean_loading = None)
+)]
+#[allow(clippy::too_many_arguments)]
+pub fn co2_capture_template(
+    py: Python<'_>,
+    feed_components: Vec<String>,
+    amine_type: Option<&str>,
+    feed_z: Option<Vec<f64>>,
+    gas_flow_rate: Option<f64>,
+    amine_mass_fraction: Option<f64>,
+    co2_removal_target: Option<f64>,
+    rich_loading: Option<f64>,
+    lean_loading: Option<f64>,
+) -> PyResult<crate::transport_gen::PyCo2CaptureTemplateResult> {
+    azoth_process::co2_capture_template(
+        amine_type,
+        &feed_components,
+        feed_z.as_deref(),
+        gas_flow_rate.map(kilograms_per_second),
+        amine_mass_fraction,
+        co2_removal_target,
+        rich_loading,
+        lean_loading,
+    )
+    .map(|r| crate::transport_gen::PyCo2CaptureTemplateResult::from(&r))
     .map_err(|e| to_pyerr(py, e))
 }
