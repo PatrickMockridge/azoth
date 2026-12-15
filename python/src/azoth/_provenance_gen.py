@@ -6156,7 +6156,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'reactions.amine_electrolyte_bubble_pressure': {
         "calc_id": 'reactions.amine_electrolyte_bubble_pressure',
         "name": 'MDEA/CO2/water electrolyte bubble-point pressure',
-        "spec": {'path': 'specs/models/reactions/amine_electrolyte_bubble_pressure.toml', 'sha256': 'a2602e9bf475a4924d1c342ef21536e05698cadb3f2cdf2b95579cdaa1987537'},
+        "spec": {'path': 'specs/models/reactions/amine_electrolyte_bubble_pressure.toml', 'sha256': '2cd879f7d4ce041d943ad44389424bb9a3dd4a2139465a00f4cdf1b2479ad443'},
         "code": [{'path': 'python/src/azoth/reactions/reference/amine_electrolyte_bubble_pressure.py', 'sha256': '8a7d4e508aa33568a69f69a965b5572e74c7a61d377cb0ea9b56c6623e84b576'}, {'path': 'crates/azoth-reactions/src/amine_electrolyte_bubble_pressure.rs', 'sha256': 'f0e3b41d429f7b43f0e280f74db570bb9cede1bc6a168ca41de899e0d48cb901'}],
         "source": 'NeqSim master `AmineSystem` bubble-point accessors and `ThermodynamicOperations.bubblePointPressureFlash`',
         "verification": 'partially_verified',
@@ -6178,7 +6178,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'reactions.amine_electrolyte_tp_flash': {
         "calc_id": 'reactions.amine_electrolyte_tp_flash',
         "name": 'Coupled MDEA/CO2/water electrolyte TP flash',
-        "spec": {'path': 'specs/models/reactions/amine_electrolyte_tp_flash.toml', 'sha256': '4796641aa8001abb9c107ad49c04dace7f5a331e4f57f4b95636203594793272'},
+        "spec": {'path': 'specs/models/reactions/amine_electrolyte_tp_flash.toml', 'sha256': 'f944f4ff4bf2489f6bc17e20bfedd97d3ef5b97a6f0355d5de94a9ed83417ac3'},
         "code": [{'path': 'python/src/azoth/reactions/reference/amine_electrolyte_tp_flash.py', 'sha256': '610607957447acddc1bbc73ade34fe851cce933ac68b47fd75a3f0f06f8a3969'}, {'path': 'crates/azoth-reactions/src/amine_electrolyte_tp_flash.rs', 'sha256': 'e2d85104af00350012288b3ccf757541eb6516a44b96ee9f040d55390b20ecb6'}],
         "source": 'NeqSim master `ReactiveAmineFlash` and `TPflash` (PR #5951)',
         "verification": 'partially_verified',
