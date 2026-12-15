@@ -680,6 +680,8 @@ Five sections, and the difference between them is the point:
 - [`reactions.amine_electrolyte_bubble_pressure`](./reactions/amine_electrolyte_bubble_pressure.md) — MDEA/CO2/water electrolyte bubble-point pressure
 - [`reactions.amine_electrolyte_speciation`](./reactions/amine_electrolyte_speciation.md) — Closed MDEA/CO2/water aqueous electrolyte speciation
 - [`reactions.amine_electrolyte_tp_flash`](./reactions/amine_electrolyte_tp_flash.md) — Coupled MDEA/CO2/water electrolyte TP flash
+- [`reactions.amine_system_bubble_point`](./reactions/amine_system_bubble_point.md) — AmineSystem bubble point and rigorous CO2 partial pressure
+- [`reactions.amine_system_flash`](./reactions/amine_system_flash.md) — AmineSystem runTPflash on the coupled electrolyte slate
 - [`reactions.chemical_equilibrium`](./reactions/chemical_equilibrium.md) — Reactive chemical equilibrium by the Smith-Missen method
 - [`reactions.kinetic_rate_law`](./reactions/kinetic_rate_law.md) — A reaction's kinetic rate factor
 - [`reactions.kinetics`](./reactions/kinetics.md) — The Krishna-Standart mass-transfer rate matrix

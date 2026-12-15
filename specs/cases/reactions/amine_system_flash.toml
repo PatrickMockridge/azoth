@@ -1,0 +1,91 @@
+model = "reactions.amine_system_flash"
+
+[[cases]]
+id = "mdea_50wt_l0_4_313k_1bar"
+tolerance = 1e-4
+source = "`coupled_amine_flash_probe.tsv` block `mdea_50wt_l0.4_313K_1bar`: the `AmineSystem` builder slate at 50 wt % MDEA and loading 0.4, with the PR #5951 coupled flash state and its aqueous activity pH."
+[cases.inputs]
+amine_type = "mdea"
+amine_mass_fraction = 0.5
+co2_loading = 0.4
+[cases.expected]
+phase_count = 2.0
+phase_fractions = [0.04784518139317501, 0.9521548186068249]
+phase_composition = [
+    [0.9416622334717464, 0.05833259195101733, 5.174577236442067e-06, 0.0, 0.0, 0.0, 0.0, 0.0],
+    [0.00032845529487692535, 0.8588135417878549, 0.13081443127018852, 0.0008557493846480346, 0.004166036539925013, 3.261211202314973e-10, 0.005021785194318876, 2.0206656404638897e-10],
+]
+phase_moles = [
+    [0.04719508767449866, 0.0029235661084751566, 2.5934418698302375e-07, 0.0, 0.0, 0.0, 0.0, 0.0],
+    [0.00032760255171719924, 0.8565838703998074, 0.13047480784746088, 0.0008535276684949371, 0.004155220580438285, 3.252744371094492e-10, 0.005008747520574953, 2.0154195420453978e-10],
+]
+vapour_fraction = 0.04784518139317501
+aqueous_ph = 7.348121605955533
+molar_enthalpy = -48748.03740196963
+
+[[cases]]
+id = "mdea_50wt_l0_2_313k_1bar"
+tolerance = 1e-4
+source = "`coupled_amine_flash_probe.tsv` block `mdea_50wt_l0.2_313K_1bar`: the `AmineSystem` builder slate at 50 wt % MDEA and loading 0.2, with the PR #5951 coupled flash state and its aqueous activity pH."
+[cases.inputs]
+amine_type = "mdea"
+amine_mass_fraction = 0.5
+co2_loading = 0.2
+[cases.expected]
+phase_count = 2.0
+phase_fractions = [0.021779383734020996, 0.978220616265979]
+phase_composition = [
+    [0.9416502190484618, 0.058344613327957026, 5.167623580705239e-06, 0.0, 0.0, 0.0, 0.0, 0.0],
+    [0.000328364494381392, 0.8590819828187453, 0.13059428778783422, 0.0008616794796001222, 0.004136003069972089, 3.2460376411395847e-10, 0.004997681824758567, 2.0010445950633835e-10],
+]
+phase_moles = [
+    [0.020944837707793644, 0.0012977413826897259, 1.1494187018000196e-07, 0.0, 0.0, 0.0, 0.0, 0.0],
+    [0.00032804604311856343, 0.8582488362789, 0.13046763610479348, 0.0008608438139811914, 0.0041319919316692814, 3.2428896004601036e-10, 0.004992835021539761, 1.9991039614407543e-10],
+]
+vapour_fraction = 0.021779383734020996
+aqueous_ph = 7.346188086076076
+molar_enthalpy = -50094.757530745504
+
+[[cases]]
+id = "mdea_30wt_l0_1_313k_1bar"
+tolerance = 1e-4
+source = "`coupled_amine_flash_probe.tsv` block `mdea_30wt_l0.1_313K_1bar`: the `AmineSystem` builder slate at 30 wt % MDEA and loading 0.1, with the PR #5951 coupled flash state and its aqueous activity pH."
+[cases.inputs]
+amine_type = "mdea"
+amine_mass_fraction = 0.3
+co2_loading = 0.1
+[cases.expected]
+phase_count = 2.0
+phase_fractions = [0.0032025309073807455, 0.9967974690926192]
+phase_composition = [
+    [0.9346100079642049, 0.06538839502454165, 1.597011253077872e-06, 0.0, 0.0, 0.0, 0.0, 0.0],
+    [0.0002833546793263735, 0.9360060323761473, 0.05811364510119552, 0.0027320712377394197, 6.641272833828079e-05, 1.938731727066999e-10, 0.0027984835945557454, 8.882388753106538e-11],
+]
+phase_moles = [
+    [0.0030029538062236096, 0.0002100965408550608, 5.131285755711496e-09, 0.0, 0.0, 0.0, 0.0, 0.0],
+    [0.000283375441791441, 0.9360746170651185, 0.058117903306951026, 0.0027322714268937696, 6.641759464913698e-05, 1.9388737852460067e-10, 0.0027986886499937287, 8.883039599200348e-11],
+]
+vapour_fraction = 0.0032025309073807455
+aqueous_ph = 7.099007031893406
+molar_enthalpy = -46386.37632772539
+
+[[cases]]
+id = "mdea_50wt_l0_0_313k_1bar"
+tolerance = 1e-2
+source = "`coupled_amine_flash_probe.tsv` and `amine_electrolyte_probe.tsv` block `flash_mdea_50wt_l0.0_313K_1bar`: the unloaded one-aqueous state; the 1e-2 tolerance covers its 1e-10 mol trace species. **The class's `AmineSystem.getpH()` reads phase 1 unconditionally and reports 6.754435758075355 on this one-phase state**; the aqueous phase's own activity pH is used here."
+[cases.inputs]
+amine_type = "mdea"
+amine_mass_fraction = 0.5
+co2_loading = 0.0
+[cases.expected]
+phase_count = 1.0
+phase_fractions = [1.0]
+phase_composition = [
+    [0.8686698146115095, 0.13132840246005908, 1.9240070270696976e-07, 6.990635141983159e-07, 8.91363880157207e-07, 1.0032705716618692e-10, 4.840680980251022e-15, 2.4425180811600894e-15],
+]
+phase_moles = [
+    [0.8686698146091332, 0.13132840245969982, 1.9240070270644343e-07, 6.990635141964035e-07, 8.913638801547686e-07, 1.0032705716591247e-10, 4.84068098023778e-15, 2.4425180811534078e-15],
+]
+vapour_fraction = 0.0
+aqueous_ph = 10.953449103546841
+molar_enthalpy = -47409.63022692373

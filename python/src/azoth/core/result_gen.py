@@ -17879,6 +17879,71 @@ class AmineElectrolyteTpFlashResult(_HasWarnings):
 
 
 @dataclass(frozen=True, slots=True, eq=False)
+class AmineSystemBubblePointResult(_HasWarnings):
+    """Result of ``reactions.amine_system_bubble_point``."""
+
+    CALC_ID: ClassVar[str] = "reactions.amine_system_bubble_point"
+
+    #: the bubble-point pressure, absent when the bubble solve fails or is refused.
+    bubble_pressure: Q | None
+
+    #: `x_CO2` of phase 0 times the bubble pressure, absent on the same failure.
+    co2_partial_pressure_rigorous: Q | None
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class AmineSystemFlashResult(_HasWarnings):
+    """Result of ``reactions.amine_system_flash``."""
+
+    CALC_ID: ClassVar[str] = "reactions.amine_system_flash"
+
+    #: number of phases: two for gas plus aqueous, one for aqueous alone.
+    phase_count: int
+
+    #: `gas` then `aqueous`, or `aqueous` alone.
+    phase_type: tuple[str, ...]
+
+    #: phase mole fractions summing to one.
+    phase_fractions: tuple[float, ...]
+
+    #: component amounts in each phase, in the builder's component order.
+    phase_moles: tuple[tuple[Q, ...], ...]
+
+    #: each phase's mole fractions; ions are zero in the gas phase.
+    phase_composition: tuple[tuple[float, ...], ...]
+
+    #: gas-phase fraction, or zero for the one-aqueous state.
+    vapour_fraction: float
+
+    #: activity pH of the aqueous phase: phase 1 in the two-phase state, phase 0 in the one-aqueous state.
+    aqueous_ph: float
+
+    #: phase-mole weighted molar enthalpy of the returned phases.
+    molar_enthalpy: Q
+
+    #: largest molecular `|ln(x_g phi_g / x_a phi_a)|`; zero for one phase.
+    max_log_fugacity_residual: float
+
+    #: largest `|ln Q - ln K|` over the active standard reactions at the answer.
+    max_reaction_log_residual: float
+
+    #: largest non-charge element-balance residual against the feed inventory.
+    max_element_residual: Q
+
+    #: absolute net charge of the returned phase inventory.
+    max_charge_moles: Q
+
+    #: chemistry updates applied by the coupled loop.
+    iterations: int
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
 class ChemicalEquilibriumResult(_HasWarnings):
     """Result of ``reactions.chemical_equilibrium``."""
 

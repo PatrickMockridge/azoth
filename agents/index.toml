@@ -7362,6 +7362,32 @@ lead = "azoth-lead-core"
 skills = []
 
 [[id]]
+id = "reactions.amine_system_bubble_point"
+name = "AmineSystem bubble point and rigorous CO2 partial pressure"
+kind = "model"
+namespace = "reactions"
+summary = "`AmineSystem.calcBubblePointPressure` and `getCO2PartialPressureRigorous` over the closed MDEA/CO2/water electrolyte slate."
+summary_source = "spec"
+verification = "partially_verified"
+source_standard = "NeqSim master `AmineSystem` bubble-point accessors and `ThermodynamicOperations.bubblePointPressureFlash`"
+group = "core"
+lead = "azoth-lead-core"
+skills = []
+
+[[id]]
+id = "reactions.amine_system_flash"
+name = "AmineSystem runTPflash on the coupled electrolyte slate"
+kind = "model"
+namespace = "reactions"
+summary = "The phase inventory, compositions and aqueous activity pH of `AmineSystem.runTPflash` over the closed MDEA/CO2/water electrolyte chemistry."
+summary_source = "spec"
+verification = "partially_verified"
+source_standard = "NeqSim master `AmineSystem` and `TPflash` (PR #5951)"
+group = "core"
+lead = "azoth-lead-core"
+skills = []
+
+[[id]]
 id = "reactions.chemical_equilibrium"
 name = "Reactive chemical equilibrium by the Smith-Missen method"
 kind = "model"

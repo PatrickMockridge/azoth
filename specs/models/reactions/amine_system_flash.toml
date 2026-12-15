@@ -1,0 +1,214 @@
+id = "reactions.amine_system_flash"
+name = "AmineSystem runTPflash on the coupled electrolyte slate"
+summary = "The phase inventory, compositions and aqueous activity pH of `AmineSystem.runTPflash` over the closed MDEA/CO2/water electrolyte chemistry."
+kind = "procedure"
+assumptions = [
+    "**the slate is the class's own builder.** The inputs are `AmineSystem`'s constructor temperature and pressure and its setters in class order: concentration, CO2 loading, H2S loading, piperazine. `eos.amine_system` builds the component slate and amounts.\n",
+    "**the state is the coupled electrolyte flash.** The closed eight-species MDEA/CO2/water slate is solved by `reactions.amine_electrolyte_tp_flash` at the builder temperature and pressure; every phase quantity is that converged state.\n",
+    "**the pH is the aqueous phase's activity pH.** It is phase 1 in the gas+aqueous state and phase 0 in the one-aqueous state; the class's `getpH` reads phase 1 unconditionally and returns 6.754 on the unloaded one-phase state.\n",
+    "**one closed chemistry.** Only MDEA without H2S or piperazine is supported; the other amine types and the H2S and piperazine setters are refused.\n",
+]
+references = [
+    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `AmineSystem.runTPflash` and `getpH`, on the electrolyte-CPA system `createSystem` builds.",
+    "`validation/neqsim/captures/coupled_amine_flash_probe.tsv` - the three coupled two-phase states; `amine_electrolyte_probe.tsv` - the unloaded one-phase state and the phase-1 pH convention.",
+]
+[source]
+standard = "NeqSim master `AmineSystem` and `TPflash` (PR #5951)"
+edition = "`createSystem`'s slate and `runTPflash`'s phase state with the coupled inventory refinement of issue #5950; pH is the aqueous phase's activity branch."
+[source.neqsim]
+class = "AmineSystem"
+members = [
+    "AmineSystem.runTPflash",
+    "AmineSystem.createSystem",
+    "AmineSystem.setAmineConcentration",
+    "AmineSystem.setCO2Loading",
+    "AmineSystem.getpH",
+]
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
+[algorithm]
+scheme = "amine_system_builder_with_coupled_electrolyte_tp_flash"
+initialisation = "amine_system_create_system_slate"
+convergence = "absolute"
+tolerance = 2.0e-6
+max_iterations = 200
+[inputs]
+[inputs.amine_type]
+type = "enum"
+values = ["mea", "dea", "mdea", "amdea"]
+description = "the solvent's amine family; only `mdea` without H2S or piperazine is carried.\n"
+[inputs.temperature]
+unit = "K"
+optional = true
+description = "the system's absolute temperature; absent is the constructor's 313.15 K.\n"
+[inputs.pressure]
+unit = "Pa"
+optional = true
+description = "the system's absolute pressure; absent is the constructor's 1.01325 bara.\n"
+[inputs.amine_mass_fraction]
+unit = "dimensionless"
+optional = true
+description = "the amine's mass fraction of the aqueous solution; absent follows the builder's zero concentration and 0.7 water fallback.\n"
+[inputs.co2_loading]
+unit = "dimensionless"
+optional = true
+description = "moles of CO2 per mole of amine; absent is the class's zero.\n"
+[inputs.h2s_loading]
+unit = "dimensionless"
+optional = true
+description = "moles of H2S per mole of amine; its presence is refused because the carried chemistry has no H2S.\n"
+[inputs.piperazine_mass_fraction]
+unit = "dimensionless"
+optional = true
+description = "piperazine's mass fraction of the solution; its presence is refused because the carried chemistry has no piperazine.\n"
+[outputs]
+[outputs.phase_count]
+unit = "dimensionless"
+description = "number of phases: two for gas plus aqueous, one for aqueous alone.\n"
+[outputs.phase_type]
+type = "vector_string"
+length = "one per phase"
+description = "`gas` then `aqueous`, or `aqueous` alone.\n"
+[outputs.phase_fractions]
+type = "vector"
+unit = "dimensionless"
+length = "one per phase"
+description = "phase mole fractions summing to one.\n"
+[outputs.phase_moles]
+type = "matrix"
+unit = "mol"
+shape = "one row per phase, one column per component"
+description = "component amounts in each phase, in the builder's component order.\n"
+[outputs.phase_composition]
+type = "matrix"
+unit = "dimensionless"
+shape = "one row per phase, one column per component"
+description = "each phase's mole fractions; ions are zero in the gas phase.\n"
+[outputs.vapour_fraction]
+unit = "dimensionless"
+description = "gas-phase fraction, or zero for the one-aqueous state.\n"
+[outputs.aqueous_ph]
+unit = "dimensionless"
+description = "activity pH of the aqueous phase: phase 1 in the two-phase state, phase 0 in the one-aqueous state.\n"
+[outputs.molar_enthalpy]
+unit = "J/mol"
+description = "phase-mole weighted molar enthalpy of the returned phases.\n"
+[outputs.max_log_fugacity_residual]
+unit = "dimensionless"
+description = "largest molecular `|ln(x_g phi_g / x_a phi_a)|`; zero for one phase.\n"
+[outputs.max_reaction_log_residual]
+unit = "dimensionless"
+description = "largest `|ln Q - ln K|` over the active standard reactions at the answer.\n"
+[outputs.max_element_residual]
+unit = "mol"
+description = "largest non-charge element-balance residual against the feed inventory.\n"
+[outputs.max_charge_moles]
+unit = "mol"
+description = "absolute net charge of the returned phase inventory.\n"
+[outputs.iterations]
+unit = "dimensionless"
+description = "chemistry updates applied by the coupled loop.\n"
+[[valid_range]]
+quantity = "temperature"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute temperature; zero and below are not states."
+[[valid_range]]
+quantity = "temperature"
+min = 273.15
+max = 373.15
+min_inclusive = true
+max_inclusive = true
+severity = "warning"
+rationale = "the Kent-Eisenberg engineering window, 0-100 C, where its regression anchors sit."
+[[valid_range]]
+quantity = "pressure"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute pressure; zero and below are not states."
+[[valid_range]]
+quantity = "co2_loading"
+min = 0.0
+min_inclusive = true
+severity = "error"
+rationale = "the Kent-Eisenberg call refuses a negative loading."
+[[valid_range]]
+quantity = "co2_loading"
+max = 1.0
+severity = "warning"
+rationale = "one mole of CO2 per mole of amine is the speciation's stoichiometric ceiling; the class does not bound it."
+[[valid_range]]
+quantity = "amine_mass_fraction"
+min = 0.0
+max = 1.0
+severity = "warning"
+rationale = "the class documents 0-1 and neither refuses nor clamps; outside it the molarity estimate extrapolates."
+[[valid_range]]
+quantity = "h2s_loading"
+min = 0.0
+max = 1.0
+severity = "warning"
+rationale = "a negative loading sets the flag false and adds no sulfide; the class does not guard it."
+[[valid_range]]
+quantity = "piperazine_mass_fraction"
+min = 0.0
+max = 1.0
+severity = "warning"
+rationale = "a mass fraction; the class neither refuses nor clamps it."
+[[unported]]
+parameter = "amine_type"
+value = "mea"
+class = "AmineSystem"
+capture = "validation/neqsim/captures/amine_electrolyte_probe.tsv"
+[[unported]]
+parameter = "amine_type"
+value = "dea"
+class = "AmineSystem"
+capture = "validation/neqsim/captures/amine_electrolyte_probe.tsv"
+[[unported]]
+parameter = "amine_type"
+value = "amdea"
+class = "AmineSystem"
+capture = "validation/neqsim/captures/amine_electrolyte_probe.tsv"
+[[unported]]
+parameter = "h2s_loading"
+when = [{ parameter = "amine_type", value = "mdea" }]
+class = "AmineSystem"
+capture = "validation/neqsim/captures/amine_electrolyte_probe.tsv"
+[[unported]]
+parameter = "piperazine_mass_fraction"
+when = [{ parameter = "amine_type", value = "mdea" }]
+class = "AmineSystem"
+capture = "validation/neqsim/captures/amine_electrolyte_probe.tsv"
+[provenance.inputs]
+default = "caller"
+[provenance.inputs.overrides.temperature]
+source = "`AmineSystem(AmineType)` constructor, `273.15 + 40.0`"
+[provenance.inputs.overrides.pressure]
+source = "`AmineSystem(AmineType)` constructor, 1.01325 bara"
+[provenance.inputs.overrides.amine_mass_fraction]
+source = "`AmineSystem.setAmineConcentration`; absent leaves the setter uncalled"
+[provenance.inputs.overrides.co2_loading]
+source = "`AmineSystem.setCO2Loading`; absent is the class field's zero"
+[provenance.inputs.overrides.h2s_loading]
+source = "`AmineSystem.setH2SLoading`; refused on this closed chemistry"
+[provenance.inputs.overrides.piperazine_mass_fraction]
+source = "`AmineSystem.setPiperazineConcentration`; refused on this closed chemistry"
+[provenance.outputs]
+default = "the coupled MDEA/CO2/water electrolyte flash state"
+[provenance.outputs.overrides.aqueous_ph]
+source = "`Phase.getpH` activity branch on the aqueous phase"
+[provenance.algorithm.scheme]
+source = "`AmineSystem.runTPflash` on `ReactiveAmineFlash` and `TPflash.refineIonicGasAqueousEndpoint` (PR #5951)"
+[provenance.algorithm.initialisation]
+source = "`AmineSystem.createSystem` component slate and amounts"
+[provenance.algorithm.convergence]
+source = "`ChemicalReactionOperations.solveChemEq` certification thresholds"
+[provenance.algorithm.tolerance]
+source = "`ChemicalReactionOperations.REACTION_LOG_RESIDUAL_TOLERANCE`"
+[provenance.algorithm.max_iterations]
+source = "`ReactiveAmineFlash.solve` 200-pass cap"
+[implementations]
+python = "azoth.reactions.amine_system_flash"
+rust = "azoth_reactions::amine_system_flash"

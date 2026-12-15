@@ -562,6 +562,8 @@
 //!   - specs/models/reactions/amine_electrolyte_bubble_pressure.toml
 //!   - specs/models/reactions/amine_electrolyte_speciation.toml
 //!   - specs/models/reactions/amine_electrolyte_tp_flash.toml
+//!   - specs/models/reactions/amine_system_bubble_point.toml
+//!   - specs/models/reactions/amine_system_flash.toml
 //!   - specs/models/reactions/chemical_equilibrium.toml
 //!   - specs/calcs/reactions/equilibrium_constant.toml
 //!   - specs/models/reactions/kinetic_rate_law.toml
@@ -9730,6 +9732,62 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
         "thermodynamic_temperature",
     ),
     ("reactions.amine_electrolyte_tp_flash", "P", "pressure"),
+    (
+        "reactions.amine_system_bubble_point",
+        "temperature",
+        "thermodynamic_temperature",
+    ),
+    (
+        "reactions.amine_system_bubble_point",
+        "pressure",
+        "pressure",
+    ),
+    (
+        "reactions.amine_system_bubble_point",
+        "amine_mass_fraction",
+        "dimensionless",
+    ),
+    (
+        "reactions.amine_system_bubble_point",
+        "co2_loading",
+        "dimensionless",
+    ),
+    (
+        "reactions.amine_system_bubble_point",
+        "h2s_loading",
+        "dimensionless",
+    ),
+    (
+        "reactions.amine_system_bubble_point",
+        "piperazine_mass_fraction",
+        "dimensionless",
+    ),
+    (
+        "reactions.amine_system_flash",
+        "temperature",
+        "thermodynamic_temperature",
+    ),
+    ("reactions.amine_system_flash", "pressure", "pressure"),
+    (
+        "reactions.amine_system_flash",
+        "amine_mass_fraction",
+        "dimensionless",
+    ),
+    (
+        "reactions.amine_system_flash",
+        "co2_loading",
+        "dimensionless",
+    ),
+    (
+        "reactions.amine_system_flash",
+        "h2s_loading",
+        "dimensionless",
+    ),
+    (
+        "reactions.amine_system_flash",
+        "piperazine_mass_fraction",
+        "dimensionless",
+    ),
     (
         "reactions.chemical_equilibrium",
         "a_matrix",

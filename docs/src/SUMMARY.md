@@ -579,6 +579,8 @@
   - [MDEA/CO2/water electrolyte bubble-point pressure](./reactions/amine_electrolyte_bubble_pressure.md)
   - [Closed MDEA/CO2/water aqueous electrolyte speciation](./reactions/amine_electrolyte_speciation.md)
   - [Coupled MDEA/CO2/water electrolyte TP flash](./reactions/amine_electrolyte_tp_flash.md)
+  - [AmineSystem bubble point and rigorous CO2 partial pressure](./reactions/amine_system_bubble_point.md)
+  - [AmineSystem runTPflash on the coupled electrolyte slate](./reactions/amine_system_flash.md)
   - [Reactive chemical equilibrium by the Smith-Missen method](./reactions/chemical_equilibrium.md)
   - [A reaction's kinetic rate factor](./reactions/kinetic_rate_law.md)
   - [The Krishna-Standart mass-transfer rate matrix](./reactions/kinetics.md)

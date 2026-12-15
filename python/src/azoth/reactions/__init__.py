@@ -22,6 +22,8 @@ from azoth.core.result import (
     AmineElectrolyteBubblePressureResult,
     AmineElectrolyteSpeciationResult,
     AmineElectrolyteTpFlashResult,
+    AmineSystemBubblePointResult,
+    AmineSystemFlashResult,
     ChemicalEquilibriumResult,
     EquilibriumConstantResult,
     KineticRateLawResult,
@@ -39,6 +41,8 @@ __all__ = [
     "amine_electrolyte_bubble_pressure",
     "amine_electrolyte_speciation",
     "amine_electrolyte_tp_flash",
+    "amine_system_bubble_point",
+    "amine_system_flash",
     "chemical_equilibrium",
     "equilibrium_constant",
     "kinetic_rate_law",
@@ -55,6 +59,8 @@ _CHEMICAL_EQUILIBRIUM = "reactions.chemical_equilibrium"
 _AMINE_ELECTROLYTE_BUBBLE_PRESSURE = "reactions.amine_electrolyte_bubble_pressure"
 _AMINE_ELECTROLYTE_SPECIATION = "reactions.amine_electrolyte_speciation"
 _AMINE_ELECTROLYTE_TP_FLASH = "reactions.amine_electrolyte_tp_flash"
+_AMINE_SYSTEM_BUBBLE_POINT = "reactions.amine_system_bubble_point"
+_AMINE_SYSTEM_FLASH = "reactions.amine_system_flash"
 _REACTIVE_CO2_BRINE_PHASE_EQUILIBRIUM = "reactions.reactive_co2_brine_phase_equilibrium"
 _EQUILIBRIUM_CONSTANT = "reactions.equilibrium_constant"
 _REACTIVE_HYBRID_EOS_GE_FLASH = "reactions.reactive_hybrid_eos_ge_flash"
@@ -152,6 +158,74 @@ def amine_electrolyte_bubble_pressure(
         components=list(components),
         moles=list(moles),
         T=T,
+    )
+
+
+def amine_system_flash(
+    amine_type: str,
+    temperature: Q | None = None,
+    pressure: Q | None = None,
+    amine_mass_fraction: float | None = None,
+    co2_loading: float | None = None,
+    h2s_loading: float | None = None,
+    piperazine_mass_fraction: float | None = None,
+) -> AmineSystemFlashResult:
+    """``AmineSystem.runTPflash`` on the coupled MDEA/CO2/water slate.
+
+    The builder inputs are ``AmineSystem``'s constructor temperature and pressure and its
+    setters in class order: concentration, CO2 loading, H2S loading, piperazine. Only
+    MDEA without H2S or piperazine is carried; the other amine families and the H2S and
+    piperazine setters are refused.
+
+    Raises:
+        InvalidInputError: on an unknown amine type, an unsupported configuration or an
+            invalid input shape.
+        PropertyUnavailableError: when the coupled phase or chemistry solve is refused.
+        SolverNotConvergedError: when the coupled loop or a screen does not settle.
+        OutOfRangeError: from the declared input ranges.
+
+    See :func:`azoth.reactions.reference.amine_system_flash`.
+    """
+    return resolve(_AMINE_SYSTEM_FLASH)(  # type: ignore[no-any-return]
+        amine_type=amine_type,
+        temperature=temperature,
+        pressure=pressure,
+        amine_mass_fraction=amine_mass_fraction,
+        co2_loading=co2_loading,
+        h2s_loading=h2s_loading,
+        piperazine_mass_fraction=piperazine_mass_fraction,
+    )
+
+
+def amine_system_bubble_point(
+    amine_type: str,
+    temperature: Q | None = None,
+    pressure: Q | None = None,
+    amine_mass_fraction: float | None = None,
+    co2_loading: float | None = None,
+    h2s_loading: float | None = None,
+    piperazine_mass_fraction: float | None = None,
+) -> AmineSystemBubblePointResult:
+    """``AmineSystem.calcBubblePointPressure`` and rigorous CO2 partial pressure.
+
+    Returns the bubble-point pressure and ``x_CO2`` of phase 0 times that pressure; a
+    bubble solve that fails or is refused reports both as absent.
+
+    Raises:
+        InvalidInputError: on an unknown amine type, an unsupported configuration or an
+            invalid input shape.
+        OutOfRangeError: from the declared input ranges.
+
+    See :func:`azoth.reactions.reference.amine_system_bubble_point`.
+    """
+    return resolve(_AMINE_SYSTEM_BUBBLE_POINT)(  # type: ignore[no-any-return]
+        amine_type=amine_type,
+        temperature=temperature,
+        pressure=pressure,
+        amine_mass_fraction=amine_mass_fraction,
+        co2_loading=co2_loading,
+        h2s_loading=h2s_loading,
+        piperazine_mass_fraction=piperazine_mass_fraction,
     )
 
 

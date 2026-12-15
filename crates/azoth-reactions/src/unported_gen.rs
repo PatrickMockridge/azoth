@@ -4,6 +4,8 @@
 //!   - specs/models/reactions/amine_electrolyte_bubble_pressure.toml
 //!   - specs/models/reactions/amine_electrolyte_speciation.toml
 //!   - specs/models/reactions/amine_electrolyte_tp_flash.toml
+//!   - specs/models/reactions/amine_system_bubble_point.toml
+//!   - specs/models/reactions/amine_system_flash.toml
 //!   - specs/models/reactions/chemical_equilibrium.toml
 //!   - specs/models/reactions/kinetic_rate_law.toml
 //!   - specs/models/reactions/kinetics.toml
@@ -66,6 +68,66 @@ pub static UNPORTED: &[Unported] = &[
     Unported {
         key: "chemistry=mdea_piperazine_co2_water",
         model: "reactions.amine_electrolyte_tp_flash",
+        class: "AmineSystem",
+        capture: "validation/neqsim/captures/amine_electrolyte_probe.tsv",
+    },
+    Unported {
+        key: "amine_type=mea",
+        model: "reactions.amine_system_bubble_point",
+        class: "AmineSystem",
+        capture: "validation/neqsim/captures/amine_electrolyte_probe.tsv",
+    },
+    Unported {
+        key: "amine_type=dea",
+        model: "reactions.amine_system_bubble_point",
+        class: "AmineSystem",
+        capture: "validation/neqsim/captures/amine_electrolyte_probe.tsv",
+    },
+    Unported {
+        key: "amine_type=amdea",
+        model: "reactions.amine_system_bubble_point",
+        class: "AmineSystem",
+        capture: "validation/neqsim/captures/amine_electrolyte_probe.tsv",
+    },
+    Unported {
+        key: "h2s_loading@amine_type=mdea",
+        model: "reactions.amine_system_bubble_point",
+        class: "AmineSystem",
+        capture: "validation/neqsim/captures/amine_electrolyte_probe.tsv",
+    },
+    Unported {
+        key: "piperazine_mass_fraction@amine_type=mdea",
+        model: "reactions.amine_system_bubble_point",
+        class: "AmineSystem",
+        capture: "validation/neqsim/captures/amine_electrolyte_probe.tsv",
+    },
+    Unported {
+        key: "amine_type=mea",
+        model: "reactions.amine_system_flash",
+        class: "AmineSystem",
+        capture: "validation/neqsim/captures/amine_electrolyte_probe.tsv",
+    },
+    Unported {
+        key: "amine_type=dea",
+        model: "reactions.amine_system_flash",
+        class: "AmineSystem",
+        capture: "validation/neqsim/captures/amine_electrolyte_probe.tsv",
+    },
+    Unported {
+        key: "amine_type=amdea",
+        model: "reactions.amine_system_flash",
+        class: "AmineSystem",
+        capture: "validation/neqsim/captures/amine_electrolyte_probe.tsv",
+    },
+    Unported {
+        key: "h2s_loading@amine_type=mdea",
+        model: "reactions.amine_system_flash",
+        class: "AmineSystem",
+        capture: "validation/neqsim/captures/amine_electrolyte_probe.tsv",
+    },
+    Unported {
+        key: "piperazine_mass_fraction@amine_type=mdea",
+        model: "reactions.amine_system_flash",
         class: "AmineSystem",
         capture: "validation/neqsim/captures/amine_electrolyte_probe.tsv",
     },

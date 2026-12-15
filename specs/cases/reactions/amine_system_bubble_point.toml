@@ -1,0 +1,29 @@
+model = "reactions.amine_system_bubble_point"
+
+[[cases]]
+id = "bubble_mdea_50wt_l0_2_313k_1bar"
+tolerance = 1e-4
+source = "`amine_electrolyte_probe.tsv` block `bubble_mdea_50wt_l0.2_313K_1bar`: the `AmineSystem.calcBubblePointPressure` wrapper pressure `13.793427274615881` bara and the rigorous CO2 partial pressure `13.722617293294370` bara on the fresh 50 wt % MDEA loading-0.2 system at 313.15 K and 1.01325 bara."
+[cases.inputs]
+amine_type = "mdea"
+temperature = 313.15
+pressure = 101325.0
+amine_mass_fraction = 0.5
+co2_loading = 0.2
+[cases.expected]
+bubble_pressure = 1379342.7274615881
+co2_partial_pressure_rigorous = 1372261.729329437
+
+[[cases]]
+id = "bubble_mdea_30wt_l0_1_313k_1bar"
+tolerance = 1e-4
+source = "`amine_electrolyte_probe.tsv` block `bubble_mdea_30wt_l0.1_313K_1bar`: the `AmineSystem.calcBubblePointPressure` wrapper pressure `3.0463726476132003` bara and the rigorous CO2 partial pressure `2.9793733550283220` bara on the fresh 30 wt % MDEA loading-0.1 system at 313.15 K and 1.01325 bara."
+[cases.inputs]
+amine_type = "mdea"
+temperature = 313.15
+pressure = 101325.0
+amine_mass_fraction = 0.3
+co2_loading = 0.1
+[cases.expected]
+bubble_pressure = 304637.26476132003
+co2_partial_pressure_rigorous = 297937.3355028322

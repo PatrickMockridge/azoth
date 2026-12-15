@@ -9339,6 +9339,29 @@ class AmineElectrolyteTpFlashResult:
     warnings: list[Warning]
 
 @final
+class AmineSystemBubblePointResult:
+    bubble_pressure: Qty | None
+    co2_partial_pressure_rigorous: Qty | None
+    warnings: list[Warning]
+
+@final
+class AmineSystemFlashResult:
+    phase_count: int
+    phase_type: list[str]
+    phase_fractions: list[float]
+    phase_moles: list[list[Qty]]
+    phase_composition: list[list[float]]
+    vapour_fraction: float
+    aqueous_ph: float
+    molar_enthalpy: Qty
+    max_log_fugacity_residual: float
+    max_reaction_log_residual: float
+    max_element_residual: Qty
+    max_charge_moles: Qty
+    iterations: int
+    warnings: list[Warning]
+
+@final
 class ChemicalEquilibriumResult:
     moles: list[Qty]
     iterations: int
@@ -15130,6 +15153,24 @@ def amine_electrolyte_tp_flash(
     T: float,
     P: float,
 ) -> AmineElectrolyteTpFlashResult: ...
+def amine_system_bubble_point(
+    amine_type: str,
+    temperature: float | None = None,
+    pressure: float | None = None,
+    amine_mass_fraction: float | None = None,
+    co2_loading: float | None = None,
+    h2s_loading: float | None = None,
+    piperazine_mass_fraction: float | None = None,
+) -> AmineSystemBubblePointResult: ...
+def amine_system_flash(
+    amine_type: str,
+    temperature: float | None = None,
+    pressure: float | None = None,
+    amine_mass_fraction: float | None = None,
+    co2_loading: float | None = None,
+    h2s_loading: float | None = None,
+    piperazine_mass_fraction: float | None = None,
+) -> AmineSystemFlashResult: ...
 def chemical_equilibrium(
     a_matrix: list[list[float]],
     b: list[float],

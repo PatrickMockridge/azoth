@@ -68,6 +68,8 @@ A **direct** model: a computation over vectors, with no iteration and therefore 
 
 - **the builder, not the flash.** `createSystem` returns a `SystemElectrolyteCPAstatoil` at mixing rule 10 and `PhysicalPropertyModel.AMINE`; this id publishes the slate and amounts that system is built from.
 
+- **the flash route is carried by two accessor models.** `reactions.amine_system_flash` publishes `runTPflash`'s coupled phase inventory and aqueous pH; `reactions.amine_system_bubble_point` publishes `calcBubblePointPressure` and the rigorous CO2 partial pressure.
+
 - **the screening accessors are the class's own delegation.** `getCO2PartialPressure` and the three heat getters read `AmineKentEisenberg` and `AmineHeatOfAbsorption`; its TP flash, bubble-point flash and pH read the electrolyte-CPA system route.
 
 - **the setter order is the class's documented order.** `setAmineConcentration` precedes the loadings because `setCO2Loading` and `setH2SLoading` scale the amine mole fraction; the model applies concentration, then CO2 loading, then H2S loading, then piperazine, for every call.

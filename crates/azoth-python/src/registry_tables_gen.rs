@@ -581,6 +581,8 @@ pub fn result_fields(calc_id: &str) -> Vec<String> {
         "reactions.amine_electrolyte_bubble_pressure" => azoth_reactions::amine_electrolyte_bubble_pressure::AmineElectrolyteBubblePressureResult::FIELDS.to_vec(),
         "reactions.amine_electrolyte_speciation" => azoth_reactions::amine_electrolyte_speciation::AmineElectrolyteSpeciationResult::FIELDS.to_vec(),
         "reactions.amine_electrolyte_tp_flash" => azoth_reactions::amine_electrolyte_tp_flash::AmineElectrolyteTpFlashResult::FIELDS.to_vec(),
+        "reactions.amine_system_bubble_point" => azoth_reactions::amine_system_bubble_point::AmineSystemBubblePointResult::FIELDS.to_vec(),
+        "reactions.amine_system_flash" => azoth_reactions::amine_system_flash::AmineSystemFlashResult::FIELDS.to_vec(),
         "reactions.chemical_equilibrium" => azoth_reactions::chemical_equilibrium::ChemicalEquilibriumResult::FIELDS.to_vec(),
         "reactions.equilibrium_constant" => azoth_reactions::equilibrium_constant::EquilibriumConstantResult::FIELDS.to_vec(),
         "reactions.kinetic_rate_law" => azoth_reactions::kinetic_rate_law::KineticRateLawResult::FIELDS.to_vec(),

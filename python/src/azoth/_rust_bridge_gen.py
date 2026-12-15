@@ -37,6 +37,8 @@ from azoth.core.result import (
     AmineH2sHeatOfAbsorptionResult,
     AmineMolarityResult,
     AminePhysicalPropertiesResult,
+    AmineSystemBubblePointResult,
+    AmineSystemFlashResult,
     AmineSystemResult,
     AmineTotalHeatReleasedResult,
     AmineViscosityResult,
@@ -832,6 +834,8 @@ __all__ = [
     "amine_molarity",
     "amine_physical_properties",
     "amine_system",
+    "amine_system_bubble_point",
+    "amine_system_flash",
     "amine_total_heat_released",
     "amine_viscosity",
     "ammonia_phase",
@@ -15443,6 +15447,55 @@ def amine_electrolyte_tp_flash(chemistry: str, components: Sequence[str], moles:
         molar_enthalpy=from_si(result.molar_enthalpy.magnitude_si, result.molar_enthalpy.unit),
         aqueous_ph=result.aqueous_ph,
         co2_partial_pressure=from_si(result.co2_partial_pressure.magnitude_si, result.co2_partial_pressure.unit),
+        max_log_fugacity_residual=result.max_log_fugacity_residual,
+        max_reaction_log_residual=result.max_reaction_log_residual,
+        max_element_residual=from_si(result.max_element_residual.magnitude_si, result.max_element_residual.unit),
+        max_charge_moles=from_si(result.max_charge_moles.magnitude_si, result.max_charge_moles.unit),
+        iterations=result.iterations,
+        warnings=_warnings(result.warnings),
+    )
+
+
+def amine_system_bubble_point(amine_type: str, temperature: Q | None=None, pressure: Q | None=None, amine_mass_fraction: float | None=None, co2_loading: float | None=None, h2s_loading: float | None=None, piperazine_mass_fraction: float | None=None) -> AmineSystemBubblePointResult:
+    """``reactions.amine_system_bubble_point``, computed in Rust."""
+    spec = _models_gen.model("reactions.amine_system_bubble_point")
+    result = _core.amine_system_bubble_point(
+        amine_type,
+        None if temperature is None else input_to_si(spec, "temperature", temperature),
+        None if pressure is None else input_to_si(spec, "pressure", pressure),
+        None if amine_mass_fraction is None else amine_mass_fraction,
+        None if co2_loading is None else co2_loading,
+        None if h2s_loading is None else h2s_loading,
+        None if piperazine_mass_fraction is None else piperazine_mass_fraction,
+    )
+    return AmineSystemBubblePointResult(
+        bubble_pressure=None if result.bubble_pressure is None else from_si(result.bubble_pressure.magnitude_si, result.bubble_pressure.unit),
+        co2_partial_pressure_rigorous=None if result.co2_partial_pressure_rigorous is None else from_si(result.co2_partial_pressure_rigorous.magnitude_si, result.co2_partial_pressure_rigorous.unit),
+        warnings=_warnings(result.warnings),
+    )
+
+
+def amine_system_flash(amine_type: str, temperature: Q | None=None, pressure: Q | None=None, amine_mass_fraction: float | None=None, co2_loading: float | None=None, h2s_loading: float | None=None, piperazine_mass_fraction: float | None=None) -> AmineSystemFlashResult:
+    """``reactions.amine_system_flash``, computed in Rust."""
+    spec = _models_gen.model("reactions.amine_system_flash")
+    result = _core.amine_system_flash(
+        amine_type,
+        None if temperature is None else input_to_si(spec, "temperature", temperature),
+        None if pressure is None else input_to_si(spec, "pressure", pressure),
+        None if amine_mass_fraction is None else amine_mass_fraction,
+        None if co2_loading is None else co2_loading,
+        None if h2s_loading is None else h2s_loading,
+        None if piperazine_mass_fraction is None else piperazine_mass_fraction,
+    )
+    return AmineSystemFlashResult(
+        phase_count=result.phase_count,
+        phase_type=tuple(result.phase_type),
+        phase_fractions=tuple(result.phase_fractions),
+        phase_moles=tuple(tuple(from_si(v.magnitude_si, v.unit) for v in row) for row in result.phase_moles),
+        phase_composition=tuple(tuple(row) for row in result.phase_composition),
+        vapour_fraction=result.vapour_fraction,
+        aqueous_ph=result.aqueous_ph,
+        molar_enthalpy=from_si(result.molar_enthalpy.magnitude_si, result.molar_enthalpy.unit),
         max_log_fugacity_residual=result.max_log_fugacity_residual,
         max_reaction_log_residual=result.max_reaction_log_residual,
         max_element_residual=from_si(result.max_element_residual.magnitude_si, result.max_element_residual.unit),
