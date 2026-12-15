@@ -111,5 +111,5 @@ declared checks *that call* could not evaluate.
 
 ## References
 
-- NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `AmineSystem.runTPflash`, `TPflash.refineIonicGasAqueousEndpoint` and `ReactiveAmineFlash.solve` (issue #5950, PR #5951 commit 2644bcddcbd9a3d5dfcffd940852284c13bf617e).
+- NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `AmineSystem.runTPflash`, `TPflash.refineIonicGasAqueousEndpoint` and `ReactiveAmineFlash.solve` (issue #5950, PR #5951).
 - `validation/neqsim/captures/amine_electrolyte_probe.tsv` and `validation/neqsim/captures/coupled_amine_flash_probe.tsv` - the pinned phase/chemistry states and the PR-refined coupled states for the three two-phase loadings.

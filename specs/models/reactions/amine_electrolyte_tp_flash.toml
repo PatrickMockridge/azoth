@@ -12,7 +12,7 @@ assumptions = [
     "**pH, CO2 partial pressure and enthalpy are properties of the returned state.** pH is the aqueous activity branch, CO2 partial pressure is x_CO2(phase 0) times pressure, and molar enthalpy is the phase-mole weighted eos.molar_enthalpy_entropy value.\n",
 ]
 references = [
-    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `AmineSystem.runTPflash`, `TPflash.refineIonicGasAqueousEndpoint` and `ReactiveAmineFlash.solve` (issue #5950, PR #5951 commit 2644bcddcbd9a3d5dfcffd940852284c13bf617e).",
+    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `AmineSystem.runTPflash`, `TPflash.refineIonicGasAqueousEndpoint` and `ReactiveAmineFlash.solve` (issue #5950, PR #5951).",
     "`validation/neqsim/captures/amine_electrolyte_probe.tsv` and `validation/neqsim/captures/coupled_amine_flash_probe.tsv` - the pinned phase/chemistry states and the PR-refined coupled states for the three two-phase loadings.",
 ]
 [source]
