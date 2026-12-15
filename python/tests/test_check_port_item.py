@@ -133,7 +133,8 @@ def test_one_class_may_be_named_by_two_new_specs(tmp_path: Path) -> None:
     assert check.check(root, "HEAD^..HEAD") == []
 
 
-def test_a_class_named_by_a_spec_outside_the_change_is_refused(tmp_path: Path) -> None:
+def test_a_class_named_by_an_existing_spec_may_gain_another(tmp_path: Path) -> None:
+    """A new calculation on a class a spec already names introduces no class."""
     root = repository(tmp_path, "Beta")
     path = root / "specs" / "calcs" / "eos" / "example.toml"
     path.write_text(NEXT_SPEC, encoding="utf-8")
@@ -142,6 +143,5 @@ def test_a_class_named_by_a_spec_outside_the_change_is_refused(tmp_path: Path) -
     second.write_text(
         NEXT_SPEC.replace('id = "eos.example"', 'id = "eos.second"'), encoding="utf-8"
     )
-    commit(root, "add the second spec\n\nPort-Item: tier1.beta")
-    problems = check.check(root, "HEAD^..HEAD")
-    assert any("is already named by" in problem for problem in problems)
+    commit(root, "add another spec for the existing class")
+    assert check.check(root, "HEAD^..HEAD") == []

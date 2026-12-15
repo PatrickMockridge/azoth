@@ -11,8 +11,9 @@ trailer, so corrections and maintenance are not blocked.
 
 The row may be deleted by the same change: its id is resolved against the base backlog
 as well as the head, because a completed row is removed rather than left stale. A class
-that carries more than one calculation may be named by more than one new spec; a class
-a spec outside this change already names is refused.
+that carries more than one calculation may be named by more than one spec: specs that
+introduce it together share one trailer, and a spec added for another calculation on a
+class a spec already names introduces no new class and needs no trailer.
 
     python tools/check_port_item.py --range origin/main..HEAD
 """
@@ -100,17 +101,25 @@ def check(root: Path = ROOT, revision_range: str = "origin/main..HEAD") -> list[
 
     specs = per_spec(root)
     added: dict[str, set[str]] = {}
+    before_classes: dict[str, set[str]] = {}
     for path in changed:
         previous = _git(root, "show", f"{base}:{path}")
         before = spec_classes(previous.stdout) if previous.returncode == 0 else set()
+        before_classes[path] = before
         added[path] = specs.get(path, set()) - before
+    covered_at_base: set[str] = set()
+    for path, names in specs.items():
+        covered_at_base |= before_classes.get(path, names)
+    for path, names in before_classes.items():
+        if path not in specs:
+            covered_at_base |= names
     owners: dict[str, set[str]] = {}
     for path, names in specs.items():
         for name in names:
             owners.setdefault(name, set()).add(path)
 
     for path in changed:
-        new = added[path]
+        new = added[path] - covered_at_base
         if not new:
             continue
         if not ids:
