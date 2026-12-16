@@ -396,9 +396,11 @@ from azoth.core.result import (
     TwuKappaResult,
     TynCalusDiffusivityResult,
     UmrCpaPhaseResult,
+    UmrCpaVolcorPhaseResult,
     UmrprAlphaResult,
     UmrPruFlashResult,
     UmrPruMcFlashResult,
+    UmrPruMcNewFlashResult,
     UnifacActivityCoefficientsResult,
     UnifacPsrkActivityCoefficientsResult,
     UnifacUmrpruActivityCoefficientsResult,
@@ -853,6 +855,7 @@ _SAFT_VR_MIE_PHASE = "eos.saft_vr_mie_phase"
 _TP_FLASH_SAFT = "eos.tp_flash_saft"
 _PR_CPA_PHASE = "eos.pr_cpa_phase"
 _UMR_CPA_PHASE = "eos.umr_cpa_phase"
+_UMR_CPA_VOLCOR_PHASE = "eos.umr_cpa_volcor_phase"
 _SOREIDE_WHITSON_PHASE = "eos.soreide_whitson_phase"
 _BNS_PHASE = "eos.bns_phase"
 _SRK_PENELOUX_PHASE = "eos.srk_peneloux_phase"
@@ -1008,6 +1011,7 @@ _SOREIDE_WHITSON_2026_NON_AQUEOUS_KIJ = "eos.soreide_whitson_2026_non_aqueous_ki
 _TYN_CALUS_DIFFUSIVITY = "eos.tyn_calus_diffusivity"
 _UMRPR_ALPHA = "eos.umrpr_alpha"
 _UMR_PRU_MC_FLASH = "eos.umr_pru_mc_flash"
+_UMR_PRU_MC_NEW_FLASH = "eos.umr_pru_mc_new_flash"
 _UNIFAC_ACTIVITY_COEFFICIENTS = "eos.unifac_activity_coefficients"
 _UNIFAC_PSRK_ACTIVITY_COEFFICIENTS = "eos.unifac_psrk_activity_coefficients"
 _UNIFAC_UMRPRU_ACTIVITY_COEFFICIENTS = "eos.unifac_umrpru_activity_coefficients"
@@ -6534,6 +6538,22 @@ def umr_pru_mc_flash(
     )
 
 
+def umr_pru_mc_new_flash(
+    components: list[str], T: Q, P: Q, z: list[float]
+) -> UmrPruMcNewFlashResult:
+    """The term-19 UMR-PRU-MC multiphase flash at a temperature and pressure.
+
+    NeqSim's ``SystemUMRPRUMCEosNew``: the five-parameter Mathias-Copeman alpha on the
+    ``_umrmc`` tables, the linear co-volume and the ``PhasePrEosvolcor`` translation.
+    Glycols are refused because the variant's group-assignment override is not vendored.
+
+    See :func:`azoth.eos.reference.umr_pru_mc_new_flash`.
+    """
+    return resolve(_UMR_PRU_MC_NEW_FLASH)(  # type: ignore[no-any-return]
+        components=components, T=T, P=P, z=z
+    )
+
+
 def mercury_phase_equilibrium(
     components: list[str],
     eos: str,
@@ -7492,6 +7512,22 @@ def umr_cpa_phase(
     See :func:`azoth.eos.reference.umr_cpa_phase`.
     """
     return resolve(_UMR_CPA_PHASE)(  # type: ignore[no-any-return]
+        components=components, T=T, P=P, z=z, compressed_phase=compressed_phase
+    )
+
+
+def umr_cpa_volcor_phase(
+    components: list[str], T: Q, P: Q, z: list[float], compressed_phase: str
+) -> UmrCpaVolcorPhaseResult:
+    """One volume-translated UMR-CPA phase's state at a temperature, pressure and composition.
+
+    NeqSim's ``SystemUMRCPAvolcor``: the UMR-CPA attraction and association with a
+    per-component Peneloux translation in the cubic Helmholtz primitives. The translation
+    is selected from the UMR-CPA Rackett-Z columns and does not move with temperature.
+
+    See :func:`azoth.eos.reference.umr_cpa_volcor_phase`.
+    """
+    return resolve(_UMR_CPA_VOLCOR_PHASE)(  # type: ignore[no-any-return]
         components=components, T=T, P=P, z=z, compressed_phase=compressed_phase
     )
 

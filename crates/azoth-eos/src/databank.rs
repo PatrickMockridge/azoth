@@ -273,6 +273,13 @@ pub struct Entry {
     /// the whole of the correlation for 205 of the 350 rows and **the wrong answer for
     /// the other 144**, water among them - where it gives a shift of the wrong sign.
     pub rackett_z: f64,
+    /// `associationsites`, the table's raw site count for the UMR-CPA Rackett-Z zero guard.
+    pub association_sites: f64,
+    /// `racketZCPA`, the SRK-CPA Rackett compressibility, read by the UMR-CPA translation
+    /// when `UMRCPA_racketZ` is zero.
+    pub racket_z_cpa: f64,
+    /// `UMRCPA_racketZ`, the dedicated UMR-CPA Rackett compressibility.
+    pub umr_cpa_racket_z: f64,
     /// The four liquid-viscosity parameters `LIQVISC1`-`LIQVISC4`, whose meaning is
     /// [`Self::liqvisc_model`]. Read by `eos.aqueous_viscosity`.
     pub liqvisc: [f64; 4],
@@ -588,6 +595,32 @@ impl Entry {
                 .with_association(self.association.clone())
                 .with_cpa_fitted(self.cpa_fitted),
         )
+    }
+
+    /// The UMR-CPA volume translation `ComponentUMRCPA.getVolumeCorrection` selects for
+    /// this row, in m**3/mol.
+    ///
+    /// The dedicated `UMRCPA_racketZ` wins when non-zero, else `racketZCPA`; an associating
+    /// component with both zero keeps zero translation, and a non-associating one falls
+    /// through to `ComponentPR.getVolumeCorrection`'s acentric-factor correlation.
+    pub fn umr_cpa_volume_shift(&self) -> Result<f64> {
+        let z_ra = if self.umr_cpa_racket_z.abs() > 1.0e-10 {
+            self.umr_cpa_racket_z
+        } else {
+            self.racket_z_cpa
+        };
+        if z_ra < 1.0e-10 && self.association_sites != 0.0 {
+            return Ok(0.0);
+        }
+        if self.ionic_charge != 0.0 {
+            return Ok(0.0);
+        }
+        let z_ra = if z_ra.abs() < 1.0e-10 {
+            0.29056 - 0.08775 * self.omega
+        } else {
+            z_ra
+        };
+        Ok(0.50033 * (0.25969 - z_ra) * crate::association::R * self.tc / self.pc)
     }
 }
 
@@ -1719,6 +1752,14 @@ fn parse_components() -> Result<HashMap<String, Entry>> {
                     row,
                 )?,
                 rackett_z: number(&record, index["racketz"], "racketz", row)?,
+                association_sites: number(
+                    &record,
+                    index["associationsites"],
+                    "associationsites",
+                    row,
+                )?,
+                racket_z_cpa: number(&record, index["racketzcpa"], "racketzcpa", row)?,
+                umr_cpa_racket_z: number(&record, index["umrcpa_racketz"], "umrcpa_racketz", row)?,
                 liqvisc: [
                     number(&record, index["liqvisc1"], "liqvisc1", row)?,
                     number(&record, index["liqvisc2"], "liqvisc2", row)?,
@@ -2272,6 +2313,9 @@ pub fn entry(name: &str, overlay: Option<&Overlay>) -> Result<Entry> {
                 // back to its `omega` correlation on a zero - which is what NeqSim does for
                 // a zero column too.
                 rackett_z: over.rackett_z.unwrap_or_default(),
+                association_sites: 0.0,
+                racket_z_cpa: 0.0,
+                umr_cpa_racket_z: 0.0,
                 // An absent set is a model of zero - NeqSim's own default branch, and the
                 // one that gives `0.7` cP rather than a number read from four zeros.
                 liqvisc: over.liqvisc.unwrap_or_default(),
@@ -2390,6 +2434,9 @@ pub fn entry(name: &str, overlay: Option<&Overlay>) -> Result<Entry> {
             // is a closed list, and a card correcting `Tc` does not change which Rackett
             // compressibility the volume translation reads.
             rackett_z: over.rackett_z.unwrap_or(base.rackett_z),
+            association_sites: base.association_sites,
+            racket_z_cpa: base.racket_z_cpa,
+            umr_cpa_racket_z: base.umr_cpa_racket_z,
             // The table's, for the reason the PC-SAFT set below is: `ComponentOverride`
             // is a closed list and carries no Mathias-Copeman triple.
             mc: base.mc,
@@ -3480,6 +3527,72 @@ pub fn umr_cpa_mixture_of(names: &[&str]) -> Result<(Mixture, IdealGasModel)> {
     Ok((mixture, ideal_gas))
 }
 
+/// The volume-translated UMR-CPA fluid of `SystemUMRCPAvolcor`.
+///
+/// `ComponentUMRCPAvolcor` is a subclass whose class name is neither
+/// `ComponentPrCPA` nor `ComponentUMRCPA`, so `Component.createComponent` takes the
+/// SRK-CPA column branch and skips the `UMRCPA_*` parameter override. The association
+/// energy and bounding volume are therefore the SRK columns for every component, and the
+/// fitted `a`/`b` are the SRK set, while the alpha remains the five-parameter UMR-CPA term.
+/// The per-component translation is the UMR-CPA Rackett-Z selection.
+///
+/// # Errors
+/// As [`umr_cpa_mixture_of`], plus a component for which the volume shift is refused.
+pub fn umr_cpa_volcor_mixture_of(names: &[&str]) -> Result<(Mixture, IdealGasModel)> {
+    let (base, ideal_gas) = mixture_of(names, Cubic::Pr, None)?;
+    let base = with_cpa_parachors(base, names, None)?;
+    let n = names.len();
+    let mut components = base.components().to_vec();
+    let mut shifts = Vec::with_capacity(n);
+    for (i, name) in names.iter().enumerate() {
+        let resolved = entry(name, None)?;
+        let mc = resolved.umrcpa_mc;
+        if mc.iter().all(|c| c.abs() <= 1.0e-20) {
+            return Err(AzothError::property_unavailable(
+                name.trim().to_lowercase(),
+                "UMRCPA_MC1..5".to_string(),
+                "carries no UMR-CPA Mathias-Copeman set; the volume-translated UMR-CPA \
+                 model's attractive term is that set"
+                    .to_string(),
+            ));
+        }
+        let component = &mut components[i];
+        if let Some(association) = component.association.as_mut() {
+            association.volume_pr = association.volume_srk;
+            association.a_pr = association.a_srk;
+            association.b_pr = association.b_srk;
+            association.m_pr = association.m_srk;
+            association.umr_cpa = None;
+        }
+        if let Some(fitted) = component.cpa_fitted.as_mut() {
+            fitted.a_pr = fitted.a_srk;
+            fitted.b_pr = fitted.b_srk;
+            fitted.m_pr = fitted.m_srk;
+        }
+        component.alpha_params = mc.to_vec();
+        shifts.push(resolved.umr_cpa_volume_shift()?);
+    }
+    let unifac = unifac_umrpru_parameters(names, UmrpruSet::Umrcpa)?;
+    let mixture = Mixture::new(components, vec![0.0; n * n])?
+        .with_cubic(Cubic::Pr)
+        .with_alpha(Alpha::MatCop5PrUmr)
+        .with_mixing_rule(MixingRule::Umr {
+            kij: vec![0.0; n * n],
+            unifac,
+            quadratic_co_volume: false,
+        })
+        .with_association()?
+        .with_names(
+            names
+                .iter()
+                .map(|name| name.trim().to_lowercase())
+                .collect(),
+        )
+        .with_cross(cpa_cross(names))
+        .with_volume_translation(shifts);
+    Ok((mixture, ideal_gas))
+}
+
 /// The UMR-PRU fluid: Peng-Robinson with the UMR rule on the `_umr` tables.
 ///
 /// NeqSim's `SystemUMRPRUEos`: `attractiveTermNumber = 1` is the standard PR alpha,
@@ -3529,6 +3642,73 @@ pub fn umr_pru_mc_mixture_of(names: &[&str]) -> Result<(Mixture, IdealGasModel)>
             unifac,
             quadratic_co_volume: true,
         });
+    Ok((mixture, ideal_gas))
+}
+
+/// The term-19 UMR-PRU-MC fluid of `SystemUMRPRUMCEosNew`.
+///
+/// The alpha is `AtractiveTermMatCopPRUMRNew`'s five-parameter Mathias-Copeman form,
+/// seeded with `MCPR1..3` and the class's fixed ethane, water, nitrogen and methane
+/// overrides. The fluid uses the `_umrmc` tables and the linear co-volume the fresh
+/// `PhasePrEosvolcor` phases carry, with the PR Peneloux shift attached because the
+/// phase class translates its Helmholtz energy despite `useVolumeCorrection(false)`.
+///
+/// # Errors
+/// As [`umr_pru_mc_mixture_of`], plus a glycol name whose `UNIFACcompUMRPRUMC` group
+/// override is not vendored.
+pub fn umr_pru_mc_new_mixture_of(names: &[&str]) -> Result<(Mixture, IdealGasModel)> {
+    let (base, ideal_gas) = mixture_of(names, Cubic::Pr, None)?;
+    let n = names.len();
+    let unifac = unifac_umrpru_parameters(names, UmrpruSet::Umrmc)?;
+    let mut mixture = base;
+    let mut shifts = Vec::with_capacity(n);
+    for (index, name) in names.iter().enumerate() {
+        let lower = name.trim().to_ascii_lowercase();
+        if matches!(lower.as_str(), "meg" | "deg" | "teg") {
+            return Err(AzothError::invalid_input(
+                "components",
+                format!(
+                    "`{name}` is outside the vendored UMR-PRU-MC UNIFAC decomposition; \
+                     the term-19 fluid's group-assignment override is not vendored"
+                ),
+            ));
+        }
+        let resolved = entry(name, None)?;
+        let mut params = [
+            resolved.mc_pr[0],
+            resolved.mc_pr[1],
+            resolved.mc_pr[2],
+            0.0,
+            0.0,
+        ];
+        if params[0].abs() < 1.0e-12 {
+            let omega = resolved.omega;
+            params[0] = 0.384_401 + 1.522_76 * omega - 0.213_808 * omega * omega
+                + 0.034_616 * omega.powi(3)
+                - 0.001_976 * omega.powi(4);
+        }
+        match lower.as_str() {
+            "ethane" => {
+                params = [0.498_809, 0.115_568, -0.040_775, -0.057_788, 0.017_702];
+            }
+            "water" => params = [0.913, -0.287, 0.239_5, -4.0, 7.0],
+            "nitrogen" => params = [0.436_35, 0.0, 0.0, 0.0, 0.0],
+            "methane" => {
+                params = [0.386_575, 0.016_011, -0.017_371, 0.011_761, 0.020_786];
+            }
+            _ => {}
+        }
+        shifts.push(mixture.components()[index].volume_shift);
+        mixture = mixture.with_alpha_params_at(index, params.to_vec());
+    }
+    let mixture = mixture
+        .with_alpha(Alpha::MatCopPrUmr)
+        .with_mixing_rule(MixingRule::Umr {
+            kij: vec![0.0; n * n],
+            unifac,
+            quadratic_co_volume: false,
+        })
+        .with_volume_translation(shifts);
     Ok((mixture, ideal_gas))
 }
 

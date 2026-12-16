@@ -38,6 +38,28 @@
 
 use azoth_core::{AzothError, Result};
 
+/// Sum a sequence of floats with Neumaier compensation.
+///
+/// The Python mirror's built-in `sum` folds floats this way since Python 3.12, while a
+/// plain `+=` loop differs by an ulp on ordinary lists. On an ill-conditioned bordered
+/// system those bits are amplified, so the Rust side uses the same fold rather than a
+/// different rounding of the same arithmetic.
+#[must_use]
+pub fn compensated_sum<I: IntoIterator<Item = f64>>(values: I) -> f64 {
+    let mut sum = 0.0_f64;
+    let mut compensation = 0.0_f64;
+    for value in values {
+        let next = sum + value;
+        if sum.abs() >= value.abs() {
+            compensation += (sum - next) + value;
+        } else {
+            compensation += (value - next) + sum;
+        }
+        sum = next;
+    }
+    sum + compensation
+}
+
 /// The exact rank of a matrix whose entries are all integers.
 ///
 /// **Fraction-free (Bareiss) elimination**: every intermediate stays an integer, so no

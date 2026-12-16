@@ -197,8 +197,10 @@
 //!   - specs/models/eos/tv_flash.toml
 //!   - specs/models/eos/tv_fraction_flash.toml
 //!   - specs/models/eos/umr_cpa_phase.toml
+//!   - specs/models/eos/umr_cpa_volcor_phase.toml
 //!   - specs/models/eos/umr_pru_flash.toml
 //!   - specs/models/eos/umr_pru_mc_flash.toml
+//!   - specs/models/eos/umr_pru_mc_new_flash.toml
 //!   - specs/models/eos/unifac_activity_coefficients.toml
 //!   - specs/models/eos/unifac_psrk_activity_coefficients.toml
 //!   - specs/models/eos/unifac_umrpru_activity_coefficients.toml
@@ -52545,6 +52547,176 @@ pub static UMR_CPA_PHASE_SPEC: ModelSpec = ModelSpec {
     cases: UMR_CPA_PHASE_CASES,
 };
 
+static UMR_CPA_VOLCOR_PHASE_CHECKS: &[SpecCheck] = &[
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "T",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "an absolute temperature; zero and below are not states",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "P",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "an absolute pressure; zero and below are not states",
+        },
+    },
+];
+
+static UMR_CPA_VOLCOR_PHASE_CASES: &[TestCase] = &[
+    TestCase {
+        id: "methane_ethane_gas_at_300_k_50_bar",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-09,
+        numbers: &[("T", 300.0), ("P", 5000000.0)],
+        flags: &[],
+        lists: &[("components", &["methane", "ethane"])],
+        strings: &[("compressed_phase", "vapour")],
+        vectors: &[("z", &[0.7, 0.3])],
+        matrices: &[],
+        expected: &[
+            ("z_factor", 0.8352886352464935),
+            ("h_res", -1448.1862715574412),
+            ("s_res", -3.4314300011257046),
+            ("molar_volume", 0.00041669854201906175),
+            ("translation", -5.334433398900508e-06),
+        ],
+        expected_vectors: &[("ln_phi", &[-0.08268595934679299, -0.3666763875194836])],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "n_heptane_liquid_at_300_k_1_bar",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-09,
+        numbers: &[("T", 300.0), ("P", 100000.0)],
+        flags: &[],
+        lists: &[("components", &["n-heptane"])],
+        strings: &[("compressed_phase", "liquid")],
+        vectors: &[("z", &[1.0])],
+        matrices: &[],
+        expected: &[
+            ("z_factor", 0.006051933836730569),
+            ("h_res", -32011.235668160043),
+            ("s_res", -92.8392423578182),
+            ("molar_volume", 0.0001509557235516117),
+            ("translation", -1.6515825004413474e-07),
+        ],
+        expected_vectors: &[("ln_phi", &[-1.667561457288813])],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "methane_water_gas_at_350_k_30_bar",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-09,
+        numbers: &[("T", 350.0), ("P", 3000000.0)],
+        flags: &[],
+        lists: &[("components", &["methane", "water"])],
+        strings: &[("compressed_phase", "vapour")],
+        vectors: &[("z", &[0.999, 0.001])],
+        matrices: &[],
+        expected: &[
+            ("z_factor", 0.9697620481046761),
+            ("h_res", -395.0772111302945),
+            ("s_res", -0.8643077895568092),
+            ("molar_volume", 0.0009406891427482159),
+            ("translation", -5.142304596723736e-06),
+        ],
+        expected_vectors: &[("ln_phi", &[-0.03177555027107733, -0.06636994796723393])],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "teg_water_liquid_at_320_k_1_bar",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-09,
+        numbers: &[("T", 320.0), ("P", 100000.0)],
+        flags: &[],
+        lists: &[("components", &["TEG", "water"])],
+        strings: &[("compressed_phase", "liquid")],
+        vectors: &[("z", &[0.9, 0.1])],
+        matrices: &[],
+        expected: &[
+            ("z_factor", 0.005729209891256239),
+            ("h_res", -82585.29998952542),
+            ("s_res", -170.6253276618103),
+            ("molar_volume", 0.00015243295521214436),
+            ("translation", -2.1648141437292562e-05),
+        ],
+        expected_vectors: &[("ln_phi", &[-11.22440509516204, -4.163027121816294])],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "methanol_water_liquid_at_300_k_1_bar",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-09,
+        numbers: &[("T", 300.0), ("P", 100000.0)],
+        flags: &[],
+        lists: &[("components", &["methanol", "water"])],
+        strings: &[("compressed_phase", "liquid")],
+        vectors: &[("z", &[0.5, 0.5])],
+        matrices: &[],
+        expected: &[
+            ("z_factor", 0.001131459436967958),
+            ("h_res", -46653.23033716638),
+            ("s_res", -131.318759812321),
+            ("molar_volume", 2.8222429819072277e-05),
+            ("translation", -1.820036349305736e-07),
+        ],
+        expected_vectors: &[("ln_phi", &[-1.5309894264126083, -4.28827048174978])],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+];
+
+/// Registry entry for `eos.umr_cpa_volcor_phase`.
+pub static UMR_CPA_VOLCOR_PHASE_SPEC: ModelSpec = ModelSpec {
+    id: "eos.umr_cpa_volcor_phase",
+    kind: "direct",
+    algorithm: None,
+    checks: UMR_CPA_VOLCOR_PHASE_CHECKS,
+    cases: UMR_CPA_VOLCOR_PHASE_CASES,
+};
+
 static UMR_PRU_FLASH_CHECKS: &[SpecCheck] = &[
     SpecCheck {
         on_input: true,
@@ -52984,6 +53156,101 @@ pub static UMR_PRU_MC_FLASH_SPEC: ModelSpec = ModelSpec {
     algorithm: Some(&UMR_PRU_MC_FLASH_ALGORITHM),
     checks: UMR_PRU_MC_FLASH_CHECKS,
     cases: UMR_PRU_MC_FLASH_CASES,
+};
+
+static UMR_PRU_MC_NEW_FLASH_CHECKS: &[SpecCheck] = &[
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "T",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "an absolute temperature; zero and below are not states",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "P",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "an absolute pressure; zero and below are not states",
+        },
+    },
+];
+
+static UMR_PRU_MC_NEW_FLASH_CASES: &[TestCase] = &[
+    TestCase {
+        id: "methane_ethane_at_220_k_20_bar",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-08,
+        numbers: &[("T", 220.0), ("P", 2000000.0)],
+        flags: &[],
+        lists: &[("components", &["methane", "ethane"])],
+        strings: &[],
+        vectors: &[("z", &[0.6, 0.4])],
+        matrices: &[],
+        expected: &[("phase_count", 2.0)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "water_methane_at_298_k_50_bar",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-08,
+        numbers: &[("T", 298.15), ("P", 5000000.0)],
+        flags: &[],
+        lists: &[("components", &["water", "methane"])],
+        strings: &[],
+        vectors: &[("z", &[0.1, 0.9])],
+        matrices: &[],
+        expected: &[("phase_count", 2.0)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+];
+
+static UMR_PRU_MC_NEW_FLASH_ALGORITHM: ModelAlgorithm = ModelAlgorithm {
+    scheme: "multiphase_fraction_newton",
+    convergence: "absolute",
+    tolerance: 1e-12,
+    max_iterations: 50,
+    bracket: None,
+    initialisation: Some("wilson_stability_trial"),
+    initial_temperature: None,
+    inner: None,
+    fallback: None,
+};
+
+/// Registry entry for `eos.umr_pru_mc_new_flash`.
+pub static UMR_PRU_MC_NEW_FLASH_SPEC: ModelSpec = ModelSpec {
+    id: "eos.umr_pru_mc_new_flash",
+    kind: "procedure",
+    algorithm: Some(&UMR_PRU_MC_NEW_FLASH_ALGORITHM),
+    checks: UMR_PRU_MC_NEW_FLASH_CHECKS,
+    cases: UMR_PRU_MC_NEW_FLASH_CASES,
 };
 
 static UNIFAC_ACTIVITY_COEFFICIENTS_CHECKS: &[SpecCheck] = &[SpecCheck {
@@ -56748,8 +57015,10 @@ static ALL_MODELS: &[&ModelSpec] = &[
     &TV_FLASH_SPEC,
     &TV_FRACTION_FLASH_SPEC,
     &UMR_CPA_PHASE_SPEC,
+    &UMR_CPA_VOLCOR_PHASE_SPEC,
     &UMR_PRU_FLASH_SPEC,
     &UMR_PRU_MC_FLASH_SPEC,
+    &UMR_PRU_MC_NEW_FLASH_SPEC,
     &UNIFAC_ACTIVITY_COEFFICIENTS_SPEC,
     &UNIFAC_PSRK_ACTIVITY_COEFFICIENTS_SPEC,
     &UNIFAC_UMRPRU_ACTIVITY_COEFFICIENTS_SPEC,

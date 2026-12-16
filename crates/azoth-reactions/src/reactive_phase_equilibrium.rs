@@ -53,6 +53,7 @@ use crate::databank::{
     ReactionDataSource, element_composition, ionic_charge, reactions, stoichiometry,
 };
 use crate::equilibrium_constant::{GAS_CONSTANT, ln_k_of};
+use crate::linalg::compensated_sum;
 use crate::model_gen;
 use crate::reactive_phase::is_reactive_phase;
 use crate::reference_potentials::reference_potentials;
@@ -271,16 +272,14 @@ pub(crate) fn certify(
     // The charge row is the phase's net charge, and the correction `b` carries is applied
     // to the reactive set only - so the phase's own charge moves by what the set gained.
     let charge_row = a_matrix.len() - 1;
-    let mut net_charge = phase_charge;
-    for i in 0..answer.len() {
-        net_charge += a_matrix[charge_row][i] * (answer[i] - input[i]);
-    }
+    let net_charge = phase_charge
+        + compensated_sum(
+            (0..answer.len()).map(|i| a_matrix[charge_row][i] * (answer[i] - input[i])),
+        );
 
     let mut worst_element = 0.0_f64;
     for row in 0..charge_row {
-        let amount: f64 = (0..answer.len())
-            .map(|i| a_matrix[row][i] * answer[i])
-            .sum();
+        let amount = compensated_sum((0..answer.len()).map(|i| a_matrix[row][i] * answer[i]));
         worst_element = worst_element.max((amount - b[row]).abs());
     }
 
@@ -587,10 +586,11 @@ pub(crate) fn element_amounts(a_matrix: &[Vec<f64>], moles: &[f64]) -> Vec<f64> 
     a_matrix
         .iter()
         .map(|row| {
-            row.iter()
-                .zip(moles)
-                .map(|(coefficient, moles)| coefficient * moles)
-                .sum()
+            compensated_sum(
+                row.iter()
+                    .zip(moles)
+                    .map(|(coefficient, moles)| coefficient * moles),
+            )
         })
         .collect()
 }

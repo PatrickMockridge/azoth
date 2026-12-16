@@ -60,7 +60,7 @@ from azoth.eos.mixture import (
     SoreideWhitsonParameters,
     soreide_whitson_roles,
 )
-from azoth.eos.reference._association import ELLIOTT, RDF_CHAPMAN, CrossRule, family_of
+from azoth.eos.reference._association import ELLIOTT, RDF_CHAPMAN, CrossRule, R, family_of
 from azoth.eos.reference._furst_dielectric import (
     NEQSIM_AVOGADRO,
     NEQSIM_PI,
@@ -691,6 +691,12 @@ class DatabankEntry:
     #: Not part of a citation - it is the *provenance of the lookup*, which a caller
     #: needs when a result turns out to depend on which file was in play.
     source: str = "databank"
+    #: ``associationsites`` as the table states it, used by the UMR-CPA Rackett-Z guard.
+    association_sites: int = 0
+    #: ``racketZCPA``, the SRK-CPA Rackett compressibility.
+    racket_z_cpa: float = 0.0
+    #: ``UMRCPA_racketZ``, the dedicated UMR-CPA Rackett compressibility.
+    umr_cpa_racket_z: float = 0.0
 
     def component(self, alpha: str | None = None, parachor: float | None = None) -> Component:
         """This entry as the thing a calculation takes.
@@ -755,6 +761,19 @@ class DatabankEntry:
             association=self.association,
             cpa_fitted=self.cpa_fitted,
         )
+
+    def umr_cpa_volume_shift(self) -> float:
+        """The UMR-CPA volume translation ``ComponentUMRCPA.getVolumeCorrection`` selects."""
+        z_ra = self.umr_cpa_racket_z if abs(self.umr_cpa_racket_z) > 1.0e-10 else self.racket_z_cpa
+        if z_ra < 1.0e-10 and self.association_sites != 0:
+            return 0.0
+        if self.ionic_charge != 0.0:
+            return 0.0
+        if abs(z_ra) < 1.0e-10:
+            z_ra = 0.29056 - 0.08775 * self.omega
+        tc = self.Tc.to("K").magnitude
+        pc = self.Pc.to("Pa").magnitude
+        return 0.50033 * (0.25969 - z_ra) * R * tc / pc
 
     def antoine_form(self) -> str:
         """The cleaned Antoine form this entry's coefficients belong to, one of
@@ -836,6 +855,9 @@ def _table() -> dict[str, DatabankEntry]:
             omega=float(row["acentric_factor"]),
             normal_boiling_point=float(row["normal_boiling_point_k"]),
             rackett_z=float(row["racketz"]),
+            association_sites=int(float(row["associationsites"])),
+            racket_z_cpa=float(row["racketzcpa"]),
+            umr_cpa_racket_z=float(row["umrcpa_racketz"]),
             lennard_jones_energy=float(row["ljeps"]),
             liquid_conductivity=(
                 float(row["liquidconductivity1"]),
@@ -3669,6 +3691,87 @@ def umr_cpa_mixture_of(
     )
 
 
+def umr_cpa_volcor_mixture_of(
+    names: list[str],
+    *,
+    card: keycard.Keycard | None = None,
+) -> tuple[Mixture, IdealGasModel]:
+    """The volume-translated UMR-CPA fluid of ``SystemUMRCPAvolcor``.
+
+    ``ComponentUMRCPAvolcor`` takes the SRK-CPA column branch in
+    ``Component.createComponent`` and skips the ``UMRCPA_*`` parameter override, so the
+    association energy/volume and fitted ``a``/``b`` are the SRK columns while the alpha
+    remains the five-parameter UMR-CPA term. The translation is the UMR-CPA Rackett-Z
+    selection per component.
+    """
+    if not names:
+        raise InvalidInputError("components", "a mixture needs at least one component")
+    resolved = [name.strip().lower() for name in names]
+    entries = [entry(name, card=card) for name in resolved]
+    missing = [e.name for e in entries if e.cp is None]
+    if missing:
+        raise InvalidInputError(
+            "components",
+            f"no heat-capacity coefficients for {missing}. The databank carries them for "
+            f"every substance it ships; one a keycard adds needs its own",
+        )
+    alpha = "matcop_5prumr"
+    components: list[Component] = []
+    shifts: list[float] = []
+    for e in entries:
+        coefficients = e.alpha_params.get(alpha, ())
+        if not any(abs(c) > 1.0e-20 for c in coefficients):
+            raise PropertyUnavailableError(
+                e.name,
+                "UMRCPA_MC1..5",
+                "carries no UMR-CPA Mathias-Copeman set; the volume-translated UMR-CPA "
+                "model's attractive term is that set",
+            )
+        component = e.component(alpha=alpha)
+        association = component.association
+        if association is not None:
+            association = replace(
+                association,
+                volume_pr=association.volume_srk,
+                a_pr=association.a_srk,
+                b_pr=association.b_srk,
+                m_pr=association.m_srk,
+                umr_cpa=None,
+            )
+        fitted = component.cpa_fitted
+        if fitted is not None:
+            fitted = replace(
+                fitted,
+                a_pr=fitted.a_srk,
+                b_pr=fitted.b_srk,
+                m_pr=fitted.m_srk,
+            )
+        components.append(replace(component, association=association, cpa_fitted=fitted))
+        shifts.append(e.umr_cpa_volume_shift())
+    fluid = mixture(
+        tuple(components),
+        cubic=_cubic("pr"),
+        alpha=alpha,
+        associating=True,
+        mixing_rule="umr",
+        umr=unifac_umrpru_parameters(resolved, "umrcpa"),
+        umr_bmix_type=0,
+        names=resolved,
+        volume_translation=shifts,
+        cross=cpa_cross_for(tuple(resolved)),
+    )
+    return (
+        fluid,
+        IdealGasModel(
+            cp_a=tuple(e.cp[0] for e in entries),  # type: ignore[index]
+            cp_b=tuple(e.cp[1] for e in entries),  # type: ignore[index]
+            cp_c=tuple(e.cp[2] for e in entries),  # type: ignore[index]
+            cp_d=tuple(e.cp[3] for e in entries),  # type: ignore[index]
+            cp_e=tuple(e.cp[4] for e in entries),  # type: ignore[index]
+        ),
+    )
+
+
 def umr_pru_mixture_of(
     names: list[str],
     *,
@@ -3750,6 +3853,83 @@ def umr_pru_mc_mixture_of(
         umr=unifac_umrpru_parameters(resolved, "umrmc"),
         umr_bmix_type=1,
         names=resolved,
+    )
+    return (
+        fluid,
+        IdealGasModel(
+            cp_a=tuple(e.cp[0] for e in entries),  # type: ignore[index]
+            cp_b=tuple(e.cp[1] for e in entries),  # type: ignore[index]
+            cp_c=tuple(e.cp[2] for e in entries),  # type: ignore[index]
+            cp_d=tuple(e.cp[3] for e in entries),  # type: ignore[index]
+            cp_e=tuple(e.cp[4] for e in entries),  # type: ignore[index]
+        ),
+    )
+
+
+def umr_pru_mc_new_mixture_of(
+    names: list[str],
+    *,
+    card: keycard.Keycard | None = None,
+) -> tuple[Mixture, IdealGasModel]:
+    """The term-19 UMR-PRU-MC fluid of ``SystemUMRPRUMCEosNew``.
+
+    The five-parameter Mathias-Copeman alpha is seeded with ``MCPR1..3`` and the class's
+    fixed ethane, water, nitrogen and methane overrides; the fluid uses the ``_umrmc``
+    tables, the linear co-volume and the ``PhasePrEosvolcor`` volume translation.
+    """
+    if not names:
+        raise InvalidInputError("components", "a mixture needs at least one component")
+    resolved = [name.strip().lower() for name in names]
+    entries = [entry(name, card=card) for name in resolved]
+    missing = [e.name for e in entries if e.cp is None]
+    if missing:
+        raise InvalidInputError(
+            "components",
+            f"no heat-capacity coefficients for {missing}. The databank carries them for "
+            f"every substance it ships; one a keycard adds needs its own",
+        )
+    components: list[Component] = []
+    shifts: list[float] = []
+    for e in entries:
+        if e.name in ("meg", "deg", "teg"):
+            raise InvalidInputError(
+                "components",
+                f"`{e.name}` is outside the vendored UMR-PRU-MC UNIFAC decomposition; "
+                "the term-19 fluid's group-assignment override is not vendored",
+            )
+        base_component = e.component(alpha="matcop_pr")
+        mc = list(base_component.alpha_params[:3])
+        while len(mc) < 3:
+            mc.append(0.0)
+        params = [mc[0], mc[1], mc[2], 0.0, 0.0]
+        if abs(params[0]) < 1.0e-12:
+            omega = e.omega
+            params[0] = (
+                0.384401
+                + 1.52276 * omega
+                - 0.213808 * omega**2
+                + 0.034616 * omega**3
+                - 0.001976 * omega**4
+            )
+        if e.name == "ethane":
+            params = [0.498809, 0.115568, -0.040775, -0.057788, 0.017702]
+        elif e.name == "water":
+            params = [0.913, -0.287, 0.2395, -4.0, 7.0]
+        elif e.name == "nitrogen":
+            params = [0.43635, 0.0, 0.0, 0.0, 0.0]
+        elif e.name == "methane":
+            params = [0.386575, 0.016011, -0.017371, 0.011761, 0.020786]
+        components.append(replace(base_component, alpha_params=tuple(params)))
+        shifts.append(base_component.volume_shift)
+    fluid = mixture(
+        tuple(components),
+        cubic=_cubic("pr"),
+        alpha="matcop_prumr",
+        mixing_rule="umr",
+        umr=unifac_umrpru_parameters(resolved, "umrmc"),
+        umr_bmix_type=0,
+        names=resolved,
+        volume_translation=shifts,
     )
     return (
         fluid,
@@ -4252,7 +4432,6 @@ def electrolyte_cpa_statoil_mixture_of(
             # that is what makes the pair's `DeltaNog` `5.5315` rather than the zero a
             # geometric mean of `CO2`'s strength and water's gives.
             cross=cpa_cross_for(resolved),
-            kij_directional=_cpa_directional_matrices(resolved, card=card),
         ),
         ideal_gas,
     )

@@ -368,8 +368,10 @@ Every registered calculation and model, grouped by namespace, with what it is fo
 | [`eos.twucoon_statoil_alpha`](../eos/twucoon_statoil_alpha.md) | Twu-Coon Statoil alpha function. Use it when a cubic EOS needs this attraction-temperature form for heavy components. | `partially_verified` | — |
 | [`eos.tyn_calus_diffusivity`](../eos/tyn_calus_diffusivity.md) | Liquid binary diffusivity from the Tyn-Calus correlation. Use it for liquid-phase mass-transfer screening when molar volumes and viscosity are known. | `partially_verified` | — |
 | [`eos.umr_cpa_phase`](../eos/umr_cpa_phase.md) | UMR-CPA phase state | `verified` | — |
+| [`eos.umr_cpa_volcor_phase`](../eos/umr_cpa_volcor_phase.md) | Volume-translated UMR-CPA phase state | `partially_verified` | — |
 | [`eos.umr_pru_flash`](../eos/umr_pru_flash.md) | UMR-PRU pressure-temperature flash | `partially_verified` | — |
 | [`eos.umr_pru_mc_flash`](../eos/umr_pru_mc_flash.md) | UMR-PRU-MC multiphase flash at fixed temperature and pressure | `partially_verified` | — |
+| [`eos.umr_pru_mc_new_flash`](../eos/umr_pru_mc_new_flash.md) | Term-19 UMR-PRU-MC multiphase flash at fixed temperature and pressure | `partially_verified` | — |
 | [`eos.umrpr_alpha`](../eos/umrpr_alpha.md) | UMR-PR alpha function. Use it when a cubic EOS needs the UMR-PR attraction-temperature form. | `partially_verified` | — |
 | [`eos.unifac_activity_coefficients`](../eos/unifac_activity_coefficients.md) | Activity coefficients from the UNIFAC group-contribution model | `verified` | — |
 | [`eos.unifac_psrk_activity_coefficients`](../eos/unifac_psrk_activity_coefficients.md) | Activity coefficients from UNIFAC with PSRK temperature-dependent interaction parameters | `partially_verified` | — |

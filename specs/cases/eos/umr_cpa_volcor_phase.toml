@@ -1,0 +1,86 @@
+model = "eos.umr_cpa_volcor_phase"
+[[cases]]
+id = "methane_ethane_gas_at_300_k_50_bar"
+tolerance = 1e-09
+source = "NeqSim `SystemUMRCPAvolcor` at 300 K and 50 bara, from `validation/neqsim/UmrCpaVolcorProbe.java` and `captures/umr_cpa_volcor_probe.tsv`. Both components translate with the PR Peneloux correlation."
+[cases.inputs]
+components = ["methane", "ethane"]
+T = 300.0
+P = 5000000.0
+z = [0.7, 0.3]
+compressed_phase = "vapour"
+[cases.expected]
+z_factor = 0.8352886352464935
+ln_phi = [-0.08268595934679299, -0.3666763875194836]
+h_res = -1448.1862715574412
+s_res = -3.4314300011257046
+molar_volume = 0.00041669854201906175
+translation = -5.334433398900508e-06
+[[cases]]
+id = "n_heptane_liquid_at_300_k_1_bar"
+tolerance = 1e-09
+source = "The same probe's n-heptane liquid root. The translation moves the root from `Z = 0.005982009332902023` to `0.006051933836730569`."
+[cases.inputs]
+components = ["n-heptane"]
+T = 300.0
+P = 100000.0
+z = [1.0]
+compressed_phase = "liquid"
+[cases.expected]
+z_factor = 0.006051933836730569
+ln_phi = [-1.667561457288813]
+h_res = -32011.235668160043
+s_res = -92.8392423578182
+molar_volume = 0.0001509557235516117
+translation = -1.6515825004413474e-07
+[[cases]]
+id = "methane_water_gas_at_350_k_30_bar"
+tolerance = 1e-09
+source = "The probe's associating gas state at 350 K and 30 bara. Water's translation uses `UMRCPA_racketZ`; the association term is evaluated at the translated volume and the SRK-CPA column set."
+[cases.inputs]
+components = ["methane", "water"]
+T = 350.0
+P = 3000000.0
+z = [0.999, 0.001]
+compressed_phase = "vapour"
+[cases.expected]
+z_factor = 0.9697620481046761
+ln_phi = [-0.03177555027107733, -0.06636994796723393]
+h_res = -395.0772111302945
+s_res = -0.8643077895568092
+molar_volume = 0.0009406891427482159
+translation = -5.142304596723736e-06
+[[cases]]
+id = "teg_water_liquid_at_320_k_1_bar"
+tolerance = 1e-09
+source = "The probe's glycol/water liquid at 320 K and 1 bara. TEG falls back to `racketZCPA` and water to `UMRCPA_racketZ`."
+[cases.inputs]
+components = ["TEG", "water"]
+T = 320.0
+P = 100000.0
+z = [0.9, 0.1]
+compressed_phase = "liquid"
+[cases.expected]
+z_factor = 0.005729209891256239
+ln_phi = [-11.22440509516204, -4.163027121816294]
+h_res = -82585.29998952542
+s_res = -170.6253276618103
+molar_volume = 0.00015243295521214436
+translation = -2.1648141437292563e-05
+[[cases]]
+id = "methanol_water_liquid_at_300_k_1_bar"
+tolerance = 1e-09
+source = "The probe's methanol/water liquid at 300 K and 1 bara. Methanol's `UMRCPA_racketZ` and `racketZCPA` are both zero and it associates, so its translation is zero; water's is not."
+[cases.inputs]
+components = ["methanol", "water"]
+T = 300.0
+P = 100000.0
+z = [0.5, 0.5]
+compressed_phase = "liquid"
+[cases.expected]
+z_factor = 0.001131459436967958
+ln_phi = [-1.5309894264126083, -4.28827048174978]
+h_res = -46653.23033716638
+s_res = -131.318759812321
+molar_volume = 2.8222429819072277e-05
+translation = -1.820036349305736e-07

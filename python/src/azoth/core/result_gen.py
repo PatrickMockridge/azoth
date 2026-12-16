@@ -9046,6 +9046,34 @@ class UmrCpaPhaseResult(_HasWarnings):
 
 
 @dataclass(frozen=True, slots=True, eq=False)
+class UmrCpaVolcorPhaseResult(_HasWarnings):
+    """Result of ``eos.umr_cpa_volcor_phase``."""
+
+    CALC_ID: ClassVar[str] = "eos.umr_cpa_volcor_phase"
+
+    #: the compressibility factor on the translated volume
+    z_factor: float
+
+    #: the fugacity coefficients, as logarithms, on the translated volume
+    ln_phi: tuple[float, ...]
+
+    #: the residual enthalpy, real minus ideal gas at the same temperature, pressure and composition
+    h_res: Q
+
+    #: the residual entropy, real minus ideal gas at the same temperature, pressure and composition
+    s_res: Q
+
+    #: the translated molar volume, `Z R T / P`
+    molar_volume: Q
+
+    #: the molar mixture translation `c = sum_i x_i c_i`
+    translation: Q
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
 class UmrPruFlashResult(_HasWarnings):
     """Result of ``eos.umr_pru_flash``."""
 
@@ -9110,6 +9138,46 @@ class UmrPruMcFlashResult(_HasWarnings):
     z_factor: tuple[float, ...]
 
     #: `ln phi_i` in each phase. A row is empty where the cubic cannot evaluate that phase's composition.
+    ln_phi: tuple[tuple[float, ...], ...]
+
+    #: Which construct added a phase that survived the merge.
+    seeded: TpMultiflashSeed
+
+    #: The tangent-plane distance at each trial's stationary point; negative means the trial lies below the tangent plane through phase 0.
+    tm: tuple[float, ...]
+
+    #: Fraction-solve steps taken.
+    iterations: int
+
+    #: The Euclidean norm of the last fraction correction, in mole fractions of the feed.
+    residual: float
+
+    #: The smallest `T / Tc_i` over the components.
+    min_t_over_tc: float
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class UmrPruMcNewFlashResult(_HasWarnings):
+    """Result of ``eos.umr_pru_mc_new_flash``."""
+
+    CALC_ID: ClassVar[str] = "eos.umr_pru_mc_new_flash"
+
+    #: How many phases the feed splits into: one, two or three.
+    phase_count: int
+
+    #: The mole fraction of the feed in each phase, summing to one.
+    phase_fractions: tuple[float, ...]
+
+    #: The composition of each phase. Rows are in the solve's order and no order is promised.
+    x: tuple[tuple[float, ...], ...]
+
+    #: The root of the translated cubic each phase sits on, as `Z = PV/RT`.
+    z_factor: tuple[float, ...]
+
+    #: `ln phi_i` in each phase.
     ln_phi: tuple[tuple[float, ...], ...]
 
     #: Which construct added a phase that survived the merge.

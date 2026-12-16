@@ -47,7 +47,7 @@ fn the_palette_comes_back_as_a_form_per_entry() {
             .iter()
             .filter(|entry| !entry["model"].is_null())
             .count(),
-        31
+        32
     );
     assert_eq!(
         entries

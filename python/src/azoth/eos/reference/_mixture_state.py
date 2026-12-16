@@ -260,6 +260,8 @@ class ReducedParameters(NamedTuple):
     #: The Fürst electrolyte term, or `None`. Present is what makes :func:`phase_state`
     #: solve a root that is not the cubic's and :func:`phase_state_at` add its `ln phi`.
     furst: Any = None
+    #: Per-component volume translations in m**3/mol, empty for an untranslated mixture.
+    volume_translation: tuple[float, ...] = ()
 
 
 class PhaseState(NamedTuple):
@@ -433,16 +435,31 @@ def reduced_parameters(mixture: Mixture, temperature: float, pressure: float) ->
                 else ""
             )
             term: Any
-            if name.lower() == "teg":
+            if mixture.alpha == "matcop_5prumr":
+                umr_cpa_kappa = pr_kappa(component.omega)
+                warnings.extend(umr_cpa_kappa.warnings)
+                umr_term = MatCop(
+                    kappa=umr_cpa_kappa.kappa,
+                    params=component.alpha_params,
+                    fallback=MatCopFallback.ALL_UNSET,
+                )
+                alpha_value = umr_term.alpha(reduced_temperature)
+                psi_value = umr_term.psi(reduced_temperature)
+                psi_t_value = umr_term.psi_t(reduced_temperature)
+            elif name.lower() == "teg":
                 term = CpaStatoil(0.903477158616734, 1.514853438, -1.86430399826)
+                alpha_value = term.alpha(reduced_temperature)
+                psi_value = term.psi(reduced_temperature)
+                psi_t_value = term.psi_t(reduced_temperature)
             else:
                 term = Soave(kappa=record.alpha_m(family))
-            a.append(
-                record.attraction(family) * term.alpha(reduced_temperature) * pressure / (r_t * r_t)
-            )
+                alpha_value = term.alpha(reduced_temperature)
+                psi_value = term.psi(reduced_temperature)
+                psi_t_value = term.psi_t(reduced_temperature)
+            a.append(record.attraction(family) * alpha_value * pressure / (r_t * r_t))
             b.append(record.covolume(family) * pressure / r_t)
-            psi.append(term.psi(reduced_temperature))
-            psi_t.append(term.psi_t(reduced_temperature))
+            psi.append(psi_value)
+            psi_t.append(psi_t_value)
             continue
         # The kappa correlation and the reduced parameters belong to the cubic this
         # mixture is: SRK and PR share the Soave alpha form but differ in both the
@@ -702,6 +719,7 @@ def reduced_parameters(mixture: Mixture, temperature: float, pressure: float) ->
         kij_t=mixture.kij_t,
         huron_vidal=mixture.huron_vidal,
         furst=mixture.furst,
+        volume_translation=mixture.volume_translation,
     )
 
 
@@ -1051,6 +1069,8 @@ def phase_state(
     ``eos.pr_z_factor`` fixes. A caller who already has a root should use
     :func:`phase_state_at` instead, which does not re-derive it.
     """
+    if reduced.volume_translation:
+        return _translated_phase_state(reduced, x, liquid=liquid)
     alpha_mix, b_der = _ge_state(reduced, x)
     kij = phase_kij_at(reduced, kij, x)
     a_mix, b_mix = mixture_parameters(reduced.a, reduced.b, kij, x, alpha_mix, b_der)
@@ -1192,6 +1212,128 @@ def _furst_root(
         residual, seed, b_mix, liquid=liquid, what="electrolyte"
     )
     return root
+
+
+def _translated_phase_state(
+    reduced: ReducedParameters,
+    x: list[float],
+    *,
+    liquid: bool,
+) -> PhaseState:
+    """The translated-volume phase state for the linear UMR rule with ``cT = 0``.
+
+    The cubic terms carry ``c = sum_i x_i c_i`` inside ``g`` and ``f`` and every
+    composition derivative; the association is evaluated at the translated volume with
+    the physical co-volume. ``u = Z + C`` is the cubic volume and ``Z`` is translated.
+    """
+    if reduced.umr is None or reduced.umr_bmix_type != 0 or reduced.furst is not None:
+        raise InvalidInputError(
+            "mixture",
+            "the translated phase state is defined for the linear UMR rule",
+        )
+    if len(x) != len(reduced.b):
+        raise InvalidInputError(
+            "x",
+            f"a composition for {len(reduced.b)} components has {len(x)} entries",
+        )
+    total = sum(x)
+    if abs(total - 1.0) > 1.0e-9:
+        raise InvalidInputError(
+            "x",
+            f"the mole fractions sum to {total}, not to one",
+        )
+    if len(reduced.volume_translation) != len(x):
+        raise InvalidInputError(
+            "volume_translation",
+            f"a mixture of {len(x)} components takes {len(x)} translations, but the "
+            f"mixture carries {len(reduced.volume_translation)}",
+        )
+    r_t = R * reduced.t_kelvin
+    pressure = reduced.pressure
+    alpha_rt = r_t / pressure
+    ader, alpha_mix, b_der, t_d_alpha = umr_ader(reduced, x)
+    b_mix = sum(x[i] * b_der[i] for i in range(len(x)))
+    a_mix = b_mix * alpha_mix
+    c_i = [shift / alpha_rt for shift in reduced.volume_translation]
+    c_mix = sum(x[i] * c_i[i] for i in range(len(x)))
+    cubic = reduced.cubic
+    d1, d2, delta_diff = cubic.delta1, cubic.delta2, cubic.delta_diff
+    covolumes = [b * alpha_rt for b in reduced.b]
+    association = reduced.association
+    if association is not None:
+
+        def residual(z: float) -> float:
+            u = z + c_mix
+            if not u > b_mix:
+                raise OutOfRangeError(
+                    "z", z, "the translated cubic volume is not above the co-volume"
+                )
+            v = z * alpha_rt
+            state = association.solve(covolumes, x, v, reduced.t_kelvin)
+            p_assoc = -r_t * state.d_helmholtz_dv
+            p1 = u + d1 * b_mix
+            p2 = u + d2 * b_mix
+            return z * (1.0 - 1.0 / (u - b_mix) + a_mix / (p1 * p2)) - p_assoc * z / pressure
+
+        roots = (
+            srk_z_factor(a_mix, b_mix) if cubic.name in ("srk", "rk") else pr_z_factor(a_mix, b_mix)
+        )
+        u_seed = roots.z_min if liquid else roots.z_max
+        floor = max(b_mix, b_mix - c_mix)
+        seed = max(u_seed - c_mix, floor * 1.000_001)
+        z = _root_with_extra_pressure(
+            residual, seed, floor, liquid=liquid, what="translated associating"
+        )
+    else:
+        roots = (
+            srk_z_factor(a_mix, b_mix) if cubic.name in ("srk", "rk") else pr_z_factor(a_mix, b_mix)
+        )
+        u = roots.z_min if liquid else roots.z_max
+        z = u - c_mix
+    if not math.isfinite(z) or z <= 0.0:
+        raise OutOfRangeError("z", z, "no translated volume root above the co-volume")
+    u = z + c_mix
+    if not u > b_mix:
+        raise OutOfRangeError("z", z, "the translated cubic volume is not above the co-volume")
+
+    if association is not None:
+        v = z * alpha_rt
+        state = association.solve(covolumes, x, v, reduced.t_kelvin)
+        derivatives = association.derivatives(covolumes, x, v, reduced.t_kelvin, state)
+        assoc_ln_phi = list(state.ln_phi)
+        assoc_dep_rt = -reduced.t_kelvin * derivatives.d_helmholtz_dt
+    else:
+        assoc_ln_phi = [0.0] * len(x)
+        assoc_dep_rt = 0.0
+
+    p1 = u + d1 * b_mix
+    p2 = u + d2 * b_mix
+    denominator = p1 * p2
+    d = u - b_mix
+    i_term = math.log(p1 / p2)
+    f_dim = i_term / delta_diff
+    ln_phi = []
+    for i in range(len(x)):
+        cubic_ln_phi = (
+            -math.log(d)
+            + (reduced.b[i] - c_i[i]) / d
+            - ader[i] * f_dim
+            - alpha_mix * z * b_mix / denominator
+            - alpha_mix * (u * (reduced.b[i] - b_mix) - b_mix * (c_i[i] - c_mix)) / denominator
+        )
+        ln_phi.append(cubic_ln_phi + assoc_ln_phi[i])
+    h_dep_rt = (z - 1.0) + (t_d_alpha / delta_diff) * i_term + assoc_dep_rt
+    s_dep_r = h_dep_rt - sum(x[i] * ln_phi[i] for i in range(len(x)))
+    return PhaseState(
+        a_mix=a_mix,
+        b_mix=b_mix,
+        z=z,
+        ln_phi=ln_phi,
+        h_dep_rt=h_dep_rt,
+        s_dep_r=s_dep_r,
+        psi_bar=0.0,
+        cp_dep_r=0.0,
+    )
 
 
 def _associating_root(

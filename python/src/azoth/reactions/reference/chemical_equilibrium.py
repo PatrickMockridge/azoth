@@ -16,6 +16,11 @@ AMA         = A M^-1 A^T ,   AMU = A M^-1 mu
 dn          = M^-1 (A^T lambda - mu) + n tau
 ```
 
+The float sums use Python's built-in ``sum``, which folds floats with Neumaier
+compensation from 3.12; the Rust twin's ``compensated_sum`` folds the same way so the
+two implementations do not land on different sides of the bordered system's
+ill-conditioning.
+
 # The three places a naive port goes wrong
 
 **NeqSim keeps two compositions, not one.** ``committed`` is what the phase holds and the

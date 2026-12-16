@@ -375,6 +375,7 @@ def _solve_phase_fractions(
     converged = False
     iterations = 0
     floor_hits = 0
+    has_wax_phase = any(phase.wax for phase in phases)
 
     for step in range(1, cap + 1):
         iterations = step
@@ -460,7 +461,9 @@ def _solve_phase_fractions(
 
         if floor_hit:
             floor_hits += 1
-        if floor_hits >= 2:
+        # A wax phase is seeded at the floor and grows out of it, so the consecutive
+        # floor-hit stop belongs to the solve with no wax phase to grow out of the floor.
+        if floor_hits >= 2 and not has_wax_phase:
             converged = (
                 step >= MINIMUM_STEPS
                 and residual <= tolerance

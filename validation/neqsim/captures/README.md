@@ -4494,3 +4494,31 @@ cd validation/neqsim
 ../../tools/gated.sh /tmp/jdk21/bin/java -cp .:neqsim-588eeac.jar DehydrationTemplateProbe \
   > captures/dehydration_template_probe.tsv
 ```
+
+**`UmrCpaVolcorProbe` measures the translated UMR-CPA phase beside the untranslated
+system.** It flashes a hydrocarbon gas and liquid, a methane/water gas, a TEG/water liquid,
+a methanol/water liquid and a two-phase methane/water feed through `SystemUMRCPAvolcor` and
+`SystemUMRCPAEoS`, printing each phase's `C`, `CT`, `c`, per-component `c`/`cT`/`Ci`/`Cij`,
+root, volume, `lnPhi` and departures. The associating mixtures exercise both translation
+branches: water has a non-zero `UMRCPA_racketZ`, TEG falls back to `racketZCPA`, and
+methanol has both zero so its shift is zero. `CT` and `cT` are zero at every state.
+
+```bash
+cd validation/neqsim
+../../tools/gated.sh /tmp/jdk21/bin/javac -proc:none -cp neqsim-588eeac.jar UmrCpaVolcorProbe.java
+../../tools/gated.sh /tmp/jdk21/bin/java -cp .:neqsim-588eeac.jar UmrCpaVolcorProbe \
+  > captures/umr_cpa_volcor_probe.tsv
+```
+
+**`UmrPruMcNewProbe` flashes the term-19 UMR-PRU-MC fluid beside term 13 and term 1.** It
+records `attractiveTermNumber`, the phase split, compositions, `Z`, `lnPhi`, departures and
+the per-component volume correction at nitrogen/ethane, methane/ethane and water/methane
+states. The term-19 system's `PhasePrEosvolcor` carries a non-zero `C` and `c` despite
+`useVolumeCorrection(false)`, and its root and fugacity differ from term 13 at every state.
+
+```bash
+cd validation/neqsim
+../../tools/gated.sh /tmp/jdk21/bin/javac -proc:none -cp neqsim-588eeac.jar UmrPruMcNewProbe.java
+../../tools/gated.sh /tmp/jdk21/bin/java -cp .:neqsim-588eeac.jar UmrPruMcNewProbe \
+  > captures/umr_pru_mc_new_probe.tsv
+```

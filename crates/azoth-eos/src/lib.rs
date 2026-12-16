@@ -449,8 +449,10 @@ pub mod twucoon_param_alpha;
 pub mod twucoon_statoil_alpha;
 pub mod tyn_calus_diffusivity;
 pub mod umr_cpa_phase;
+pub mod umr_cpa_volcor_phase;
 pub mod umr_pru_flash;
 pub mod umr_pru_mc_flash;
+pub mod umr_pru_mc_new_flash;
 pub mod umrpr_alpha;
 pub mod unifac_activity_coefficients;
 pub mod unifac_psrk_activity_coefficients;
@@ -821,8 +823,9 @@ pub use results::{
     SulfurSpeciesDataResult, SulfurVaporPressureResult, SurfCooldownResult, ThFlashResult,
     ThermalConductivityResult, TransientPipeResult, TsFlashResult, TstPhaseResult, TuFlashResult,
     TwuKappaResult, TwucoonAlphaResult, TwucoonParamAlphaResult, TwucoonStatoilAlphaResult,
-    TynCalusDiffusivityResult, UmrCpaPhaseResult, UmrPruFlashResult, UmrPruMcFlashResult,
-    UmrprAlphaResult, UnifacActivityCoefficientsResult, UnifacPsrkActivityCoefficientsResult,
+    TynCalusDiffusivityResult, UmrCpaPhaseResult, UmrCpaVolcorPhaseResult, UmrPruFlashResult,
+    UmrPruMcFlashResult, UmrPruMcNewFlashResult, UmrprAlphaResult,
+    UnifacActivityCoefficientsResult, UnifacPsrkActivityCoefficientsResult,
     UnifacUmrpruActivityCoefficientsResult, UniquacActivityCoefficientsResult,
     ValveScaleDriftResult, VanLaarAcidActivityCoefficientsResult, Vdw1fMixBinaryResult,
     VhFlashQfuncResult, VhFlashResult, ViscosityResult, VuFlashResult, VuFlashSingleCompResult,
@@ -889,7 +892,9 @@ pub use twucoon_param_alpha::twucoon_param_alpha;
 pub use twucoon_statoil_alpha::twucoon_statoil_alpha;
 pub use tyn_calus_diffusivity::tyn_calus_diffusivity;
 pub use umr_cpa_phase::umr_cpa_phase;
+pub use umr_cpa_volcor_phase::umr_cpa_volcor_phase;
 pub use umr_pru_mc_flash::{umr_pru_mc_flash, umr_pru_mc_mixture_of_records};
+pub use umr_pru_mc_new_flash::umr_pru_mc_new_flash;
 pub use umrpr_alpha::umrpr_alpha;
 pub use unifac_activity_coefficients::unifac_activity_coefficients;
 pub use unifac_psrk_activity_coefficients::unifac_psrk_activity_coefficients;

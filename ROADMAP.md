@@ -637,8 +637,7 @@ Port on demand, as a caller needs them:
 
 - **CPA.** `ComponentPrCPA`, `ComponentSrkCPA`, `ComponentSrkCPAs`, `ComponentSrkCPAMM`,
   `ComponentUMRCPA`, `PhasePrCPA`, `PhaseSrkCPA` and its mixing variants,
-  `CPAMixingRuleHandler`, `CPAMixingRuleType`, `SystemPrCPA`, `SystemSrkCPA`,
-  `SystemUMRCPAEoS`.
+  `CPAMixingRuleHandler`, `CPAMixingRuleType`, `SystemPrCPA`, `SystemSrkCPA`.
 - **SAFT.** `ComponentPCSAFT`, `ComponentPCSAFTa`, `ComponentSAFTVRMie`, `PhasePCSAFT`,
   `PhasePCSAFTa`, `PhaseSAFTVRMie`, `SystemPCSAFT`, `SystemPCSAFTa`, `SystemSAFTVRMie`,
   `TPflashSAFT`.
@@ -646,7 +645,7 @@ Port on demand, as a caller needs them:
   `ComponentEOSCGEos`, `PhaseSpanWagnerEos`, `PhaseVegaEos`, `SystemSpanWagnerEos`,
   `SystemVegaEos`, `PHflashVega`, `PSFlashVega`, `EOSCGSaturationVUFlash`, and
   `thermo/util/spanwagner/`, `thermo/util/Vega/`.
-- **UMR.** `ComponentUMRCPA`, `ComponentUMRCPAvolcor`, `ComponentGEUnifacUMRPRU`,
+- **UMR.** `ComponentUMRCPA`, `ComponentGEUnifacUMRPRU`,
   `AttractiveTermUMRPRU`, `SystemUMRPRUEos`, `SystemUMRPRUMCEos`.
 - **Flow assurance's one remainder.** `CO2CorrosionAnalyzer` couples the de Waard-Williams
   correlation to an **electrolyte-CPA flash for pH**, and this tree carries the

@@ -22593,6 +22593,79 @@ impl From<&azoth_eos::results::UmrCpaPhaseResult> for PyUmrCpaPhaseResult {
         }
     }
 }
+/// Result of `eos.umr_cpa_volcor_phase`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "UmrCpaVolcorPhaseResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyUmrCpaVolcorPhaseResult {
+    /// the compressibility factor on the translated volume
+    #[pyo3(get)]
+    pub z_factor: f64,
+    /// the fugacity coefficients, as logarithms, on the translated volume
+    #[pyo3(get)]
+    pub ln_phi: Vec<f64>,
+    /// the residual enthalpy, real minus ideal gas at the same temperature, pressure and composition
+    #[pyo3(get)]
+    pub h_res: PyQty,
+    /// the residual entropy, real minus ideal gas at the same temperature, pressure and composition
+    #[pyo3(get)]
+    pub s_res: PyQty,
+    /// the translated molar volume, `Z R T / P`
+    #[pyo3(get)]
+    pub molar_volume: PyQty,
+    /// the molar mixture translation `c = sum_i x_i c_i`
+    #[pyo3(get)]
+    pub translation: PyQty,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyUmrCpaVolcorPhaseResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "UmrCpaVolcorPhaseResult(z_factor={:?}, ln_phi={:?}, h_res={:?}, s_res={:?}, molar_volume={:?}, translation={:?}, {} warning(s))",
+            self.z_factor,
+            self.ln_phi,
+            self.h_res,
+            self.s_res,
+            self.molar_volume,
+            self.translation,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::UmrCpaVolcorPhaseResult> for PyUmrCpaVolcorPhaseResult {
+    fn from(r: &azoth_eos::results::UmrCpaVolcorPhaseResult) -> Self {
+        Self {
+            z_factor: r.z_factor,
+            ln_phi: r.ln_phi.clone(),
+            h_res: PyQty {
+                magnitude_si: r.h_res.value,
+                unit: "J/mol".to_string(),
+            },
+            s_res: PyQty {
+                magnitude_si: r.s_res.value,
+                unit: "J/(mol*K)".to_string(),
+            },
+            molar_volume: PyQty {
+                magnitude_si: r.molar_volume.value,
+                unit: "m**3/mol".to_string(),
+            },
+            translation: PyQty {
+                magnitude_si: r.translation.value,
+                unit: "m**3/mol".to_string(),
+            },
+            warnings: transport(&r.warnings),
+        }
+    }
+}
 /// Result of `eos.umr_pru_flash`, transported.
 #[pyclass(
     frozen,
@@ -22750,6 +22823,87 @@ impl PyUmrPruMcFlashResult {
 
 impl From<&azoth_eos::results::UmrPruMcFlashResult> for PyUmrPruMcFlashResult {
     fn from(r: &azoth_eos::results::UmrPruMcFlashResult) -> Self {
+        Self {
+            phase_count: r.phase_count,
+            phase_fractions: r.phase_fractions.clone(),
+            x: r.x.clone(),
+            z_factor: r.z_factor.clone(),
+            ln_phi: r.ln_phi.clone(),
+            seeded: r.seeded.as_str().to_string(),
+            tm: r.tm.clone(),
+            iterations: r.iterations,
+            residual: r.residual,
+            min_t_over_tc: r.min_t_over_tc,
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `eos.umr_pru_mc_new_flash`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "UmrPruMcNewFlashResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyUmrPruMcNewFlashResult {
+    /// How many phases the feed splits into: one, two or three.
+    #[pyo3(get)]
+    pub phase_count: u32,
+    /// The mole fraction of the feed in each phase, summing to one.
+    #[pyo3(get)]
+    pub phase_fractions: Vec<f64>,
+    /// The composition of each phase. Rows are in the solve's order and no order is promised.
+    #[pyo3(get)]
+    pub x: Vec<Vec<f64>>,
+    /// The root of the translated cubic each phase sits on, as `Z = PV/RT`.
+    #[pyo3(get)]
+    pub z_factor: Vec<f64>,
+    /// `ln phi_i` in each phase.
+    #[pyo3(get)]
+    pub ln_phi: Vec<Vec<f64>>,
+    /// Which construct added a phase that survived the merge.
+    #[pyo3(get)]
+    pub seeded: String,
+    /// The tangent-plane distance at each trial's stationary point; negative means the trial lies below the tangent plane through phase 0.
+    #[pyo3(get)]
+    pub tm: Vec<f64>,
+    /// Fraction-solve steps taken.
+    #[pyo3(get)]
+    pub iterations: u32,
+    /// The Euclidean norm of the last fraction correction, in mole fractions of the feed.
+    #[pyo3(get)]
+    pub residual: f64,
+    /// The smallest `T / Tc_i` over the components.
+    #[pyo3(get)]
+    pub min_t_over_tc: f64,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyUmrPruMcNewFlashResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "UmrPruMcNewFlashResult(phase_count={:?}, phase_fractions={:?}, x={:?}, z_factor={:?}, ln_phi={:?}, seeded={:?}, tm={:?}, iterations={:?}, residual={:?}, min_t_over_tc={:?}, {} warning(s))",
+            self.phase_count,
+            self.phase_fractions,
+            self.x,
+            self.z_factor,
+            self.ln_phi,
+            self.seeded,
+            self.tm,
+            self.iterations,
+            self.residual,
+            self.min_t_over_tc,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::UmrPruMcNewFlashResult> for PyUmrPruMcNewFlashResult {
+    fn from(r: &azoth_eos::results::UmrPruMcNewFlashResult) -> Self {
         Self {
             phase_count: r.phase_count,
             phase_fractions: r.phase_fractions.clone(),

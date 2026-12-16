@@ -731,9 +731,11 @@ from azoth.core.result import (
     TynCalusDiffusivityResult,
     TypeCostLine,
     UmrCpaPhaseResult,
+    UmrCpaVolcorPhaseResult,
     UmrprAlphaResult,
     UmrPruFlashResult,
     UmrPruMcFlashResult,
+    UmrPruMcNewFlashResult,
     UnifacActivityCoefficientsResult,
     UnifacPsrkActivityCoefficientsResult,
     UnifacUmrpruActivityCoefficientsResult,
@@ -1360,8 +1362,10 @@ __all__ = [
     "twucoon_statoil_alpha",
     "tyn_calus_diffusivity",
     "umr_cpa_phase",
+    "umr_cpa_volcor_phase",
     "umr_pru_flash",
     "umr_pru_mc_flash",
+    "umr_pru_mc_new_flash",
     "umrpr_alpha",
     "unifac_activity_coefficients",
     "unifac_psrk_activity_coefficients",
@@ -8929,6 +8933,27 @@ def umr_cpa_phase(components: list[str], T: Q, P: Q, z: list[float], compressed_
     )
 
 
+def umr_cpa_volcor_phase(components: list[str], T: Q, P: Q, z: list[float], compressed_phase: str) -> UmrCpaVolcorPhaseResult:
+    """``eos.umr_cpa_volcor_phase``, computed in Rust."""
+    spec = _models_gen.model("eos.umr_cpa_volcor_phase")
+    result = _core.umr_cpa_volcor_phase(
+        list(components),
+        input_to_si(spec, "T", T),
+        input_to_si(spec, "P", P),
+        list(z),
+        compressed_phase,
+    )
+    return UmrCpaVolcorPhaseResult(
+        z_factor=result.z_factor,
+        ln_phi=tuple(result.ln_phi),
+        h_res=from_si(result.h_res.magnitude_si, result.h_res.unit),
+        s_res=from_si(result.s_res.magnitude_si, result.s_res.unit),
+        molar_volume=from_si(result.molar_volume.magnitude_si, result.molar_volume.unit),
+        translation=from_si(result.translation.magnitude_si, result.translation.unit),
+        warnings=_warnings(result.warnings),
+    )
+
+
 def umr_pru_flash(components: list[str], T: Q, P: Q, z: list[float], tolerance: float | None=None) -> UmrPruFlashResult:
     """``eos.umr_pru_flash``, computed in Rust."""
     spec = _models_gen.model("eos.umr_pru_flash")
@@ -8967,6 +8992,30 @@ def umr_pru_mc_flash(T: Q, P: Q, z: list[float], components: list[str] | None=No
         list(z),
     )
     return UmrPruMcFlashResult(
+        phase_count=result.phase_count,
+        phase_fractions=tuple(result.phase_fractions),
+        x=tuple(tuple(row) for row in result.x),
+        z_factor=tuple(result.z_factor),
+        ln_phi=tuple(tuple(row) for row in result.ln_phi),
+        seeded=_TpMultiflashSeed(result.seeded),
+        tm=tuple(result.tm),
+        iterations=result.iterations,
+        residual=result.residual,
+        min_t_over_tc=result.min_t_over_tc,
+        warnings=_warnings(result.warnings),
+    )
+
+
+def umr_pru_mc_new_flash(components: list[str], T: Q, P: Q, z: list[float]) -> UmrPruMcNewFlashResult:
+    """``eos.umr_pru_mc_new_flash``, computed in Rust."""
+    spec = _models_gen.model("eos.umr_pru_mc_new_flash")
+    result = _core.umr_pru_mc_new_flash(
+        list(components),
+        input_to_si(spec, "T", T),
+        input_to_si(spec, "P", P),
+        list(z),
+    )
+    return UmrPruMcNewFlashResult(
         phase_count=result.phase_count,
         phase_fractions=tuple(result.phase_fractions),
         x=tuple(tuple(row) for row in result.x),

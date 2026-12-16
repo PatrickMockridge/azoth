@@ -37,7 +37,7 @@
 use azoth_core::{AzothError, CalcResult, Result, Warning, apply_checks};
 
 use crate::equilibrium_constant::GAS_CONSTANT;
-use crate::linalg::{solve_least_squares, solve_lu};
+use crate::linalg::{compensated_sum, solve_least_squares, solve_lu};
 use crate::model_gen;
 
 /// The floor every mole number is raised to before a logarithm, from
@@ -417,11 +417,7 @@ fn chem_solve(
     let mut ama = vec![vec![0.0; n_elements]; n_elements];
     for e in 0..n_elements {
         for f in 0..n_elements {
-            let mut sum = 0.0;
-            for i in 0..species {
-                sum += a_matrix[e][i] * m_inv_at[i][f];
-            }
-            ama[e][f] = sum;
+            ama[e][f] = compensated_sum((0..species).map(|i| a_matrix[e][i] * m_inv_at[i][f]));
         }
     }
 
@@ -430,18 +426,11 @@ fn chem_solve(
     let m_inv_mu = solve_columns(&m, &mu_column)?;
     let mut amu = vec![0.0; n_elements];
     for e in 0..n_elements {
-        let mut sum = 0.0;
-        for i in 0..species {
-            sum += a_matrix[e][i] * m_inv_mu[i][0];
-        }
-        amu[e] = sum;
+        amu[e] = compensated_sum((0..species).map(|i| a_matrix[e][i] * m_inv_mu[i][0]));
     }
 
     // `sum(n_i mu_i)`, the total-moles row's right-hand side.
-    let mut nmu = 0.0;
-    for i in 0..species {
-        nmu += n_mol[i] * chem_pot[i];
-    }
+    let nmu = compensated_sum((0..species).map(|i| n_mol[i] * chem_pot[i]));
 
     // The conservation coupling: `b` unless the phase's own element amounts disagree
     // with it, in which case the amounts are what is conserved and `b - A n` is carried.
@@ -454,19 +443,10 @@ fn chem_solve(
     let mut correction = vec![0.0; n_elements];
     if whole_system {
         for e in 0..n_elements {
-            let mut current = 0.0;
-            for i in 0..species {
-                current += a_matrix[e][i] * n_mol[i];
-            }
+            let current = compensated_sum((0..species).map(|i| a_matrix[e][i] * n_mol[i]));
             if (b[e] - current).abs() > CONSERVATION_CORRECTION_TOLERANCE * b[e].abs().max(1.0) {
                 coupling = (0..n_elements)
-                    .map(|f| {
-                        let mut sum = 0.0;
-                        for i in 0..species {
-                            sum += a_matrix[f][i] * n_mol[i];
-                        }
-                        sum
-                    })
+                    .map(|f| compensated_sum((0..species).map(|i| a_matrix[f][i] * n_mol[i])))
                     .collect();
                 correction = (0..n_elements).map(|f| b[f] - coupling[f]).collect();
                 break;
@@ -499,10 +479,7 @@ fn chem_solve(
     let mut a_lambda = vec![0.0; species];
     let mut lambda_rhs = vec![vec![0.0]; species];
     for i in 0..species {
-        let mut sum = 0.0;
-        for e in 0..n_elements {
-            sum += a_matrix[e][i] * solved[e];
-        }
+        let sum = compensated_sum((0..n_elements).map(|e| a_matrix[e][i] * solved[e]));
         a_lambda[i] = sum;
         lambda_rhs[i][0] = sum - chem_pot[i];
     }
@@ -572,21 +549,19 @@ fn step_of(
     // the same expression whatever basis the system selects - so a molality-basis solve
     // damps with a gradient its own residual is not the integral of. Reproduced, because
     // the alternative is a step rule NeqSim does not have.
-    let mut g_1 = 0.0;
-    for i in 0..species {
-        g_1 += (potential(n_omega[i], i) - a_lambda[i])
+    let g_1 = compensated_sum((0..species).map(|i| {
+        (potential(n_omega[i], i) - a_lambda[i])
             * dn[i]
-            * (1.0 / n_omega[i].max(MIN_MOLES) - 1.0 / n_t);
-    }
+            * (1.0 / n_omega[i].max(MIN_MOLES) - 1.0 / n_t)
+    }));
 
     let mut step = 1.0;
     if g_1 > 0.0 {
-        let mut g_0 = 0.0;
-        for i in 0..species {
-            g_0 += (potential(n_mol[i], i) - a_lambda[i])
+        let g_0 = compensated_sum((0..species).map(|i| {
+            (potential(n_mol[i], i) - a_lambda[i])
                 * dn[i]
-                * (1.0 / n_mol[i].max(MIN_MOLES) - 1.0 / n_t);
-        }
+                * (1.0 / n_mol[i].max(MIN_MOLES) - 1.0 / n_t)
+        }));
         let denominator = g_0 - g_1;
         if denominator.abs() > 1e-30 {
             step = g_0 / denominator;
