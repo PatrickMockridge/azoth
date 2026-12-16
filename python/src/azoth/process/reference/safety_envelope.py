@@ -211,8 +211,7 @@ def safety_envelope(
             result = hydrate_formation_temperature(
                 names, quantity(pressure * 1.0e5, "Pa"), z, eos=eos_name
             )
-            temperature = result.temperature.to("K").magnitude
-            hydrate_temperature.append(temperature if temperature >= 273.15 else None)
+            hydrate_temperature.append(result.temperature.to("K").magnitude)
         except Exception:
             hydrate_temperature.append(None)
             warnings.append(
@@ -346,11 +345,13 @@ def safety_envelope(
                 safe = True
             else:
                 safe = operating_t > safe_temperature
-            margin = None if temperature is None else operating_t - temperature
+            margin = None if query_temperature is None else operating_t - query_temperature
             queries.append(
                 EnvelopeQuery(
                     envelope=arm["envelope"],
-                    temperature=None if temperature is None else from_si(temperature, "K"),
+                    temperature=(
+                        None if query_temperature is None else from_si(query_temperature, "K")
+                    ),
                     safe_temperature=(
                         None if safe_temperature is None else from_si(safe_temperature, "K")
                     ),

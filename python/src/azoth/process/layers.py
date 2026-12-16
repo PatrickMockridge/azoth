@@ -9911,12 +9911,7 @@ def compare(
         if key not in block:
             continue
         theirs = float(block[key])
-        if mine != mine and theirs != theirs:
-            out.append(
-                LayerDiff(
-                    key=key, capture=theirs, azoth=mine, by="case", bound=0.0, gap=0.0, ok=True
-                )
-            )
+        if theirs != theirs:
             continue
         if key in divergence:
             declared = divergence[key]
