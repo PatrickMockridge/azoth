@@ -174,11 +174,6 @@ KNOWN_SIGNATURE_DRIFT = frozenset(
         "ge_nrtl_flash",
         "ge_wilson_phase",
         "hydrogen_phase",
-        # A two-fluid process model: `gen_stub.transport_parameters` emits both component
-        # lists before the declared scalar inputs, while the generated extension keeps the
-        # spec's interleaved order. The bridge calls the extension positionally in its own
-        # order; only the stub advertises the other ordering.
-        "simple_teg_absorber",
     }
 )
 
