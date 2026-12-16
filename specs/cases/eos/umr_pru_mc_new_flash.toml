@@ -1,0 +1,23 @@
+model = "eos.umr_pru_mc_new_flash"
+[[cases]]
+id = "methane_ethane_at_220_k_20_bar"
+tolerance = 1e-08
+source = "NeqSim `SystemUMRPRUMCEosNew` with `setMixingRule(\"HV\", \"UNIFAC_UMRPRU\")`, `setMultiPhaseCheck(true)` and `TPflash()`, from `validation/neqsim/UmrPruMcNewProbe.java` and `captures/umr_pru_mc_new_probe.tsv`. Two phases: gas and oil."
+[cases.inputs]
+components = ["methane", "ethane"]
+T = 220.0
+P = 2000000.0
+z = [0.6, 0.4]
+[cases.expected]
+phase_count = 2
+[[cases]]
+id = "water_methane_at_298_k_50_bar"
+tolerance = 1e-08
+source = "The probe's water/methane state at 298.15 K and 50 bara; gas and aqueous phases. That term 19 splits it into two phases while term 1 returns one oil phase is the distinguishing result."
+[cases.inputs]
+components = ["water", "methane"]
+T = 298.15
+P = 5000000.0
+z = [0.1, 0.9]
+[cases.expected]
+phase_count = 2

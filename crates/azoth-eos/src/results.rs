@@ -7948,6 +7948,42 @@ impl CalcResult for UmrCpaPhaseResult {
     }
 }
 
+/// Result of `eos.umr_cpa_volcor_phase`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct UmrCpaVolcorPhaseResult {
+    /// The compressibility factor on the translated volume.
+    pub z_factor: f64,
+    /// The fugacity coefficients, as logarithms, on the translated volume.
+    pub ln_phi: Vec<f64>,
+    /// The residual enthalpy.
+    pub h_res: MolarEnergy,
+    /// The residual entropy.
+    pub s_res: MolarHeatCapacity,
+    /// The translated molar volume, `Z R T / P`.
+    pub molar_volume: MolarVolume,
+    /// The molar mixture translation `c = C/n`.
+    pub translation: MolarVolume,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for UmrCpaVolcorPhaseResult {
+    const CALC_ID: &'static str = "eos.umr_cpa_volcor_phase";
+    const FIELDS: &'static [&'static str] = &[
+        "z_factor",
+        "ln_phi",
+        "h_res",
+        "s_res",
+        "molar_volume",
+        "translation",
+        "warnings",
+    ];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
 /// Result of `eos.effective_diffusion`.
 #[derive(Debug, Clone, PartialEq)]
 pub struct EffectiveDiffusionResult {
@@ -8588,6 +8624,54 @@ pub struct UmrPruMcFlashResult {
 
 impl CalcResult for UmrPruMcFlashResult {
     const CALC_ID: &'static str = "eos.umr_pru_mc_flash";
+    const FIELDS: &'static [&'static str] = &[
+        "phase_count",
+        "phase_fractions",
+        "x",
+        "z_factor",
+        "ln_phi",
+        "seeded",
+        "tm",
+        "iterations",
+        "residual",
+        "min_t_over_tc",
+        "warnings",
+    ];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// Result of `eos.umr_pru_mc_new_flash`: the term-19 UMR-PRU-MC multiphase split.
+#[derive(Debug, Clone, PartialEq)]
+pub struct UmrPruMcNewFlashResult {
+    /// How many phases the feed splits into: one, two or three.
+    pub phase_count: u32,
+    /// The mole fraction of the feed in each phase, summing to one.
+    pub phase_fractions: Vec<f64>,
+    /// The composition of each phase, one vector per phase.
+    pub x: Vec<Vec<f64>>,
+    /// The compressibility factor each phase sits on.
+    pub z_factor: Vec<f64>,
+    /// `ln phi_i` in each phase, one vector per phase.
+    pub ln_phi: Vec<Vec<f64>>,
+    /// Which construct put a phase into the answer.
+    pub seeded: TpMultiflashSeed,
+    /// The tangent-plane distance at each trial's stationary point.
+    pub tm: Vec<f64>,
+    /// Fraction-solve steps taken.
+    pub iterations: u32,
+    /// The norm of the last fraction correction.
+    pub residual: f64,
+    /// The smallest `T / Tc_i` over the components.
+    pub min_t_over_tc: f64,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for UmrPruMcNewFlashResult {
+    const CALC_ID: &'static str = "eos.umr_pru_mc_new_flash";
     const FIELDS: &'static [&'static str] = &[
         "phase_count",
         "phase_fractions",

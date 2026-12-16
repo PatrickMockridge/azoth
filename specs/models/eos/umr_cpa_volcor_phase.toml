@@ -1,0 +1,90 @@
+id = "eos.umr_cpa_volcor_phase"
+name = "Volume-translated UMR-CPA phase state"
+kind = "direct"
+assumptions = [
+    "**the attraction is mixed by the UMR universal rule**, `alpha_mix = sum_i x_i (a_i^T/(b_i R T) + hwfc ln gamma_i)` with `hwfc = -1/0.53`, on the `_umrcpa` UNIFAC tables and with the linear co-volume sum. The attractive term is the five-parameter Mathias-Copeman form seeded with `UMRCPA_MC1..5`.",
+    "`ComponentUMRCPAvolcor` takes the SRK-CPA column branch in `Component.createComponent`: its association energy and bounding volume are `associationenergy`/`associationboundingvolume_SRK`, and its fitted CPA `a`/`b` are the SRK set. Its alpha remains the five-parameter UMR-CPA term.",
+    "**the translation is inside the cubic Helmholtz primitives**: `g = ln(1 - (b-c)/v)` and `f = 1/(R B (d1-d2)) ln((1+(d1 b+c)/v)/(1+(d2 b+c)/v))`, with linear `c = sum_i x_i c_i`; association uses the translated volume, and `cT = 0`.",
+    "the per-component translation is `ComponentUMRCPA.getVolumeCorrection`: `UMRCPA_racketZ`, else `racketZCPA`; zero for an associating component with both zero, else the `ComponentPR` Peneloux shift with the acentric-factor fallback.",
+    "the root solves the translated pressure including the association contribution; the association is Wertheim first-order perturbation theory with the Carnahan-Starling radial distribution function.",
+    "no `cp_res`, matching `eos.umr_cpa_phase`; the translated phase state does not publish a heat-capacity departure.",
+    "**there is no flash.** The excess-Gibbs activity coefficients make `d ln phi / d n` unavailable to the generic flash.",
+]
+references = [
+    "Voutsas, E.; Magoulas, K.; Tassios, D. (2004). \"Universal mixing rule for cubic equations of state applicable to symmetric and asymmetric systems: results and simple, predictive scheme for parameters.\" Industrial & Engineering Chemistry Research 43(19), 6238-6246.",
+    "Kontogeorgis, G. M.; Voutsas, E. C.; Yakoumis, I. V.; Tassios, D. P. (1996). \"An Equation of State for Associating Fluids.\" Industrial & Engineering Chemistry Research 35(11), 4310-4318. DOI 10.1021/ie9600203",
+    "Tasios, I.; et al. (2025). \"UMR-CPA for natural gas dehydration.\" Fluid Phase Equilibria. DOI 10.1016/j.fluid.2024.114241",
+    "NeqSim master, `PhaseUMRCPAvolcor.java` / `ComponentUMRCPAvolcor.java` / `SystemUMRCPAvolcor.java`, Apache-2.0, commit 588eeac33876026318887e4ef4a5697e0cfe9a80.",
+]
+[source]
+standard = "Voutsas, E. et al. (2004)"
+edition = "The Peng-Robinson cubic mixed by the UMR universal rule over UNIFAC-UMR-PRU activity coefficients, with a consistent Peneloux volume translation and the Wertheim association contribution."
+doi = "10.1021/ie049580s"
+
+[source.neqsim]
+class = "PhaseUMRCPAvolcor"
+members = ["PhaseUMRCPAvolcor", "ComponentUMRCPAvolcor", "SystemUMRCPAvolcor"]
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
+
+[inputs]
+[inputs.components]
+type = "components"
+length = "one entry per component"
+description = "the substances the mixture is made of, by name, resolved against the component databank with the UMR-CPA parameter set, the `UMRCPA_MC1..5` coefficients and the `UNIFACcompUMRPRU` group decomposition"
+[inputs.T]
+unit = "K"
+description = "absolute temperature"
+[inputs.P]
+unit = "Pa"
+description = "absolute pressure"
+[inputs.z]
+type = "vector"
+unit = "dimensionless"
+length = "one per component"
+description = "the mixture's mole fractions, checked rather than renormalised"
+[inputs.compressed_phase]
+type = "enum"
+values = ["liquid", "vapour"]
+description = "which root describes the phase wanted"
+[outputs]
+[outputs.z_factor]
+unit = "dimensionless"
+description = "the compressibility factor on the translated volume"
+[outputs.ln_phi]
+type = "vector"
+unit = "dimensionless"
+length = "one per component"
+description = "the fugacity coefficients, as logarithms, on the translated volume"
+[outputs.h_res]
+unit = "J/mol"
+description = "the residual enthalpy, real minus ideal gas at the same temperature, pressure and composition"
+[outputs.s_res]
+unit = "J/(mol*K)"
+description = "the residual entropy, real minus ideal gas at the same temperature, pressure and composition"
+[outputs.molar_volume]
+unit = "m**3/mol"
+description = "the translated molar volume, `Z R T / P`"
+[outputs.translation]
+unit = "m**3/mol"
+description = "the molar mixture translation `c = sum_i x_i c_i`"
+[[valid_range]]
+quantity = "T"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute temperature; zero and below are not states"
+[[valid_range]]
+quantity = "P"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute pressure; zero and below are not states"
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim PhaseUMRCPAvolcor"
+
+[implementations]
+python = "azoth.eos.umr_cpa_volcor_phase"
+rust = "azoth_eos::umr_cpa_volcor_phase"

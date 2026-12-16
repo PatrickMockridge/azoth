@@ -546,6 +546,13 @@ pub struct Mixture {
     /// resolver built, while the *resolver* always has them. An empty vector is not "no
     /// association" - it is NeqSim's zero initialisation, which is the Elliott rule.
     cross: Vec<crate::association::CrossRule>,
+    /// Per-component volume translation `c_i` in m**3/mol, or empty for an untranslated
+    /// mixture.
+    ///
+    /// The translated UMR-CPA and PR phase classes use the linear translation mixing rule
+    /// with `cT = 0`; this is the per-component shift the phase state adds to the cubic
+    /// Helmholtz energy, not a post-hoc density correction.
+    volume_translation: Vec<f64>,
 }
 
 impl Mixture {
@@ -582,6 +589,7 @@ impl Mixture {
             names: None,
             rdf_form: crate::association::RdfForm::default(),
             cross: Vec::new(),
+            volume_translation: Vec::new(),
         };
         // Refused here rather than at the first phase evaluation: a mixture whose
         // association cannot be computed is a mistake in what was asked for, and the
@@ -685,6 +693,13 @@ impl Mixture {
     #[must_use]
     pub fn with_cross(mut self, cross: Vec<crate::association::CrossRule>) -> Self {
         self.cross = cross;
+        self
+    }
+
+    /// This mixture, with per-component volume translations in m**3/mol.
+    #[must_use]
+    pub fn with_volume_translation(mut self, shifts: Vec<f64>) -> Self {
+        self.volume_translation = shifts;
         self
     }
 
@@ -1215,7 +1230,12 @@ impl Mixture {
                     .as_ref()
                     .and_then(|names| names.get(index))
                     .map_or("", String::as_str);
-                if term_name.eq_ignore_ascii_case("TEG") {
+                if self.alpha == Alpha::MatCop5PrUmr {
+                    a.push(cpa.attraction(family) * alpha_value * p.value / (r_t * r_t));
+                    b.push(cpa.covolume(family) * p.value / r_t);
+                    psi.push(psi_value);
+                    psi_t.push(psi_t_value);
+                } else if term_name.eq_ignore_ascii_case("TEG") {
                     let term = CpaStatoil {
                         p0: 0.903_477_158_616_734,
                         p1: 1.514_853_438,
@@ -1271,6 +1291,177 @@ impl Mixture {
         })
     }
 
+    /// The translated-volume phase state, for the linear UMR rule with `cT = 0`.
+    ///
+    /// `PhaseUMRCPAvolcor` and `PhasePrEosvolcor` write the cubic term with the extensive
+    /// translation `C = sum_i n_i c_i`; the cubic `g` and `f` and their composition
+    /// derivatives carry `C`, while the association term is evaluated at the translated
+    /// molar volume with the physical co-volume. The root variable is the translated `Z`,
+    /// so `u = Z + C` is the volume at which the cubic pressure is evaluated.
+    fn translated_phase_state(
+        &self,
+        reduced: &ReducedParameters,
+        x: &[f64],
+        side: RootSide,
+    ) -> Result<PhaseState> {
+        let n = self.len();
+        if x.len() != n {
+            return Err(AzothError::invalid_input(
+                "x",
+                format!("a composition for {n} components has {} entries", x.len()),
+            ));
+        }
+        let total: f64 = x.iter().sum();
+        if (total - 1.0).abs() > 1.0e-9 {
+            return Err(AzothError::invalid_input(
+                "x",
+                format!("the mole fractions sum to {total}, not to one"),
+            ));
+        }
+        let MixingRule::Umr {
+            quadratic_co_volume,
+            ..
+        } = &self.mixing_rule
+        else {
+            return Err(AzothError::invalid_input(
+                "mixture",
+                "the translated phase state is defined for the UMR rule",
+            ));
+        };
+        if *quadratic_co_volume {
+            return Err(AzothError::invalid_input(
+                "mixture",
+                "the translated phase state carries the linear co-volume rule",
+            ));
+        }
+        if self.furst.is_some() {
+            return Err(AzothError::invalid_input(
+                "mixture",
+                "the translated phase state does not carry an electrolyte term",
+            ));
+        }
+        if self.volume_translation.len() != n {
+            return Err(AzothError::invalid_input(
+                "volume_translation",
+                format!(
+                    "a mixture of {n} components takes {n} translations, but the mixture \
+                     carries {}",
+                    self.volume_translation.len()
+                ),
+            ));
+        }
+
+        let r_t = R * reduced.t_kelvin;
+        let pressure = reduced.pressure;
+        let alpha_rt = r_t / pressure;
+        let umr = self.umr_ader(reduced, x);
+        let b_mix = umr.b_mix;
+        let alpha_mix = umr.alpha_mix;
+        let a_mix = b_mix * alpha_mix;
+        let c_i: Vec<f64> = self
+            .volume_translation
+            .iter()
+            .map(|shift| shift / alpha_rt)
+            .collect();
+        let c_mix: f64 = (0..n).map(|i| x[i] * c_i[i]).sum();
+        let delta1 = self.cubic.delta1();
+        let delta2 = self.cubic.delta2();
+        let delta_diff = self.cubic.delta_diff();
+        let association = self.association();
+        let covolumes: Vec<f64> = reduced.b.iter().map(|&b| b * alpha_rt).collect();
+
+        let z = if let Some(assoc) = association.as_ref() {
+            let u_seed = self.cubic_root(a_mix, b_mix, side)?;
+            let floor = b_mix.max(b_mix - c_mix);
+            let seed = (u_seed - c_mix).max(floor * 1.000_001);
+            let residual = |z: f64| -> Result<f64> {
+                let u = z + c_mix;
+                if !(u > b_mix) {
+                    return Err(AzothError::out_of_range(
+                        "z",
+                        z,
+                        "the translated cubic volume is not above the co-volume",
+                    ));
+                }
+                let v = z * alpha_rt;
+                let state = assoc.solve(&covolumes, x, v, reduced.t_kelvin)?;
+                let p_assoc = -r_t * state.d_helmholtz_dv;
+                let p1 = u + delta1 * b_mix;
+                let p2 = u + delta2 * b_mix;
+                Ok(z * (1.0 - 1.0 / (u - b_mix) + a_mix / (p1 * p2)) - p_assoc * z / pressure)
+            };
+            Self::root_with_extra_pressure(&residual, seed, floor, side, "translated associating")?
+        } else {
+            let u = self.cubic_root(a_mix, b_mix, side)?;
+            let z = u - c_mix;
+            if !z.is_finite() || z <= 0.0 || !(u > b_mix) {
+                return Err(AzothError::out_of_range(
+                    "z",
+                    z,
+                    "no translated volume root above the co-volume",
+                ));
+            }
+            z
+        };
+        if !z.is_finite() || z <= 0.0 {
+            return Err(AzothError::out_of_range(
+                "z",
+                z,
+                "no translated volume root above the co-volume",
+            ));
+        }
+        let u = z + c_mix;
+        if !(u > b_mix) {
+            return Err(AzothError::out_of_range(
+                "z",
+                z,
+                "the translated cubic volume is not above the co-volume",
+            ));
+        }
+
+        let (assoc_ln_phi, assoc_dep_rt) = if let Some(assoc) = association.as_ref() {
+            let v = z * alpha_rt;
+            let state = assoc.solve(&covolumes, x, v, reduced.t_kelvin)?;
+            let derivatives = assoc.derivatives(&covolumes, x, v, reduced.t_kelvin, &state)?;
+            (state.ln_phi, -reduced.t_kelvin * derivatives.d_helmholtz_dt)
+        } else {
+            (vec![0.0; n], 0.0)
+        };
+
+        let p1 = u + delta1 * b_mix;
+        let p2 = u + delta2 * b_mix;
+        let denominator = p1 * p2;
+        let d = u - b_mix;
+        let i_term = (p1 / p2).ln();
+        let f_dim = i_term / delta_diff;
+        let mut ln_phi = vec![0.0; n];
+        for i in 0..n {
+            let cubic = -d.ln() + (reduced.b[i] - c_i[i]) / d
+                - umr.ader[i] * f_dim
+                - alpha_mix * z * b_mix / denominator
+                - alpha_mix * (u * (reduced.b[i] - b_mix) - b_mix * (c_i[i] - c_mix)) / denominator;
+            ln_phi[i] = cubic + assoc_ln_phi[i];
+        }
+
+        let h_dep_rt = (z - 1.0) + (umr.t_d_alpha_mix / delta_diff) * i_term + assoc_dep_rt;
+        let s_dep_r = h_dep_rt
+            - x.iter()
+                .zip(&ln_phi)
+                .map(|(&x_i, &ln_phi_i)| x_i * ln_phi_i)
+                .sum::<f64>();
+
+        Ok(PhaseState {
+            a_mix,
+            b_mix,
+            z,
+            ln_phi,
+            h_dep_rt,
+            s_dep_r,
+            psi_bar: 0.0,
+            cp_dep_r: 0.0,
+        })
+    }
+
     /// The state of one phase: its mixture parameters, its root, and its `ln phi`.
     ///
     /// `side` names which root of the cubic this phase claims - the smallest for the
@@ -1288,6 +1479,9 @@ impl Mixture {
         x: &[f64],
         side: RootSide,
     ) -> Result<PhaseState> {
+        if !self.volume_translation.is_empty() {
+            return self.translated_phase_state(reduced, x, side);
+        }
         let (a_mix, b_mix) = self.mixture_parameters(reduced, x);
         let (z_min, z_max) = match self.cubic {
             // TST shares Peng-Robinson's `delta`, so its cubic is PR's; only the omega

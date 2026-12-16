@@ -279,6 +279,10 @@ class Mixture:
     #: mixture built from constants. **A `Component` carries critical constants and no name**,
     #: so a model that has to look a substance up by name has nowhere else to read it.
     names: tuple[str, ...] | None = field(default=None)
+    #: Per-component volume translation `c_i` in m**3/mol, or empty for an untranslated
+    #: mixture. The translated UMR-CPA and PR phase classes use the linear rule with
+    #: `cT = 0`; the translation enters the cubic Helmholtz energy rather than a density.
+    volume_translation: tuple[float, ...] = field(default=())
 
     def volume_shift(self, x: list[float]) -> float:
         """The mixture's volume translation, ``sum_i x_i c_i``.
@@ -508,6 +512,7 @@ def mixture(
     names: Iterable[str] | None = None,
     kij_directional: tuple[tuple[tuple[float, ...], ...], tuple[tuple[float, ...], ...]]
     | None = None,
+    volume_translation: Iterable[float] = (),
 ) -> Mixture:
     """A :class:`Mixture` from a component list and sparse interaction pairs.
 
@@ -582,4 +587,5 @@ def mixture(
         cross=cross,
         names=None if names is None else tuple(names),
         kij_directional=kij_directional,
+        volume_translation=tuple(volume_translation),
     )

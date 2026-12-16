@@ -6256,6 +6256,16 @@ class UmrCpaPhaseResult:
     warnings: list[Warning]
 
 @final
+class UmrCpaVolcorPhaseResult:
+    z_factor: float
+    ln_phi: list[float]
+    h_res: Qty
+    s_res: Qty
+    molar_volume: Qty
+    translation: Qty
+    warnings: list[Warning]
+
+@final
 class UmrPruFlashResult:
     vapour_fraction: float | None
     x: list[float]
@@ -6273,6 +6283,20 @@ class UmrPruFlashResult:
 
 @final
 class UmrPruMcFlashResult:
+    phase_count: int
+    phase_fractions: list[float]
+    x: list[list[float]]
+    z_factor: list[float]
+    ln_phi: list[list[float]]
+    seeded: str
+    tm: list[float]
+    iterations: int
+    residual: float
+    min_t_over_tc: float
+    warnings: list[Warning]
+
+@final
+class UmrPruMcNewFlashResult:
     phase_count: int
     phase_fractions: list[float]
     x: list[list[float]]
@@ -12558,6 +12582,13 @@ def umr_cpa_phase(
     z: list[float],
     compressed_phase: str,
 ) -> UmrCpaPhaseResult: ...
+def umr_cpa_volcor_phase(
+    components: list[str],
+    T: float,
+    P: float,
+    z: list[float],
+    compressed_phase: str,
+) -> UmrCpaVolcorPhaseResult: ...
 def umr_pru_flash(
     components: list[str],
     T: float,
@@ -12572,6 +12603,12 @@ def umr_pru_mc_flash(
     P: float,
     z: list[float],
 ) -> UmrPruMcFlashResult: ...
+def umr_pru_mc_new_flash(
+    components: list[str],
+    T: float,
+    P: float,
+    z: list[float],
+) -> UmrPruMcNewFlashResult: ...
 def umrpr_alpha(omega: float, Tr: float) -> UmrprAlphaResult: ...
 def unifac_activity_coefficients(
     groups: list[float],

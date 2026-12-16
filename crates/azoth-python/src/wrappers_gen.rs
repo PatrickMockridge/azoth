@@ -9377,6 +9377,32 @@ pub fn umr_cpa_phase(
     .map_err(|e| to_pyerr(py, e))
 }
 
+/// Volume-translated UMR-CPA phase state.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (components, T, P, z, compressed_phase))]
+#[pyo3(text_signature = "(components, T, P, z, compressed_phase)")]
+#[allow(non_snake_case)] // symbols from the published equation
+pub fn umr_cpa_volcor_phase(
+    py: Python<'_>,
+    components: Vec<String>,
+    T: f64,
+    P: f64,
+    z: Vec<f64>,
+    compressed_phase: &str,
+) -> PyResult<crate::transport_gen::PyUmrCpaVolcorPhaseResult> {
+    azoth_eos::umr_cpa_volcor_phase::umr_cpa_volcor_phase(
+        &components,
+        kelvins(T),
+        pascals(P),
+        &z,
+        compressed_phase,
+    )
+    .map(|r| crate::transport_gen::PyUmrCpaVolcorPhaseResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
 /// UMR-PRU pressure-temperature flash.
 ///
 /// All arguments are SI magnitudes. See the module documentation for why.
@@ -9441,6 +9467,31 @@ pub fn umr_pru_mc_flash(
         &z,
     )
     .map(|r| crate::transport_gen::PyUmrPruMcFlashResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
+/// Term-19 UMR-PRU-MC multiphase flash at fixed temperature and pressure.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (components, T, P, z))]
+#[pyo3(text_signature = "(components, T, P, z)")]
+#[allow(non_snake_case)] // symbols from the published equation
+pub fn umr_pru_mc_new_flash(
+    py: Python<'_>,
+    components: Vec<String>,
+    T: f64,
+    P: f64,
+    z: Vec<f64>,
+) -> PyResult<crate::transport_gen::PyUmrPruMcNewFlashResult> {
+    let components_refs: Vec<&str> = components.iter().map(String::as_str).collect();
+    azoth_eos::umr_pru_mc_new_flash::umr_pru_mc_new_flash(
+        &components_refs,
+        kelvins(T),
+        pascals(P),
+        &z,
+    )
+    .map(|r| crate::transport_gen::PyUmrPruMcNewFlashResult::from(&r))
     .map_err(|e| to_pyerr(py, e))
 }
 

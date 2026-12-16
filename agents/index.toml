@@ -4658,6 +4658,19 @@ lead = "azoth-lead-core"
 skills = []
 
 [[id]]
+id = "eos.umr_cpa_volcor_phase"
+name = "Volume-translated UMR-CPA phase state"
+kind = "model"
+namespace = "eos"
+summary = "Volume-translated UMR-CPA phase state"
+summary_source = "name"
+verification = "partially_verified"
+source_standard = "Voutsas, E. et al. (2004)"
+group = "core"
+lead = "azoth-lead-core"
+skills = []
+
+[[id]]
 id = "eos.umr_pru_flash"
 name = "UMR-PRU pressure-temperature flash"
 kind = "model"
@@ -4679,6 +4692,19 @@ summary = "UMR-PRU-MC multiphase flash at fixed temperature and pressure"
 summary_source = "name"
 verification = "partially_verified"
 source_standard = "NeqSim `SystemUMRPRUMCEos`; `TPmultiflash` for the split"
+group = "core"
+lead = "azoth-lead-core"
+skills = []
+
+[[id]]
+id = "eos.umr_pru_mc_new_flash"
+name = "Term-19 UMR-PRU-MC multiphase flash at fixed temperature and pressure"
+kind = "model"
+namespace = "eos"
+summary = "Term-19 UMR-PRU-MC multiphase flash at fixed temperature and pressure"
+summary_source = "name"
+verification = "partially_verified"
+source_standard = "NeqSim `SystemUMRPRUMCEosNew`; `TPmultiflash` for the split"
 group = "core"
 lead = "azoth-lead-core"
 skills = []
