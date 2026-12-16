@@ -186,7 +186,7 @@ fn the_density_is_the_corrected_molar_volume() {
     let phase_density = mixture_mass / molar_volume;
     common::assert_close(
         result.kinematic_viscosity.value,
-        result.mu.value / phase_density,
+        result.mu.value / density,
         1.0e-12,
         "kinematic viscosity",
     );

@@ -137,7 +137,7 @@ def amine_physical_properties(
             f"divides by it unchecked and this refuses the state",
         )
     density = mixture_mass / denominator
-    kinematic_viscosity = mu / phase_density
+    kinematic_viscosity = mu / density
 
     co2_index = mixture.index_of("CO2")
     if co2_index is None:

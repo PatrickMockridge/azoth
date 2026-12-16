@@ -146,7 +146,7 @@ pub fn amine_physical_properties(
         });
     }
     let density = mixture_mass / denominator;
-    let kinematic_viscosity = mu / phase_density;
+    let kinematic_viscosity = mu / density;
 
     let co2_index = mixture.index_of("CO2").ok_or_else(|| {
         AzothError::invalid_input(
