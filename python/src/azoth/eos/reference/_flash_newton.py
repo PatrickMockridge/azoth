@@ -162,9 +162,7 @@ def step(
     # Levenberg-Marquardt regularisation. A trace component's inverse amount would
     # otherwise dominate the mean and stall every bulk update.
     scale_trace = (
-        not mixture.associating
-        and mixture.furst is None
-        and any(0.0 < z <= 1.0e-6 for z in feed)
+        not mixture.associating and mixture.furst is None and any(0.0 < z <= 1.0e-6 for z in feed)
     )
     if scale_trace:
         for i in range(n):

@@ -43,7 +43,7 @@ A **direct** model: a computation over vectors, with no iteration and therefore 
 - **Grunberg-Nissan with the table's interaction**: `mu = exp(sum_i w_i ln mu_i + sum_i sum_{j != i} w_i w_j G_ij)` over **mass** fractions. `initMixingRules` reads `GIJVISC` per pair since upstream PR #4003; an absent pair is zero.
 
 - the pressure correction is NeqSim's own: `(corr + 1)/2` multiplying each pure viscosity, with `corr = (1 + D (P/Pc/2.118)^A) / (1 + C omega P/Pc)` and `A`, `C`, `D` functions of `T/Tc`. It is `1.0002` at 1 bar and `1.0010` at 5 bar for water at 300 K.
-- **a phase carrying an ion is refused.** NeqSim answers an NaCl brine through its `Water` salt-water model, not this pure-component mixture; that model is not ported. The corrected `na+` and `cl-` rows would now give a plausible number here, but it would still be a different correlation from the one NeqSim uses.
+- **a phase carrying an ion is refused.** NeqSim answers an NaCl brine through its separate `Water` salt-water branch. The corrected rows would give a plausible pure-component number here, but from a different correlation.
 - the fluid is resolved against the databank with the keycard's overrides applied, as `eos.viscosity` is.
 - NeqSim's `Viscosity` also carries a `Salt Water` variant (`liquidphysicalproperties/viscosity/Water`) selected by name, which this does not port.
 
