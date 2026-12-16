@@ -248,6 +248,7 @@ Every registered calculation and model, grouped by namespace, with what it is fo
 | [`eos.pfct_mod86_viscosity`](../eos/pfct_mod86_viscosity.md) | Liquid viscosity from the Pedersen 1986 (PFCT Mod86) correlation | `partially_verified` | — |
 | [`eos.ph_flash`](../eos/ph_flash.md) | Pressure-enthalpy flash | `partially_verified` | `azoth-eos-flash` |
 | [`eos.ph_flash_single_comp`](../eos/ph_flash_single_comp.md) | Pressure-enthalpy state of a pure component | `partially_verified` | — |
+| [`eos.ph_solid_flash`](../eos/ph_solid_flash.md) | NeqSim's PHsolidFlash: the outer temperature secant around a solid-check TPflash at a specified molar enthalpy. | `partially_verified` | — |
 | [`eos.phase_transport`](../eos/phase_transport.md) | A phase's transport properties, by NeqSim's phase-type dispatch | `partially_verified` | — |
 | [`eos.pipe_beggs_and_brills`](../eos/pipe_beggs_and_brills.md) | Segmented pipeline pressure and temperature profile by Beggs and Brill | `partially_verified` | `azoth-sand-erosion-screening` |
 | [`eos.pipeline_cooldown`](../eos/pipeline_cooldown.md) | Lumped pipeline cooldown after shutdown | `partially_verified` | `azoth-surf-cooldown-screening` |
@@ -319,7 +320,9 @@ Every registered calculation and model, grouped by namespace, with what it is fo
 | [`eos.silica_dissolution_constant`](../eos/silica_dissolution_constant.md) | Silica dissolution constant at one atmosphere | `partially_verified` | — |
 | [`eos.silica_scale_saturation`](../eos/silica_scale_saturation.md) | Silica scale saturation index | `partially_verified` | — |
 | [`eos.sips_adsorption`](../eos/sips_adsorption.md) | Surface excess of one gas component on a solid by the Sips isotherm, with the table's van't Hoff temperature correction. | `partially_verified` | — |
+| [`eos.solid_density`](../eos/solid_density.md) | NeqSim's solid physical-properties density: the asphaltene/hydrate early return and the corrected molar-volume division. | `partially_verified` | — |
 | [`eos.solid_fugacity`](../eos/solid_fugacity.md) | Pure solid fugacity coefficient from fusion properties. Use it for wax and solid-formation screening. | `partially_verified` | — |
+| [`eos.solid_helmholtz_phase`](../eos/solid_helmholtz_phase.md) | The one-phase pure-solid Helmholtz system state: the phase and component lifecycle around the already-ported argon and para-hydrogen solid equations. | `partially_verified` | — |
 | [`eos.soreide_whitson_2026_aqueous_kij`](../eos/soreide_whitson_2026_aqueous_kij.md) | Soreide-Whitson 2026 aqueous gas-water interaction parameter. Use it for the Burgoyne-Nielsen refit's kij and its two temperature derivatives. | `partially_verified` | — |
 | [`eos.soreide_whitson_2026_non_aqueous_kij`](../eos/soreide_whitson_2026_non_aqueous_kij.md) | Soreide-Whitson 2026 non-aqueous gas-water interaction parameter. Use it for the Burgoyne-Nielsen refit's published constant BIP. | `partially_verified` | — |
 | [`eos.soreide_whitson_alpha`](../eos/soreide_whitson_alpha.md) | Soreide-Whitson alpha function for water in a cubic equation of state. Use it for water-containing mixtures with a salinity correction. | `partially_verified` | — |

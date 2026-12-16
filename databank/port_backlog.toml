@@ -852,14 +852,15 @@ id = "tier4.solids.internal"
 tier = 4
 title = "Solids"
 state = "internal"
-loc = 491
+loc = 530
 deps = 9
 capture = "validation/neqsim/AsphalteneOnsetProbe.java"
 new_solver = false
-size = "S"
+size = "M"
 classes = [
     "ComponentSolid",
     "PhasePureComponentSolid",
+    "PhaseSolidComplex",
     "SolidHelmholtzEquation",
     "SolidPhysicalPropertyMethod",
 ]
@@ -987,25 +988,6 @@ classes = [
     "SystemPCSAFT",
     "SystemPCSAFTa",
     "SystemSAFTVRMie",
-]
-
-[[package]]
-id = "tier4.solids.port"
-tier = 4
-title = "Solids"
-state = "port"
-loc = 555
-deps = 16
-capture = ""
-new_solver = false
-size = "M"
-classes = [
-    "ComponentSolidHelmholtzEos",
-    "Density",
-    "PHsolidFlash",
-    "PhaseSolidComplex",
-    "SolidHelmholtzState",
-    "SystemSolidHelmholtzEos",
 ]
 
 [[package]]

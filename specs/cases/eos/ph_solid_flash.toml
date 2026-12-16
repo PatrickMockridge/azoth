@@ -1,0 +1,35 @@
+model = "eos.ph_solid_flash"
+[[cases]]
+id = "vl_solid_tp_flash_example_one_mole"
+tolerance = 1e-05
+source = "NeqSim's `VLSolidTPFLash` example feed scaled to one mole, flashed at 208.2 K and 18.34 bara and stepped to `Hspec = -7637.09488450869 J/mol` through `PHsolidFlash`, from `validation/neqsim/PHsolidFlashProbe.java` and `captures/ph_solid_flash_probe.tsv`."
+[cases.inputs]
+components = ["nitrogen", "CO2", "methane", "ethane", "propane", "i-butane", "n-butane", "i-pentane", "n-pentane", "n-hexane", "n-heptane"]
+z = [0.0019112841408803, 0.5042966070924274, 0.43015996288376973, 0.037111187315931736, 0.01563319481986525, 0.0025416548997458342, 0.0042865211602856335, 0.0016288780409085407, 0.0011649251623835075, 0.0008724331302698994, 0.0003933513535320934]
+P = 1834000.0
+H = -7637.09488450869
+initial_temperature = 208.2
+solid = "CO2"
+eos = "pr"
+[cases.expected]
+temperature = 208.306049995620
+phase_count = 3
+solid_fraction = 0.316631964926497
+solid_fugacity_coefficient = 0.153571749472609
+[[cases]]
+id = "vl_solid_tp_flash_example_full_feed"
+tolerance = 1e-05
+source = "The same example on the feed's own 198.296 mol total; the molar `Hspec` is the same and the reported temperature is `208.306049995555 K`."
+[cases.inputs]
+components = ["nitrogen", "CO2", "methane", "ethane", "propane", "i-butane", "n-butane", "i-pentane", "n-pentane", "n-hexane", "n-heptane"]
+z = [0.0019112841408803, 0.5042966070924274, 0.43015996288376973, 0.037111187315931736, 0.01563319481986525, 0.0025416548997458342, 0.0042865211602856335, 0.0016288780409085407, 0.0011649251623835075, 0.0008724331302698994, 0.0003933513535320934]
+P = 1834000.0
+H = -7637.09488450523
+initial_temperature = 208.2
+solid = "CO2"
+eos = "pr"
+[cases.expected]
+temperature = 208.306049995555
+phase_count = 3
+solid_fraction = 0.316631964928707
+solid_fugacity_coefficient = 0.153571749471915

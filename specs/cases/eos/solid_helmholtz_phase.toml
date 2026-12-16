@@ -1,0 +1,93 @@
+model = "eos.solid_helmholtz_phase"
+[[cases]]
+id = "argon_at_70_k_10_bara"
+tolerance = 1e-09
+source = "NeqSim `SystemSolidHelmholtzEos(70, 10, \"argon\", new ArgonSolidHelmholtzEquation())`, from `validation/neqsim/SolidHelmholtzRemainderProbe.java` and `captures/solid_helmholtz_remainder_probe.tsv`."
+[cases.inputs]
+components = ["argon"]
+equation = "argon"
+T = 70.0
+P = 1000000.0
+[cases.expected]
+molar_volume = 2.39545690249036e-05
+density = 1667.65680311215
+z_factor = 0.0411581801457961
+helmholtz_energy = -9007.45803209045
+internal_energy = -6703.43046951401
+entropy = 32.9146794653778
+enthalpy = -6679.47590048911
+gibbs_energy = -8983.50346306555
+cp = 30.2861248758349
+cv = 22.9138851538505
+ln_fugacity_coefficient = -17.7378305983021
+fugacity_coefficient = 1.97951159611560e-08
+chemical_potential = -8983.50346306555
+[[cases]]
+id = "argon_at_20_k_0_01_bara"
+tolerance = 1e-09
+source = "The probe's second argon state; the phase uses `R = 8.3144621` for its Z while the equation uses its own rounded constant."
+[cases.inputs]
+components = ["argon"]
+equation = "argon"
+T = 20.0
+P = 1000.0
+[cases.expected]
+molar_volume = 2.26345770848487e-05
+density = 1764.91037805786
+z_factor = 0.000136115703052208
+helmholtz_energy = -7980.30590362545
+internal_energy = -7856.97964811936
+entropy = 6.16631277530426
+enthalpy = -7856.95701354228
+gibbs_energy = -7980.28326904837
+cp = 12.3470526850056
+cv = 11.9971126590455
+ln_fugacity_coefficient = -43.3852059385742
+fugacity_coefficient = 1.43894589520344e-19
+chemical_potential = -7980.28326904837
+[[cases]]
+id = "parahydrogen_at_4_2_k_0_07042_bara"
+tolerance = 1e-09
+source = "NeqSim `SystemSolidHelmholtzEos(4.2, 0.07042, \"para-hydrogen\", new ParaHydrogenSolidHelmholtzEquation())` from the same probe; the raw thesis equation with no Leachman calibration."
+[cases.inputs]
+components = ["para-hydrogen"]
+equation = "para-hydrogen"
+T = 4.2
+P = 7042.0
+[cases.expected]
+molar_volume = 2.31380931966547e-05
+density = 87.1290465841617
+z_factor = 0.00466595062031225
+helmholtz_energy = -14.5295741192597
+internal_energy = -14.4076778518307
+entropy = 0.0290229208164331
+enthalpy = -14.2447393995399
+gibbs_energy = -14.3666356669689
+cp = 0.0891790817677587
+cv = 0.0891145211834099
+ln_fugacity_coefficient = 2.24187100968627
+fugacity_coefficient = 9.41092275303737
+chemical_potential = -14.3666356669689
+[[cases]]
+id = "parahydrogen_at_20_k_1000_bara"
+tolerance = 1e-09
+source = "The probe's compressed para-hydrogen state at 20 K and 1000 bara."
+[cases.inputs]
+components = ["para-hydrogen"]
+equation = "para-hydrogen"
+T = 20.0
+P = 100000000.0
+[cases.expected]
+molar_volume = 1.82113796590896e-05
+density = 110.700014921373
+z_factor = 10.9516282833796
+helmholtz_energy = 160.694718491025
+internal_energy = 178.128840428287
+entropy = 0.871706096863126
+enthalpy = 1999.26680633725
+gibbs_energy = 1981.83268439998
+cp = 2.80273849519680
+cv = 2.76033228704614
+ln_fugacity_coefficient = 5.01022967641253
+fugacity_coefficient = 149.939169685200
+chemical_potential = 1981.83268439998

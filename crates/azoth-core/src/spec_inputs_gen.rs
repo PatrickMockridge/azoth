@@ -234,6 +234,7 @@
 //!   - specs/models/eos/pfct_mod86_viscosity.toml
 //!   - specs/models/eos/ph_flash.toml
 //!   - specs/models/eos/ph_flash_single_comp.toml
+//!   - specs/models/eos/ph_solid_flash.toml
 //!   - specs/models/eos/phase_transport.toml
 //!   - specs/models/eos/pipe_beggs_and_brills.toml
 //!   - specs/models/eos/pipeline_cooldown.toml
@@ -305,7 +306,9 @@
 //!   - specs/models/eos/silica_dissolution_constant.toml
 //!   - specs/models/eos/silica_scale_saturation.toml
 //!   - specs/calcs/eos/sips_adsorption.toml
+//!   - specs/models/eos/solid_density.toml
 //!   - specs/calcs/eos/solid_fugacity.toml
+//!   - specs/models/eos/solid_helmholtz_phase.toml
 //!   - specs/calcs/eos/soreide_whitson_2026_aqueous_kij.toml
 //!   - specs/calcs/eos/soreide_whitson_2026_non_aqueous_kij.toml
 //!   - specs/calcs/eos/soreide_whitson_alpha.toml
@@ -3574,6 +3577,14 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
     ("eos.ph_flash", "z", "dimensionless"),
     ("eos.ph_flash_single_comp", "P", "pressure"),
     ("eos.ph_flash_single_comp", "H", "molar_energy"),
+    ("eos.ph_solid_flash", "z", "dimensionless"),
+    ("eos.ph_solid_flash", "P", "pressure"),
+    ("eos.ph_solid_flash", "H", "molar_energy"),
+    (
+        "eos.ph_solid_flash",
+        "initial_temperature",
+        "thermodynamic_temperature",
+    ),
     ("eos.phase_transport", "T", "thermodynamic_temperature"),
     ("eos.phase_transport", "P", "pressure"),
     ("eos.phase_transport", "z", "dimensionless"),
@@ -4267,6 +4278,10 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
     ),
     ("eos.sips_adsorption", "partial_pressure", "pressure"),
     ("eos.sips_adsorption", "T", "thermodynamic_temperature"),
+    ("eos.solid_density", "z", "dimensionless"),
+    ("eos.solid_density", "molar_volume", "molar_volume"),
+    ("eos.solid_density", "volume_correction", "molar_volume"),
+    ("eos.solid_density", "phase_density", "mass_density"),
     ("eos.solid_fugacity", "heat_of_fusion", "molar_energy"),
     (
         "eos.solid_fugacity",
@@ -4280,6 +4295,12 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
     ("eos.solid_fugacity", "omega", "dimensionless"),
     ("eos.solid_fugacity", "T", "thermodynamic_temperature"),
     ("eos.solid_fugacity", "P", "pressure"),
+    (
+        "eos.solid_helmholtz_phase",
+        "T",
+        "thermodynamic_temperature",
+    ),
+    ("eos.solid_helmholtz_phase", "P", "pressure"),
     (
         "eos.soreide_whitson_2026_aqueous_kij",
         "T",

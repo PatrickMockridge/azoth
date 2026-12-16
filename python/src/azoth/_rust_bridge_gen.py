@@ -459,6 +459,7 @@ from azoth.core.result import (
     PhaseTransportResult,
     PhFlashResult,
     PhFlashSingleCompResult,
+    PhSolidFlashResult,
     PipeBeggsAndBrillsResult,
     PipeFireRuptureMaterialResult,
     PipeFireRupturePoint,
@@ -635,7 +636,9 @@ from azoth.core.result import (
     SimpleAmineRegeneratorResult,
     SimpleTegAbsorberResult,
     SipsAdsorptionResult,
+    SolidDensityResult,
     SolidFugacityResult,
+    SolidHelmholtzPhaseResult,
     SoreideWhitson2026AqueousKijResult,
     SoreideWhitson2026NonAqueousKijResult,
     SoreideWhitsonAlphaResult,
@@ -1151,6 +1154,7 @@ __all__ = [
     "pfp_demand",
     "ph_flash",
     "ph_flash_single_comp",
+    "ph_solid_flash",
     "phase_transport",
     "pipe",
     "pipe_beggs_and_brills",
@@ -1287,7 +1291,9 @@ __all__ = [
     "simple_amine_regenerator",
     "simple_teg_absorber",
     "sips_adsorption",
+    "solid_density",
     "solid_fugacity",
+    "solid_helmholtz_phase",
     "soreide_whitson_2026_aqueous_kij",
     "soreide_whitson_2026_non_aqueous_kij",
     "soreide_whitson_alpha",
@@ -6349,6 +6355,31 @@ def ph_flash_single_comp(mixture: Mixture, ideal_gas: IdealGasModel, P: Q, H: Q)
     )
 
 
+def ph_solid_flash(components: list[str], z: list[float], P: Q, H: Q, initial_temperature: Q, solid: str, eos: str) -> PhSolidFlashResult:
+    """``eos.ph_solid_flash``, computed in Rust."""
+    spec = _models_gen.model("eos.ph_solid_flash")
+    result = _core.ph_solid_flash(
+        list(components),
+        list(z),
+        input_to_si(spec, "P", P),
+        input_to_si(spec, "H", H),
+        input_to_si(spec, "initial_temperature", initial_temperature),
+        solid,
+        eos,
+    )
+    return PhSolidFlashResult(
+        temperature=from_si(result.temperature.magnitude_si, result.temperature.unit),
+        iterations=result.iterations,
+        phase_count=result.phase_count,
+        phase_fractions=tuple(result.phase_fractions),
+        x=tuple(tuple(row) for row in result.x),
+        solid_fraction=result.solid_fraction,
+        solid_fugacity_coefficient=result.solid_fugacity_coefficient,
+        converged=result.converged,
+        warnings=_warnings(result.warnings),
+    )
+
+
 def phase_transport(components: Sequence[str], phase: str, T: Q, P: Q, z: Sequence[float]) -> PhaseTransportResult:
     """``eos.phase_transport``, computed in Rust."""
     spec = _models_gen.model("eos.phase_transport")
@@ -7885,6 +7916,24 @@ def sips_adsorption(component: str, partial_pressure: Q, T: Q, solid: str | None
     )
 
 
+def solid_density(components: list[str], z: Sequence[float], molar_volume: Q, volume_correction: Sequence[Q], use_volume_correction: bool, phase_kind: str, phase_density: Q | None=None) -> SolidDensityResult:
+    """``eos.solid_density``, computed in Rust."""
+    spec = _models_gen.model("eos.solid_density")
+    result = _core.solid_density(
+        list(components),
+        list(z),
+        input_to_si(spec, "molar_volume", molar_volume),
+        [input_to_si(spec, "volume_correction", v) for v in volume_correction],
+        use_volume_correction,
+        phase_kind,
+        None if phase_density is None else input_to_si(spec, "phase_density", phase_density),
+    )
+    return SolidDensityResult(
+        density=from_si(result.density.magnitude_si, result.density.unit),
+        warnings=_warnings(result.warnings),
+    )
+
+
 def solid_fugacity(heat_of_fusion: Q, triple_point_temperature: Q, delta_cp_sl: Q, delta_solid_volume: Q, tc: Q, pc: Q, omega: float, T: Q, P: Q, eos: str='srk') -> SolidFugacityResult:
     """``eos.solid_fugacity``, computed in Rust."""
     spec = _spec_for("eos.solid_fugacity")
@@ -7902,6 +7951,33 @@ def solid_fugacity(heat_of_fusion: Q, triple_point_temperature: Q, delta_cp_sl: 
     )
     return SolidFugacityResult(
         fugacity_coefficient=result.fugacity_coefficient,
+        warnings=_warnings(result.warnings),
+    )
+
+
+def solid_helmholtz_phase(components: list[str], equation: str, T: Q, P: Q) -> SolidHelmholtzPhaseResult:
+    """``eos.solid_helmholtz_phase``, computed in Rust."""
+    spec = _models_gen.model("eos.solid_helmholtz_phase")
+    result = _core.solid_helmholtz_phase(
+        list(components),
+        equation,
+        input_to_si(spec, "T", T),
+        input_to_si(spec, "P", P),
+    )
+    return SolidHelmholtzPhaseResult(
+        molar_volume=from_si(result.molar_volume.magnitude_si, result.molar_volume.unit),
+        density=from_si(result.density.magnitude_si, result.density.unit),
+        z_factor=result.z_factor,
+        helmholtz_energy=from_si(result.helmholtz_energy.magnitude_si, result.helmholtz_energy.unit),
+        internal_energy=from_si(result.internal_energy.magnitude_si, result.internal_energy.unit),
+        entropy=from_si(result.entropy.magnitude_si, result.entropy.unit),
+        enthalpy=from_si(result.enthalpy.magnitude_si, result.enthalpy.unit),
+        gibbs_energy=from_si(result.gibbs_energy.magnitude_si, result.gibbs_energy.unit),
+        cp=from_si(result.cp.magnitude_si, result.cp.unit),
+        cv=from_si(result.cv.magnitude_si, result.cv.unit),
+        ln_fugacity_coefficient=result.ln_fugacity_coefficient,
+        fugacity_coefficient=result.fugacity_coefficient,
+        chemical_potential=from_si(result.chemical_potential.magnitude_si, result.chemical_potential.unit),
         warnings=_warnings(result.warnings),
     )
 

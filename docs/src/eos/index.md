@@ -273,6 +273,7 @@ The calculations above are equations; these are *procedures*. A model's spec fix
 | [`eos.pfct_mod86_viscosity`](./pfct_mod86_viscosity.md) | `direct composition` | NeqSim master `PFCTViscosityMethodMod86` |
 | [`eos.ph_flash`](./ph_flash.md) | `ph_flash_inverse_temperature_newton` | Standard thermodynamics, as in Smith, Van Ness & Abbott; Michelsen & Mollerup |
 | [`eos.ph_flash_single_comp`](./ph_flash_single_comp.md) | `saturation_lever_rule_with_ph_inversion` | Standard thermodynamics, as in Michelsen & Mollerup |
+| [`eos.ph_solid_flash`](./ph_solid_flash.md) | `ph_solid_secant` | NeqSim master `PHsolidFlash` |
 | [`eos.phase_transport`](./phase_transport.md) | `direct composition` | NeqSim master `PhysicalProperties` and its per-phase subclasses |
 | [`eos.pipe_beggs_and_brills`](./pipe_beggs_and_brills.md) | `direct composition` | NeqSim master `PipeBeggsAndBrills` |
 | [`eos.pipeline_cooldown`](./pipeline_cooldown.md) | `direct composition` | NeqSim master `PipelineCooldownCalculator` |
@@ -318,6 +319,8 @@ The calculations above are equations; these are *procedures*. A model's spec fix
 | [`eos.seawater_phase`](./seawater_phase.md) | `direct composition` | IAPWS-IF97 (2007) + IAPWS-08 (2008) |
 | [`eos.silica_dissolution_constant`](./silica_dissolution_constant.md) | `direct composition` | NeqSim master `SilicaScaleSaturation.log10DissolutionConstantAtOneAtmosphere` |
 | [`eos.silica_scale_saturation`](./silica_scale_saturation.md) | `direct composition` | NeqSim master `SilicaScaleSaturation.saturationIndex` |
+| [`eos.solid_density`](./solid_density.md) | `direct composition` | NeqSim master `solidphysicalproperties.density.Density` |
+| [`eos.solid_helmholtz_phase`](./solid_helmholtz_phase.md) | `direct composition` | NeqSim master `SystemSolidHelmholtzEos` |
 | [`eos.soreide_whitson_phase`](./soreide_whitson_phase.md) | `direct composition` | NeqSim master `SystemSoreideWhitson` |
 | [`eos.sound_speed`](./sound_speed.md) | `direct composition` | NeqSim thermo/phase/PhaseEos.java |
 | [`eos.srk_cpa_phase`](./srk_cpa_phase.md) | `direct composition` | Kontogeorgis, G. M. et al. (1996) |

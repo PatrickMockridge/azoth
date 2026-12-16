@@ -1,0 +1,67 @@
+model = "eos.solid_density"
+[[cases]]
+id = "argon_solid_with_volume_correction_off"
+tolerance = 1e-09
+source = "The solid physical-properties `Density.calcDensity` on the Helmholtz argon phase at 70 K / 10 bara, from `validation/neqsim/SolidHelmholtzRemainderProbe.java` and `captures/solid_helmholtz_remainder_probe.tsv`. The system sets `useVolumeCorrection(false)`."
+[cases.inputs]
+components = ["argon"]
+z = [1.0]
+molar_volume = 2.39545690249036e-05
+volume_correction = [0.0]
+use_volume_correction = false
+phase_kind = "solid"
+[cases.expected]
+density = 1667.65680311215
+[[cases]]
+id = "argon_solid_with_volume_correction_on"
+tolerance = 1e-09
+source = "The same phase with the probe's component correction `0.50` and T derivative `0.010` on NeqSim's internal scale, at 70 K: the `288.15 K` summand is `-1.6815` internal, or `-1.6815e-05` m3/mol in SI."
+[cases.inputs]
+components = ["argon"]
+z = [1.0]
+molar_volume = 2.39545690249036e-05
+volume_correction = [-1.6815e-05]
+use_volume_correction = true
+phase_kind = "solid"
+[cases.expected]
+density = 979.848474130258
+[[cases]]
+id = "asphaltene_early_return_ignores_correction"
+tolerance = 1e-09
+source = "With `PhaseType.ASPHALTENE` the class returns `phase.getDensity()` directly; the probe records `1667.65680311215` even with the correction set."
+[cases.inputs]
+components = ["argon"]
+z = [1.0]
+molar_volume = 2.39545690249036e-05
+volume_correction = [-1.6815e-05]
+use_volume_correction = true
+phase_kind = "asphaltene"
+phase_density = 1667.65680311215
+[cases.expected]
+density = 1667.65680311215
+[[cases]]
+id = "argon_second_state_correction_off"
+tolerance = 1e-09
+source = "The probe's second argon state at 20 K / 0.01 bara with volume correction off."
+[cases.inputs]
+components = ["argon"]
+z = [1.0]
+molar_volume = 2.26345770848487e-05
+volume_correction = [0.0]
+use_volume_correction = false
+phase_kind = "solid"
+[cases.expected]
+density = 1764.91037805786
+[[cases]]
+id = "parahydrogen_correction_on"
+tolerance = 1e-09
+source = "The probe's 4.2 K para-hydrogen solid with correction on: `-2.3395e-05` m3/mol in SI and density `43.3240058098036`."
+[cases.inputs]
+components = ["para-hydrogen"]
+z = [1.0]
+molar_volume = 2.31380931966547e-05
+volume_correction = [-2.3395e-05]
+use_volume_correction = true
+phase_kind = "solid"
+[cases.expected]
+density = 43.3240058098036

@@ -296,6 +296,7 @@ pub mod pcsaft_rahmat_phase;
 pub mod pfct_mod86_viscosity;
 pub mod ph_flash;
 pub mod ph_flash_single_comp;
+pub mod ph_solid_flash;
 pub mod phase_boundary;
 pub mod phase_transport;
 pub mod pipe_beggs_and_brills;
@@ -371,7 +372,9 @@ pub mod silica_dissolution_constant;
 pub mod silica_scale_saturation;
 pub mod single_phase_flash;
 pub mod sips_adsorption;
+pub mod solid_density;
 pub mod solid_fugacity;
+pub mod solid_helmholtz_phase;
 pub mod soreide_whitson_2026_aqueous_kij;
 pub mod soreide_whitson_2026_non_aqueous_kij;
 pub mod soreide_whitson_alpha;
@@ -693,6 +696,7 @@ pub use parahydrogen_solid_phase::parahydrogen_solid_phase;
 pub use pcsaft_rahmat_phase::pcsaft_rahmat_phase;
 pub use pfct_mod86_viscosity::pfct_mod86_viscosity;
 pub use ph_flash::ph_flash;
+pub use ph_solid_flash::ph_solid_flash;
 pub use phase_boundary::{Incipient, PhaseBoundary, phase_boundary_pressure};
 pub use phase_transport::phase_transport;
 pub use pitzer_phase::pitzer_phase;
@@ -792,18 +796,19 @@ pub use results::{
     ParahydrogenCpCorrectionResult, ParahydrogenEquilibrationTimeResult,
     ParahydrogenEquilibriumFractionResult, ParahydrogenEquilibriumRotationalCpResult,
     ParahydrogenFrozenRotationalCpResult, ParahydrogenNormalConversionHeatResult,
-    ParahydrogenSolidPhaseResult, PfctMod86ViscosityResult, PhFlashSingleCompResult, Phase,
-    PhaseTransportResult, PipeBeggsAndBrillsResult, PipelineCooldownResult, PitzerDataset,
-    PitzerPhaseResult, Pr78KappaResult, Pr78PhaseResult, PrAlphaAbResult, PrDaneshAlphaResult,
-    PrDaneshPhaseResult, PrDelft1998AlphaResult, PrDelft1998PhaseResult, PrDepartureResult,
-    PrGassem2001AlphaResult, PrGassemPhaseResult, PrKappaResult, PrLeeKeslerAlphaResult,
-    PrLeeKeslerPhaseResult, PrMassDensityResult, PrMatcopPhaseResult, PrMolarVolumeResult,
-    PrPenelouxShiftResult, PrVolcorPhaseResult, PrZFactorResult,
-    ProductionChemicalScaleScenarioResult, PsFlashResult, PsFlashSingleCompResult, PsrkPhaseResult,
-    PtFlashResult, PtPhaseEnvelopeGridResult, PtPhaseEnvelopeResult, PuFlashResult,
-    PureSaturationResult, PvRefluxFlashResult, PvfFlashResult, RachfordRiceBinaryResult,
-    RachfordRiceResult, RackettMolarVolumeResult, RefractiveIndexFromDensityResult,
-    RefractiveIndexOnsetFromSaraResult, RefractiveIndexStabilityResult, RemediationOptionRow,
+    ParahydrogenSolidPhaseResult, PfctMod86ViscosityResult, PhFlashSingleCompResult,
+    PhSolidFlashResult, Phase, PhaseTransportResult, PipeBeggsAndBrillsResult,
+    PipelineCooldownResult, PitzerDataset, PitzerPhaseResult, Pr78KappaResult, Pr78PhaseResult,
+    PrAlphaAbResult, PrDaneshAlphaResult, PrDaneshPhaseResult, PrDelft1998AlphaResult,
+    PrDelft1998PhaseResult, PrDepartureResult, PrGassem2001AlphaResult, PrGassemPhaseResult,
+    PrKappaResult, PrLeeKeslerAlphaResult, PrLeeKeslerPhaseResult, PrMassDensityResult,
+    PrMatcopPhaseResult, PrMolarVolumeResult, PrPenelouxShiftResult, PrVolcorPhaseResult,
+    PrZFactorResult, ProductionChemicalScaleScenarioResult, PsFlashResult, PsFlashSingleCompResult,
+    PsrkPhaseResult, PtFlashResult, PtPhaseEnvelopeGridResult, PtPhaseEnvelopeResult,
+    PuFlashResult, PureSaturationResult, PvRefluxFlashResult, PvfFlashResult,
+    RachfordRiceBinaryResult, RachfordRiceResult, RackettMolarVolumeResult,
+    RefractiveIndexFromDensityResult, RefractiveIndexOnsetFromSaraResult,
+    RefractiveIndexStabilityResult, RemediationOptionRow,
     ReservoirH2sEquilibrationTemperatureResult, ReservoirH2sEstimatorResult,
     ReservoirMercuryEstimatorResult, ReservoirMercurySaturationTemperatureResult, RiStability,
     RkAlphaAbResult, RkDepartureResult, RkPhaseResult, RootStructure, ScaleControlAssessorResult,
@@ -812,10 +817,10 @@ pub use results::{
     ScenarioChangeRow, ScenarioIndexRow, SchwartzentruberAlphaResult, SeawaterPhFlashResult,
     SeawaterPhaseResult, SeawaterPropertiesResult, SiddiqiLucasDiffusivityResult,
     SilicaDissolutionConstantResult, SilicaScaleSaturationResult, SipsAdsorptionResult,
-    SoreideWhitson2026AqueousKijResult, SoreideWhitson2026NonAqueousKijResult,
-    SoreideWhitsonAlphaResult, SoreideWhitsonPhaseResult, SoundSpeedResult, SrkAlphaAbResult,
-    SrkDepartureResult, SrkKappaResult, SrkMatcopPhaseResult, SrkPenelouxPhaseResult,
-    SrkPenelouxShiftResult, SrkPhaseResult, SrkSchwartzentruberPhaseResult,
+    SolidDensityResult, SolidHelmholtzPhaseResult, SoreideWhitson2026AqueousKijResult,
+    SoreideWhitson2026NonAqueousKijResult, SoreideWhitsonAlphaResult, SoreideWhitsonPhaseResult,
+    SoundSpeedResult, SrkAlphaAbResult, SrkDepartureResult, SrkKappaResult, SrkMatcopPhaseResult,
+    SrkPenelouxPhaseResult, SrkPenelouxShiftResult, SrkPhaseResult, SrkSchwartzentruberPhaseResult,
     SrkSurfaceTensionInfluenceResult, SrkTwuCoonPhaseResult, SrkTwucoonParamPhaseResult,
     SrkTwucoonStatoilPhaseResult, SrkVolcorPhaseResult, SrkZFactorResult, StabilityTestResult,
     StabilityVerdict, StandardStateSpeciesResult, StreamScaleAnalyzerResult, StreamScaleMineralRow,
@@ -847,7 +852,9 @@ pub use siddiqi_lucas_diffusivity::{SiddiqiLucasForm, siddiqi_lucas_diffusivity}
 pub use silica_dissolution_constant::silica_dissolution_constant;
 pub use silica_scale_saturation::silica_scale_saturation;
 pub use sips_adsorption::sips_adsorption;
+pub use solid_density::solid_density;
 pub use solid_fugacity::solid_fugacity;
+pub use solid_helmholtz_phase::solid_helmholtz_phase;
 pub use soreide_whitson_2026_aqueous_kij::soreide_whitson_2026_aqueous_kij;
 pub use soreide_whitson_2026_non_aqueous_kij::soreide_whitson_2026_non_aqueous_kij;
 pub use soreide_whitson_alpha::soreide_whitson_alpha;
