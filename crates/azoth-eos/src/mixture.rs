@@ -1369,6 +1369,8 @@ impl Mixture {
         let delta_diff = self.cubic.delta_diff();
         let association = self.association();
         let covolumes: Vec<f64> = reduced.b.iter().map(|&b| b * alpha_rt).collect();
+        let above_covolume =
+            |u: f64| matches!(u.partial_cmp(&b_mix), Some(std::cmp::Ordering::Greater));
 
         let z = if let Some(assoc) = association.as_ref() {
             let u_seed = self.cubic_root(a_mix, b_mix, side)?;
@@ -1376,7 +1378,7 @@ impl Mixture {
             let seed = (u_seed - c_mix).max(floor * 1.000_001);
             let residual = |z: f64| -> Result<f64> {
                 let u = z + c_mix;
-                if !(u > b_mix) {
+                if !above_covolume(u) {
                     return Err(AzothError::out_of_range(
                         "z",
                         z,
@@ -1394,7 +1396,7 @@ impl Mixture {
         } else {
             let u = self.cubic_root(a_mix, b_mix, side)?;
             let z = u - c_mix;
-            if !z.is_finite() || z <= 0.0 || !(u > b_mix) {
+            if !z.is_finite() || z <= 0.0 || !above_covolume(u) {
                 return Err(AzothError::out_of_range(
                     "z",
                     z,
@@ -1411,7 +1413,7 @@ impl Mixture {
             ));
         }
         let u = z + c_mix;
-        if !(u > b_mix) {
+        if !above_covolume(u) {
             return Err(AzothError::out_of_range(
                 "z",
                 z,

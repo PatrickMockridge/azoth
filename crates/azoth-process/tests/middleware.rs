@@ -403,7 +403,7 @@ fn the_two_entries_that_do_not_run_declare_their_refusals() {
     assert!(absorber.parameters.is_empty());
     assert_eq!(absorber.ports.len(), 4);
     let teg = by_id("unit_ops.simple_teg_absorber");
-    assert_eq!(teg.model.as_deref(), Some("process.simple_teg_absorber"));
+    assert_eq!(teg.model, Some("process.simple_teg_absorber"));
     assert!(!teg.runnable);
     assert_eq!(teg.parameters.len(), 1);
     assert_eq!(teg.parameters[0].kind, "quantity");

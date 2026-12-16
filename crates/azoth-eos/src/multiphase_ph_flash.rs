@@ -61,6 +61,7 @@ fn evaluate(
 /// # Errors
 /// [`AzothError::InvalidInput`] for an invalid feed, [`AzothError::OutOfRange`] if no
 /// temperature in the bracket carries the target, and any flash or property failure.
+#[allow(clippy::too_many_arguments)] // the flash, its enthalpy basis and the three start state values
 pub fn multiphase_ph_flash(
     mixture: &Mixture,
     ideal_gas: &IdealGasModel,

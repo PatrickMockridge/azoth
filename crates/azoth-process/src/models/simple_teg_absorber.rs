@@ -141,7 +141,7 @@ pub fn simple_teg_absorber(
         feed_inventory[index] += solvent_in_n * solvent_in_z[component];
     }
     let total_feed: f64 = feed_inventory.iter().sum();
-    if !(total_feed > 0.0) || !total_feed.is_finite() {
+    if !total_feed.is_finite() || total_feed <= 0.0 {
         return Err(AzothError::invalid_input(
             "components",
             "the combined feed carries no positive finite moles",
@@ -246,7 +246,7 @@ pub fn simple_teg_absorber(
     let y_water_gas = mixed.phase_composition(gas_index)?[water];
     let equilibrium_teg = phase_teg_weight_fraction(&components, &mixed, solvent_index)?;
     let glycol_rich =
-        equilibrium_teg.map_or(true, |value| value >= GLYCOL_RICH_TEG_WEIGHT_FRACTION);
+        equilibrium_teg.is_none_or(|value| value >= GLYCOL_RICH_TEG_WEIGHT_FRACTION);
     let kwater = if x_water_liquid > 1.0e-10 {
         y_water_gas / x_water_liquid
     } else {
@@ -989,7 +989,7 @@ fn combine_for_reflash(target: &MaterialState, addition: &MaterialState) -> Resu
         *value += addition.phases[0].amounts[index];
     }
     let total: f64 = amounts.iter().sum();
-    if !(total > 0.0) || !total.is_finite() {
+    if !total.is_finite() || total <= 0.0 {
         return Err(AzothError::invalid_input(
             "inventory",
             "a recombination carries no positive finite moles",
@@ -1017,7 +1017,7 @@ struct OutletSummary {
 
 fn summarize_outlet(state: &MaterialState) -> Result<OutletSummary> {
     let n = state.total_moles();
-    if !(n > 0.0) || !n.is_finite() {
+    if !n.is_finite() || n <= 0.0 {
         return Err(AzothError::invalid_input(
             "outlet",
             "an outlet carries no positive finite moles",

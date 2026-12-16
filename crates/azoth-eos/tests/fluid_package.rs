@@ -62,7 +62,7 @@ fn flash(package: FluidPackage) -> Captured {
     let aqueous = 1 - gas;
     let mut enthalpy = 0.0;
     let mut entropy = [0.0; 2];
-    for index in 0..2 {
+    for (index, entry) in entropy.iter_mut().enumerate() {
         let state = molar_enthalpy_entropy(
             &mixture,
             &ideal_gas,
@@ -73,7 +73,7 @@ fn flash(package: FluidPackage) -> Captured {
         )
         .expect("the captured phase evaluates");
         enthalpy += result.phase_fractions[index] * state.h.value;
-        entropy[index] = result.phase_fractions[index] * state.s.value;
+        *entry = result.phase_fractions[index] * state.s.value;
     }
     let total: f64 = (0..2)
         .map(|index| result.phase_fractions[index] * result.x[index][0])
