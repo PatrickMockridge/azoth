@@ -161,7 +161,7 @@ declared checks *that call* could not evaluate.
 
 ## References
 
-- NeqSim master, `pvtsimulation/flowassurance/PitzerScaleActivityModel.java`, Apache-2.0, commit 588eeac33876026318887e4ef4a5697e0cfe9a80.
+- NeqSim master, `pvtsimulation/flowassurance/PitzerScaleActivityModel.java`, Apache-2.0, commit d9957c3fe5cad6a209326be03cb62c761425e4e7.
 - `validation/neqsim/captures/pitzer_scale_activity_probe.tsv` - the Hamer-Wu NaCl curve, the eight salts' raw parameter sets, the nine coefficients at a strength grid and the products.
 - Pitzer, K. S. (1991). Activity Coefficients in Electrolyte Solutions, 2nd edition. Hamer, W. J.; Wu, Y.-C. (1972). J. Phys. Chem. Ref. Data 1, 1047-1100. PHREEQC version 3 `pitzer.dat`.
 

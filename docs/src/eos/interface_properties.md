@@ -92,6 +92,6 @@ declared checks *that call* could not evaluate.
 
 ## References
 
-- NeqSim master, `physicalproperties/interfaceproperties/InterfaceProperties.java`, Apache-2.0, commit 588eeac33876026318887e4ef4a5697e0cfe9a80. The dispatch, its six integer arms and the string selector.
+- NeqSim master, `physicalproperties/interfaceproperties/InterfaceProperties.java`, Apache-2.0, commit d9957c3fe5cad6a209326be03cb62c761425e4e7. The dispatch, its six integer arms and the string selector.
 - `validation/neqsim/captures/surface_tension_probe.tsv` - model 0 on a gas-oil, a gas-aqueous and an oil-water pair, and the two calculators called directly. `surface_tension_solvers_probe.tsv` records models 1, 2 and 4 on the same pairs.
 

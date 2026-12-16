@@ -72,7 +72,7 @@ def _gibbs_energy(
     return total
 
 
-def _is_feasible(feed: list[float], u: list[float]) -> bool:
+def _is_feasible(feed: list[float], u: list[float], scale_trace: bool) -> bool:
     """Whether a trial ``u`` describes two phases at all.
 
     NeqSim's ``isFeasible``: every ``u_i`` strictly between zero and ``z_i``, and
@@ -80,7 +80,11 @@ def _is_feasible(feed: list[float], u: list[float]) -> bool:
     negative mole number, and the compositions would take its logarithm.
     """
     edge = 1.0e-15
-    if any(u[i] < edge or u[i] > feed[i] - edge for i in range(len(u))):
+    if any(
+        u[i] < (edge * feed[i] if scale_trace else edge)
+        or u[i] > feed[i] - (edge * feed[i] if scale_trace else edge)
+        for i in range(len(u))
+    ):
         return False
     beta = sum(u)
     return 1.0e-12 < beta < 1.0 - 1.0e-12
@@ -155,11 +159,19 @@ def step(
             jacobian[i][j] = (d_vapour.d_ln_phi_dn[i][j] + dij / y[i] - 1.0) / beta + (
                 d_liquid.d_ln_phi_dn[i][j] + dij / x[i] - 1.0
             ) / (1.0 - beta)
-    # Levenberg-Marquardt regularisation, NeqSim's and at NeqSim's magnitude.
-    trace = sum(abs(jacobian[i][i]) for i in range(n))
-    lam = 1.0e-8 * trace / n
-    for i in range(n):
-        jacobian[i][i] += lam
+    # Levenberg-Marquardt regularisation. A trace component's inverse amount would
+    # otherwise dominate the mean and stall every bulk update.
+    scale_trace = (
+        not mixture.associating and mixture.furst is None and any(0.0 < z <= 1.0e-6 for z in feed)
+    )
+    if scale_trace:
+        for i in range(n):
+            jacobian[i][i] += 1.0e-8 * max(1.0, abs(jacobian[i][i]))
+    else:
+        trace = sum(abs(jacobian[i][i]) for i in range(n))
+        lam = 1.0e-8 * trace / n
+        for i in range(n):
+            jacobian[i][i] += lam
 
     delta = _solve(jacobian, residual, algorithm["tolerance"])
     slope = sum(residual[i] * delta[i] for i in range(n))
@@ -172,7 +184,7 @@ def step(
     alpha = 1.0
     for _ in range(8):
         trial = [u[i] - alpha * delta[i] for i in range(n)]
-        if _is_feasible(feed, trial):
+        if _is_feasible(feed, trial, scale_trace):
             try:
                 if _gibbs_energy(mixture, reduced, feed, trial) <= current - 1.0e-4 * alpha * slope:
                     break

@@ -18,7 +18,7 @@ edition = "Its `saturationIndex`, with the class's own activity and equilibrium-
 [source.neqsim]
 class = "SilicaScaleSaturation"
 members = ["SilicaScaleSaturation.saturationIndex"]
-commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
+commit = "d9957c3fe5cad6a209326be03cb62c761425e4e7"
 
 [inputs]
 [inputs.log10_silicic_acid_activity]

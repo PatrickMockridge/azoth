@@ -77,4 +77,4 @@ declared checks *that call* could not evaluate.
 ## References
 
 - Maltby, V.; Hammer, M.; Wilhelmsen, O. (2024). "Equation of State for Solid Argon." Journal of Physical and Chemical Reference Data 53(4), 043102.
-- NeqSim master, `thermo/util/solid/ArgonSolidHelmholtzEquation.java`, Apache-2.0, commit 588eeac33876026318887e4ef4a5697e0cfe9a80.
+- NeqSim master, `thermo/util/solid/ArgonSolidHelmholtzEquation.java`, Apache-2.0, commit d9957c3fe5cad6a209326be03cb62c761425e4e7.

@@ -72,4 +72,4 @@ declared checks *that call* could not evaluate.
 
 - Kontogeorgis, G. M.; Voutsas, E. C.; Yakoumis, I. V.; Tassios, D. P. (1996). "An Equation of State for Associating Fluids." Industrial & Engineering Chemistry Research 35(11), 4310-4318. DOI 10.1021/ie9600203
 - Michelsen, M. L.; Hendriks, E. M. (2001). "Physical properties from association models." Fluid Phase Equilibria 180(1-2), 165-174. DOI 10.1016/S0378-3812(01)00355-7
-- NeqSim master, `PhasePrCPA.java` / `ComponentPrCPA.java` / `SystemPrCPA.java`, Apache-2.0, commit 588eeac33876026318887e4ef4a5697e0cfe9a80. **The classes are read for their structure, not their answers** - see the case's source for why there is no reading to take.
+- NeqSim master, `PhasePrCPA.java` / `ComponentPrCPA.java` / `SystemPrCPA.java`, Apache-2.0, commit d9957c3fe5cad6a209326be03cb62c761425e4e7. **The classes are read for their structure, not their answers** - see the case's source for why there is no reading to take.

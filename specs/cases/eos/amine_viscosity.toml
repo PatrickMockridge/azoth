@@ -18,7 +18,7 @@ components = ["MDEA", "MDEA+", "CO2", "water"]
 T = 313.15
 x = [0.15, 0.0001, 0.0499, 0.8]
 [cases.expected]
-mu = 0.00532924127512007
+mu = 0.005329241574067289
 
 [[cases]]
 id = "loaded_mdea_313k_weiland_branch"
@@ -28,4 +28,4 @@ components = ["MDEA", "MDEA+", "CO2", "water"]
 T = 313.15
 x = [0.15, 0.05, 0.05, 0.75]
 [cases.expected]
-mu = 1.0316716892671983e152
+mu = 1.0343807544674117e152

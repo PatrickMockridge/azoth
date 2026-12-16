@@ -214,7 +214,7 @@ pub fn mechanical_design(
     let allowable_gas_velocity = inputs
         .max_gas_velocity
         .min(inputs.gas_load_factor * ((liquid_density - gas_density) / gas_density).sqrt());
-    let gas_area_fraction = if horizontal { inputs.fg } else { 1.0 };
+    let mut gas_area_fraction = if horizontal { inputs.fg } else { 1.0 };
     let liquid_area_fraction = if horizontal { 1.0 - inputs.fg } else { 1.0 };
     let mut inner_diameter = (4.0 * (max_design_volume_flow / 3600.0)
         / (std::f64::consts::PI * allowable_gas_velocity * gas_area_fraction))
@@ -256,13 +256,44 @@ pub fn mechanical_design(
             * retention
             * inputs.foam_allowance_factor
             * inputs.volume_safety_factor;
-        if liquid_area_fraction > 0.0 {
-            inner_diameter = inner_diameter.max(
-                (4.0 * required_volume / (5.0 * std::f64::consts::PI * liquid_area_fraction))
-                    .cbrt(),
-            );
+        let mut fraction = liquid_area_fraction;
+        if horizontal && fraction < 0.5 {
+            let gas_flow = max_design_volume_flow / 3600.0;
+            let level_at = |diameter: f64| {
+                let area = std::f64::consts::PI * diameter * diameter / 4.0;
+                // numerics-ok: `sizeForLiquidHoldup` clamps the horizontal level to Fg's
+                // fraction and the half-full cap.
+                (1.0 - gas_flow / (allowable_gas_velocity * area)).clamp(fraction, 0.5)
+            };
+            let area = std::f64::consts::PI * inner_diameter * inner_diameter / 4.0;
+            let level = level_at(inner_diameter);
+            let mut diameter = inner_diameter;
+            if required_volume / (level * area) > 5.0 * diameter {
+                let mut lo = diameter;
+                let mut hi = (2.0 * diameter).max(
+                    (4.0 * required_volume / (5.0 * std::f64::consts::PI * fraction.max(1.0e-6)))
+                        .cbrt(),
+                );
+                for _ in 0..200 {
+                    let mid = 0.5 * (lo + hi);
+                    let area = std::f64::consts::PI * mid * mid / 4.0;
+                    if 5.0 * mid * level_at(mid) * area >= required_volume {
+                        hi = mid;
+                    } else {
+                        lo = mid;
+                    }
+                }
+                diameter = hi;
+            }
+            fraction = fraction.max(level_at(diameter));
+            inner_diameter = diameter;
+            gas_area_fraction = 1.0 - fraction;
+        }
+        if fraction > 0.0 {
+            inner_diameter = inner_diameter
+                .max((4.0 * required_volume / (5.0 * std::f64::consts::PI * fraction)).cbrt());
             let liquid_area =
-                std::f64::consts::PI * inner_diameter * inner_diameter * liquid_area_fraction / 4.0;
+                std::f64::consts::PI * inner_diameter * inner_diameter * fraction / 4.0;
             tantan_length = tantan_length
                 .max(2.0 * inner_diameter)
                 .max(required_volume / liquid_area);
@@ -476,33 +507,33 @@ mod tests {
                 "{what}: {actual} against {expected} ({error:.3e})"
             );
         };
-        close(design.inner_diameter, 0.635_887_318_997_330_6, "diameter");
-        close(design.tantan_length, 3.179_436_594_986_652_3, "length");
-        close(design.wall_thickness, 0.035_664_838_877_036_247, "wall");
+        close(design.inner_diameter, 0.538_014_216_482_286_9, "diameter");
+        close(design.tantan_length, 2.690_071_082_411_430_7, "length");
+        close(design.wall_thickness, 0.030_175_456_831_961_465, "wall");
         close(
             design.max_design_volume_flow_m3_hr,
-            662.875_955_687_116,
+            397.290_883_915_601_06,
             "design flow",
         );
-        close(design.hhll, 0.508_709_855_197_864_5, "HHLL");
-        close(design.nll, 0.317_943_659_498_665_3, "NLL");
-        close(design.weir_height, 0.158_971_829_749_332_66, "weir");
+        close(design.hhll, 0.430_411_373_185_829_5, "HHLL");
+        close(design.nll, 0.269_007_108_241_143_43, "NLL");
+        close(design.weir_height, 0.134_503_554_120_571_72, "weir");
         close(
             design.effective_length_liquid,
-            2.607_138_007_889_054_7,
+            2.205_858_287_577_373,
             "liquid length",
         );
         close(
             design.liquid_retention_time_s,
-            1_494_450.000_000_000_5,
+            905_153.325_593_353,
             "retention",
         );
         close(
             design.surge_volume_m3,
-            0.205_074_922_382_108_28,
+            0.124_209_072_227_216_72,
             "surge volume",
         );
-        close(design.surge_time_s, 740_303.342_040_814_7, "surge time");
+        close(design.surge_time_s, 448_384.376_858_454_2, "surge time");
         close(design.inlet_nozzle_id, 0.1, "inlet nozzle");
         close(design.gas_outlet_nozzle_id, 0.1, "gas nozzle");
         close(design.oil_outlet_nozzle_id, 0.05, "oil nozzle");

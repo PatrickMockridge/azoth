@@ -123,7 +123,7 @@ declared checks *that call* could not evaluate.
 ## References
 
 - Palma, A. M.; Queimada, A. J.; Coutinho, J. A. P. (2017). "Modelling the thermodynamic properties of aqueous solutions with a cubic-plus-association equation of state." Ind. Eng. Chem. Res. DOI 10.1021/acs.iecr.7b03522. The flexible-alpha form the class follows.
-- NeqSim master `thermo/component/attractiveeosterm/AttractiveTermCPAWaterCaloric.java`, Apache-2.0, commit 588eeac33876026318887e4ef4a5697e0cfe9a80.
+- NeqSim master `thermo/component/attractiveeosterm/AttractiveTermCPAWaterCaloric.java`, Apache-2.0, commit d9957c3fe5cad6a209326be03cb62c761425e4e7.
 - `validation/neqsim/captures/cpa_water_caloric_probe.tsv` - alpha at 278.15, 298.15, 333.15, 373.15 and 423.15 K.
 
 

@@ -83,5 +83,5 @@ declared checks *that call* could not evaluate.
 ## References
 
 - Leachman, J. W.; Jacobsen, R. T.; Penoncello, S. G.; Lemmon, E. W. (2009). "Fundamental Equations of State for Parahydrogen, Normal Hydrogen, and Orthohydrogen." Journal of Physical and Chemical Reference Data 38(3), 721-748.
-- NeqSim master, `thermodynamicoperations/flashops/PHflashLeachman.java` and `thermo/system/SystemLeachmanEos.java`, Apache-2.0, commit 588eeac33876026318887e4ef4a5697e0cfe9a80.
+- NeqSim master, `thermodynamicoperations/flashops/PHflashLeachman.java` and `thermo/system/SystemLeachmanEos.java`, Apache-2.0, commit d9957c3fe5cad6a209326be03cb62c761425e4e7.
 - `validation/neqsim/captures/gerg_leachman_flash_probe.tsv` - the converged temperatures, the spin-isomer variants, the closures and the two-phase early return.

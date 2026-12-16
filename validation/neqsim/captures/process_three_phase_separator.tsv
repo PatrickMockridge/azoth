@@ -50,7 +50,7 @@ heavy_liquid_T=300.0
 heavy_liquid_h=-44705.95906343873
 heavy_liquid_s=-119.73448225069464
 heavy_liquid_z=methane:1.2440359440221417E-8 n-butane:1.3133404684448346E-15 water:0.9999999875596391
-mass_balance_kg_hr=-1.8332002582610585E-12
+mass_balance_kg_hr=-1.8189894035458565E-12
 
 pressure_drop_bara=0 heat_input_W=1000 entrainment=none
 feed_n=1.0

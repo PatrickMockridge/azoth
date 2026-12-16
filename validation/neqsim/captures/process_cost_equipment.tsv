@@ -87,14 +87,14 @@ vessel_length_m=2.0
 design_pressure_bara=110.00000000000001
 catalyst_mass_kg=157.0102926847301
 number_of_beds=1
-total_equipped_weight_kg=839.1623792871716
-weight_total_kg=839.1623792871716
+total_equipped_weight_kg=853.7550062950152
+weight_total_kg=853.7550062950152
 max_design_pressure_barg=110.00000000000001
 purchased_equipment_cost=35480.688428689864
 bare_module_cost=146091.7346051305
 total_module_cost=182614.66825641313
 grass_roots_cost=273922.0023846197
-installation_man_hours=29.370683275051004
+installation_man_hours=29.881425220325532
 total_cost=182614.66825641313
 
 equipment_compressor
@@ -197,15 +197,15 @@ installation_man_hours=964.8542060993724
 total_cost=1458956.1484040718
 
 equipment_electrolyzer
-power_kw=3271.185
-weight_total_kg=27805.0725
+power_kw=3270.418856564153
+weight_total_kg=27798.5602807953
 max_design_pressure_barg=33.0
-purchased_equipment_cost=3465807.084052657
-bare_module_cost=1.2632866821371933E7
-total_module_cost=1.5791083526714917E7
-grass_roots_cost=2.3686625290072374E7
-installation_man_hours=973.1775375
-total_cost=1.5791083526714917E7
+purchased_equipment_cost=3465117.1049793735
+bare_module_cost=1.2630351847649816E7
+total_module_cost=1.578793980956227E7
+grass_roots_cost=2.3681909714343406E7
+installation_man_hours=972.9496098278355
+total_cost=1.578793980956227E7
 
 equipment_psa
 purchased_equipment_cost=1579500.0

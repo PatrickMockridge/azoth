@@ -18,7 +18,7 @@ edition = "NeqSim master `thermodynamicoperations/flashops/VSflash`: its `calcdQ
 [source.neqsim]
 class = "VSflash"
 members = ["VSflash.run", "VSflash.solveQ"]
-commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
+commit = "d9957c3fe5cad6a209326be03cb62c761425e4e7"
 
 [algorithm]
 scheme = "vs_flash_newton_2x2"

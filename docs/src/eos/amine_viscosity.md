@@ -52,8 +52,8 @@ A **direct** model: a computation over vectors, with no iteration and therefore 
 | Case | Inputs | Expected |
 |---|---|---|
 | `unloaded_mdea_313k` | components = ['MDEA', 'CO2', 'water'], T = 313.15, x = [0.15, 0.05, 0.8] | mu = 0.005323550803106683 |
-| `trace_loading_mdea_313k` | components = ['MDEA', 'MDEA+', 'CO2', 'water'], T = 313.15, x = [0.15, 0.0001, 0.0499, 0.8] | mu = 0.00532924127512007 |
-| `loaded_mdea_313k_weiland_branch` | components = ['MDEA', 'MDEA+', 'CO2', 'water'], T = 313.15, x = [0.15, 0.05, 0.05, 0.75] | mu = 1.0316716892671983e+152 |
+| `trace_loading_mdea_313k` | components = ['MDEA', 'MDEA+', 'CO2', 'water'], T = 313.15, x = [0.15, 0.0001, 0.0499, 0.8] | mu = 0.005329241574067289 |
+| `loaded_mdea_313k_weiland_branch` | components = ['MDEA', 'MDEA+', 'CO2', 'water'], T = 313.15, x = [0.15, 0.05, 0.05, 0.75] | mu = 1.0343807544674117e+152 |
 
 ## How far this is checked
 **`partially_verified`** — exercised against expectations pinned in its own spec, with no independent oracle recorded for it - **the normal case rather than a defect**.

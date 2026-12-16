@@ -83,5 +83,5 @@ declared checks *that call* could not evaluate.
 ## References
 
 - Gao, K.; Wu, J.; Bell, I. H.; Lemmon, E. W. (2020). "Thermodynamic Properties of Ammonia." Journal of Physical and Chemical Reference Data.
-- NeqSim master, `thermo/phase/PhaseAmmoniaEos.java`, `thermo/component/ComponentAmmoniaEos.java` and `thermo/util/referenceequations/Ammonia2023.java`, Apache-2.0, commit 588eeac33876026318887e4ef4a5697e0cfe9a80.
+- NeqSim master, `thermo/phase/PhaseAmmoniaEos.java`, `thermo/component/ComponentAmmoniaEos.java` and `thermo/util/referenceequations/Ammonia2023.java`, Apache-2.0, commit d9957c3fe5cad6a209326be03cb62c761425e4e7.
 - `validation/neqsim/captures/cubic_component_probe.tsv` - the component's `calca`/`calcb`/`fugcoef` and the four case states' `ln_phi`.

@@ -97,5 +97,5 @@ declared checks *that call* could not evaluate.
 
 ## References
 
-- NeqSim master, `process/equipment/pipeline/PipeBeggsAndBrills.java`, Apache-2.0, commit 588eeac33876026318887e4ef4a5697e0cfe9a80.
+- NeqSim master, `process/equipment/pipeline/PipeBeggsAndBrills.java`, Apache-2.0, commit d9957c3fe5cad6a209326be03cb62c761425e4e7.
 - `validation/neqsim/captures/pipe_beggs_and_brills_probe.tsv` - the twelve line states with their pressure, regime, holdup, velocity and drop profiles; the refused high-flow state pins the negative-outlet refusal.

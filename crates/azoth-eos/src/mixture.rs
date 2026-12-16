@@ -2473,6 +2473,12 @@ impl Mixture {
         })
     }
 
+    /// Whether a trace component needs its own Newton scaling, as NeqSim's neutral
+    /// SRK/PR TP-flash does. Associating and electrolyte models keep the mean damping.
+    pub(crate) fn scales_trace_amounts(&self, feed: &[f64]) -> bool {
+        !self.associating && self.furst.is_none() && feed.iter().any(|&z| z > 0.0 && z <= 1.0e-6)
+    }
+
     /// The mixture's association parameters at this cubic, or `None` when no component
     /// carries a site scheme.
     ///

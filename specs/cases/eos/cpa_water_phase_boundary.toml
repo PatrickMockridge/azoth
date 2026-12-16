@@ -67,17 +67,17 @@ phase_reference = "liquid-water gas dew point against GAS; OIL; AQUEOUS"
 [[cases.expected.boundaries]]
 boundary = "ice"
 status = "converged"
-temperature = 214.575682598652
-residual = 0.0
-water_activity = 0.561754011642011
+temperature = 216.902856098538
+residual = 8.03940860103042e-11
+water_activity = 0.574982016555468
 diagnostic = "Ice equilibrium against the complete coexisting fluid, retaining inhibitors and oil. The fusion/heat-capacity reference is an approximation, not the full IAPWS ice EOS."
 phase_reference = "pure water ice against GAS; OIL; AQUEOUS"
 [[cases.expected.boundaries]]
 boundary = "hydrate"
 status = "converged"
-temperature = 252.324666716483
-residual = 0.0
-water_activity = 0.597906050241121
+temperature = 253.260296840437
+residual = -1.95780483380759e-07
+water_activity = 0.607610478335202
 diagnostic = "Hydrate-water equilibrium uses the actual aqueous water fugacity, or gas water fugacity when no aqueous phase exists. Oil, dissolved guests and inhibitors remain in the fluid calculation; no free water is added."
 phase_reference = "water/guest hydrate against GAS; OIL; AQUEOUS"
 [[cases]]

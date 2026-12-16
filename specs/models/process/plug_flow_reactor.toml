@@ -33,7 +33,7 @@ edition = "Its steady-state `run`: `ensureProductComponentsExist`, a `TPflash`, 
 [source.neqsim]
 class = "PlugFlowReactor"
 members = ["PlugFlowReactor.ensureProductComponentsExist"]
-commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
+commit = "d9957c3fe5cad6a209326be03cb62c761425e4e7"
 
 [inputs]
 [inputs.components]

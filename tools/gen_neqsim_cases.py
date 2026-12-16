@@ -492,7 +492,7 @@ CASES: tuple[Case, ...] = (
         id="co2_eos_cg_properties_against_neqsim",
         calc="eos.eos_cg_properties",
         tol=1.0e-08,
-        command="java -cp .:neqsim-588eeac.jar EosCgPropertiesProbe",
+        command="java -cp .:neqsim-d9957c3.jar EosCgPropertiesProbe",
         header="# fixed CO2 T=298.15 D_mol_per_L=0.4",
         attribution=(
             "NeqSim master, NeqSimEOSCG.propertiesEOSCG(double), run from "
@@ -535,7 +535,7 @@ CASES: tuple[Case, ...] = (
         id="co2_eos_cg_phase_against_neqsim",
         calc="eos.eos_cg_eos_phase",
         tol=1.0e-08,
-        command="java -cp .:neqsim-588eeac.jar EosCgPropertiesProbe",
+        command="java -cp .:neqsim-d9957c3.jar EosCgPropertiesProbe",
         header="# phase CO2 T=298.15 P=10.0 root=GAS",
         attribution=(
             "NeqSim master, NeqSimEOSCG.getMolarDensity(PhaseType), run from "
@@ -585,7 +585,7 @@ CASES: tuple[Case, ...] = (
         id="methane_aga8_detail_against_neqsim",
         calc="eos.aga8_detail_phase",
         tol=1.0e-08,
-        command="java -cp .:neqsim-588eeac.jar Aga8DetailProbe",
+        command="java -cp .:neqsim-d9957c3.jar Aga8DetailProbe",
         header="# phase methane T=300.0 P=10.0",
         attribution=(
             "NeqSim master, NeqSimAGA8Detail and DETAIL, run from "
@@ -630,7 +630,7 @@ CASES: tuple[Case, ...] = (
         id="water_gerg_water_phase_against_neqsim",
         calc="eos.gerg_water_phase",
         tol=1.0e-08,
-        command="java -cp .:neqsim-588eeac.jar GergWaterEosProbe",
+        command="java -cp .:neqsim-d9957c3.jar GergWaterEosProbe",
         header="# water_liquid_cold T=250.0 P=1.0 phase=LIQUID",
         attribution=(
             "NeqSim master, SystemGERGwaterEos with AttractiveTermGERG, run from "

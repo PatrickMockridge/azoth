@@ -85,4 +85,4 @@ declared checks *that call* could not evaluate.
 - Filippov, L. P. (1955). "Teploprovodnost' zhidkikh smesey." Vestnik Moskovskogo Universiteta, Seriya Fiziko-Matematicheskikh i Estestvennykh Nauk 8, 67-69.
 - CHEMPAK Operating and Reference Manual, version 4 (January 1998), section 8.6.5 (Danner and Daubert). The pressure factor the class implements.
 - Poling, B. E.; Prausnitz, J. M.; O'Connell, J. P. (2001). "The Properties of Gases and Liquids", 5th edition, Chapter 10.
-- NeqSim master, `physicalproperties/methods/liquidphysicalproperties/conductivity/FilippovConductivityMethod.java`, Apache-2.0, commit 588eeac33876026318887e4ef4a5697e0cfe9a80.
+- NeqSim master, `physicalproperties/methods/liquidphysicalproperties/conductivity/FilippovConductivityMethod.java`, Apache-2.0, commit d9957c3fe5cad6a209326be03cb62c761425e4e7.

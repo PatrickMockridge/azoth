@@ -335,19 +335,23 @@ def safety_envelope(
         operating_bar = operating_p / 1.0e5
         best: tuple[str, float] | None = None
         for arm in arms:
-            temperature = _temperature_at(arm, operating_bar)
+            query_temperature = _temperature_at(arm, operating_bar)
             safe_temperature = (
-                None if temperature is None else temperature - _margin_at(arm, operating_bar)
+                None
+                if query_temperature is None
+                else query_temperature - _margin_at(arm, operating_bar)
             )
             if arm["envelope"] == "phase_envelope" or safe_temperature is None:
                 safe = True
             else:
                 safe = operating_t > safe_temperature
-            margin = None if temperature is None else operating_t - temperature
+            margin = None if query_temperature is None else operating_t - query_temperature
             queries.append(
                 EnvelopeQuery(
                     envelope=arm["envelope"],
-                    temperature=None if temperature is None else from_si(temperature, "K"),
+                    temperature=(
+                        None if query_temperature is None else from_si(query_temperature, "K")
+                    ),
                     safe_temperature=(
                         None if safe_temperature is None else from_si(safe_temperature, "K")
                     ),

@@ -96,5 +96,5 @@ declared checks *that call* could not evaluate.
 
 - AGA (1992). "Compressibility Factors of Natural Gas and Other Related Hydrocarbon Gases." AGA Report No. 8, Transmission Measurement Committee Report.
 - ISO 12213-3:2006. "Natural gas - Calculation of compression factor - Part 3: Calculation using physical properties."
-- NeqSim master, `thermo/util/gerg/NeqSimAGA8Detail.java` and `thermo/util/gerg/DETAIL.java`, Apache-2.0, commit 588eeac33876026318887e4ef4a5697e0cfe9a80.
+- NeqSim master, `thermo/util/gerg/NeqSimAGA8Detail.java` and `thermo/util/gerg/DETAIL.java`, Apache-2.0, commit d9957c3fe5cad6a209326be03cb62c761425e4e7.
 - `validation/neqsim/captures/aga8_detail_probe.tsv` - six phase states and three fixed-density states, in SI.

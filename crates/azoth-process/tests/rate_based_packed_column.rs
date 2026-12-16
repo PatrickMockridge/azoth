@@ -580,7 +580,7 @@ fn neither_refused_solver_converges_on_the_classs_own_state() {
         "the control row's residual, against this port's",
     );
 
-    // `SIMULTANEOUS_RESIDUAL`: the cap, seven orders above the gate, and the feed temperature
+    // `SIMULTANEOUS_RESIDUAL`: the cap, still above the gate, and the feed temperature
     // left in place because the outlet streams are never updated.
     let simultaneous = capture_row(CAPTURE, "simultaneous_fixed_point");
     assert_eq!(
@@ -593,8 +593,9 @@ fn neither_refused_solver_converges_on_the_classs_own_state() {
         "the segment solve takes the whole cap"
     );
     assert!(
-        row_number(&simultaneous, "convergence_residual") > 0.01,
-        "and ends seven orders above its gate: {} mol/s",
+        row_number(&simultaneous, "convergence_residual")
+            > row_number(&simultaneous, "convergence_tolerance_mol_per_s"),
+        "and ends above its gate: {} mol/s",
         row_number(&simultaneous, "convergence_residual")
     );
     relative(

@@ -31,7 +31,7 @@ edition = "The whole stack as one procedure: the formula matrix, the `NR = 0` di
 [source.neqsim]
 class = "ReactiveMultiphaseTPflash"
 members = ["ReactiveMultiphaseTPflash"]
-commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
+commit = "d9957c3fe5cad6a209326be03cb62c761425e4e7"
 
 [algorithm]
 scheme = "phase_add_remove_loop"

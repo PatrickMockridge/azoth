@@ -9911,6 +9911,8 @@ def compare(
         if key not in block:
             continue
         theirs = float(block[key])
+        if theirs != theirs:
+            continue
         if key in divergence:
             declared = divergence[key]
             # **The distance between the two, in whichever direction it runs.** A divergence

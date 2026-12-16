@@ -87,6 +87,6 @@ declared checks *that call* could not evaluate.
 
 ## References
 
-- NeqSim master, `physicalproperties/interfaceproperties/surfacetension/LGTSurfaceTension.java`, Apache-2.0, commit 588eeac33876026318887e4ef4a5697e0cfe9a80.
+- NeqSim master, `physicalproperties/interfaceproperties/surfacetension/LGTSurfaceTension.java`, Apache-2.0, commit d9957c3fe5cad6a209326be03cb62c761425e4e7.
 - `validation/neqsim/captures/lgt_profile_probe.tsv` - the 200-step density path, its pressures (negative from step 53 to 198) and `z`; `lgt_local_probe.tsv` - the local system's chemical potentials where the pressure is negative.
 

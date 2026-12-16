@@ -18,7 +18,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'characterization.assay_mass_fractions': {
         "calc_id": 'characterization.assay_mass_fractions',
         "name": "An oil assay's declared fractions resolved to a mass basis",
-        "spec": {'path': 'specs/models/characterization/assay_mass_fractions.toml', 'sha256': 'cca3ad528bf22a9081424e5fa1f680d68579fef7fd9bdf7a08fb548d135e5f89'},
+        "spec": {'path': 'specs/models/characterization/assay_mass_fractions.toml', 'sha256': 'b8ff73705669bc39c078b148a3dd89eb1832d5c15055c883da5b556908737bdb'},
         "code": [{'path': 'python/src/azoth/characterization/reference/assay_mass_fractions.py', 'sha256': '1cc4adfe088f015ab929fbb424b776f0984ef8477891138196b996cd04a3c73d'}, {'path': 'crates/azoth-characterization/src/assay_mass_fractions.rs', 'sha256': '3a37bc5bd8e3bec819eb599768b00c4df71d068d902811c4d9e268aea3b677bc'}],
         "source": 'NeqSim master `OilAssayCharacterisation.resolveMassFractions`',
         "verification": 'partially_verified',
@@ -29,7 +29,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'characterization.characterise_plus_fraction': {
         "calc_id": 'characterization.characterise_plus_fraction',
         "name": 'A C7+ end characterised end to end: model, split and lumps',
-        "spec": {'path': 'specs/models/characterization/characterise_plus_fraction.toml', 'sha256': '615e43128f9c4431dd968935a5c0d84ea570d3a49cb623799869d90c225ed8f6'},
+        "spec": {'path': 'specs/models/characterization/characterise_plus_fraction.toml', 'sha256': '18da06d91a84697882e5cfaac144bd00d735212f494fcf2e5e8312a43d74e591'},
         "code": [{'path': 'python/src/azoth/characterization/reference/characterise_plus_fraction.py', 'sha256': 'f74e363488a47020af1f6dcdccc4848fccfbada8abcb980255860329110c7965'}, {'path': 'crates/azoth-characterization/src/characterise_plus_fraction.rs', 'sha256': '5b04801e3591b65152358989d86bd1fd6cd4604a68574a06bce8e27ce31b6624'}],
         "source": 'NeqSim master `Characterise.characterisePlusFraction`',
         "verification": 'partially_verified',
@@ -40,7 +40,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'characterization.characterize_to_common_slate': {
         "calc_id": 'characterization.characterize_to_common_slate',
         "name": 'Several fluids re-characterized onto one shared pseudo-component slate',
-        "spec": {'path': 'specs/models/characterization/characterize_to_common_slate.toml', 'sha256': '0e72dbfb956e488950f71b9065396b205ab9bf4e6ec11bede4103464553b0859'},
+        "spec": {'path': 'specs/models/characterization/characterize_to_common_slate.toml', 'sha256': 'a5e2c0c1b53aba908883d50412d36bdbc9818c19ca0daa08f1b55e34902b659f'},
         "code": [{'path': 'python/src/azoth/characterization/reference/characterize_to_common_slate.py', 'sha256': '445ee13c83ad04eaf84e0a48efc2c22d8ff87fdfc90b2d2fd5a5366531466750'}, {'path': 'crates/azoth-characterization/src/characterize_to_common_slate.rs', 'sha256': '7d817cea61910208ad7c95d458ee33cd635bfe9bb1ca25006560eeeabcc0f74a'}],
         "source": 'NeqSim master `PseudoComponentCombiner.characterizeToCommonSlate`',
         "verification": 'partially_verified',
@@ -51,7 +51,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'characterization.characterize_to_reference': {
         "calc_id": 'characterization.characterize_to_reference',
         "name": "A fluid's pseudo-components re-cut onto another fluid's slate",
-        "spec": {'path': 'specs/models/characterization/characterize_to_reference.toml', 'sha256': '5b10177428795d17d45f64abfb02ca9dbf5db8d1173e05c697f12007d5f6a0bc'},
+        "spec": {'path': 'specs/models/characterization/characterize_to_reference.toml', 'sha256': 'aba8684ada0333796e0ee8f172be63fc85bb5ac3e8a8ac63b35f8922d935c228'},
         "code": [{'path': 'python/src/azoth/characterization/reference/characterize_to_reference.py', 'sha256': 'ebf372b904bf4383d42a9a15dc281d877f000c56dc6c74f49622195255ea7461'}, {'path': 'crates/azoth-characterization/src/characterize_to_reference.rs', 'sha256': 'd61bdc7c2b36b88dc6e1fb1825e1aa8d315bf97539859c692721211904fe80b4'}],
         "source": 'NeqSim master `PseudoComponentCombiner.characterizeToReference`',
         "verification": 'partially_verified',
@@ -62,7 +62,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'characterization.combine_reservoir_fluids': {
         "calc_id": 'characterization.combine_reservoir_fluids',
         "name": 'Several reservoir fluids blended onto one pseudo-component slate',
-        "spec": {'path': 'specs/models/characterization/combine_reservoir_fluids.toml', 'sha256': '103dc46b0f591d2dd488e99cbcdeafc7cc42e24c9bcc0d8f5a6c1fa8b31187d7'},
+        "spec": {'path': 'specs/models/characterization/combine_reservoir_fluids.toml', 'sha256': 'ccdd0578b14c5753e4a9a16b0e6a9f926efe2b243fd8f4b5048196909614b44d'},
         "code": [{'path': 'python/src/azoth/characterization/reference/combine_reservoir_fluids.py', 'sha256': '62d0d5f6178b6104199ed1fdf0b238c870c0572c0983f22d289ee6b548525e79'}, {'path': 'crates/azoth-characterization/src/combine_reservoir_fluids.rs', 'sha256': '87f97f6522a3c17caaf4a8511558708b656b7b515eca51e9a0944647dbfba1be'}],
         "source": 'NeqSim master `PseudoComponentCombiner.combineReservoirFluids`',
         "verification": 'partially_verified',
@@ -73,7 +73,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'characterization.delumping': {
         "calc_id": 'characterization.delumping',
         "name": 'A lumped pseudo-component table split into a finer grid',
-        "spec": {'path': 'specs/models/characterization/delumping.toml', 'sha256': 'a8ffdd273bc79918cba27e581ada0b9e2a8bb16ffb97f8bd453d3e720fb00a8c'},
+        "spec": {'path': 'specs/models/characterization/delumping.toml', 'sha256': 'd7f44cb8d0025dca586c035949a7fdf871a5cf5e30c2abdfe02cbbcafdf6e0e5'},
         "code": [{'path': 'python/src/azoth/characterization/reference/delumping.py', 'sha256': '65b83ca88abff7adab9c3dfda1ff633b936c100eea0f6a89d246d72c1062b358'}, {'path': 'crates/azoth-characterization/src/delumping.rs', 'sha256': 'cf588c25cb0b0068a04c7dd925410fa4120d7df46b39db33dde4bcfa31ef7a5a'}],
         "source": 'NeqSim master `PseudoComponentCombiner.delumpContributions`',
         "verification": 'partially_verified',
@@ -84,7 +84,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'characterization.lumping': {
         "calc_id": 'characterization.lumping',
         "name": 'A cut table grouped into equal-mass lumps',
-        "spec": {'path': 'specs/models/characterization/lumping.toml', 'sha256': '42527455db9580549232cb6a7d24ad1c7f0ae6928a12603fabc5d9e76cecf0d0'},
+        "spec": {'path': 'specs/models/characterization/lumping.toml', 'sha256': 'dd34ec2f03049b2263b5012616ef6d86b1b37cbdef8cd9de801d83c192f2d927'},
         "code": [{'path': 'python/src/azoth/characterization/reference/lumping.py', 'sha256': 'e084892b74b913dcf0b9be7f2a1139441179f8a558cfe0a31b501efbb1dd44ac'}, {'path': 'crates/azoth-characterization/src/lumping.rs', 'sha256': 'e011a6469e912d51c5472437db26aacb22c1dbe9cf4d9f491a65256da519aa29'}],
         "source": 'NeqSim master `LumpingModel.StandardLumpingModel`',
         "verification": 'partially_verified',
@@ -95,7 +95,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'characterization.oil_assay_derivation': {
         "calc_id": 'characterization.oil_assay_derivation',
         "name": "An assay's cuts derived to molar masses and moles, one component each",
-        "spec": {'path': 'specs/models/characterization/oil_assay_derivation.toml', 'sha256': '5444702dd6178143be7751b3a4843210c96c7b33d61bfbf4caad133052c4cffd'},
+        "spec": {'path': 'specs/models/characterization/oil_assay_derivation.toml', 'sha256': '28cedd3875914d6ec9a9726c20215a1c9194d467dfb7409ba64da87ae6e874dd'},
         "code": [{'path': 'python/src/azoth/characterization/reference/oil_assay_derivation.py', 'sha256': 'b4533a6b5edde491b320e6ef9e089558d9bad035e3523c2c516e0f75b44e9e93'}, {'path': 'crates/azoth-characterization/src/oil_assay_derivation.rs', 'sha256': 'a0e6b1a093e93bca7aaf8fc0fc57805e63c41ac04a79585043bb8376bc2056e4'}],
         "source": 'NeqSim master `OilAssayCharacterisation.apply`',
         "verification": 'partially_verified',
@@ -106,7 +106,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'characterization.pedersen_plus_split': {
         "calc_id": 'characterization.pedersen_plus_split',
         "name": "A plus fraction split into carbon-number cuts, by Pedersen's two Newton solves",
-        "spec": {'path': 'specs/models/characterization/pedersen_plus_split.toml', 'sha256': '461b1122b3397f5f182078c3a949e082fc52dde6e6a745e4ce78b61cb8c7ae2b'},
+        "spec": {'path': 'specs/models/characterization/pedersen_plus_split.toml', 'sha256': '2a17ff8cad796fe7f303ccc813eab4dd69bd47eb95d2cc500c52f529c9611ba1'},
         "code": [{'path': 'python/src/azoth/characterization/reference/pedersen_plus_split.py', 'sha256': '23eda9729758766a11437daf70d7490b3bb83b00047bbcbf370cdf82d91afd66'}, {'path': 'crates/azoth-characterization/src/pedersen_plus_split.rs', 'sha256': '7d7ee26bfcc4e60e4b5b857b61bd22f3759f072161236e6b08c3408bf7ee6790'}],
         "source": 'NeqSim master `PlusFractionModel.PedersenPlusModel` with `PedersenPlusModelSolver`',
         "verification": 'partially_verified',
@@ -117,7 +117,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'characterization.refinery_assay_blend': {
         "calc_id": 'characterization.refinery_assay_blend',
         "name": "A refinery mass blend's ideal-volume gravity and linear qualities",
-        "spec": {'path': 'specs/models/characterization/refinery_assay_blend.toml', 'sha256': '435852f5936de4451302e4ee0e16acb9c89712bc8a4674bbc5ae34477a1f2618'},
+        "spec": {'path': 'specs/models/characterization/refinery_assay_blend.toml', 'sha256': '9b1af7f496b497041de84d331573f3c4b51260bb4deace8c14e4b83d62e8ef7c'},
         "code": [{'path': 'python/src/azoth/characterization/reference/refinery_assay_blend.py', 'sha256': '5bf6a9a2884d48f3c69d20dee98e5a76ef52801ad48e9c32be1f903ca0beeeaf'}, {'path': 'crates/azoth-characterization/src/refinery_assay_blend.rs', 'sha256': 'eb76f81c5ddda147b9778a511f0a4f4abf28b40e746a5b6cdd8f1660f242fa6e'}],
         "source": 'NeqSim master `RefineryAssayBlend`',
         "verification": 'partially_verified',
@@ -128,7 +128,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'characterization.refinery_binary_blend_envelope': {
         "calc_id": 'characterization.refinery_binary_blend_envelope',
         "name": 'The feasible mass-fraction interval of a quality-constrained binary blend',
-        "spec": {'path': 'specs/models/characterization/refinery_binary_blend_envelope.toml', 'sha256': '815f83459e17705466bd660216065f649ba0788b0044f6b9b42a12643aa365f7'},
+        "spec": {'path': 'specs/models/characterization/refinery_binary_blend_envelope.toml', 'sha256': '4b4869f71df8c3e38208a71b7f643ba34f3a1a3f60c64f188b38b091ea3b1e60'},
         "code": [{'path': 'python/src/azoth/characterization/reference/refinery_binary_blend_envelope.py', 'sha256': 'a044b01c630d8840e87e0195b89f7579d70e80f35c44f1872d02b54697f3e4ce'}, {'path': 'crates/azoth-characterization/src/refinery_binary_blend_envelope.rs', 'sha256': 'c968f97d05c78100f568ec88e1852fdfa89e4f72c38f0c22f1df3ee1ee542b9f'}],
         "source": 'NeqSim master `RefineryBinaryBlendEnvelope`',
         "verification": 'partially_verified',
@@ -139,7 +139,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'characterization.refinery_binary_blend_plan': {
         "calc_id": 'characterization.refinery_binary_blend_plan',
         "name": 'A point or a minimum-cost endpoint of a binary blend envelope',
-        "spec": {'path': 'specs/models/characterization/refinery_binary_blend_plan.toml', 'sha256': '6b16110d43c0b9e8b791b7750d6c514c2fdb25c85831885f8c82f620a6996cbb'},
+        "spec": {'path': 'specs/models/characterization/refinery_binary_blend_plan.toml', 'sha256': '05eb5edb04e3db9f7b1858321b897a5c5699bb28bb27d7216a0a44abe85075db'},
         "code": [{'path': 'python/src/azoth/characterization/reference/refinery_binary_blend_plan.py', 'sha256': 'e2a14355314048907b813c35bc0012f03d8ca63b675efeae8794aefb734657ef'}, {'path': 'crates/azoth-characterization/src/refinery_binary_blend_plan.rs', 'sha256': '17c27fcc3679a07fb61374b34b2e7b3a6d40d825eccd1e1579d2cd3312cdfda7'}],
         "source": 'NeqSim master `RefineryBinaryBlendEnvelope.Plan`',
         "verification": 'partially_verified',
@@ -150,7 +150,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'characterization.refinery_blend_batch': {
         "calc_id": 'characterization.refinery_blend_batch',
         "name": 'A normalized refinery recipe scaled to a batch receipt',
-        "spec": {'path': 'specs/models/characterization/refinery_blend_batch.toml', 'sha256': '3d87dd7a64f799b5d2ac03394b60127f26d1ed2893a1b3cae3e3df0ee150bb22'},
+        "spec": {'path': 'specs/models/characterization/refinery_blend_batch.toml', 'sha256': 'ae98f179d907fb60adcb0ba91f466f580cc7e57c9626fcc21e5e36ccbe1a72d2'},
         "code": [{'path': 'python/src/azoth/characterization/reference/refinery_blend_batch.py', 'sha256': '79f9d8a2d42b9540990a783161473cc5ba87d595c36f7751b6e4ad584be84d96'}, {'path': 'crates/azoth-characterization/src/refinery_blend_batch.rs', 'sha256': '265186eb675f40201789ab8c66d6d4f5142e3a5d848b6f499b70d6dd328a4e45'}],
         "source": 'NeqSim master `RefineryBlendBatch`',
         "verification": 'partially_verified',
@@ -161,7 +161,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'characterization.refinery_blend_source_ledger': {
         "calc_id": 'characterization.refinery_blend_source_ledger',
         "name": "A batch's source receipts under caller labels",
-        "spec": {'path': 'specs/models/characterization/refinery_blend_source_ledger.toml', 'sha256': '858d3a4f3edab98e6b9681774163e058d9bcfc41aa0c89e2acf09f0b241caa65'},
+        "spec": {'path': 'specs/models/characterization/refinery_blend_source_ledger.toml', 'sha256': '599b4911c375503a714a6951abd1e04934c13cfbe4f6f2346f9d4f2fb6fa61ad'},
         "code": [{'path': 'python/src/azoth/characterization/reference/refinery_blend_source_ledger.py', 'sha256': '64508c47bc8058bd39066ac0737aa42644e14f5c195ff06c903ef9e533d93d5e'}, {'path': 'crates/azoth-characterization/src/refinery_blend_source_ledger.rs', 'sha256': 'b154d214524e38e4bdd8efe87bf63b96d3d509173a5e98fa7b3c6a26b55e4f4e'}],
         "source": 'NeqSim master `RefineryBlendSourceLedger`',
         "verification": 'partially_verified',
@@ -172,7 +172,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'characterization.refinery_linear_blend_optimizer': {
         "calc_id": 'characterization.refinery_linear_blend_optimizer',
         "name": 'The minimum-cost refinery blend under quality constraints',
-        "spec": {'path': 'specs/models/characterization/refinery_linear_blend_optimizer.toml', 'sha256': '599b26b6942b324fce7cbbb1c3aede7830ff6ab459a7ac8ed0bf7be833880045'},
+        "spec": {'path': 'specs/models/characterization/refinery_linear_blend_optimizer.toml', 'sha256': '2f5b89521e0da474f2280eab3852db9c4103659d2752f1d3179fa2abf76bd496'},
         "code": [{'path': 'python/src/azoth/characterization/reference/refinery_linear_blend_optimizer.py', 'sha256': '4388da13996382b0d2bf215bd6bcdda858e52c6d27f62c6e390d02567f72dad8'}, {'path': 'crates/azoth-characterization/src/refinery_linear_blend_optimizer.rs', 'sha256': 'b489de099038c2f97746b4420177ed1652bf969db7db41fac93b881477258269'}],
         "source": 'NeqSim master `RefineryLinearBlendOptimizer.optimizeMinimumCost`',
         "verification": 'partially_verified',
@@ -183,7 +183,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'characterization.refinery_viscosity_binary_target': {
         "calc_id": 'characterization.refinery_viscosity_binary_target',
         "name": 'The unique binary mass blend that reaches a target viscosity',
-        "spec": {'path': 'specs/models/characterization/refinery_viscosity_binary_target.toml', 'sha256': 'eacda4e64ec9e76f4384f21d079535037643155e333ae7010b03dfe13c016ebc'},
+        "spec": {'path': 'specs/models/characterization/refinery_viscosity_binary_target.toml', 'sha256': '598bf8488de246995108d4cb2d5a918e8cf6e31be828d90db779fe8f1e5b3183'},
         "code": [{'path': 'python/src/azoth/characterization/reference/refinery_viscosity_binary_target.py', 'sha256': '0b7ae0380b6b7df0ce048f8f91ad8d5b5ec5616b02ff7ca571d8c3c1cc21aa75'}, {'path': 'crates/azoth-characterization/src/refinery_viscosity_binary_target.rs', 'sha256': '6d61a6c558f7771f86a58707dea9422c60ff0c1e649c44a60425b8e2ec99ab03'}],
         "source": 'NeqSim master `RefineryViscosityBlend.fromBinaryTargetKinematicViscosity`',
         "verification": 'partially_verified',
@@ -194,7 +194,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'characterization.refinery_viscosity_blend': {
         "calc_id": 'characterization.refinery_viscosity_blend',
         "name": "A refinery mass blend's Refutas kinematic viscosity",
-        "spec": {'path': 'specs/models/characterization/refinery_viscosity_blend.toml', 'sha256': 'dba0f3ff8319f43c5d4d7ce422fd7ca8f46d349d4c8e441a99962511deba8a1c'},
+        "spec": {'path': 'specs/models/characterization/refinery_viscosity_blend.toml', 'sha256': '4f7c5ca5bdd4b811b046d6d561bac100b7a57e211a881a4dad242fffa8f4fd1f'},
         "code": [{'path': 'python/src/azoth/characterization/reference/refinery_viscosity_blend.py', 'sha256': 'ee5e81f60dd728ff30f5e1fab965df3630d6c7b103baa12b05f7e675be7a0428'}, {'path': 'crates/azoth-characterization/src/refinery_viscosity_blend.rs', 'sha256': 'fc451901657354b4c54a72cc23ad16e040a02ca7fac2742fe18e4519d1ac1443'}],
         "source": 'NeqSim master `RefineryViscosityBlend`',
         "verification": 'partially_verified',
@@ -205,7 +205,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'characterization.set_heavy_tbp_to_plus': {
         "calc_id": 'characterization.set_heavy_tbp_to_plus',
         "name": "The TBP row a fluid's plus end begins at, chosen by the carbon number in its name",
-        "spec": {'path': 'specs/models/characterization/set_heavy_tbp_to_plus.toml', 'sha256': 'b057e88a1b7399e33805f53c58c409d7c96962a2fec93a533cfc804b21fe1059'},
+        "spec": {'path': 'specs/models/characterization/set_heavy_tbp_to_plus.toml', 'sha256': 'bf6e01a777ff2dd54b657953eaac51324f970d8266041f1652ac73c52eff8694'},
         "code": [{'path': 'python/src/azoth/characterization/reference/set_heavy_tbp_to_plus.py', 'sha256': 'e42383ab012ae8ad63c0e3939e5153aaab3a9495f88c1bd037637fc28ec5eb7f'}, {'path': 'crates/azoth-characterization/src/set_heavy_tbp_to_plus.rs', 'sha256': 'e5c57a03bd05ba5173716dac4e9a345f9a82600c3d21b4e259f76f2d64ff7b2b'}],
         "source": 'NeqSim master `PlusCharacterize.setHeavyTBPtoPlus`',
         "verification": 'partially_verified',
@@ -216,7 +216,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'characterization.tbp_closure': {
         "calc_id": 'characterization.tbp_closure',
         "name": 'TBP cut molar mass from its normal boiling point and specific gravity',
-        "spec": {'path': 'specs/models/characterization/tbp_closure.toml', 'sha256': '233e6465725cac125d817fd5305dfad4e70fabebeb4c9c1c3f9e3848d9c0530a'},
+        "spec": {'path': 'specs/models/characterization/tbp_closure.toml', 'sha256': 'bdc65a36df6f1439ba24ec13aed231c180cbdc929eaf5bca3f776289c0c05dd5'},
         "code": [{'path': 'python/src/azoth/characterization/reference/tbp_closure.py', 'sha256': '9facd8065aac9ba07d88a6e8fa29de7b7ff54f5d00c14d22010cd2874e3b37b4'}, {'path': 'crates/azoth-characterization/src/tbp_closure.rs', 'sha256': '767cc5aa8fc0a34df8af7c4ea8e97319f3dc7bfc0671e232615b9db67e3b8dae'}],
         "source": 'NeqSim master `TbpClosure`',
         "verification": 'partially_verified',
@@ -227,7 +227,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'characterization.tbp_cut_boundaries': {
         "calc_id": 'characterization.tbp_cut_boundaries',
         "name": 'A cumulative TBP curve cut into an assay, one row per interval',
-        "spec": {'path': 'specs/models/characterization/tbp_cut_boundaries.toml', 'sha256': '5d7314f113b25228f70d0c7ee351525fc786f7e87619505e9bc532b28c8e9d1b'},
+        "spec": {'path': 'specs/models/characterization/tbp_cut_boundaries.toml', 'sha256': 'd9f10061b7431477d910605ff93647dc801d777a6b7dc682e1a909ad1ae4d1c5'},
         "code": [{'path': 'python/src/azoth/characterization/reference/tbp_cut_boundaries.py', 'sha256': 'cc9b4d0e5757bf3d5bcb21f685669513f4410462fd44bb42d04cb2338f8acd55'}, {'path': 'crates/azoth-characterization/src/tbp_cut_boundaries.rs', 'sha256': 'e9fbbbbf641a4c64ee241c06a820badcb76c8a655fe66eb0c1d28805c874d5e9'}],
         "source": 'NeqSim master `OilAssayCharacterisation.addTBPCutBoundariesKelvin`',
         "verification": 'partially_verified',
@@ -238,7 +238,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'characterization.tbp_cut_properties': {
         "calc_id": 'characterization.tbp_cut_properties',
         "name": "TBP cut properties by any of NeqSim's ten models",
-        "spec": {'path': 'specs/calcs/characterization/tbp_cut_properties.toml', 'sha256': 'dc90ab5c80f296c04f0d6a99dd38bff81848e53c7d5e475f570361af2de955ab'},
+        "spec": {'path': 'specs/calcs/characterization/tbp_cut_properties.toml', 'sha256': '6bd6d29b0fc5fd6affd36608ae0fa4f4e98b03e754afd8927789cf9af62f2bc7'},
         "code": [{'path': 'python/src/azoth/characterization/reference/tbp_cut_properties.py', 'sha256': '4e7c1d07b54ae71126ad0fe3e9fedbe2a67966c963cb4b4c950c5a14fd9f1a71'}, {'path': 'crates/azoth-characterization/src/tbp_cut_properties.rs', 'sha256': '219c4fbc978c617bed91ffccf9e9d238c47b9ec9e6423406f2dd7d6de505686c'}],
         "source": 'NeqSim master `TBPfractionModel`, all ten models',
         "verification": 'partially_verified',
@@ -249,7 +249,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'characterization.tbp_density': {
         "calc_id": 'characterization.tbp_density',
         "name": 'TBP cut specific gravity from its boiling point and molar mass',
-        "spec": {'path': 'specs/models/characterization/tbp_density.toml', 'sha256': '4077a04049bcbf800da32d4a6a0192958cdd23128bf30c50af0b6904f1ff4174'},
+        "spec": {'path': 'specs/models/characterization/tbp_density.toml', 'sha256': '902f722db9ccb9d4be9bd1ee56882c23fa801d2f77f5ca968718c1528e37fe74'},
         "code": [{'path': 'python/src/azoth/characterization/reference/tbp_density.py', 'sha256': 'a90c5b8675efec6d8975f142ba8a589be9e33c2f287a85b4dcd67cc219023d3b'}, {'path': 'crates/azoth-characterization/src/tbp_density.rs', 'sha256': 'eccc0027cc97b01bd30f8c8cd33ecafe34190a8df06cd0b05d2c1e60917ebb9a'}],
         "source": 'NeqSim master `TbpClosure.RIAZI_DAUBERT_1980.calcDensity`',
         "verification": 'partially_verified',
@@ -260,7 +260,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'characterization.tbp_fraction_component': {
         "calc_id": 'characterization.tbp_fraction_component',
         "name": 'The component card NeqSim builds from a TBP cut',
-        "spec": {'path': 'specs/models/characterization/tbp_fraction_component.toml', 'sha256': '7ef23a8a3d2363698539ef149967545a9a1bc9b0db7aa817523b38fa04de36de'},
+        "spec": {'path': 'specs/models/characterization/tbp_fraction_component.toml', 'sha256': '42ed798944ff3c62b10a40e1f5a787120f89d3644ca6d8b3a9d6c74c74ad44c2'},
         "code": [{'path': 'python/src/azoth/characterization/reference/tbp_fraction_component.py', 'sha256': 'fb5e1b884514dd5d153838b0d52b5cb750911beb50fbbdf59a5ef99bf4b23521'}, {'path': 'crates/azoth-characterization/src/tbp_fraction_component.rs', 'sha256': 'f9e1d711978095131f721904c86327ebc744c706779384e697459ef18bde18f8'}],
         "source": 'NeqSim master `SystemThermo.addTBPfraction`',
         "verification": 'partially_verified',
@@ -271,7 +271,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'characterization.tbp_grouping': {
         "calc_id": 'characterization.tbp_grouping',
         "name": "A fluid's components grouped into boiling-point bins",
-        "spec": {'path': 'specs/models/characterization/tbp_grouping.toml', 'sha256': '89059e453f1085e94ae315a8bca958f2cccb395035e3cd2ed7d8d990156e37a1'},
+        "spec": {'path': 'specs/models/characterization/tbp_grouping.toml', 'sha256': '1ae8179f0cbc31f09bb43b61b4f41678ff7b61ec9937b3f72c188fd68f17111e'},
         "code": [{'path': 'python/src/azoth/characterization/reference/tbp_grouping.py', 'sha256': '02405bcc55ae1ace208f93efc09242062f907ec9a2309482730052173b876f69'}, {'path': 'crates/azoth-characterization/src/tbp_grouping.rs', 'sha256': '7be5d16f18f7bc87652fb1dc24ba9ceed3c4e65fbf1d2068569cd04a9d0b23bc'}],
         "source": 'NeqSim master `Phase.groupTBPfractions`',
         "verification": 'partially_verified',
@@ -282,7 +282,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'characterization.transfer_binary_interaction_parameters': {
         "calc_id": 'characterization.transfer_binary_interaction_parameters',
         "name": "A fluid's interaction table written onto another fluid's slate",
-        "spec": {'path': 'specs/models/characterization/transfer_binary_interaction_parameters.toml', 'sha256': 'c4f875bd43bbc5bb649493e0eb562e38d211a691042e85b7d321b0d71b3ba57d'},
+        "spec": {'path': 'specs/models/characterization/transfer_binary_interaction_parameters.toml', 'sha256': '8cec2ea0dc5093a76cb11f51ced721fe8ee42cef1999a83f9099b157202b027d'},
         "code": [{'path': 'python/src/azoth/characterization/reference/transfer_binary_interaction_parameters.py', 'sha256': '034a51eeefbb44f3d1e258a13c02ca2b0a364766f2ba6a90eb71e4c37998de2d'}, {'path': 'crates/azoth-characterization/src/transfer_binary_interaction_parameters.rs', 'sha256': '7e0390643f35dc93f68ef1f7167a663c7504d2621e6c6c22d3af4b696120fba7'}],
         "source": 'NeqSim master `PseudoComponentCombiner.transferBinaryInteractionParameters`',
         "verification": 'partially_verified',
@@ -293,7 +293,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'characterization.wax_characterise': {
         "calc_id": 'characterization.wax_characterise',
         "name": 'The wax-forming split of the TBP and plus fractions',
-        "spec": {'path': 'specs/models/characterization/wax_characterise.toml', 'sha256': '7eeb841d0915070d4a10d05e35c81f5afb2fdd05f620413cfdf1df4603cdaea9'},
+        "spec": {'path': 'specs/models/characterization/wax_characterise.toml', 'sha256': '0f6dc5b15f5417ae4b03e53c1494cd9cc404dd0807ac95875625db595f1faa60'},
         "code": [{'path': 'python/src/azoth/characterization/reference/wax_characterise.py', 'sha256': '85ce243dd8a429e41e6fba38053a9a7d3b0f7974b0fc2684dfa3ce6de4acac72'}, {'path': 'crates/azoth-characterization/src/wax_characterise.rs', 'sha256': 'fcd1dc697d7754cba053d5d1adeb1ba16cafb26caf875e7a72dc9b2222342b5e'}],
         "source": 'NeqSim master `WaxCharacterise.PedersenWaxModel.addTBPWax`',
         "verification": 'partially_verified',
@@ -304,7 +304,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'characterization.whitson_gamma_split': {
         "calc_id": 'characterization.whitson_gamma_split',
         "name": "A plus fraction split into carbon-number cuts by Whitson's three-parameter gamma",
-        "spec": {'path': 'specs/models/characterization/whitson_gamma_split.toml', 'sha256': '3a618ea5a7684d6bf95281952e91a7f22e4235967e8d8cb4d6acff7855f14e62'},
+        "spec": {'path': 'specs/models/characterization/whitson_gamma_split.toml', 'sha256': '371987618b604d6bccf8d123eb372d3ef9bc75dfe989d89a521dd2d6a87c0754'},
         "code": [{'path': 'python/src/azoth/characterization/reference/whitson_gamma_split.py', 'sha256': 'ef9697bcb7c56ab930ed4e9b8a6c80a77eea22b707e51290f68eb3d56e90831d'}, {'path': 'crates/azoth-characterization/src/whitson_gamma_split.rs', 'sha256': '9b6e25e510389ba1f02b3dd1a71c2d8ea8d3525de23a76e0dc5f290c9b1544d5'}],
         "source": 'NeqSim master `PlusFractionModel.WhitsonGammaModel`',
         "verification": 'partially_verified',
@@ -315,7 +315,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.acid_solubility_in_co2_ppm': {
         "calc_id": 'eos.acid_solubility_in_co2_ppm',
         "name": 'Acid solubility in a CO2 carrier',
-        "spec": {'path': 'specs/models/eos/acid_solubility_in_co2_ppm.toml', 'sha256': 'a7d9c85e050b3c61c69d2e7fbeb8fbc1735c6e1cf9fdc2cc24f9902c8a2ba733'},
+        "spec": {'path': 'specs/models/eos/acid_solubility_in_co2_ppm.toml', 'sha256': '8e5b895773cc5123f015461fa0883f518e730f26476b67f73f0a5d59f05de1e3'},
         "code": [{'path': 'python/src/azoth/eos/reference/acid_solubility_in_co2_ppm.py', 'sha256': '8afb088e2b64ed52715377b291bf18dffe2b8b9bcb2da4b5052da7c004cee319'}, {'path': 'crates/azoth-eos/src/acid_solubility_in_co2_ppm.rs', 'sha256': '605446829d33a8c85451c5a4ff4035c1e8fe4c5d40bd6b7de30e3b3520c93a8f'}],
         "source": 'NeqSim master `SystemVanLaarActivitySRK.acidSolubilityInCarbonDioxidePpm`',
         "verification": 'partially_verified',
@@ -326,7 +326,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.add_ion_to_scale_saturation': {
         "calc_id": 'eos.add_ion_to_scale_saturation',
         "name": 'Ion dosing to scale saturation',
-        "spec": {'path': 'specs/models/eos/add_ion_to_scale_saturation.toml', 'sha256': 'fa2904e7d06c06b1de087c36e024cf3a96149f225c36fec088c4edcdb6a626c2'},
+        "spec": {'path': 'specs/models/eos/add_ion_to_scale_saturation.toml', 'sha256': '59ca214a2c236f85235ce2866503af985dcb0cfc89623367ea9c93273f1cf0fb'},
         "code": [{'path': 'python/src/azoth/eos/reference/add_ion_to_scale_saturation.py', 'sha256': 'bc51e3fdad4dce227bb16da22024cf63370364493b54028f1410580800c49a69'}, {'path': 'crates/azoth-eos/src/add_ion_to_scale_saturation.rs', 'sha256': 'd662d8bba5a88f71c4cc977ddd3944efc97cfe23375bb2ca12a2319c4454e1c8'}],
         "source": 'NeqSim master `AddIonToScaleSaturation` over the COMPSALT correlations',
         "verification": 'partially_verified',
@@ -337,7 +337,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.aga8_detail_phase': {
         "calc_id": 'eos.aga8_detail_phase',
         "name": 'AGA8-DETAIL phase state',
-        "spec": {'path': 'specs/models/eos/aga8_detail_phase.toml', 'sha256': '3a9906342343cee02c33c5e3f7143c4071daa2dcb512805f941293ab4930083e'},
+        "spec": {'path': 'specs/models/eos/aga8_detail_phase.toml', 'sha256': '076678b6dc48017719a86ee631921ebf652de57cf9b54816e20690c4de55f448'},
         "code": [{'path': 'python/src/azoth/eos/reference/aga8_detail_phase.py', 'sha256': '9fb9ff4da858572517df130a5a4e340e6e79acc57cd02954874cc1659ed67130'}, {'path': 'crates/azoth-eos/src/aga8_detail_phase.rs', 'sha256': '7b72fc70506cdd8aea64697c5fe68b4d9f094f5ea695fc5d3dbdc4499ee90c49'}],
         "source": 'AGA Report No. 8 (1992)',
         "verification": 'verified',
@@ -348,7 +348,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.amine_alkaline_reserve': {
         "calc_id": 'eos.amine_alkaline_reserve',
         "name": 'Alkaline reserve of an amine-buffered aqueous fluid',
-        "spec": {'path': 'specs/models/eos/amine_alkaline_reserve.toml', 'sha256': '3b456d620de613f07f45aaf67f32fc10ba30078f42ff0d765a86b5d17bb4ade7'},
+        "spec": {'path': 'specs/models/eos/amine_alkaline_reserve.toml', 'sha256': 'a4dae80eb902b9858261394d49a82256a4ffb14284f6389a4312cf46930dd083'},
         "code": [{'path': 'python/src/azoth/eos/reference/amine_alkaline_reserve.py', 'sha256': '4e145e523ee209fd0b6df568a50c644839f90f8ee13d124db06521d107658d83'}, {'path': 'crates/azoth-eos/src/amine_alkaline_reserve.rs', 'sha256': 'dcea6dc332e44aab8d9ea328f81f2bf4a53c4a86ba3647abd6fe699cd5a06088'}],
         "source": 'NeqSim master `AmineBufferedPH`',
         "verification": 'partially_verified',
@@ -359,7 +359,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.amine_buffered_ph': {
         "calc_id": 'eos.amine_buffered_ph',
         "name": 'Buffered pH of an amine solution at operating temperature',
-        "spec": {'path': 'specs/models/eos/amine_buffered_ph.toml', 'sha256': '3be74c44ba3c760f9f03f1f0044e3ff8f6715906e9f2d6d8d2e942ee6c2de2d4'},
+        "spec": {'path': 'specs/models/eos/amine_buffered_ph.toml', 'sha256': '973638d8b9afb1b749acfedba822f8a559b41a5b1f8acef223c6a06db379dc66'},
         "code": [{'path': 'python/src/azoth/eos/reference/amine_buffered_ph.py', 'sha256': '206a913818fea127a31d317a666b46726ebc8ebf6808ebc3ad8e88f732a28f85'}, {'path': 'crates/azoth-eos/src/amine_buffered_ph.rs', 'sha256': '203da88c5655407ea72f9fa3ac87d36663908eefb07615437681b9150a54a573'}],
         "source": 'NeqSim master `AmineBufferedPH`',
         "verification": 'partially_verified',
@@ -370,7 +370,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.amine_co2_heat_of_absorption': {
         "calc_id": 'eos.amine_co2_heat_of_absorption',
         "name": 'Differential CO2 heat of absorption in an aqueous amine solution',
-        "spec": {'path': 'specs/calcs/eos/amine_co2_heat_of_absorption.toml', 'sha256': '318170acabd78b95120e56de5723dcd59a34450aacc4e8b517962f4a259ec79e'},
+        "spec": {'path': 'specs/calcs/eos/amine_co2_heat_of_absorption.toml', 'sha256': 'f555f7b2b36e97ba43ae330b93704decdf9887ec5389a52689f44637327a87da'},
         "code": [{'path': 'python/src/azoth/eos/reference/amine_co2_heat_of_absorption.py', 'sha256': 'a005191ee10e0af63db503d59b6aa5331777f2aa8d876f4a8c9a299710082623'}, {'path': 'crates/azoth-eos/src/amine_co2_heat_of_absorption.rs', 'sha256': '7ed2895845f36ec29af0fba59391261ec28f41ad1eefc746a392644bbc1626ca'}],
         "source": "`AmineHeatOfAbsorption.calcHeatOfAbsorptionCO2`: the class's piecewise Kim-Svendsen, Carson and Arcis screening correlations",
         "verification": 'partially_verified',
@@ -381,7 +381,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.amine_co2_partial_pressure': {
         "calc_id": 'eos.amine_co2_partial_pressure',
         "name": 'Kent-Eisenberg CO2 partial pressure over a loaded amine solution',
-        "spec": {'path': 'specs/calcs/eos/amine_co2_partial_pressure.toml', 'sha256': 'e081d4fa7de0d1ee8b99093d6409872e51a7119735d5c9c9031a470f90c24a01'},
+        "spec": {'path': 'specs/calcs/eos/amine_co2_partial_pressure.toml', 'sha256': '69410700259c796f23c960acfc15454e780bfbe864fd49633736f164a49d9ec2'},
         "code": [{'path': 'python/src/azoth/eos/reference/amine_co2_partial_pressure.py', 'sha256': '287b5d87b7a0f2399508adf340e0a570b58dd2cbed6ad8cda2f07eae89683676'}, {'path': 'crates/azoth-eos/src/amine_co2_partial_pressure.rs', 'sha256': '1488be2f23ad2ac491c5dc7950c1982cca96716303829da984d73bee501dcd93'}],
         "source": "`AmineKentEisenberg.partialPressureCO2Bara`: the Kent-Eisenberg (1976) apparent-equilibrium speciation with Edwards et al. (1978) constants and Versteeg-van Swaaij (1988) Henry's law",
         "verification": 'partially_verified',
@@ -392,7 +392,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.amine_diffusivity': {
         "calc_id": 'eos.amine_diffusivity',
         "name": 'Aqueous amine effective diffusivities',
-        "spec": {'path': 'specs/models/eos/amine_diffusivity.toml', 'sha256': '8636b92a72f473b7ec21243e40deb2bcbbae64b79ce5d9023bb5ca94f6527bed'},
+        "spec": {'path': 'specs/models/eos/amine_diffusivity.toml', 'sha256': '47cfe3bb8404ec265eb63f695230cecddf66b42eca609f76a38dd723346a885f'},
         "code": [{'path': 'python/src/azoth/eos/reference/amine_diffusivity.py', 'sha256': '5c35240995e98dee17479cb3893b2a96daac5e8d53369d51ae2375e699302fe7'}, {'path': 'crates/azoth-eos/src/amine_diffusivity.rs', 'sha256': 'c779b5ca8b26507f32742bad6a5fadcd5360c121b1b97de15a087e00d3961059'}],
         "source": 'NeqSim master `AmineDiffusivity`',
         "verification": 'partially_verified',
@@ -403,7 +403,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.amine_h2s_heat_of_absorption': {
         "calc_id": 'eos.amine_h2s_heat_of_absorption',
         "name": 'Heat of H2S absorption in an aqueous amine solution',
-        "spec": {'path': 'specs/calcs/eos/amine_h2s_heat_of_absorption.toml', 'sha256': 'a253623cbf57f132d68312311c756b3ae0d30743cfc7e8403d8ff384810f53cd'},
+        "spec": {'path': 'specs/calcs/eos/amine_h2s_heat_of_absorption.toml', 'sha256': '6224437f26dcc7934eabbfcd7a798c1ede55295795cff8f3b470056fdf73c512'},
         "code": [{'path': 'python/src/azoth/eos/reference/amine_h2s_heat_of_absorption.py', 'sha256': 'f7118ec80995f0c3b8f251bc75fd144787d0f54838cb8ce113e5a4ac98e04dd6'}, {'path': 'crates/azoth-eos/src/amine_h2s_heat_of_absorption.rs', 'sha256': 'a404bd401404d9567c68d1aa0eb362e22c0d59954ea7f05d3e68cca86f31600b'}],
         "source": '`AmineHeatOfAbsorption.calcHeatOfAbsorptionH2S`: the Kohl-Nielsen base heat with a Kirchhoff temperature correction',
         "verification": 'partially_verified',
@@ -414,7 +414,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.amine_molarity': {
         "calc_id": 'eos.amine_molarity',
         "name": 'Amine solution molarity',
-        "spec": {'path': 'specs/calcs/eos/amine_molarity.toml', 'sha256': 'cc23f70ac4cf940d7ae71e573ed69aeb84fc936195bbddce1a72c322de46f7f1'},
+        "spec": {'path': 'specs/calcs/eos/amine_molarity.toml', 'sha256': 'c6c984febe2e6d28434087710d4f9e14e20b15fcdc48429ba9e5ecc6b40bffd6'},
         "code": [{'path': 'python/src/azoth/eos/reference/amine_molarity.py', 'sha256': '68c337c9b9228a03e9b94b4fbf99e634ddaa4931287b3af7258df569eed57492'}, {'path': 'crates/azoth-eos/src/amine_molarity.rs', 'sha256': '5431a0416dbb6f84c9d5a968cbc1e7e45b2907ff7f5b84fa6c781d7db89a1c8b'}],
         "source": "`AmineKentEisenberg.amineMolarity`: the class's linear aqueous-solution density estimate",
         "verification": 'partially_verified',
@@ -425,8 +425,8 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.amine_physical_properties': {
         "calc_id": 'eos.amine_physical_properties',
         "name": "An amine phase's physical properties by NeqSim's AMINE model",
-        "spec": {'path': 'specs/models/eos/amine_physical_properties.toml', 'sha256': '93d2b0ee4edbab1bdbec32bf284ef399e15ed59f756ce467916b979f9717c44f'},
-        "code": [{'path': 'python/src/azoth/eos/reference/amine_physical_properties.py', 'sha256': 'ad9dfcdb23cf92f040946b3fe8fcb2c6524b57fd379a3de95524ec628891605f'}, {'path': 'crates/azoth-eos/src/amine_physical_properties.rs', 'sha256': '729278351b33a09508841d76711ad2e5c331ca070f1c1c139e9dd23d10e2762f'}],
+        "spec": {'path': 'specs/models/eos/amine_physical_properties.toml', 'sha256': '48904b8b6f5aaa6f78a3cdef3f304dced6c98baf353299de8e540ca0ed8ff7d1'},
+        "code": [{'path': 'python/src/azoth/eos/reference/amine_physical_properties.py', 'sha256': '0b8d8efdabfd3581655b9ec5b594ca5dda427ea93909cb320cee075bc77cb867'}, {'path': 'crates/azoth-eos/src/amine_physical_properties.rs', 'sha256': '63a7e8d79a033ae2690eafd3c848ce6216246be555e8ff1de96eb67852f28d6a'}],
         "source": 'NeqSim master `AminePhysicalProperties`',
         "verification": 'partially_verified',
         "validation_cases": 0,
@@ -436,7 +436,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.amine_system': {
         "calc_id": 'eos.amine_system',
         "name": "An amine solvent's system slate and screening accessors",
-        "spec": {'path': 'specs/models/eos/amine_system.toml', 'sha256': 'c96780c93ddc050a3798d805f4433038e9d06913bacaf44fb3eefd5d1040f33f'},
+        "spec": {'path': 'specs/models/eos/amine_system.toml', 'sha256': '58826cc301ad319e93c18dbb5c425607f2768d1fb682b46948da648524de22b2'},
         "code": [{'path': 'python/src/azoth/eos/reference/amine_system.py', 'sha256': '2c1db366be189c6d6f64d80c11a9f2bfa6fd2cae258eb5faf19697577474ad7b'}, {'path': 'crates/azoth-eos/src/amine_system.rs', 'sha256': '8719281dd993d801f245ba77cd6b5076f6c1c997e047134eaa9a75709c1b99ab'}],
         "source": 'NeqSim master `AmineSystem`',
         "verification": 'partially_verified',
@@ -447,7 +447,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.amine_total_heat_released': {
         "calc_id": 'eos.amine_total_heat_released',
         "name": 'Total CO2 heat released in an aqueous amine solution',
-        "spec": {'path': 'specs/calcs/eos/amine_total_heat_released.toml', 'sha256': 'e38fcc4db2eb84f99392cb24f985eb6a2d0e54c8170677f3c56368d7dfc274b4'},
+        "spec": {'path': 'specs/calcs/eos/amine_total_heat_released.toml', 'sha256': '31c8909cb6849278ae2a55411809217afec76611f29799da256ec55bfab81afc'},
         "code": [{'path': 'python/src/azoth/eos/reference/amine_total_heat_released.py', 'sha256': '931452fdd5aa62f4cfeea63d30618222b0378aef3fdb400151f722c0420917d1'}, {'path': 'crates/azoth-eos/src/amine_total_heat_released.rs', 'sha256': 'ed79bbe8b74aaf9a92e42f75aa702a0baf350d66e7ed3d4dd86e183814b92159'}],
         "source": "`AmineHeatOfAbsorption.calcTotalHeatReleased`: a 50-step midpoint integral of the class's differential CO2 heat",
         "verification": 'partially_verified',
@@ -458,7 +458,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.amine_viscosity': {
         "calc_id": 'eos.amine_viscosity',
         "name": 'Aqueous amine viscosity from the Weiland and Teng correlations',
-        "spec": {'path': 'specs/models/eos/amine_viscosity.toml', 'sha256': 'bb9e7b34234a31e6de345097d292b27cdd060dfe48fb28d8e4c117c2dc6372f7'},
+        "spec": {'path': 'specs/models/eos/amine_viscosity.toml', 'sha256': 'c02add90073056a1a44acba1ae29b87c0c127cd6a28ef454c832466acd39c045'},
         "code": [{'path': 'python/src/azoth/eos/reference/amine_viscosity.py', 'sha256': '3ec03465bcd6432b0232697ee68c391968401ef4bbb72c320d45538f591ed299'}, {'path': 'crates/azoth-eos/src/amine_viscosity.rs', 'sha256': '0a166eadb54fc4cc60b88ceb0a4a8880194368c1b7a420c853f5679759dd3f42'}],
         "source": 'NeqSim master `AmineViscosity`',
         "verification": 'partially_verified',
@@ -469,7 +469,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.ammonia_phase': {
         "calc_id": 'eos.ammonia_phase',
         "name": 'Ammonia reference phase state',
-        "spec": {'path': 'specs/models/eos/ammonia_phase.toml', 'sha256': '7c7f67e7396eca1f0494835e995d80ad31e42926d76605e0bc3d2db3b0b31ebf'},
+        "spec": {'path': 'specs/models/eos/ammonia_phase.toml', 'sha256': 'af8b52da31594fe8ddf84c898d0ee04720a57b90905003c7c412e647e3e28d44'},
         "code": [{'path': 'python/src/azoth/eos/reference/ammonia_phase.py', 'sha256': '7c4033b9add22b4044841c8e3265469b76b84e2265a652680af0e19afce40ed6'}, {'path': 'crates/azoth-eos/src/ammonia_phase.rs', 'sha256': '44a99f424bf49a018855e984ca2ae42050891999c51423ada8cfddfc03ad41e2'}],
         "source": 'Gao, K.; Wu, J.; Bell, I. H.; Lemmon, E. W. (2020)',
         "verification": 'partially_verified',
@@ -480,7 +480,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.antoine_vapor_pressure': {
         "calc_id": 'eos.antoine_vapor_pressure',
         "name": "Antoine vapour pressure from NeqSim's correlation",
-        "spec": {'path': 'specs/calcs/eos/antoine_vapor_pressure.toml', 'sha256': '781b43c775f25964986c82cf1fa4f6071f759082bb60062e18782b593d3b458f'},
+        "spec": {'path': 'specs/calcs/eos/antoine_vapor_pressure.toml', 'sha256': '0d1b1bb925084a0ba190a110c90114690377744d0445be2c5da050ca44da3a14'},
         "code": [{'path': 'python/src/azoth/eos/reference/antoine_vapor_pressure.py', 'sha256': '191c4adf63171ce844a85801e420a7f89c45ff7547737cc6d647cebbdd1b1103'}, {'path': 'crates/azoth-eos/src/antoine_vapor_pressure.rs', 'sha256': 'd1eb7f4acb1e4dcd4cbb9ef578c75ee67485ab741343a957df9f1ff3c21612b3'}],
         "source": "NeqSim's `getAntoineVaporPressure`",
         "verification": 'verified',
@@ -491,7 +491,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.aqueous_viscosity': {
         "calc_id": 'eos.aqueous_viscosity',
         "name": 'Liquid viscosity of an aqueous phase',
-        "spec": {'path': 'specs/models/eos/aqueous_viscosity.toml', 'sha256': '24867a53301c2726a368352683261063fbc2d2cc5dcac6fd2cb55c9c1878f2fa'},
+        "spec": {'path': 'specs/models/eos/aqueous_viscosity.toml', 'sha256': '662fd889ada761d20d9d6b7f9ab48878c5ec6667c3d042b779d7dee5c7105eda'},
         "code": [{'path': 'python/src/azoth/eos/reference/aqueous_viscosity.py', 'sha256': '53504e1b8cf6eaeb41ac35d604673685af8d73202030e4da6535c5afaec30835'}, {'path': 'crates/azoth-eos/src/aqueous_viscosity.rs', 'sha256': '044ee1f6039c6ab7870118c607a0f0477e2e06fefb61a60d59b37ee5096b1298'}],
         "source": 'NeqSim physicalproperties/methods/liquidphysicalproperties/viscosity/Viscosity.java',
         "verification": 'partially_verified',
@@ -502,7 +502,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.argon_solid_phase': {
         "calc_id": 'eos.argon_solid_phase',
         "name": 'Solid argon reference phase state',
-        "spec": {'path': 'specs/models/eos/argon_solid_phase.toml', 'sha256': '72768acadaea4c455f60e9b44200a5c05e2a6fca38aef037e0e3291718a5a77e'},
+        "spec": {'path': 'specs/models/eos/argon_solid_phase.toml', 'sha256': '987d30dfb5b631b445e95a92b59679bf76f991c93f6911ae2b6393c178b59604'},
         "code": [{'path': 'python/src/azoth/eos/reference/argon_solid_phase.py', 'sha256': 'b51346b59a25b08cedca6c30c04a9892e86372f365f87cdeac0cea219d8dcfe0'}, {'path': 'crates/azoth-eos/src/argon_solid_phase.rs', 'sha256': '29c86d011c6da4efc2e93d7fd1accbb4647190fa03641db325fac27b6aaec1ad'}],
         "source": 'Maltby, V.; Hammer, M.; Wilhelmsen, O. (2024)',
         "verification": 'partially_verified',
@@ -513,7 +513,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.asphaltene_method_comparison': {
         "calc_id": 'eos.asphaltene_method_comparison',
         "name": 'Asphaltene method comparison',
-        "spec": {'path': 'specs/models/eos/asphaltene_method_comparison.toml', 'sha256': 'd14ab58d9a81fe61a92c1d9997e5372ef2bf0d2740780c1d0e5c808a37660646'},
+        "spec": {'path': 'specs/models/eos/asphaltene_method_comparison.toml', 'sha256': 'b076981f1a970061f023d039db9bf49da1f9a97ccc86786bd8ee41cf361ff917'},
         "code": [{'path': 'python/src/azoth/eos/reference/asphaltene_method_comparison.py', 'sha256': '9abadd8565d08e2f5f6738a48e4a848cc01e229221ca674f20e579f59e757007'}, {'path': 'crates/azoth-eos/src/asphaltene_method_comparison.rs', 'sha256': '847a8bbdc81f5ad1f898ed68e2046f0fb6e7ad908cc8682685dba75ba83a9baa'}],
         "source": 'NeqSim master `AsphalteneMethodComparison`',
         "verification": 'partially_verified',
@@ -524,7 +524,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.asphaltene_multi_method_benchmark': {
         "calc_id": 'eos.asphaltene_multi_method_benchmark',
         "name": 'Asphaltene multi-method benchmark',
-        "spec": {'path': 'specs/models/eos/asphaltene_multi_method_benchmark.toml', 'sha256': 'fe3049e99587ba6b61f707652024297e0296724249bcd6ddf7354f53c9e0faf2'},
+        "spec": {'path': 'specs/models/eos/asphaltene_multi_method_benchmark.toml', 'sha256': 'a143e37ea7f4916d322924df2cb5f6988c413a8ab9b3b243c6280aab6e8f3c78'},
         "code": [{'path': 'python/src/azoth/eos/reference/asphaltene_multi_method_benchmark.py', 'sha256': '489ab7e12debf5f5ba0a55ed2c92ec5d2c83651bafe90970182aab1f66c18c50'}, {'path': 'crates/azoth-eos/src/asphaltene_multi_method_benchmark.rs', 'sha256': 'd5b160f8239951815f01394d9c11e1b0c006bf675659c04cba78c0cc9781680e'}],
         "source": 'NeqSim master `AsphalteneMultiMethodBenchmark`',
         "verification": 'partially_verified',
@@ -535,7 +535,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.asphaltene_onset_function': {
         "calc_id": 'eos.asphaltene_onset_function',
         "name": 'Asphaltene onset function at a temperature',
-        "spec": {'path': 'specs/models/eos/asphaltene_onset_function.toml', 'sha256': '8bf4ae395baf55ada6ce8960cf69d12ca824e8b32142c7a3975f371210813c3f'},
+        "spec": {'path': 'specs/models/eos/asphaltene_onset_function.toml', 'sha256': '9b340d30c412e74a105aa50353422a1da2f9310856245ef21c7a500a56ba9344'},
         "code": [{'path': 'python/src/azoth/eos/reference/asphaltene_onset_function.py', 'sha256': 'e762e5c539d8964a24c4fc63ae328f7b4949da697a5611b84cd2729891b609bc'}, {'path': 'crates/azoth-eos/src/asphaltene_onset_function.rs', 'sha256': '16ffb9c86241ec59df5d04b0f2896508f245d29f1a856ace5b0a0c2b72ee11ae'}],
         "source": 'NeqSim master `AsphalteneOnsetFunction`',
         "verification": 'partially_verified',
@@ -546,7 +546,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.asphaltene_onset_pressure': {
         "calc_id": 'eos.asphaltene_onset_pressure',
         "name": 'Asphaltene onset pressure',
-        "spec": {'path': 'specs/models/eos/asphaltene_onset_pressure.toml', 'sha256': 'ba96d6aa230ba475c041ef2fa2ac0bcceb0d79ffca2f964e23f8eda0d3627c19'},
+        "spec": {'path': 'specs/models/eos/asphaltene_onset_pressure.toml', 'sha256': 'f6e236e437ab35342879020276f6693dce33b3db917ebd60888daa67fcee600e'},
         "code": [{'path': 'python/src/azoth/eos/reference/asphaltene_onset_pressure.py', 'sha256': 'ef1bfda3c240e20f79b2244facea42a1569d008b3ccad76aa1949f7dd454c00f'}, {'path': 'crates/azoth-eos/src/asphaltene_onset_pressure.rs', 'sha256': 'f0886a587b81c57e18696bef8df858645bf3dbde1b76253e4dc686556b259c4b'}],
         "source": 'NeqSim master `AsphalteneOnsetPressureFlash`',
         "verification": 'partially_verified',
@@ -557,7 +557,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.asphaltene_onset_temperature': {
         "calc_id": 'eos.asphaltene_onset_temperature',
         "name": 'Asphaltene onset temperature',
-        "spec": {'path': 'specs/models/eos/asphaltene_onset_temperature.toml', 'sha256': '0134217b3470b1d7ca7e1c7f453eb51dc29fd956f4e9c1b441f50b3c61e3abb0'},
+        "spec": {'path': 'specs/models/eos/asphaltene_onset_temperature.toml', 'sha256': 'e5ae2570731bf057e50d00fa74f1ad7aa60c3e9d5703fcabba210e07d98911ba'},
         "code": [{'path': 'python/src/azoth/eos/reference/asphaltene_onset_temperature.py', 'sha256': '70c6b6d80e414f949e735dd3ffe961d6ced0adca7c1cad5395a7e67d7f20a48d'}, {'path': 'crates/azoth-eos/src/asphaltene_onset_temperature.rs', 'sha256': '01159d6cde4908055ecb602dae2ce2f6c5f98b3fc2f458b193537f4fcc79921a'}],
         "source": 'NeqSim master `AsphalteneOnsetTemperatureFlash`',
         "verification": 'partially_verified',
@@ -568,7 +568,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.asphaltene_solid_calibration': {
         "calc_id": 'eos.asphaltene_solid_calibration',
         "name": 'Calibration of the solid asphaltene model from measured onsets',
-        "spec": {'path': 'specs/models/eos/asphaltene_solid_calibration.toml', 'sha256': '7cafa45475f326d9bb30c8fd72812846a9427b02316eb4464fcc39d28f3aed42'},
+        "spec": {'path': 'specs/models/eos/asphaltene_solid_calibration.toml', 'sha256': 'c232f58e6307f20b817a74072c31311b5ec3bedcfd96663a0a3d06b1ab47857b'},
         "code": [{'path': 'python/src/azoth/eos/reference/asphaltene_solid_calibration.py', 'sha256': '22871339f36ef900d2b52b00d217d3bcacc4616098dc971e25f6e1f193d46afd'}, {'path': 'crates/azoth-eos/src/asphaltene_solid_calibration.rs', 'sha256': '94eebd2dff02c48e240c577aefe6b5c7b6d9ed90298db856691631091046d1ec'}],
         "source": 'NeqSim master `AsphalteneSolidModel`',
         "verification": 'partially_verified',
@@ -579,7 +579,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.asphaltene_solid_model': {
         "calc_id": 'eos.asphaltene_solid_model',
         "name": 'The calibrated solid asphaltene model at a state',
-        "spec": {'path': 'specs/models/eos/asphaltene_solid_model.toml', 'sha256': '56ce2bee83e59a448eeed9be752b182adb79bfb44c29f9b0fbe5ff844599247e'},
+        "spec": {'path': 'specs/models/eos/asphaltene_solid_model.toml', 'sha256': '7763b83c6764563210423e00740c0ffd02841e63b2b91c032a76923328c02b23'},
         "code": [{'path': 'python/src/azoth/eos/reference/asphaltene_solid_model.py', 'sha256': '94a01e3da26ccf3bcf7e012f23e01f551df68a5758bfd227d273dbf5a92074ad'}, {'path': 'crates/azoth-eos/src/asphaltene_solid_model.rs', 'sha256': '4d3dda13eb0d62be504624bb2dd329a442ffca85261f26a1d44cc004d4fefef8'}],
         "source": 'NeqSim master `AsphalteneSolidModel`',
         "verification": 'partially_verified',
@@ -590,7 +590,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.asphaltene_solid_onset': {
         "calc_id": 'eos.asphaltene_solid_onset',
         "name": 'Upper and lower asphaltene onset pressures',
-        "spec": {'path': 'specs/models/eos/asphaltene_solid_onset.toml', 'sha256': 'ab5d37e03fbc271df11f8929a5a7cbffb3592df60b49d6b309b3d4e55e22ec54'},
+        "spec": {'path': 'specs/models/eos/asphaltene_solid_onset.toml', 'sha256': '85d1a87c924c1950af577b478a7cf7b5b60ee900380673cce10ab35b6fd22ea2'},
         "code": [{'path': 'python/src/azoth/eos/reference/asphaltene_solid_onset.py', 'sha256': 'ecaf2afa22a55a5420ff540a0071b7dd735ff1beb1b4a3c1d48222ed8027ea9f'}, {'path': 'crates/azoth-eos/src/asphaltene_solid_onset.rs', 'sha256': '11e76113a30d46d2524dcb98e666fb9c30481d0a0eb7643c5c8e3b9a6ed5ed5d'}],
         "source": 'NeqSim master `AsphalteneSolidModel`',
         "verification": 'partially_verified',
@@ -601,7 +601,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.asphaltene_stability': {
         "calc_id": 'eos.asphaltene_stability',
         "name": 'Asphaltene stability analysis',
-        "spec": {'path': 'specs/models/eos/asphaltene_stability.toml', 'sha256': '420756580993315930ae41e2b48e33717f745e85cb3b60cabee26af8fd43bfe0'},
+        "spec": {'path': 'specs/models/eos/asphaltene_stability.toml', 'sha256': 'ecf7a0ed81fb74a0deacea3dc79ba3fd6802faee79dac4b0fc04759331f8a2c4'},
         "code": [{'path': 'python/src/azoth/eos/reference/asphaltene_stability.py', 'sha256': '4d0a672d4d7934e09e2af9136ee770f3cec318d17b10d766553928ceae76ff5f'}, {'path': 'crates/azoth-eos/src/asphaltene_stability.rs', 'sha256': 'a3af289ffcb7015c29e2d73c501cac4f042e73f7d1340b223270f6d9970fda6e'}],
         "source": 'NeqSim master `AsphalteneStabilityAnalyzer`',
         "verification": 'partially_verified',
@@ -612,7 +612,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.barite_celestite_solid_solution': {
         "calc_id": 'eos.barite_celestite_solid_solution',
         "name": 'Barite-celestite solid-solution composition and saturation',
-        "spec": {'path': 'specs/models/eos/barite_celestite_solid_solution.toml', 'sha256': '300fbaabe09c56ed9fe791216d05c143b3f5fce0b29210a71258f4fbc2c6443a'},
+        "spec": {'path': 'specs/models/eos/barite_celestite_solid_solution.toml', 'sha256': '0ebc995788a00738cd692ca095c4f8ba04676b4c5abd1d5bc3ac4e189b1b67b4'},
         "code": [{'path': 'python/src/azoth/eos/reference/barite_celestite_solid_solution.py', 'sha256': 'a68f8706ec258efcbb45ce419e2ab54c9339e41307ca160f2e9186f496bcb59f'}, {'path': 'crates/azoth-eos/src/barite_celestite_solid_solution.rs', 'sha256': '543d20573eeebd14af353e5bf287a8b2ba47b169b7334f614f3ee5a71b73dbb8'}],
         "source": 'NeqSim master `BariteCelestiteSolidSolution`',
         "verification": 'partially_verified',
@@ -623,7 +623,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.beggs_brill_segment': {
         "calc_id": 'eos.beggs_brill_segment',
         "name": 'Beggs-and-Brill liquid holdup and pressure gradient for one pipe segment',
-        "spec": {'path': 'specs/calcs/eos/beggs_brill_segment.toml', 'sha256': '5afc9ff115bf08b4f48d0de3fa63f43a2520fc7b41a60cbff599924f41ed67aa'},
+        "spec": {'path': 'specs/calcs/eos/beggs_brill_segment.toml', 'sha256': 'b7eb7cb3cbaebc84eb7115a0f4685b91014a9bb34a1605f820eb8a5a26512f6a'},
         "code": [{'path': 'python/src/azoth/eos/reference/beggs_brill_segment.py', 'sha256': '577d1a0845bb250b11fa95e5d62a762c0f805784fb108e9c810c34e4b6d42df2'}, {'path': 'crates/azoth-eos/src/beggs_brill_segment.rs', 'sha256': '5874b8b22a30f758db9cf5654a71bccdf557b6dbac385bce1829f0ed2aed30bf'}],
         "source": 'NeqSim master `PipeBeggsAndBrills`',
         "verification": 'partially_verified',
@@ -634,7 +634,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.bet_adsorption': {
         "calc_id": 'eos.bet_adsorption',
         "name": 'BET adsorption isotherm',
-        "spec": {'path': 'specs/calcs/eos/bet_adsorption.toml', 'sha256': '09217f7234c5b3801272f88556b2f5f101492553558cdbfe9e54385a639a8185'},
+        "spec": {'path': 'specs/calcs/eos/bet_adsorption.toml', 'sha256': '435bb4960b6573afbe4d7d74be8f7095e9eea3c5624161115ca8fd5638a4494f'},
         "code": [{'path': 'python/src/azoth/eos/reference/bet_adsorption.py', 'sha256': '8cf078f41617f98808632176b9f5d0a313edaed8fa2573bda87748b070d11de0'}, {'path': 'crates/azoth-eos/src/bet_adsorption.rs', 'sha256': '3421eec5561609cdbacde56815922c09bfa41603ac25f30b471b518e1abcd825'}],
         "source": 'Brunauer, S.; Emmett, P. H.; Teller, E. (1938)',
         "verification": 'partially_verified',
@@ -645,7 +645,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.bns_characterization': {
         "calc_id": 'eos.bns_characterization',
         "name": 'BNS fluid characterisation',
-        "spec": {'path': 'specs/models/eos/bns_characterization.toml', 'sha256': '877f41fe71211064905729a3b693d079fb3af227d0e890eb55365267a8f5620a'},
+        "spec": {'path': 'specs/models/eos/bns_characterization.toml', 'sha256': '333b3087b49b506f8bd6fa4f64eac34578cee47dbc5e000795b13e8fe103dee2'},
         "code": [{'path': 'python/src/azoth/eos/reference/bns_characterization.py', 'sha256': 'b94a3da4cfc5479111916cb90d93af151fd92a1da9db74db27ed597a6b7ed15d'}, {'path': 'crates/azoth-eos/src/bns_characterization.rs', 'sha256': '7815ff381ec6ba4d305c94884fc0b9eabee4254d67c9a036706e17f22eae7488'}],
         "source": 'NeqSim master `SystemBnsEos`',
         "verification": 'partially_verified',
@@ -656,7 +656,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.bns_lbc_viscosity': {
         "calc_id": 'eos.bns_lbc_viscosity',
         "name": 'BNS gas viscosity from the fitted LBC parameters',
-        "spec": {'path': 'specs/models/eos/bns_lbc_viscosity.toml', 'sha256': '1848aa1db1adb6a3129c8d382bac4c75c9d456c2151b235c8c2a9ac000eafc63'},
+        "spec": {'path': 'specs/models/eos/bns_lbc_viscosity.toml', 'sha256': 'cb379a591999f582b382008b5d96f147a76a706d301914d502f1181ab4a43aae'},
         "code": [{'path': 'python/src/azoth/eos/reference/bns_lbc_viscosity.py', 'sha256': '5c9e0df860d5efc792d91940f56241ececd79294bab4c07f559a544330570163'}, {'path': 'crates/azoth-eos/src/bns_lbc_viscosity.rs', 'sha256': 'e1e7f291b7e04a429d1ad6caca75800bb1446c8ba033b67e9e642bdb05d84547'}],
         "source": 'NeqSim master `BnsLbcViscosityMethod`',
         "verification": 'partially_verified',
@@ -667,7 +667,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.bns_phase': {
         "calc_id": 'eos.bns_phase',
         "name": 'BNS phase state',
-        "spec": {'path': 'specs/models/eos/bns_phase.toml', 'sha256': 'b64fa21b7a1fbfda492fcada4f05ead42f7dd0fc0f8a32e2abc4e1057a615d51'},
+        "spec": {'path': 'specs/models/eos/bns_phase.toml', 'sha256': '72c35d1a6296aec11749d0c8a22e8150b9b9655cd0056cdb614a2b64c9438edd'},
         "code": [{'path': 'python/src/azoth/eos/reference/bns_phase.py', 'sha256': 'e093a9007c080ba61cf4b2afc033cb14125785eb7a192103b6067a20f15aa418'}, {'path': 'crates/azoth-eos/src/bns_phase.rs', 'sha256': '60d0819cffa53f7a3bb6e2aebefc43a19c519db273a9ba6ee59eddfe7ced1e18'}],
         "source": 'NeqSim master `PhaseBNS`',
         "verification": 'partially_verified',
@@ -678,7 +678,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.brine_mass_fraction': {
         "calc_id": 'eos.brine_mass_fraction',
         "name": 'Brine mass fraction from a salt concentration',
-        "spec": {'path': 'specs/calcs/eos/brine_mass_fraction.toml', 'sha256': 'c39546651b309c493457c638188809edee8c3b229d7b478eb509f339458f1bbf'},
+        "spec": {'path': 'specs/calcs/eos/brine_mass_fraction.toml', 'sha256': 'ef42db7d1053495c2a63b42ac7810ac0df37261f2fd14e20c89a2f07368cfee7'},
         "code": [{'path': 'python/src/azoth/eos/reference/brine_mass_fraction.py', 'sha256': '67b77d7c87f4b3944f475be24b8c9456f4488e17559031d3a13c44efdc09bc1b'}, {'path': 'crates/azoth-eos/src/brine_mass_fraction.rs', 'sha256': '765bb23d3acafe29ca1fae84a365120acb19fd721d65d03ce13be40db1f558db'}],
         "source": 'Batzle, M.; Wang, Z. (1992)',
         "verification": 'partially_verified',
@@ -689,7 +689,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.brine_mixing_scale_evaluator': {
         "calc_id": 'eos.brine_mixing_scale_evaluator',
         "name": 'Mineral-scale risk of mixing two incompatible brines',
-        "spec": {'path': 'specs/models/eos/brine_mixing_scale_evaluator.toml', 'sha256': '4443a40961e5ef8e219280228b95de5f46d07054bf9bbfaf622cbbafb8f1a53f'},
+        "spec": {'path': 'specs/models/eos/brine_mixing_scale_evaluator.toml', 'sha256': 'eab6ea87a6c249faf35397588f7c37d2c5ddd8abba19bb1bab1202f01dca7aff'},
         "code": [{'path': 'python/src/azoth/eos/reference/brine_mixing_scale_evaluator.py', 'sha256': 'e1418f049613ed73dae49198bbff7766b37aeedf3b8b1d9e0c73c112f453516a'}, {'path': 'crates/azoth-eos/src/brine_mixing_scale_evaluator.rs', 'sha256': '641bb568415fdc2fab51e6a48b552f2e25e95363505fbb71e50c933bdc61c4e1'}],
         "source": 'NeqSim master `BrineMixingScaleEvaluator`',
         "verification": 'partially_verified',
@@ -700,7 +700,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.brine_salinity_correction': {
         "calc_id": 'eos.brine_salinity_correction',
         "name": 'Batzle-Wang brine density and viscosity ratios',
-        "spec": {'path': 'specs/calcs/eos/brine_salinity_correction.toml', 'sha256': '772caadb6dbe640b0a6554286ec79270ebefa63b9078ad77ab364c4dd4334c8a'},
+        "spec": {'path': 'specs/calcs/eos/brine_salinity_correction.toml', 'sha256': '8778d64ef2d9219fa808e4188f48b10323ebdbf77ba7f5f4e2dcbfdcc940fe3b'},
         "code": [{'path': 'python/src/azoth/eos/reference/brine_salinity_correction.py', 'sha256': '8b4a3d3d3f7325018beb598f3e21fa8099c8140d7d196c536c0ff4bb886f041d'}, {'path': 'crates/azoth-eos/src/brine_salinity_correction.rs', 'sha256': 'feac066521db3e7801976849232ecca3aac858c47367ab026f6a5b7c99ec86e0'}],
         "source": 'Batzle, M.; Wang, Z. (1992)',
         "verification": 'partially_verified',
@@ -711,7 +711,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.bubble_pressure': {
         "calc_id": 'eos.bubble_pressure',
         "name": 'Bubble-point pressure',
-        "spec": {'path': 'specs/models/eos/bubble_pressure.toml', 'sha256': '9b8b929ca66434e9dee8d1ff48d061ea85ed9b4bfce51eccb5f1b7b207808455'},
+        "spec": {'path': 'specs/models/eos/bubble_pressure.toml', 'sha256': 'e6b987cedfeee82b042e623b9d38ab2867509185ff9343ba5be8c50f5b505ea2'},
         "code": [{'path': 'python/src/azoth/eos/reference/bubble_pressure.py', 'sha256': '6960409f1f98944b2c06233169164fe6288e8c5310d9577be0f7d9af3effda39'}, {'path': 'crates/azoth-eos/src/bubble_pressure.rs', 'sha256': '790f81bcedcfe49191277542f88908c8c8bcf420a4c0f1e18a59d7e849387ede'}],
         "source": 'Michelsen, M. L. (1982)',
         "verification": 'partially_verified',
@@ -722,7 +722,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.bubble_pressure_der': {
         "calc_id": 'eos.bubble_pressure_der',
         "name": 'Bubble-point pressure, derivative',
-        "spec": {'path': 'specs/models/eos/bubble_pressure_der.toml', 'sha256': '81fff6547d971ecd722838a4b06c43b4f8cff3206d87d2b2256dd2ad0afaddc3'},
+        "spec": {'path': 'specs/models/eos/bubble_pressure_der.toml', 'sha256': '35a3d27b5d5a359b119f6e377b372373dd2c2709165a0f42e87e940effe7f577'},
         "code": [{'path': 'python/src/azoth/eos/reference/bubble_pressure_der.py', 'sha256': '353bfc0aec1681cca611a1f0321a797c1af7c540c211c7b5b2a59eb1d4ead618'}, {'path': 'crates/azoth-eos/src/bubble_pressure_der.rs', 'sha256': 'a44911436cee8652ffd9e0bbeb421755d08bfc0651368ab5bec4680d43f7c801'}],
         "source": 'NeqSim master `BubblePointPressureFlashDer`',
         "verification": 'partially_verified',
@@ -733,7 +733,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.bubble_temperature': {
         "calc_id": 'eos.bubble_temperature',
         "name": 'Bubble-point temperature',
-        "spec": {'path': 'specs/models/eos/bubble_temperature.toml', 'sha256': '9f530c307d215a3abb1b2e6a0602df7804375a9735d40075d7ba4f2381628884'},
+        "spec": {'path': 'specs/models/eos/bubble_temperature.toml', 'sha256': 'c1eb11cd01ca49a6b7a24f90963faef06455c9cbd2050984f0e0b24dae8fdc66'},
         "code": [{'path': 'python/src/azoth/eos/reference/bubble_temperature.py', 'sha256': 'd4fd5602aa56288fc826ecac0085befb435d40a4f7bac54c734f8e02d9cd800e'}, {'path': 'crates/azoth-eos/src/bubble_temperature.rs', 'sha256': '2a0b991b65fae64f4a553ef7f08eea9e6d26b8cf43132805e0c7c8fa71ded0e5'}],
         "source": 'Michelsen, M. L. (1982)',
         "verification": 'partially_verified',
@@ -744,7 +744,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.bubble_temperature_no_der': {
         "calc_id": 'eos.bubble_temperature_no_der',
         "name": 'Bubble-point temperature, derivative-free',
-        "spec": {'path': 'specs/models/eos/bubble_temperature_no_der.toml', 'sha256': 'daf2c955f7ede93d67ef37dc5e181a6e46e55c9426cecdf75c95d01ce4dcd1ca'},
+        "spec": {'path': 'specs/models/eos/bubble_temperature_no_der.toml', 'sha256': 'fdfba2606f90912cc44d2f29ea9ed9c194e039226b94dddfa55090d13feb8fdf'},
         "code": [{'path': 'python/src/azoth/eos/reference/bubble_temperature_no_der.py', 'sha256': 'af16b6b5b01484fa08985154384d95cb86741094e2fd21921344fbbec78a77a6'}, {'path': 'crates/azoth-eos/src/bubble_temperature_no_der.rs', 'sha256': '691df7957026bfad328bb30e4ac5a95cdf9f4f4214f87a6257ceeb83e050b794'}],
         "source": 'NeqSim master `BubblePointTemperatureNoDer`',
         "verification": 'partially_verified',
@@ -755,7 +755,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.bukacek_water_dew_point': {
         "calc_id": 'eos.bukacek_water_dew_point',
         "name": 'Bukacek water dew point',
-        "spec": {'path': 'specs/calcs/eos/bukacek_water_dew_point.toml', 'sha256': 'b3e77dda67db67407a76cb066d17ca83defeae46bfb8e8750753dd54527ecf84'},
+        "spec": {'path': 'specs/calcs/eos/bukacek_water_dew_point.toml', 'sha256': 'd169c4115b1a61c137f61f3d848dc7ae7036712b108a41937ec3764b4d7dc31e'},
         "code": [{'path': 'python/src/azoth/eos/reference/bukacek_water_dew_point.py', 'sha256': 'a9183dbf021c141be8681f64c2ec68f2eff653af1410c8be32d907c6fc57840d'}, {'path': 'crates/azoth-eos/src/bukacek_water_dew_point.rs', 'sha256': 'c062c45a8c5fe997dc29b4b0e300f1ea373466252be9b2cb1450ccdbf4421374'}],
         "source": 'NeqSim master `BukacekWaterInGas`',
         "verification": 'partially_verified',
@@ -766,7 +766,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.bukacek_water_in_gas': {
         "calc_id": 'eos.bukacek_water_in_gas',
         "name": 'Bukacek water content of a gas',
-        "spec": {'path': 'specs/calcs/eos/bukacek_water_in_gas.toml', 'sha256': 'f59fe308f1facf440ed80658f33e7bb34da2cc0005baccd81a682a641681882a'},
+        "spec": {'path': 'specs/calcs/eos/bukacek_water_in_gas.toml', 'sha256': '05f39cad326502cbf0c46a90588f5d046b202b435d74d3ffd946341bbc4299b4'},
         "code": [{'path': 'python/src/azoth/eos/reference/bukacek_water_in_gas.py', 'sha256': '21449fdc006e78aa975ac84335ec2144424111d0da2cead2b42980b706ebdaad'}, {'path': 'crates/azoth-eos/src/bukacek_water_in_gas.rs', 'sha256': 'd9c3f6d96c962f5396cfe638e6aa77cb26a016f3cd229902d0c4dc5567876d53'}],
         "source": 'NeqSim master `BukacekWaterInGas`',
         "verification": 'partially_verified',
@@ -777,7 +777,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.bwrs_phase': {
         "calc_id": 'eos.bwrs_phase',
         "name": 'BWRS (MBWR-32) phase state',
-        "spec": {'path': 'specs/models/eos/bwrs_phase.toml', 'sha256': '718a2d4e60960e9e0cd53cd0a54b58d62769e04fc92876564d43c2ba064a1650'},
+        "spec": {'path': 'specs/models/eos/bwrs_phase.toml', 'sha256': 'eb1ddd1926c1e5c535a95cf2f6e8cde2b4c6d6d08b5d38e45e921f85a650b1b6'},
         "code": [{'path': 'python/src/azoth/eos/reference/bwrs_phase.py', 'sha256': 'a27f2309207d522995627a86a8d3d6acb5816990243a53b2fb98652a71ef453a'}, {'path': 'crates/azoth-eos/src/bwrs_phase.rs', 'sha256': '9ed7edb99efa1d6785c92bad1cb233f4ca675b0eaee285d0d661146383fbf2fb'}],
         "source": 'Younglove, B. A.; Ely, J. F. (1987)',
         "verification": 'partially_verified',
@@ -788,7 +788,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.calc_ionic_composition': {
         "calc_id": 'eos.calc_ionic_composition',
         "name": 'Molalities and activity coefficients of a phase',
-        "spec": {'path': 'specs/models/eos/calc_ionic_composition.toml', 'sha256': 'b1eaff155cca40a42809b5e676b9f2f3ce08dfde937b3bd2a105f89bc7bd0064'},
+        "spec": {'path': 'specs/models/eos/calc_ionic_composition.toml', 'sha256': 'fdd3f9b45dd2358d86b1ba7309a73466b2339c92f1b88b3f379d1d0fd3c08bc3'},
         "code": [{'path': 'python/src/azoth/eos/reference/calc_ionic_composition.py', 'sha256': 'f5e376d55b6378b8457b3ff8e9b6f321da5f2d81704caff163b0e05783bd32e0'}, {'path': 'crates/azoth-eos/src/calc_ionic_composition.rs', 'sha256': '5d352b333c56372a40cc80323e7a8e831877599eca3ec91e4264789c52a2baf7'}],
         "source": 'NeqSim master `CalcIonicComposition`',
         "verification": 'partially_verified',
@@ -799,7 +799,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.calcium_sulfate_phase_boundary_qualification': {
         "calc_id": 'eos.calcium_sulfate_phase_boundary_qualification',
         "name": 'Calcium-sulfate phase-boundary qualification',
-        "spec": {'path': 'specs/models/eos/calcium_sulfate_phase_boundary_qualification.toml', 'sha256': 'df21589f9bdd68bfe3184a2c29e8ef1516c430e871503ed613e3b461d01c8d03'},
+        "spec": {'path': 'specs/models/eos/calcium_sulfate_phase_boundary_qualification.toml', 'sha256': 'd08c83c1462a4023eab1f43a4683b635e88760d1cec94cbe73eb5030062be5a6'},
         "code": [{'path': 'python/src/azoth/eos/reference/calcium_sulfate_phase_boundary_qualification.py', 'sha256': 'd6cc64e7345ee9d1f57f706a3f52a8810f6a49890737d1c1c1774ec5c72d023a'}, {'path': 'crates/azoth-eos/src/calcium_sulfate_phase_boundary_qualification.rs', 'sha256': '91ad9dada9bcc921d3963cf8eac1df7b23980c686cd3acf34f12f2ca2db6419d'}],
         "source": 'Voigt & Freyer (2023); Bock (1961)',
         "verification": 'partially_verified',
@@ -810,7 +810,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.capillary_dew_point': {
         "calc_id": 'eos.capillary_dew_point',
         "name": 'Capillary dew point',
-        "spec": {'path': 'specs/models/eos/capillary_dew_point.toml', 'sha256': 'b0657173fc8172eb544ceede1230b3dfdf10aab9afd577197b03a53e49d55600'},
+        "spec": {'path': 'specs/models/eos/capillary_dew_point.toml', 'sha256': '08c33443db8004a3f101a40163c1af770d8a4c824459a55519cfbbc10d0c46d1'},
         "code": [{'path': 'python/src/azoth/eos/reference/capillary_dew_point.py', 'sha256': 'c471ee386f77fe5276e66fd825301e3c8e6774f5e967277b60c201f3cb35a2cc'}, {'path': 'crates/azoth-eos/src/capillary_dew_point.rs', 'sha256': '881cce4abcc74eae7e89dc7708e37d26dd68aaa329fd5bc97e2055fc7f84b5e8'}],
         "source": 'NeqSim master `CapillaryDewPointFlash`',
         "verification": 'partially_verified',
@@ -821,7 +821,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.cdft_surface_tension': {
         "calc_id": 'eos.cdft_surface_tension',
         "name": 'Surface tension from the classical density functional theory',
-        "spec": {'path': 'specs/models/eos/cdft_surface_tension.toml', 'sha256': '9bddbc285d947c65d8cb4f9a85fa7fd50525588263bfb54be18c7d151e4e7b7e'},
+        "spec": {'path': 'specs/models/eos/cdft_surface_tension.toml', 'sha256': '4c8aa75c9ad83243fdc4592a4d0e29e7077b4c629c439a452e8525cd073dda56'},
         "code": [{'path': 'python/src/azoth/eos/reference/cdft_surface_tension.py', 'sha256': 'c4e4d1d899b61f8db24a88a7acaca539a92455bd684d0be05dcc1a16cefdaa3b'}, {'path': 'crates/azoth-eos/src/cdft_surface_tension.rs', 'sha256': '49538f4b58cc9c306b5c7e85b000e06941745c13b5c194aec24df7fed322e27f'}],
         "source": 'NeqSim master `CDFTSurfaceTension`',
         "verification": 'partially_verified',
@@ -832,7 +832,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.chapman_enskog_diffusivity': {
         "calc_id": 'eos.chapman_enskog_diffusivity',
         "name": 'Gas binary diffusivity from the Chapman-Enskog theory',
-        "spec": {'path': 'specs/calcs/eos/chapman_enskog_diffusivity.toml', 'sha256': '16a93613919b39712f57f623f341809fdd2f1147459d9f71dcac669deafe9122'},
+        "spec": {'path': 'specs/calcs/eos/chapman_enskog_diffusivity.toml', 'sha256': '9924ae674f333250cfdb09d407086e5bea4ffa97f71bfb9c8dec3f57744e6e05'},
         "code": [{'path': 'python/src/azoth/eos/reference/chapman_enskog_diffusivity.py', 'sha256': '12aa2951865a0e6696c66978dad4b627ca38b6b7701da6d635726e7ff384d218'}, {'path': 'crates/azoth-eos/src/chapman_enskog_diffusivity.rs', 'sha256': '846f78dc977e4a8e19201141a4b66921d31b3e116c44ea44f5de5f6726e772dd'}],
         "source": 'Chapman, S.; Enskog, D. (1917)',
         "verification": 'partially_verified',
@@ -843,7 +843,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.chueh_prausnitz_bip': {
         "calc_id": 'eos.chueh_prausnitz_bip',
         "name": 'Chueh-Prausnitz binary interaction parameter',
-        "spec": {'path': 'specs/calcs/eos/chueh_prausnitz_bip.toml', 'sha256': '45f17763d83cc0fbf468d10e90e96e5a9021b216f8edb8f4a024e16435bdb391'},
+        "spec": {'path': 'specs/calcs/eos/chueh_prausnitz_bip.toml', 'sha256': '148ec94937e8bde6b0e0a312a86431e0bb81c135c24d0ee70009a62d775c7f2d'},
         "code": [{'path': 'python/src/azoth/eos/reference/chueh_prausnitz_bip.py', 'sha256': '0fce0ed746a84c59c7f549ef87aca8704665f23cb3a1e8b2af46ba6f895153aa'}, {'path': 'crates/azoth-eos/src/chueh_prausnitz_bip.rs', 'sha256': 'b2818d739de20cebe4ba813063473c3f7cd64dbbff924c0d743b8fced7311ee9'}],
         "source": 'Chueh & Prausnitz (1967)',
         "verification": 'partially_verified',
@@ -854,7 +854,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.chung_conductivity': {
         "calc_id": 'eos.chung_conductivity',
         "name": 'Gas thermal conductivity from the Chung correlation',
-        "spec": {'path': 'specs/calcs/eos/chung_conductivity.toml', 'sha256': 'ee24de12a077f0e010797ddbd3ae99327d4b49daf4b69490e024691d1eab3082'},
+        "spec": {'path': 'specs/calcs/eos/chung_conductivity.toml', 'sha256': '5f1d020ee97c3d50e45a41828585c54d3e8662d45252931ee748a0683753dcd6'},
         "code": [{'path': 'python/src/azoth/eos/reference/chung_conductivity.py', 'sha256': '4fc525cab271f639ac632a68838561e501c680b84365e42edf0ada76dc7aed3f'}, {'path': 'crates/azoth-eos/src/chung_conductivity.rs', 'sha256': 'ee9669f1aac92d3d660718be3beace983dda5e82a97aa2ae8d6aeb7ce82cfe20'}],
         "source": 'Chung, T.-H.; Ajlan, M.; Lee, L. L.; Starling, K. E. (1988)',
         "verification": 'verified',
@@ -865,7 +865,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.chung_dense_conductivity': {
         "calc_id": 'eos.chung_dense_conductivity',
         "name": 'Dense-fluid thermal conductivity from the Chung correlation',
-        "spec": {'path': 'specs/models/eos/chung_dense_conductivity.toml', 'sha256': '7e678d68ceb4839d6607d8cd4c0df1967732a5ba207060b7f38e0700b837c3c8'},
+        "spec": {'path': 'specs/models/eos/chung_dense_conductivity.toml', 'sha256': '9a85913895dd44d9aee33fa09ad6900d0086f73b62203a501c9fa8d0043521c1'},
         "code": [{'path': 'python/src/azoth/eos/reference/chung_dense_conductivity.py', 'sha256': 'f1739e20b2befbc823e0f1c5a84fc61272ef20a182516a5b3d7f1adf9b84b230'}, {'path': 'crates/azoth-eos/src/chung_dense_conductivity.rs', 'sha256': '92180aab3db7c5410618129b36cab50b1726d3535b474a4f4b6fbc6e447fd725'}],
         "source": 'NeqSim master `ChungDenseConductivityMethod`',
         "verification": 'partially_verified',
@@ -876,7 +876,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.chung_viscosity': {
         "calc_id": 'eos.chung_viscosity',
         "name": 'Gas viscosity from the Chung correlation',
-        "spec": {'path': 'specs/calcs/eos/chung_viscosity.toml', 'sha256': '0fb6ed7256fcad9925c8de980d40c6a0b9f85c2be5470fb4e5af0633b819f635'},
+        "spec": {'path': 'specs/calcs/eos/chung_viscosity.toml', 'sha256': '6548ebfcf9a400f36d47f737b296e439a0b3097485fabdbbb055b21314bdea0c'},
         "code": [{'path': 'python/src/azoth/eos/reference/chung_viscosity.py', 'sha256': '4fdc5c474188432d5dc9d75d1773a65ddf434290c3865621829e441cd447cced'}, {'path': 'crates/azoth-eos/src/chung_viscosity.rs', 'sha256': '65dd0e33ce4d3776d8b3812dc5f6f1a4955e4a406a597b4fb54397f1471b9c74'}],
         "source": 'Chung, T.-H.; Ajlan, M.; Lee, L. L.; Starling, K. E. (1988)',
         "verification": 'verified',
@@ -887,7 +887,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.closed_loop_deposition_solver': {
         "calc_id": 'eos.closed_loop_deposition_solver',
         "name": 'Closed-loop deposition and flow solver over a Beggs-and-Brills line',
-        "spec": {'path': 'specs/models/eos/closed_loop_deposition_solver.toml', 'sha256': 'f6f6288635bd982533f626f726b96ecff11d950ef9056b36ec8107f75d714e60'},
+        "spec": {'path': 'specs/models/eos/closed_loop_deposition_solver.toml', 'sha256': 'fec90de1b73eb7252f2a750d7f0772804b33229a7fb37c0b18a061e60b7ddf37'},
         "code": [{'path': 'python/src/azoth/eos/reference/closed_loop_deposition_solver.py', 'sha256': 'bc3c4a4e4a5b8b364c0da9ac83620696ae9c3843a87fb9ef0a1409c5d05adab1'}, {'path': 'crates/azoth-eos/src/closed_loop_deposition_solver.rs', 'sha256': 'e7629fd9d7cb7440764ee070746129378dbf2dc8df08ab99aa251c9172937a1c'}],
         "source": 'NeqSim master `ClosedLoopDepositionSolver`',
         "verification": 'partially_verified',
@@ -898,7 +898,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.co2_brine_phase_equilibrium': {
         "calc_id": 'eos.co2_brine_phase_equilibrium',
         "name": 'Constrained CO2/brine phase selection',
-        "spec": {'path': 'specs/models/eos/co2_brine_phase_equilibrium.toml', 'sha256': 'ef95bfb1a2ae1dcf041c976f06b00bb424f1afd0503346eb3f22b252e713f419'},
+        "spec": {'path': 'specs/models/eos/co2_brine_phase_equilibrium.toml', 'sha256': '2f03e8815686a24868f790ff746c2a89b287ef2fd50a34b3d7cc90c319ac757f'},
         "code": [{'path': 'python/src/azoth/eos/reference/co2_brine_phase_equilibrium.py', 'sha256': '91cbd6e6fac985ee4f033b64d00fca870c3a60e6d4a4617dcfa42b318d4da809'}, {'path': 'crates/azoth-eos/src/co2_brine_phase_equilibrium.rs', 'sha256': '1d763777cf57a4cc27f901ba8b8fb924bb03af9df4e837dfc4b4ee182a7c6621'}],
         "source": 'NeqSim master `CO2BrinePhaseEquilibrium`',
         "verification": 'partially_verified',
@@ -909,7 +909,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.co2_conductivity': {
         "calc_id": 'eos.co2_conductivity',
         "name": 'Carbon-dioxide thermal conductivity from the reference polynomial',
-        "spec": {'path': 'specs/calcs/eos/co2_conductivity.toml', 'sha256': '8ea23e0f36cc75c5c432ec6c7194889426142b6804da0f80140fff8c25e00fe6'},
+        "spec": {'path': 'specs/calcs/eos/co2_conductivity.toml', 'sha256': 'c958102db8fb2785b0226e9d9abb907e01f85490168cb25ae5d39fb3c73c8a0d'},
         "code": [{'path': 'python/src/azoth/eos/reference/co2_conductivity.py', 'sha256': 'b5c760fc8452a0d7ad40c8adb23eabb8a4084ede6b314ff12a62e4460e90e57c'}, {'path': 'crates/azoth-eos/src/co2_conductivity.rs', 'sha256': 'b33a5a7c83773808674a9ba14ed1d85304e98d730791fbd54f59eb15381dde46'}],
         "source": 'NeqSim master `CO2ConductivityMethod`',
         "verification": 'partially_verified',
@@ -920,7 +920,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.co2_nitric_acid_kij': {
         "calc_id": 'eos.co2_nitric_acid_kij',
         "name": 'CO2-HNO3 interaction parameter at a temperature and pressure',
-        "spec": {'path': 'specs/calcs/eos/co2_nitric_acid_kij.toml', 'sha256': 'fa26709684c1db6ce9b6f27a34f5826c40746ecb0b632ab0ed5fd3ff4a945e56'},
+        "spec": {'path': 'specs/calcs/eos/co2_nitric_acid_kij.toml', 'sha256': 'a3b5153a48b4e8a5d4311449460fa4bba51ea535b9980a7a4663643c4159c899'},
         "code": [{'path': 'python/src/azoth/eos/reference/co2_nitric_acid_kij.py', 'sha256': '08f310e7049b8cff36a3ee970620af6b0b2f9ac577b72266b23e164b0f86124e'}, {'path': 'crates/azoth-eos/src/co2_nitric_acid_kij.rs', 'sha256': '97755336fc027f49eb891099f696d005cef1acee3562de7687989de8db7c834e'}],
         "source": 'NeqSim master `SystemVanLaarActivitySRK.carbonDioxideNitricAcidKij`',
         "verification": 'partially_verified',
@@ -931,7 +931,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.co2_nitric_acid_kij_from_density': {
         "calc_id": 'eos.co2_nitric_acid_kij_from_density',
         "name": 'CO2-HNO3 interaction parameter from a pure-CO2 density',
-        "spec": {'path': 'specs/calcs/eos/co2_nitric_acid_kij_from_density.toml', 'sha256': 'a1387e4a3f132efbc6f35013796140b37c7b1f7af7098c75ae4cd1109145ccac'},
+        "spec": {'path': 'specs/calcs/eos/co2_nitric_acid_kij_from_density.toml', 'sha256': 'b4a7044e89a9eaa4d189dfdec7062b5a0088f8b8aca05f0a286edae160d8f842'},
         "code": [{'path': 'python/src/azoth/eos/reference/co2_nitric_acid_kij_from_density.py', 'sha256': '27f9a3013d7e186bfad9e4efc9f804db748838bf07383ea7089cd7db42c71cc4'}, {'path': 'crates/azoth-eos/src/co2_nitric_acid_kij_from_density.rs', 'sha256': '242d7a6f7125d2d008a92d21442fc6a9c1b1e68abc99a38b6364b0aa183086b9'}],
         "source": 'NeqSim master `SystemVanLaarActivitySRK.carbonDioxideNitricAcidKijFromDensity`',
         "verification": 'partially_verified',
@@ -942,7 +942,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.co2_phase': {
         "calc_id": 'eos.co2_phase',
         "name": 'CO2 reference phase state',
-        "spec": {'path': 'specs/models/eos/co2_phase.toml', 'sha256': 'd5594fd0a3741196c4ac4fbbff4ff4c4847aa27e404825bb990b44b1079d0933'},
+        "spec": {'path': 'specs/models/eos/co2_phase.toml', 'sha256': '4d9a9d9309ba7dd0259dc26364f92ff7dcbc572849890d175b1e30734507e789'},
         "code": [{'path': 'python/src/azoth/eos/reference/co2_phase.py', 'sha256': '0796982286b772bd5ecc2522e17d3bf32cfc42c6c5ce0562ef956afb409f10dd'}, {'path': 'crates/azoth-eos/src/co2_phase.rs', 'sha256': '8bf3e205dc2d4a5059c4f0ccd1cd3726e78aa2c7064dc52691b37f0cde171962'}],
         "source": 'Span, R.; Wagner, W. (1996)',
         "verification": 'partially_verified',
@@ -953,7 +953,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.co2_srk_density': {
         "calc_id": 'eos.co2_srk_density',
         "name": 'Pure-CO2 SRK density at a temperature and pressure',
-        "spec": {'path': 'specs/calcs/eos/co2_srk_density.toml', 'sha256': '63df4fb58572a2c0fa770d8e33326e6808ffc711d3946f21dc66eb2a72276350'},
+        "spec": {'path': 'specs/calcs/eos/co2_srk_density.toml', 'sha256': '7c8350557be01970be5770e3d249fe1ab2701d9cbc4eb262975aaaf52d546a40'},
         "code": [{'path': 'python/src/azoth/eos/reference/co2_srk_density.py', 'sha256': '1d4ca44de2de4f28fb27766e91e44b7d45bcabb83bc21b710dedb6aeac6b9987'}, {'path': 'crates/azoth-eos/src/co2_srk_density.rs', 'sha256': 'e7183640ec012f57a3cdb74d24043e42ce353b34d16b3a4d0d7d13e880512ed5'}],
         "source": 'NeqSim master `SystemVanLaarActivitySRK.pureCarbonDioxideDensityKgM3`',
         "verification": 'partially_verified',
@@ -964,7 +964,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.co2_sulfuric_acid_kij': {
         "calc_id": 'eos.co2_sulfuric_acid_kij',
         "name": 'CO2-H2SO4 interaction parameter',
-        "spec": {'path': 'specs/calcs/eos/co2_sulfuric_acid_kij.toml', 'sha256': 'd3ae6c98c41b21938c8784b7a212941bd49943053af613668aa7a991a34f327e'},
+        "spec": {'path': 'specs/calcs/eos/co2_sulfuric_acid_kij.toml', 'sha256': '60327fa6033d2a8b9ba04b62d372c1ceb8e88ffccecaba66ee61d00afc31965b'},
         "code": [{'path': 'python/src/azoth/eos/reference/co2_sulfuric_acid_kij.py', 'sha256': '0958e0e20bcb1fb7cf1745e12506eabbc4fa2861a03378008acc54bb895091d2'}, {'path': 'crates/azoth-eos/src/co2_sulfuric_acid_kij.rs', 'sha256': 'aa7e0a6ad3b7e5e342fc8a3f383bef33416cba1d4536552a4250d3c029ffc4fe'}],
         "source": 'NeqSim master `SystemVanLaarActivitySRK.carbonDioxideSulfuricAcidKij`',
         "verification": 'partially_verified',
@@ -975,7 +975,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.co2_viscosity': {
         "calc_id": 'eos.co2_viscosity',
         "name": 'Carbon-dioxide viscosity from the Laesecke-Muzny background correlation',
-        "spec": {'path': 'specs/calcs/eos/co2_viscosity.toml', 'sha256': '8899ee7a292323c1b6dd3cf9b5610455f93cfe85799e891896610188aa2d0575'},
+        "spec": {'path': 'specs/calcs/eos/co2_viscosity.toml', 'sha256': 'cba3aaa61f5e3e3f93f7920c0059d2f9e290e63b14005342ba782ad48dd238d6'},
         "code": [{'path': 'python/src/azoth/eos/reference/co2_viscosity.py', 'sha256': '3e60d0b26b57fdaf67e71c68481d8d9ffb57c09e2d1703280ad388156f612fee'}, {'path': 'crates/azoth-eos/src/co2_viscosity.rs', 'sha256': '93dffaf460c444db445cd6025754127774d60fd070283324a9acdc3b0d1a8ddf'}],
         "source": 'NeqSim master `CO2ViscosityMethod`',
         "verification": 'partially_verified',
@@ -986,7 +986,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.co2_water_diffusivity': {
         "calc_id": 'eos.co2_water_diffusivity',
         "name": 'CO2-in-water binary diffusivity from the Tammi correlation',
-        "spec": {'path': 'specs/calcs/eos/co2_water_diffusivity.toml', 'sha256': '4657c28d1216d4651150429340b3d9b12e652b7018e4c9efbd53997c074f07d1'},
+        "spec": {'path': 'specs/calcs/eos/co2_water_diffusivity.toml', 'sha256': '8102a63b710bdfa5b3065c82b84c114b80acff64d67298fa43504c1a6d9df116'},
         "code": [{'path': 'python/src/azoth/eos/reference/co2_water_diffusivity.py', 'sha256': '05f00ffe12f75366500c44b4897de3b2dd52bee828b379b3c334d34fe862f3d5'}, {'path': 'crates/azoth-eos/src/co2_water_diffusivity.rs', 'sha256': 'd9786794b3a56546e73764f6166d44f3f67b8bfc72c8e2173fe91d0a04979f07'}],
         "source": 'NeqSim master `CO2water`',
         "verification": 'partially_verified',
@@ -997,7 +997,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.component_solubility_in_co2_ppm': {
         "calc_id": 'eos.component_solubility_in_co2_ppm',
         "name": 'Water or acid solubility in a CO2 carrier',
-        "spec": {'path': 'specs/models/eos/component_solubility_in_co2_ppm.toml', 'sha256': '4ea7f726052d8d621c00c7369b589d16295db8cc53159d1824e6f164ef441c2d'},
+        "spec": {'path': 'specs/models/eos/component_solubility_in_co2_ppm.toml', 'sha256': '3f80563748b590849cfb1702593ffdea41930a8b645cd5229c5ffed98defc44d'},
         "code": [{'path': 'python/src/azoth/eos/reference/component_solubility_in_co2_ppm.py', 'sha256': '371713b7daced0513c8815725589aa0024c17d291ade4ea8d3430f892aeee6de'}, {'path': 'crates/azoth-eos/src/component_solubility_in_co2_ppm.rs', 'sha256': '6fa86167097def24ac08115fef3f141b51aebe23a51b8ebec35f6f666651733e'}],
         "source": 'NeqSim master `SystemVanLaarActivitySRK.componentSolubilityInCarbonDioxidePpm`',
         "verification": 'partially_verified',
@@ -1008,7 +1008,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.cooling_water_transport': {
         "calc_id": 'eos.cooling_water_transport',
         "name": 'Cooling-water and seawater viscosity and thermal conductivity',
-        "spec": {'path': 'specs/calcs/eos/cooling_water_transport.toml', 'sha256': 'ac43b30577011f138c79ea94dc01f5511e3dc5f2430d2b19f75d01a846488689'},
+        "spec": {'path': 'specs/calcs/eos/cooling_water_transport.toml', 'sha256': 'a36ccad226646dbd5baa91bb06fc32c889ba0ba96dbc0b0d737b87bdbd92b45d'},
         "code": [{'path': 'python/src/azoth/eos/reference/cooling_water_transport.py', 'sha256': '1c2ecef7350200b956c493ffb23294185bf7e894932762965c6fa0ac559cad74'}, {'path': 'crates/azoth-eos/src/cooling_water_transport.rs', 'sha256': '1645a9a0ae9441da01e1f86463d85e3e5cbc75abc82915c7c99f333af2cddb0d'}],
         "source": 'IAPWS R12-08 (2008); IAPWS R15-11 (2011); IAPWS G10-15 (2015)',
         "verification": 'partially_verified',
@@ -1019,7 +1019,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.corresponding_states_diffusivity': {
         "calc_id": 'eos.corresponding_states_diffusivity',
         "name": 'Liquid binary diffusivity from the corresponding-states correlation',
-        "spec": {'path': 'specs/calcs/eos/corresponding_states_diffusivity.toml', 'sha256': '53e5e9e13c9f9ba913579a5ea2254325343ccb20185bbb26dac02ad25f4c45be'},
+        "spec": {'path': 'specs/calcs/eos/corresponding_states_diffusivity.toml', 'sha256': 'e8cf943f8022b66ca3bc8b7e93e44c0d92b97f45c2a28c85fd3e993a19b20b49'},
         "code": [{'path': 'python/src/azoth/eos/reference/corresponding_states_diffusivity.py', 'sha256': 'd4cb2b0e9b6268ade4117898d6a7beeb37413588f177434ca6038f071896f6ff'}, {'path': 'crates/azoth-eos/src/corresponding_states_diffusivity.rs', 'sha256': '5ccd29e2742cc563df4c74fc5791b9a4d6bfc0a9847d958ec916bb1393674716'}],
         "source": 'NeqSim master `CorrespondingStatesDiffusivity`',
         "verification": 'partially_verified',
@@ -1030,7 +1030,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.costald_molar_volume': {
         "calc_id": 'eos.costald_molar_volume',
         "name": 'Saturated liquid molar volume from the COSTALD equation',
-        "spec": {'path': 'specs/calcs/eos/costald_molar_volume.toml', 'sha256': 'c8a8b4a4d61faec00df9ca228c4a5b483b38bfdea9796911fff89b9b1863d494'},
+        "spec": {'path': 'specs/calcs/eos/costald_molar_volume.toml', 'sha256': 'a54950f116c5eb41ffd92f6a4b6a3832387149842dd8390bbc03b7b616cb0cf5'},
         "code": [{'path': 'python/src/azoth/eos/reference/costald_molar_volume.py', 'sha256': '33ad3cd68cf479dc20a199bba6f6f7732e0f1f58e3b5cb2aafad252c4db2ec3d'}, {'path': 'crates/azoth-eos/src/costald_molar_volume.rs', 'sha256': '6196b7e27fd58c06ef660f71d0325f05ae15c12aa5eaea697e8b044e8b3d956e'}],
         "source": 'Hankinson, R. W.; Thomson, G. H. (1979)',
         "verification": 'partially_verified',
@@ -1041,7 +1041,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.coutinho_wax_fugacity': {
         "calc_id": 'eos.coutinho_wax_fugacity',
         "name": 'The Coutinho predictive-UNIQUAC wax fugacity coefficients',
-        "spec": {'path': 'specs/models/eos/coutinho_wax_fugacity.toml', 'sha256': '8fcf245885c5d4c23054f0357f50b953cd6c39e9d3b8199729ed3704925e7026'},
+        "spec": {'path': 'specs/models/eos/coutinho_wax_fugacity.toml', 'sha256': 'e13daf2558563996af4a1d409a966ae60dfa50fcb446e50798f2f3614296bf27'},
         "code": [{'path': 'python/src/azoth/eos/reference/coutinho_wax_fugacity.py', 'sha256': 'd81e362a314801ae22cdcf0636cd4983f93a0b2e89cab5aa30b9b2684176756e'}, {'path': 'crates/azoth-eos/src/coutinho_wax_fugacity.rs', 'sha256': '711afaf444fa1279d052a29a952aa1c8eaeb777bf8db9d7460471ee294ee3718'}],
         "source": 'NeqSim master `ComponentCoutinhoWax`',
         "verification": 'partially_verified',
@@ -1052,7 +1052,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.cpa_water_caloric_alpha': {
         "calc_id": 'eos.cpa_water_caloric_alpha',
         "name": 'Caloric-fitted SRK-CPA water alpha function',
-        "spec": {'path': 'specs/calcs/eos/cpa_water_caloric_alpha.toml', 'sha256': '74377161e87289d4f3d0031cd633abbd812ab34b4838df222c89f226139789cc'},
+        "spec": {'path': 'specs/calcs/eos/cpa_water_caloric_alpha.toml', 'sha256': 'a9e2a38ed5fbdf84ecd5dc3f299c020606de317b518175e3d59183ae3d491d26'},
         "code": [{'path': 'python/src/azoth/eos/reference/cpa_water_caloric_alpha.py', 'sha256': 'b5215bfc0c5d14258a6d25e6571c49728bebda65b024614f9986c5c11bd10c61'}, {'path': 'crates/azoth-eos/src/cpa_water_caloric_alpha.rs', 'sha256': 'e827aa3f51116403e163f289989959d61731e207f3d4c389ad3dfab117bf79b2'}],
         "source": 'NeqSim master `AttractiveTermCPAWaterCaloric`',
         "verification": 'partially_verified',
@@ -1063,7 +1063,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.cpa_water_phase_boundary': {
         "calc_id": 'eos.cpa_water_phase_boundary',
         "name": 'CPA water phase boundaries',
-        "spec": {'path': 'specs/models/eos/cpa_water_phase_boundary.toml', 'sha256': '4fcae566a1c53e7fd6cbb37ebdd8dfc6c3c2cc22224dc9b2419f3a9a6b7edf2e'},
+        "spec": {'path': 'specs/models/eos/cpa_water_phase_boundary.toml', 'sha256': 'd1d027e5f998dabee614c07f0605b300658c40cabaa48c1d1e46ded068d9354e'},
         "code": [{'path': 'python/src/azoth/eos/reference/cpa_water_phase_boundary.py', 'sha256': '4883390aac614a6da66355aee1aac9ef6f3950007f9f13225d34c8bd01633c86'}, {'path': 'crates/azoth-eos/src/cpa_water_phase_boundary.rs', 'sha256': '543f10911b8429b343791106b56158f0e7cb6fe5fcab64a0936de60327bde90f'}],
         "source": 'NeqSim master `CpaWaterPhaseBoundaryCalculator`',
         "verification": 'partially_verified',
@@ -1074,7 +1074,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.cricondenbar_refinement': {
         "calc_id": 'eos.cricondenbar_refinement',
         "name": 'Cricondenbar refinement',
-        "spec": {'path': 'specs/models/eos/cricondenbar_refinement.toml', 'sha256': 'b89b385516e3e21889068758b22af3fc555a8612d9a5cacff2ad624d80908d43'},
+        "spec": {'path': 'specs/models/eos/cricondenbar_refinement.toml', 'sha256': 'ab70ba40e44ac6b8878e0522b72a06a51319b7fb94618054dea2c6b389f32f94'},
         "code": [{'path': 'python/src/azoth/eos/reference/cricondenbar_refinement.py', 'sha256': '8855f03c31005dfd628700457226e2b65ee478be8958b3cfa13e10643df7c2ca'}, {'path': 'crates/azoth-eos/src/cricondenbar_refinement.rs', 'sha256': '30a6ed5c81c60532b972332c11a715f1e04b2aa6ae4c4419429c43ea32940a08'}],
         "source": "NeqSim `EnvelopeExtremum`, over Michelsen's continuation equations",
         "verification": 'partially_verified',
@@ -1085,7 +1085,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.cricondentherm_refinement': {
         "calc_id": 'eos.cricondentherm_refinement',
         "name": 'Cricondentherm refinement',
-        "spec": {'path': 'specs/models/eos/cricondentherm_refinement.toml', 'sha256': 'f68ebab065be2039f6b0e9d30c444495ab0436ad2510bd2208e8db6859f3303f'},
+        "spec": {'path': 'specs/models/eos/cricondentherm_refinement.toml', 'sha256': '5773fdc73d4687fddf23d799a47d746f6fe529a2119b12991148651f96cb2593'},
         "code": [{'path': 'python/src/azoth/eos/reference/cricondentherm_refinement.py', 'sha256': '9c35a843cae41cd71dfb8f3fd5de6362916340e50338236edfad742bde95bae0'}, {'path': 'crates/azoth-eos/src/cricondentherm_refinement.rs', 'sha256': '710546e2882a174386a55795be26b83b08e62c703ea6f0d3a6539dd20bf22091'}],
         "source": "NeqSim `EnvelopeExtremum`, over Michelsen's continuation equations",
         "verification": 'partially_verified',
@@ -1096,7 +1096,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.critical_point': {
         "calc_id": 'eos.critical_point',
         "name": 'Mixture critical point',
-        "spec": {'path': 'specs/models/eos/critical_point.toml', 'sha256': 'e86e572da81b42d337473cc08dc74808ece65f4c7a7e60266a9aaeeda4995a0b'},
+        "spec": {'path': 'specs/models/eos/critical_point.toml', 'sha256': 'b2009b3698d40de1b1479b29a5da3ad5c4922f5b08ca9a521e5620ad1360b933'},
         "code": [{'path': 'python/src/azoth/eos/reference/critical_point.py', 'sha256': '6b24b803fd33e87a1cad95817380d192cdeef09912edb90132079e2e46028634'}, {'path': 'crates/azoth-eos/src/critical_point.rs', 'sha256': 'a91d879731696d3dc9d909246d84a2fa10001fcaa4ba011612a88fd5abfcb565'}],
         "source": 'Heidemann, R. A.; Khalil, A. M. (1980)',
         "verification": 'partially_verified',
@@ -1107,7 +1107,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.csp_phase': {
         "calc_id": 'eos.csp_phase',
         "name": 'CSP-SRK phase state against a methane BWRS reference',
-        "spec": {'path': 'specs/models/eos/csp_phase.toml', 'sha256': 'd42a2b35cd978b2d174f65204eb62e28653174524427e471b84ac94eec612ce9'},
+        "spec": {'path': 'specs/models/eos/csp_phase.toml', 'sha256': 'b6d40668203954e91dd19212b45941230e7edf1a5fd42b3899c079ec23f0fb1f'},
         "code": [{'path': 'python/src/azoth/eos/reference/csp_phase.py', 'sha256': 'd539fad62a528d340751c8ec1f78e9061980c3c1412746cdb53655b02712185e'}, {'path': 'crates/azoth-eos/src/csp_phase.rs', 'sha256': '3b73c077a6f82a326456b21351fb3df771e92fc0217f68409756e000bf68e1c7'}],
         "source": 'NeqSim master `PhaseCSPsrkEos`',
         "verification": 'partially_verified',
@@ -1118,7 +1118,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.cubic_component_constants': {
         "calc_id": 'eos.cubic_component_constants',
         "name": 'Redlich-Kwong and Soave-Redlich-Kwong attraction and covolume',
-        "spec": {'path': 'specs/calcs/eos/cubic_component_constants.toml', 'sha256': '438e5aee980aeb22f7874101fba56272b71ee2ff55b492c67040230ab276e4fe'},
+        "spec": {'path': 'specs/calcs/eos/cubic_component_constants.toml', 'sha256': 'e601ce6edfe81f62df96b7d14351fc9c93e839d1f3382395fe2a0d2e75423a57'},
         "code": [{'path': 'python/src/azoth/eos/reference/cubic_component_constants.py', 'sha256': 'e94f5e7aab80a281ebc86cfdd68e29d1e240e84dca5abeb1cdea642517cb07c8'}, {'path': 'crates/azoth-eos/src/cubic_component_constants.rs', 'sha256': 'e487b674b8738260657505a888d2e0c7299499ce1288820a786c9ec69d0f22a7'}],
         "source": 'Redlich-Kwong (1949); Soave (1972)',
         "verification": 'partially_verified',
@@ -1129,7 +1129,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.de_boer_asphaltene_screening': {
         "calc_id": 'eos.de_boer_asphaltene_screening',
         "name": "The De Boer plot's screening of a crude",
-        "spec": {'path': 'specs/models/eos/de_boer_asphaltene_screening.toml', 'sha256': '9adf4ea19e23282de15a9ca681f996fbea696391e987f265a5f9e95f1b89997a'},
+        "spec": {'path': 'specs/models/eos/de_boer_asphaltene_screening.toml', 'sha256': 'd8804756da05c11a0e2c24f718f7b131907f8b14047c6bb223ddac0ebc3645ab'},
         "code": [{'path': 'python/src/azoth/eos/reference/de_boer_asphaltene_screening.py', 'sha256': '822d4094ce827c61e2580227ce7b686b38d1dba05c4c6b48a2610d9b68ad2246'}, {'path': 'crates/azoth-eos/src/de_boer_asphaltene_screening.rs', 'sha256': '2dd2a2a5fb5583fce71cb3aa2321b67f5126f59dcc1fb4a1898bfeec634357f0'}],
         "source": 'NeqSim `DeBoerAsphalteneScreening`',
         "verification": 'partially_verified',
@@ -1140,7 +1140,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.de_boer_boundaries': {
         "calc_id": 'eos.de_boer_boundaries',
         "name": "The De Boer plot's undersaturation boundaries",
-        "spec": {'path': 'specs/models/eos/de_boer_boundaries.toml', 'sha256': '4928aa810729c69656c4d1a9df4378a6acb4eb19b22b1e8278a92ba2ce2ea84a'},
+        "spec": {'path': 'specs/models/eos/de_boer_boundaries.toml', 'sha256': '0a3505607f1ae82cb1606f4d03f273ffc61125739ff906fad37546c03f29d863'},
         "code": [{'path': 'python/src/azoth/eos/reference/de_boer_boundaries.py', 'sha256': '9522a2d702a6cd4b303b31beb869ec8c7d96dbbebe985016c22c18a8c96cb7a4'}, {'path': 'crates/azoth-eos/src/de_boer_boundaries.rs', 'sha256': '0be029564d0ae333165a7735e5bd9fb58d7adb8d248c8578ce40d0675fddef4e'}],
         "source": 'NeqSim `DeBoerAsphalteneScreening`',
         "verification": 'partially_verified',
@@ -1151,7 +1151,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.de_waard_milliams_corrosion': {
         "calc_id": 'eos.de_waard_milliams_corrosion',
         "name": 'De Waard-Milliams CO2, H2S and elemental-sulfur corrosion rate',
-        "spec": {'path': 'specs/calcs/eos/de_waard_milliams_corrosion.toml', 'sha256': '3161be151d68e99c734fc20fadca90e2dcd93519bd395a9faafd06fb7016dff0'},
+        "spec": {'path': 'specs/calcs/eos/de_waard_milliams_corrosion.toml', 'sha256': 'b213829dec7f6735d4698c55d38ec4106d2603fcd06c265a68a1542b42cc67fd'},
         "code": [{'path': 'python/src/azoth/eos/reference/de_waard_milliams_corrosion.py', 'sha256': '8a7e3676204ee9cb6021c76c799b19644472216854aa0b04586c6485aae39f26'}, {'path': 'crates/azoth-eos/src/de_waard_milliams_corrosion.rs', 'sha256': 'aaee715f2336acdeb70eb2a9457708776683864a5175b3b3cc1d1fb0eb36ef29'}],
         "source": 'NeqSim master `DeWaardMilliamsCorrosion`',
         "verification": 'partially_verified',
@@ -1162,7 +1162,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.desmukh_mather_phase': {
         "calc_id": 'eos.desmukh_mather_phase',
         "name": 'Activity coefficients of a Desmukh-Mather electrolyte phase',
-        "spec": {'path': 'specs/models/eos/desmukh_mather_phase.toml', 'sha256': '7f6a76c9157744505a3ae283a0b1d55fefa23a91f22b53758f280fab371a321a'},
+        "spec": {'path': 'specs/models/eos/desmukh_mather_phase.toml', 'sha256': '130787b61d586a5ade3ec014a75db77b66d99366cfaf1ddf2715d15f00937808'},
         "code": [{'path': 'python/src/azoth/eos/reference/desmukh_mather_phase.py', 'sha256': '34757dc1f2a0d2f538697bd7353d5efbd8c837547f2b1a843881cada262ef738'}, {'path': 'crates/azoth-eos/src/desmukh_mather_phase.rs', 'sha256': '47d9ace16ccc6a8d80aa4c4c03f6a0a576917c8863b5682f390a431c32283510'}],
         "source": 'NeqSim master `PhaseDesmukhMather`',
         "verification": 'partially_verified',
@@ -1173,7 +1173,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.dew_pressure': {
         "calc_id": 'eos.dew_pressure',
         "name": 'Dew-point pressure',
-        "spec": {'path': 'specs/models/eos/dew_pressure.toml', 'sha256': '9cc8228a184297fb37d04ab8aeab7ae347e433e3494e7fcb0e2611a6f792533d'},
+        "spec": {'path': 'specs/models/eos/dew_pressure.toml', 'sha256': '5f19d59185416ec3e250fb1a02bc789fe6d5f875cf7f3dde85cf0edf0b37b724'},
         "code": [{'path': 'python/src/azoth/eos/reference/dew_pressure.py', 'sha256': 'ce95e5a2b86c01060e86a33b0949ef20ef00e9b85e8d14b39555e69d080db85b'}, {'path': 'crates/azoth-eos/src/dew_pressure.rs', 'sha256': 'c1e8aaddcf400d396d9936fb6bcddeabd3515104fccd6abfd1eaf07d792bdf0c'}],
         "source": 'Michelsen, M. L. (1982)',
         "verification": 'partially_verified',
@@ -1184,7 +1184,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.dew_temperature': {
         "calc_id": 'eos.dew_temperature',
         "name": 'Dew-point temperature',
-        "spec": {'path': 'specs/models/eos/dew_temperature.toml', 'sha256': '43e0c23cf0d7ece109b13989330f5444b5539b3c41946ecfb95a563ead0c145c'},
+        "spec": {'path': 'specs/models/eos/dew_temperature.toml', 'sha256': 'd78c328785fbe0a390384b994a3735a01909ef5f2a32ff1860c018b475bb3cf3'},
         "code": [{'path': 'python/src/azoth/eos/reference/dew_temperature.py', 'sha256': '5e286478e3067c0419d412cd3fdbbe7b6b3e0081f32e091abe37bd291e3fcbf9'}, {'path': 'crates/azoth-eos/src/dew_temperature.rs', 'sha256': '0ecb99e27f0ba3f2db132be3a31797a4f3c15ef15cd060f321187f9cf8efbcdf'}],
         "source": 'Michelsen, M. L. (1982)',
         "verification": 'partially_verified',
@@ -1195,7 +1195,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.dew_temperature_der': {
         "calc_id": 'eos.dew_temperature_der',
         "name": 'Dew-point temperature, derivative',
-        "spec": {'path': 'specs/models/eos/dew_temperature_der.toml', 'sha256': '513193d8d50fc85208378358fa43e797095ef263aa4c6ae28c7b8c2185a89b30'},
+        "spec": {'path': 'specs/models/eos/dew_temperature_der.toml', 'sha256': 'ae45bf1e86b1c0e4f02666280904792f5786a96093198fe653f0308fdc854ad1'},
         "code": [{'path': 'python/src/azoth/eos/reference/dew_temperature_der.py', 'sha256': '46879ddbd4bbfbd186a30a69c6057a4052b993cdfb6c1b4ce628d0b9a8fde4e6'}, {'path': 'crates/azoth-eos/src/dew_temperature_der.rs', 'sha256': 'c3206d2c14cbfd141265fde605e343756d12e1cdcc9a9ed519ffeaedaacd4471'}],
         "source": 'NeqSim master `DewPointTemperatureFlashDer`',
         "verification": 'partially_verified',
@@ -1206,7 +1206,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.effective_diffusion': {
         "calc_id": 'eos.effective_diffusion',
         "name": 'Effective diffusion coefficients from a binary matrix',
-        "spec": {'path': 'specs/models/eos/effective_diffusion.toml', 'sha256': 'd89400b8c50bf255d59a21f640d18e0c5848456f00c10de7ca3d2a5439062095'},
+        "spec": {'path': 'specs/models/eos/effective_diffusion.toml', 'sha256': '10edb6a8f72fdae569b082602b95a39d702eaa2d7e06e2c6c7bb146cf50718bb'},
         "code": [{'path': 'python/src/azoth/eos/reference/effective_diffusion.py', 'sha256': '914c2a1fe4ae53a5e8b74f36833fe50d59f79d58f2f1cc06b727ef0b6b4b9915'}, {'path': 'crates/azoth-eos/src/effective_diffusion.rs', 'sha256': '68a3118b22d71126f28052ead05b428c5c2c5d9483216d44098fdec6855d87f9'}],
         "source": 'NeqSim master `Diffusivity`',
         "verification": 'partially_verified',
@@ -1217,7 +1217,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.electrolyte_cpa_statoil_phase': {
         "calc_id": 'eos.electrolyte_cpa_statoil_phase',
         "name": 'Phase state of an electrolyte-CPA fluid',
-        "spec": {'path': 'specs/models/eos/electrolyte_cpa_statoil_phase.toml', 'sha256': 'd1fafd4de484c107c1720930dc2d4b8ffe8916959d8af34114e6496467c49e23'},
+        "spec": {'path': 'specs/models/eos/electrolyte_cpa_statoil_phase.toml', 'sha256': '0f1ae38eecf9195f9744afc58dac34b12fd4664e0d5cebfdd58dd3bd165e60d4'},
         "code": [{'path': 'python/src/azoth/eos/reference/electrolyte_cpa_statoil_phase.py', 'sha256': '0de0c5a24ffda658753e7565b4b66f9136ba6c4f09ef22ff15891ac23af493ef'}, {'path': 'crates/azoth-eos/src/electrolyte_cpa_statoil_phase.rs', 'sha256': '964e3ae9ba16f23ea316e23fa8e2b9e50a517a878a0d6b50dbb03df734935074'}],
         "source": 'NeqSim master `SystemElectrolyteCPAstatoil`',
         "verification": 'partially_verified',
@@ -1228,7 +1228,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.electrolyte_phase_boundary_pressure': {
         "calc_id": 'eos.electrolyte_phase_boundary_pressure',
         "name": 'Electrolyte phase boundary, bisected on pressure',
-        "spec": {'path': 'specs/models/eos/electrolyte_phase_boundary_pressure.toml', 'sha256': 'e65d7f1c9a3695fba8a81f20b7bc305a4baf224dd35951d8d8ff348b5fb044a2'},
+        "spec": {'path': 'specs/models/eos/electrolyte_phase_boundary_pressure.toml', 'sha256': 'eb7793857d31fcf05ca92aba77b5720a69b5fd9e92106eaf56df76114c3fe9a1'},
         "code": [{'path': 'python/src/azoth/eos/reference/electrolyte_phase_boundary_pressure.py', 'sha256': '007dfb32f53251b12bb007f293107275a7b8d149e7bd15f8fc850cfbd35763f4'}, {'path': 'crates/azoth-eos/src/electrolyte_phase_boundary_pressure.rs', 'sha256': '8c23ce3ada98bd61b8cf14d3ec556af0f76854d040fbaa32ba15460fa9547c1f'}],
         "source": 'NeqSim master `ElectrolytePhaseBoundaryFlash`',
         "verification": 'partially_verified',
@@ -1239,7 +1239,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.electrolyte_scale_calculator': {
         "calc_id": 'eos.electrolyte_scale_calculator',
         "name": 'Activity-corrected mineral-scale saturation indices from a brine analysis',
-        "spec": {'path': 'specs/calcs/eos/electrolyte_scale_calculator.toml', 'sha256': 'f001c36c913958a34141cb568a85dee74de487a32611ffc748a4dcf9ea27f925'},
+        "spec": {'path': 'specs/calcs/eos/electrolyte_scale_calculator.toml', 'sha256': '2d01f83142fa0b4d8bd184eb0c57cf5ed32e0467e45ab8fde3e541d04d55906e'},
         "code": [{'path': 'python/src/azoth/eos/reference/electrolyte_scale_calculator.py', 'sha256': '887f227fb5c4b7fef5104ce5763a752af3cd348c2c1016978ebdbc473713c13f'}, {'path': 'crates/azoth-eos/src/electrolyte_scale_calculator.rs', 'sha256': 'bc4e233a3cda2f7e60b1e7088cbd3f2b9bc8c4d0a5ce60b9993f5dc6232a85b1'}],
         "source": 'NeqSim master `ElectrolyteScaleCalculator`',
         "verification": 'partially_verified',
@@ -1250,7 +1250,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.emulsion_viscosity': {
         "calc_id": 'eos.emulsion_viscosity',
         "name": 'Oil-water emulsion viscosity and phase inversion point',
-        "spec": {'path': 'specs/calcs/eos/emulsion_viscosity.toml', 'sha256': '5d0c296181340bce782aea4fa5d08a18f24b77fa5d122de75031d83aea995079'},
+        "spec": {'path': 'specs/calcs/eos/emulsion_viscosity.toml', 'sha256': '8bf8798a00d71e37e5eea30265639cfe53bb45bef01b7532787e355af2c130ed'},
         "code": [{'path': 'python/src/azoth/eos/reference/emulsion_viscosity.py', 'sha256': '0d4d5d669850e72327db539f9a078c3c4ae7067539d48879c11acb1bdfcc30a4'}, {'path': 'crates/azoth-eos/src/emulsion_viscosity.rs', 'sha256': '19546d7abfa89c58c14730c132e8309a468c4857caea5580e84927e68b0a601e'}],
         "source": 'NeqSim master `EmulsionViscosityCalculator`',
         "verification": 'partially_verified',
@@ -1261,7 +1261,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.eos_cg_eos_phase': {
         "calc_id": 'eos.eos_cg_eos_phase',
         "name": "EOS-CG phase state on the caller's root",
-        "spec": {'path': 'specs/models/eos/eos_cg_eos_phase.toml', 'sha256': '0e783726fdbe8aa0e494b1b9bbcf4100826cb12af188dc0ddbb116f844d366e1'},
+        "spec": {'path': 'specs/models/eos/eos_cg_eos_phase.toml', 'sha256': 'e3973919c96f83c9b0e985db7f4f7c45da65244c2d4bfa5c4caa481ea945c84e'},
         "code": [{'path': 'python/src/azoth/eos/reference/eos_cg_eos_phase.py', 'sha256': '4136856a9a260232ca60d1a82f63523a5d47136d4dee6a3e1951d02fcd4e2354'}, {'path': 'crates/azoth-eos/src/eos_cg_eos_phase.rs', 'sha256': '16d1b0818b0b888034333e6d54519361223cc1bbaa5c7cbf17d2ba1691757354'}],
         "source": 'Gernert, J.; Span, R. (2016)',
         "verification": 'verified',
@@ -1272,7 +1272,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.eos_cg_phase': {
         "calc_id": 'eos.eos_cg_phase',
         "name": 'EOS-CG phase state',
-        "spec": {'path': 'specs/models/eos/eos_cg_phase.toml', 'sha256': '7b30047ad3964402fa111eb060a3a329a79d350378285934ba81dbcaaae972e2'},
+        "spec": {'path': 'specs/models/eos/eos_cg_phase.toml', 'sha256': '18dad7ca3925e01cc7805d9524200a8b358bc14857da07424b289c5ba6a85277'},
         "code": [{'path': 'python/src/azoth/eos/reference/eos_cg_phase.py', 'sha256': '86f193e9a23f4ccea0c255c301a6cbc9d30ec0e5b5ae2a102de02d8320499b8e'}, {'path': 'crates/azoth-eos/src/eos_cg_phase.rs', 'sha256': 'c3137a5714e5fdb5ce6aaa845562c43506e236bb5e6e849b08fc46c342d07f53'}],
         "source": 'Gernert, J.; Span, R. (2016)',
         "verification": 'partially_verified',
@@ -1283,7 +1283,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.eos_cg_properties': {
         "calc_id": 'eos.eos_cg_properties',
         "name": 'EOS-CG property vector at a molar density',
-        "spec": {'path': 'specs/models/eos/eos_cg_properties.toml', 'sha256': '5e077b6859abfb67c72557294290ffe1be918ac59f1395471bd847bac3e7e965'},
+        "spec": {'path': 'specs/models/eos/eos_cg_properties.toml', 'sha256': 'db2fb7b0724629655cb3e9f54cfbc66b74f0103519495e5fdc77b29e5243c87d'},
         "code": [{'path': 'python/src/azoth/eos/reference/eos_cg_properties.py', 'sha256': '8b9def6d347dcd6ae056dea8066925db3d691d465b5cf79bcdcb57c1ec2e2db0'}, {'path': 'crates/azoth-eos/src/eos_cg_properties.rs', 'sha256': 'e3e6017973ab0290ff45c2b7a585912a699fa3055fbefa9ebc76fadffd834592'}],
         "source": 'Gernert, J.; Span, R. (2016)',
         "verification": 'verified',
@@ -1294,7 +1294,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.equilibrium_sound_speed': {
         "calc_id": 'eos.equilibrium_sound_speed',
         "name": 'Homogeneous-equilibrium speed of sound',
-        "spec": {'path': 'specs/models/eos/equilibrium_sound_speed.toml', 'sha256': 'c54f87596b36e4002cc4c6466f78f2909fb2d30698b81bfa9ae762f81c0f899c'},
+        "spec": {'path': 'specs/models/eos/equilibrium_sound_speed.toml', 'sha256': '20484d9260f5ef0339f15c40e06f23926338cdc56fbed3c76b95204298ccac1d'},
         "code": [{'path': 'python/src/azoth/eos/reference/equilibrium_sound_speed.py', 'sha256': '2c95a73f8ffbc7b74730a39ee84dc28973e62f57b9dbd87d1465c6540a3f19fb'}, {'path': 'crates/azoth-eos/src/equilibrium_sound_speed.rs', 'sha256': '51bcfcd70cd976039603a3733e47638b413d2a6c6358da8274979d4dc74b8e4a'}],
         "source": 'NeqSim thermo/util/EquilibriumSoundSpeed.java',
         "verification": 'partially_verified',
@@ -1305,7 +1305,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.erosion_prediction': {
         "calc_id": 'eos.erosion_prediction',
         "name": 'API RP 14E erosional velocity and DNV RP O501 sand erosion',
-        "spec": {'path': 'specs/calcs/eos/erosion_prediction.toml', 'sha256': '0a80a17fffd8cb7638ffc5fb8f5c2d5a64f106f44c89a760ed9f8fc060fc291f'},
+        "spec": {'path': 'specs/calcs/eos/erosion_prediction.toml', 'sha256': 'f3c748848a75985b5c2ee9c822e3426adb2fd083254642d8a876442560211192'},
         "code": [{'path': 'python/src/azoth/eos/reference/erosion_prediction.py', 'sha256': 'b1969b3d3e93432587ed910c557eec2ebb22fc40908bc8d4f32d4a5d37daafd8'}, {'path': 'crates/azoth-eos/src/erosion_prediction.rs', 'sha256': 'bdd1c7f268a5825f545e9bdfa4e576c9526b8717837e91e17fbdc55282aa5c50'}],
         "source": 'NeqSim master `ErosionPredictionCalculator`',
         "verification": 'partially_verified',
@@ -1316,7 +1316,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.filippov_conductivity': {
         "calc_id": 'eos.filippov_conductivity',
         "name": 'Liquid thermal conductivity from the Filippov mixing rule',
-        "spec": {'path': 'specs/models/eos/filippov_conductivity.toml', 'sha256': 'd44e9a8e3bf1119d58a953ef880e7bea542bfe24f03dbd9d9d4116a098d69f9d'},
+        "spec": {'path': 'specs/models/eos/filippov_conductivity.toml', 'sha256': '501eb326c4f2c914aac06d9b9a17479940a7d3d0c3d2316b22a74a1906afba8c'},
         "code": [{'path': 'python/src/azoth/eos/reference/filippov_conductivity.py', 'sha256': 'a7b09a5fb25ec11414c184c77dd9ff4574842304a39cca0e1b0618d558a0052a'}, {'path': 'crates/azoth-eos/src/filippov_conductivity.rs', 'sha256': 'd8d3805c2496c9357666f996d560f4b77b8131b83dfac33eb301fdaa392c6cad'}],
         "source": 'NeqSim master `FilippovConductivityMethod`',
         "verification": 'partially_verified',
@@ -1327,7 +1327,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.firozabadi_ramley_interface_tension': {
         "calc_id": 'eos.firozabadi_ramley_interface_tension',
         "name": 'Interface tension from the Firoozabadi-Ramey correlation',
-        "spec": {'path': 'specs/calcs/eos/firozabadi_ramley_interface_tension.toml', 'sha256': '633cad75a855a8bb8388432967ffe89cc95dd18ef963c69053dd063d12d17e48'},
+        "spec": {'path': 'specs/calcs/eos/firozabadi_ramley_interface_tension.toml', 'sha256': 'a2ca21c58697dbde902da825663bab07184b58b1124a2570b5c3384ff8562c9a'},
         "code": [{'path': 'python/src/azoth/eos/reference/firozabadi_ramley_interface_tension.py', 'sha256': '0b6478df00a00c60ee6f33f5903d98993d9dbe3d7e0737ff56e18de3bf4a787a'}, {'path': 'crates/azoth-eos/src/firozabadi_ramley_interface_tension.rs', 'sha256': '42f3f193c34fc308fecddb1add64a53ce7ebc0071ef1e187475840e5bbdc1c32'}],
         "source": 'NeqSim master `FirozabadiRamleyInterfaceTension`',
         "verification": 'partially_verified',
@@ -1338,7 +1338,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.flory_huggins_asphaltene': {
         "calc_id": 'eos.flory_huggins_asphaltene',
         "name": 'Flory-Huggins asphaltene precipitation at a state',
-        "spec": {'path': 'specs/models/eos/flory_huggins_asphaltene.toml', 'sha256': 'd778e8dc793625f46393312c845b5acd7dcf1c1b27976a5a56fd5d3eaf547528'},
+        "spec": {'path': 'specs/models/eos/flory_huggins_asphaltene.toml', 'sha256': 'ef343241ba7851f7353d04d2a1a0d40b8cb07629a2f7a4f4b20cd4d4ea8b222c'},
         "code": [{'path': 'python/src/azoth/eos/reference/flory_huggins_asphaltene.py', 'sha256': '5f71e3139cd62b60ee83545a144802ef71ebc06b5c233b564a6af975e8290c00'}, {'path': 'crates/azoth-eos/src/flory_huggins_asphaltene.rs', 'sha256': 'cffc7f64b8ea18e196cd1730149c5c992d7e1fbcf56311d769209158d234597e'}],
         "source": 'NeqSim master `FloryHugginsAsphalteneModel`',
         "verification": 'partially_verified',
@@ -1349,7 +1349,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.flory_huggins_asphaltene_onset': {
         "calc_id": 'eos.flory_huggins_asphaltene_onset',
         "name": 'Flory-Huggins asphaltene onset pressures',
-        "spec": {'path': 'specs/models/eos/flory_huggins_asphaltene_onset.toml', 'sha256': '6f574e1aeec3165023294ba25611d41f693542235fecb1b4cd1a80032e2565a5'},
+        "spec": {'path': 'specs/models/eos/flory_huggins_asphaltene_onset.toml', 'sha256': '493ae5f1cec44c26bdd916148c5c20c009c8dc78f5ae8758d280b14804ca3812'},
         "code": [{'path': 'python/src/azoth/eos/reference/flory_huggins_asphaltene_onset.py', 'sha256': '13e6c0e757f2f7a6608741e0cfd8a5fdf0b86b8750a42a0333a665992bdf24bc'}, {'path': 'crates/azoth-eos/src/flory_huggins_asphaltene_onset.rs', 'sha256': 'ac13535fab306890b8142a1912ca132a252e74db0892412b49d9ef76903c3a16'}],
         "source": 'NeqSim master `FloryHugginsAsphalteneModel`',
         "verification": 'partially_verified',
@@ -1360,7 +1360,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.flowline_scale_profile': {
         "calc_id": 'eos.flowline_scale_profile',
         "name": "Mineral-scale saturation indices along a flowline's temperature and pressure profile",
-        "spec": {'path': 'specs/models/eos/flowline_scale_profile.toml', 'sha256': 'f5db3ca1fd39ecd0ff1d75155f3dc2f4b237a5896dc70c89b0502c03c69768fd'},
+        "spec": {'path': 'specs/models/eos/flowline_scale_profile.toml', 'sha256': '013b47b7c7e15db7fba68e589512294a51ecf7ebb41f6587489c36b94e6a05a0'},
         "code": [{'path': 'python/src/azoth/eos/reference/flowline_scale_profile.py', 'sha256': 'deccb3ad8d2ff49dcac5d85d4f73ec140b3ca68b43423e20f866e4c80229baa7'}, {'path': 'crates/azoth-eos/src/flowline_scale_profile.rs', 'sha256': '629314b2d18e258442eae05704dd34908f5df5092495db6e64d84b979690bd09'}],
         "source": 'NeqSim master `FlowlineScaleProfile`',
         "verification": 'partially_verified',
@@ -1371,7 +1371,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.freezing_point': {
         "calc_id": 'eos.freezing_point',
         "name": 'Freezing-point temperature',
-        "spec": {'path': 'specs/models/eos/freezing_point.toml', 'sha256': '4006fd5bbcebe7039edacd22023f2ac9d1ea8f3bd26a5afb198f56b3e2cab856'},
+        "spec": {'path': 'specs/models/eos/freezing_point.toml', 'sha256': '8436ad22f52800eec9adba9aa284b05d6eeb5d37af607fad23b9780134b52150'},
         "code": [{'path': 'python/src/azoth/eos/reference/freezing_point.py', 'sha256': 'e7991c66a672d866d60fac22488b4db5a890457769c8093ed04bc08be97b37b4'}, {'path': 'crates/azoth-eos/src/freezing_point.rs', 'sha256': 'd3780e18ad2a11e09416d4dd8e4c787c688f6b3f5d7b13da73c095d06fe22f3b'}],
         "source": 'NeqSim master `FreezingPointTemperatureFlash`',
         "verification": 'partially_verified',
@@ -1382,7 +1382,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.freundlich_adsorption': {
         "calc_id": 'eos.freundlich_adsorption',
         "name": 'Freundlich adsorption isotherm',
-        "spec": {'path': 'specs/calcs/eos/freundlich_adsorption.toml', 'sha256': 'a03d68df4aa11cfee9b01b3270485270fe9f110c25c33ff3a3e6954d376c7c82'},
+        "spec": {'path': 'specs/calcs/eos/freundlich_adsorption.toml', 'sha256': 'e929204d56c73b04d63a163170d7e98f1bc2d454e249ce1c71ffb77c76cde096'},
         "code": [{'path': 'python/src/azoth/eos/reference/freundlich_adsorption.py', 'sha256': '2ee1f9f5148e465aeb122990c90bc78318d356708b2ebee05662fb0c216b41c7'}, {'path': 'crates/azoth-eos/src/freundlich_adsorption.rs', 'sha256': 'a0d67d833726dde5dae63d273bfda67bbacf6da09372146d14a0959cd1c7736a'}],
         "source": 'Freundlich, H. (1906)',
         "verification": 'partially_verified',
@@ -1393,7 +1393,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.friction_theory_conductivity': {
         "calc_id": 'eos.friction_theory_conductivity',
         "name": 'Thermal conductivity from the friction-theory residual',
-        "spec": {'path': 'specs/models/eos/friction_theory_conductivity.toml', 'sha256': 'd2c4bde0f9a21c30c41e18c8657110e01c33c90636a674bd7ae63254c8caad32'},
+        "spec": {'path': 'specs/models/eos/friction_theory_conductivity.toml', 'sha256': '461db278fc5f99418d79e4c83fb1d3675871128f694700a0ef66e1e77a257674'},
         "code": [{'path': 'python/src/azoth/eos/reference/friction_theory_conductivity.py', 'sha256': '025866636ebc801835ed393004e859347b5bbb919b8e51eabcb4426924793428'}, {'path': 'crates/azoth-eos/src/friction_theory_conductivity.rs', 'sha256': '47e0f7881b77cc3a044e66081256f4bf1eb5f7d9f48b565c29e5d9f6cb54b1f5'}],
         "source": 'NeqSim master `FrictionTheoryConductivityMethod`',
         "verification": 'partially_verified',
@@ -1404,7 +1404,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.friction_theory_viscosity': {
         "calc_id": 'eos.friction_theory_viscosity',
         "name": 'Viscosity from the friction theory of Quinones-Cisneros and Firoozabadi',
-        "spec": {'path': 'specs/models/eos/friction_theory_viscosity.toml', 'sha256': '513d4f6e8aa5e705192f8b69e9b08ca1850e9a84609f2ff4e4e7d82e8a6f1332'},
+        "spec": {'path': 'specs/models/eos/friction_theory_viscosity.toml', 'sha256': '00d688b8c8e1f35916b3c0797b39532c0575b657abac89e591a07379d0c6de11'},
         "code": [{'path': 'python/src/azoth/eos/reference/friction_theory_viscosity.py', 'sha256': '65194a76a9ec23317c147cdd4185495db44323617caab7a88868fecbe988828d'}, {'path': 'crates/azoth-eos/src/friction_theory_viscosity.rs', 'sha256': 'adbfbe612310a5f864894454858c8a320935c26432b85bfe92d8749ea39af82f'}],
         "source": 'NeqSim master `FrictionTheoryViscosityMethod`',
         "verification": 'partially_verified',
@@ -1415,7 +1415,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.fuller_schettler_giddings_diffusivity': {
         "calc_id": 'eos.fuller_schettler_giddings_diffusivity',
         "name": 'Gas binary diffusivity from the Fuller-Schettler-Giddings correlation',
-        "spec": {'path': 'specs/calcs/eos/fuller_schettler_giddings_diffusivity.toml', 'sha256': '62de1b60d8f1aa49aca30710bfdf1551a2e3376c085712b4a4237b6300b1381d'},
+        "spec": {'path': 'specs/calcs/eos/fuller_schettler_giddings_diffusivity.toml', 'sha256': 'd452c813134e48f4ecaff1dab0483e341fd300fa4712ede2956079b1458a82db'},
         "code": [{'path': 'python/src/azoth/eos/reference/fuller_schettler_giddings_diffusivity.py', 'sha256': 'c1873e34dc34feb18b2f6ec82e993bbd21bab0bacdcf45d3927fd66a03d891be'}, {'path': 'crates/azoth-eos/src/fuller_schettler_giddings_diffusivity.rs', 'sha256': 'f719bc7febc0ec100a6d96656ec1269d23753a0698272f5a8b4839058d530a5b'}],
         "source": 'Fuller, E. N.; Schettler, P. D.; Giddings, J. C. (1966)',
         "verification": 'partially_verified',
@@ -1426,7 +1426,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.furst_electrolyte_mod2004_phase': {
         "calc_id": 'eos.furst_electrolyte_mod2004_phase',
         "name": 'Phase state of a Furst electrolyte fluid, 2004 revision',
-        "spec": {'path': 'specs/models/eos/furst_electrolyte_mod2004_phase.toml', 'sha256': 'fbfce7ebc36cea80f45d6aaadbe6150cd2497db053393d0f68bc66900db2c4a6'},
+        "spec": {'path': 'specs/models/eos/furst_electrolyte_mod2004_phase.toml', 'sha256': '78dbbbe0b5b5a3c0c7b078759478032d36f0d371d5041d8f9074ac6f0dc37f2b'},
         "code": [{'path': 'python/src/azoth/eos/reference/furst_electrolyte_mod2004_phase.py', 'sha256': '314993cd30d1fbae09ad1fe0ece7e531d90d1449e987ff3678a762c164761d14'}, {'path': 'crates/azoth-eos/src/furst_electrolyte_mod2004_phase.rs', 'sha256': 'b3cbc7620b592e064c7f1c4696a6acfc943cabe1d280291915e8df5be2f081dc'}],
         "source": 'NeqSim master `SystemFurstElectrolyteEosMod2004`',
         "verification": 'partially_verified',
@@ -1437,7 +1437,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.furst_electrolyte_phase': {
         "calc_id": 'eos.furst_electrolyte_phase',
         "name": 'Phase state of a Furst electrolyte fluid',
-        "spec": {'path': 'specs/models/eos/furst_electrolyte_phase.toml', 'sha256': '491de6914d2782a6ef67f1da47bb0f9a1d267720a1da866f627d52f1f40b7b58'},
+        "spec": {'path': 'specs/models/eos/furst_electrolyte_phase.toml', 'sha256': '35c32c4ace448a6317be8b66913f6a8cb1e9454db223eefd6b94f3f68417dd93'},
         "code": [{'path': 'python/src/azoth/eos/reference/furst_electrolyte_phase.py', 'sha256': '60fcf6e233ea287eb7523ad9f9ab0b060ec43da0ea652d2b2cd0510f5c43061b'}, {'path': 'crates/azoth-eos/src/furst_electrolyte_phase.rs', 'sha256': 'b784a7bf96107accecff5e0113e8ec4973ba7129d87e7ade20bb364c07349f37'}],
         "source": 'NeqSim master `SystemFurstElectrolyteEos`',
         "verification": 'verified',
@@ -1448,7 +1448,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.ge_flash': {
         "calc_id": 'eos.ge_flash',
         "name": 'Gamma-phi flash with a named activity-coefficient liquid',
-        "spec": {'path': 'specs/models/eos/ge_flash.toml', 'sha256': 'ea94ba82a0e94c7dc13f9289274c557d5c4cb62dbe102187f7291c26a2d36e42'},
+        "spec": {'path': 'specs/models/eos/ge_flash.toml', 'sha256': '77a15a3cad4b28dbbd8cb392508813e6a6f35f3789712625e3717f58df849bb9'},
         "code": [{'path': 'python/src/azoth/eos/reference/ge_flash.py', 'sha256': '4bdaaaac3918feade8c78de1f5bbfe2092ee0db711ff740818b1c3436ca489c5'}, {'path': 'crates/azoth-eos/src/ge_flash.rs', 'sha256': '4ab4797d3bc81a4f6ea975e29f7c20e0b2d54baafceb1dc282de6bc37a443e90'}],
         "source": 'NeqSim master `SystemEosGE`',
         "verification": 'partially_verified',
@@ -1459,7 +1459,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.ge_nrtl_flash': {
         "calc_id": 'eos.ge_nrtl_flash',
         "name": 'Gamma-phi flash with an NRTL liquid',
-        "spec": {'path': 'specs/models/eos/ge_nrtl_flash.toml', 'sha256': '26258f383e3747c13979f33cef683942c0f001ee033f7d191c544e6bcac97d2f'},
+        "spec": {'path': 'specs/models/eos/ge_nrtl_flash.toml', 'sha256': '8ee5799632e9d9f2c928e339ca20b03c85ca5a699d77891b977daf865b157026'},
         "code": [{'path': 'python/src/azoth/eos/reference/ge_nrtl_flash.py', 'sha256': 'cd8b5ba073cab555df5dc096f4ce8369ee0e41aa09e6f314931976396de82813'}, {'path': 'crates/azoth-eos/src/ge_nrtl_flash.rs', 'sha256': 'df0d1aa68630a8c866a77828d0fae5c2c2386c1a29e7b56a8e0969f0d260a121'}],
         "source": 'NeqSim master `SystemEosGE`',
         "verification": 'partially_verified',
@@ -1470,7 +1470,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.ge_nrtl_phase': {
         "calc_id": 'eos.ge_nrtl_phase',
         "name": 'Fugacity coefficients of an NRTL activity-coefficient liquid',
-        "spec": {'path': 'specs/models/eos/ge_nrtl_phase.toml', 'sha256': '88190d3403a78e646ea8cfa1216ddd47937a76e9d92a9d78c3cec01eebbf4b5f'},
+        "spec": {'path': 'specs/models/eos/ge_nrtl_phase.toml', 'sha256': '89b5b749b8d5cc49a262ea388750356ed19d12c1927cd65470203a37f603dbf1'},
         "code": [{'path': 'python/src/azoth/eos/reference/ge_nrtl_phase.py', 'sha256': 'ad1c8fe02f446e65f47aaee112e7cc26ddec13e1aeb379f87d23df4fd421c98a'}, {'path': 'crates/azoth-eos/src/ge_nrtl_phase.rs', 'sha256': '995e674edc88dc3343440562845442d4af9566e3af81158d0548bd2c4a47da8f'}],
         "source": 'NeqSim master `PhaseGENRTL`',
         "verification": 'partially_verified',
@@ -1481,7 +1481,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.ge_unifac_phase': {
         "calc_id": 'eos.ge_unifac_phase',
         "name": 'Fugacity coefficients of a UNIFAC activity-coefficient liquid',
-        "spec": {'path': 'specs/models/eos/ge_unifac_phase.toml', 'sha256': 'ff233b04f2e7c4768025637818eba2f4d38aa3ac099e5986ee501d00f0cf0320'},
+        "spec": {'path': 'specs/models/eos/ge_unifac_phase.toml', 'sha256': 'b3336eb6ef63a6ef800dbbe22285d49ac347f6542d28ee1f3bf9a879cb46866c'},
         "code": [{'path': 'python/src/azoth/eos/reference/ge_unifac_phase.py', 'sha256': '399ca772a939585e12d09666315f3a2c2382d529aaa23c9f9645e5aae5bf8244'}, {'path': 'crates/azoth-eos/src/ge_unifac_phase.rs', 'sha256': '02fed59e888bdfe6940ff2999510ba349ad107ef662e6e8aca777bec87630d93'}],
         "source": 'NeqSim master `PhaseGEUnifac`',
         "verification": 'partially_verified',
@@ -1492,7 +1492,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.ge_unifac_psrk_phase': {
         "calc_id": 'eos.ge_unifac_psrk_phase',
         "name": 'Fugacity coefficients of a UNIFAC-PSRK activity-coefficient liquid',
-        "spec": {'path': 'specs/models/eos/ge_unifac_psrk_phase.toml', 'sha256': '9613f264296bc1621f6dcc38ba447ef240599657f506814c93b8be597b756f69'},
+        "spec": {'path': 'specs/models/eos/ge_unifac_psrk_phase.toml', 'sha256': 'ebb0fecfe399d89989f5c72706d2f5e793ee87ca8c68c9880b20fe364a7aed28'},
         "code": [{'path': 'python/src/azoth/eos/reference/ge_unifac_psrk_phase.py', 'sha256': '52fbf9184dc73ff6b25fd20be64433edca5c308a6475fab182cc95c5e662e41a'}, {'path': 'crates/azoth-eos/src/ge_unifac_psrk_phase.rs', 'sha256': '9a9c223350b2b9554a712439496d0d5fff351244dc3e6508eec2349bde4be459'}],
         "source": 'NeqSim master `PhaseGEUnifacPSRK`',
         "verification": 'partially_verified',
@@ -1503,7 +1503,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.ge_unifac_umrpru_phase': {
         "calc_id": 'eos.ge_unifac_umrpru_phase',
         "name": 'Fugacity coefficients of a UNIFAC-UMR-PRU activity-coefficient liquid',
-        "spec": {'path': 'specs/models/eos/ge_unifac_umrpru_phase.toml', 'sha256': '96a5cfd45358dd0a64a52059ce387e330ede6e3096803466ea879c3aca875ee8'},
+        "spec": {'path': 'specs/models/eos/ge_unifac_umrpru_phase.toml', 'sha256': '4b8ae28113ef8b79158b9dc9f095456f6d1cd1e472b835322006e7ce492d5c14'},
         "code": [{'path': 'python/src/azoth/eos/reference/ge_unifac_umrpru_phase.py', 'sha256': 'd9a835fd24324749d202b87eedfb8a83d39b66e2aa34421621a10676a8070938'}, {'path': 'crates/azoth-eos/src/ge_unifac_umrpru_phase.rs', 'sha256': 'f1846a6b599cf3aa55b3b473a52b81c220293a658990b11f3dadc35271650c08'}],
         "source": 'NeqSim master `PhaseGEUnifacUMRPRU`',
         "verification": 'partially_verified',
@@ -1514,7 +1514,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.ge_uniquac_phase': {
         "calc_id": 'eos.ge_uniquac_phase',
         "name": 'Fugacity coefficients of a UNIQUAC activity-coefficient liquid',
-        "spec": {'path': 'specs/models/eos/ge_uniquac_phase.toml', 'sha256': 'fdf2ba795607a517bc14c15a123abf9a47727fd3fb59fd2cfc7132c6e3a797f2'},
+        "spec": {'path': 'specs/models/eos/ge_uniquac_phase.toml', 'sha256': '636b9578ba3df790f192984c2aaeeb22725e1bcc4d6f45b3e3f025d7a4b97f66'},
         "code": [{'path': 'python/src/azoth/eos/reference/ge_uniquac_phase.py', 'sha256': '6eaccbf88f293d57b8459a4d9aaeb2e5f720689da9411066d8228a153f2188b1'}, {'path': 'crates/azoth-eos/src/ge_uniquac_phase.rs', 'sha256': 'ae3560fdc55ef50a3326ac3e41e4d8028ea5be9a3f5ca404c4cf4ddc3a32d67c'}],
         "source": 'NeqSim master `PhaseGEUniquac`',
         "verification": 'partially_verified',
@@ -1525,7 +1525,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.ge_van_laar_acid_phase': {
         "calc_id": 'eos.ge_van_laar_acid_phase',
         "name": 'Fugacity coefficients of the water-nitric-sulfuric acid liquid',
-        "spec": {'path': 'specs/models/eos/ge_van_laar_acid_phase.toml', 'sha256': 'd13bc17048dce89d9b8e69abe47fa7e4cbf4917c73ed8c0e6d84958c273bda59'},
+        "spec": {'path': 'specs/models/eos/ge_van_laar_acid_phase.toml', 'sha256': '12bc6a529472a21f95d68988a19764d3fde0cbe40945edd52416be4956a47aef'},
         "code": [{'path': 'python/src/azoth/eos/reference/ge_van_laar_acid_phase.py', 'sha256': 'f930cb51bab877752c013c3071c7cc68bbe13f6dfae0b0c9cdc74edadc8b98ce'}, {'path': 'crates/azoth-eos/src/ge_van_laar_acid_phase.rs', 'sha256': '11492565ca8c93e444848f432a8b20b04ca120e1e6f14df93dff5ff72c3e4554'}],
         "source": 'NeqSim master `PhaseGEVanLaarAcid`',
         "verification": 'partially_verified',
@@ -1536,7 +1536,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.ge_wilson_phase': {
         "calc_id": 'eos.ge_wilson_phase',
         "name": 'Fugacity coefficients of a Wilson activity-coefficient liquid',
-        "spec": {'path': 'specs/models/eos/ge_wilson_phase.toml', 'sha256': '20a79aa85b69dcb027b0b2ca922a5c96fd4c7b25adef24995ab1ec176e36e60d'},
+        "spec": {'path': 'specs/models/eos/ge_wilson_phase.toml', 'sha256': '534bd2c17bdf726520c98f24065517679b42e6e279917c9284bd2d8c15a97feb'},
         "code": [{'path': 'python/src/azoth/eos/reference/ge_wilson_phase.py', 'sha256': '419242012d1bcfde4e5b539d7f1c5c6972377d6e4a4e7fa8d0dd75bf2586aca3'}, {'path': 'crates/azoth-eos/src/ge_wilson_phase.rs', 'sha256': '64d47b4eef5ba78a0924244482f9e140a24b0a2099cf89e29ad40f6384e937c6'}],
         "source": 'NeqSim master `PhaseGEWilson`',
         "verification": 'partially_verified',
@@ -1547,7 +1547,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.genrtl_modified_activity_coefficients': {
         "calc_id": 'eos.genrtl_modified_activity_coefficients',
         "name": 'The modified NRTL activity coefficients of a GE-to-EOS mixing rule',
-        "spec": {'path': 'specs/models/eos/genrtl_modified_activity_coefficients.toml', 'sha256': '74762fb7886141f6af4379167229aa70f47c30d374a013cdda71575619b8d90e'},
+        "spec": {'path': 'specs/models/eos/genrtl_modified_activity_coefficients.toml', 'sha256': 'd312e50d1ecc46200a65eed2b291ad3bd00cbf0438f96ae59b03f956709ada31'},
         "code": [{'path': 'python/src/azoth/eos/reference/genrtl_modified_activity_coefficients.py', 'sha256': '1e32b0edc6b4b66d632780c6b825725395465c66e95a49ac8fc987d3971f1d86'}, {'path': 'crates/azoth-eos/src/genrtl_modified_activity_coefficients.rs', 'sha256': '701465d9e1269faf86db05d84346a0a6d1eb82ad227a24e3c24cda0e638e0ff1'}],
         "source": 'NeqSim master `ComponentGENRTLmodifiedHV.getGamma` and `ComponentGENRTLmodifiedWS.getGamma`',
         "verification": 'partially_verified',
@@ -1558,7 +1558,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.genrtl_modified_phase': {
         "calc_id": 'eos.genrtl_modified_phase',
         "name": 'Fugacity coefficients of a modified-NRTL activity-coefficient liquid',
-        "spec": {'path': 'specs/models/eos/genrtl_modified_phase.toml', 'sha256': '93e141942adde525ff479865eeacfea5cc531004ec3759c40e6f0d11afe33a68'},
+        "spec": {'path': 'specs/models/eos/genrtl_modified_phase.toml', 'sha256': 'cdec5c8b68e4b8e84b4176e0a44214c0093b086fad1834342754de3041417d0d'},
         "code": [{'path': 'python/src/azoth/eos/reference/genrtl_modified_phase.py', 'sha256': '9d8f67fb908946a01c0386c7d1cd056042347bad04512ccaf9b7cd26d77879a4'}, {'path': 'crates/azoth-eos/src/genrtl_modified_phase.rs', 'sha256': 'acb7407ad546192ed0f885cd26b927621baa648e53e2ecd64cff79a703aaa3f9'}],
         "source": 'NeqSim master `PhaseGENRTLmodifiedHV` and `PhaseGENRTLmodifiedWS`',
         "verification": 'partially_verified',
@@ -1569,7 +1569,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.gerg2008_eos_phase': {
         "calc_id": 'eos.gerg2008_eos_phase',
         "name": 'GERG-2008 phase state with fugacity coefficients',
-        "spec": {'path': 'specs/models/eos/gerg2008_eos_phase.toml', 'sha256': '21a6a0bb0e3b68fa0e51f93a123aa7551df36764a4f613e2b447d8f9f9b251c3'},
+        "spec": {'path': 'specs/models/eos/gerg2008_eos_phase.toml', 'sha256': 'ca70907e59c1843f294b3915895cdfd0bf63cb000bcb6516f85a19084d20bb79'},
         "code": [{'path': 'python/src/azoth/eos/reference/gerg2008_eos_phase.py', 'sha256': '4d78544bc569e1bdfecb72190161b54811f500e2cbe39b0855d165ce5a287739'}, {'path': 'crates/azoth-eos/src/gerg2008_eos_phase.rs', 'sha256': '18df937258b174cef5be168ca7ecf460a00a17a2eb3cfde328a980cd73dbc3c0'}],
         "source": 'Kunz, O.; Wagner, W. (2012)',
         "verification": 'partially_verified',
@@ -1580,7 +1580,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.gerg2008_h2_phase': {
         "calc_id": 'eos.gerg2008_h2_phase',
         "name": 'GERG-2008-H2 phase state',
-        "spec": {'path': 'specs/models/eos/gerg2008_h2_phase.toml', 'sha256': '695f7c4842388b5b47266f547e2b25372c9cd6c2eaf30a261d96359281a14cb8'},
+        "spec": {'path': 'specs/models/eos/gerg2008_h2_phase.toml', 'sha256': '37dc675a4baf291ae87c5cc4794a3fbc2595448a0dadd613aac95b802e53841f'},
         "code": [{'path': 'python/src/azoth/eos/reference/gerg2008_h2_phase.py', 'sha256': 'b51f8dbcd4c017674a8a94ab818413157cb47851eab52b1dccbaab5124c2d23a'}, {'path': 'crates/azoth-eos/src/gerg2008_h2_phase.rs', 'sha256': 'cf50955abf7cf3ded6627af6dcc4efb84085e0f3510729e2356ee3089545b035'}],
         "source": 'Beckmüller et al. (2022)',
         "verification": 'partially_verified',
@@ -1591,7 +1591,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.gerg2008_nh3_phase': {
         "calc_id": 'eos.gerg2008_nh3_phase',
         "name": 'GERG-2008-NH3 phase state',
-        "spec": {'path': 'specs/models/eos/gerg2008_nh3_phase.toml', 'sha256': '8ea32aec9420dd95dedefe1d630a090be91777682fc5110874206c90c7b5b5ee'},
+        "spec": {'path': 'specs/models/eos/gerg2008_nh3_phase.toml', 'sha256': '41f893837e22e40866b1116f7cef16d1fd0aa8b27d36f658b13c462567081e36'},
         "code": [{'path': 'python/src/azoth/eos/reference/gerg2008_nh3_phase.py', 'sha256': '2f3e6a416ed1ed38feadcc3b9ac11d11fb92e2efe07fc086958d2d1dc475e4dc'}, {'path': 'crates/azoth-eos/src/gerg2008_nh3_phase.rs', 'sha256': 'f0ac80847012256e4761220a4bc405e9f8e2cf1a5e3fb879c106ac3fdc0e3727'}],
         "source": 'Neumann et al. (2020)',
         "verification": 'partially_verified',
@@ -1602,7 +1602,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.gerg2008_ph_flash': {
         "calc_id": 'eos.gerg2008_ph_flash',
         "name": 'GERG-2008 single-phase pressure-enthalpy flash',
-        "spec": {'path': 'specs/models/eos/gerg2008_ph_flash.toml', 'sha256': '997e36465e42cd70fdd106535e26824106b23de6933516d5af2a153b5dec9e65'},
+        "spec": {'path': 'specs/models/eos/gerg2008_ph_flash.toml', 'sha256': '4f8e1d6230de191c25a4234e18940bc19904862d3e80b2e542fa0c9b14c05c77'},
         "code": [{'path': 'python/src/azoth/eos/reference/gerg2008_ph_flash.py', 'sha256': '46a6c19c4c54a85dddd64d99c2267077414f7b419e66f16fe9ddd8937daa97e6'}, {'path': 'crates/azoth-eos/src/gerg2008_ph_flash.rs', 'sha256': '4ead834cf72a25d2d6d9839f9293a1e20cd63ce152d2a2fd397aa4f8ae4e434d'}],
         "source": 'Kunz, O.; Wagner, W. (2012)',
         "verification": 'partially_verified',
@@ -1613,7 +1613,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.gerg2008_phase': {
         "calc_id": 'eos.gerg2008_phase',
         "name": 'GERG-2008 phase state',
-        "spec": {'path': 'specs/models/eos/gerg2008_phase.toml', 'sha256': '6e009b870755fc037df1070a863291eeef7901cae9008215356db9a6895cd340'},
+        "spec": {'path': 'specs/models/eos/gerg2008_phase.toml', 'sha256': '76ba9b2012bdb5149bbae632b68281bd97a4685c6007012f2e091fcb1d9251f4'},
         "code": [{'path': 'python/src/azoth/eos/reference/gerg2008_phase.py', 'sha256': '338d0cba9d4e9f4c0b804eac37085939bfbc95c7f715f727263f6769eda838bf'}, {'path': 'crates/azoth-eos/src/gerg2008_phase.rs', 'sha256': '65f2e199f27e12437bd1072d58d83a43890a68a27067f94dd07b44b19009d08f'}],
         "source": 'Kunz, O.; Wagner, W. (2012)',
         "verification": 'partially_verified',
@@ -1624,7 +1624,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.gerg2008_ps_flash': {
         "calc_id": 'eos.gerg2008_ps_flash',
         "name": 'GERG-2008 single-phase pressure-entropy flash',
-        "spec": {'path': 'specs/models/eos/gerg2008_ps_flash.toml', 'sha256': '38a00672ba722f10301754cb2b67d4e22c58e2b981a31ab4aedf85598bd72637'},
+        "spec": {'path': 'specs/models/eos/gerg2008_ps_flash.toml', 'sha256': '526943fb510cb1cb930d4f4b05d458e71bd77a2da91564fcec15662151dbf047'},
         "code": [{'path': 'python/src/azoth/eos/reference/gerg2008_ps_flash.py', 'sha256': '7763cf103c1feba79ec518c8d07da1aad469559fce1d50b2dd403e78c77c7386'}, {'path': 'crates/azoth-eos/src/gerg2008_ps_flash.rs', 'sha256': '6f8e9c3813bb7f86e3d6552cb29eeec9eedcfdfee001c5e097c92df8aac0e308'}],
         "source": 'Kunz, O.; Wagner, W. (2012)',
         "verification": 'partially_verified',
@@ -1635,7 +1635,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.gerg_water_alpha': {
         "calc_id": 'eos.gerg_water_alpha',
         "name": 'GERG water alpha function',
-        "spec": {'path': 'specs/calcs/eos/gerg_water_alpha.toml', 'sha256': 'bfd89af4140526e2c307d93bcd8d7c516dd21362275f9cce573d85fdaad72f83'},
+        "spec": {'path': 'specs/calcs/eos/gerg_water_alpha.toml', 'sha256': '70140f722c6f3c9782c3aeb5e1cd0d995d764a306dfc67ed5da0fd1cca0ea00a'},
         "code": [{'path': 'python/src/azoth/eos/reference/gerg_water_alpha.py', 'sha256': '32984a5340c74cbd6e620385bb92835e0468c1b3dbfcc3bbc0ef9802e1c82a67'}, {'path': 'crates/azoth-eos/src/gerg_water_alpha.rs', 'sha256': '1aed2a1335d095abc734c718ce6964e7b34944fc7fcc105590402f54c1054a4e'}],
         "source": 'NeqSim master `AttractiveTermGERG`',
         "verification": 'partially_verified',
@@ -1646,7 +1646,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.gerg_water_phase': {
         "calc_id": 'eos.gerg_water_phase',
         "name": 'GERG-water Peng-Robinson phase state',
-        "spec": {'path': 'specs/models/eos/gerg_water_phase.toml', 'sha256': 'd66e807cd2e5512454ceaef94f76f6030f147207c576e360173de9e2b3a24cfc'},
+        "spec": {'path': 'specs/models/eos/gerg_water_phase.toml', 'sha256': '33c48f8117b674b0b67932807b33c3138218d66a7f01c1db0e8190c547f82a44'},
         "code": [{'path': 'python/src/azoth/eos/reference/gerg_water_phase.py', 'sha256': '66051fd072273ee5f086c2f5e9bcc79767bdbc9ced032773227703cb41627bb0'}, {'path': 'crates/azoth-eos/src/gerg_water_phase.rs', 'sha256': 'ecde80c23be1acdf21722c2adf78c5ed3ae1f85a6e34ef4da3197696f0140a03'}],
         "source": 'NeqSim master `SystemGERGwaterEos`',
         "verification": 'verified',
@@ -1657,7 +1657,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.gt_surface_tension': {
         "calc_id": 'eos.gt_surface_tension',
         "name": 'Surface tension from the full gradient theory',
-        "spec": {'path': 'specs/models/eos/gt_surface_tension.toml', 'sha256': '714f74659ac6a4fb92533015112a5344f42d6625784b9ddc980d8f4f64bda053'},
+        "spec": {'path': 'specs/models/eos/gt_surface_tension.toml', 'sha256': '0b4260495e06e8859f667c4f1a4c49622fbcbdbc78ddd53c94f17a6a4e883c90'},
         "code": [{'path': 'python/src/azoth/eos/reference/gt_surface_tension.py', 'sha256': '86e2185a134fd9925dd54db85e7e6c8f30f191d1b1e5ba4912c7e701e05809a4'}, {'path': 'crates/azoth-eos/src/gt_surface_tension.rs', 'sha256': 'aa8a04c5fdf754e41c8655ab76338487725868f1f9ab40e14530e688c8f5ed2e'}],
         "source": 'NeqSim master `GTSurfaceTensionFullGT`',
         "verification": 'partially_verified',
@@ -1668,7 +1668,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.gt_surface_tension_simple': {
         "calc_id": 'eos.gt_surface_tension_simple',
         "name": 'Surface tension from the simplified gradient theory',
-        "spec": {'path': 'specs/models/eos/gt_surface_tension_simple.toml', 'sha256': 'cb5e1373106c6934da7ab86e8019b3fd33a17e84c152fca59e29d914be7b7993'},
+        "spec": {'path': 'specs/models/eos/gt_surface_tension_simple.toml', 'sha256': '8da0c15d959304f3b552ba392fa91473bb2bb1be0b7206f29476e528a3dd33fd'},
         "code": [{'path': 'python/src/azoth/eos/reference/gt_surface_tension_simple.py', 'sha256': '36acaa7ed9c6b8b4a58ad300c6437072408376009972e9eb5944be9d5dd941eb'}, {'path': 'crates/azoth-eos/src/gt_surface_tension_simple.rs', 'sha256': '90d6d2b727fe431b4e6b41823efeb53c30632e54499347c87bceb25b07792e7b'}],
         "source": 'NeqSim master `GTSurfaceTensionSimple`',
         "verification": 'partially_verified',
@@ -1679,7 +1679,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.hayduk_minhas_diffusivity': {
         "calc_id": 'eos.hayduk_minhas_diffusivity',
         "name": 'Liquid binary diffusivity from the Hayduk-Minhas correlation',
-        "spec": {'path': 'specs/calcs/eos/hayduk_minhas_diffusivity.toml', 'sha256': '0dd47936669e51bca703a0758e9c481483ac844049fe04ae65a1c6e79158a14e'},
+        "spec": {'path': 'specs/calcs/eos/hayduk_minhas_diffusivity.toml', 'sha256': 'a2d7dd4c946cc31db33db86fdc48915e4b3b57ff7948ac7d6a38ff814142c96a'},
         "code": [{'path': 'python/src/azoth/eos/reference/hayduk_minhas_diffusivity.py', 'sha256': 'f6ee5df7024662c9102f73baeaad6e08bf35b57b1bd8c0044e1346a9fea430c7'}, {'path': 'crates/azoth-eos/src/hayduk_minhas_diffusivity.rs', 'sha256': '1283fe136da2fe66473e3584d37a62add5188fc06de2e7cb68f8d8f63ddbac57'}],
         "source": 'Hayduk, W.; Minhas, B. S. (1982)',
         "verification": 'partially_verified',
@@ -1690,7 +1690,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.hc_dew_pressure': {
         "calc_id": 'eos.hc_dew_pressure',
         "name": 'HC dew-point pressure',
-        "spec": {'path': 'specs/models/eos/hc_dew_pressure.toml', 'sha256': '3359309142f4b94903d8bc458836f5c278931afdd153ed5212ddc844b259771e'},
+        "spec": {'path': 'specs/models/eos/hc_dew_pressure.toml', 'sha256': '1b01c7b7efe0bfb05161a393ddf1aa9452c9f506f815943886521ada874cf022'},
         "code": [{'path': 'python/src/azoth/eos/reference/hc_dew_pressure.py', 'sha256': 'a653e003542b974873cb0c3f99909a9ac46b6d867525ff14642f742b137495df'}, {'path': 'crates/azoth-eos/src/hc_dew_pressure.rs', 'sha256': '1f4611023a7bcb63a4355a03f8ddd0a1c49d6aa269a0f8b3a0e12e23c9ff2041'}],
         "source": 'NeqSim `HCdewPointPressureFlash` over `DewPointPressureFlash`',
         "verification": 'partially_verified',
@@ -1701,7 +1701,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.heat_of_vaporization': {
         "calc_id": 'eos.heat_of_vaporization',
         "name": "Heat of vaporisation from NeqSim's correlation",
-        "spec": {'path': 'specs/calcs/eos/heat_of_vaporization.toml', 'sha256': '31912b0941e18fcf764aea019b5af21b3cd46a85e74b5cca98fd3399a37aab01'},
+        "spec": {'path': 'specs/calcs/eos/heat_of_vaporization.toml', 'sha256': 'dfb79b8556a3c7123f13f6e2432bb5d24797b72984c2ff4ed31903c50e0f85d8'},
         "code": [{'path': 'python/src/azoth/eos/reference/heat_of_vaporization.py', 'sha256': '905d48e1a218bd35b93ed0738fb801a351b29fbb076a57a4662384665a4612d2'}, {'path': 'crates/azoth-eos/src/heat_of_vaporization.rs', 'sha256': '14b296df206e56e7bd620fd574e110791b0b872638ff9fd56e9c6d526b947c6f'}],
         "source": "NeqSim's `getPureComponentHeatOfVaporization`",
         "verification": 'verified',
@@ -1712,7 +1712,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.helium_phase': {
         "calc_id": 'eos.helium_phase',
         "name": 'Helium reference phase state',
-        "spec": {'path': 'specs/models/eos/helium_phase.toml', 'sha256': 'd28fab30b0c3482184019028b0a7383fae326ba0a68212f1c1028a2156aa901e'},
+        "spec": {'path': 'specs/models/eos/helium_phase.toml', 'sha256': '2ea8ef530950950a6d5080cc97025a3ceacd295d2afbd614779454e81e5c9194'},
         "code": [{'path': 'python/src/azoth/eos/reference/helium_phase.py', 'sha256': '7f11cfe6c6077aca57d021fd49f629349d07a2f4eed1d6fec60b15d0cd8ae1a2'}, {'path': 'crates/azoth-eos/src/helium_phase.rs', 'sha256': 'ee46dffba5f9d1c5560d3279ec07ff6a96c7bcae3981f202070feb52f21c1dbf'}],
         "source": 'Vega (NIST IR 8474) helium equation of state',
         "verification": 'partially_verified',
@@ -1723,7 +1723,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.high_pressure_diffusivity': {
         "calc_id": 'eos.high_pressure_diffusivity',
         "name": 'Liquid diffusivity with the Riazi-Whitson pressure correction',
-        "spec": {'path': 'specs/models/eos/high_pressure_diffusivity.toml', 'sha256': 'fcae23bc7a8e7939c9f6f5c6c8afcea73e4d207e1ef08a5b9c38f74136a6804d'},
+        "spec": {'path': 'specs/models/eos/high_pressure_diffusivity.toml', 'sha256': '3a3616495ac8f9048f8abc7d677cfe9d21f5f7972dfc547cf0710e2bba5891cb'},
         "code": [{'path': 'python/src/azoth/eos/reference/high_pressure_diffusivity.py', 'sha256': 'e35cb0b86baee782bcf01baa5534b91fc17120d9616e041cb0fd8f07887cd198'}, {'path': 'crates/azoth-eos/src/high_pressure_diffusivity.rs', 'sha256': '54c3b22e344be9519b7dbe9657107fe4ed5b52ce866b7dd84d605a3f7a99f0a2'}],
         "source": 'NeqSim master `HighPressureDiffusivity`',
         "verification": 'partially_verified',
@@ -1734,7 +1734,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.humid_air_dew_point': {
         "calc_id": 'eos.humid_air_dew_point',
         "name": 'Humid-air water dew point',
-        "spec": {'path': 'specs/calcs/eos/humid_air_dew_point.toml', 'sha256': '39a7db3fc1d60fc466322390dc55e57d6c45855499ee325c227e54ba6bd35c6b'},
+        "spec": {'path': 'specs/calcs/eos/humid_air_dew_point.toml', 'sha256': 'a21e339f7dec8b0bf3a5f0a010132baab0a5be2640022011aa565e33b6006fc7'},
         "code": [{'path': 'python/src/azoth/eos/reference/humid_air_dew_point.py', 'sha256': 'c52315c1cbaccb4ea3a5cbb00380c85ac4426b08c473aae33df0f3018c8758c8'}, {'path': 'crates/azoth-eos/src/humid_air_dew_point.rs', 'sha256': 'd442637c65dac2df155815bb69d38d5dafbdff49f53077741c8e12631a86adb1'}],
         "source": 'ASHRAE Fundamentals (2017), psychrometrics',
         "verification": 'partially_verified',
@@ -1745,7 +1745,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.humid_air_enthalpy': {
         "calc_id": 'eos.humid_air_enthalpy',
         "name": 'Humid-air specific enthalpy',
-        "spec": {'path': 'specs/calcs/eos/humid_air_enthalpy.toml', 'sha256': 'dd9df38c752a3dbc7de369e22be9e2a0f09979cd84f3af7fe4ad4bf766bca9b0'},
+        "spec": {'path': 'specs/calcs/eos/humid_air_enthalpy.toml', 'sha256': '91c546bce4e92c58fc52f62a00b82ccf9ced31a2df7d665b2a50cfe1ed38c2eb'},
         "code": [{'path': 'python/src/azoth/eos/reference/humid_air_enthalpy.py', 'sha256': '12d2be7fa10b637bb82cc39128ed46666a912e91c289fae171fc0c93b470337d'}, {'path': 'crates/azoth-eos/src/humid_air_enthalpy.rs', 'sha256': '1903b0deb90e60748473830709564964d482599d769ca6eb4f93f4f1c29e9e6a'}],
         "source": 'ASHRAE Fundamentals (2017), psychrometrics',
         "verification": 'partially_verified',
@@ -1756,7 +1756,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.humid_air_humidity_ratio': {
         "calc_id": 'eos.humid_air_humidity_ratio',
         "name": 'Humidity ratio from relative humidity',
-        "spec": {'path': 'specs/calcs/eos/humid_air_humidity_ratio.toml', 'sha256': '691b3d4411b29a32dfe7d41cfeb665e2b6e61414be2f947792cbff5f58dddd53'},
+        "spec": {'path': 'specs/calcs/eos/humid_air_humidity_ratio.toml', 'sha256': 'ccabe27dbba4c0272b6fe57027f7da132c53bd8cdaf55d8f7314476cb4db77bc'},
         "code": [{'path': 'python/src/azoth/eos/reference/humid_air_humidity_ratio.py', 'sha256': '50b29bb2d24258fe680e1f6fa64aa65fa8ce879f7fe8e1c86f1db8684927895f'}, {'path': 'crates/azoth-eos/src/humid_air_humidity_ratio.rs', 'sha256': 'bb058fd8e2129fe162929c24a1ff2c717683f4efd38b8585f6105326219bee23'}],
         "source": 'ASHRAE Fundamentals (2017), psychrometrics',
         "verification": 'partially_verified',
@@ -1767,7 +1767,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.humid_air_relative_humidity': {
         "calc_id": 'eos.humid_air_relative_humidity',
         "name": 'Relative humidity from humidity ratio',
-        "spec": {'path': 'specs/calcs/eos/humid_air_relative_humidity.toml', 'sha256': 'e5fda0425fc1f9c512102dcccddf9b2be112ee0a299f4becd8b2b2a7f7948ded'},
+        "spec": {'path': 'specs/calcs/eos/humid_air_relative_humidity.toml', 'sha256': '11db099eab27e52cab07a0e25f783bcf4b42e10bfe3968e11f5f3d7dc2b9b1d6'},
         "code": [{'path': 'python/src/azoth/eos/reference/humid_air_relative_humidity.py', 'sha256': 'f6287290c9aee9d1b9886b955e68464116822d32384e1805468d7dafaf6a08d8'}, {'path': 'crates/azoth-eos/src/humid_air_relative_humidity.rs', 'sha256': 'c78282a9b00bbda546614e9946709879b81cc3db5e5bdc60ed1ee44d6502e0f0'}],
         "source": 'ASHRAE Fundamentals (2017), psychrometrics',
         "verification": 'partially_verified',
@@ -1778,7 +1778,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.humid_air_saturated_heat_capacity': {
         "calc_id": 'eos.humid_air_saturated_heat_capacity',
         "name": 'Saturated humid-air specific heat capacity',
-        "spec": {'path': 'specs/calcs/eos/humid_air_saturated_heat_capacity.toml', 'sha256': 'e787ac114f26cb05bac6bc1dce911c0021da1cddd4a31b266fa633f0705315e6'},
+        "spec": {'path': 'specs/calcs/eos/humid_air_saturated_heat_capacity.toml', 'sha256': '7c001ed121f9dc9f77bd4255f96857acfb80a3173f31b6e194fd864e48484821'},
         "code": [{'path': 'python/src/azoth/eos/reference/humid_air_saturated_heat_capacity.py', 'sha256': '6cc6452789e52c6452d439438c8cc91dd0633cf9057ec01db9bb86c81965df75'}, {'path': 'crates/azoth-eos/src/humid_air_saturated_heat_capacity.rs', 'sha256': 'ba2307c4a830e99d5b529e63bc56658988e1f6ba51c11f8bdd6959b92f452131'}],
         "source": 'CoolProp HumidAirProp.cpp (Bell et al., 2014), the EES saturated heat-capacity fit',
         "verification": 'partially_verified',
@@ -1789,7 +1789,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.humid_air_saturation_pressure': {
         "calc_id": 'eos.humid_air_saturation_pressure',
         "name": 'Water saturation pressure on the humid-air path',
-        "spec": {'path': 'specs/calcs/eos/humid_air_saturation_pressure.toml', 'sha256': 'a112a74d5c9a4858ebfa688686f86cf63989c2ddf7b3cd4cdcf68cf89c7b05d9'},
+        "spec": {'path': 'specs/calcs/eos/humid_air_saturation_pressure.toml', 'sha256': 'ffe6c50b54618dcd969604e5e71da9e34d10a428a5eb95d1f97e3f7f02e621e6'},
         "code": [{'path': 'python/src/azoth/eos/reference/humid_air_saturation_pressure.py', 'sha256': '12d6ef8af935a70992cda874550439faa83ee33a7542ca7708037b86d2586e13'}, {'path': 'crates/azoth-eos/src/humid_air_saturation_pressure.rs', 'sha256': '8473299917372cafb94d3eb1cac6527cc6819f66c2f0ca79be2b8033e121cd38'}],
         "source": 'IAPWS-95 saturation pressure (Wagner and Pruss, 2002)',
         "verification": 'partially_verified',
@@ -1800,7 +1800,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.hybrid_eos_ge_flash': {
         "calc_id": 'eos.hybrid_eos_ge_flash',
         "name": 'Isothermal flash of a fixed gas-oil-brine topology',
-        "spec": {'path': 'specs/models/eos/hybrid_eos_ge_flash.toml', 'sha256': 'b06c87481bf304245a1d201c58e92bba8df32bd27d2d7a87b05f6580fc6f354f'},
+        "spec": {'path': 'specs/models/eos/hybrid_eos_ge_flash.toml', 'sha256': '5fde688e580bc98f05ade6214ff7edf8cd0fe4a05ac775d65f4d719958f79524'},
         "code": [{'path': 'python/src/azoth/eos/reference/hybrid_eos_ge_flash.py', 'sha256': 'f00c1d8feb435207e3d1de008086c1d920439c28c93ec648eb3be4443d578d51'}, {'path': 'crates/azoth-eos/src/hybrid_eos_ge_flash.rs', 'sha256': '75aeaa3522d1c3e104841c7e14207686c7296e186cc221d8a8aec466c6f3febf'}],
         "source": "NeqSim master `SystemEosGE`'s hybrid route",
         "verification": 'partially_verified',
@@ -1811,7 +1811,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.hydrate_equilibrium_line': {
         "calc_id": 'eos.hydrate_equilibrium_line',
         "name": 'Hydrate equilibrium line',
-        "spec": {'path': 'specs/models/eos/hydrate_equilibrium_line.toml', 'sha256': '08dce94b914724c09e5b46a54c1d286b7fde60601d4d114bfe8681c63c5c0e55'},
+        "spec": {'path': 'specs/models/eos/hydrate_equilibrium_line.toml', 'sha256': 'e07cd94677fe15315acbf6d728f9638c872835f38762742bc4830b58bf03cd1a'},
         "code": [{'path': 'python/src/azoth/eos/reference/hydrate_equilibrium_line.py', 'sha256': '4d4a4091fbd26705b241447def81f47ba4ce0f60faf2caa32f096c3168d6b2ed'}, {'path': 'crates/azoth-eos/src/hydrate_equilibrium_line.rs', 'sha256': 'e248cd59e7791546fd2938d63e7bcbaa4b03e78ae3e82b437fba22cf20283172'}],
         "source": 'NeqSim master `HydrateEquilibriumLine`',
         "verification": 'partially_verified',
@@ -1822,7 +1822,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.hydrate_formation_pressure': {
         "calc_id": 'eos.hydrate_formation_pressure',
         "name": 'Hydrate formation pressure',
-        "spec": {'path': 'specs/models/eos/hydrate_formation_pressure.toml', 'sha256': '3337498f14d28382544b5d2452511fb41a71d15584baa81af31cf232174e84ab'},
+        "spec": {'path': 'specs/models/eos/hydrate_formation_pressure.toml', 'sha256': 'a56179bc3548a7e14c27e3e4d17bc9b0c68b7eb18296c3cc8dbe695b9214012f'},
         "code": [{'path': 'python/src/azoth/eos/reference/hydrate_formation_pressure.py', 'sha256': 'd090259e6b06b3f69a0b5f065ae77f39a4a4f3b21063ca46e61b2f281e00662a'}, {'path': 'crates/azoth-eos/src/hydrate_formation_pressure.rs', 'sha256': '378a0b67689c45377a3015b91ac649f2c08306b207c1300cbdf6f43902f38fd5'}],
         "source": 'NeqSim master `HydrateFormationPressureFlash`',
         "verification": 'partially_verified',
@@ -1833,7 +1833,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.hydrate_formation_temperature': {
         "calc_id": 'eos.hydrate_formation_temperature',
         "name": 'Hydrate formation temperature',
-        "spec": {'path': 'specs/models/eos/hydrate_formation_temperature.toml', 'sha256': '10db9a4347cda377bae693cb2a874027cb1d0c70c3d6852f5aea064742ddba8b'},
+        "spec": {'path': 'specs/models/eos/hydrate_formation_temperature.toml', 'sha256': 'd389819b38e75d20ab6feb7c334ad407d89eb4b4fbd94a572a988d3c8f01b873'},
         "code": [{'path': 'python/src/azoth/eos/reference/hydrate_formation_temperature.py', 'sha256': 'fb92a7ca655c245916eb1670a911ec9ba7a010a6449878266134af8344cab0a1'}, {'path': 'crates/azoth-eos/src/hydrate_formation_temperature.rs', 'sha256': '895378c1046d7363cf0a9442e03a8ab6cb665a27ac51aed24faee5ffdf6405ad'}],
         "source": 'NeqSim master `HydrateFormationTemperatureFlash`',
         "verification": 'partially_verified',
@@ -1844,7 +1844,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.hydrate_fraction': {
         "calc_id": 'eos.hydrate_fraction',
         "name": 'Hydrate fraction',
-        "spec": {'path': 'specs/models/eos/hydrate_fraction.toml', 'sha256': 'fce4a146834a6e7da5938c6f6433307e9b0b332bd154f1de8ea949c817563b5f'},
+        "spec": {'path': 'specs/models/eos/hydrate_fraction.toml', 'sha256': 'cb0a453912a04e6989c28502415085735c49a7e932d54517358cb20ef7975341'},
         "code": [{'path': 'python/src/azoth/eos/reference/hydrate_fraction.py', 'sha256': 'b59b3836196e100900a87df1d6d474ada7036b8ebbd62ef3d713c5decc541722'}, {'path': 'crates/azoth-eos/src/hydrate_fraction.rs', 'sha256': '2128ffe17b81db5c5b32b6801b7ac792fc8084e604e3fb4fd05a325cccfda7e4'}],
         "source": 'NeqSim master `TPHydrateFlash`, with the composition and the bound corrected',
         "verification": 'partially_verified',
@@ -1855,7 +1855,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.hydrate_inhibitor_concentration': {
         "calc_id": 'eos.hydrate_inhibitor_concentration',
         "name": 'Hydrate inhibitor concentration',
-        "spec": {'path': 'specs/models/eos/hydrate_inhibitor_concentration.toml', 'sha256': 'bc0ece9e6f9cbf42aa1582424637d49388bb97cb514e2fea41c70f749f63f954'},
+        "spec": {'path': 'specs/models/eos/hydrate_inhibitor_concentration.toml', 'sha256': '427241db0aaec9d81fe251b85357a234264f8bad3125bf28fb808c49602576d9'},
         "code": [{'path': 'python/src/azoth/eos/reference/hydrate_inhibitor_concentration.py', 'sha256': 'b83622581f10cf6c15b27be6590d73c6089af998f15c73cef7f974a11d557c10'}, {'path': 'crates/azoth-eos/src/hydrate_inhibitor_concentration.rs', 'sha256': 'f7bbff8f5925731a88407742fdff028cb524040a6a02f2404ad8d1f5dd2f214d'}],
         "source": 'NeqSim master `HydrateInhibitorConcentrationFlash`',
         "verification": 'partially_verified',
@@ -1866,7 +1866,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.hydrate_inhibitor_wt': {
         "calc_id": 'eos.hydrate_inhibitor_wt',
         "name": 'Hydrate inhibitor weight fraction',
-        "spec": {'path': 'specs/models/eos/hydrate_inhibitor_wt.toml', 'sha256': '8cdde7cdc921c8301ca12da67d5626dcf2271dfe0854b22b33daaaa2c4ccf263'},
+        "spec": {'path': 'specs/models/eos/hydrate_inhibitor_wt.toml', 'sha256': 'ed65929518befab4576040240219719f60248c062dfeeeac772154bceba57f4c'},
         "code": [{'path': 'python/src/azoth/eos/reference/hydrate_inhibitor_wt.py', 'sha256': 'f477283be8d7d49abf70306734bcbe1e24890504fd7547d4273ffdba27fb1f9c'}, {'path': 'crates/azoth-eos/src/hydrate_inhibitor_wt.rs', 'sha256': '14d7fecd9afcc271ea23ede2707dcfc834ec774e6e8cc75a2e46f7b7b52c443e'}],
         "source": 'NeqSim master `HydrateInhibitorwtFlash`',
         "verification": 'partially_verified',
@@ -1877,7 +1877,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.hydrate_risk_map': {
         "calc_id": 'eos.hydrate_risk_map',
         "name": 'Hydrate risk map along a pipeline profile',
-        "spec": {'path': 'specs/models/eos/hydrate_risk_map.toml', 'sha256': '88de5eca6861abf022e37923272ea0dff5d83c738b62b9e5a0c65f187ce5b361'},
+        "spec": {'path': 'specs/models/eos/hydrate_risk_map.toml', 'sha256': 'b015ac8725f470341c9ec3ea85e24b5a7e06aa0b99e6cae55b23f3f8a958643d'},
         "code": [{'path': 'python/src/azoth/eos/reference/hydrate_risk_map.py', 'sha256': '041984932d5b0ee24c9a43bb654f70b8a5d8245c5782b452bb2baac3c3e5de59'}, {'path': 'crates/azoth-eos/src/hydrate_risk_map.rs', 'sha256': '2fa16333622c4eeda5cd38c6167f652ead8bbe7fa0ed27eacf06f367dc703d9d'}],
         "source": 'NeqSim master `HydrateRiskMapper`',
         "verification": 'partially_verified',
@@ -1888,7 +1888,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.hydride_desorption_gibbs_energy': {
         "calc_id": 'eos.hydride_desorption_gibbs_energy',
         "name": 'Hydride desorption Gibbs energy',
-        "spec": {'path': 'specs/calcs/eos/hydride_desorption_gibbs_energy.toml', 'sha256': '365def71ee3e19757a297911c480c917899b08f9c440f17b4ea2df2368b9a883'},
+        "spec": {'path': 'specs/calcs/eos/hydride_desorption_gibbs_energy.toml', 'sha256': 'cbde7b59e60c1ce7520371f9f3a783849b863a29128579b957b82253a0c5b7e2'},
         "code": [{'path': 'python/src/azoth/eos/reference/hydride_desorption_gibbs_energy.py', 'sha256': 'c66cf4d1767ff8e533472256df615144d8ce5ab436a7a8c575dbd7105d10a387'}, {'path': 'crates/azoth-eos/src/hydride_desorption_gibbs_energy.rs', 'sha256': 'd6a73918aa3d63ebc52f343b079932aa150a97d7b146263c0a5fc4cf182244a8'}],
         "source": '`HydrideStorageScreening.desorptionGibbsEnergyJPerMolH2`: the Gibbs energy of a desorption reaction at unit solid activity',
         "verification": 'partially_verified',
@@ -1899,7 +1899,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.hydride_equilibrium_fugacity': {
         "calc_id": 'eos.hydride_equilibrium_fugacity',
         "name": 'Hydride equilibrium hydrogen fugacity',
-        "spec": {'path': 'specs/calcs/eos/hydride_equilibrium_fugacity.toml', 'sha256': '47eb2f31695c3bfa36ed3402cd4b26ef8400a31bd34ba8951971d910f5b2c206'},
+        "spec": {'path': 'specs/calcs/eos/hydride_equilibrium_fugacity.toml', 'sha256': '7dd93130be46781c6fe56579764a95119b025a022e326fbf03b794847aaadafb'},
         "code": [{'path': 'python/src/azoth/eos/reference/hydride_equilibrium_fugacity.py', 'sha256': '4cbc1a4f6ad00308d5bc8a0fd1c0d285573c4a0591ab45caa0a21c4c0458b09e'}, {'path': 'crates/azoth-eos/src/hydride_equilibrium_fugacity.rs', 'sha256': '23a7fe930d567587b54e857e2410b2d435db1414d03adf9f1ca78071dec43fda'}],
         "source": '`HydrideStorageScreening.equilibriumFugacityBar`: the equilibrium condition of a desorption reaction at unit solid activity',
         "verification": 'partially_verified',
@@ -1910,7 +1910,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.hydride_equilibrium_temperature': {
         "calc_id": 'eos.hydride_equilibrium_temperature',
         "name": 'Hydride equilibrium temperature',
-        "spec": {'path': 'specs/calcs/eos/hydride_equilibrium_temperature.toml', 'sha256': '2f1dec89ed3ed19f8afd9bf81e54621f56e988dd9a4989e8372ef63bd5c1c3c0'},
+        "spec": {'path': 'specs/calcs/eos/hydride_equilibrium_temperature.toml', 'sha256': '38630148c66125364574c729f7766f80fb7b8b2f0de399157f450bd8ca1eac8b'},
         "code": [{'path': 'python/src/azoth/eos/reference/hydride_equilibrium_temperature.py', 'sha256': '94bec53b0cbb4ec8a6ad28e89896fdec97769aa3dca370a622e3ecb95eeafc3c'}, {'path': 'crates/azoth-eos/src/hydride_equilibrium_temperature.rs', 'sha256': '2d68164b3696ba8f24f0b70609bcfde4b9eff025dc1da3b00a8b8371593fb128'}],
         "source": '`HydrideStorageScreening.equilibriumTemperatureK`: the equilibrium condition of a desorption reaction at unit solid activity',
         "verification": 'partially_verified',
@@ -1921,7 +1921,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.hydride_gravimetric_capacity': {
         "calc_id": 'eos.hydride_gravimetric_capacity',
         "name": 'Hydride gravimetric hydrogen capacity',
-        "spec": {'path': 'specs/calcs/eos/hydride_gravimetric_capacity.toml', 'sha256': 'e30035335138ac59b105292d17f27b200c62d677e2fdb49f8105657c09862826'},
+        "spec": {'path': 'specs/calcs/eos/hydride_gravimetric_capacity.toml', 'sha256': '2d26016d4fb83386c299dd0aed8e46763d34796674fa7079d3e2306a3d5c9f34'},
         "code": [{'path': 'python/src/azoth/eos/reference/hydride_gravimetric_capacity.py', 'sha256': 'e765e9d31b128140719049c54f55c6349f8442aa9c48cd7e0f5af8e87ca0fea2'}, {'path': 'crates/azoth-eos/src/hydride_gravimetric_capacity.rs', 'sha256': '444db8c37a466a09ea564c7dc73a84345920adfd8b4c4a68591b3d641c886df1'}],
         "source": '`HydrideStorageScreening.gravimetricCapacityPercent`: formula-unit stoichiometry and the hydrogen atom molar mass',
         "verification": 'partially_verified',
@@ -1932,7 +1932,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.hydride_volumetric_capacity': {
         "calc_id": 'eos.hydride_volumetric_capacity',
         "name": 'Hydride volumetric hydrogen capacity',
-        "spec": {'path': 'specs/calcs/eos/hydride_volumetric_capacity.toml', 'sha256': '56288e4213c33a9857a80dbce83d26bc13853d4f8e4b7ef68e45242a536a68ce'},
+        "spec": {'path': 'specs/calcs/eos/hydride_volumetric_capacity.toml', 'sha256': 'f00026baaad16b5efd7879309d9fd5befd480337e0157be1242a488c04a5f524'},
         "code": [{'path': 'python/src/azoth/eos/reference/hydride_volumetric_capacity.py', 'sha256': 'adf3128cd46cf85a9f558bb51f861a0530ccb32c201e46eca72b3a31050bbc63'}, {'path': 'crates/azoth-eos/src/hydride_volumetric_capacity.rs', 'sha256': 'e3f100fdf283a30da6a8bcad5cb988505e0a376e60cb7d40667547e2c6697315'}],
         "source": '`HydrideStorageScreening.volumetricHydrogenDensityGPerL`: formula-unit stoichiometry and the crystallographic cell volume',
         "verification": 'partially_verified',
@@ -1943,7 +1943,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.hydrogen_conductivity': {
         "calc_id": 'eos.hydrogen_conductivity',
         "name": 'Normal-hydrogen thermal conductivity from the reference polynomial',
-        "spec": {'path': 'specs/calcs/eos/hydrogen_conductivity.toml', 'sha256': 'b78e367282134780edef74794f6f5a447cada9050721de0f7d194a14888002fe'},
+        "spec": {'path': 'specs/calcs/eos/hydrogen_conductivity.toml', 'sha256': 'b5f59f1c985acd39dc3b3a322d0eca26e8cc0e96e0b1bf86183826334ce2fd57'},
         "code": [{'path': 'python/src/azoth/eos/reference/hydrogen_conductivity.py', 'sha256': '77006c53a218575161ba377430e2495a1dfc30dbdb9c378c857567ce99eb9370'}, {'path': 'crates/azoth-eos/src/hydrogen_conductivity.rs', 'sha256': '00afe9b20306b086d3a3aa67d91236e5d167772da0d78b4e79df65604d17a66c'}],
         "source": 'NeqSim master `HydrogenConductivityMethod`',
         "verification": 'partially_verified',
@@ -1954,7 +1954,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.hydrogen_phase': {
         "calc_id": 'eos.hydrogen_phase',
         "name": 'Hydrogen reference phase state',
-        "spec": {'path': 'specs/models/eos/hydrogen_phase.toml', 'sha256': '9074b4a9f6af52fa41a3e25d85da0b9f9fe811f1370560e5c25bcaa4d7172771'},
+        "spec": {'path': 'specs/models/eos/hydrogen_phase.toml', 'sha256': 'a67ffc81e4046331b5431f5c82baf7e3dcc821e19f47ba74dd21d14a926ea9ef'},
         "code": [{'path': 'python/src/azoth/eos/reference/hydrogen_phase.py', 'sha256': 'e545294df4fb81b0090f67694492d1ee8f3144cf9f6554303c66e7d9570ea728'}, {'path': 'crates/azoth-eos/src/hydrogen_phase.rs', 'sha256': 'd04545e512fb8104efffb84b65453167db6b2b96d7bd45373e416d2666573e44'}],
         "source": 'Leachman, J. W.; Jacobsen, R. T.; Penoncello, S. G.; Lemmon, E. W. (2009)',
         "verification": 'partially_verified',
@@ -1965,7 +1965,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.iapws_henry_law': {
         "calc_id": 'eos.iapws_henry_law',
         "name": 'Henry constant of a gas in water, from the IAPWS guideline',
-        "spec": {'path': 'specs/calcs/eos/iapws_henry_law.toml', 'sha256': 'e3c87904d6e5f42b06b2bc15ca156bd0a3913b1a538a2410d0252ad85cd86d5a'},
+        "spec": {'path': 'specs/calcs/eos/iapws_henry_law.toml', 'sha256': 'e69b6804ac4267d4f4e0981615c687ee99ddeeb6c8a2f56a077285d82d2cc4a6'},
         "code": [{'path': 'python/src/azoth/eos/reference/iapws_henry_law.py', 'sha256': '542101031b3ee8210b858b8e1c82d115c7a869a13e52b03685fbc3be482f7c76'}, {'path': 'crates/azoth-eos/src/iapws_henry_law.rs', 'sha256': 'b9fcc0c2044b51f02c6b53fe44ceccfd0f8eacf635523c294f76127bcdb82607'}],
         "source": 'IAPWS G7-04',
         "verification": 'partially_verified',
@@ -1976,7 +1976,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.iapws_saturation_pressure': {
         "calc_id": 'eos.iapws_saturation_pressure',
         "name": 'Saturation pressure of water, IAPWS-IF97 Region 4',
-        "spec": {'path': 'specs/calcs/eos/iapws_saturation_pressure.toml', 'sha256': 'bb0f093d0b44a4f61df13ae43d940263b6a74169ace842d02cd2e575d67ce0ea'},
+        "spec": {'path': 'specs/calcs/eos/iapws_saturation_pressure.toml', 'sha256': '5b501065dc5176f4685cea7b17c0f96d8c88ec1d92ec9542b14ae60df0010297'},
         "code": [{'path': 'python/src/azoth/eos/reference/iapws_saturation_pressure.py', 'sha256': '4b34aee618c29c3121af6d848754884af24b35189a5afb70f643067cdbcbc3f3'}, {'path': 'crates/azoth-eos/src/iapws_saturation_pressure.rs', 'sha256': 'ee8b3e222be24c1398e200a82c676b9ba90f4f88e580f298e0242e179afda928'}],
         "source": 'IAPWS (2007), Region 4',
         "verification": 'partially_verified',
@@ -1987,7 +1987,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.ideal_gas_cp': {
         "calc_id": 'eos.ideal_gas_cp',
         "name": 'Ideal-gas heat capacity from a polynomial',
-        "spec": {'path': 'specs/calcs/eos/ideal_gas_cp.toml', 'sha256': '6eda8657d230ab17d09b2a8ac2893e8f73ed659d04d6b893540e30e3e2ed9e8a'},
+        "spec": {'path': 'specs/calcs/eos/ideal_gas_cp.toml', 'sha256': '6f4510847eaff41bec0a1dfe1fbc7045baa2f5469f99f34bf8f2601adc833c9c'},
         "code": [{'path': 'python/src/azoth/eos/reference/ideal_gas_cp.py', 'sha256': '6981d5361d9ba67e861de78ccaa3cee53175f438800606c25de2ca8a4c982b87'}, {'path': 'crates/azoth-eos/src/ideal_gas_cp.rs', 'sha256': 'b4831ac1b984f9164cd4864acdae6120ad7b996be2afcf8c21ad7ccf425128aa'}],
         "source": 'NeqSim, developed at NTNU and maintained by Equinor - Apache-2.0',
         "verification": 'partially_verified',
@@ -1998,7 +1998,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.interface_properties': {
         "calc_id": 'eos.interface_properties',
         "name": "Interface tension by NeqSim's phase-pair dispatch",
-        "spec": {'path': 'specs/models/eos/interface_properties.toml', 'sha256': '7c4b792b8c107d97206a614fe12884d7a170f347ad49b9f24b4c0cf9f947ec60'},
+        "spec": {'path': 'specs/models/eos/interface_properties.toml', 'sha256': '2aa40f8352008584adb982141787ee2db30d3d0096f3ef008859fa7d314e7835'},
         "code": [{'path': 'python/src/azoth/eos/reference/interface_properties.py', 'sha256': 'b614457d98a7d9f63d9f5651b91d191122dbcd8e7e3cb0a9ed471abe8b4f83e3'}, {'path': 'crates/azoth-eos/src/interface_properties.rs', 'sha256': 'aeb8fd79584e0f7c9634d7b8bafc5439a50fcd71caaf9ab2770bb27c5fa0640c'}],
         "source": 'NeqSim master `InterfaceProperties`',
         "verification": 'partially_verified',
@@ -2009,7 +2009,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.ionic_aqueous_phase_equilibrium': {
         "calc_id": 'eos.ionic_aqueous_phase_equilibrium',
         "name": 'Ionic aqueous phase selection',
-        "spec": {'path': 'specs/models/eos/ionic_aqueous_phase_equilibrium.toml', 'sha256': '91db9bd1a84f554d188aa48ccfca61ccf837340249cef0ded890954624e057d2'},
+        "spec": {'path': 'specs/models/eos/ionic_aqueous_phase_equilibrium.toml', 'sha256': '3245f022acf32c9fdcc093c0e1837cd9377cfc2a2bb74b09b1f319d69f9ae219'},
         "code": [{'path': 'python/src/azoth/eos/reference/ionic_aqueous_phase_equilibrium.py', 'sha256': '50e358ca1f87ee7864eec132f3d78661ec2b399469b93cbc47d6c53f176f722e'}, {'path': 'crates/azoth-eos/src/ionic_aqueous_phase_equilibrium.rs', 'sha256': 'bcc1a0551511b8014506ca2a18839a8156aab955313829072916d628984eb1df'}],
         "source": 'NeqSim master `IonicAqueousPhaseEquilibrium`',
         "verification": 'partially_verified',
@@ -2020,7 +2020,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.katz_firoozabadi_bip': {
         "calc_id": 'eos.katz_firoozabadi_bip',
         "name": 'Katz-Firoozabadi methane-C7+ binary interaction parameter',
-        "spec": {'path': 'specs/calcs/eos/katz_firoozabadi_bip.toml', 'sha256': '5e9f1d24725364396e5dbfc534525234b4c3104877149b824f845dda5acc8012'},
+        "spec": {'path': 'specs/calcs/eos/katz_firoozabadi_bip.toml', 'sha256': 'ced834efaed0f638b157c3ed01d0289e78247c2a6bfa7a53dcabd69074f7700b'},
         "code": [{'path': 'python/src/azoth/eos/reference/katz_firoozabadi_bip.py', 'sha256': '33c81db07227f319e11421929f42fc655462bdb4fa1d42fcd0559756fd279da5'}, {'path': 'crates/azoth-eos/src/katz_firoozabadi_bip.rs', 'sha256': '25222d2212a25113daed41a02b606f882574966888febeb2456c3a51b7c85d19'}],
         "source": 'Katz & Firoozabadi (1978)',
         "verification": 'partially_verified',
@@ -2031,7 +2031,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.kent_eisenberg_phase': {
         "calc_id": 'eos.kent_eisenberg_phase',
         "name": 'Fugacity coefficients of a Kent-Eisenberg phase',
-        "spec": {'path': 'specs/models/eos/kent_eisenberg_phase.toml', 'sha256': 'b60d3a17a61cb0b2f14683385a50c3163eeab8741137d2999dc0c777fe027190'},
+        "spec": {'path': 'specs/models/eos/kent_eisenberg_phase.toml', 'sha256': 'a91943edfeae54687982d88e40c3c5269c31d56d0fd8209b5411c267364b21e9'},
         "code": [{'path': 'python/src/azoth/eos/reference/kent_eisenberg_phase.py', 'sha256': 'f01dd75ecbbf82a87b836dd8e9ea704698a79890b8a4b1f0f791ef72943eb9a7'}, {'path': 'crates/azoth-eos/src/kent_eisenberg_phase.rs', 'sha256': 'adc7e62f6c8eddc684deee4c85d8f478f01e184dae809d615bc7bf089b9b9a4d'}],
         "source": 'NeqSim master `PhaseKentEisenberg`',
         "verification": 'partially_verified',
@@ -2042,7 +2042,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.kta_mod_viscosity': {
         "calc_id": 'eos.kta_mod_viscosity',
         "name": 'Helium viscosity from the KTA modified correlation',
-        "spec": {'path': 'specs/calcs/eos/kta_mod_viscosity.toml', 'sha256': '14d89244856c40f2fe231eb20d033023ea31e2384bce0f801bbc946c7dfe8d73'},
+        "spec": {'path': 'specs/calcs/eos/kta_mod_viscosity.toml', 'sha256': '5aa3b43cd4b08e185a8eb875ee76a2cc62df53ffdac92ee7c5b1582d427e2356'},
         "code": [{'path': 'python/src/azoth/eos/reference/kta_mod_viscosity.py', 'sha256': 'b4d720c5bbb72c7ee39c040319e22f396b77e905be955951abfec485e6458d3f'}, {'path': 'crates/azoth-eos/src/kta_mod_viscosity.rs', 'sha256': 'ff5091a354cef9dc8e7b64ef756ad0bfca10e0780c1ddf187b12963fde75c0d3'}],
         "source": 'NeqSim master `KTAViscosityMethodMod`',
         "verification": 'partially_verified',
@@ -2053,7 +2053,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.kta_viscosity': {
         "calc_id": 'eos.kta_viscosity',
         "name": 'Helium viscosity from the KTA correlation',
-        "spec": {'path': 'specs/calcs/eos/kta_viscosity.toml', 'sha256': 'a7d24a5470016d15f22d11586dc9715851e4c289a25d407f099f57861c84561b'},
+        "spec": {'path': 'specs/calcs/eos/kta_viscosity.toml', 'sha256': 'cca09b661000f0a598d215cf7d005ebc68f473d78d202c3fc9235f9e422d9369'},
         "code": [{'path': 'python/src/azoth/eos/reference/kta_viscosity.py', 'sha256': 'f1528555b25fe54d463241a553356f87517f65c4bb0925f18526febf7f7b2c39'}, {'path': 'crates/azoth-eos/src/kta_viscosity.rs', 'sha256': '92a1913566bf8981c4339f08211e978a2b52b41f845e24c250e208f1591021de'}],
         "source": 'NeqSim master `KTAViscosityMethod`',
         "verification": 'partially_verified',
@@ -2064,7 +2064,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.langmuir_adsorption': {
         "calc_id": 'eos.langmuir_adsorption',
         "name": 'Langmuir adsorption isotherm',
-        "spec": {'path': 'specs/calcs/eos/langmuir_adsorption.toml', 'sha256': '5a4053777c04f1036b2211668893b7d9c7bf33747ac2a1dc4dd64f30ddea0efd'},
+        "spec": {'path': 'specs/calcs/eos/langmuir_adsorption.toml', 'sha256': '76595be5d2a1a60630ad40a80071b9120ae8ca60fea2b466b713776b0147110d'},
         "code": [{'path': 'python/src/azoth/eos/reference/langmuir_adsorption.py', 'sha256': '92e621ec879e765aec0e18a7f6d925fc57988ca1543b59cb36cc5adb27b1be71'}, {'path': 'crates/azoth-eos/src/langmuir_adsorption.rs', 'sha256': '791e63e460c82451ed5d9e35cf498d6294b30f4a73fab99cf1f9d5c8e8a2b0a8'}],
         "source": 'Langmuir, I. (1918)',
         "verification": 'partially_verified',
@@ -2075,7 +2075,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.lbc_viscosity': {
         "calc_id": 'eos.lbc_viscosity',
         "name": 'Liquid viscosity from the Lohrenz-Bray-Clark correlation',
-        "spec": {'path': 'specs/models/eos/lbc_viscosity.toml', 'sha256': '85c77ae0ada68a4c82a031b6a4fff93c8287037d849c3ac777df7de7e1650fcd'},
+        "spec": {'path': 'specs/models/eos/lbc_viscosity.toml', 'sha256': '29886051d418eda88285568b61d8e904a8b2820197dccde39e57ec8400bc39ce'},
         "code": [{'path': 'python/src/azoth/eos/reference/lbc_viscosity.py', 'sha256': 'e74bdeaab04700bd080a5cd78076d31dc0154cc2773510214a2eb7e62619cb52'}, {'path': 'crates/azoth-eos/src/lbc_viscosity.rs', 'sha256': 'ca2e431f535b10c39d7816767fbcc49646e29145db6ca1341fd4c21359c5c654'}],
         "source": 'NeqSim master `LBCViscosityMethod`',
         "verification": 'partially_verified',
@@ -2086,7 +2086,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.leachman_eos_phase': {
         "calc_id": 'eos.leachman_eos_phase',
         "name": 'Leachman hydrogen phase state with the analytic fugacity coefficient',
-        "spec": {'path': 'specs/models/eos/leachman_eos_phase.toml', 'sha256': '6e60d3f66868a590685af7c36d0073e50ff550b668d25d59d5d8ef56d7221c26'},
+        "spec": {'path': 'specs/models/eos/leachman_eos_phase.toml', 'sha256': '99b83d68496ed737d121fefa5a5412235f03eb1a094e8cf9b3195c36b7ef98bd'},
         "code": [{'path': 'python/src/azoth/eos/reference/leachman_eos_phase.py', 'sha256': 'db4472c113cb9dd65eba9ca3790cc583c048b5b10dd4b9635f8dbc97d75a7d01'}, {'path': 'crates/azoth-eos/src/leachman_eos_phase.rs', 'sha256': '6dde0c16e1ec8da1b71a94e0c6edd87fdcb70e8efca8e3d28f21d8fdfe02a7e9'}],
         "source": 'Leachman, J. W.; Jacobsen, R. T.; Penoncello, S. G.; Lemmon, E. W. (2009)',
         "verification": 'partially_verified',
@@ -2097,7 +2097,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.leachman_ph_flash': {
         "calc_id": 'eos.leachman_ph_flash',
         "name": 'Leachman single-phase pressure-enthalpy flash',
-        "spec": {'path': 'specs/models/eos/leachman_ph_flash.toml', 'sha256': 'e906233d06469e17ccce339b182bc83c96030bc248f3c0689bd9e8a57d33a7cc'},
+        "spec": {'path': 'specs/models/eos/leachman_ph_flash.toml', 'sha256': '1497aa7acdba17d57512b277a398a117640eae0f1b31e7b582d258ad3086abdf'},
         "code": [{'path': 'python/src/azoth/eos/reference/leachman_ph_flash.py', 'sha256': 'e769a436e5ae1620d8997bf6ac229ac299177a703e61e7d845791219ec3bb62b'}, {'path': 'crates/azoth-eos/src/leachman_ph_flash.rs', 'sha256': '92fe9d393ace345bb6dc2d851fb5083bc71dda2fc6c1f54930753991f479745f'}],
         "source": 'Leachman, J. W.; Jacobsen, R. T.; Penoncello, S. G.; Lemmon, E. W. (2009)',
         "verification": 'partially_verified',
@@ -2108,7 +2108,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.leachman_ps_flash': {
         "calc_id": 'eos.leachman_ps_flash',
         "name": 'Leachman single-phase pressure-entropy flash',
-        "spec": {'path': 'specs/models/eos/leachman_ps_flash.toml', 'sha256': 'd8367fb5e8c93411714737fc6c1f63ec3bd386a40a3604e794e932b7692cdb8e'},
+        "spec": {'path': 'specs/models/eos/leachman_ps_flash.toml', 'sha256': '74b67182559d5c70f654239594ff436e05d7d67808d8bfc50a92174ac8a5e556'},
         "code": [{'path': 'python/src/azoth/eos/reference/leachman_ps_flash.py', 'sha256': '220a6c992eb093fa36bd47f961efc78d879a4945a47c62fc6fc1d9d9470b5c06'}, {'path': 'crates/azoth-eos/src/leachman_ps_flash.rs', 'sha256': 'dd76ea2e6c37ce771c8f4264d347fa5fc5e851bb9e470b3425bc644eedd633f5'}],
         "source": 'Leachman, J. W.; Jacobsen, R. T.; Penoncello, S. G.; Lemmon, E. W. (2009)',
         "verification": 'partially_verified',
@@ -2119,7 +2119,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.letsou_stiel_viscosity': {
         "calc_id": 'eos.letsou_stiel_viscosity',
         "name": 'Saturated-liquid viscosity from the Letsou-Stiel correlation',
-        "spec": {'path': 'specs/calcs/eos/letsou_stiel_viscosity.toml', 'sha256': '9291d73c6b1cebc58b37b6c0f3017ca9e24d5ff6db97ddc2e81ead7291ef6284'},
+        "spec": {'path': 'specs/calcs/eos/letsou_stiel_viscosity.toml', 'sha256': '6334b4c0814c3cf6cc1f04e343826940127dc41b281e005dd2858c0372f1089d'},
         "code": [{'path': 'python/src/azoth/eos/reference/letsou_stiel_viscosity.py', 'sha256': 'd6d80a086933f77412e53cb2ce7f17dfca3fde12176f0a5cb63ab57590e7c862'}, {'path': 'crates/azoth-eos/src/letsou_stiel_viscosity.rs', 'sha256': '0599d8c95c9e91a09106c78959279942abc949263da1f5d94c2b15a78887a360'}],
         "source": 'NeqSim master `LetsouStielViscosity`',
         "verification": 'partially_verified',
@@ -2130,7 +2130,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.lgt_surface_tension': {
         "calc_id": 'eos.lgt_surface_tension',
         "name": 'Surface tension from the linear-gradient theory',
-        "spec": {'path': 'specs/models/eos/lgt_surface_tension.toml', 'sha256': 'a6639ce0798d30297f5d1ff0e842f4c4e480e977052ce861aa6d6acbabfdbb06'},
+        "spec": {'path': 'specs/models/eos/lgt_surface_tension.toml', 'sha256': 'a8d1338ff1bb865e1310b8f9cbd71a7f26b8734f906193198c516f9c0e69c05a'},
         "code": [{'path': 'python/src/azoth/eos/reference/lgt_surface_tension.py', 'sha256': 'ca31a1e72183a7693a77e39b228ed68533ee81c4aeca4a958eaf579585cf4b80'}, {'path': 'crates/azoth-eos/src/lgt_surface_tension.rs', 'sha256': '0d6495fb0c42a9e8ef269663e1abf2a0eb63f7e6bd4c0fc91c18bff59ca4763a'}],
         "source": 'NeqSim master `LGTSurfaceTension`',
         "verification": 'partially_verified',
@@ -2141,7 +2141,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.liquid_conductivity_polynom': {
         "calc_id": 'eos.liquid_conductivity_polynom',
         "name": 'Liquid thermal conductivity from the LIQCOND polynomial',
-        "spec": {'path': 'specs/models/eos/liquid_conductivity_polynom.toml', 'sha256': '63259a74f1cee5b65cd8fa499e98bee84bd219849fcd038ccb8b7dd681e9c15a'},
+        "spec": {'path': 'specs/models/eos/liquid_conductivity_polynom.toml', 'sha256': 'ee5cc6ac96d8144989563e2277d031f6cf823651f1953f7d24e4399a92e36896'},
         "code": [{'path': 'python/src/azoth/eos/reference/liquid_conductivity_polynom.py', 'sha256': 'f89e8c5f3d583bc637d456fd2c9fcef49c070835a24b3499f280351f4c4f1255'}, {'path': 'crates/azoth-eos/src/liquid_conductivity_polynom.rs', 'sha256': '6d80ae990f02da5c7498aee3a36a539f25850190e3dca44e51580b491b364bb9'}],
         "source": 'NeqSim master `liquidphysicalproperties/conductivity/Conductivity`',
         "verification": 'partially_verified',
@@ -2152,7 +2152,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.liquid_heat_capacity': {
         "calc_id": 'eos.liquid_heat_capacity',
         "name": "Liquid heat capacity from NeqSim's polynomial",
-        "spec": {'path': 'specs/calcs/eos/liquid_heat_capacity.toml', 'sha256': '9141be6e83a6b2c12f9e4a6b8e1a0d7008e3eef8647f9ffd178f61134143c58b'},
+        "spec": {'path': 'specs/calcs/eos/liquid_heat_capacity.toml', 'sha256': '95a322a25d63d550024fc4d9f2038863f10e58a28a79cb24be011d35b225e12a'},
         "code": [{'path': 'python/src/azoth/eos/reference/liquid_heat_capacity.py', 'sha256': 'a91ae4a5d72544eb65d2c99434160553dc97a4abe5f3444f96729b8796665d24'}, {'path': 'crates/azoth-eos/src/liquid_heat_capacity.rs', 'sha256': 'ca7f047ffadcb530aa352616addb15baf99bfe45c442c32bcbfee2f0615dea63'}],
         "source": "NeqSim's `getPureComponentCpLiquid`",
         "verification": 'verified',
@@ -2163,7 +2163,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.liquid_viscosity_pure': {
         "calc_id": 'eos.liquid_viscosity_pure',
         "name": "One component's pure-liquid viscosity from the LIQVISC correlation",
-        "spec": {'path': 'specs/calcs/eos/liquid_viscosity_pure.toml', 'sha256': 'cd708d84d75d3024cfa83629bda02eb6f2bb3459b75539a9868991fe916cedc1'},
+        "spec": {'path': 'specs/calcs/eos/liquid_viscosity_pure.toml', 'sha256': 'a0ad39d2b0098aa5d77fb9ceaf1d64dc496934deb393c28a17a7c85e2e7f2a34'},
         "code": [{'path': 'python/src/azoth/eos/reference/liquid_viscosity_pure.py', 'sha256': 'fcac1523f084335107f459940294016c59b6df2aea36c29a1aebe861ed47cef2'}, {'path': 'crates/azoth-eos/src/liquid_viscosity_pure.rs', 'sha256': 'e4fc41f7e9a468fbd789b760e5817827bbadec1e4a2181c2ed1b1399cb61a265'}],
         "source": 'NeqSim master `commonphasephysicalproperties/viscosity/Viscosity` and `liquidphysicalproperties/viscosity/Viscosity`',
         "verification": 'partially_verified',
@@ -2174,7 +2174,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.mason_saxena_conductivity': {
         "calc_id": 'eos.mason_saxena_conductivity',
         "name": 'Gas mixture conductivity by Mason-Saxena mixing over Chung pure-component conductivities',
-        "spec": {'path': 'specs/models/eos/mason_saxena_conductivity.toml', 'sha256': '7d28259d867c15acd67b6a7d28623a2c663c4127613cd1d93e03824540bf46ca'},
+        "spec": {'path': 'specs/models/eos/mason_saxena_conductivity.toml', 'sha256': 'd7e2d70df04087a26be42efba249a7ee25f53c5cf84397e78655d9a481d66a16'},
         "code": [{'path': 'python/src/azoth/eos/reference/mason_saxena_conductivity.py', 'sha256': '2a5e6f6da7b5da3d0415faa8aacf68603bce9e73337c20ca6d2b999bb39351cf'}, {'path': 'crates/azoth-eos/src/mason_saxena_conductivity.rs', 'sha256': 'a2316bc5d60735270618259a53bb81806863fb1099661043b7282d526874ec67'}],
         "source": 'Mason, E. A.; Saxena, S. C. (1958); Chung et al. (1988)',
         "verification": 'verified',
@@ -2185,7 +2185,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.matcop5_prumr_alpha': {
         "calc_id": 'eos.matcop5_prumr_alpha',
         "name": 'Five-parameter Mathias-Copeman alpha function',
-        "spec": {'path': 'specs/calcs/eos/matcop5_prumr_alpha.toml', 'sha256': '979a4770f8cdb1ce170db9782790a0466116a86dd6d04fa2e889250d2f3cf0e5'},
+        "spec": {'path': 'specs/calcs/eos/matcop5_prumr_alpha.toml', 'sha256': 'cc9dd8685d5b8256b329ca28975feb14b7d0badad88cae17a0f2162398557d29'},
         "code": [{'path': 'python/src/azoth/eos/reference/matcop5_prumr_alpha.py', 'sha256': 'd6267c08edf2b7b9416debd4b64f360546d9d8c23e7da037e5128f0e73e73043'}, {'path': 'crates/azoth-eos/src/matcop5_prumr_alpha.rs', 'sha256': 'e6c9e5684d7e1e473b0931af9fd20c10dc2cb656dd23e0ab3f37168929b3bb50'}],
         "source": 'NeqSim master `AttractiveTermMatCop5PRUMR`',
         "verification": 'partially_verified',
@@ -2196,7 +2196,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.matcop_alpha': {
         "calc_id": 'eos.matcop_alpha',
         "name": 'Mathias-Copeman alpha function',
-        "spec": {'path': 'specs/calcs/eos/matcop_alpha.toml', 'sha256': 'd81389d7464171e0816df775dcc31ac03605be558a1bd8013bf789755e99b8cc'},
+        "spec": {'path': 'specs/calcs/eos/matcop_alpha.toml', 'sha256': '7b397b84b858370e6a584a5173334163f6b80af68867aa02302c7e9d75ee5d71'},
         "code": [{'path': 'python/src/azoth/eos/reference/matcop_alpha.py', 'sha256': '30a770b72e644245f5878788569700c9bb44c03451c9c75ebf9c25fff51b4fb5'}, {'path': 'crates/azoth-eos/src/matcop_alpha.rs', 'sha256': '408c1a3d9c86c17569e8dce9737ae46922fa0236f8ed98a9e23d061ff85b93ad'}],
         "source": 'NeqSim master `AttractiveTermMatCop`',
         "verification": 'partially_verified',
@@ -2207,7 +2207,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.matcop_pr_alpha': {
         "calc_id": 'eos.matcop_pr_alpha',
         "name": 'Mathias-Copeman alpha function with a Peng-Robinson supercritical fallback',
-        "spec": {'path': 'specs/calcs/eos/matcop_pr_alpha.toml', 'sha256': 'a1de98c342d238632ee7ea2d176d2673f4a85da0c7e3dc55892dab4cb1b831c8'},
+        "spec": {'path': 'specs/calcs/eos/matcop_pr_alpha.toml', 'sha256': '4ea5b9ef2a611d07f1e6b7a3426079c005d149b61dae0dc53eeaf826b836c490'},
         "code": [{'path': 'python/src/azoth/eos/reference/matcop_pr_alpha.py', 'sha256': '13bac55dde0ad97f4b7fe187e70562b37cd319e7ea6aabe7495b3f37f0a81cee'}, {'path': 'crates/azoth-eos/src/matcop_pr_alpha.rs', 'sha256': '755fc391819a98b14c07d698d7a71b38700217e3a2a5e38b0086320c76dc565e'}],
         "source": 'NeqSim master `AttractiveTermMatCopPR`',
         "verification": 'partially_verified',
@@ -2218,7 +2218,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.matcop_prumr_alpha': {
         "calc_id": 'eos.matcop_prumr_alpha',
         "name": 'Mathias-Copeman alpha function with the UMR-PR fallback',
-        "spec": {'path': 'specs/calcs/eos/matcop_prumr_alpha.toml', 'sha256': '90396ca91721afec71eced565118d1d0a53e82ce59fc6cc4bdc544f1a2936add'},
+        "spec": {'path': 'specs/calcs/eos/matcop_prumr_alpha.toml', 'sha256': '61b5dd7848f712326dbe40df44bd0d979eef3570fecba3cc4fe39ae324b93db4'},
         "code": [{'path': 'python/src/azoth/eos/reference/matcop_prumr_alpha.py', 'sha256': 'd0615f2842a5820eaba767ec9dfd2083ab539b8e0496ea76cbb46810efc3c181'}, {'path': 'crates/azoth-eos/src/matcop_prumr_alpha.rs', 'sha256': 'ee2429af30118a634bbc9e6a8681d0fff8fe489b5ffb47d1d3a6d405a2526944'}],
         "source": 'NeqSim master `AttractiveTermMatCopPRUMR`',
         "verification": 'partially_verified',
@@ -2229,7 +2229,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.matcop_prumr_new_alpha': {
         "calc_id": 'eos.matcop_prumr_new_alpha',
         "name": 'Five-parameter Mathias-Copeman alpha function, UMR-PR new variant',
-        "spec": {'path': 'specs/calcs/eos/matcop_prumr_new_alpha.toml', 'sha256': 'eb090509b46b1bd431941d92953fd81a188705e3bbbf70c9dc3ad42f5f3f835a'},
+        "spec": {'path': 'specs/calcs/eos/matcop_prumr_new_alpha.toml', 'sha256': '46b4bbc631d9ee1b601c71697892fa9368161679f0a6206a16e9995907f483cb'},
         "code": [{'path': 'python/src/azoth/eos/reference/matcop_prumr_new_alpha.py', 'sha256': '66664eff03e3095b56cb33b80489c71c6235217c9fe3fee0d274f802978d4460'}, {'path': 'crates/azoth-eos/src/matcop_prumr_new_alpha.rs', 'sha256': '3dff3ee427f3393bc37dab40d2cc79951d7c167118a11037f2338d45367a0d85'}],
         "source": 'NeqSim master `AtractiveTermMatCopPRUMRNew`',
         "verification": 'partially_verified',
@@ -2240,7 +2240,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.mercury_fluid_converter': {
         "calc_id": 'eos.mercury_fluid_converter',
         "name": 'A characterized fluid converted to UMR-PRU-MC',
-        "spec": {'path': 'specs/models/eos/mercury_fluid_converter.toml', 'sha256': '97715c1ff40e6c01ecbaf1a0be8072abd3a3a439f02e227e67d52dde4605b48b'},
+        "spec": {'path': 'specs/models/eos/mercury_fluid_converter.toml', 'sha256': 'c215f656b52a71f2dfe6d059e2c4ed2d7b3f6b67b96b84c3a6c2498dfce70b18'},
         "code": [{'path': 'python/src/azoth/eos/reference/mercury_fluid_converter.py', 'sha256': '4ac8a592e2d2b3105eb6a0e03ef43ce2620147e37d0fb90952a2c37257605805'}, {'path': 'crates/azoth-eos/src/mercury_fluid_converter.rs', 'sha256': 'f4b0a5db6f657ede8bf988805acc40fb2103ca2efa0cda969e966826ef139805'}],
         "source": 'NeqSim master `MercuryFluidConverter`',
         "verification": 'partially_verified',
@@ -2251,7 +2251,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.mercury_hydrocarbon_bip': {
         "calc_id": 'eos.mercury_hydrocarbon_bip',
         "name": 'Mercury-hydrocarbon binary interaction parameter',
-        "spec": {'path': 'specs/calcs/eos/mercury_hydrocarbon_bip.toml', 'sha256': '1e1d474d28c1f1359591c70ad383dcdceb6632bebfd89fe376f6cc73992d318b'},
+        "spec": {'path': 'specs/calcs/eos/mercury_hydrocarbon_bip.toml', 'sha256': '37b212e3ff84ee7e16e5db07de781fb6d3477fb65a8b5165eb8d7cdb570bc251'},
         "code": [{'path': 'python/src/azoth/eos/reference/mercury_hydrocarbon_bip.py', 'sha256': '44105f5ce9ac94b1461f14af3c8b5f7dae8a65073c4b6a30b51c4279b91f3032'}, {'path': 'crates/azoth-eos/src/mercury_hydrocarbon_bip.rs', 'sha256': 'a4943bdbbd3b89e2ca561af846cfdac3f0c0bd56d4f60dedbbc49ea8deecbd88'}],
         "source": 'the mercury-solubility thesis, Eq. 7.2 and Table 7.3',
         "verification": 'partially_verified',
@@ -2262,7 +2262,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.mercury_phase_equilibrium': {
         "calc_id": 'eos.mercury_phase_equilibrium',
         "name": 'Mercury phase equilibrium with a separate condensed mercury phase',
-        "spec": {'path': 'specs/models/eos/mercury_phase_equilibrium.toml', 'sha256': 'd0cda9e7cc51ae69f2f4215e5b9bceb610a51c5b0b01ba06ec331bd96a9bb15a'},
+        "spec": {'path': 'specs/models/eos/mercury_phase_equilibrium.toml', 'sha256': '81acca927d52eda46842e110f53b19a2e92e08065217f653f209df4a66518978'},
         "code": [{'path': 'python/src/azoth/eos/reference/mercury_phase_equilibrium.py', 'sha256': 'fb0878b122fc2f649e440ff019d4aabcec144631d68da4b5a18d515295bc1d8c'}, {'path': 'crates/azoth-eos/src/mercury_phase_equilibrium.rs', 'sha256': '3ee88559bcf9018ea46ebc2000e20852b6737978f3743b169d223ba59bcaef80'}],
         "source": 'NeqSim master `MercuryPhaseEquilibrium`',
         "verification": 'partially_verified',
@@ -2273,7 +2273,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.methane_viscosity': {
         "calc_id": 'eos.methane_viscosity',
         "name": 'Methane viscosity from the corrected LBC correlation',
-        "spec": {'path': 'specs/calcs/eos/methane_viscosity.toml', 'sha256': 'a1368615a845915301a94115e6a2446c29ddc3b4c20f3fb804c0b5b9d42641b7'},
+        "spec": {'path': 'specs/calcs/eos/methane_viscosity.toml', 'sha256': '2461d746ddef8639ef7ccb433eae46cfdbe0e70002adf07058a2cde3dee39b7a'},
         "code": [{'path': 'python/src/azoth/eos/reference/methane_viscosity.py', 'sha256': 'ec78bb1dee812965924c9e81e8422227040a5dfa6c2bf693094989e453847894'}, {'path': 'crates/azoth-eos/src/methane_viscosity.rs', 'sha256': '3ccbba2fc813da1aa9292a823068102b9e1110aab87500a71bf6984b4a4054bf'}],
         "source": 'NeqSim master `MethaneViscosityMethod`',
         "verification": 'partially_verified',
@@ -2284,7 +2284,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.mineral_h2s_buffer': {
         "calc_id": 'eos.mineral_h2s_buffer',
         "name": 'Mineral H2S buffer fugacity',
-        "spec": {'path': 'specs/calcs/eos/mineral_h2s_buffer.toml', 'sha256': 'c6f763d7c738c96bd43c6d6d4a5fec1cc6a796b389d1707394be9ba31b08b500'},
+        "spec": {'path': 'specs/calcs/eos/mineral_h2s_buffer.toml', 'sha256': 'f1c96906c6e31f3b1aa71e81aa65bfa13ca78c58c7569191ac079af7d0b38efc'},
         "code": [{'path': 'python/src/azoth/eos/reference/mineral_h2s_buffer.py', 'sha256': 'f2f4d4fc96ce1b996200b6017baf5212ba42a847411878bd189701e0a43c0438'}, {'path': 'crates/azoth-eos/src/mineral_h2s_buffer.rs', 'sha256': 'fc80408898fa134ac43b2bff53eff4ef641e12d5beba8d2b49c27b0179cb8a89'}],
         "source": 'Robie, R. A.; Hemingway, B. S. (1995)',
         "verification": 'partially_verified',
@@ -2295,7 +2295,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.mineral_mercury_buffer': {
         "calc_id": 'eos.mineral_mercury_buffer',
         "name": 'Mineral mercury buffer fugacity',
-        "spec": {'path': 'specs/calcs/eos/mineral_mercury_buffer.toml', 'sha256': '1c3bf77e266525e591a3c07683613488cb89cfc33aef6df25be3662a73fbc688'},
+        "spec": {'path': 'specs/calcs/eos/mineral_mercury_buffer.toml', 'sha256': '6af57a1ac4f743af30779ad7b2a00d3b421a71ad9715218e0474bbbdf1a580d0'},
         "code": [{'path': 'python/src/azoth/eos/reference/mineral_mercury_buffer.py', 'sha256': '703553486a965d350fbf84390a14e6add6f76e09c81899ddb4826c675a38d46d'}, {'path': 'crates/azoth-eos/src/mineral_mercury_buffer.rs', 'sha256': 'ea0471f27990bd5bf68e149887b7ef3b97c9ef8bbf2574f122654abff97d2cca'}],
         "source": 'Robie, R. A.; Hemingway, B. S. (1995)',
         "verification": 'partially_verified',
@@ -2306,7 +2306,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.molar_enthalpy_entropy': {
         "calc_id": 'eos.molar_enthalpy_entropy',
         "name": 'Molar enthalpy and entropy of a mixture',
-        "spec": {'path': 'specs/models/eos/molar_enthalpy_entropy.toml', 'sha256': '9a496846d2d398e5bcbe20ec4a768806f4d50eef7c8c07cda0009b6879bad283'},
+        "spec": {'path': 'specs/models/eos/molar_enthalpy_entropy.toml', 'sha256': '554a0cb683937c174d81662dc8f0817f6b94c96ba041211311e35caca45a606f'},
         "code": [{'path': 'python/src/azoth/eos/reference/molar_enthalpy_entropy.py', 'sha256': 'a471ede3eea40e0daaeb20f0ecbe9fd227c8d72e0bfbd69ac8284d440ad69228'}, {'path': 'crates/azoth-eos/src/molar_enthalpy_entropy.rs', 'sha256': 'ec0c8945dcf0f38923e52b506ebac4a0861582b956031a901807bc27799cf314'}],
         "source": 'The composition of ideal-gas and residual contributions',
         "verification": 'verified',
@@ -2317,7 +2317,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.mollerup_alpha': {
         "calc_id": 'eos.mollerup_alpha',
         "name": 'Mollerup alpha function',
-        "spec": {'path': 'specs/calcs/eos/mollerup_alpha.toml', 'sha256': 'cf0baaf5bf128a158d895592e747d8e6b695f596f64f399fc1e7ca3f7e49af18'},
+        "spec": {'path': 'specs/calcs/eos/mollerup_alpha.toml', 'sha256': 'dde4505777cc55c1b9b4149eeb1af21a04f6c2b2d7fb2e48b65f66d32ae929e5'},
         "code": [{'path': 'python/src/azoth/eos/reference/mollerup_alpha.py', 'sha256': '6313d1dffd305ae5975bee22be5f6b9dca5240e6cb277f8ca785271b28f75f9b'}, {'path': 'crates/azoth-eos/src/mollerup_alpha.rs', 'sha256': '231cc21315b268c7ad4e6bdc0a51c30b5391fff5eda5d0e52a534c9321207267'}],
         "source": 'NeqSim master `AttractiveTermMollerup`',
         "verification": 'partially_verified',
@@ -2328,7 +2328,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.multi_mineral_scale_equilibrium': {
         "calc_id": 'eos.multi_mineral_scale_equilibrium',
         "name": 'Coupled multi-mineral scale equilibrium of a water analysis',
-        "spec": {'path': 'specs/models/eos/multi_mineral_scale_equilibrium.toml', 'sha256': '08bdbdeb815baf31489bc4c9c64f371a883662378991e466a3ca43ccad2421a7'},
+        "spec": {'path': 'specs/models/eos/multi_mineral_scale_equilibrium.toml', 'sha256': '228687bb1a416798e03dfe8bda46c3f1c4ea7cc6bf333b19ca9cb6de82f6df0d'},
         "code": [{'path': 'python/src/azoth/eos/reference/multi_mineral_scale_equilibrium.py', 'sha256': '28f5ca7a5589fce0318b2ef013ad23134a7c06a39c4c72d2bca175d97610452d'}, {'path': 'crates/azoth-eos/src/multi_mineral_scale_equilibrium.rs', 'sha256': '370b4473c63b496d3fea422a0ccbd87ae0ccd38a78c287cb318dee94bb981c02'}],
         "source": 'NeqSim master `MultiMineralScaleEquilibrium`',
         "verification": 'partially_verified',
@@ -2339,7 +2339,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.multiflash_stability_test': {
         "calc_id": 'eos.multiflash_stability_test',
         "name": 'Multiflash seeding stability test',
-        "spec": {'path': 'specs/models/eos/multiflash_stability_test.toml', 'sha256': 'ecb3b33dd28ee31ca471f9ac552a1d409f08c3335fec10b46d3a4df4e79663c0'},
+        "spec": {'path': 'specs/models/eos/multiflash_stability_test.toml', 'sha256': 'c86818bf6b8ff62cfa2b4caa1cffc3cc1adcabb6dab859bf4a14825e3d2e8d56'},
         "code": [{'path': 'python/src/azoth/eos/reference/multiflash_stability_test.py', 'sha256': 'cca4a59a18634db84e93d8532f2686360571c56e1bffb5b843c44eae321b0e57'}, {'path': 'crates/azoth-eos/src/multiflash_stability_test.rs', 'sha256': '887db30be02eef8156978a6f85913aadd90894d18a3d7fb7457660d68125095e'}],
         "source": 'NeqSim master `TPmultiflash.stabilityAnalysis`',
         "verification": 'partially_verified',
@@ -2350,7 +2350,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.muzny_mod_viscosity': {
         "calc_id": 'eos.muzny_mod_viscosity',
         "name": 'Hydrogen viscosity from the modified Muzny correlation',
-        "spec": {'path': 'specs/calcs/eos/muzny_mod_viscosity.toml', 'sha256': 'a307e4add17e6bab279b8ccb47c6f13199d03cd6d3d9f88e8fcda1e0cdabedcf'},
+        "spec": {'path': 'specs/calcs/eos/muzny_mod_viscosity.toml', 'sha256': 'b3c377742361cd6ea6d11c03f2a14f66f72c7959cea6c8c942910fc0ff0f8ecd'},
         "code": [{'path': 'python/src/azoth/eos/reference/muzny_mod_viscosity.py', 'sha256': '086e3add91953d0e4bc4d7091ac7db1d06632a995bf1cbf55b200108ad0270ff'}, {'path': 'crates/azoth-eos/src/muzny_mod_viscosity.rs', 'sha256': 'e5fa2ab5dc5109ee82114c24f28f51de9b4588ddd21d53093598b2da3205125c'}],
         "source": 'NeqSim master `MuznyModViscosityMethod`',
         "verification": 'partially_verified',
@@ -2361,7 +2361,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.muzny_viscosity': {
         "calc_id": 'eos.muzny_viscosity',
         "name": 'Hydrogen viscosity from the Muzny correlation',
-        "spec": {'path': 'specs/calcs/eos/muzny_viscosity.toml', 'sha256': 'bd62baca0d27ef573671a90399a3f88f7b2541eb8eda9626941ce960d571d2e0'},
+        "spec": {'path': 'specs/calcs/eos/muzny_viscosity.toml', 'sha256': '21b4fade0e8708e72265a75e2fe1ac66221b6c35adda864841b75a7c89ddf9ed'},
         "code": [{'path': 'python/src/azoth/eos/reference/muzny_viscosity.py', 'sha256': '12b963da7cac045c73f55770527c411e63782f00699157a7b57f36a324adf32f'}, {'path': 'crates/azoth-eos/src/muzny_viscosity.rs', 'sha256': '81cbce59be50d8f2ea5e6fe663073e6cef048dfec3877338fecc0c6ba6890aa2'}],
         "source": 'NeqSim master `MuznyViscosityMethod`',
         "verification": 'partially_verified',
@@ -2372,7 +2372,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.naphthenate_model_fitting': {
         "calc_id": 'eos.naphthenate_model_fitting',
         "name": 'Weighted least-squares regression of the naphthenate scenario parameters',
-        "spec": {'path': 'specs/models/eos/naphthenate_model_fitting.toml', 'sha256': 'de858b0ca1a491abe7246642d4dbc52be2b22b21110e2d7afd3d361a03fd899e'},
+        "spec": {'path': 'specs/models/eos/naphthenate_model_fitting.toml', 'sha256': 'c6ce8e9d5ae4dda5cf21a91da95023e11043f7e1dc9e00fd3238552bfdee510d'},
         "code": [{'path': 'python/src/azoth/eos/reference/naphthenate_model_fitting.py', 'sha256': '1ba87c185a25729cd645b90b894453b37440a883664f4fca9de993d4a972e021'}, {'path': 'crates/azoth-eos/src/naphthenate_model_fitting.rs', 'sha256': '4d06ebf42c610a28cf465257b9f74ba50044c96e3db7306204909668ad8b2cab'}],
         "source": 'NeqSim master `NaphthenateModelFitting.solve`',
         "verification": 'partially_verified',
@@ -2383,7 +2383,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.naphthenate_precipitation_model': {
         "calc_id": 'eos.naphthenate_precipitation_model',
         "name": 'Naphthenate and calcium soap precipitation in an oil/water system',
-        "spec": {'path': 'specs/models/eos/naphthenate_precipitation_model.toml', 'sha256': 'b39b4453d2111e96520d4130f516724962dfbc1e9ff6e303b050a3feff3449fb'},
+        "spec": {'path': 'specs/models/eos/naphthenate_precipitation_model.toml', 'sha256': 'ec42b49d214b39ef918dcd9dd8e4943d1f1ab877259fa07dd5694a45a9fc9980'},
         "code": [{'path': 'python/src/azoth/eos/reference/naphthenate_precipitation_model.py', 'sha256': '6ebc8007d55282d7216c4baef6942677c3f7bb1e8aa8d97227c0cd55ec214ded'}, {'path': 'crates/azoth-eos/src/naphthenate_precipitation_model.rs', 'sha256': '5ced2467ce61fe6b0a2e530f684daa81a947f18197290407e90f9a9971daacc4'}],
         "source": 'NeqSim master `NaphthenatePrecipitationModel.run`',
         "verification": 'partially_verified',
@@ -2394,7 +2394,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.nitric_sulfuric_acid_vapor_pressure': {
         "calc_id": 'eos.nitric_sulfuric_acid_vapor_pressure',
         "name": 'Pure-component vapour pressures of water, nitric acid and sulfuric acid',
-        "spec": {'path': 'specs/calcs/eos/nitric_sulfuric_acid_vapor_pressure.toml', 'sha256': 'f5f9eb4a78e36402ba02856bfc13f5e10e00e3e7a780fe827ea78d876ed53fbe'},
+        "spec": {'path': 'specs/calcs/eos/nitric_sulfuric_acid_vapor_pressure.toml', 'sha256': 'f78f7c3f0421ffd484c7917cb7616a9d015da3dd91bda4cc718bc64c060450ea'},
         "code": [{'path': 'python/src/azoth/eos/reference/nitric_sulfuric_acid_vapor_pressure.py', 'sha256': '6adf4e40e16d85dc63c535e675f8d33bca489bc8ae3068c2129bd7655b70e605'}, {'path': 'crates/azoth-eos/src/nitric_sulfuric_acid_vapor_pressure.rs', 'sha256': '8c2f97228b3252f115e2fcb3e245c63d18fbf9dd3ec4d44226921dc78ca275b9'}],
         "source": 'Taleb, D.; Ponche, J. L.; Mirabel, P. (1996)',
         "verification": 'partially_verified',
@@ -2405,7 +2405,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.nrtl_activity_coefficients': {
         "calc_id": 'eos.nrtl_activity_coefficients',
         "name": 'Activity coefficients from the NRTL local-composition model',
-        "spec": {'path': 'specs/models/eos/nrtl_activity_coefficients.toml', 'sha256': '7c28cae143f000e87757ed9a430a3218c352309d30092bf27c0f7570142deda4'},
+        "spec": {'path': 'specs/models/eos/nrtl_activity_coefficients.toml', 'sha256': '3def7d94192350f345cbe7b71fffde7e8834b37be4df86c3c205d9b1c947632e'},
         "code": [{'path': 'python/src/azoth/eos/reference/nrtl_activity_coefficients.py', 'sha256': 'de7cb11c1a37457f2fcafd8cf94b690ec6721ac139739b8bf033611ed4318111'}, {'path': 'crates/azoth-eos/src/nrtl_activity_coefficients.rs', 'sha256': '6f1a1a784e4e2ba03eeb21b9f5d566858f256bb7cb37b8991e0bd746fbf11da3'}],
         "source": 'Renon, H.; Prausnitz, J. M. (1968)',
         "verification": 'verified',
@@ -2416,7 +2416,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.parachor_mixture_surface_tension': {
         "calc_id": 'eos.parachor_mixture_surface_tension',
         "name": 'Interface surface tension from the parachor (Weinaug-Katz)',
-        "spec": {'path': 'specs/models/eos/parachor_mixture_surface_tension.toml', 'sha256': '96194bfc7730260bc31ab32e189f9b31862bd3d2cf2db353ad219af6ebef1a2d'},
+        "spec": {'path': 'specs/models/eos/parachor_mixture_surface_tension.toml', 'sha256': '2914527895b3742764cbc0ff4265676eec7f7fb8942d1f29d034999e7494daab'},
         "code": [{'path': 'python/src/azoth/eos/reference/parachor_mixture_surface_tension.py', 'sha256': '503d0ae857f6958205d1098f51681988f01960916c664ba260176a0e826b5f47'}, {'path': 'crates/azoth-eos/src/parachor_mixture_surface_tension.rs', 'sha256': 'abd7471c2efa7921f69d11640fc7aafa5421bdbcc61efb4b28280bbc22a436e0'}],
         "source": 'NeqSim master `ParachorSurfaceTension`',
         "verification": 'partially_verified',
@@ -2427,7 +2427,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.parachor_surface_tension': {
         "calc_id": 'eos.parachor_surface_tension',
         "name": 'Surface tension from the parachor (Macleod-Sugden)',
-        "spec": {'path': 'specs/calcs/eos/parachor_surface_tension.toml', 'sha256': 'bc105565f3d7866589f7f377f321569c44ddeaeec6e2a68f785e9bb414cbfde6'},
+        "spec": {'path': 'specs/calcs/eos/parachor_surface_tension.toml', 'sha256': 'f6d4a3ed803c3564cfe097564ed6189703e6752900f4e176cd3c9a57ca33bd2e'},
         "code": [{'path': 'python/src/azoth/eos/reference/parachor_surface_tension.py', 'sha256': '2041dc232651bdac6c1c2eaaa913e63a936ef1634a07622ce479c0dc3851e235'}, {'path': 'crates/azoth-eos/src/parachor_surface_tension.rs', 'sha256': 'df5a5cff44c22742a0dec4c813716f47724e47cca93c9467a258b40e892875a3'}],
         "source": 'NeqSim master `ParachorSurfaceTension`',
         "verification": 'partially_verified',
@@ -2438,7 +2438,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.parahydrogen_conductivity_factor': {
         "calc_id": 'eos.parahydrogen_conductivity_factor',
         "name": 'Para/ortho thermal-conductivity correction factor',
-        "spec": {'path': 'specs/calcs/eos/parahydrogen_conductivity_factor.toml', 'sha256': '13ee6982ee1bdf98b6a74c21f3857f386be6aa13dfbc212d4ded27946957622e'},
+        "spec": {'path': 'specs/calcs/eos/parahydrogen_conductivity_factor.toml', 'sha256': 'a0b1af35b3c7dd7068c0e1c611711761a0de093e6cc7429230a4f51101465de6'},
         "code": [{'path': 'python/src/azoth/eos/reference/parahydrogen_conductivity_factor.py', 'sha256': 'b8985dd5e4058a3971973d1f721ee21dcf29ef4f0f6161022afe95b28cdd6f7e'}, {'path': 'crates/azoth-eos/src/parahydrogen_conductivity_factor.rs', 'sha256': '8560a8679b7fcb589b9c604ff5d147a71cb0f97b146671285262e4fabac40e41'}],
         "source": '`ParaOrthoH2Correction.getThermalConductivityCorrectionFactor`: a bounded screening correlation for cryogenic hydrogen conductivity',
         "verification": 'partially_verified',
@@ -2449,7 +2449,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.parahydrogen_conversion_heat': {
         "calc_id": 'eos.parahydrogen_conversion_heat',
         "name": 'Para-hydrogen conversion heat between two compositions',
-        "spec": {'path': 'specs/calcs/eos/parahydrogen_conversion_heat.toml', 'sha256': 'b1d68efd1c194b1d536e169abfd6748bb572569f607a7e071c7df208178695b4'},
+        "spec": {'path': 'specs/calcs/eos/parahydrogen_conversion_heat.toml', 'sha256': 'cb10d15b0512451b3b804c1149986c5b0841dd6a927ba736d0fb5d0c9e8da125'},
         "code": [{'path': 'python/src/azoth/eos/reference/parahydrogen_conversion_heat.py', 'sha256': '2cf8b6459fc562ee4b511b76f01f0a738501aecf8567323f6108f1721e875852'}, {'path': 'crates/azoth-eos/src/parahydrogen_conversion_heat.rs', 'sha256': 'f4a5c1fa0c92ed92fed61a0db4063cc5479b5e522e39a9703b711f63b8018bb8'}],
         "source": '`ParaOrthoH2Correction.getConversionHeatJPerKg`: the rigid-rotor rotational-energy difference between two spin-isomer compositions',
         "verification": 'partially_verified',
@@ -2460,7 +2460,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.parahydrogen_cp_correction': {
         "calc_id": 'eos.parahydrogen_cp_correction',
         "name": 'Para/ortho rotational heat-capacity correction',
-        "spec": {'path': 'specs/calcs/eos/parahydrogen_cp_correction.toml', 'sha256': '23d07834d02f496589f193e0bc0529ac0ffa6173b985215e37d1ef8c51ae1255'},
+        "spec": {'path': 'specs/calcs/eos/parahydrogen_cp_correction.toml', 'sha256': '823f9aabe5497c79a707092b521b3371a963be3402485a5da27c15a95eb8468c'},
         "code": [{'path': 'python/src/azoth/eos/reference/parahydrogen_cp_correction.py', 'sha256': 'f23be96dee2740b427edac411ed9f2faa78d849f937cb5cf4b032e6ec5ad7c25'}, {'path': 'crates/azoth-eos/src/parahydrogen_cp_correction.rs', 'sha256': '11cfe18f986af6d77c08daeabc174d55bd64f92c21f8a1a98b1b8802e57ee06c'}],
         "source": '`ParaOrthoH2Correction.getCpCorrectionJPerKgK`: the additional rotational heat capacity from spin-isomer equilibration',
         "verification": 'partially_verified',
@@ -2471,7 +2471,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.parahydrogen_equilibration_time': {
         "calc_id": 'eos.parahydrogen_equilibration_time',
         "name": 'Para/ortho equilibration time',
-        "spec": {'path': 'specs/calcs/eos/parahydrogen_equilibration_time.toml', 'sha256': 'cf86f8c5308a3b75ec11f429eed72deee6dec09b32d15acd99bc767ebfa19bbe'},
+        "spec": {'path': 'specs/calcs/eos/parahydrogen_equilibration_time.toml', 'sha256': '97ef774445e90d9ca224809085d9b859fc00bc6dbe15aa7fcfafbcc360955ad2'},
         "code": [{'path': 'python/src/azoth/eos/reference/parahydrogen_equilibration_time.py', 'sha256': '98366cdd8469013c053fc3cda6f1c2cb9a304a3385b65717ed54300fa66146ef'}, {'path': 'crates/azoth-eos/src/parahydrogen_equilibration_time.rs', 'sha256': 'ead8d79ff5738ff19eae284ba00125182a7a000f8f8368e9612235fd67f886a3'}],
         "source": '`ParaOrthoH2Correction.estimateEquilibrationTimeSeconds`: a first-order catalyst screening correlation for para/ortho conversion',
         "verification": 'partially_verified',
@@ -2482,7 +2482,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.parahydrogen_equilibrium_fraction': {
         "calc_id": 'eos.parahydrogen_equilibrium_fraction',
         "name": 'Equilibrium para-hydrogen fraction',
-        "spec": {'path': 'specs/calcs/eos/parahydrogen_equilibrium_fraction.toml', 'sha256': '9a0dd4932f29ba64467dd4ad7704f5902f757863427a436d706a3dbfcaca68e3'},
+        "spec": {'path': 'specs/calcs/eos/parahydrogen_equilibrium_fraction.toml', 'sha256': '7c2f8652736461fcca4e117c14afd4ade5eb653c7dc74748fe6aaf732d5102a0'},
         "code": [{'path': 'python/src/azoth/eos/reference/parahydrogen_equilibrium_fraction.py', 'sha256': 'c13be4a4cfd6279a1a2383ba64297b127133c83ff2a17aa92138246b805f3994'}, {'path': 'crates/azoth-eos/src/parahydrogen_equilibrium_fraction.rs', 'sha256': '1f2943d193eb8aaeca992166f99c5331b364bcd17151ef5e98ac6b89cad49f25'}],
         "source": '`ParaOrthoH2Correction.getEquilibriumParaFraction`: the rigid-rotor partition function with nuclear spin weights',
         "verification": 'partially_verified',
@@ -2493,7 +2493,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.parahydrogen_equilibrium_rotational_cp': {
         "calc_id": 'eos.parahydrogen_equilibrium_rotational_cp',
         "name": 'Equilibrium rotational heat capacity of hydrogen',
-        "spec": {'path': 'specs/calcs/eos/parahydrogen_equilibrium_rotational_cp.toml', 'sha256': '893e2cace7d98d27e01042a924a18097a457df2e72f187c54cf9cedfeab7da4f'},
+        "spec": {'path': 'specs/calcs/eos/parahydrogen_equilibrium_rotational_cp.toml', 'sha256': 'b44ba94f1eb3d4bc837d63234863ad47938d44ed588fed34bda1ab3ba669366c'},
         "code": [{'path': 'python/src/azoth/eos/reference/parahydrogen_equilibrium_rotational_cp.py', 'sha256': '23c1f5ae10c20266bdc0a684f6a33f4f64cc11901e720656c798c4197061ea06'}, {'path': 'crates/azoth-eos/src/parahydrogen_equilibrium_rotational_cp.rs', 'sha256': '21e6a7a5bb6ef5f922bbe08c1602094a6691cb69532110c4ae74119fa1802a47'}],
         "source": '`ParaOrthoH2Correction.getEquilibriumRotationalCpJPerKgK`: the temperature derivative of the rigid-rotor rotational energy at spin equilibrium',
         "verification": 'partially_verified',
@@ -2504,7 +2504,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.parahydrogen_frozen_rotational_cp': {
         "calc_id": 'eos.parahydrogen_frozen_rotational_cp',
         "name": 'Frozen normal-hydrogen rotational heat capacity',
-        "spec": {'path': 'specs/calcs/eos/parahydrogen_frozen_rotational_cp.toml', 'sha256': '2dc64bc4183af38c09d6129dcabdf2779efa4fe366517021c8b4177fb6deae32'},
+        "spec": {'path': 'specs/calcs/eos/parahydrogen_frozen_rotational_cp.toml', 'sha256': 'f9a8f9ef63ec68ecf59b66628d6ce3fd2414422dcb58246af1b46455eba5879f'},
         "code": [{'path': 'python/src/azoth/eos/reference/parahydrogen_frozen_rotational_cp.py', 'sha256': '63db787d7efbcd3d51498437cddb73ba270c7f514537c684bc23915f794f9a77'}, {'path': 'crates/azoth-eos/src/parahydrogen_frozen_rotational_cp.rs', 'sha256': 'd3959edc3a50e37dc1643f31c2d9a843e899ebc70f7a6c5916a8c4c2e29aa68e'}],
         "source": '`ParaOrthoH2Correction.getFrozenNormalRotationalCpJPerKgK`: the temperature derivative of the rigid-rotor rotational energy at a frozen normal composition',
         "verification": 'partially_verified',
@@ -2515,7 +2515,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.parahydrogen_normal_conversion_heat': {
         "calc_id": 'eos.parahydrogen_normal_conversion_heat',
         "name": 'Normal-to-equilibrium para-hydrogen conversion heat',
-        "spec": {'path': 'specs/calcs/eos/parahydrogen_normal_conversion_heat.toml', 'sha256': '0a2df131f56c32a32b2c54c4eaf7de09daec7b75f9e3d0f9960ce212754cb0e8'},
+        "spec": {'path': 'specs/calcs/eos/parahydrogen_normal_conversion_heat.toml', 'sha256': '696a195409bec2b5870b5e07f0000ec13933eb9de6a09538b7fea1111bc4602b'},
         "code": [{'path': 'python/src/azoth/eos/reference/parahydrogen_normal_conversion_heat.py', 'sha256': '5d3189307a0dd598b8dc561423b87a21a43bac15c8768ffda274625b9481150e'}, {'path': 'crates/azoth-eos/src/parahydrogen_normal_conversion_heat.rs', 'sha256': '7639b1c51a0a23cbd2e9335f303c1853b7931c392b48fb9087a07c3e8ccefaeb'}],
         "source": '`ParaOrthoH2Correction.getNormalToEquilibriumHeatJPerKg`: the rigid-rotor rotational-energy difference between two spin-isomer compositions',
         "verification": 'partially_verified',
@@ -2526,7 +2526,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.parahydrogen_solid_phase': {
         "calc_id": 'eos.parahydrogen_solid_phase',
         "name": 'Solid para-hydrogen reference phase state',
-        "spec": {'path': 'specs/models/eos/parahydrogen_solid_phase.toml', 'sha256': '295566b9bb6cde67584897faad7e733b111f23a33c2b56612ce6c03c7f0f104b'},
+        "spec": {'path': 'specs/models/eos/parahydrogen_solid_phase.toml', 'sha256': 'af783d90dc59d2e908e336c80704d45f68477fa14959df3a3fcef83a0ca4e324'},
         "code": [{'path': 'python/src/azoth/eos/reference/parahydrogen_solid_phase.py', 'sha256': 'c061a25ef1eeb2182b332dacb638d87860cac996a273ecfa25fa453f99433b9f'}, {'path': 'crates/azoth-eos/src/parahydrogen_solid_phase.rs', 'sha256': '763ccd497c1e9ce55326e86d1cca5867e3b2f1d31bd05aecf0c214ad11d59c53'}],
         "source": 'Sannerhaugen, A. (2026)',
         "verification": 'partially_verified',
@@ -2537,7 +2537,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.pcsaft_rahmat_phase': {
         "calc_id": 'eos.pcsaft_rahmat_phase',
         "name": 'PC-SAFT (Rahmat) phase state',
-        "spec": {'path': 'specs/models/eos/pcsaft_rahmat_phase.toml', 'sha256': 'cb8a5ed356e909cb48c27ae80d2e7345fa9e76a9e57c985d4af6bc1384c56a28'},
+        "spec": {'path': 'specs/models/eos/pcsaft_rahmat_phase.toml', 'sha256': '0e5d222a45d7fd8b73dfd56f935a2c50c0bf93094f44262b7c7a188b49f7b924'},
         "code": [{'path': 'python/src/azoth/eos/reference/pcsaft_rahmat_phase.py', 'sha256': '52ba2564f3608c17ab93cbd0bc1a09a16dc554c7925ca72bfced5e22c31bba90'}, {'path': 'crates/azoth-eos/src/pcsaft_rahmat_phase.rs', 'sha256': '92014aa8f9c8e1be3c9f4da23d9a8fe81e2e217bf10c79cba98f43f335d08e0d'}],
         "source": 'Gross, J.; Sadowski, G. (2001)',
         "verification": 'verified',
@@ -2548,7 +2548,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.pfct_mod86_viscosity': {
         "calc_id": 'eos.pfct_mod86_viscosity',
         "name": 'Liquid viscosity from the Pedersen 1986 (PFCT Mod86) correlation',
-        "spec": {'path': 'specs/models/eos/pfct_mod86_viscosity.toml', 'sha256': '1fd7cd076e30bc9d1f001f0424f6001cef23a80db947ddcc4108a3c8f4f1bee2'},
+        "spec": {'path': 'specs/models/eos/pfct_mod86_viscosity.toml', 'sha256': '7938be155dd1d8a3bd9d41553c585b26f7187e4bfa2b07bbd18fa0c7f733dc49'},
         "code": [{'path': 'python/src/azoth/eos/reference/pfct_mod86_viscosity.py', 'sha256': 'edb7af3c77460c7b209d70686051d1c150400670a7d06eb0e7d6a032d35c291d'}, {'path': 'crates/azoth-eos/src/pfct_mod86_viscosity.rs', 'sha256': '24304afb1dd15527bdd232b97b76775d5731db858ed0e949b54bc6c9f42bc2e1'}],
         "source": 'NeqSim master `PFCTViscosityMethodMod86`',
         "verification": 'partially_verified',
@@ -2559,7 +2559,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.ph_flash': {
         "calc_id": 'eos.ph_flash',
         "name": 'Pressure-enthalpy flash',
-        "spec": {'path': 'specs/models/eos/ph_flash.toml', 'sha256': '0f52bcd12b4b92b85418cb4f19ac3f2e2df1aeef2fccd8b2ba0d48cc28294028'},
+        "spec": {'path': 'specs/models/eos/ph_flash.toml', 'sha256': 'aa657fa98981f5fe3bf029b1116be679a53487e1780f678b52bbd17fc3a9da1e'},
         "code": [{'path': 'python/src/azoth/eos/reference/ph_flash.py', 'sha256': 'c6ccab9d63b45ea1f20a034ea62a30731b417361cd44aef52ac0fec6c3ca45f6'}, {'path': 'crates/azoth-eos/src/ph_flash.rs', 'sha256': 'e542ca473de36c41f5cf4090820a545dbf2fd4930649b7b1660129365c4fadd7'}],
         "source": 'Standard thermodynamics, as in Smith, Van Ness & Abbott; Michelsen & Mollerup',
         "verification": 'partially_verified',
@@ -2570,7 +2570,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.ph_flash_single_comp': {
         "calc_id": 'eos.ph_flash_single_comp',
         "name": 'Pressure-enthalpy state of a pure component',
-        "spec": {'path': 'specs/models/eos/ph_flash_single_comp.toml', 'sha256': '9012f56c4f23ce70705cd3c44549908f4dd75f0bd34df871ac74de0cd8e62db5'},
+        "spec": {'path': 'specs/models/eos/ph_flash_single_comp.toml', 'sha256': '8916714ac5b8050a6f627a97e44a9322d0f22e3febbdda19e6ef0ddf8f852f75'},
         "code": [{'path': 'python/src/azoth/eos/reference/ph_flash_single_comp.py', 'sha256': 'c57fc85880e6ba32064fea1a769fd9ede991aa43709e541538574345d249ac46'}, {'path': 'crates/azoth-eos/src/ph_flash_single_comp.rs', 'sha256': '15d209b3549767b8ac530ed58d41fd99139a8d56afc5384e516d5e05426dea7d'}],
         "source": 'Standard thermodynamics, as in Michelsen & Mollerup',
         "verification": 'partially_verified',
@@ -2592,7 +2592,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.phase_transport': {
         "calc_id": 'eos.phase_transport',
         "name": "A phase's transport properties, by NeqSim's phase-type dispatch",
-        "spec": {'path': 'specs/models/eos/phase_transport.toml', 'sha256': 'db6318caf631d1832682198063552816cf25173fde9c1f94401b5e0c55dab3c9'},
+        "spec": {'path': 'specs/models/eos/phase_transport.toml', 'sha256': '000a1ee9e16ade21429d2e536e3fea692948217afc3916be596d6be209bfebe4'},
         "code": [{'path': 'python/src/azoth/eos/reference/phase_transport.py', 'sha256': '6e86d124dac5e721e239290f8e9c8f7aa9ca8ee7af3eb2dd235cf2591ddee437'}, {'path': 'crates/azoth-eos/src/phase_transport.rs', 'sha256': 'fc38861db2dc77956598a5242ad9d51a461c803a97de318391766c7da29f4532'}],
         "source": 'NeqSim master `PhysicalProperties` and its per-phase subclasses',
         "verification": 'partially_verified',
@@ -2603,7 +2603,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.pipe_beggs_and_brills': {
         "calc_id": 'eos.pipe_beggs_and_brills',
         "name": 'Segmented pipeline pressure and temperature profile by Beggs and Brill',
-        "spec": {'path': 'specs/models/eos/pipe_beggs_and_brills.toml', 'sha256': '3657e71150a010bf0db3519155f7e69ba09b7b4620e8180b701d053c4b8bd3d0'},
+        "spec": {'path': 'specs/models/eos/pipe_beggs_and_brills.toml', 'sha256': '650f247cf36cb30db6835890f787b8b1134c58bb4ddc093679d3ddd2214e397a'},
         "code": [{'path': 'python/src/azoth/eos/reference/pipe_beggs_and_brills.py', 'sha256': '5c26e51bf28fcf159104afcd432a84a769eb8f4d42e53ed5160d5d1a6a2c3010'}, {'path': 'crates/azoth-eos/src/pipe_beggs_and_brills.rs', 'sha256': '12c2b81508811a638816b07087f1a503da965102be178de1521db790637d6b70'}],
         "source": 'NeqSim master `PipeBeggsAndBrills`',
         "verification": 'partially_verified',
@@ -2614,7 +2614,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.pipeline_cooldown': {
         "calc_id": 'eos.pipeline_cooldown',
         "name": 'Lumped pipeline cooldown after shutdown',
-        "spec": {'path': 'specs/models/eos/pipeline_cooldown.toml', 'sha256': 'ef970f65726d714c1abf64e47ffaf2f99a3acd5dec768254dce4df117bc74a92'},
+        "spec": {'path': 'specs/models/eos/pipeline_cooldown.toml', 'sha256': '3f28d42d41f6c578a6e317743c1c91118daa450b0efa60ddff6cbe151884f48d'},
         "code": [{'path': 'python/src/azoth/eos/reference/pipeline_cooldown.py', 'sha256': '6aa1cdec865902078827a02b6126cca774dcd36ef10cd78a320fdffb34fa2a4b'}, {'path': 'crates/azoth-eos/src/pipeline_cooldown.rs', 'sha256': '36b263f182e62aada0844281e4e084cc0690dacf9572bb28a1676bd94b034f3c'}],
         "source": 'NeqSim master `PipelineCooldownCalculator`',
         "verification": 'partially_verified',
@@ -2625,7 +2625,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.pitzer_hydrate_formation_pressure': {
         "calc_id": 'eos.pitzer_hydrate_formation_pressure',
         "name": 'Hydrate formation pressure of a Pitzer brine',
-        "spec": {'path': 'specs/models/eos/pitzer_hydrate_formation_pressure.toml', 'sha256': '220b5ab23fa9b5c4b87e0505651a3f54fc23c4fb6f5d2cb04772daa7c1406e32'},
+        "spec": {'path': 'specs/models/eos/pitzer_hydrate_formation_pressure.toml', 'sha256': 'f8a62c9d3f5a5c4e831319b2fddc8169a48481ad77247d73950fda9704c2a29b'},
         "code": [{'path': 'python/src/azoth/eos/reference/pitzer_hydrate_formation_pressure.py', 'sha256': 'bb51c4f86a4a7d7fac60b47061c7d5806db06a6bfcc33dafbf108e7a2c96ad08'}, {'path': 'crates/azoth-eos/src/pitzer_hydrate_formation_pressure.rs', 'sha256': 'cbc586862fc5f5496b6d3b77f662aeaeaeb37270284a749d1062b96d861ddf07'}],
         "source": 'NeqSim master `PitzerHydrateFlash`',
         "verification": 'partially_verified',
@@ -2636,7 +2636,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.pitzer_hydrate_formation_temperature': {
         "calc_id": 'eos.pitzer_hydrate_formation_temperature',
         "name": 'Hydrate formation temperature of a Pitzer brine',
-        "spec": {'path': 'specs/models/eos/pitzer_hydrate_formation_temperature.toml', 'sha256': 'a0328f1acddf55258502b1e6eac860c9c54ce614ab8666cfd0bcdb441bdfbfe5'},
+        "spec": {'path': 'specs/models/eos/pitzer_hydrate_formation_temperature.toml', 'sha256': '2cd877cd1320cc64d6c8c0880bebd1b37b4bfce35e8b788309fa1689eb3a59af'},
         "code": [{'path': 'python/src/azoth/eos/reference/pitzer_hydrate_formation_temperature.py', 'sha256': '120eba5971b9a5e086bffbf0dd06346960520ae74f2b89a8be6f755f181dbf58'}, {'path': 'crates/azoth-eos/src/pitzer_hydrate_formation_temperature.rs', 'sha256': '5ecebe6a5ca98c57dbf6e5981401c0d3558a114a2a5b3c028164e50bba2ae51e'}],
         "source": 'NeqSim master `PitzerHydrateFlash`',
         "verification": 'partially_verified',
@@ -2647,7 +2647,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.pitzer_phase': {
         "calc_id": 'eos.pitzer_phase',
         "name": 'Activity coefficients of a Pitzer electrolyte phase',
-        "spec": {'path': 'specs/models/eos/pitzer_phase.toml', 'sha256': '5f52e17e966ede25141b6bc289148caedb5f9a8a6f24704456564a42b55dbcd3'},
+        "spec": {'path': 'specs/models/eos/pitzer_phase.toml', 'sha256': '5c811f2bd58410fc142aed51504b761326bb7d5af8d405f1e3e9c5a6164e7278'},
         "code": [{'path': 'python/src/azoth/eos/reference/pitzer_phase.py', 'sha256': 'dac41695907aa7d8332e4feac6b3cd640b0a3cc2b0bd4e8a3639f44f6a31ce78'}, {'path': 'crates/azoth-eos/src/pitzer_phase.rs', 'sha256': '497b35be3910c830b25cf815a4adc33ca173a652aba3a90db4b99ff218e6d295'}],
         "source": 'NeqSim master `PhasePitzer`',
         "verification": 'partially_verified',
@@ -2658,7 +2658,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.pitzer_scale_activity': {
         "calc_id": 'eos.pitzer_scale_activity',
         "name": 'Binary Pitzer activity coefficients for a scale-forming brine',
-        "spec": {'path': 'specs/calcs/eos/pitzer_scale_activity.toml', 'sha256': 'cf1f3e3b7e39947a5481e900379ba487fb844a881ae556fff66b1776957ca51c'},
+        "spec": {'path': 'specs/calcs/eos/pitzer_scale_activity.toml', 'sha256': '44d4103338884837467ede8d4e10e735f88c32797163c366dae81f295938def3'},
         "code": [{'path': 'python/src/azoth/eos/reference/pitzer_scale_activity.py', 'sha256': '7c04967eae7a074eebc4351c022e045bae36773cb11f1332caef496f58ae776c'}, {'path': 'crates/azoth-eos/src/pitzer_scale_activity.rs', 'sha256': '1b2f2cdf4f1891eabf97538f83be32ced9a1225258ea67870e803c81a5ea450d'}],
         "source": 'NeqSim master `PitzerScaleActivityModel`',
         "verification": 'partially_verified',
@@ -2669,7 +2669,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.pr78_kappa': {
         "calc_id": 'eos.pr78_kappa',
         "name": 'Peng-Robinson (1978) attraction-parameter coefficient',
-        "spec": {'path': 'specs/calcs/eos/pr78_kappa.toml', 'sha256': '94a26053b7a5ad35cc9c9c1adc9358fa1b7736501bd7b0c01ce26419b62df5ba'},
+        "spec": {'path': 'specs/calcs/eos/pr78_kappa.toml', 'sha256': 'cb407f785d8b5df9ff6a4d40f06ab2431a163900e999f09cefea789cb084fa84'},
         "code": [{'path': 'python/src/azoth/eos/reference/pr78_kappa.py', 'sha256': '914abebf9302e0ae5adc7ec7f814a3297660dc1b9e61e07bab346880400c37ee'}, {'path': 'crates/azoth-eos/src/pr78_kappa.rs', 'sha256': 'f615df5267a99f80d568d4f78310bd137b3949c645d59ba6ea9fdd0f2b03057f'}],
         "source": 'Peng, D. Y.; Robinson, D. B. (1978)',
         "verification": 'partially_verified',
@@ -2680,7 +2680,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.pr78_phase': {
         "calc_id": 'eos.pr78_phase',
         "name": 'Peng-Robinson 1978 phase state',
-        "spec": {'path': 'specs/models/eos/pr78_phase.toml', 'sha256': 'db70e6d7413f5620d98c2a190e5016d44de4a4066268adbd6ab091a67826da38'},
+        "spec": {'path': 'specs/models/eos/pr78_phase.toml', 'sha256': '9e119c65b8c5e9b6df26a7d61c904ab931afc58f2a9097dd921c306341efa566'},
         "code": [{'path': 'python/src/azoth/eos/reference/pr78_phase.py', 'sha256': '66fb2dd3116c06326bac301b02ed1fa3ad4200b315f3b523f70120dfab926691'}, {'path': 'crates/azoth-eos/src/pr78_phase.rs', 'sha256': '9db9d091ce4ecc52a6a8fdc329d6ac2dec6070232f4c80f1b5a4dccf8f73b67d'}],
         "source": 'NeqSim master `SystemPrEos1978`',
         "verification": 'partially_verified',
@@ -2691,7 +2691,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.pr_alpha_ab': {
         "calc_id": 'eos.pr_alpha_ab',
         "name": 'Peng-Robinson alpha function and reduced attraction parameters',
-        "spec": {'path': 'specs/calcs/eos/pr_alpha_ab.toml', 'sha256': '31ae440a6896669d443abd6ebb662eabfa5d642573ecd37d23647bca881c29fa'},
+        "spec": {'path': 'specs/calcs/eos/pr_alpha_ab.toml', 'sha256': 'd304795624ba6c81e26b209f0fffecf40c8ce6a2e7e3f0686338233d28624075'},
         "code": [{'path': 'python/src/azoth/eos/reference/pr_alpha_ab.py', 'sha256': 'a2fae6664620765dd401f99573ba586f73abdc09715d9f36f3b831b54321ed76'}, {'path': 'crates/azoth-eos/src/pr_alpha_ab.rs', 'sha256': '39ecfc817a7f0ed937947e860a6dadf38e2107d6a864ed27748b7678b5cf69b4'}],
         "source": 'Peng, D. Y.; Robinson, D. B. (1976)',
         "verification": 'partially_verified',
@@ -2702,7 +2702,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.pr_cpa_phase': {
         "calc_id": 'eos.pr_cpa_phase',
         "name": 'Peng-Robinson CPA phase state',
-        "spec": {'path': 'specs/models/eos/pr_cpa_phase.toml', 'sha256': '02a1b79c2191b573b8fbfba1519ab29905ee4c970c59b110586c716758c445c2'},
+        "spec": {'path': 'specs/models/eos/pr_cpa_phase.toml', 'sha256': 'e4b7488c6f1eaaf642cc13c605bd6995f65c4063bf999d444eb91523ade4ad15'},
         "code": [{'path': 'python/src/azoth/eos/reference/pr_cpa_phase.py', 'sha256': 'bb49d188beee6d065b795a08ed28f86505c47ad06e2bf9d75f6bbd59d1334fea'}, {'path': 'crates/azoth-eos/src/pr_cpa_phase.rs', 'sha256': '5b85ff11839e9874e413f4b03a9da7a5d93a666aec08768456a57dd0aa9a79c0'}],
         "source": 'Kontogeorgis, G. M. et al. (1996)',
         "verification": 'partially_verified',
@@ -2713,7 +2713,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.pr_danesh_alpha': {
         "calc_id": 'eos.pr_danesh_alpha',
         "name": 'Danesh alpha function',
-        "spec": {'path': 'specs/calcs/eos/pr_danesh_alpha.toml', 'sha256': 'fcbf4a2e4a627a6482293577ecb7fa440bd392c1c33a85bd6d181b2cf31b1050'},
+        "spec": {'path': 'specs/calcs/eos/pr_danesh_alpha.toml', 'sha256': '3f71d7c502674f70f3f9f92386331731140e85de42c03bea211d0720a3a95816'},
         "code": [{'path': 'python/src/azoth/eos/reference/pr_danesh_alpha.py', 'sha256': 'd0d73d75b09055578a15bedb739f5ab75b49c49a15d63c8932f4aa3957563cd6'}, {'path': 'crates/azoth-eos/src/pr_danesh_alpha.rs', 'sha256': 'e3f1e810a7ad606e3179e1df8602fa4a5bc3f073d5dcf90ff4af0e0270a8f9f1'}],
         "source": 'NeqSim master `AttractiveTermPrDanesh`',
         "verification": 'partially_verified',
@@ -2724,7 +2724,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.pr_danesh_phase': {
         "calc_id": 'eos.pr_danesh_phase',
         "name": 'Peng-Robinson Danesh phase state',
-        "spec": {'path': 'specs/models/eos/pr_danesh_phase.toml', 'sha256': 'b2a8a8a945d5aab1b43bcaa9561a6a158795787b2b32b309fd1832ae39dabb52'},
+        "spec": {'path': 'specs/models/eos/pr_danesh_phase.toml', 'sha256': '0e3cff37a8d5b6a7c64d5277e54cbf3a7c27e706a1ac0e8ff401c827e232199e'},
         "code": [{'path': 'python/src/azoth/eos/reference/pr_danesh_phase.py', 'sha256': 'cae25a2c0dc653583de4a04d5a72c5ecd3d8161016e6db7a2bad3897f0909e51'}, {'path': 'crates/azoth-eos/src/pr_danesh_phase.rs', 'sha256': '889ec90ad8d4285b66112076b7bcef043f4b2a4053ed7be418c105656fb48edf'}],
         "source": 'NeqSim master `SystemPrDanesh`',
         "verification": 'partially_verified',
@@ -2735,7 +2735,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.pr_delft1998_alpha': {
         "calc_id": 'eos.pr_delft1998_alpha',
         "name": 'Peng-Robinson alpha function, Delft (1998)',
-        "spec": {'path': 'specs/calcs/eos/pr_delft1998_alpha.toml', 'sha256': '503e919e79234556d0d91bfa70cdf9ae182e00e507526dd4e39d41e05901e443'},
+        "spec": {'path': 'specs/calcs/eos/pr_delft1998_alpha.toml', 'sha256': '4deffdf6835706b53136ef6e6e148e3ac6e4b25a518a5840bdd39bfd5cef2c1f'},
         "code": [{'path': 'python/src/azoth/eos/reference/pr_delft1998_alpha.py', 'sha256': '1671edf7b79932b25e850e2b6dd02c905e5d490c7fa0ed1499f57050a53bbf36'}, {'path': 'crates/azoth-eos/src/pr_delft1998_alpha.rs', 'sha256': 'bb0d51ba1878a67488692f1a987d101f14be973807c3d19653cd3fa123ad52d7'}],
         "source": 'NeqSim master `AttractiveTermPrDelft1998`',
         "verification": 'partially_verified',
@@ -2746,7 +2746,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.pr_delft1998_phase': {
         "calc_id": 'eos.pr_delft1998_phase',
         "name": 'Peng-Robinson Delft (1998) phase state',
-        "spec": {'path': 'specs/models/eos/pr_delft1998_phase.toml', 'sha256': '2aa1398fd94b97778d9d96c20e73d796cfeffe0fefcca88e7f4fdbcb87fe5fd0'},
+        "spec": {'path': 'specs/models/eos/pr_delft1998_phase.toml', 'sha256': '25d66b5c6883b539788283cad78b73499c0c2678b6ec8dae35b11a472f08ae65'},
         "code": [{'path': 'python/src/azoth/eos/reference/pr_delft1998_phase.py', 'sha256': '4bea979f34f413d535913be443ec87e63a25f1168c8ba57916cd6a246a4e5301'}, {'path': 'crates/azoth-eos/src/pr_delft1998_phase.rs', 'sha256': 'f9257fff1abfdeb0adbade24593a2a87e3fcdd89956c4b1783c6648091ab32ea'}],
         "source": 'NeqSim master `SystemPrEosDelft1998`',
         "verification": 'partially_verified',
@@ -2757,7 +2757,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.pr_departure': {
         "calc_id": 'eos.pr_departure',
         "name": 'Peng-Robinson fugacity coefficient and departure functions',
-        "spec": {'path': 'specs/calcs/eos/pr_departure.toml', 'sha256': 'f34dc5afec4e9fc64a25c88575ad81ca9d7b92b6f7263529f1734e302fb3cbbc'},
+        "spec": {'path': 'specs/calcs/eos/pr_departure.toml', 'sha256': '9769c9ebc7c583c95ba573dd0f8073ad2d97b7099547f10589c27e466047d45c'},
         "code": [{'path': 'python/src/azoth/eos/reference/pr_departure.py', 'sha256': '9e50d0df5b1ad39ea87ea4c3880f8b17ad00213c2baecceb45035003f2c27a44'}, {'path': 'crates/azoth-eos/src/pr_departure.rs', 'sha256': '2e77e59c6628bc06c00cb3c85791fe9cdc9bd706bedbddcaffa59b616c2dffa3'}],
         "source": 'Peng, D. Y.; Robinson, D. B. (1976)',
         "verification": 'partially_verified',
@@ -2768,7 +2768,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.pr_gassem2001_alpha': {
         "calc_id": 'eos.pr_gassem2001_alpha',
         "name": 'Gassem (2001) alpha function',
-        "spec": {'path': 'specs/calcs/eos/pr_gassem2001_alpha.toml', 'sha256': 'a12e75d10f0880d212d0db86e2b3945772064e19070556dcc02784672a1974ee'},
+        "spec": {'path': 'specs/calcs/eos/pr_gassem2001_alpha.toml', 'sha256': '2482230a4693112b93afc49056041bf5048c729936550e5aded2c0a5eff5d371'},
         "code": [{'path': 'python/src/azoth/eos/reference/pr_gassem2001_alpha.py', 'sha256': '5c70a200435310f9c352e381154baa2aa94e244e66b6a4f4b3ee9e8b5051d4cf'}, {'path': 'crates/azoth-eos/src/pr_gassem2001_alpha.rs', 'sha256': 'ab51be138f25a178e6a57cad714551f32231b577abfec1440e7f2e72e75dd547'}],
         "source": 'NeqSim master `AttractiveTermPrGassem2001`',
         "verification": 'partially_verified',
@@ -2779,7 +2779,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.pr_gassem_phase': {
         "calc_id": 'eos.pr_gassem_phase',
         "name": 'Peng-Robinson Gassem (2001) phase state',
-        "spec": {'path': 'specs/models/eos/pr_gassem_phase.toml', 'sha256': '1665c3ae685ee39d6c7b0cd665e32e3f4e132519886a4f6451e84951bf745307'},
+        "spec": {'path': 'specs/models/eos/pr_gassem_phase.toml', 'sha256': '2cd708d5a6c5f1ba35a5e7bde3d43af00438f9953b1cbe976d12708890124e8b'},
         "code": [{'path': 'python/src/azoth/eos/reference/pr_gassem_phase.py', 'sha256': '903328c68aa9c7e6148374f7ad3281f5620d88e4a78356e6e338d5f0fa5bdfc4'}, {'path': 'crates/azoth-eos/src/pr_gassem_phase.rs', 'sha256': '7d2d8d837d9a16c80b13ddd78b487e43b7b78a6983e26e6fd7a53905e07117f8'}],
         "source": 'NeqSim master `SystemPrGassemEos`',
         "verification": 'partially_verified',
@@ -2790,7 +2790,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.pr_kappa': {
         "calc_id": 'eos.pr_kappa',
         "name": 'Peng-Robinson attraction-parameter coefficient',
-        "spec": {'path': 'specs/calcs/eos/pr_kappa.toml', 'sha256': '2b4270846ffe6086719391a5a2be6d91715492aa693ba8b286c4c6e2c77a9f7d'},
+        "spec": {'path': 'specs/calcs/eos/pr_kappa.toml', 'sha256': 'be487313d7c21de508ab18cff5b80a531f838db9686c10c586916cbbddb5eda8'},
         "code": [{'path': 'python/src/azoth/eos/reference/pr_kappa.py', 'sha256': '34466077239d56814a9d56ecc6cfa7b3af4de6c0b59effa5a070402b970dc715'}, {'path': 'crates/azoth-eos/src/pr_kappa.rs', 'sha256': '386a7eb2f853952e8d4d1934e6f76715b1dc80f0d06539ebf73fff6b5b7d1839'}],
         "source": 'Peng, D. Y.; Robinson, D. B. (1976)',
         "verification": 'partially_verified',
@@ -2801,7 +2801,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.pr_lee_kesler_alpha': {
         "calc_id": 'eos.pr_lee_kesler_alpha',
         "name": 'Peng-Robinson alpha function with a Soave-form m-factor',
-        "spec": {'path': 'specs/calcs/eos/pr_lee_kesler_alpha.toml', 'sha256': 'e71f84270f158d0880d856afd589da9a1a59df4a850962648a05253e4be7d3e5'},
+        "spec": {'path': 'specs/calcs/eos/pr_lee_kesler_alpha.toml', 'sha256': '0cf13d3059465781578c686de6d9a948f538391033386edc235d48641ea35b90'},
         "code": [{'path': 'python/src/azoth/eos/reference/pr_lee_kesler_alpha.py', 'sha256': '31d1eb55af9ba48879e114a5ac0013d4df330b5238875fcff867aa71f385ecb3'}, {'path': 'crates/azoth-eos/src/pr_lee_kesler_alpha.rs', 'sha256': 'a170918446252bc0edde433e84bc0b7c6c752785c35867074894e1afb0d074f1'}],
         "source": 'NeqSim master `AttractiveTermPrLeeKesler`',
         "verification": 'partially_verified',
@@ -2812,7 +2812,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.pr_lee_kesler_phase': {
         "calc_id": 'eos.pr_lee_kesler_phase',
         "name": 'Peng-Robinson Lee-Kesler phase state',
-        "spec": {'path': 'specs/models/eos/pr_lee_kesler_phase.toml', 'sha256': '0012069d5057fb804bd568c6432ad363f0bcc51c324c8a0624acd1f28f778038'},
+        "spec": {'path': 'specs/models/eos/pr_lee_kesler_phase.toml', 'sha256': '22e2f3db2a65e7010bc2284121c6b4749b5f02157eac00369e2b0bae2b304ba3'},
         "code": [{'path': 'python/src/azoth/eos/reference/pr_lee_kesler_phase.py', 'sha256': 'dcff01042932d216b74f048df3d983d4a24f48f71fde1cf10524f6798b3711ec'}, {'path': 'crates/azoth-eos/src/pr_lee_kesler_phase.rs', 'sha256': '48fe10742214e9e58146eefd47a0cfa6b4d04f3b6f5c6ab72a52b9e426baca57'}],
         "source": 'NeqSim master `SystemPrLeeKeslerEos`',
         "verification": 'partially_verified',
@@ -2823,7 +2823,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.pr_mass_density': {
         "calc_id": 'eos.pr_mass_density',
         "name": 'Mass density from a molar volume',
-        "spec": {'path': 'specs/calcs/eos/pr_mass_density.toml', 'sha256': '52e643e733feb1639e5365e93783eb6bc7312fc345063ec8bad13796f17b3445'},
+        "spec": {'path': 'specs/calcs/eos/pr_mass_density.toml', 'sha256': 'b19d57c0ff42b4939f0b99b464deb6b7a54037fd906a8e52b587907556c9c119'},
         "code": [{'path': 'python/src/azoth/eos/reference/pr_mass_density.py', 'sha256': 'fd6877f4be631a9246c3fbf49e81ad4d75b16a0f63e48650c3685f71e692c2f1'}, {'path': 'crates/azoth-eos/src/pr_mass_density.rs', 'sha256': '3aa2c2ac0aed081300bf51d6e8bebd0630cc333a3ff1b8dda754d16c19618b0a'}],
         "source": 'NeqSim `Phase.getDensity`, which divides the molar mass by the molar volume',
         "verification": 'partially_verified',
@@ -2834,7 +2834,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.pr_matcop_phase': {
         "calc_id": 'eos.pr_matcop_phase',
         "name": 'Peng-Robinson Mathias-Copeman phase state',
-        "spec": {'path': 'specs/models/eos/pr_matcop_phase.toml', 'sha256': 'd3c802a01bf646e945a6b9c8ce3312f3c5610ad37e3c2df10f25ca680a08a00a'},
+        "spec": {'path': 'specs/models/eos/pr_matcop_phase.toml', 'sha256': '8e2787d6023fc30414073886e25ca786eda2864d8f25ead4cd4ad9f081ce3185'},
         "code": [{'path': 'python/src/azoth/eos/reference/pr_matcop_phase.py', 'sha256': '22ba0155214336784f491a71a1f3a3e2b68417ac3f79eeee7375b689c8489e09'}, {'path': 'crates/azoth-eos/src/pr_matcop_phase.rs', 'sha256': '39b8d80bb06f778f52e6491c6065c64e7e3ab307350638760ace1133a803c36e'}],
         "source": 'NeqSim master `SystemPrMathiasCopeman`',
         "verification": 'partially_verified',
@@ -2845,7 +2845,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.pr_molar_volume': {
         "calc_id": 'eos.pr_molar_volume',
         "name": 'Molar volume from a compressibility factor',
-        "spec": {'path': 'specs/calcs/eos/pr_molar_volume.toml', 'sha256': 'eb2edf6ff4576c4bd3d9056388da6aa1e81b3d1b72c255cbe770d3e9d0aaf823'},
+        "spec": {'path': 'specs/calcs/eos/pr_molar_volume.toml', 'sha256': 'dfd87f283c8315785f20c51fe28c3885f0d65a993d9141a0d253ce0091d67c95'},
         "code": [{'path': 'python/src/azoth/eos/reference/pr_molar_volume.py', 'sha256': 'f7606d9986f82a6b9422a85f956985de50829eaf3bdc13b0cb4665668fd7cd09'}, {'path': 'crates/azoth-eos/src/pr_molar_volume.rs', 'sha256': 'be2cc84a951b6389dcd4359c74cbea406a22da5edab75a24870b5d4fa9dfa032'}],
         "source": 'The ideal-gas law with the compressibility factor as the departure from it',
         "verification": 'partially_verified',
@@ -2856,7 +2856,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.pr_peneloux_shift': {
         "calc_id": 'eos.pr_peneloux_shift',
         "name": 'Peng-Robinson Peneloux volume-translation parameter',
-        "spec": {'path': 'specs/calcs/eos/pr_peneloux_shift.toml', 'sha256': 'a234be11e1ee9f0a352eaf6259c21565bec9d50f271c7a06afde8a6cb6434209'},
+        "spec": {'path': 'specs/calcs/eos/pr_peneloux_shift.toml', 'sha256': '0ad6578a0729de163af31bceeb99ff005142f9087bce28ee93e5081a25e563e8'},
         "code": [{'path': 'python/src/azoth/eos/reference/pr_peneloux_shift.py', 'sha256': 'aa9364c60f514ee60259c2fbf443a173d53658987248ac68bffc81b65e5d6646'}, {'path': 'crates/azoth-eos/src/pr_peneloux_shift.rs', 'sha256': '8a130b4461ce2abc9b5806655acd6563d0184f30ccfe7ca665700fa5ce835c54'}],
         "source": 'Péneloux, A.; Rauzy, E.; Fréze, R. (1982)',
         "verification": 'verified',
@@ -2867,7 +2867,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.pr_volcor_phase': {
         "calc_id": 'eos.pr_volcor_phase',
         "name": 'Peng-Robinson volume-translated phase state',
-        "spec": {'path': 'specs/models/eos/pr_volcor_phase.toml', 'sha256': '194b3dcecbd53f497aac758f7d496ae62f3bf5f74a9e3da0d2528fa6891a837a'},
+        "spec": {'path': 'specs/models/eos/pr_volcor_phase.toml', 'sha256': '76c543dd38eb8e7eeccde72a651b0f10063021c3ba75b706e4370057718aaabb'},
         "code": [{'path': 'python/src/azoth/eos/reference/pr_volcor_phase.py', 'sha256': '7915314f2af3d57a66ef0e5eef764beea414580de114b5d66d3dec851b021d7a'}, {'path': 'crates/azoth-eos/src/pr_volcor_phase.rs', 'sha256': 'c77741c10ad100cfe9390d84571a886f376d13a8c3efe627a7a1eeed42e391ec'}],
         "source": 'NeqSim master `PhasePrEosvolcor`',
         "verification": 'partially_verified',
@@ -2878,7 +2878,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.pr_z_factor': {
         "calc_id": 'eos.pr_z_factor',
         "name": 'Peng-Robinson compressibility factor',
-        "spec": {'path': 'specs/calcs/eos/pr_z_factor.toml', 'sha256': '625e5cf18bb7b7de0940081419f84ecc7e7cf1f1c2036e37d61491c6efa4c246'},
+        "spec": {'path': 'specs/calcs/eos/pr_z_factor.toml', 'sha256': 'af8f946a6c178829e4f2f15b181bc2482f03796948c5fb7fb87c297dfcc1a0a5'},
         "code": [{'path': 'python/src/azoth/eos/reference/pr_z_factor.py', 'sha256': '451cdd4b22495bce7cf55d85bf38eca6cb085559fe970661fd62b9f53452effc'}, {'path': 'crates/azoth-eos/src/pr_z_factor.rs', 'sha256': '861b7e0f10aa40ff6a1900d7186a126d490704d3040ab3588575c10865293190'}],
         "source": 'Peng, D. Y.; Robinson, D. B. (1976)',
         "verification": 'partially_verified',
@@ -2889,7 +2889,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.production_chemical_scale_scenario': {
         "calc_id": 'eos.production_chemical_scale_scenario',
         "name": 'Treatment-aware mineral-scale scenario for a produced water',
-        "spec": {'path': 'specs/models/eos/production_chemical_scale_scenario.toml', 'sha256': '1ae22f8d90700ef9c30565dc15385e44c6cc1e43b9b31a0b20aa58cd7ee32ec2'},
+        "spec": {'path': 'specs/models/eos/production_chemical_scale_scenario.toml', 'sha256': 'eb88ec5452970547be3cf3aec101d940b4f55942b96eb8adff8113ef04c5d25e'},
         "code": [{'path': 'python/src/azoth/eos/reference/production_chemical_scale_scenario.py', 'sha256': '203ba702ed413629fd5c8f09e127c77f35c9d9267f766ffb8b8e1aef0447295f'}, {'path': 'crates/azoth-eos/src/production_chemical_scale_scenario.rs', 'sha256': '122901b8135b9f8141fd48b7058f0ee0aca4cfc160066dccd28b1d9823dbfde5'}],
         "source": 'NeqSim master `ProductionChemicalScaleScenario`',
         "verification": 'partially_verified',
@@ -2900,7 +2900,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.ps_flash': {
         "calc_id": 'eos.ps_flash',
         "name": 'Pressure-entropy flash',
-        "spec": {'path': 'specs/models/eos/ps_flash.toml', 'sha256': '59015285251e6856a29e0daadb52b50dce7e4ba7b604ff6ba54fbf6877b1304e'},
+        "spec": {'path': 'specs/models/eos/ps_flash.toml', 'sha256': '0ccac0a25565017b3de6855ac7653e193d90be4790f26fe8ccb5355279f251ab'},
         "code": [{'path': 'python/src/azoth/eos/reference/ps_flash.py', 'sha256': '46aee54c38504c868e7a8eb7e175d205c7600a88c9cd720fecab40d7400d6ce3'}, {'path': 'crates/azoth-eos/src/ps_flash.rs', 'sha256': 'd6bb98ffb059ab245a96fe7674b8b1c698c2c7c68e52d2fe7afad2b93415082d'}],
         "source": 'Standard thermodynamics, as in Smith, Van Ness & Abbott; Michelsen & Mollerup',
         "verification": 'partially_verified',
@@ -2911,7 +2911,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.ps_flash_single_comp': {
         "calc_id": 'eos.ps_flash_single_comp',
         "name": 'Pressure-entropy state of a pure component',
-        "spec": {'path': 'specs/models/eos/ps_flash_single_comp.toml', 'sha256': '9da57efc1181ed459ec3bfab0e42ddad74addc4860d26215abb876beacb2e66e'},
+        "spec": {'path': 'specs/models/eos/ps_flash_single_comp.toml', 'sha256': 'dddc794ccf4b7e80956b80b04d0c14e554358e94903d92ca1f9ff69420577f04'},
         "code": [{'path': 'python/src/azoth/eos/reference/ps_flash_single_comp.py', 'sha256': 'e65b4bbfa0b2659b58497ef8e7aa29dd5276d8a748f0b16b6295da5de4cd39b7'}, {'path': 'crates/azoth-eos/src/ps_flash_single_comp.rs', 'sha256': '363b1fbe2f02ce07fdeacce8d71daf7453c2ca4105e9b8de536dcc1cc5f3ce48'}],
         "source": 'Standard thermodynamics, as in Michelsen & Mollerup',
         "verification": 'partially_verified',
@@ -2922,7 +2922,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.psrk_phase': {
         "calc_id": 'eos.psrk_phase',
         "name": 'SRK phase state with Mathias-Copeman alpha',
-        "spec": {'path': 'specs/models/eos/psrk_phase.toml', 'sha256': '4557e55235699efff5bbf3399b2ae5f26b178e086ba992a8b2c45e1c5146cf52'},
+        "spec": {'path': 'specs/models/eos/psrk_phase.toml', 'sha256': 'ee18d3c7e233ee9b1ee1d5c68f57c59c7f4f2f8ec1ef6f232a51b43b7bec9a8e'},
         "code": [{'path': 'python/src/azoth/eos/reference/psrk_phase.py', 'sha256': '284837fe1eeed2cc8bcdef36fda8ee36f3e0ad2ad7400b4cf802494f934ac805'}, {'path': 'crates/azoth-eos/src/psrk_phase.rs', 'sha256': 'ffea07165d87a9b5a48ec71620a34bd0e01ca5e8cecd991e5e3e712f09b1cd2a'}],
         "source": 'NeqSim master `SystemPsrkEos`',
         "verification": 'partially_verified',
@@ -2933,18 +2933,18 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.pt_flash': {
         "calc_id": 'eos.pt_flash',
         "name": 'Pressure-temperature flash',
-        "spec": {'path': 'specs/models/eos/pt_flash.toml', 'sha256': '3edd91783b194ff18eb63f098392ba88c45abf58281ef1190f6696b9a461eb86'},
+        "spec": {'path': 'specs/models/eos/pt_flash.toml', 'sha256': '25f5f8cd90fa69a64fb819fe97dc152786587b48fe7d2f2563443f1df637c564'},
         "code": [{'path': 'python/src/azoth/eos/reference/pt_flash.py', 'sha256': '8b1f48cc75edefd1306d4b9497ab188ce94941a1658517e252cec7cec2962b19'}, {'path': 'crates/azoth-eos/src/pt_flash.rs', 'sha256': 'bcd773d5ac60575a1df4087f35f37b5d4bffd6fd0a602c5e531741d237225e69'}],
         "source": 'Rachford, H. H.; Rice, J. D. (1952); Michelsen, M. L. (1982)',
         "verification": 'partially_verified',
         "validation_cases": 20,
-        "tests_active": 4,
+        "tests_active": 5,
         "tests_skipped": 0,
     },
     'eos.pt_phase_envelope': {
         "calc_id": 'eos.pt_phase_envelope',
         "name": 'PT phase envelope',
-        "spec": {'path': 'specs/models/eos/pt_phase_envelope.toml', 'sha256': '5c7faab808631a10f6ca8d7ee9779e5bf7213316119d852eee5ccd6208baa83d'},
+        "spec": {'path': 'specs/models/eos/pt_phase_envelope.toml', 'sha256': '5fda5e8a5c0113677f1c8d3be0b1980f35a71ecc64216b1a9b2b1a9e11363215'},
         "code": [{'path': 'python/src/azoth/eos/reference/pt_phase_envelope.py', 'sha256': '0b244d81d2fb637e6edbd66d43d3d53e3d9c92e652693f35461fb360065119db'}, {'path': 'crates/azoth-eos/src/pt_phase_envelope.rs', 'sha256': 'c7072c3fdfba0bcf33c18e6637bb36fe9019caa117735f51aab7b028e3605234'}],
         "source": 'Michelsen, M. L. (1980), with NeqSim `RobustPhaseEnvelope` for the fallback and `eos.critical_point` for the critical point',
         "verification": 'partially_verified',
@@ -2955,7 +2955,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.pt_phase_envelope_grid': {
         "calc_id": 'eos.pt_phase_envelope_grid',
         "name": 'PT phase envelope by a beta grid',
-        "spec": {'path': 'specs/models/eos/pt_phase_envelope_grid.toml', 'sha256': '1fe177765dda1d707d568cb6226be2ef6f4c172afbb77811a1ace02b8e02a499'},
+        "spec": {'path': 'specs/models/eos/pt_phase_envelope_grid.toml', 'sha256': '7e89b65a20708f61b6ca9f258781dc5a327a5234fc4f3d0a6c01c911ad3242d0'},
         "code": [{'path': 'python/src/azoth/eos/reference/pt_phase_envelope_grid.py', 'sha256': '35d6a5a1348960580711fa34670a5fe38ade28016311e9f58320f0750d818116'}, {'path': 'crates/azoth-eos/src/pt_phase_envelope_grid.rs', 'sha256': 'e550a97a50e40e8aab4b30c86f1238d7deaee07f3e219ad2fc05bfc6f9e27243'}],
         "source": 'NeqSim master `PTphaseEnvelopeNew3`',
         "verification": 'partially_verified',
@@ -2966,7 +2966,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.pu_flash': {
         "calc_id": 'eos.pu_flash',
         "name": 'Pressure-internal-energy flash',
-        "spec": {'path': 'specs/models/eos/pu_flash.toml', 'sha256': '1839eb78a1e1cc0cd450b7f48e20760b9788c9e062c5f377e3e8325f271d779a'},
+        "spec": {'path': 'specs/models/eos/pu_flash.toml', 'sha256': 'f8f5bfabec0dd032eb3f841290fc39e8af580dcb392396d41ddb33b32f7ba5b3'},
         "code": [{'path': 'python/src/azoth/eos/reference/pu_flash.py', 'sha256': '40ec7389fcd06334207f9085ef609da101ca4351b2b43d3780f99ac084eb89a9'}, {'path': 'crates/azoth-eos/src/pu_flash.rs', 'sha256': '9dacf6482047e559ee77f8595ff7482a9e8bd3edbb6723cbd518d5ae6a964a76'}],
         "source": 'Standard thermodynamics, as in Michelsen & Mollerup',
         "verification": 'partially_verified',
@@ -2977,7 +2977,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.pure_saturation': {
         "calc_id": 'eos.pure_saturation',
         "name": 'Pure-component saturation pressure',
-        "spec": {'path': 'specs/models/eos/pure_saturation.toml', 'sha256': '5a43ae589953eba54fbd55e5bc275dd6e4ba380a635edd20978f44e49dfa7b76'},
+        "spec": {'path': 'specs/models/eos/pure_saturation.toml', 'sha256': 'a97919b9d33e9b3861441ae5e679d787768d3639cae983a72685e3798e841728'},
         "code": [{'path': 'python/src/azoth/eos/reference/pure_saturation.py', 'sha256': 'f13110d2c9f1c68f13947f632ea20eabb139bf1fe982a20a2cd830366eec9bae'}, {'path': 'crates/azoth-eos/src/pure_saturation.rs', 'sha256': 'acf8b765dceb1202bbffbc7bd69b1c14f8704034e251e5e99e2b99685aa207cf'}],
         "source": 'Peng, D. Y.; Robinson, D. B. (1976)',
         "verification": 'partially_verified',
@@ -2988,7 +2988,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.pv_flash': {
         "calc_id": 'eos.pv_flash',
         "name": 'Pressure-volume flash',
-        "spec": {'path': 'specs/models/eos/pv_flash.toml', 'sha256': '3e84a5f30c237fabf6aa829a3be46819bf4d9cb5d382969ee0b8ed56b8ed904c'},
+        "spec": {'path': 'specs/models/eos/pv_flash.toml', 'sha256': '166952b9158194b527c3c92a7a2792744c932e9ebb974517539eeb4f00700c04'},
         "code": [{'path': 'python/src/azoth/eos/reference/pv_flash.py', 'sha256': '4febddedb126aad7fabf304e2bb6129285f6962cad56612d71f399d03c6d1f3c'}, {'path': 'crates/azoth-eos/src/pv_flash.rs', 'sha256': '4a04ee3a7831429011a431253fc38525c1007d3c8610ed3d90f5adb759e24a75'}],
         "source": 'Standard thermodynamics, as in Michelsen & Mollerup',
         "verification": 'partially_verified',
@@ -2999,7 +2999,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.pv_reflux_flash': {
         "calc_id": 'eos.pv_reflux_flash',
         "name": 'Pressure and reflux-ratio flash',
-        "spec": {'path': 'specs/models/eos/pv_reflux_flash.toml', 'sha256': 'ffc31d6e58aa022a90ec9b8ae6d2ab8f770d20e3c8710ed6d1c67547a6df2dfc'},
+        "spec": {'path': 'specs/models/eos/pv_reflux_flash.toml', 'sha256': 'eef5477fae0cd8936a0715ee4643a44ea5064611553b6d5275ed40571aa9608b'},
         "code": [{'path': 'python/src/azoth/eos/reference/pv_reflux_flash.py', 'sha256': '66a5abd9d091e9904a06b0158fcd34af05f6462138e9ca92f8c4014e01e5bbee'}, {'path': 'crates/azoth-eos/src/pv_reflux_flash.rs', 'sha256': 'f9759bc879467c7bc5af1d691a1293c4737fa90cf5b30614938abc04d624d637'}],
         "source": 'Standard thermodynamics, as in Michelsen & Mollerup',
         "verification": 'partially_verified',
@@ -3010,7 +3010,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.pvf_flash': {
         "calc_id": 'eos.pvf_flash',
         "name": 'Pressure and vapour-fraction flash',
-        "spec": {'path': 'specs/models/eos/pvf_flash.toml', 'sha256': '8a95e9dbdf1a1325a9440607d550d209608627e42caa1419f243e17695e59658'},
+        "spec": {'path': 'specs/models/eos/pvf_flash.toml', 'sha256': 'fca2e203da7ca81b9ab1d098ea4a71d6fd09e153ab45e4520f8cb628923e6794'},
         "code": [{'path': 'python/src/azoth/eos/reference/pvf_flash.py', 'sha256': 'cde14382b3f629a51ae2ce82b2b7fa9c5098d513f02d27fed0482218b5e57d0d'}, {'path': 'crates/azoth-eos/src/pvf_flash.rs', 'sha256': '97ce2830a8875da10b27353714013459a0337c9277e4723a95da8e1e76c970bb'}],
         "source": 'Standard thermodynamics, as in Michelsen & Mollerup',
         "verification": 'partially_verified',
@@ -3021,7 +3021,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.rachford_rice': {
         "calc_id": 'eos.rachford_rice',
         "name": 'Vapour fraction from the Rachford-Rice equation',
-        "spec": {'path': 'specs/models/eos/rachford_rice.toml', 'sha256': '1fa0aa272edd8f4fb2ea2deef87cf170e3b527a7280494ce79d9c0f3c56119db'},
+        "spec": {'path': 'specs/models/eos/rachford_rice.toml', 'sha256': '037f2a2cd66ee00c38fa96232589b9d17f29011e4773871c8f44f17ced9e979c'},
         "code": [{'path': 'python/src/azoth/eos/reference/rachford_rice.py', 'sha256': '14d874fd4f3b4b0cdab3ece0c4e7571b8e9b54b4fa590520551088ebe7d47cc1'}, {'path': 'crates/azoth-eos/src/rachford_rice.rs', 'sha256': 'af72486c9d6eead34297b85629bf4b90107d60ecbae34d2d8d0adca939d95948'}],
         "source": 'Nielsen, L. (2023)',
         "verification": 'verified',
@@ -3032,7 +3032,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.rachford_rice_binary': {
         "calc_id": 'eos.rachford_rice_binary',
         "name": 'Rachford-Rice vapour fraction, for a binary',
-        "spec": {'path': 'specs/calcs/eos/rachford_rice_binary.toml', 'sha256': 'f90a345096288c5ef9f1fa4ef2827614bc0be8d87f673bc78e51cb54ee0e29c8'},
+        "spec": {'path': 'specs/calcs/eos/rachford_rice_binary.toml', 'sha256': '11bd64c0b73df5d19db3042ac96cb1b21be8cc282f7c14692925190bf8c1d431'},
         "code": [{'path': 'python/src/azoth/eos/reference/rachford_rice_binary.py', 'sha256': 'f649eb5733497253d0315db5a4edc01f2e3a77e02ce2afd5f9003a51670d44a6'}, {'path': 'crates/azoth-eos/src/rachford_rice_binary.rs', 'sha256': '23fb94da32f0011255fe169918c65252150a4c6d280aa451052b5a823b44628c'}],
         "source": 'Rachford, H. H.; Rice, J. D. (1952)',
         "verification": 'partially_verified',
@@ -3043,7 +3043,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.rackett_molar_volume': {
         "calc_id": 'eos.rackett_molar_volume',
         "name": 'Saturated liquid molar volume from the Rackett equation',
-        "spec": {'path': 'specs/calcs/eos/rackett_molar_volume.toml', 'sha256': 'a6389e405fa76d2bfad8d66d05958638b32e7a3a0f1a203670396e830c56054d'},
+        "spec": {'path': 'specs/calcs/eos/rackett_molar_volume.toml', 'sha256': 'bef11412270a17068a6c2f3eee036a7b4e83c376ae3fafc92008d57cc457d0b8'},
         "code": [{'path': 'python/src/azoth/eos/reference/rackett_molar_volume.py', 'sha256': 'fc0c75670fb12a642d4fe543bb2233881e509fa37333d71a28acf6891b9d9a27'}, {'path': 'crates/azoth-eos/src/rackett_molar_volume.rs', 'sha256': '0acf6c5eab311ed2f00112966e1bdd0a0350c08373abfadfbcade1777f478f38'}],
         "source": 'Spencer, C. F.; Danner, R. P. (1972)',
         "verification": 'partially_verified',
@@ -3054,7 +3054,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.refractive_index_from_density': {
         "calc_id": 'eos.refractive_index_from_density',
         "name": 'The refractive index estimated from oil density',
-        "spec": {'path': 'specs/models/eos/refractive_index_from_density.toml', 'sha256': 'e87f09c1ce5455c54fedc3867a006f58f2c7e37cc407259c289086827c61976a'},
+        "spec": {'path': 'specs/models/eos/refractive_index_from_density.toml', 'sha256': 'da5d88227145b8ebd5f1045147299e8e0be2e816fce123828401ff8bbd9170a1'},
         "code": [{'path': 'python/src/azoth/eos/reference/refractive_index_from_density.py', 'sha256': 'a89bf80ce879f79cae12de1cec1dc73dd506589450a3f788cab82ca4b8ff8e74'}, {'path': 'crates/azoth-eos/src/refractive_index_from_density.rs', 'sha256': 'bf94fd70e6132e96ec211fce9706ab2bff5846afb3e6bad6160c7a706f53b69c'}],
         "source": 'NeqSim `RefractiveIndexAsphalteneScreening`',
         "verification": 'partially_verified',
@@ -3065,7 +3065,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.refractive_index_onset_from_sara': {
         "calc_id": 'eos.refractive_index_onset_from_sara',
         "name": 'The onset refractive index estimated from SARA fractions',
-        "spec": {'path': 'specs/models/eos/refractive_index_onset_from_sara.toml', 'sha256': '25d38068e8a1b0e2cd3b68e8b345dece213b1156373558e19fbdc29d0a41d97c'},
+        "spec": {'path': 'specs/models/eos/refractive_index_onset_from_sara.toml', 'sha256': '5cd7c159a11ebf7a8f6e0c195fb4f67e674c9688ded85d3f4a614192852fba7d'},
         "code": [{'path': 'python/src/azoth/eos/reference/refractive_index_onset_from_sara.py', 'sha256': '16eb4d483e96bf87fdfb4ccd819050a6277671163d6c2b871509f39c0e4f9ddc'}, {'path': 'crates/azoth-eos/src/refractive_index_onset_from_sara.rs', 'sha256': 'b9dd934db78cd254df68fd51b7e39666bfd9b853d61f7e58b72623ff5e06aacd'}],
         "source": 'NeqSim `RefractiveIndexAsphalteneScreening`',
         "verification": 'partially_verified',
@@ -3076,7 +3076,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.refractive_index_stability': {
         "calc_id": 'eos.refractive_index_stability',
         "name": 'The refractive-index stability screen',
-        "spec": {'path': 'specs/models/eos/refractive_index_stability.toml', 'sha256': 'a6c40d6c4af0550a61e3ade59e43cf7f1db3a490312232f3e10bc17d9e17d922'},
+        "spec": {'path': 'specs/models/eos/refractive_index_stability.toml', 'sha256': 'af591cc99919f228378ce9b9a17715c84111d187f1da6bf1ddc1329358e086aa'},
         "code": [{'path': 'python/src/azoth/eos/reference/refractive_index_stability.py', 'sha256': '4cfc6a0479bcb7fafd71104177251a9689b045b3ae5e2e6213203dc88815d427'}, {'path': 'crates/azoth-eos/src/refractive_index_stability.rs', 'sha256': '6bf9584fca1fa335d356d6314e4398f457728b501a2a77e355dbe3214151acf4'}],
         "source": 'NeqSim `RefractiveIndexAsphalteneScreening`',
         "verification": 'partially_verified',
@@ -3087,7 +3087,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.reservoir_h2s_equilibration_temperature': {
         "calc_id": 'eos.reservoir_h2s_equilibration_temperature',
         "name": 'Temperature at which the buffered H2S equals a measured H2S',
-        "spec": {'path': 'specs/models/eos/reservoir_h2s_equilibration_temperature.toml', 'sha256': '7f3be00f8cc1b235c318d2111e0189ce9145500382f69cba88a69c6c11c88641'},
+        "spec": {'path': 'specs/models/eos/reservoir_h2s_equilibration_temperature.toml', 'sha256': '58b9c1d27d24fa836173711c62d1807197d6a9f8a9b100ac8fa8a6e747ee8c9a'},
         "code": [{'path': 'python/src/azoth/eos/reference/reservoir_h2s_equilibration_temperature.py', 'sha256': 'de6650e7b3a9f3f6f40dfe062fc7ed63caf5c6b477ebe158c3a1b9adecbcaf2e'}, {'path': 'crates/azoth-eos/src/reservoir_h2s_equilibration_temperature.rs', 'sha256': '2475a034cd93cc5afe7b6444ac2d9e2a954b9a3625f50de5735d6a9e3a95d09e'}],
         "source": 'NeqSim master `ReservoirH2SEstimator`',
         "verification": 'partially_verified',
@@ -3098,7 +3098,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.reservoir_h2s_estimator': {
         "calc_id": 'eos.reservoir_h2s_estimator',
         "name": 'Reservoir H2S from the pyrite-siderite buffer',
-        "spec": {'path': 'specs/models/eos/reservoir_h2s_estimator.toml', 'sha256': '0418fe29aa6728e0e6e3c41c97e1ac5f1c86cb0327a7eb99774588ea2be8337d'},
+        "spec": {'path': 'specs/models/eos/reservoir_h2s_estimator.toml', 'sha256': '9c067310384f9ca38eda358d87c490633728690acaae016b6210e3b3e920b406'},
         "code": [{'path': 'python/src/azoth/eos/reference/reservoir_h2s_estimator.py', 'sha256': 'd67c751aa76d46363a2207c68a5fc78f09360911dcd656d78fff3aab19757214'}, {'path': 'crates/azoth-eos/src/reservoir_h2s_estimator.rs', 'sha256': '5b821bff6bab4bff864f3eb225886161d204a2059c1eceae19a225fcd769ed30'}],
         "source": 'NeqSim master `ReservoirH2SEstimator`',
         "verification": 'partially_verified',
@@ -3109,7 +3109,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.reservoir_mercury_estimator': {
         "calc_id": 'eos.reservoir_mercury_estimator',
         "name": 'Reservoir mercury limits from sulfide and liquid-mercury equilibrium',
-        "spec": {'path': 'specs/models/eos/reservoir_mercury_estimator.toml', 'sha256': '57c6c52062197f901ffea9e1e23aef3fd188ef2293c68c4e0caa28fb61c35684'},
+        "spec": {'path': 'specs/models/eos/reservoir_mercury_estimator.toml', 'sha256': '9b4609ccfdcfed4881f4bd649595b60445ebcb7bcae8761f51c130b454fe331b'},
         "code": [{'path': 'python/src/azoth/eos/reference/reservoir_mercury_estimator.py', 'sha256': '6910195592a1b3438dc3d1018467a19d8d65f4584779a7994c4b36ec9ab243b4'}, {'path': 'crates/azoth-eos/src/reservoir_mercury_estimator.rs', 'sha256': '2c3d9f34ca05cf9a75d363397a48fe2ebcda96d0099c0c1428e6295db8b747ab'}],
         "source": 'NeqSim master `ReservoirMercuryEstimator`',
         "verification": 'partially_verified',
@@ -3120,7 +3120,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.reservoir_mercury_saturation_temperature': {
         "calc_id": 'eos.reservoir_mercury_saturation_temperature',
         "name": 'Temperature at which a mercury content equals the sulfide limit',
-        "spec": {'path': 'specs/models/eos/reservoir_mercury_saturation_temperature.toml', 'sha256': '058a0a89daf08284b570c3e0b53dcd32b1a257014aa05f36f113e21ac03863c8'},
+        "spec": {'path': 'specs/models/eos/reservoir_mercury_saturation_temperature.toml', 'sha256': '57d2eb0613fe902284ef0f4bc1ba9b0340af0c0fd81cf4d899d7ba36a58619aa'},
         "code": [{'path': 'python/src/azoth/eos/reference/reservoir_mercury_saturation_temperature.py', 'sha256': 'c78e4801e228778065a43012c11a282543961543df9d6f3df906e3fe418aa437'}, {'path': 'crates/azoth-eos/src/reservoir_mercury_saturation_temperature.rs', 'sha256': 'ea62dd8b58d6e8cb57b8d84fe40e019a256fa927040ebdcd4d59d6f3ba88b4ec'}],
         "source": 'NeqSim master `ReservoirMercuryEstimator`',
         "verification": 'partially_verified',
@@ -3131,7 +3131,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.rk_alpha_ab': {
         "calc_id": 'eos.rk_alpha_ab',
         "name": 'Redlich-Kwong alpha function and reduced attraction parameters',
-        "spec": {'path': 'specs/calcs/eos/rk_alpha_ab.toml', 'sha256': '3a83e9b1cb661a0251cde1740f61d463aeef1abe6249ebfa797c1492b06b6a5a'},
+        "spec": {'path': 'specs/calcs/eos/rk_alpha_ab.toml', 'sha256': '3d5f90f9032e78e6767120fa9ac7dc4bb25eecb83d52750daf2552695b1ce05a'},
         "code": [{'path': 'python/src/azoth/eos/reference/rk_alpha_ab.py', 'sha256': '1f6a8d58a8b0a5c4fabaf0373f3afb61b3fc9a7a89ab85636f2dc792cdfd08c6'}, {'path': 'crates/azoth-eos/src/rk_alpha_ab.rs', 'sha256': 'ac264135b0d9e05cd7eb337ce1dc5a3c1b829844f187c52b27f44e8dbf0b8435'}],
         "source": 'Redlich, O.; Kwong, J. N. S. (1949)',
         "verification": 'partially_verified',
@@ -3142,7 +3142,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.rk_departure': {
         "calc_id": 'eos.rk_departure',
         "name": 'Redlich-Kwong fugacity coefficient and departure functions',
-        "spec": {'path': 'specs/calcs/eos/rk_departure.toml', 'sha256': 'c9b0c3150c415a392a05b28bba468466ae40fd8e012dff001e4afc33dab8e25b'},
+        "spec": {'path': 'specs/calcs/eos/rk_departure.toml', 'sha256': '793e5b095b9d4d53f79108d7972f432b3dd0dc7bc2c00acf6fb8aca210fd3062'},
         "code": [{'path': 'python/src/azoth/eos/reference/rk_departure.py', 'sha256': '83294acd15d6386327be98a19cd80480a56672b8ae2970ba087e42e6f0a7ad0b'}, {'path': 'crates/azoth-eos/src/rk_departure.rs', 'sha256': '8ea7b8a4127858ce7d7ac0a371b6bb55c4b506f67e7284032c044a209627ab19'}],
         "source": 'Redlich, O.; Kwong, J. N. S. (1949)',
         "verification": 'partially_verified',
@@ -3153,7 +3153,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.rk_phase': {
         "calc_id": 'eos.rk_phase',
         "name": 'Redlich-Kwong phase state',
-        "spec": {'path': 'specs/models/eos/rk_phase.toml', 'sha256': 'b45db19b40e599045dc90f3745f213a40220c5230618f50381ec3b7beb7e5ab1'},
+        "spec": {'path': 'specs/models/eos/rk_phase.toml', 'sha256': 'd2cb1afd8a8448d5068effa58bd7dd271baa3e16aad7f4954b9435681507ae67'},
         "code": [{'path': 'python/src/azoth/eos/reference/rk_phase.py', 'sha256': '048e137359f98553e0ceb9a743fdd70d9a6b6e603f5a50adb10a14eb537e2a5e'}, {'path': 'crates/azoth-eos/src/rk_phase.rs', 'sha256': '1fc1a602173a17dba76438b6955c49af47633ef729544e7e233ec14cc6a4756d'}],
         "source": 'NeqSim master `SystemRKEos`',
         "verification": 'partially_verified',
@@ -3164,7 +3164,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.saft_vr_mie_phase': {
         "calc_id": 'eos.saft_vr_mie_phase',
         "name": 'SAFT-VR-Mie phase state',
-        "spec": {'path': 'specs/models/eos/saft_vr_mie_phase.toml', 'sha256': '43337397a78eee68dbf68189fc3278418b6a2ed2e2dc6b79ed3ab7cac95f722a'},
+        "spec": {'path': 'specs/models/eos/saft_vr_mie_phase.toml', 'sha256': 'd2e1a2db511a0da3e601b756a8dc4a89aa2af18ae471a36bfdc8f1c4fa61f5fc'},
         "code": [{'path': 'python/src/azoth/eos/reference/saft_vr_mie_phase.py', 'sha256': '08e82651d7746cde71bcfbdd510d6a386bf0939645e961d406dece64af167bdd'}, {'path': 'crates/azoth-eos/src/saft_vr_mie_phase.rs', 'sha256': '9df92144d5595dfd6ca7f9685623f52c2a4be70e65271055929a48c8e75899fd'}],
         "source": 'Lafitte, T. et al. (2013)',
         "verification": 'verified',
@@ -3175,7 +3175,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.salt_precipitation': {
         "calc_id": 'eos.salt_precipitation',
         "name": 'Scale precipitation of one mineral',
-        "spec": {'path': 'specs/models/eos/salt_precipitation.toml', 'sha256': '5f5a7dbc33c4b0275aa81fa752a31a83b65b6fc86bf4d47f8b402ddf75543ec6'},
+        "spec": {'path': 'specs/models/eos/salt_precipitation.toml', 'sha256': '96c46e2f6e4ebbb5742b39ea8765dc1f94c629ab4e9f5a89f132d5926bceffde'},
         "code": [{'path': 'python/src/azoth/eos/reference/salt_precipitation.py', 'sha256': '7d3527fdacfafc0a03a88870e4c606b01415a11183ffb3f2c1f88f7251007ddb'}, {'path': 'crates/azoth-eos/src/salt_precipitation.rs', 'sha256': 'f31e67ff487d3cee212880cf7fbba14305b3e90c41cbc48d03eff9fa5a9d94f7'}],
         "source": 'NeqSim master `MultiSaltPrecipitation`',
         "verification": 'partially_verified',
@@ -3186,7 +3186,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.saturate_with_water': {
         "calc_id": 'eos.saturate_with_water',
         "name": 'Water saturation of a fluid',
-        "spec": {'path': 'specs/models/eos/saturate_with_water.toml', 'sha256': '5b3deba8b06f81b39148855fe98793d4c7bd508a06bdbe6d969d5df91f81e358'},
+        "spec": {'path': 'specs/models/eos/saturate_with_water.toml', 'sha256': '806b5796bf0539b90bd3a4b89a1454410343db2cec1228693f8c5bf5a0452df5'},
         "code": [{'path': 'python/src/azoth/eos/reference/saturate_with_water.py', 'sha256': '76cf5627672c2a5dbd87a2f2c8803b65da13c26d0a1ff691f50f9426899145f9'}, {'path': 'crates/azoth-eos/src/saturate_with_water.rs', 'sha256': 'a84ec5e8645bf2d3d296fe31021e5fa1b88d112724977f5fbb9bf9e7da70074d'}],
         "source": 'NeqSim master `SaturateWithWater`',
         "verification": 'partially_verified',
@@ -3197,7 +3197,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.scale_control_assessor': {
         "calc_id": 'eos.scale_control_assessor',
         "name": 'Residual scaling risk after threshold inhibition',
-        "spec": {'path': 'specs/models/eos/scale_control_assessor.toml', 'sha256': '5a0881a3edf4b28ab2aa03616555d885b4fbfdf90b0462831ae1c769f1d318df'},
+        "spec": {'path': 'specs/models/eos/scale_control_assessor.toml', 'sha256': '00b24d9c2348a28c774ad0eea8aa14f37ad310dc3f92b17a3f8fad10f5101347'},
         "code": [{'path': 'python/src/azoth/eos/reference/scale_control_assessor.py', 'sha256': '10d7ec5eece9d0ff80360117ff99546b99995446a12b20b362b4f018371f7bd4'}, {'path': 'crates/azoth-eos/src/scale_control_assessor.rs', 'sha256': 'a331fe3d94b554ea403886c62a1b56ae47b0fd7a9dc0e23bda2fbe7416cd677d'}],
         "source": 'NeqSim master `ScaleControlAssessor`',
         "verification": 'partially_verified',
@@ -3208,7 +3208,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.scale_deposition_accumulator': {
         "calc_id": 'eos.scale_deposition_accumulator',
         "name": 'Segmented pipeline scale deposition from a temperature and pressure profile',
-        "spec": {'path': 'specs/models/eos/scale_deposition_accumulator.toml', 'sha256': '8e0733cada79e0cce0af142a5f3f0b51613f9d0d20c0d508de7e6a87998aabf9'},
+        "spec": {'path': 'specs/models/eos/scale_deposition_accumulator.toml', 'sha256': '75aaffceadcfd7d0539431ed22c4f4e575816b0ac77c21f2d9c1a92ae6fa2d2a'},
         "code": [{'path': 'python/src/azoth/eos/reference/scale_deposition_accumulator.py', 'sha256': '96cf05ba35513fed26047a4d99e2dad9fc8ba9c1596250f8832f99961114f5f0'}, {'path': 'crates/azoth-eos/src/scale_deposition_accumulator.rs', 'sha256': '0cbd13f6f6f5b9ed1a4c761963fbcbaa9630fdad452eaa20eb36c9ba814c9f50'}],
         "source": 'NeqSim master `ScaleDepositionAccumulator`',
         "verification": 'partially_verified',
@@ -3219,7 +3219,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.scale_inhibitor_performance': {
         "calc_id": 'eos.scale_inhibitor_performance',
         "name": 'Screening performance of an oilfield scale inhibitor',
-        "spec": {'path': 'specs/calcs/eos/scale_inhibitor_performance.toml', 'sha256': 'e57f2ef0e06151c94d9ddac10e2fc81a9e02114eb72c1e4afc736a43d94249c7'},
+        "spec": {'path': 'specs/calcs/eos/scale_inhibitor_performance.toml', 'sha256': 'dc099be6c44d3e844145c608d6a0d1f333a0ae2a00ca8706dd0e12179921f2de'},
         "code": [{'path': 'python/src/azoth/eos/reference/scale_inhibitor_performance.py', 'sha256': '5d1cff7e925986342964e6b954ddd0c0d4cefe3ab503e47eeba79f27bb9af0db'}, {'path': 'crates/azoth-eos/src/scale_inhibitor_performance.rs', 'sha256': 'f6b843dac0f00bd244e009fc6c5f56587aac217bda3533e7258d55c6ac7da2e4'}],
         "source": 'NeqSim master `ScaleInhibitorPerformance`',
         "verification": 'partially_verified',
@@ -3230,7 +3230,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.scale_kinetics': {
         "calc_id": 'eos.scale_kinetics',
         "name": 'Screening precipitation kinetics from a saturation index',
-        "spec": {'path': 'specs/calcs/eos/scale_kinetics.toml', 'sha256': 'd134c791477e14f1cb003dcfdbf1e68c37fe0bd7b92c0fbb021ee9049d13cc30'},
+        "spec": {'path': 'specs/calcs/eos/scale_kinetics.toml', 'sha256': '8aed05b88ea33ff2fd88f682f0133f9af3fb8b5ea45a2929fc64bb1dbe165af8'},
         "code": [{'path': 'python/src/azoth/eos/reference/scale_kinetics.py', 'sha256': '9dda4caf0e105196ecaa7153a530c8ed6cb1b7f160423e2e8560efc4eb459e7a'}, {'path': 'crates/azoth-eos/src/scale_kinetics.rs', 'sha256': 'b7f8e1a912ebd7d9e102a7e241540e93d3b75664eb3e4ea2b88a0aa8fc326a14'}],
         "source": 'NeqSim master `ScaleKinetics`',
         "verification": 'partially_verified',
@@ -3241,7 +3241,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.scale_mass': {
         "calc_id": 'eos.scale_mass',
         "name": 'Scale mass precipitated from a supersaturation index',
-        "spec": {'path': 'specs/calcs/eos/scale_mass.toml', 'sha256': '9530d62ee91b390b1e5feb9956ad7689ada3263b7db4ffdef1067932f7924161'},
+        "spec": {'path': 'specs/calcs/eos/scale_mass.toml', 'sha256': '07cd512f6b0ce9beb53f0469b42a8ed68377a4f2d840146d1dd0b5bdf27aead7'},
         "code": [{'path': 'python/src/azoth/eos/reference/scale_mass.py', 'sha256': 'd7fc4504c05d0a31b665a89e43309870ba5f1bec405f9ab299980fa0f0b123b3'}, {'path': 'crates/azoth-eos/src/scale_mass.rs', 'sha256': '108903f16b0b442a662344d75d996519c5d6bd4c94e2df7d44f6630a816d05f8'}],
         "source": 'NeqSim master `ScaleMassCalculator`',
         "verification": 'partially_verified',
@@ -3252,7 +3252,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.scale_prediction': {
         "calc_id": 'eos.scale_prediction',
         "name": 'Mineral-scale saturation indices from a water analysis',
-        "spec": {'path': 'specs/calcs/eos/scale_prediction.toml', 'sha256': '39eeb6c99a34f698c7b5d94bee2283c02b275e2931885c2f24d41a15cb4d7f09'},
+        "spec": {'path': 'specs/calcs/eos/scale_prediction.toml', 'sha256': 'a45444561e989da2a473a86255ccc8b424c693134336a4bc1ff047b60522f956'},
         "code": [{'path': 'python/src/azoth/eos/reference/scale_prediction.py', 'sha256': '5300055f9b6554f3529e25dce5e39bd86eef239fb0ae549653329df3416049ee'}, {'path': 'crates/azoth-eos/src/scale_prediction.rs', 'sha256': '6bf2e81ce096ba0b8fd1d25e4f2c072251b03e147cd7682658a4a39118ef2c73'}],
         "source": 'NeqSim master `ScalePredictionCalculator`',
         "verification": 'partially_verified',
@@ -3263,7 +3263,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.scale_remediation_advisor': {
         "calc_id": 'eos.scale_remediation_advisor',
         "name": 'Dissolver and solvent recommendations for a scaled or fouled deposit',
-        "spec": {'path': 'specs/models/eos/scale_remediation_advisor.toml', 'sha256': 'e27bed01e97f7a2d3e72454555ce0a8d4fea78508eac311121bdd1a1f5cf6e29'},
+        "spec": {'path': 'specs/models/eos/scale_remediation_advisor.toml', 'sha256': '878c943700223afef834b305fa7426223a512182a54ada468516677fe6c058ce'},
         "code": [{'path': 'python/src/azoth/eos/reference/scale_remediation_advisor.py', 'sha256': '5014844b0d4e26b67a8c5b1759aa785ed284aadcc11159d6751dd3a34e2a39eb'}, {'path': 'crates/azoth-eos/src/scale_remediation_advisor.rs', 'sha256': '9d7a7bb36daf02d113ae491925895e5c9593bbbd88e121eaf932cb967fad86a9'}],
         "source": 'NeqSim master `ScaleRemediationAdvisor`',
         "verification": 'partially_verified',
@@ -3274,7 +3274,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.scale_saturation_ratio': {
         "calc_id": 'eos.scale_saturation_ratio',
         "name": 'Scale saturation ratio of one salt',
-        "spec": {'path': 'specs/calcs/eos/scale_saturation_ratio.toml', 'sha256': '4122f902d6256a858e5de456d61db9623edb814b6769e71f325c04586d76f761'},
+        "spec": {'path': 'specs/calcs/eos/scale_saturation_ratio.toml', 'sha256': 'c68b6b7310f01c368d1a2f4b5802ca437f0d04c1d7aa80e144d146d5a75b0e35'},
         "code": [{'path': 'python/src/azoth/eos/reference/scale_saturation_ratio.py', 'sha256': '8955de904a6e870bd41159a599844b20615ada3ee780f45065d2c077a25423d6'}, {'path': 'crates/azoth-eos/src/scale_saturation_ratio.rs', 'sha256': '7f4facebfad8ce03b5809c9cd418d7e94b2734ec62a025dbed152e58fd11e99b'}],
         "source": 'NeqSim master `CheckScalePotential`',
         "verification": 'partially_verified',
@@ -3285,7 +3285,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.schwartzentruber_alpha': {
         "calc_id": 'eos.schwartzentruber_alpha',
         "name": 'Schwartzentruber-Renon alpha function',
-        "spec": {'path': 'specs/calcs/eos/schwartzentruber_alpha.toml', 'sha256': 'be6a03b12f8d3a5a14e911cfc094cf8ca79b5780c322f21c3d0ec205fa8a6a1f'},
+        "spec": {'path': 'specs/calcs/eos/schwartzentruber_alpha.toml', 'sha256': 'f83b052ff68716898e634052b2ab3bfb01336a7b5b61ccccfdc58320dfbb9903'},
         "code": [{'path': 'python/src/azoth/eos/reference/schwartzentruber_alpha.py', 'sha256': '2c5581883118b3ae30e04a92de9a1064afc941bfa2179e79e2033fdb4a6be9fa'}, {'path': 'crates/azoth-eos/src/schwartzentruber_alpha.rs', 'sha256': '93460168074027e66b2b710e3c24edc63d876b37872eaf0bb4f2ec8364a83415'}],
         "source": 'NeqSim master `AttractiveTermSchwartzentruber`',
         "verification": 'partially_verified',
@@ -3296,7 +3296,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.seawater_ph_flash': {
         "calc_id": 'eos.seawater_ph_flash',
         "name": 'Seawater pressure-enthalpy state',
-        "spec": {'path': 'specs/models/eos/seawater_ph_flash.toml', 'sha256': 'c73dd390719e6c8dc2d9be53243b1fc633e52fdb994583fc42acc441984c7066'},
+        "spec": {'path': 'specs/models/eos/seawater_ph_flash.toml', 'sha256': 'd804c11b7ea3a58531ebaf5d17f766f7f0e0eb4e2da205a9dd660ca974634f50'},
         "code": [{'path': 'python/src/azoth/eos/reference/seawater_ph_flash.py', 'sha256': '0e4c7f84ef271eb9814daed8aa73f9ecd2b6eeebc7dd39ba4ea703f8c248990c'}, {'path': 'crates/azoth-eos/src/seawater_ph_flash.rs', 'sha256': 'a67e06293ecef6bd98ce5f51eb70add5d4e7c6ec8fde25e0c9d9a581e162c910'}],
         "source": 'IAPWS-IF97 (2007) + IAPWS-08 (2008)',
         "verification": 'partially_verified',
@@ -3307,7 +3307,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.seawater_phase': {
         "calc_id": 'eos.seawater_phase',
         "name": 'Seawater utility phase state',
-        "spec": {'path': 'specs/models/eos/seawater_phase.toml', 'sha256': 'caac3dd553e9b58f5eb443db2e7132452a398452720ce296cd1e848a1943d406'},
+        "spec": {'path': 'specs/models/eos/seawater_phase.toml', 'sha256': 'add6b1e6cc2c6bce1ecb41d49feb2dce849767f2284b264993dc5b26787dda51'},
         "code": [{'path': 'python/src/azoth/eos/reference/seawater_phase.py', 'sha256': '9d385288227841f6a51dffd03b584d6a4130d59595b16ae9f02d6bfc3bae4318'}, {'path': 'crates/azoth-eos/src/seawater_phase.rs', 'sha256': '58728405c9f92d0bf49f08f565ad046ad8f5ce37940f85414a5689b760d8760b'}],
         "source": 'IAPWS-IF97 (2007) + IAPWS-08 (2008)',
         "verification": 'partially_verified',
@@ -3318,7 +3318,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.seawater_properties': {
         "calc_id": 'eos.seawater_properties',
         "name": 'Seawater properties from the IAPWS-08 saline Gibbs energy',
-        "spec": {'path': 'specs/calcs/eos/seawater_properties.toml', 'sha256': 'e604db1d937eb5ac85cbb600f34081d09fff84d2607189c3cb8c2ad9c594000d'},
+        "spec": {'path': 'specs/calcs/eos/seawater_properties.toml', 'sha256': '4e6e7bb2fe53d38c019c5c2153abd4e7184429bbfef8cc93dd6dbb51094171f4'},
         "code": [{'path': 'python/src/azoth/eos/reference/seawater_properties.py', 'sha256': '8c085a6870be362772857097e6398d9c15f9793d84b7eb93fde85d1aa998d770'}, {'path': 'crates/azoth-eos/src/seawater_properties.rs', 'sha256': '4afcd027da92812f7ce5e4c4239923c0f58c23c6e5b5db1165b1905396b6ad8f'}],
         "source": 'IAPWS R13-08 (2008)',
         "verification": 'partially_verified',
@@ -3329,7 +3329,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.siddiqi_lucas_diffusivity': {
         "calc_id": 'eos.siddiqi_lucas_diffusivity',
         "name": 'Liquid binary diffusivity from the Siddiqi-Lucas correlation',
-        "spec": {'path': 'specs/calcs/eos/siddiqi_lucas_diffusivity.toml', 'sha256': '291e8963205954c51488330f37819a1b73fd6b93de085b1eabe257339185552b'},
+        "spec": {'path': 'specs/calcs/eos/siddiqi_lucas_diffusivity.toml', 'sha256': '2631388779b2e26712b6ecc12d3f5500228b3412fc0041ae4c9951c43cad5486'},
         "code": [{'path': 'python/src/azoth/eos/reference/siddiqi_lucas_diffusivity.py', 'sha256': '96840c40e37e44f5495608b9c9d7ada983bafad9ad318d70b67c744bdb7d4817'}, {'path': 'crates/azoth-eos/src/siddiqi_lucas_diffusivity.rs', 'sha256': '190ebb38de0a19560265ff8a6e8a25a635cb42573e79e61a0a73cc2be808a800'}],
         "source": 'Siddiqi, M. A.; Lucas, K. (1986)',
         "verification": 'partially_verified',
@@ -3340,7 +3340,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.silica_dissolution_constant': {
         "calc_id": 'eos.silica_dissolution_constant',
         "name": 'Silica dissolution constant at one atmosphere',
-        "spec": {'path': 'specs/models/eos/silica_dissolution_constant.toml', 'sha256': 'a16e78839ea2dfc29fd8be646b1bc61dcac6c5a5153ef4db96cfa84636e41ddc'},
+        "spec": {'path': 'specs/models/eos/silica_dissolution_constant.toml', 'sha256': 'b7e3e947bb8032ba1370281c56c92b1b32306f07933fd9a0c6c4007e149fb186'},
         "code": [{'path': 'python/src/azoth/eos/reference/silica_dissolution_constant.py', 'sha256': 'c930352a7ee22e33cc3d77752c85bf17b899df9ba29e2e1f962b368caf08e304'}, {'path': 'crates/azoth-eos/src/silica_dissolution_constant.rs', 'sha256': '3e4eef1ceceab7f981cf73c9835df24c00294eb9847deb08942ab7b744ee8d07'}],
         "source": 'NeqSim master `SilicaScaleSaturation.log10DissolutionConstantAtOneAtmosphere`',
         "verification": 'partially_verified',
@@ -3351,7 +3351,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.silica_scale_saturation': {
         "calc_id": 'eos.silica_scale_saturation',
         "name": 'Silica scale saturation index',
-        "spec": {'path': 'specs/models/eos/silica_scale_saturation.toml', 'sha256': 'df65ca2810d4a9d423d5153324a098c5685f5a25d475f232320981a1c1a4e3a8'},
+        "spec": {'path': 'specs/models/eos/silica_scale_saturation.toml', 'sha256': '1bcdb5b85239676a5cd3d42fb35083ef595230ad7b637761ed67a66184bbe326'},
         "code": [{'path': 'python/src/azoth/eos/reference/silica_scale_saturation.py', 'sha256': '17d700cd6a78a683ff76ae9fd1b7c146e60c0ab88742a3f58429139a6c58e612'}, {'path': 'crates/azoth-eos/src/silica_scale_saturation.rs', 'sha256': '075409d6f44481cbafcb00b1fcd68a67359855fb5a750afd8beae697241d245b'}],
         "source": 'NeqSim master `SilicaScaleSaturation.saturationIndex`',
         "verification": 'partially_verified',
@@ -3362,7 +3362,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.sips_adsorption': {
         "calc_id": 'eos.sips_adsorption',
         "name": 'Sips adsorption isotherm',
-        "spec": {'path': 'specs/calcs/eos/sips_adsorption.toml', 'sha256': 'c339b728ba2ef749fc9f2955ada8e06714fdc46956c4e47552f84691da9b5855'},
+        "spec": {'path': 'specs/calcs/eos/sips_adsorption.toml', 'sha256': 'efa4be38fde636ca450d36f3b4de6f0b6e9b4db944410f9832772a99991b98c5'},
         "code": [{'path': 'python/src/azoth/eos/reference/sips_adsorption.py', 'sha256': '9cdc705720df436a219cafc79d0061eac3b31919d6c4590f4f43b9f2982e6404'}, {'path': 'crates/azoth-eos/src/sips_adsorption.rs', 'sha256': 'b1e1fe88fa5166740fae1eed464bdb4fe4c0a5229ed9e51412468ac1a29f304d'}],
         "source": 'Sips, R. (1948)',
         "verification": 'partially_verified',
@@ -3384,7 +3384,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.solid_fugacity': {
         "calc_id": 'eos.solid_fugacity',
         "name": 'Pure solid fugacity coefficient',
-        "spec": {'path': 'specs/calcs/eos/solid_fugacity.toml', 'sha256': '880f884e23cf74b96ae0d842f08a875cc20d489645dd1fb14e685b39ce2bf0d9'},
+        "spec": {'path': 'specs/calcs/eos/solid_fugacity.toml', 'sha256': '413bd12b0d1341bac7587ff6a0166c099c368c15d52e7435440f95caebf6c013'},
         "code": [{'path': 'python/src/azoth/eos/reference/solid_fugacity.py', 'sha256': 'b3ea12f7e0756ed2088e39e221d832150e9f333569e128c1ccee53205a1e93d6'}, {'path': 'crates/azoth-eos/src/solid_fugacity.rs', 'sha256': 'ab056e94b3d96f6aaf2c84f11300bd81c2a376a50d987eda92e8aca920836aa0'}],
         "source": 'NeqSim master `ComponentSolid.fugcoef2`',
         "verification": 'partially_verified',
@@ -3406,7 +3406,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.soreide_whitson_2026_aqueous_kij': {
         "calc_id": 'eos.soreide_whitson_2026_aqueous_kij',
         "name": 'Soreide-Whitson 2026 aqueous gas-water interaction parameter',
-        "spec": {'path': 'specs/calcs/eos/soreide_whitson_2026_aqueous_kij.toml', 'sha256': '2f7f3fc7ba81598740444afa3e03c194a8ca56c2c11d4b2967f0dc94e95d7cfa'},
+        "spec": {'path': 'specs/calcs/eos/soreide_whitson_2026_aqueous_kij.toml', 'sha256': 'c491a3cabce2249785508303a71b8df15e41a1c57d22808a40129d6f5f197021'},
         "code": [{'path': 'python/src/azoth/eos/reference/soreide_whitson_2026_aqueous_kij.py', 'sha256': '3074a8253613eb603383c5215d27b50b0eb830ed58e71d04ce82348c6f15d4ae'}, {'path': 'crates/azoth-eos/src/soreide_whitson_2026_aqueous_kij.rs', 'sha256': 'b89fee1a9f0d1ea9efde3aef1d1135e1b7ad9f0fdbe60865e9f078e71cd27fbc'}],
         "source": 'Burgoyne-Nielsen (2026), the Soreide-Whitson parameter set',
         "verification": 'partially_verified',
@@ -3417,7 +3417,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.soreide_whitson_2026_non_aqueous_kij': {
         "calc_id": 'eos.soreide_whitson_2026_non_aqueous_kij',
         "name": 'Soreide-Whitson 2026 non-aqueous gas-water interaction parameter',
-        "spec": {'path': 'specs/calcs/eos/soreide_whitson_2026_non_aqueous_kij.toml', 'sha256': '4597c83ec5bc7a3577cf0d09dc55f45f1edbb2385582de7249093ad2b6005de0'},
+        "spec": {'path': 'specs/calcs/eos/soreide_whitson_2026_non_aqueous_kij.toml', 'sha256': 'a3bb57e4ac0ea2916022b70175d321ef89d6d0e005781fcb95476ce62fdcdb3a'},
         "code": [{'path': 'python/src/azoth/eos/reference/soreide_whitson_2026_non_aqueous_kij.py', 'sha256': '7552f1c32a9c120acfeb6cacbe2703d21be47ca6a8d53db270a97462cc4b3cd3'}, {'path': 'crates/azoth-eos/src/soreide_whitson_2026_non_aqueous_kij.rs', 'sha256': 'f30629b7b05d751f9ee39705abe50e27a17d821f820a341fa19b9fd89979bb48'}],
         "source": 'Burgoyne-Nielsen (2026), the Soreide-Whitson parameter set',
         "verification": 'partially_verified',
@@ -3428,7 +3428,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.soreide_whitson_alpha': {
         "calc_id": 'eos.soreide_whitson_alpha',
         "name": 'Soreide-Whitson alpha function for water',
-        "spec": {'path': 'specs/calcs/eos/soreide_whitson_alpha.toml', 'sha256': 'ce9c1f9fc25994ec3ee2363c3cf6e15888079e8bfe1eb75dd7382827bdc299dd'},
+        "spec": {'path': 'specs/calcs/eos/soreide_whitson_alpha.toml', 'sha256': 'deaf04142a7f155fcfebc7387c1eb7c887389a90080dec1e0d82baa71e44e151'},
         "code": [{'path': 'python/src/azoth/eos/reference/soreide_whitson_alpha.py', 'sha256': '06601060faa676e8ed583a877544cc2f0c52ad1b0e1bbd63311edd4a9610ca2f'}, {'path': 'crates/azoth-eos/src/soreide_whitson_alpha.rs', 'sha256': 'f24728cc3f2b07cd33c3c6570775582852628fba7753b8c848bd0c977e0cf110'}],
         "source": 'NeqSim master `AttractiveTermSoreideWhitson`',
         "verification": 'partially_verified',
@@ -3439,7 +3439,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.soreide_whitson_phase': {
         "calc_id": 'eos.soreide_whitson_phase',
         "name": 'Phase state of a Soreide-Whitson fluid',
-        "spec": {'path': 'specs/models/eos/soreide_whitson_phase.toml', 'sha256': 'd1e48b2af5d3d2202db85add44f2b46ced38c5ce01185835ecb0d3ec10ed58b5'},
+        "spec": {'path': 'specs/models/eos/soreide_whitson_phase.toml', 'sha256': 'e6617362e6a5cb40fd23261ebe7d85c4135e4bd7f638f0c094260b85f7f92249'},
         "code": [{'path': 'python/src/azoth/eos/reference/soreide_whitson_phase.py', 'sha256': 'b1504d7f8e6be5bbc3de96d560877fb5c81beee7445cf4e2f91d93e4ad4620be'}, {'path': 'crates/azoth-eos/src/soreide_whitson_phase.rs', 'sha256': 'c1903a09debbf9ed4300dbcd09b4bdabe4667417e4d0934164d2a41679fe619b'}],
         "source": 'NeqSim master `SystemSoreideWhitson`',
         "verification": 'partially_verified',
@@ -3450,7 +3450,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.sound_speed': {
         "calc_id": 'eos.sound_speed',
         "name": 'Speed of sound of a mixture',
-        "spec": {'path': 'specs/models/eos/sound_speed.toml', 'sha256': '37401b58df09ad58cefe3c889fb4cbc33646c40e18c2e505bc4891ca6cfe1807'},
+        "spec": {'path': 'specs/models/eos/sound_speed.toml', 'sha256': '125b5fbf957fc6b3a78f6851a5e013a4745ddb09deb7a2e97ce0f63879b68775'},
         "code": [{'path': 'python/src/azoth/eos/reference/sound_speed.py', 'sha256': '2a1fb51aa7e5fc60d8ec6f9e180bf3239560a906465cb28f44063bb945911a9f'}, {'path': 'crates/azoth-eos/src/sound_speed.rs', 'sha256': '885f40115a46696cf46915a1c79eb093d89ead5d752477ff41a3d673c7d8cbc9'}],
         "source": 'NeqSim thermo/phase/PhaseEos.java',
         "verification": 'partially_verified',
@@ -3461,7 +3461,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.srk_alpha_ab': {
         "calc_id": 'eos.srk_alpha_ab',
         "name": 'Soave-Redlich-Kwong alpha function and reduced attraction parameters',
-        "spec": {'path': 'specs/calcs/eos/srk_alpha_ab.toml', 'sha256': '5b2f103e22623e429611b4ca9f594a9c9658f9204817f0736a5f650ab3040fee'},
+        "spec": {'path': 'specs/calcs/eos/srk_alpha_ab.toml', 'sha256': 'e175dde7c507bcf40c316a456140441b113dd832e98bc6eac6ce12b72a217bdf'},
         "code": [{'path': 'python/src/azoth/eos/reference/srk_alpha_ab.py', 'sha256': '45c9a95d7928fca499b5cf68a4a50a4276f06e6841d7064aca759ec52b3a1276'}, {'path': 'crates/azoth-eos/src/srk_alpha_ab.rs', 'sha256': 'f9d9451cbd1202c5bc8a46b0014d49d0feba154ac5af58886c54ff5ee63f3579'}],
         "source": 'Soave, G. (1972)',
         "verification": 'partially_verified',
@@ -3472,7 +3472,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.srk_cpa_phase': {
         "calc_id": 'eos.srk_cpa_phase',
         "name": 'Soave-Redlich-Kwong CPA phase state',
-        "spec": {'path': 'specs/models/eos/srk_cpa_phase.toml', 'sha256': '6a93845ad3465b02524e554bb5fa86e4fc7c9907d6043bb0f32ad38a2abc1ebd'},
+        "spec": {'path': 'specs/models/eos/srk_cpa_phase.toml', 'sha256': '9d1a14b8116cdd29d4d4ba1d901a532ff2bf73fb194e49a3e67d811dcb4ef02b'},
         "code": [{'path': 'python/src/azoth/eos/reference/srk_cpa_phase.py', 'sha256': '7a47c110b233d1b181fc2dc6ba70f4406fe56e0621ca7e6b41cfa1ce0d59d9b7'}, {'path': 'crates/azoth-eos/src/srk_cpa_phase.rs', 'sha256': 'd28cdbc1860b0df49087c40dda52b7e63ef98d6134eca8834f01b51dd2d54b2c'}],
         "source": 'Kontogeorgis, G. M. et al. (1996)',
         "verification": 'verified',
@@ -3483,7 +3483,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.srk_departure': {
         "calc_id": 'eos.srk_departure',
         "name": 'Soave-Redlich-Kwong fugacity coefficient and departure functions',
-        "spec": {'path': 'specs/calcs/eos/srk_departure.toml', 'sha256': '25fffef19a6f19a58d96bb64daad254a203172c081122fe1e162265d130198b4'},
+        "spec": {'path': 'specs/calcs/eos/srk_departure.toml', 'sha256': '688d18fac4688c5f3946e8968955877d7b5ee16ebbb868572b2a406ec35caf8f'},
         "code": [{'path': 'python/src/azoth/eos/reference/srk_departure.py', 'sha256': '8d667e8f03c793fd36592d9d880d5cb01efe6e91d478b0a7a816f3dcaa232c4c'}, {'path': 'crates/azoth-eos/src/srk_departure.rs', 'sha256': 'b73cba376037e9b2e34a536ab2c65cea70012c55ee22fc5190cf7fd18f8801d6'}],
         "source": 'Soave, G. (1972)',
         "verification": 'partially_verified',
@@ -3494,7 +3494,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.srk_kappa': {
         "calc_id": 'eos.srk_kappa',
         "name": 'Soave-Redlich-Kwong attraction-parameter coefficient',
-        "spec": {'path': 'specs/calcs/eos/srk_kappa.toml', 'sha256': 'db508b8f890e7df54b41bc4905780d0f3a06bf01b08ba10705c96796ce572205'},
+        "spec": {'path': 'specs/calcs/eos/srk_kappa.toml', 'sha256': 'e36bacb7f1fb0d1c13e0ba4b26f5625f3450e7b2323e53ae81f2c292f632061c'},
         "code": [{'path': 'python/src/azoth/eos/reference/srk_kappa.py', 'sha256': '33e790da3b3b0e150bdd903d6dfbbb3169d701c2b62f3ed7865a7418c669d94b'}, {'path': 'crates/azoth-eos/src/srk_kappa.rs', 'sha256': '4778ba612cfa4b75c0620ae4efc6aa5de0e9da6420006be72069edda9176a5b4'}],
         "source": 'Soave, G. (1972)',
         "verification": 'partially_verified',
@@ -3505,7 +3505,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.srk_matcop_phase': {
         "calc_id": 'eos.srk_matcop_phase',
         "name": 'SRK Mathias-Copeman phase state',
-        "spec": {'path': 'specs/models/eos/srk_matcop_phase.toml', 'sha256': '3cfed08ace076d4409d2ebbcbf26ae0a5524554e786bdc9e8c97c892df189e11'},
+        "spec": {'path': 'specs/models/eos/srk_matcop_phase.toml', 'sha256': '32ddb1fea53c140c3d778df51a61e2a660a7da57037d2ee6119efe1627ba84be'},
         "code": [{'path': 'python/src/azoth/eos/reference/srk_matcop_phase.py', 'sha256': 'f73e71ca0b89575d7c252a99806b907fa89927d9b2f62390278db3e37ca23e4d'}, {'path': 'crates/azoth-eos/src/srk_matcop_phase.rs', 'sha256': '2ef95c23d1669d62130ce0b45eac231857167a0d0b8b37cd4c425eea84804fb8'}],
         "source": 'NeqSim master `SystemSrkMathiasCopeman`',
         "verification": 'partially_verified',
@@ -3516,7 +3516,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.srk_peneloux_phase': {
         "calc_id": 'eos.srk_peneloux_phase',
         "name": 'SRK Peneloux phase state',
-        "spec": {'path': 'specs/models/eos/srk_peneloux_phase.toml', 'sha256': '222fed11ab25aa7bb695af8d974abdc13c4d5bf499b7016d4dd3ad539a929981'},
+        "spec": {'path': 'specs/models/eos/srk_peneloux_phase.toml', 'sha256': 'a88d5a985a2289315e9328f656dcf32630f7f8b96ba042f8d3fd6b121424268a'},
         "code": [{'path': 'python/src/azoth/eos/reference/srk_peneloux_phase.py', 'sha256': 'c1ebfad1e9eb8fd64bc5c7fdb15e338d33005504e38a31e6bed6d33a6bf755d7'}, {'path': 'crates/azoth-eos/src/srk_peneloux_phase.rs', 'sha256': 'f8b569643edf422b130b456d32156974df05aef2882974641842f8e9342c6ce5'}],
         "source": 'Peneloux, A.; Rauzy, E.; Freze, R. (1982)',
         "verification": 'partially_verified',
@@ -3527,7 +3527,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.srk_peneloux_shift': {
         "calc_id": 'eos.srk_peneloux_shift',
         "name": 'Soave-Redlich-Kwong Peneloux volume-translation parameter',
-        "spec": {'path': 'specs/calcs/eos/srk_peneloux_shift.toml', 'sha256': '356f6020fdaadfe0ad911be97e008d79cd04868a60e7065fab0ccbaa4ce92e9d'},
+        "spec": {'path': 'specs/calcs/eos/srk_peneloux_shift.toml', 'sha256': 'b5d4867bb2881a4f9cdb7aa1151ed04661b35e0b9b33fc0990ab49f30b8eeae3'},
         "code": [{'path': 'python/src/azoth/eos/reference/srk_peneloux_shift.py', 'sha256': 'f6a57825d2df6ca6fd7b1b7cdb327aad1216b573e29621438953097b3331ebf0'}, {'path': 'crates/azoth-eos/src/srk_peneloux_shift.rs', 'sha256': 'ec2a7e25e907f9334e9de0a1ef3757680d25f771c7c24441ddaff74a96963126'}],
         "source": 'Péneloux, A.; Rauzy, E.; Fréze, R. (1982)',
         "verification": 'verified',
@@ -3538,7 +3538,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.srk_phase': {
         "calc_id": 'eos.srk_phase',
         "name": 'Soave-Redlich-Kwong phase state',
-        "spec": {'path': 'specs/models/eos/srk_phase.toml', 'sha256': '2fdf33ebd46d148898d1c294fd5156e714592a17f4d4a762da4818ccbbd9a492'},
+        "spec": {'path': 'specs/models/eos/srk_phase.toml', 'sha256': 'acc37c41655593bb9aaa763f6809653d3b19ed360c7f072125cacec2bcc90c69'},
         "code": [{'path': 'python/src/azoth/eos/reference/srk_phase.py', 'sha256': '688db29344fdd3bd8277a1e048d2f909ceb9b63665699778d7be93295e7adb25'}, {'path': 'crates/azoth-eos/src/srk_phase.rs', 'sha256': '1e4a83e7ab0a81e7a0ead7adb3cf33223e8d34698c6cce51693efbf4b3ff8a6b'}],
         "source": 'NeqSim master `SystemSrkEos`',
         "verification": 'partially_verified',
@@ -3549,7 +3549,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.srk_schwartzentruber_phase': {
         "calc_id": 'eos.srk_schwartzentruber_phase',
         "name": 'SRK Schwartzentruber phase state',
-        "spec": {'path': 'specs/models/eos/srk_schwartzentruber_phase.toml', 'sha256': '3c2b432e1bab8540940d46b9df9b2909e60bd961374af9cecaf0ba882b9e0e2e'},
+        "spec": {'path': 'specs/models/eos/srk_schwartzentruber_phase.toml', 'sha256': 'a0b1f9e8a54c1e467d8679b036e28a915eadd06b4066caaa470f47abca28ed6e'},
         "code": [{'path': 'python/src/azoth/eos/reference/srk_schwartzentruber_phase.py', 'sha256': '40a14cce689ca8893fbf3fc719519e41428145cd7a3bfb9bf12c816573cd60aa'}, {'path': 'crates/azoth-eos/src/srk_schwartzentruber_phase.rs', 'sha256': 'a415fca24c4c5ecee0e9b2beb9d3d3efdb97b3160411c0310e35de702f0682f9'}],
         "source": 'NeqSim master `SystemSrkSchwartzentruberEos`',
         "verification": 'partially_verified',
@@ -3560,7 +3560,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.srk_surface_tension_influence': {
         "calc_id": 'eos.srk_surface_tension_influence',
         "name": 'SRK component surface-tension influence parameter',
-        "spec": {'path': 'specs/calcs/eos/srk_surface_tension_influence.toml', 'sha256': '409cbddb6c7bd833997e0c360624f6e3785111792aa99ee2ce040cc53aa3bb4e'},
+        "spec": {'path': 'specs/calcs/eos/srk_surface_tension_influence.toml', 'sha256': 'e3888163c77dd4c9e91bc02c7e639d1f8bb00d44c07caad0431b268f9b1fa062'},
         "code": [{'path': 'python/src/azoth/eos/reference/srk_surface_tension_influence.py', 'sha256': '0304fdbed8dcf8b1935ecdb453053be1359bc945c02d964c3181417a7d4bced4'}, {'path': 'crates/azoth-eos/src/srk_surface_tension_influence.rs', 'sha256': '329de1918c603dd0f1bc8013401d2c24f01c68ef3e522c1a86eff6949a20fea3'}],
         "source": 'NeqSim master `ComponentSrk`',
         "verification": 'partially_verified',
@@ -3571,7 +3571,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.srk_twucoon_param_phase': {
         "calc_id": 'eos.srk_twucoon_param_phase',
         "name": 'Phase state of an SRK Twu-Coon parameter fluid',
-        "spec": {'path': 'specs/models/eos/srk_twucoon_param_phase.toml', 'sha256': '1032c1feab360d3d6c9cd77b7b5dc0fa0e2a833d78d8171d7a04751426524885'},
+        "spec": {'path': 'specs/models/eos/srk_twucoon_param_phase.toml', 'sha256': 'cf6af56ba0ba217fa9afd5354daa933e82c5fa12229b585a6ce45843676c57cd'},
         "code": [{'path': 'python/src/azoth/eos/reference/srk_twucoon_param_phase.py', 'sha256': 'd43b96dde3cacee63124d06eaa537c6f4ff0cd8ddc245c3bbaddb1a9be0cdd05'}, {'path': 'crates/azoth-eos/src/srk_twucoon_param_phase.rs', 'sha256': '9dcb55ba718eb4296c3c681252c198d30709ede9fe17912a7f73508dff936d91'}],
         "source": 'NeqSim master `SystemSrkTwuCoonParamEos`',
         "verification": 'partially_verified',
@@ -3582,7 +3582,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.srk_twucoon_phase': {
         "calc_id": 'eos.srk_twucoon_phase',
         "name": 'SRK Twu-Coon phase state',
-        "spec": {'path': 'specs/models/eos/srk_twucoon_phase.toml', 'sha256': '38ec202e79bebc093d7b5d0ce2d4a4e3a47a310e8ee9413811e277b453a575b3'},
+        "spec": {'path': 'specs/models/eos/srk_twucoon_phase.toml', 'sha256': 'cefb6a17885792437ed403598e7c02956948b2877a42876c2ce8fc250c9cedde'},
         "code": [{'path': 'python/src/azoth/eos/reference/srk_twucoon_phase.py', 'sha256': '731cf0014ecd5c1ec34f509eca572ffe927d2e41f8373f851fc2f645d4e14d21'}, {'path': 'crates/azoth-eos/src/srk_twucoon_phase.rs', 'sha256': '70f7d90e863eb5faeb7d377b9cd997920cac6e99f25a91cf25d34b38f5eae536'}],
         "source": 'NeqSim master `SystemSrkTwuCoonEos`',
         "verification": 'partially_verified',
@@ -3593,7 +3593,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.srk_twucoon_statoil_phase': {
         "calc_id": 'eos.srk_twucoon_statoil_phase',
         "name": 'Phase state of an SRK Twu-Coon Statoil fluid',
-        "spec": {'path': 'specs/models/eos/srk_twucoon_statoil_phase.toml', 'sha256': 'd17fe809bd2d5c028bb7788038add21b102c16d364dba0a067a3c366fd9585ff'},
+        "spec": {'path': 'specs/models/eos/srk_twucoon_statoil_phase.toml', 'sha256': 'd62384e344b45abcde5e55c00f1b31f83cdabe6d286913bd9bc84d8fac429641'},
         "code": [{'path': 'python/src/azoth/eos/reference/srk_twucoon_statoil_phase.py', 'sha256': 'ecbe1f79c315979a50089bec6504bb40d4d75bd9dabfc00519d502870dd7faa3'}, {'path': 'crates/azoth-eos/src/srk_twucoon_statoil_phase.rs', 'sha256': '3903cb3860deb7fa9206b002d8ad0b83a3379392f42531022c804dae621820ae'}],
         "source": 'NeqSim master `SystemSrkTwuCoonStatoilEos`',
         "verification": 'partially_verified',
@@ -3604,7 +3604,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.srk_volcor_phase': {
         "calc_id": 'eos.srk_volcor_phase',
         "name": 'SRK volume-translated phase state',
-        "spec": {'path': 'specs/models/eos/srk_volcor_phase.toml', 'sha256': 'f714c73f9e9b8dcba2673f976ade51e59faf13fbf2b062bca29125d12e235ea9'},
+        "spec": {'path': 'specs/models/eos/srk_volcor_phase.toml', 'sha256': '2737fac80ffb37e997ccc258fd4363ff3c48ada44f72656b68e20612a5bac0ad'},
         "code": [{'path': 'python/src/azoth/eos/reference/srk_volcor_phase.py', 'sha256': 'b67aa8b171028c7b0c2b31b0e7e7d3cab1b41515f95c04da9b7902d77d870c98'}, {'path': 'crates/azoth-eos/src/srk_volcor_phase.rs', 'sha256': '30ab9009514316d156446f44812949f93e7a4f2b24780045a51097a85fb3e986'}],
         "source": 'NeqSim master `PhaseSrkEosvolcor`',
         "verification": 'partially_verified',
@@ -3615,7 +3615,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.srk_z_factor': {
         "calc_id": 'eos.srk_z_factor',
         "name": 'Soave-Redlich-Kwong compressibility factor',
-        "spec": {'path': 'specs/calcs/eos/srk_z_factor.toml', 'sha256': '94d692d0d1a2c7e66dcbabd44e99cee857a32d0fd1751190c53ed17f01485761'},
+        "spec": {'path': 'specs/calcs/eos/srk_z_factor.toml', 'sha256': '6e3fdb81c1a48520e4fc817b38d2a76d34fc099695f54dc9f0b8d720c73bdb23'},
         "code": [{'path': 'python/src/azoth/eos/reference/srk_z_factor.py', 'sha256': '52a3e2e51d26c26615598d3d22beb1a57f3ed1d7aab8ed8652d3ee3958dca851'}, {'path': 'crates/azoth-eos/src/srk_z_factor.rs', 'sha256': '6cbd6feb8a63b7d98ac5a193b0dc5e9babced87690f555f94c90f5f0432d9060'}],
         "source": 'Redlich, O.; Kwong, J. N. S. (1949)',
         "verification": 'partially_verified',
@@ -3626,7 +3626,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.stability_test': {
         "calc_id": 'eos.stability_test',
         "name": 'Tangent-plane stability test',
-        "spec": {'path': 'specs/models/eos/stability_test.toml', 'sha256': '10d19fcbe3f80cf7235c8ad5e3671e2c03aa632953f9bffdc95d543be8b386de'},
+        "spec": {'path': 'specs/models/eos/stability_test.toml', 'sha256': '58f523c7ffe2ed55fec996b47cd9133fba570260fa084099335346599bf72629'},
         "code": [{'path': 'python/src/azoth/eos/reference/stability_test.py', 'sha256': '7bacbc272093bc17a3c4fbd40805522e50b07707d2d5a907d1ba4d5c85230b05'}, {'path': 'crates/azoth-eos/src/stability_test.rs', 'sha256': '1fc5ee7fddfd84dd762e20a115171e375ac9348df63fe5fed33ab77e62aad182'}],
         "source": 'Michelsen, M. L. (1982), "The isothermal flash problem. Part I. Stability"',
         "verification": 'partially_verified',
@@ -3637,7 +3637,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.standard_state_species': {
         "calc_id": 'eos.standard_state_species',
         "name": 'Standard-state species thermochemistry',
-        "spec": {'path': 'specs/calcs/eos/standard_state_species.toml', 'sha256': 'fbddad7d6e26b8452f7e47ca1d2473e3a65bf17c88d5fd8d11642bde63529364'},
+        "spec": {'path': 'specs/calcs/eos/standard_state_species.toml', 'sha256': 'dfb913c35632e715b3961f53d84e8877339efe24ec463f901b86b753b7a500ff'},
         "code": [{'path': 'python/src/azoth/eos/reference/standard_state_species.py', 'sha256': '5c1ee3dbca792c2b3988272f8c56078554c0aa881bab7de8d3057ce298e5860a'}, {'path': 'crates/azoth-eos/src/standard_state_species.rs', 'sha256': '91abdfacb15d7c81833476630282467a53fe68c0d02e0c7d1cbed092d4c57502'}],
         "source": 'Chase, M. W. (1998)',
         "verification": 'partially_verified',
@@ -3648,7 +3648,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.stream_scale_analyzer': {
         "calc_id": 'eos.stream_scale_analyzer',
         "name": 'Scale mass rates of an aqueous stream from its coupled mineral equilibrium',
-        "spec": {'path': 'specs/models/eos/stream_scale_analyzer.toml', 'sha256': 'fbc73195bc0d8d45126354e564f86dd509dd77e296fec25f127d90711a650404'},
+        "spec": {'path': 'specs/models/eos/stream_scale_analyzer.toml', 'sha256': 'd03768f2c20f76d1f103edb4355a26c1101a5cbc9e507119d88042d34c28fecc'},
         "code": [{'path': 'python/src/azoth/eos/reference/stream_scale_analyzer.py', 'sha256': '743155193aafdf80550f82eccf458d2c252e48cc7c02afdb97c4872e55686983'}, {'path': 'crates/azoth-eos/src/stream_scale_analyzer.rs', 'sha256': '6fc2326d736fc9d1236371311631b15042c7f75776953c58f9eec35eb0d29f93'}],
         "source": 'NeqSim master `StreamScaleAnalyzer`',
         "verification": 'partially_verified',
@@ -3659,7 +3659,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.sulfur_allotrope_distribution': {
         "calc_id": 'eos.sulfur_allotrope_distribution',
         "name": 'Sulfur vapour allotrope distribution',
-        "spec": {'path': 'specs/calcs/eos/sulfur_allotrope_distribution.toml', 'sha256': '68a5c58455a97e67b44f75879aa1f1845c384475f278bcb8120510caeb82c4aa'},
+        "spec": {'path': 'specs/calcs/eos/sulfur_allotrope_distribution.toml', 'sha256': 'f47657c0a8e0edcbcbc410233b2d1f6b16e3478e2bf3c42c6768f676c9f24420'},
         "code": [{'path': 'python/src/azoth/eos/reference/sulfur_allotrope_distribution.py', 'sha256': '686b2fa0ec9c15ee23e5d00cb7ec6ca75e040c7fcc867aea649b544a793606a0'}, {'path': 'crates/azoth-eos/src/sulfur_allotrope_distribution.rs', 'sha256': '4f3926148bec4fc7bcb0ffcc44885d7b59783a28bb41c0e2c7cd7be6b4e0da0a'}],
         "source": 'NIST-JANAF Thermochemical Tables (1998)',
         "verification": 'partially_verified',
@@ -3670,7 +3670,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.sulfur_dew_point': {
         "calc_id": 'eos.sulfur_dew_point',
         "name": 'Sulfur dew point',
-        "spec": {'path': 'specs/calcs/eos/sulfur_dew_point.toml', 'sha256': '9c118a56711b60e43aa9fc7e58fabdd728f2231f4da69067abaf7fabc431beea'},
+        "spec": {'path': 'specs/calcs/eos/sulfur_dew_point.toml', 'sha256': 'ebfbf1caa14f6b41a1d95d8410dff7041d7eff16c7d9fbe0b952785c43cc0a0e'},
         "code": [{'path': 'python/src/azoth/eos/reference/sulfur_dew_point.py', 'sha256': '465f184b752d45cfc58401aca917667ed6f4c144d0f0ce676d42013b83794c75'}, {'path': 'crates/azoth-eos/src/sulfur_dew_point.rs', 'sha256': '514b4fa17f1f8e63c4be3167bc2d9efa4a4176a7b244eb5235fe2912f49479e8'}],
         "source": 'Meyer (1976) reviewed sulfur vapour-pressure table',
         "verification": 'partially_verified',
@@ -3681,7 +3681,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.sulfur_s8_heat_capacity': {
         "calc_id": 'eos.sulfur_s8_heat_capacity',
         "name": 'S8 ideal-gas heat capacity',
-        "spec": {'path': 'specs/calcs/eos/sulfur_s8_heat_capacity.toml', 'sha256': 'e4d0d70532a5eae7d278c0ea9502a6b1242c64135d90a3e501999b226bccba9d'},
+        "spec": {'path': 'specs/calcs/eos/sulfur_s8_heat_capacity.toml', 'sha256': '3e6f32ec469482c6c518d9cac12718a0c2f266ab4755072dc5f67209e2ab4d6d'},
         "code": [{'path': 'python/src/azoth/eos/reference/sulfur_s8_heat_capacity.py', 'sha256': '08baf24e69325d8bb416b7299859fcdbf8222e87d56244f0492aa9c2f23a17d9'}, {'path': 'crates/azoth-eos/src/sulfur_s8_heat_capacity.rs', 'sha256': 'a7a5426a62241d5ad11f2844f9a7019834e130f35182b0ed8ff3e4016eba468a'}],
         "source": 'NIST-JANAF Thermochemical Tables (1998), S8 Shomate fit',
         "verification": 'partially_verified',
@@ -3692,7 +3692,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.sulfur_species_data': {
         "calc_id": 'eos.sulfur_species_data',
         "name": 'Sulfur allotrope reference data',
-        "spec": {'path': 'specs/calcs/eos/sulfur_species_data.toml', 'sha256': 'f3d22fc0febbfa95b90014478896446996db7fe2e976f78277a8eba0e3af592d'},
+        "spec": {'path': 'specs/calcs/eos/sulfur_species_data.toml', 'sha256': 'f7dc0b3c4d6de2f35a92afba818ab31f03b7457c369e7573076400fe2ef985d5'},
         "code": [{'path': 'python/src/azoth/eos/reference/sulfur_species_data.py', 'sha256': '8bd3c14ffc084b368b49810086c2c4b32c0234480e22db6c1569d54ebeb22cc1'}, {'path': 'crates/azoth-eos/src/sulfur_species_data.rs', 'sha256': 'e56a0dbf3f75b94a9ffdf43897b4604c65ee3e47fa1c38db3dbbef5e356a028f'}],
         "source": 'NIST-JANAF Thermochemical Tables (1998)',
         "verification": 'partially_verified',
@@ -3703,7 +3703,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.sulfur_vapor_pressure': {
         "calc_id": 'eos.sulfur_vapor_pressure',
         "name": 'Sulfur vapour pressure',
-        "spec": {'path': 'specs/calcs/eos/sulfur_vapor_pressure.toml', 'sha256': 'f4c267b21f10e1b6253bd36bcb6f1e20b1467f86950a7631fd05eefd0ceb0bee'},
+        "spec": {'path': 'specs/calcs/eos/sulfur_vapor_pressure.toml', 'sha256': '2d07d35597989ffbfd49fa606d0356cc728daa23489b96d7995311f305a3f7fe'},
         "code": [{'path': 'python/src/azoth/eos/reference/sulfur_vapor_pressure.py', 'sha256': '9dbf191d8d893300dcb137b47151f8ce4a86d2933b557b165ff0ffe255b18b60'}, {'path': 'crates/azoth-eos/src/sulfur_vapor_pressure.rs', 'sha256': 'bd8c4907e35e14bd0a10aa178ab3c975130e30d0c7e8bf63c7593d992e84b553'}],
         "source": 'Meyer (1976) reviewed sulfur vapour-pressure table',
         "verification": 'partially_verified',
@@ -3714,7 +3714,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.surf_cooldown': {
         "calc_id": 'eos.surf_cooldown',
         "name": 'Surface flowline cooldown and no-touch time',
-        "spec": {'path': 'specs/models/eos/surf_cooldown.toml', 'sha256': 'aee1fb79843a0b8d83ba3eddc36c7bf1bd06412f276f76c05e69ec7e8369987d'},
+        "spec": {'path': 'specs/models/eos/surf_cooldown.toml', 'sha256': 'e998eaaa890ac7d17c18e5bc293986b11c00e885ee21f86a777fef9d75be3ab7'},
         "code": [{'path': 'python/src/azoth/eos/reference/surf_cooldown.py', 'sha256': '68ef53b96a0a30b658eac8945c9b981d77fbb8f12eaa5d90342b54244ebcabc2'}, {'path': 'crates/azoth-eos/src/surf_cooldown.rs', 'sha256': '24741b7690757a26e04015cec83f4fb056f86430da678343ae55b045953d27ad'}],
         "source": 'NeqSim master `SurfCooldownAnalyzer`',
         "verification": 'partially_verified',
@@ -3725,7 +3725,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.tbp_fraction_properties': {
         "calc_id": 'eos.tbp_fraction_properties',
         "name": 'TBP pseudo-component properties',
-        "spec": {'path': 'specs/calcs/eos/tbp_fraction_properties.toml', 'sha256': 'f23f733447fb2926762b574b3aa4f95a9b562a6f565906592bf21f43a3fbfa09'},
+        "spec": {'path': 'specs/calcs/eos/tbp_fraction_properties.toml', 'sha256': 'd8a0b319864a8834fb5f40b2069e4bb40eea3284905cd156485f34895ef00342'},
         "code": [{'path': 'python/src/azoth/eos/reference/tbp_fraction_properties.py', 'sha256': '0a400886e6751be64d30206e4b118523cd700bc87f728b228b9b9fbcfa26026c'}, {'path': 'crates/azoth-eos/src/tbp_fraction_properties.rs', 'sha256': '6123d83d373a1ec8eb90385371ab116c153123ddbae910fd962f76c4ccab8d7d'}],
         "source": 'NeqSim master `TBPfractionModel.PedersenTBPModelSRK`',
         "verification": 'partially_verified',
@@ -3736,7 +3736,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.th_flash': {
         "calc_id": 'eos.th_flash',
         "name": 'Temperature-enthalpy flash',
-        "spec": {'path': 'specs/models/eos/th_flash.toml', 'sha256': 'd5944669a323cc9b5b00d702066776777d4252d964152a7a111b3f82ea32cde5'},
+        "spec": {'path': 'specs/models/eos/th_flash.toml', 'sha256': '25944eb7660c6e5fe38b5cb7dca9d2391a28c38a207c33965000f3e13102d29a'},
         "code": [{'path': 'python/src/azoth/eos/reference/th_flash.py', 'sha256': 'f0777ff4b02b0ce7973b37df819a5742e711bde6578dd193a0cf3e7ddd1ebb16'}, {'path': 'crates/azoth-eos/src/th_flash.rs', 'sha256': 'b615ecc3b9e181bbf4ba8544011aa2f72283b3eddb3e1a2e19f1c3e95d948ce9'}],
         "source": 'Standard thermodynamics, as in Michelsen & Mollerup',
         "verification": 'partially_verified',
@@ -3747,7 +3747,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.thermal_conductivity': {
         "calc_id": 'eos.thermal_conductivity',
         "name": 'Liquid thermal conductivity from the Pedersen (PFCT) correlation',
-        "spec": {'path': 'specs/models/eos/thermal_conductivity.toml', 'sha256': '0da64fe9fa834f6c27b83c7067308b6174bdefce95172cb9565af3972a808101'},
+        "spec": {'path': 'specs/models/eos/thermal_conductivity.toml', 'sha256': '862cf72444df05c96e6f6134c32c2db1173168fb9c5d11a108f3c1dd969e6db6'},
         "code": [{'path': 'python/src/azoth/eos/reference/thermal_conductivity.py', 'sha256': 'eb1fa3b3989c592b8c7c57a6635450235b307ad15891d022c6f5c48cfe300cbe'}, {'path': 'crates/azoth-eos/src/thermal_conductivity.rs', 'sha256': 'eb3f5f75e17a03e2f3aa3b2c3924260e430590377d9d67f2ce8c94fe794af6a1'}],
         "source": 'NeqSim master `PFCTConductivityMethodMod86`',
         "verification": 'partially_verified',
@@ -3758,7 +3758,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.tp_flash_saft': {
         "calc_id": 'eos.tp_flash_saft',
         "name": 'SAFT-VR-Mie flash',
-        "spec": {'path': 'specs/models/eos/tp_flash_saft.toml', 'sha256': 'c27a56390f0ed069ce21f94804fa41052d6da1b0c82fd829f1b2b2b0c165b379'},
+        "spec": {'path': 'specs/models/eos/tp_flash_saft.toml', 'sha256': '2639435dbc00136c02f73142c3afdbcfac0e5079fb5e114a78a268289bbd4cda'},
         "code": [{'path': 'python/src/azoth/eos/reference/tp_flash_saft.py', 'sha256': '2fffc17a6adb99892ffe34e67e0bfa5a793c6f9693fa38b63a031627dd65283f'}, {'path': 'crates/azoth-eos/src/tp_flash_saft.rs', 'sha256': '55c527417f1ab50dcbb889b53b04335f04a779c64855eaa01245e130f82cb2c7'}],
         "source": 'Lafitte, T. et al. (2013)',
         "verification": 'verified',
@@ -3769,7 +3769,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.tp_multiflash': {
         "calc_id": 'eos.tp_multiflash',
         "name": 'Multiphase flash at fixed temperature and pressure',
-        "spec": {'path': 'specs/models/eos/tp_multiflash.toml', 'sha256': '5a07baa818b5727b6ba79034d02aa50c688edeb30484d4ef3956a8c351a1a8da'},
+        "spec": {'path': 'specs/models/eos/tp_multiflash.toml', 'sha256': '4d120265496cb39b753f8021a3e3a9f8e2b1c6bd29abe953012ec1b7c9273e9b'},
         "code": [{'path': 'python/src/azoth/eos/reference/tp_multiflash.py', 'sha256': '856b26b47fc51a17ec8e8ed804d22f6e60924427caae92c004dfd1e1a2b5e8af'}, {'path': 'crates/azoth-eos/src/tp_multiflash.rs', 'sha256': 'c34fb956e146c45f07fbd658dee25176241f0fc54dfd514236512d0355127a0e'}],
         "source": 'NeqSim master `TPmultiflash`',
         "verification": 'partially_verified',
@@ -3780,7 +3780,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.tp_multiflash_wax': {
         "calc_id": 'eos.tp_multiflash_wax',
         "name": 'Wax multiphase flash at fixed temperature and pressure',
-        "spec": {'path': 'specs/models/eos/tp_multiflash_wax.toml', 'sha256': '350628701c2cf2aa067cba553fcf369f627482b942496da9531b7020644bed36'},
+        "spec": {'path': 'specs/models/eos/tp_multiflash_wax.toml', 'sha256': '8edd50050bfbe2c9c494753e658e4b98f707e2d13bab5d2b5daef80ee8e12cef'},
         "code": [{'path': 'python/src/azoth/eos/reference/tp_multiflash_wax.py', 'sha256': '1fdb16bbf5a77e3f7d3fd82709d869b1ffef9ccc2406ca65dac3daa7fffdb00b'}, {'path': 'crates/azoth-eos/src/tp_multiflash_wax.rs', 'sha256': '320fd22db27cdaf98b5e22db41a88d1f5d0963571ebd66b9da9f0eb4573957e8'}],
         "source": 'NeqSim master `TPmultiflashWAX`',
         "verification": 'partially_verified',
@@ -3791,7 +3791,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.tp_solid_flash': {
         "calc_id": 'eos.tp_solid_flash',
         "name": 'Solid flash at fixed temperature and pressure',
-        "spec": {'path': 'specs/models/eos/tp_solid_flash.toml', 'sha256': 'f20b0f63df18d06b9724ac1531f3af9952b17a61030956b97970c3ddca58616f'},
+        "spec": {'path': 'specs/models/eos/tp_solid_flash.toml', 'sha256': 'd95a363ffd01a0c559e98852f68feb467220e73fa0794374fed43e83ed6987e8'},
         "code": [{'path': 'python/src/azoth/eos/reference/tp_solid_flash.py', 'sha256': '7a3b6f99ef8dbda5f2f2a2d78de9e0da817e8c590fc8fb73635c340481787e17'}, {'path': 'crates/azoth-eos/src/tp_solid_flash.rs', 'sha256': '9ccc8cbde00ba279b42feeeb7b2d2a7f887daace0ae1e5c429eff3c6efc4effc'}],
         "source": 'NeqSim master `SolidFlash`',
         "verification": 'partially_verified',
@@ -3802,7 +3802,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.transient_pipe': {
         "calc_id": 'eos.transient_pipe',
         "name": 'Transient drift-flux pipeline march',
-        "spec": {'path': 'specs/models/eos/transient_pipe.toml', 'sha256': 'f04cf5175b89f53f1eeb0b4657a4dd731bac21e85e38f4c41c124fa02c85e3f0'},
+        "spec": {'path': 'specs/models/eos/transient_pipe.toml', 'sha256': 'c0a0bc05dc49ba3e99e6a98b67d1c01ba92bdd0db9f2892c22af4ba975d66f75'},
         "code": [{'path': 'python/src/azoth/eos/reference/transient_pipe.py', 'sha256': '6380d668a07c172fbd64890409e14cdb67c3c5ac494d745cea5b9d35af41a893'}, {'path': 'crates/azoth-eos/src/transient_pipe.rs', 'sha256': 'f9dad9c7c059eeb0ae8ff1e8b72fb99c145ddc514d845a39a2143c02f89292be'}],
         "source": 'NeqSim master `TransientPipe`',
         "verification": 'partially_verified',
@@ -3813,7 +3813,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.ts_flash': {
         "calc_id": 'eos.ts_flash',
         "name": 'Temperature-entropy flash',
-        "spec": {'path': 'specs/models/eos/ts_flash.toml', 'sha256': '451c8b101f1120e6bd96b41ce19ebb0066854db97915fdfd459fdde7009b2f2f'},
+        "spec": {'path': 'specs/models/eos/ts_flash.toml', 'sha256': 'db8419dd2c07196f69186c06b2c7376f519832d302abe51e6c52b0de56a785f9'},
         "code": [{'path': 'python/src/azoth/eos/reference/ts_flash.py', 'sha256': 'e82e83a2d0ce8c5efe7abf96aa247ead285cc9abba588b39b5a51e278dd2ba00'}, {'path': 'crates/azoth-eos/src/ts_flash.rs', 'sha256': '051a7eb13843cce3351c4b77f6222192a9931815e8493b084c33dd8a2b981e47'}],
         "source": 'Standard thermodynamics, as in Michelsen & Mollerup',
         "verification": 'partially_verified',
@@ -3824,7 +3824,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.tst_phase': {
         "calc_id": 'eos.tst_phase',
         "name": 'TST phase state',
-        "spec": {'path': 'specs/models/eos/tst_phase.toml', 'sha256': '1f44831a69fac2f0fe18d4cae22808c1bb9b6fef3a5a03e7f69fa7af68ca4016'},
+        "spec": {'path': 'specs/models/eos/tst_phase.toml', 'sha256': '1d772b80952970c015c30290afd66804481b2022d84dd30663806b8a0e9d88a8'},
         "code": [{'path': 'python/src/azoth/eos/reference/tst_phase.py', 'sha256': '73653cad123406fd7a985f1ad78814146c6dd2ae45930893792636435851e44d'}, {'path': 'crates/azoth-eos/src/tst_phase.rs', 'sha256': 'f346681431929e159e6e8c110ab5e3e7dc17636f158c822d53b42843e80d3975'}],
         "source": 'Twu, C. H.; Sim, W. D.; Tassone, V. (2002)',
         "verification": 'partially_verified',
@@ -3835,7 +3835,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.tu_flash': {
         "calc_id": 'eos.tu_flash',
         "name": 'Temperature-internal-energy flash',
-        "spec": {'path': 'specs/models/eos/tu_flash.toml', 'sha256': 'f33ba4e9263d852268b33f2d2d33b1c1a894fe7920a8ff32bcee59af31525ce8'},
+        "spec": {'path': 'specs/models/eos/tu_flash.toml', 'sha256': 'b0d9ec328b79914a6172f1838c43da28a30236806372844c1e6553807c84c3a2'},
         "code": [{'path': 'python/src/azoth/eos/reference/tu_flash.py', 'sha256': '37acb626482b6a45289e2bf71c4cb3260e618b17ef0eed54e441f07b9f596a7d'}, {'path': 'crates/azoth-eos/src/tu_flash.rs', 'sha256': 'f87f6ae8ea898d735d365c9926a5fcec4a162076eb90b6664185c449d234fb84'}],
         "source": 'Standard thermodynamics, as in Michelsen & Mollerup',
         "verification": 'partially_verified',
@@ -3846,7 +3846,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.tv_flash': {
         "calc_id": 'eos.tv_flash',
         "name": 'Temperature-volume flash',
-        "spec": {'path': 'specs/models/eos/tv_flash.toml', 'sha256': '99743f253b999544a540e2653c8164463d1071065562a2dd61128f7b2afd1bbb'},
+        "spec": {'path': 'specs/models/eos/tv_flash.toml', 'sha256': 'f4cfd4d4dfa0e219578a3a489009806dd62e2e51761b07754b9d7e52f3e3b375'},
         "code": [{'path': 'python/src/azoth/eos/reference/tv_flash.py', 'sha256': '8965e477d7d3822179aa30a29dc8f758ddb39da52210cb1e6d19e72046028b8b'}, {'path': 'crates/azoth-eos/src/tv_flash.rs', 'sha256': 'f1350a73703ebbde2a10309cce304ece8f85992ee585ebdfde75d12239ff08d1'}],
         "source": 'Standard thermodynamics, as in Michelsen & Mollerup',
         "verification": 'partially_verified',
@@ -3857,7 +3857,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.tv_fraction_flash': {
         "calc_id": 'eos.tv_fraction_flash',
         "name": 'Temperature and vapour-volume-fraction flash',
-        "spec": {'path': 'specs/models/eos/tv_fraction_flash.toml', 'sha256': '647fa6a25ecc27a9a8f508c9f4293621d72d05e7406fc784ef911c5b35afb317'},
+        "spec": {'path': 'specs/models/eos/tv_fraction_flash.toml', 'sha256': '8ca516de904e54a039fff7dfe4613a6baf14f705c23ebcc632be2634eba49808'},
         "code": [{'path': 'python/src/azoth/eos/reference/tv_fraction_flash.py', 'sha256': '046fd5ab5370f12ad98362ad3a084eb6d0b42438fbba894547bde11adf12f3aa'}, {'path': 'crates/azoth-eos/src/tv_fraction_flash.rs', 'sha256': '0a33c22ef76231dd07b280d495fb1978ecf6f858302d72c3cd0c07676d4c3d8f'}],
         "source": 'ASTM D6377-20',
         "verification": 'partially_verified',
@@ -3868,7 +3868,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.twu_kappa': {
         "calc_id": 'eos.twu_kappa',
         "name": 'Twu attraction-parameter coefficient',
-        "spec": {'path': 'specs/calcs/eos/twu_kappa.toml', 'sha256': 'bf923cc9e4a1170aed6afb34355fedde9f4168dfc213591f34bd8d8a143e2c2b'},
+        "spec": {'path': 'specs/calcs/eos/twu_kappa.toml', 'sha256': 'b22d90da61d5e68a69c3da54ec5008401f9f141b7168da534162db56628f5c2e'},
         "code": [{'path': 'python/src/azoth/eos/reference/twu_kappa.py', 'sha256': '0b321fbcf5857893262a2057cec3fa533b91a65f634d3ffb395b381df5dd460d'}, {'path': 'crates/azoth-eos/src/twu_kappa.rs', 'sha256': 'b2906d72fc8f1ce7f291d1de5a08f3c5449e1448f02068e6ee47e0ff2283d190'}],
         "source": 'Twu, C. H.; Bluck, D.; Cunningham, J. R.; Coon, J. E. (1991)',
         "verification": 'partially_verified',
@@ -3879,7 +3879,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.twucoon_alpha': {
         "calc_id": 'eos.twucoon_alpha',
         "name": 'Twu-Coon alpha function',
-        "spec": {'path': 'specs/calcs/eos/twucoon_alpha.toml', 'sha256': '9280312e91c723b28221651e10f36a90ce714939e7ba120fe7b2b1f09ca05728'},
+        "spec": {'path': 'specs/calcs/eos/twucoon_alpha.toml', 'sha256': 'fc3ffb12e768124b542a917245b18e7ed364ab1997354c6ff71316c1d4388bae'},
         "code": [{'path': 'python/src/azoth/eos/reference/twucoon_alpha.py', 'sha256': 'f6548c1d87154909ae4ff510c4130644bcafde7fd79b816833cf23d68590d0ce'}, {'path': 'crates/azoth-eos/src/twucoon_alpha.rs', 'sha256': 'c0d88a3a4c92b1b80187e642be3b8bf7eb8468a4ae4609a564cd473451448b68'}],
         "source": 'NeqSim master `AttractiveTermTwuCoon`',
         "verification": 'partially_verified',
@@ -3890,7 +3890,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.twucoon_param_alpha': {
         "calc_id": 'eos.twucoon_param_alpha',
         "name": 'Twu-Coon parameter alpha function',
-        "spec": {'path': 'specs/calcs/eos/twucoon_param_alpha.toml', 'sha256': 'b2cf42143901bc3a9673e2582190bbb73ef39237f4911072de8b817e025516fb'},
+        "spec": {'path': 'specs/calcs/eos/twucoon_param_alpha.toml', 'sha256': '8d81ee3b3f0d4e4eeccbadbdd1b1bb8e85a818ba98e86179b3f33fe2478c5def'},
         "code": [{'path': 'python/src/azoth/eos/reference/twucoon_param_alpha.py', 'sha256': 'a6f2d83b32ca506d782ed67fb2f27129f0dd7c85bc7793b21ef0f1dec166b8f7'}, {'path': 'crates/azoth-eos/src/twucoon_param_alpha.rs', 'sha256': 'b7a5e76ccc786ca203d6f0135243a34fb4df95ac6287de13fb1f6b716cbdf7fe'}],
         "source": 'NeqSim master `AttractiveTermTwuCoonParam`',
         "verification": 'partially_verified',
@@ -3901,7 +3901,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.twucoon_statoil_alpha': {
         "calc_id": 'eos.twucoon_statoil_alpha',
         "name": 'Twu-Coon Statoil alpha function',
-        "spec": {'path': 'specs/calcs/eos/twucoon_statoil_alpha.toml', 'sha256': '44db01922c46f80b42b7d60552aa19df7943a6145f62108cf1e869ed0e77e8cc'},
+        "spec": {'path': 'specs/calcs/eos/twucoon_statoil_alpha.toml', 'sha256': 'f7e50d064700b5a7ff72abd74b96d75db35d95e1983481db3325a4b8665752ec'},
         "code": [{'path': 'python/src/azoth/eos/reference/twucoon_statoil_alpha.py', 'sha256': 'dbbe8e9ce05e6bb4ca2c363b5f8a46ec6e9d8b483ea82a4160f1168ebaac2238'}, {'path': 'crates/azoth-eos/src/twucoon_statoil_alpha.rs', 'sha256': '3d7ddd57c1c4eb851cb9b72a75cd6973eddb8bf0fbdc8e9e1f166e799231bb2d'}],
         "source": 'NeqSim master `AttractiveTermTwuCoonStatoil`',
         "verification": 'partially_verified',
@@ -3912,7 +3912,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.tyn_calus_diffusivity': {
         "calc_id": 'eos.tyn_calus_diffusivity',
         "name": 'Liquid binary diffusivity from the Tyn-Calus correlation',
-        "spec": {'path': 'specs/calcs/eos/tyn_calus_diffusivity.toml', 'sha256': 'a36446d9b17a7a875feec74a85ab84892ba3e0f8c8b8334492971b2ab2299524'},
+        "spec": {'path': 'specs/calcs/eos/tyn_calus_diffusivity.toml', 'sha256': '63a17f8bc0f9cdaa676bf346fa4bf06f835a4582d44d5978f7e4286d8da961f8'},
         "code": [{'path': 'python/src/azoth/eos/reference/tyn_calus_diffusivity.py', 'sha256': '6d7da916d9c73dc02d011bfcaeafbd96c4dfbbb2d3530063d889b6941e253362'}, {'path': 'crates/azoth-eos/src/tyn_calus_diffusivity.rs', 'sha256': 'cdc02fc4d4a21692e4b536b8d53eb66eacfc423616b158b8685eccdf94d534b8'}],
         "source": 'Tyn, M. T.; Calus, W. F. (1975)',
         "verification": 'partially_verified',
@@ -3923,7 +3923,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.umr_cpa_phase': {
         "calc_id": 'eos.umr_cpa_phase',
         "name": 'UMR-CPA phase state',
-        "spec": {'path': 'specs/models/eos/umr_cpa_phase.toml', 'sha256': '0daec886dae2f9a73ab178b5f699034446f3bfb4dae4348d24aab4d26fefdeb8'},
+        "spec": {'path': 'specs/models/eos/umr_cpa_phase.toml', 'sha256': '2f99f44f93071d3f1f54c2e691a85f75a05c8acc3c2db50e460b2aca83de7ee9'},
         "code": [{'path': 'python/src/azoth/eos/reference/umr_cpa_phase.py', 'sha256': '976c8ba6b3689bf59764c1a5d77ed080734e552e745711765c1f7a1793d28eb2'}, {'path': 'crates/azoth-eos/src/umr_cpa_phase.rs', 'sha256': '2e911e76d4a30fd10827e63d00ec6823f0c3d07e828153c863fa85d5fc452f16'}],
         "source": 'Voutsas, E. et al. (2004)',
         "verification": 'verified',
@@ -3934,7 +3934,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.umr_cpa_volcor_phase': {
         "calc_id": 'eos.umr_cpa_volcor_phase',
         "name": 'Volume-translated UMR-CPA phase state',
-        "spec": {'path': 'specs/models/eos/umr_cpa_volcor_phase.toml', 'sha256': 'f07e2155f050c3eb672e6008e944944331a0c1bc5b1474c5fb0594e22649fa7d'},
+        "spec": {'path': 'specs/models/eos/umr_cpa_volcor_phase.toml', 'sha256': '9128c87a12ad8e519f3271fe448f12887b765245c547425397764c4d029395cf'},
         "code": [{'path': 'python/src/azoth/eos/reference/umr_cpa_volcor_phase.py', 'sha256': '609b814500704a844b2fcb775303052f1609b5a5fce61aab2037a5fb6b23f3a5'}, {'path': 'crates/azoth-eos/src/umr_cpa_volcor_phase.rs', 'sha256': '38ec36fceb989b5eb263867431445d5d18a8c5d4275c6e7b3450fd44da42e940'}],
         "source": 'Voutsas, E. et al. (2004)',
         "verification": 'partially_verified',
@@ -3945,7 +3945,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.umr_pru_flash': {
         "calc_id": 'eos.umr_pru_flash',
         "name": 'UMR-PRU pressure-temperature flash',
-        "spec": {'path': 'specs/models/eos/umr_pru_flash.toml', 'sha256': '0ca06f5858f4b230847a5b3ce43273260e2a8ed93e9561b3dca6582bd9b5f33b'},
+        "spec": {'path': 'specs/models/eos/umr_pru_flash.toml', 'sha256': 'b984566ca29ffc289143988c9b8d62b0c38ebf6aa4167567b63ac373e7f66ed5'},
         "code": [{'path': 'python/src/azoth/eos/reference/umr_pru_flash.py', 'sha256': '58034324cd23446ded0fa33eaaf094427281adcc476202ceda7236faf704f257'}, {'path': 'crates/azoth-eos/src/umr_pru_flash.rs', 'sha256': '9513b58d5de82d8ed6d36697244f2d908d8216b5ebcfa3648d0c7d03ff14abcc'}],
         "source": 'NeqSim `SystemUMRPRUEos`; Michelsen (1982) for the flash',
         "verification": 'partially_verified',
@@ -3956,7 +3956,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.umr_pru_mc_flash': {
         "calc_id": 'eos.umr_pru_mc_flash',
         "name": 'UMR-PRU-MC multiphase flash at fixed temperature and pressure',
-        "spec": {'path': 'specs/models/eos/umr_pru_mc_flash.toml', 'sha256': '9b73d95ee2556781062c7507ab15b65e7b90f088d95883e56dc9aed087775ea0'},
+        "spec": {'path': 'specs/models/eos/umr_pru_mc_flash.toml', 'sha256': '5a6c39450c09a81c8cb72a962d64a86ec0706f560b96b2b6cdf3168f03755c8a'},
         "code": [{'path': 'python/src/azoth/eos/reference/umr_pru_mc_flash.py', 'sha256': '6774498716cd11847214e9f6cd2ed5b0066a768974ca83fca0b435d673e234b3'}, {'path': 'crates/azoth-eos/src/umr_pru_mc_flash.rs', 'sha256': 'ba836ac6e3b021992271e09c9ad8bfbb9a873cf9529ddf6501752c78e84d3e56'}],
         "source": 'NeqSim `SystemUMRPRUMCEos`; `TPmultiflash` for the split',
         "verification": 'partially_verified',
@@ -3967,7 +3967,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.umr_pru_mc_new_flash': {
         "calc_id": 'eos.umr_pru_mc_new_flash',
         "name": 'Term-19 UMR-PRU-MC multiphase flash at fixed temperature and pressure',
-        "spec": {'path': 'specs/models/eos/umr_pru_mc_new_flash.toml', 'sha256': 'aa02f105506eeaf5142a4377b19c8fd14db04475dbbbd3dba1cf30769b7ea681'},
+        "spec": {'path': 'specs/models/eos/umr_pru_mc_new_flash.toml', 'sha256': '60c08db8cddb868d6be8c898ad4a3ca054bd96446df67d53babbaa0d928abcfe'},
         "code": [{'path': 'python/src/azoth/eos/reference/umr_pru_mc_new_flash.py', 'sha256': 'b52fa618fa0ff9a30f0a8e8bb6d8f4da604e3a6389715fc7c7178d4fa78f15aa'}, {'path': 'crates/azoth-eos/src/umr_pru_mc_new_flash.rs', 'sha256': '292a48b91d2bc18600021ba7979a40ebabe2753b4e6b5edf0021d3a59f6f6dea'}],
         "source": 'NeqSim `SystemUMRPRUMCEosNew`; `TPmultiflash` for the split',
         "verification": 'partially_verified',
@@ -3978,7 +3978,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.umrpr_alpha': {
         "calc_id": 'eos.umrpr_alpha',
         "name": 'UMR-PR alpha function',
-        "spec": {'path': 'specs/calcs/eos/umrpr_alpha.toml', 'sha256': 'cac675440c83b10d9787fb9006eaa3fd79030c8af55ff3863f57740b3edc8c71'},
+        "spec": {'path': 'specs/calcs/eos/umrpr_alpha.toml', 'sha256': 'f853862c1c15fc6f497cb71db6708a0fd1e1fcc77052b3d82da21d95d8b74182'},
         "code": [{'path': 'python/src/azoth/eos/reference/umrpr_alpha.py', 'sha256': 'ad6430e2e2a4a1c0c95885fc0a16f917401adfb93d8a26add847df220fef8ded'}, {'path': 'crates/azoth-eos/src/umrpr_alpha.rs', 'sha256': 'f4e04fb028ead382c0d63636fe5c4b91d71b1ddafd4b755c3d3a744317ed66da'}],
         "source": 'NeqSim master `AttractiveTermUMRPRU`',
         "verification": 'partially_verified',
@@ -3989,7 +3989,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.unifac_activity_coefficients': {
         "calc_id": 'eos.unifac_activity_coefficients',
         "name": 'Activity coefficients from the UNIFAC group-contribution model',
-        "spec": {'path': 'specs/models/eos/unifac_activity_coefficients.toml', 'sha256': '59436ca13ddf4f1036b29ea1b857121f210ce7a68d5f6ff1f5ec02006971e10a'},
+        "spec": {'path': 'specs/models/eos/unifac_activity_coefficients.toml', 'sha256': '6f133e40edb2b1f90ee1358a7090f8f7d0afb322f0d0ebe86d3737654251df6e'},
         "code": [{'path': 'python/src/azoth/eos/reference/unifac_activity_coefficients.py', 'sha256': '1975c97ce30604f9e6169d0613af168f9f66d6022e479c5047ea02b21e1f1ad6'}, {'path': 'crates/azoth-eos/src/unifac_activity_coefficients.rs', 'sha256': '4d0f8edbc7f006ee6d01a6b2b0147824c9b0a9aa07a4ae2779e932a04b29a7e9'}],
         "source": 'Fredenslund et al. (1975); Hansen et al. (1991)',
         "verification": 'verified',
@@ -4000,7 +4000,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.unifac_psrk_activity_coefficients': {
         "calc_id": 'eos.unifac_psrk_activity_coefficients',
         "name": 'Activity coefficients from UNIFAC with PSRK temperature-dependent interaction parameters',
-        "spec": {'path': 'specs/models/eos/unifac_psrk_activity_coefficients.toml', 'sha256': '2310cbb2165b6e6866f42eec84a758491f9cb2ae02bfa76a1ffba05fb46360c3'},
+        "spec": {'path': 'specs/models/eos/unifac_psrk_activity_coefficients.toml', 'sha256': '0da346fc0c7ff1959db67fbe9dd061b0a345167aa9f1f3eb0303e84d92db5f48'},
         "code": [{'path': 'python/src/azoth/eos/reference/unifac_psrk_activity_coefficients.py', 'sha256': '2825a63593dace2ffe6337119be426ce42f5cb0e4e058ba42a5327314639e0f0'}, {'path': 'crates/azoth-eos/src/unifac_psrk_activity_coefficients.rs', 'sha256': 'ecfbc7e4d2aa2e710d2c9ddf2c519b38cea8ff0baabe9e1401f4d94589739074'}],
         "source": 'Holderbaum, T.; Gmehling, J. (1991)',
         "verification": 'partially_verified',
@@ -4011,7 +4011,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.unifac_umrpru_activity_coefficients': {
         "calc_id": 'eos.unifac_umrpru_activity_coefficients',
         "name": 'Activity coefficients from UNIFAC with UMR-PRU group-interaction parameters',
-        "spec": {'path': 'specs/models/eos/unifac_umrpru_activity_coefficients.toml', 'sha256': 'a0ca6d5784c6ff2fc85f026602202d68aa364c78e6a8c675663cb754166ac52b'},
+        "spec": {'path': 'specs/models/eos/unifac_umrpru_activity_coefficients.toml', 'sha256': '7621970e638631b81e32ed44e8b178cf7eba119a4dce27b05e27fb0121ce1e54'},
         "code": [{'path': 'python/src/azoth/eos/reference/unifac_umrpru_activity_coefficients.py', 'sha256': '13354799ed662e30a24d235113be88fdbedab08b83f9800c7dedf8b2db034684'}, {'path': 'crates/azoth-eos/src/unifac_umrpru_activity_coefficients.rs', 'sha256': '959e349871d6679dc87c8fbf90e5c9edd0c61bde542880e98d386935bdcd43c1'}],
         "source": 'Voutsas, E.; Magoulas, K.; Tassios, D. (2004)',
         "verification": 'partially_verified',
@@ -4022,7 +4022,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.uniquac_activity_coefficients': {
         "calc_id": 'eos.uniquac_activity_coefficients',
         "name": 'Activity coefficients from the UNIQUAC model',
-        "spec": {'path': 'specs/models/eos/uniquac_activity_coefficients.toml', 'sha256': 'cb7b4f6b8ddc7e1b78ee0c9573e10c4c8c1f81607f257649603c3deec81e1fa5'},
+        "spec": {'path': 'specs/models/eos/uniquac_activity_coefficients.toml', 'sha256': '9c5f4339cf75a69f215e39b6c2acdc72c6ec1fccb896aa778bbfaf35536568f5'},
         "code": [{'path': 'python/src/azoth/eos/reference/uniquac_activity_coefficients.py', 'sha256': 'cfbbda177cbff242ef9ed6d183515182e0f20f02841f6f2bd43d5761419cdfda'}, {'path': 'crates/azoth-eos/src/uniquac_activity_coefficients.rs', 'sha256': '61f50be36be229889047771b1a599d847d6c96bcd836a34c31f6eec6318d7e74'}],
         "source": 'Abrams, D. S.; Prausnitz, J. M. (1975)',
         "verification": 'partially_verified',
@@ -4033,7 +4033,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.valve_scale_drift': {
         "calc_id": 'eos.valve_scale_drift',
         "name": 'Valve trim fouling from a deposit growth rate',
-        "spec": {'path': 'specs/models/eos/valve_scale_drift.toml', 'sha256': '8cfef98a0d6db2ef932340d9fd996339e11165b1444d70c4b2d19f0a5a92b55a'},
+        "spec": {'path': 'specs/models/eos/valve_scale_drift.toml', 'sha256': 'e5383372bb1e965422318fdedf7ddaa3f53fb9b3d239d265255006f6aaacb309'},
         "code": [{'path': 'python/src/azoth/eos/reference/valve_scale_drift.py', 'sha256': 'eee522b8da11dfbe71c70f6bb99051bc0673f42d1bc5e76a3a572a4ee212a2b1'}, {'path': 'crates/azoth-eos/src/valve_scale_drift.rs', 'sha256': 'a4d63ee80ec23bcdb6f1149e9b6d9197193c9bfbcfb9fb055c333c397c50298c'}],
         "source": 'NeqSim master `ValveScaleDrift`',
         "verification": 'partially_verified',
@@ -4044,7 +4044,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.van_laar_acid_activity_coefficients': {
         "calc_id": 'eos.van_laar_acid_activity_coefficients',
         "name": 'Activity coefficients from the Van Laar model for the water-nitric-sulfuric acid system',
-        "spec": {'path': 'specs/models/eos/van_laar_acid_activity_coefficients.toml', 'sha256': '9469f6f8f1da7bfe9a03a8f0338f37f6fe24fa845096d019211736467e753497'},
+        "spec": {'path': 'specs/models/eos/van_laar_acid_activity_coefficients.toml', 'sha256': '8f63620423d3ee14618722cd86772b11ba98178282b6c9eaeb2b892914a6bce2'},
         "code": [{'path': 'python/src/azoth/eos/reference/van_laar_acid_activity_coefficients.py', 'sha256': 'a51cdd0721fa769f5cee11e8b09c3af19f9181c7f6a85b3634004a3fadddde8d'}, {'path': 'crates/azoth-eos/src/van_laar_acid_activity_coefficients.rs', 'sha256': 'e656b5b10c4d42ea0eb85a8420ef07676623e7dc0b5235081bcff611580b4156'}],
         "source": 'Taleb, D.; Ponche, J. L.; Mirabel, P. (1996)',
         "verification": 'verified',
@@ -4055,7 +4055,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.vdw1f_mix_binary': {
         "calc_id": 'eos.vdw1f_mix_binary',
         "name": 'van der Waals one-fluid mixing, for a binary',
-        "spec": {'path': 'specs/calcs/eos/vdw1f_mix_binary.toml', 'sha256': '6b8017c1016d51b7b592aee48be4f321650e63f2b47dab7c7e2ee3b0d27df085'},
+        "spec": {'path': 'specs/calcs/eos/vdw1f_mix_binary.toml', 'sha256': '4c03e5bc41508ec8c7906ce9a3355f0499d333d7502a5455a21dd2dde8b361da'},
         "code": [{'path': 'python/src/azoth/eos/reference/vdw1f_mix_binary.py', 'sha256': '7840a2f7db645f4b861b7caa5a98a01076dd4a9b046bedcc8770bedc663bd28b'}, {'path': 'crates/azoth-eos/src/vdw1f_mix_binary.rs', 'sha256': '21fff8d7e435bd57ea9553591daa526eb1cd0abb24be5d11f551ac5d639aa690'}],
         "source": 'van der Waals, J. D. (1890); and the conventional one-fluid treatment in any modern cubic-EOS text',
         "verification": 'partially_verified',
@@ -4066,7 +4066,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.vh_flash': {
         "calc_id": 'eos.vh_flash',
         "name": 'Volume-enthalpy flash',
-        "spec": {'path': 'specs/models/eos/vh_flash.toml', 'sha256': '4ccb518ba5843ee9ba9b53a2c9b2634140c6c2bcbaaeb8fd5bfc5ec1e79f5e57'},
+        "spec": {'path': 'specs/models/eos/vh_flash.toml', 'sha256': 'a01cf0fb5fc8758ba352d69b7c2beb53639256e7fba3640098665060a18f6e87'},
         "code": [{'path': 'python/src/azoth/eos/reference/vh_flash.py', 'sha256': 'd86c5783b17c88c0c554bef0dadfb373c3878626b06960061027e21c365b7423'}, {'path': 'crates/azoth-eos/src/vh_flash.rs', 'sha256': '48fdbe4b25e6e724cb131603a0069a3a552c747bed2bbc759ac6800b93af924f'}],
         "source": 'Standard thermodynamics, as in Michelsen & Mollerup',
         "verification": 'partially_verified',
@@ -4077,7 +4077,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.vh_flash_qfunc': {
         "calc_id": 'eos.vh_flash_qfunc',
         "name": "NeqSim's coupled volume-enthalpy flash",
-        "spec": {'path': 'specs/models/eos/vh_flash_qfunc.toml', 'sha256': '58215d4064d8aebf29e7b836938c0f83ab034fc5f832359f6188cb35f742e2d2'},
+        "spec": {'path': 'specs/models/eos/vh_flash_qfunc.toml', 'sha256': 'fb406ac5d0f5dd9f3a26c5512711215b9648627b3e18228eb0d8ccd2bcac71c8'},
         "code": [{'path': 'python/src/azoth/eos/reference/vh_flash_qfunc.py', 'sha256': '39c39f856375cbd4ab328af9edb9812c7e0ccc07bd2feef6e2724173da2a5663'}, {'path': 'crates/azoth-eos/src/vh_flash_qfunc.rs', 'sha256': '892c69a961bd22da71fe06c1b1be74686c79a77f10b2d8e1c90ff0c2666f155a'}],
         "source": 'NeqSim master `thermodynamicoperations/flashops/VHflashQfunc`',
         "verification": 'partially_verified',
@@ -4088,7 +4088,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.viscosity': {
         "calc_id": 'eos.viscosity',
         "name": 'Liquid viscosity from the Pedersen (PFCT) heavy-oil correlation',
-        "spec": {'path': 'specs/models/eos/viscosity.toml', 'sha256': '5978d9a1a11af3f423b45995e06c8e423a589de2ed90cb5fd1733fe7a59a12b6'},
+        "spec": {'path': 'specs/models/eos/viscosity.toml', 'sha256': '380ee8d2c9173a74aaf8063fd963e2ecf04d662f8f9ea74fefaeefbf05bdcd2f'},
         "code": [{'path': 'python/src/azoth/eos/reference/viscosity.py', 'sha256': '4239b56b007fc394f9e63ef462c5332784ccb9ddca31bc6cfb2aabbe87ef4563'}, {'path': 'crates/azoth-eos/src/viscosity.rs', 'sha256': 'dc3e1e80fdb7c683936736a5f20529bac72791a2fb63a70f1402d28ece28875f'}],
         "source": 'NeqSim master `PFCTViscosityMethodHeavyOil`',
         "verification": 'partially_verified',
@@ -4099,7 +4099,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.vs_flash': {
         "calc_id": 'eos.vs_flash',
         "name": 'Volume-entropy flash',
-        "spec": {'path': 'specs/models/eos/vs_flash.toml', 'sha256': '81ca299f43c87f4c31d9990785238dd6198ac6aa26b7a7f7869366996d1f2a15'},
+        "spec": {'path': 'specs/models/eos/vs_flash.toml', 'sha256': 'fe561ad2dbae9408577307db29e5bacc04ba94ef2c5c14b06d29430a9f16ffbf'},
         "code": [{'path': 'python/src/azoth/eos/reference/vs_flash.py', 'sha256': 'f800ccf7ad9128f85be40107e60e652f56e9229b7133c4825473d8e0ef079454'}, {'path': 'crates/azoth-eos/src/vs_flash.rs', 'sha256': 'b94c152addd33a44425f7f241c50d9be1b53c82bf5fe81a60ebee4c09fab2490'}],
         "source": 'Standard thermodynamics, as in Michelsen & Mollerup',
         "verification": 'partially_verified',
@@ -4110,7 +4110,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.vu_flash': {
         "calc_id": 'eos.vu_flash',
         "name": 'Volume-internal-energy flash',
-        "spec": {'path': 'specs/models/eos/vu_flash.toml', 'sha256': '3de852b5bc2ddc4d15371d848839c0310dbf4969cbe51e053ae843beb95119a5'},
+        "spec": {'path': 'specs/models/eos/vu_flash.toml', 'sha256': '0f05b2fad244c8ca96389359cd59616868e5633675453fe0bb92e64b026723b7'},
         "code": [{'path': 'python/src/azoth/eos/reference/vu_flash.py', 'sha256': '65dce6e9e2a5d97910e7eb9372aa50f1f61a8ea48526657ba0f07217ac117990'}, {'path': 'crates/azoth-eos/src/vu_flash.rs', 'sha256': 'd3bb158d9b13e57b26c4802b4ec6f59de9aa80a233c1b496c84e933cb0a46edb'}],
         "source": 'Standard thermodynamics, as in Michelsen & Mollerup',
         "verification": 'partially_verified',
@@ -4121,7 +4121,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.vu_flash_single_comp': {
         "calc_id": 'eos.vu_flash_single_comp',
         "name": 'Volume-internal-energy flash of a pure component',
-        "spec": {'path': 'specs/models/eos/vu_flash_single_comp.toml', 'sha256': 'fc3de1002989b2ccfd84d29e7ddd98f3f472ebb21efa570a8579fe4f7bf30117'},
+        "spec": {'path': 'specs/models/eos/vu_flash_single_comp.toml', 'sha256': 'f9f619e52fa1afdb4b1400da1c2ffd8154db8924e515d7e78f3783b2a49a5648'},
         "code": [{'path': 'python/src/azoth/eos/reference/vu_flash_single_comp.py', 'sha256': '9be22be3de62abce0d99dc3c4ac6428b2e1e10f5e229f9e712e29815bdb8d07c'}, {'path': 'crates/azoth-eos/src/vu_flash_single_comp.rs', 'sha256': '57b285072346377188072ecbf1ae353eb9b36fe165e5ed71c092a857f11aa16d'}],
         "source": 'Standard thermodynamics, as in Michelsen & Mollerup',
         "verification": 'partially_verified',
@@ -4132,7 +4132,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.water_compatibility': {
         "calc_id": 'eos.water_compatibility',
         "name": 'Scale risk of mixing a formation water with an injection water',
-        "spec": {'path': 'specs/models/eos/water_compatibility.toml', 'sha256': '580218cc7661f2e5deff5632060bbcfc2a0d6a43d01833e5daf046552c3e7cfd'},
+        "spec": {'path': 'specs/models/eos/water_compatibility.toml', 'sha256': '0165e9c86f304e95c2658f8dfc644a945f562216b444031be8d0020d558d1fe2'},
         "code": [{'path': 'python/src/azoth/eos/reference/water_compatibility.py', 'sha256': '975e62863c4415b09a73aa623047e290889848b85f25fbe3c1893c2745e3ba2f'}, {'path': 'crates/azoth-eos/src/water_compatibility.rs', 'sha256': '25a73239bfcf576d1b6e8189a6d01ea246827af82c78b68d73e1bf67a968e4cc'}],
         "source": 'NeqSim master `WaterCompatibilityScreener`',
         "verification": 'partially_verified',
@@ -4143,7 +4143,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.water_conductivity': {
         "calc_id": 'eos.water_conductivity',
         "name": 'Water and steam thermal conductivity from the reference polynomials',
-        "spec": {'path': 'specs/calcs/eos/water_conductivity.toml', 'sha256': '3442451b3c83bcece110b5f5d6542477def3ebb69211cae53e112854a9895193'},
+        "spec": {'path': 'specs/calcs/eos/water_conductivity.toml', 'sha256': '93fff6361aee2662e5e9d3fb2b7f0f5f08f36181891c184adcb3b8525d420e4a'},
         "code": [{'path': 'python/src/azoth/eos/reference/water_conductivity.py', 'sha256': 'ec3c1f70ffe1d6144e397e69419f125d303deedc1b2161f6e89b642deba37982'}, {'path': 'crates/azoth-eos/src/water_conductivity.rs', 'sha256': 'f7154a05f240f0f0be75b4a32bf2ded6b0efc30e66a2b2ae5a1dadd0509f10cd'}],
         "source": 'NeqSim master `WaterConductivityMethod`',
         "verification": 'partially_verified',
@@ -4154,7 +4154,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.water_dew_point_line': {
         "calc_id": 'eos.water_dew_point_line',
         "name": 'Water dew-point line against pressure',
-        "spec": {'path': 'specs/models/eos/water_dew_point_line.toml', 'sha256': '919998131a2c98e88b81fb712017d37db97488509b16410b72c95c82b95fc775'},
+        "spec": {'path': 'specs/models/eos/water_dew_point_line.toml', 'sha256': '28c76414f3adb913c0016c3778b5dcdf98ee040747f9077335ac6a7d233d3e57'},
         "code": [{'path': 'python/src/azoth/eos/reference/water_dew_point_line.py', 'sha256': 'cc5db3a2ca6e7e07fcd42c302a187a6826bfa744604ef0842d873340930386e1'}, {'path': 'crates/azoth-eos/src/water_dew_point_line.rs', 'sha256': '7cb073d617289c9c85c6895f79c135f865eebe160dfd8d9983264e50839f4098'}],
         "source": 'NeqSim master `WaterDewPointEquilibriumLine`',
         "verification": 'partially_verified',
@@ -4165,7 +4165,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.water_dew_point_multiphase': {
         "calc_id": 'eos.water_dew_point_multiphase',
         "name": 'Water dew-point temperature, bracketed on a multiphase flash',
-        "spec": {'path': 'specs/models/eos/water_dew_point_multiphase.toml', 'sha256': '85c23ecb56e9c34c93a960a105510605f029b7088e691a9a2ebcf10bba404806'},
+        "spec": {'path': 'specs/models/eos/water_dew_point_multiphase.toml', 'sha256': '455285b861c782847f0144388cc33d94ba3efa4c6b11b3336c16f8f1d00967ee'},
         "code": [{'path': 'python/src/azoth/eos/reference/water_dew_point_multiphase.py', 'sha256': '5ffde9cd51c73e712ad448ebdd67d5fc8fc359976577243991f08b1d77c709d4'}, {'path': 'crates/azoth-eos/src/water_dew_point_multiphase.rs', 'sha256': '6f95ad70191150af64ac87b12235d0aca525a62ec5d7fa11e6158d33b1eab454'}],
         "source": 'NeqSim master `WaterDewPointTemperatureMultiphaseFlash`',
         "verification": 'partially_verified',
@@ -4176,7 +4176,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.water_dew_point_temperature': {
         "calc_id": 'eos.water_dew_point_temperature',
         "name": 'Water dew-point temperature',
-        "spec": {'path': 'specs/models/eos/water_dew_point_temperature.toml', 'sha256': '33566e18eaf7617a69327bc6264271e1a9eb1a181350424857918998a9268bb3'},
+        "spec": {'path': 'specs/models/eos/water_dew_point_temperature.toml', 'sha256': '6ead1ab4a90c002bec222389d62ba2563f2827ce565050ca7e1d0e2c1ab6d567'},
         "code": [{'path': 'python/src/azoth/eos/reference/water_dew_point_temperature.py', 'sha256': 'd56cda2effea534c9904448b45dfb7073bee54b7a091f6fbf533820f1f98b7a2'}, {'path': 'crates/azoth-eos/src/water_dew_point_temperature.rs', 'sha256': 'fccf9d2a4cfd4b8a1232231e1d8d84be671a33f1f60fc8e9a05ad4a6256d9649'}],
         "source": 'NeqSim master `WaterDewPointTemperatureFlash`',
         "verification": 'partially_verified',
@@ -4187,7 +4187,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.water_phase': {
         "calc_id": 'eos.water_phase',
         "name": 'Water reference phase state',
-        "spec": {'path': 'specs/models/eos/water_phase.toml', 'sha256': 'b9338b70160eb7b88619b6d3522e7e1210d17e43a5cf0d660237489757c87ee4'},
+        "spec": {'path': 'specs/models/eos/water_phase.toml', 'sha256': '7619d1eacd5d0bab33ee549ed888c5f5b605a50f7206ebd09341051d8d7db555'},
         "code": [{'path': 'python/src/azoth/eos/reference/water_phase.py', 'sha256': '4bba801ecc664851ab5bfbf7259d1fd66dd32c5ced7f9e7a06f7e597ce4b18d2'}, {'path': 'crates/azoth-eos/src/water_phase.rs', 'sha256': '1785e07bcf67a240aa3fd8fae8eb44e599f7b829d6b22a082799cbb9daaa5126'}],
         "source": 'Wagner, W.; Kretzschmar, H.-J. (2008); IAPWS (2007)',
         "verification": 'partially_verified',
@@ -4198,7 +4198,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.wax_appearance_temperature': {
         "calc_id": 'eos.wax_appearance_temperature',
         "name": 'Wax appearance temperature from a bracket of flashes',
-        "spec": {'path': 'specs/models/eos/wax_appearance_temperature.toml', 'sha256': 'd3d48492825e47a77637967fa4f30f52bf24b590f23e8f4986e20ea112fd61b9'},
+        "spec": {'path': 'specs/models/eos/wax_appearance_temperature.toml', 'sha256': 'e55a36ccd57d221d0fd6d4987324240d82bfded6466f567ee55d28801abd47c2'},
         "code": [{'path': 'python/src/azoth/eos/reference/wax_appearance_temperature.py', 'sha256': 'e61f8d226207e682021fe7b9ce117f274be65927a18d2d3cb57b1888eac0e7a1'}, {'path': 'crates/azoth-eos/src/wax_appearance_temperature.rs', 'sha256': '8f1020cdb2c690c0daf43272f43cd0da948b1680ace528c50dc04095bee2b04c'}],
         "source": 'NeqSim master `WATcalc.run`',
         "verification": 'partially_verified',
@@ -4209,7 +4209,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.wax_fraction_curve': {
         "calc_id": 'eos.wax_fraction_curve',
         "name": 'Wax mass fraction against temperature',
-        "spec": {'path': 'specs/models/eos/wax_fraction_curve.toml', 'sha256': '5b6195443755111222d2fef1c1ccb18a45622986993e42c5d4ab5ed06dfed686'},
+        "spec": {'path': 'specs/models/eos/wax_fraction_curve.toml', 'sha256': 'cf5792e6c932d54822b908555b3c4695fae066892318b17047464a2642cbbc07'},
         "code": [{'path': 'python/src/azoth/eos/reference/wax_fraction_curve.py', 'sha256': 'fb6dd7aabe7d29565c534fb3a06ffee0fe6a91f7aa537fc9e3efd0c32df01df8'}, {'path': 'crates/azoth-eos/src/wax_fraction_curve.rs', 'sha256': '3d35bb8f18533b5401d7bf5833f5702bb81ab36a7f7d2305dc65cae4f4bbe337'}],
         "source": 'NeqSim master `WaxCurveCalculator.calculate`',
         "verification": 'partially_verified',
@@ -4220,7 +4220,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.wax_solid_fugacity': {
         "calc_id": 'eos.wax_solid_fugacity',
         "name": 'Wax solid fugacity coefficient',
-        "spec": {'path': 'specs/calcs/eos/wax_solid_fugacity.toml', 'sha256': '9968fe6eff272f66fe307bfa6204d4acc7a0fbe449f998cc10ead3ae9e9812be'},
+        "spec": {'path': 'specs/calcs/eos/wax_solid_fugacity.toml', 'sha256': 'd306dc1e29026cae042f5f3b050808a7b4af9d109ac9f84fe80706e3b6f8ede5'},
         "code": [{'path': 'python/src/azoth/eos/reference/wax_solid_fugacity.py', 'sha256': '8d68db580d544eb7dba01eabab06b91d27d42d417125d96e5b718b46e6a16481'}, {'path': 'crates/azoth-eos/src/wax_solid_fugacity.rs', 'sha256': '3a9805d534b3024b2c3f4e48101b4822970a706eca2dbd76e3c88c511b73d2ae'}],
         "source": 'NeqSim master `ComponentWax.fugcoef2`',
         "verification": 'partially_verified',
@@ -4231,7 +4231,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.wilke_chang_diffusivity': {
         "calc_id": 'eos.wilke_chang_diffusivity',
         "name": 'Liquid binary diffusivity from the Wilke-Chang correlation',
-        "spec": {'path': 'specs/calcs/eos/wilke_chang_diffusivity.toml', 'sha256': 'a0803fa8957c825b81b127bac5c9d90983305875353cfbebd3561c3d4b6764ac'},
+        "spec": {'path': 'specs/calcs/eos/wilke_chang_diffusivity.toml', 'sha256': '65e1dde0878065b8c3edaa2deba789c5e6661fb2ae8ec5208720fa7cfe9bb828'},
         "code": [{'path': 'python/src/azoth/eos/reference/wilke_chang_diffusivity.py', 'sha256': '57fb0412c7d29a1e66f9ac483614d4c5b55b6147e1b5145066e2eb38f1387ffb'}, {'path': 'crates/azoth-eos/src/wilke_chang_diffusivity.rs', 'sha256': '50d8efe8bbd3c53e9ec485698aa3da27ce0fcb23ac03fcc689cac0d9a03b1135'}],
         "source": 'Wilke, C. R.; Chang, P. (1955)',
         "verification": 'partially_verified',
@@ -4242,7 +4242,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.wilke_lee_diffusivity': {
         "calc_id": 'eos.wilke_lee_diffusivity',
         "name": 'Gas binary diffusivity from the Wilke-Lee correlation',
-        "spec": {'path': 'specs/calcs/eos/wilke_lee_diffusivity.toml', 'sha256': '6bb5b0b911acc79ad629b5332b4c1e6e9087c743eabd753dcbb1634d139d27bd'},
+        "spec": {'path': 'specs/calcs/eos/wilke_lee_diffusivity.toml', 'sha256': '80e8bc02943290e68aeb9587902b0ac38e56caa8f0f93c26f360001aee555f4f'},
         "code": [{'path': 'python/src/azoth/eos/reference/wilke_lee_diffusivity.py', 'sha256': '0b429115e08cff8bd171d9d7592c84152f3ef70b6572db2fcc0e8b400ccf6813'}, {'path': 'crates/azoth-eos/src/wilke_lee_diffusivity.rs', 'sha256': '15baaa8d22eb732260eb24e47292750d4fc452ded23967b9fd2d151c7abc3fd6'}],
         "source": 'NeqSim master `WilkeLeeDiffusivity`',
         "verification": 'partially_verified',
@@ -4253,7 +4253,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.wilke_viscosity': {
         "calc_id": 'eos.wilke_viscosity',
         "name": "Gas mixture viscosity by Wilke's rule over Chung pure-component viscosities",
-        "spec": {'path': 'specs/models/eos/wilke_viscosity.toml', 'sha256': '21ae09aa76883aab5b59f8f8de7e3897572229e5a37cf56841dd86ad7f969d6a'},
+        "spec": {'path': 'specs/models/eos/wilke_viscosity.toml', 'sha256': '7c483d37bd2a6f24efd52c116140a59c6efa8133a9e11c6997e2f910460f9cf1'},
         "code": [{'path': 'python/src/azoth/eos/reference/wilke_viscosity.py', 'sha256': 'faf84b06d414cded859d711f86727af52214717d82c71f916a65761cbab3a65e'}, {'path': 'crates/azoth-eos/src/wilke_viscosity.rs', 'sha256': 'fbdc01ddfbb613f6f9b30fbace8571b686d8d496120413d9671822d9d84ec5e9'}],
         "source": 'Wilke, C. R. (1950); Chung et al. (1988)',
         "verification": 'verified',
@@ -4264,7 +4264,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.wilson_activity_coefficients': {
         "calc_id": 'eos.wilson_activity_coefficients',
         "name": 'Activity coefficients from the paraffin-wax Wilson model',
-        "spec": {'path': 'specs/models/eos/wilson_activity_coefficients.toml', 'sha256': '45c1595d8f2ddafa1ef5fc32ef591f5fc36c97f642c876d9ea97a9b2a72205b6'},
+        "spec": {'path': 'specs/models/eos/wilson_activity_coefficients.toml', 'sha256': '70467a1a36143f63af26886a46c974ce2dff84dba4835f1000242e261abfa894'},
         "code": [{'path': 'python/src/azoth/eos/reference/wilson_activity_coefficients.py', 'sha256': 'b4c79259f2a2b2b525f7ad1484d57c3c9c0e8279cc25b99693fe86739a6b2aa4'}, {'path': 'crates/azoth-eos/src/wilson_activity_coefficients.rs', 'sha256': '58a5e1cb4a6cc285f7c2ea2993c87b345df01f9baa334532f18eb1c63c688af9'}],
         "source": 'Coutinho et al. (1995)',
         "verification": 'verified',
@@ -4275,7 +4275,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.wilson_wax_fugacity': {
         "calc_id": 'eos.wilson_wax_fugacity',
         "name": 'The Wilson wax solid-solution fugacity coefficients',
-        "spec": {'path': 'specs/models/eos/wilson_wax_fugacity.toml', 'sha256': 'c818bac34018f8ebf3959db372255d4ad6edfee3a4ada896f6db5b6c104dd16e'},
+        "spec": {'path': 'specs/models/eos/wilson_wax_fugacity.toml', 'sha256': 'bf591894bc5213e6a04cbbdff646c13410531ca25d6de3454db575358507b67b'},
         "code": [{'path': 'python/src/azoth/eos/reference/wilson_wax_fugacity.py', 'sha256': '94a7b0db0311b78c20b143d683ae4e540ddef8c849926ca3c67c793f40fbdf98'}, {'path': 'crates/azoth-eos/src/wilson_wax_fugacity.rs', 'sha256': 'a77e5db5496eb199e2d210dd272209b2009ff56a5a18a005bb34be85f6e83871'}],
         "source": 'NeqSim master `ComponentWaxWilson`',
         "verification": 'partially_verified',
@@ -4286,7 +4286,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.won_wax_fugacity': {
         "calc_id": 'eos.won_wax_fugacity',
         "name": 'The Won wax solid-solution fugacity coefficients',
-        "spec": {'path': 'specs/models/eos/won_wax_fugacity.toml', 'sha256': '9f0c781d5b2060248a66f3424e278dd2ee16c79d599f22b795b2aec0ff8c5f13'},
+        "spec": {'path': 'specs/models/eos/won_wax_fugacity.toml', 'sha256': '4d3e90ce0d4332178d12867364513d6bfb1e77dfeddfca5b8e5f42fcba17e972'},
         "code": [{'path': 'python/src/azoth/eos/reference/won_wax_fugacity.py', 'sha256': '1b39339595adc6304e8ae75036323c92ed122943fedcb06564ca3c8a3d7431aa'}, {'path': 'crates/azoth-eos/src/won_wax_fugacity.rs', 'sha256': '52d303e9a718afca5d2ab6cb6c2756161c4178afc085ad72340adf04a4e93905'}],
         "source": 'NeqSim master `ComponentWonWax`',
         "verification": 'partially_verified',
@@ -4297,7 +4297,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'hydraulics.choked_flow_area': {
         "calc_id": 'hydraulics.choked_flow_area',
         "name": 'Choked-flow throat area for an ideal gas',
-        "spec": {'path': 'specs/calcs/hydraulics/choked_flow_area.toml', 'sha256': 'c8f4f996d9fa421c66beba69fe69d5e08e2b18677254a752193b108754c50d96'},
+        "spec": {'path': 'specs/calcs/hydraulics/choked_flow_area.toml', 'sha256': '85c27bc2fdd9d3a81b447551450a73837d0c57f3d5b4ff3504e25216111807c7'},
         "code": [{'path': 'python/src/azoth/hydraulics/reference/choked_flow_area.py', 'sha256': 'd5043e4e6073fdca2920928094d5ce3877fd43c8a5efff9b07cfe3cdfcc41445'}, {'path': 'crates/azoth-hydraulics/src/choked_flow_area.rs', 'sha256': '4780b548e8a7a05fc2834a349d38509fcd730a3f54a33903a992bf4a6fad3863'}],
         "source": 'the isentropic critical-flow relation from gas dynamics; API 520 / ISO 4126 for relief valve sizing, which this calc does NOT implement',
         "verification": 'partially_verified',
@@ -4308,7 +4308,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'hydraulics.control_valve_cv': {
         "calc_id": 'hydraulics.control_valve_cv',
         "name": 'Liquid flow through a control valve from its flow coefficient',
-        "spec": {'path': 'specs/calcs/hydraulics/control_valve_cv.toml', 'sha256': '477cedd252403b4eeabcd0222b57fa19957cc71ca3bf9d0876d87f97779dd96d'},
+        "spec": {'path': 'specs/calcs/hydraulics/control_valve_cv.toml', 'sha256': 'f9eb2c44b5f7d4e4e7a426f1f723a8db42f6399a276e273c897b05b2bab1b9aa'},
         "code": [{'path': 'python/src/azoth/hydraulics/reference/control_valve_cv.py', 'sha256': 'aa396f3f8577fd24247c41b0a8953c7b1f53819a69a32d65dd38b99a25089c78'}, {'path': 'crates/azoth-hydraulics/src/control_valve_cv.rs', 'sha256': 'ee9760ca547642f92299aab6cce32cfc3a7620b0186be71831ec48797a751ac7'}],
         "source": 'the liquid sizing equation for control valves; IEC 60534 for the coefficient tables, which this calc does not implement',
         "verification": 'partially_verified',
@@ -4319,7 +4319,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'hydraulics.crane_k_factors': {
         "calc_id": 'hydraulics.crane_k_factors',
         "name": 'Fitting resistance coefficients by the equivalent-length method',
-        "spec": {'path': 'specs/calcs/hydraulics/crane_k_factors.toml', 'sha256': '4a120ccf37b866decb9228ebdcdc5be7e2b15ed033fd4ed1679b0896072eb14f'},
+        "spec": {'path': 'specs/calcs/hydraulics/crane_k_factors.toml', 'sha256': '0b8f3e6baf01a0b56ffb900d41926f5369a8e2a4a27968b1f73b43de6bd5ec78'},
         "code": [{'path': 'python/src/azoth/hydraulics/reference/crane_k_factors.py', 'sha256': 'da175ea1296c8b5c0d717fb737b5d609c1d0783d76f9f723d540cc09f2f6ce71'}, {'path': 'crates/azoth-hydraulics/src/crane_k_factors.rs', 'sha256': 'a71941573b07c6be1543d531728cbfc11849a48e3a204465d090717b7eda5dc8'}],
         "source": 'Crane TP-410',
         "verification": 'partially_verified',
@@ -4330,7 +4330,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'hydraulics.darcy_weisbach': {
         "calc_id": 'hydraulics.darcy_weisbach',
         "name": 'Darcy-Weisbach pressure drop',
-        "spec": {'path': 'specs/calcs/hydraulics/darcy_weisbach.toml', 'sha256': '2d2dd62d0e2abf73b7502cedccedcb76acc5060b65ce2e74a090de66b4bd37c5'},
+        "spec": {'path': 'specs/calcs/hydraulics/darcy_weisbach.toml', 'sha256': '6450d168f79931172afd2be843efe70a4a756d8b039af7fe3e596e6dce0037fa'},
         "code": [{'path': 'python/src/azoth/hydraulics/reference/darcy_weisbach.py', 'sha256': 'bc58e0c3099a8a3d2d455051e79f7f740048e760ccc66ea50e5a4943416601ec'}, {'path': 'crates/azoth-hydraulics/src/darcy_weisbach.rs', 'sha256': '545fbab9e66481f673f2c8fba273fabdcaed2d20cf2b9ab33aa063996739915c'}],
         "source": 'Crane TP-410',
         "verification": 'source_needed',
@@ -4341,7 +4341,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'hydraulics.friction_factor_colebrook': {
         "calc_id": 'hydraulics.friction_factor_colebrook',
         "name": 'Colebrook-White friction factor (implicit)',
-        "spec": {'path': 'specs/calcs/hydraulics/friction_factor_colebrook.toml', 'sha256': '7610e1260811c5e1540b64d364ba6d0304bf3c218d631a0ec2d90842e9faacad'},
+        "spec": {'path': 'specs/calcs/hydraulics/friction_factor_colebrook.toml', 'sha256': 'fdaf8e2ce7c996c1a59337cd0d5002939f436ecaeb966bab8c2bb8d55d3734ee'},
         "code": [{'path': 'python/src/azoth/hydraulics/reference/friction_factor_colebrook.py', 'sha256': '49e7dfd46475302ee9c2f4ab453eaa2b257f8c66fdb6863f90aad33d17f4ac6c'}, {'path': 'crates/azoth-hydraulics/src/friction_factor_colebrook.rs', 'sha256': '8a74a50d0f23f4ac2b7470006255945def3e630507d87c04e531801a911d6976'}],
         "source": 'Colebrook, C. F. (1939)',
         "verification": 'partially_verified',
@@ -4352,7 +4352,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'hydraulics.friction_factor_haaland': {
         "calc_id": 'hydraulics.friction_factor_haaland',
         "name": 'Haaland friction factor (explicit)',
-        "spec": {'path': 'specs/calcs/hydraulics/friction_factor_haaland.toml', 'sha256': '773a05cc4aec58b4d1652e6c558ed505710a17bfa590049d5be44ae69ed81524'},
+        "spec": {'path': 'specs/calcs/hydraulics/friction_factor_haaland.toml', 'sha256': 'c16b29a4564bc3a30a4d65f18d11f6be662ac36ba99b49ab1dfb0db673df743e'},
         "code": [{'path': 'python/src/azoth/hydraulics/reference/friction_factor_haaland.py', 'sha256': 'f7bf843500d16c516f03eeaadb3fec6a3ad03cbb017d2f8fc1dcbeb2c1b6e4cb'}, {'path': 'crates/azoth-hydraulics/src/friction_factor_haaland.rs', 'sha256': 'c0ad14e1bef821a93718a15d19eefac58263e14de491d3d69c6fccfcf3808b07'}],
         "source": 'Haaland, S. E. (1983)',
         "verification": 'partially_verified',
@@ -4363,7 +4363,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'hydraulics.friction_factor_swamee_jain': {
         "calc_id": 'hydraulics.friction_factor_swamee_jain',
         "name": 'Swamee-Jain friction factor (explicit)',
-        "spec": {'path': 'specs/calcs/hydraulics/friction_factor_swamee_jain.toml', 'sha256': '09d4412e3ce9ca20c9e6add9529628c4023af6f5e28405c0400d72f80b6d9fd7'},
+        "spec": {'path': 'specs/calcs/hydraulics/friction_factor_swamee_jain.toml', 'sha256': '25df4b49e26ecea5c21b81f433713a878e59194e7ca2f6c06ecf9bd1f1a50ec3'},
         "code": [{'path': 'python/src/azoth/hydraulics/reference/friction_factor_swamee_jain.py', 'sha256': 'bf2f43d615307330e4fc866355a38c8e978293a4be60666844b1e2d1e6f544d9'}, {'path': 'crates/azoth-hydraulics/src/friction_factor_swamee_jain.rs', 'sha256': '40cdea3d935a062f7e5bf7868de3f56f386d42608e51d1b092613143435a144b'}],
         "source": 'Swamee, P. K.; Jain, A. K. (1976)',
         "verification": 'partially_verified',
@@ -4374,7 +4374,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'hydraulics.orifice_flow': {
         "calc_id": 'hydraulics.orifice_flow',
         "name": 'Flow through an orifice from the pressure difference across it',
-        "spec": {'path': 'specs/calcs/hydraulics/orifice_flow.toml', 'sha256': 'c6999458b7b7d8340ea9f7cd023372567436841951218a1f5f73cb46e20cacef'},
+        "spec": {'path': 'specs/calcs/hydraulics/orifice_flow.toml', 'sha256': '7537f16e69c845d3c71f7a0377075c3b4d272ebcf96198682aef8bc00e91fc04'},
         "code": [{'path': 'python/src/azoth/hydraulics/reference/orifice_flow.py', 'sha256': '5263873bd2f90f78dede8f47df82c7b563ee80932de893fd1b207899045f0cd4'}, {'path': 'crates/azoth-hydraulics/src/orifice_flow.rs', 'sha256': '3839da0d4767805ef3861e3ce9043be09a570203ae2d00e19541bb15aa6ba6ab'}],
         "source": 'the orifice equation; ISO 5167 for the discharge coefficient, which this calc does not implement',
         "verification": 'partially_verified',
@@ -4385,7 +4385,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'hydraulics.packing_hydraulics': {
         "calc_id": 'hydraulics.packing_hydraulics',
         "name": "A packed bed's flooding, load, pressure drop and film coefficients",
-        "spec": {'path': 'specs/calcs/hydraulics/packing_hydraulics.toml', 'sha256': '73557cc8f1180932a8b54a0e1d4ba3f969cbc181117cda1d8710181f650df57c'},
+        "spec": {'path': 'specs/calcs/hydraulics/packing_hydraulics.toml', 'sha256': '42631a3a1895a1dbd3508e366d272f2fae9d7c3fc2474bedd76ec0d25867fc64'},
         "code": [{'path': 'python/src/azoth/hydraulics/reference/packing_hydraulics.py', 'sha256': '588f41d1a0a5d27549d5989384e1faee4335c413f0735223726f565af23d32d0'}, {'path': 'crates/azoth-hydraulics/src/packing_hydraulics.rs', 'sha256': '8e8902f68880f78ca840023ad9f35dfb0afaeaf595c1824c6deca2e1e8725311'}],
         "source": 'NeqSim master `PackingHydraulicsCalculator`',
         "verification": 'partially_verified',
@@ -4396,7 +4396,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'hydraulics.packing_sizing': {
         "calc_id": 'hydraulics.packing_sizing',
         "name": "A packed bed's required column diameter from its flooding velocity",
-        "spec": {'path': 'specs/calcs/hydraulics/packing_sizing.toml', 'sha256': '562c491720a15d4e03a83f27c322930046a80f56c03feaf261bea707aac53129'},
+        "spec": {'path': 'specs/calcs/hydraulics/packing_sizing.toml', 'sha256': '524c49c30b753ecd360ec3aa55fdcb0789249a2de8995be52294fd3edd9de6f6'},
         "code": [{'path': 'python/src/azoth/hydraulics/reference/packing_sizing.py', 'sha256': '25ce8a2ded69400d2a368041b83ee446f8680ff452d25180cb59f0074b83dcf1'}, {'path': 'crates/azoth-hydraulics/src/packing_sizing.rs', 'sha256': '28ea50f75bfcf27b5d54f69869e87a46cec10eb225236d91b9962ff42943bbbb'}],
         "source": 'NeqSim master `PackingHydraulicsCalculator`',
         "verification": 'partially_verified',
@@ -4407,7 +4407,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'hydraulics.pump_power': {
         "calc_id": 'hydraulics.pump_power',
         "name": 'Pump shaft power from flow, head and efficiency',
-        "spec": {'path': 'specs/calcs/hydraulics/pump_power.toml', 'sha256': '34fb8ea3c5c7ec780fcc541d86743d781195dfb4db33d64c8e1d259cc3d9b10d'},
+        "spec": {'path': 'specs/calcs/hydraulics/pump_power.toml', 'sha256': 'a8e9a37cc12d1f8981b22792ff0d24d396879776bece6d6748f187b97445efc4'},
         "code": [{'path': 'python/src/azoth/hydraulics/reference/pump_power.py', 'sha256': '1bfe9e3e720c07ea24b35fd8fefddf8a2eac2316875aabfc9ec5683be40cb9a8'}, {'path': 'crates/azoth-hydraulics/src/pump_power.rs', 'sha256': 'fbd0ee2cda141c1578fcfa8ebdcfa0b4130e645e54170fa9d288fb5f04ec5963'}],
         "source": 'NeqSim `Pump.run`, the pump-curve head-to-shaft-power branch',
         "verification": 'partially_verified',
@@ -4418,7 +4418,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'hydraulics.reynolds_number': {
         "calc_id": 'hydraulics.reynolds_number',
         "name": 'Reynolds number for pipe flow',
-        "spec": {'path': 'specs/calcs/hydraulics/reynolds_number.toml', 'sha256': '4670221b66a13057e768dc46de3a018a5ffb5e3b90f126e00fc2717c11278e7e'},
+        "spec": {'path': 'specs/calcs/hydraulics/reynolds_number.toml', 'sha256': 'cceae99bbe436e939d78871d0011959207abf2406522de71171be875be66b98e'},
         "code": [{'path': 'python/src/azoth/hydraulics/reference/reynolds_number.py', 'sha256': '5be9c9707bc530763db47bf842635165ef5149bf05a5adecb65f37c293a9a830'}, {'path': 'crates/azoth-hydraulics/src/reynolds_number.rs', 'sha256': '4e7fb5bae8f374eaf9195a0c6267a1c6225b37ba801896ff1ae98e54fc86ff74'}],
         "source": 'Crane TP-410',
         "verification": 'partially_verified',
@@ -4429,7 +4429,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'hydraulics.tray_hydraulics': {
         "calc_id": 'hydraulics.tray_hydraulics',
         "name": "A tray's flooding, weeping, entrainment, pressure drop and efficiency",
-        "spec": {'path': 'specs/calcs/hydraulics/tray_hydraulics.toml', 'sha256': '221a7f2fb3e43e4ccc650a3655fe8ce1ad4d9eb08e61ff84d1071d50419c0086'},
+        "spec": {'path': 'specs/calcs/hydraulics/tray_hydraulics.toml', 'sha256': '026954a3e937c3b2567d155b64961c184537ecccc4fa06079c455a5a957b7b39'},
         "code": [{'path': 'python/src/azoth/hydraulics/reference/tray_hydraulics.py', 'sha256': 'badc9da8e452d7b906ef2664fd8aca675992769fd6bc0e6ed3e7d00ff2f957c7'}, {'path': 'crates/azoth-hydraulics/src/tray_hydraulics.rs', 'sha256': '85e24b93a8e38cea7f1d6e0d714be2e44035eb971e8914fcdf242b7a8c57ef8d'}],
         "source": 'NeqSim master `TrayHydraulicsCalculator`',
         "verification": 'partially_verified',
@@ -4440,7 +4440,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.absorption_column': {
         "calc_id": 'process.absorption_column',
         "name": 'Absorption column',
-        "spec": {'path': 'specs/models/process/absorption_column.toml', 'sha256': '6f108fcc610da5cc943347f1baf40e286531545d1f40244971c36d6b03200dad'},
+        "spec": {'path': 'specs/models/process/absorption_column.toml', 'sha256': 'd5a523c44638a2391d0f4653e0a0c78963f1860f320f7c5e04deaa89afde5782'},
         "code": [{'path': 'python/src/azoth/process/reference/absorption_column.py', 'sha256': '2ed46e94115ff80fad5bf8fa60d1a5e1cf34cad5ef8a1d695f0aa914a82a1cab'}, {'path': 'crates/azoth-process/src/models/absorption_column.rs', 'sha256': '2c0de31af74434d0250306630747ea65ca4282aff0c5952e523381db7f125f0e'}],
         "source": 'NeqSim process/equipment/absorber/AbsorptionColumn.java',
         "verification": 'partially_verified',
@@ -4451,7 +4451,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.acoustic_induced_vibration_screening': {
         "calc_id": 'process.acoustic_induced_vibration_screening',
         "name": 'Acoustic-induced vibration screening',
-        "spec": {'path': 'specs/models/process/acoustic_induced_vibration_screening.toml', 'sha256': '77bd4ee2fc51cb02d2f58b67ae4e40b18b64cb750a12f4c0584ace74600a754d'},
+        "spec": {'path': 'specs/models/process/acoustic_induced_vibration_screening.toml', 'sha256': 'df075a763763e0ebbc16664b206a764ab6e24ffac137376808184c9ad0cb8314'},
         "code": [{'path': 'python/src/azoth/process/reference/acoustic_induced_vibration_screening.py', 'sha256': '7c416882656dac01316b3a21583a6dc607bc961537f7d26fdc60da54817bc3cf'}, {'path': 'crates/azoth-process/src/models/acoustic_induced_vibration_screening.rs', 'sha256': '54cd13dbe14b65e521eb0137a2786d4a7522af1f61c4a063a157160df2b90cde'}],
         "source": 'NeqSim process/safety/vibration/AcousticInducedVibrationScreening.java',
         "verification": 'partially_verified',
@@ -4462,7 +4462,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.active_fire_protection_screening': {
         "calc_id": 'process.active_fire_protection_screening',
         "name": 'Active fire protection screening',
-        "spec": {'path': 'specs/models/process/active_fire_protection_screening.toml', 'sha256': 'f627a9debd102f81dafdef644aa4e9abad65c38aaefb54d253b4fa4219bb5e0f'},
+        "spec": {'path': 'specs/models/process/active_fire_protection_screening.toml', 'sha256': '8346237370438c7e89c132b596bdf51251d9f4054c171c0fde24d02fdd06ee8b'},
         "code": [{'path': 'python/src/azoth/process/reference/active_fire_protection_screening.py', 'sha256': 'd8c331baf147067e859f8e7adcd90a54f9b75f9d0d6e91a5858b5b57c38b0d74'}, {'path': 'crates/azoth-process/src/models/active_fire_protection_screening.rs', 'sha256': '2f4f9859b25b87806873b5a369cb5d65a277a10b2d9019ad1c38762927c59dab'}],
         "source": 'NeqSim process/safety/firewater/ActiveFireProtectionScreening.java',
         "verification": 'partially_verified',
@@ -4473,7 +4473,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.alarp_audit': {
         "calc_id": 'process.alarp_audit',
         "name": 'ALARP measure audit',
-        "spec": {'path': 'specs/models/process/alarp_audit.toml', 'sha256': '116c56a399664aeca52f32bf4f99ba79bfac098bd466ee7c33631c1eb7bfc57c'},
+        "spec": {'path': 'specs/models/process/alarp_audit.toml', 'sha256': '396dfa0a3767d3fce82addc517a5c04ccdb724d6a8decca104679438932c3597'},
         "code": [{'path': 'python/src/azoth/process/reference/alarp_audit.py', 'sha256': '81fcb55f80c3d2c146ec5b805c68657b029db4b18076799b3c88b50ea526f167'}, {'path': 'crates/azoth-process/src/models/alarp_audit.rs', 'sha256': '45c9d7894642e033ef3aae200a338c5cd60fc2be87458a73c303a5293a79cabc'}],
         "source": 'NeqSim process/safety/alarp/ALARPAuditReport.java',
         "verification": 'partially_verified',
@@ -4484,7 +4484,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.anti_surge_recycle': {
         "calc_id": 'process.anti_surge_recycle',
         "name": 'Anti-surge recycle calculator',
-        "spec": {'path': 'specs/models/process/anti_surge_recycle.toml', 'sha256': '076f5b1ce98fdb081d1008213beb82c6defea2b3deae5457b5c7eb3acb68532c'},
+        "spec": {'path': 'specs/models/process/anti_surge_recycle.toml', 'sha256': '8d47c25c2c8e6859a1639cdd39cb0eb14e4dd8a8c1eacdada65ffac4ce83c591'},
         "code": [{'path': 'python/src/azoth/process/reference/anti_surge_recycle.py', 'sha256': 'e2e7de9eeebe0fa0782f2121f08df72e0358289b4d82412a5f065683cbee48b8'}, {'path': 'crates/azoth-process/src/models/anti_surge_recycle.rs', 'sha256': '3b46613397202e3d673d2ce8edf84127d1e9374c5e1b3ae018c2d406ee2efb76'}],
         "source": 'NeqSim process/equipment/compressor/AntiSurgeRecycleCalculator.java',
         "verification": 'partially_verified',
@@ -4495,7 +4495,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.api14c_safe_chart': {
         "calc_id": 'process.api14c_safe_chart',
         "name": 'API 14C SAFE chart',
-        "spec": {'path': 'specs/models/process/api14c_safe_chart.toml', 'sha256': '8c7248243436d4a11d4662f5daabba18c16c76ee7841b92f0b71b90d9a9c3de4'},
+        "spec": {'path': 'specs/models/process/api14c_safe_chart.toml', 'sha256': '5ede29f3a94eab94e8c5108b34ff1b0d79d1b46b20dad1637e6e4aabcdd7cabc'},
         "code": [{'path': 'python/src/azoth/process/reference/api14c_safe_chart.py', 'sha256': 'eecdad619f2a0e70db1e32bb44711c0bc0f22188368b1997a1ee8bae8a0b3dbe'}, {'path': 'crates/azoth-process/src/models/api14c_safe_chart.rs', 'sha256': 'df36bbe0b083115a731570f358611848ebce36e5bf077a66a744c655ef50f6d8'}],
         "source": 'NeqSim process/safety/api14c/Api14cSafeChartBuilder.java',
         "verification": 'partially_verified',
@@ -4506,7 +4506,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.api537_flare_flame_model': {
         "calc_id": 'process.api537_flare_flame_model',
         "name": 'API 537 flare flame model',
-        "spec": {'path': 'specs/models/process/api537_flare_flame_model.toml', 'sha256': '9261804c3ef2d390648d270042d749eb65aeba5c163994177dc1ba6da9ad9b55'},
+        "spec": {'path': 'specs/models/process/api537_flare_flame_model.toml', 'sha256': 'd27927ea4ef37cfb50a5612265f4739c5b040eab38b9ba0170f93cc71d73ebb5'},
         "code": [{'path': 'python/src/azoth/process/reference/api537_flare_flame_model.py', 'sha256': 'd1b84527fe7cfeaecc7d13c1cf87254f685bc4bfb162835ff139a84233498358'}, {'path': 'crates/azoth-process/src/models/api537_flare_flame_model.rs', 'sha256': 'b696d713928de7beaf8edd3bc6bbfc90ebacaa3ecfa0b2e8685a49304eefc6a2'}],
         "source": 'NeqSim process/safety/fire/Api537FlareFlameModel.java',
         "verification": 'partially_verified',
@@ -4517,7 +4517,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.barrier_register_validation': {
         "calc_id": 'process.barrier_register_validation',
         "name": 'Barrier register validation',
-        "spec": {'path': 'specs/models/process/barrier_register_validation.toml', 'sha256': 'd08505857baff444216e364abf10ba1afe6e4678c2032972cc816b31ee167395'},
+        "spec": {'path': 'specs/models/process/barrier_register_validation.toml', 'sha256': '94fa1ad1a2f5e3206dfe770cca6a0ad5938616a17ca6c03ec08b8cea59e70d3c'},
         "code": [{'path': 'python/src/azoth/process/reference/barrier_register_validation.py', 'sha256': 'f99c4d4d776b89bee518aa8bcb9269e576ee6b5a188cf049f0e5395c107abcb7'}, {'path': 'crates/azoth-process/src/models/barrier_register_validation.rs', 'sha256': 'e64a4131f9e5dbb90af1646f82b9e8546902f247bf2d7980b72ef3245430db98'}],
         "source": 'NeqSim process/safety/barrier/BarrierRegister.java',
         "verification": 'partially_verified',
@@ -4528,7 +4528,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.basket_test_regression': {
         "calc_id": 'process.basket_test_regression',
         "name": 'Basket-test regression',
-        "spec": {'path': 'specs/models/process/basket_test_regression.toml', 'sha256': 'ae333634d982f3c24a9f9421a9104aa86573918be9589c0162875aec099d1749'},
+        "spec": {'path': 'specs/models/process/basket_test_regression.toml', 'sha256': '33121d36b81ab5863ad8d73dfdcb080dc4e994aae466c50300b491cc9efff9d7'},
         "code": [{'path': 'python/src/azoth/process/reference/basket_test_regression.py', 'sha256': '6e335388a1de98029c53403573184edc506c1a6621b6b69c4984791f07242427'}, {'path': 'crates/azoth-process/src/models/basket_test_regression.rs', 'sha256': 'e042e722d33f901c218971170c9eeb4726ec0d2a57231cc13e14c498b97d73a0'}],
         "source": 'NeqSim process/safety/selfheating/BasketTestRegression.java',
         "verification": 'partially_verified',
@@ -4539,7 +4539,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.bleve': {
         "calc_id": 'process.bleve',
         "name": 'BLEVE fireball radiation',
-        "spec": {'path': 'specs/models/process/bleve.toml', 'sha256': '1bfbc43726f6999cbe244067e776d46dd136a5a62b7ce3a459be0a97526039f0'},
+        "spec": {'path': 'specs/models/process/bleve.toml', 'sha256': 'e06e5b12e59539b345cc4329509148342d767bd80b5db1a6e8db0f9f69c8ecf5'},
         "code": [{'path': 'python/src/azoth/process/reference/bleve.py', 'sha256': 'c94cdc62275934f9640fbec4482c5a6ddc7662949ca76b1485184f60bff54c43'}, {'path': 'crates/azoth-process/src/models/bleve.rs', 'sha256': 'd2bcde8734cabf3f5e9fedf21ab18126f7dc796d4c6e62e3fa2c50fd1ed84aa5'}],
         "source": 'NeqSim process/safety/fire/BLEVECalculator.java',
         "verification": 'partially_verified',
@@ -4550,7 +4550,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.blocked_outlet_overpressure': {
         "calc_id": 'process.blocked_outlet_overpressure',
         "name": 'Blocked-outlet overpressure',
-        "spec": {'path': 'specs/models/process/blocked_outlet_overpressure.toml', 'sha256': 'b13b11bd95ef276747ef1c874810d8f45e139eadd7858186ab7b42d72ac07b39'},
+        "spec": {'path': 'specs/models/process/blocked_outlet_overpressure.toml', 'sha256': '926159d3746264da8126b4ef5e24deb7fad27ee764c9c419ceb703dbff374eaa'},
         "code": [{'path': 'python/src/azoth/process/reference/blocked_outlet_overpressure.py', 'sha256': '8dfdc4fc5cf086c950703ca6caad26f8dcd72f3f79de0b947493c0b7ca273047'}, {'path': 'crates/azoth-process/src/models/blocked_outlet_overpressure.rs', 'sha256': '164dfee138b300e6133ca9a7a59f5939b997e6f4c1717dbce9b7f86ee6b09da8'}],
         "source": 'NeqSim process/safety/depressurization/BlockedOutletOverpressureAnalyzer.java',
         "verification": 'partially_verified',
@@ -4561,7 +4561,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.blocked_outlet_relief': {
         "calc_id": 'process.blocked_outlet_relief',
         "name": 'Blocked outlet relief',
-        "spec": {'path': 'specs/models/process/blocked_outlet_relief.toml', 'sha256': 'daa51cd67051eb0e5270f32c14cdb3cb4ba80b43c09ed10a592ffbd565932d33'},
+        "spec": {'path': 'specs/models/process/blocked_outlet_relief.toml', 'sha256': '33d8956c3bd89970a053288d9ad4b3d7975b2408272972fd164352a667d9599f'},
         "code": [{'path': 'python/src/azoth/process/reference/blocked_outlet_relief.py', 'sha256': '6fe1d0d8afe800867d738b650a7eb17aa9e4aa734db03fd72d7b5f7ec44b207e'}, {'path': 'crates/azoth-process/src/models/blocked_outlet_relief.rs', 'sha256': '8c727dbf2420d4a22bb87a698c9ae8ea2d46910677c9096c02d8386c42372a57'}],
         "source": 'NeqSim process/safety/overpressure/BlockedOutletRelief.java',
         "verification": 'partially_verified',
@@ -4572,7 +4572,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.blowdown_pressure_profile': {
         "calc_id": 'process.blowdown_pressure_profile',
         "name": 'Blowdown pressure profile',
-        "spec": {'path': 'specs/models/process/blowdown_pressure_profile.toml', 'sha256': '2b8aac355538faba3c16edafbf93a7205496b53f8d16e6df9ae903a3152431a4'},
+        "spec": {'path': 'specs/models/process/blowdown_pressure_profile.toml', 'sha256': 'e2811403926a91994f258274726d15664c84285a8cf6678248436c238adaf36d'},
         "code": [{'path': 'python/src/azoth/process/reference/blowdown_pressure_profile.py', 'sha256': '5289c4763ae1bd8801f436392becc009d3b0ac53a518f5a8e05767cd7fc67ce6'}, {'path': 'crates/azoth-process/src/models/blowdown_pressure_profile.rs', 'sha256': 'e5eb5ff63b9460dc5bb7e9253479045cdbe848482dbe72e5f475ca03cd22d2a1'}],
         "source": 'NeqSim process/safety/rupture/BlowdownPressureProfile.java',
         "verification": 'partially_verified',
@@ -4583,7 +4583,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.bow_tie': {
         "calc_id": 'process.bow_tie',
         "name": 'Bow-tie risk',
-        "spec": {'path': 'specs/models/process/bow_tie.toml', 'sha256': 'dc526c1ed1cb851db3f7377d623306b4d43708d31848c2032f533a4fd5ac5569'},
+        "spec": {'path': 'specs/models/process/bow_tie.toml', 'sha256': '5faf24e1b3b97b9509183bf39938233386543cd4ab9d54b3d333754fd6c7a21c'},
         "code": [{'path': 'python/src/azoth/process/reference/bow_tie.py', 'sha256': 'bcb31e49d220cb7640eb55b1da4a601a1414e2b8e78eabb96f06588798a45f13'}, {'path': 'crates/azoth-process/src/models/bow_tie.rs', 'sha256': 'ff0c18596b9553a97a55f097425b114639640ac7a301e19bfb80ef0eced852cb'}],
         "source": 'NeqSim process/safety/risk/bowtie/BowTieModel.java',
         "verification": 'partially_verified',
@@ -4594,7 +4594,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.bubble_transfer_zone_release': {
         "calc_id": 'process.bubble_transfer_zone_release',
         "name": 'Predictive bubble transfer-zone orifice release',
-        "spec": {'path': 'specs/models/process/bubble_transfer_zone_release.toml', 'sha256': '41f2094433c83f7c600b63162fe64deacd3b148681b881100822b9cad1c6248e'},
+        "spec": {'path': 'specs/models/process/bubble_transfer_zone_release.toml', 'sha256': '8d98780c6ea3e6c31f2b44d0b02e0ecbde63fb717fd274cb142b86f1c2f4fbc8'},
         "code": [{'path': 'python/src/azoth/process/reference/bubble_transfer_zone_release.py', 'sha256': '38cf7a1a4c48932ded23a1f320a295b350639fbfaf337bb054be5fcc8ebcc2eb'}, {'path': 'crates/azoth-process/src/models/bubble_transfer_zone_release.rs', 'sha256': '8859b059c5706926ff9c01a3b12d8ac53b112a375e9848d307555ca1b4b45de0'}],
         "source": 'NeqSim process/safety/release/PredictiveBubbleTransferZoneReleaseModel.java',
         "verification": 'partially_verified',
@@ -4605,7 +4605,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.check_valve_leak_relief': {
         "calc_id": 'process.check_valve_leak_relief',
         "name": 'Check valve leak relief',
-        "spec": {'path': 'specs/models/process/check_valve_leak_relief.toml', 'sha256': '4f2e74dc556d1fd76963d082145c0cad73384510f83123c8853515928f45d7bc'},
+        "spec": {'path': 'specs/models/process/check_valve_leak_relief.toml', 'sha256': 'b765969c5bce58ed469d5cc8c2b50b5d12fc299360fc37f9b8bdb65b32d9ff62'},
         "code": [{'path': 'python/src/azoth/process/reference/check_valve_leak_relief.py', 'sha256': '919a5edbd8fd25f722fd73859041b3a968653dfed0e7f9865dfd719d21b3efdb'}, {'path': 'crates/azoth-process/src/models/check_valve_leak_relief.rs', 'sha256': '4c286a9d32a42452ec43c37b995c0fe3d2a84836f61fbded0c61d3b3a7f17ae3'}],
         "source": 'NeqSim process/safety/overpressure/CheckValveLeakRelief.java',
         "verification": 'partially_verified',
@@ -4616,7 +4616,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.co2_capture_template': {
         "calc_id": 'process.co2_capture_template',
         "name": 'CO2 capture template screening',
-        "spec": {'path': 'specs/models/process/co2_capture_template.toml', 'sha256': '26e2a3edd039a5c76b0f7ad9e54199a6f623f13f1105a0be69d8d835d905086f'},
+        "spec": {'path': 'specs/models/process/co2_capture_template.toml', 'sha256': '99ceef25cff8b5dafc82bc5c795d45bbf936210ffa4f3de3f99135f9229b794f'},
         "code": [{'path': 'python/src/azoth/process/reference/co2_capture_template.py', 'sha256': '55e8d0871481c7e4977c3c9877531ea4913ca84e57e1f8eca36bc4f852ea8c31'}, {'path': 'crates/azoth-process/src/models/co2_capture_template.rs', 'sha256': 'b28675998bb659225ee4967ae702b3c1222b0bb10c95b1d8073a7d390ce3d6b4'}],
         "source": 'NeqSim process/design/template/CO2CaptureTemplate.java',
         "verification": 'partially_verified',
@@ -4627,7 +4627,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.component_selective_release': {
         "calc_id": 'process.component_selective_release',
         "name": 'Component-selective drift-flux orifice release',
-        "spec": {'path': 'specs/models/process/component_selective_release.toml', 'sha256': '094a8422b8ad15e966f478d7ffc5d285bc490aef3749ecf1feeb3fd4c7c7f03a'},
+        "spec": {'path': 'specs/models/process/component_selective_release.toml', 'sha256': '95dd28b7968b0dbff76598db1c7a6a68611a06482e83161742a5c309177d3b32'},
         "code": [{'path': 'python/src/azoth/process/reference/component_selective_release.py', 'sha256': '3c72a59ae004f1dcf689f6a598af3dd6f4be47cbdbd7bd2ea560012d67c5171d'}, {'path': 'crates/azoth-process/src/models/component_selective_release.rs', 'sha256': '8b84678784e8de52976f9ff567dd4088fd5c04c89ec8fab7a6c453c009d93ee3'}],
         "source": 'NeqSim process/safety/release/ComponentSelectiveFiniteRateReleaseModel.java',
         "verification": 'partially_verified',
@@ -4638,7 +4638,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.component_splitter': {
         "calc_id": 'process.component_splitter',
         "name": 'Component splitter',
-        "spec": {'path': 'specs/models/process/component_splitter.toml', 'sha256': 'b964f49512dfc63ec555d1fef709245d862cb5d29d9f98a2418439f11054cbaf'},
+        "spec": {'path': 'specs/models/process/component_splitter.toml', 'sha256': 'b30391b630760662417528b767d950d1290b42e80359e4bc66ebb8afcbc8854a'},
         "code": [{'path': 'python/src/azoth/process/reference/component_splitter.py', 'sha256': '9de7d2cb77d6b5d7a58b536b18c4d7b3d381528d537bf0a36701ff8031c02e49'}, {'path': 'crates/azoth-process/src/models/component_splitter.rs', 'sha256': 'e6b41baee0e0548f695c93b2ca52288ca61a30dca24ee1ed84ff108153539d7d'}],
         "source": 'NeqSim process/equipment/splitter/ComponentSplitter.java',
         "verification": 'partially_verified',
@@ -4649,7 +4649,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.compressor': {
         "calc_id": 'process.compressor',
         "name": 'Compressor',
-        "spec": {'path': 'specs/models/process/compressor.toml', 'sha256': '1eef6f32c5874b4f52f6120369564487261faf3bb3950a655f8a02b30c0f004b'},
+        "spec": {'path': 'specs/models/process/compressor.toml', 'sha256': '0f261fea2d20971b9095dfc7f7f07886fb0c3d8a33d374dd73dd67e4f5c1b952'},
         "code": [{'path': 'python/src/azoth/process/reference/compressor.py', 'sha256': 'c5b91600937b59bfc9c341ecc513d32782dcd3bb793a12cc43b7d700bd6c792f'}, {'path': 'crates/azoth-process/src/models/compressor.rs', 'sha256': 'd4fe02c374d4021ffdf34939279c9c1f26fce0bc4cabb3465557550d37831787'}],
         "source": 'NeqSim process/equipment/compressor/Compressor.java',
         "verification": 'partially_verified',
@@ -4660,7 +4660,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.consequence_analysis': {
         "calc_id": 'process.consequence_analysis',
         "name": 'Consequence analysis',
-        "spec": {'path': 'specs/models/process/consequence_analysis.toml', 'sha256': '4423f1a7883088c93f7ed81d68861c54ad7a2356a70a8d51932086d1030a1b2d'},
+        "spec": {'path': 'specs/models/process/consequence_analysis.toml', 'sha256': '68a52a9cf476d055d4a145af6f2211208d6472d094ba7d75a85b9a76f7290bd1'},
         "code": [{'path': 'python/src/azoth/process/reference/consequence_analysis.py', 'sha256': '069a0d51737dad3693804e71dfe6bcf80d806e7311929c6a57badec7a7cbe526'}, {'path': 'crates/azoth-process/src/models/consequence_analysis.rs', 'sha256': 'bb178ee3bfae8f7d7d4901d1fe77b6353a551a336ef1ce7c1b60ebfcc32c7cea'}],
         "source": 'NeqSim process/safety/qra/ConsequenceAnalysisEngine.java',
         "verification": 'partially_verified',
@@ -4671,7 +4671,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.control_valve_failure_relief': {
         "calc_id": 'process.control_valve_failure_relief',
         "name": 'Control valve failure relief',
-        "spec": {'path': 'specs/models/process/control_valve_failure_relief.toml', 'sha256': '042a6120f6bab43704f009335ee75dd1a274f72da834002b4952ae52b3b0b656'},
+        "spec": {'path': 'specs/models/process/control_valve_failure_relief.toml', 'sha256': '5a65ca788d63d9ff5fe5075f48d56df2de18a8d753819e78158248fb42f56327'},
         "code": [{'path': 'python/src/azoth/process/reference/control_valve_failure_relief.py', 'sha256': '6d5ee2bdbedd72975b58eb9a411a1cca75e9a832dea41df01f382fce2688d103'}, {'path': 'crates/azoth-process/src/models/control_valve_failure_relief.rs', 'sha256': 'be74de3cc4b65a617cab7389456dd31f29ba684220556815ecaaa9cb18b1faa5'}],
         "source": 'NeqSim process/safety/overpressure/ControlValveFailureRelief.java',
         "verification": 'partially_verified',
@@ -4682,7 +4682,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.cooler': {
         "calc_id": 'process.cooler',
         "name": 'Cooler',
-        "spec": {'path': 'specs/models/process/cooler.toml', 'sha256': 'd896572c5ab1077710cf05a9a29c7557ed21bf37bed8744545403d63d74fc1bf'},
+        "spec": {'path': 'specs/models/process/cooler.toml', 'sha256': 'fa7ba7733278c3bbab3f6cae5248e34882a3f939c8502dc5a3e0895c8a80299d'},
         "code": [{'path': 'python/src/azoth/process/reference/cooler.py', 'sha256': '9b75aede76edc36bb2d79d0b578cfba46922c7e8dc8496066614f0f13ca5347c'}, {'path': 'crates/azoth-process/src/models/cooler.rs', 'sha256': 'eed82b60159543212ec226b8797fb176f31b8f5b1ca9489117517854179ad38d'}],
         "source": 'NeqSim process/equipment/heatexchanger/Cooler.java',
         "verification": 'partially_verified',
@@ -4693,7 +4693,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.cost_estimation': {
         "calc_id": 'process.cost_estimation',
         "name": 'Cost-estimation calculator',
-        "spec": {'path': 'specs/models/process/cost_estimation.toml', 'sha256': 'db01e455941820e81f612f21c01270f281721d07c6666d2b1094192b5debda2c'},
+        "spec": {'path': 'specs/models/process/cost_estimation.toml', 'sha256': 'fa5bf31fb33dbaa86b2526a5374993404104d44a6972db4166f8c41ba3ccb91d'},
         "code": [{'path': 'python/src/azoth/process/reference/cost_estimation.py', 'sha256': 'a59849535c1941f97af93c0c6c8d42462efc6a5a659a1562d5fad3d224c29e52'}, {'path': 'crates/azoth-process/src/models/cost_estimation.rs', 'sha256': '7f9ecefca475a452231b193c1025af0a04e1e04329e2daf764234097a022cbf0'}],
         "source": 'NeqSim process/costestimation/CostEstimationCalculator.java',
         "verification": 'partially_verified',
@@ -4704,7 +4704,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.deluge_nozzle_layout': {
         "calc_id": 'process.deluge_nozzle_layout',
         "name": 'Deluge nozzle layout',
-        "spec": {'path': 'specs/models/process/deluge_nozzle_layout.toml', 'sha256': '5091a6395ca963f3ce9455881cbb640aac2fbd67fdefdbcb6f09886ce2e731b3'},
+        "spec": {'path': 'specs/models/process/deluge_nozzle_layout.toml', 'sha256': 'db16a80e12c90ee5bfc2b417990e55598d1bdc163ec330a757719643c83f303c'},
         "code": [{'path': 'python/src/azoth/process/reference/deluge_nozzle_layout.py', 'sha256': '2f6de91182364284a55c5ccd12157f7fd80d9c0e6ca805d3d88af93a387b661e'}, {'path': 'crates/azoth-process/src/models/deluge_nozzle_layout.rs', 'sha256': 'e610634478a8669266055d689a34855b3dc2b76ce9094a2b4c8fa42d407ad711'}],
         "source": 'NeqSim process/safety/firewater/DelugeNozzleLayout.java',
         "verification": 'partially_verified',
@@ -4715,7 +4715,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.depressurization': {
         "calc_id": 'process.depressurization',
         "name": 'Vessel depressurization',
-        "spec": {'path': 'specs/models/process/depressurization.toml', 'sha256': 'b13db3a18b731abf1ef8c50033f598489b566c3459df7d98d3a14e9ee00286a6'},
+        "spec": {'path': 'specs/models/process/depressurization.toml', 'sha256': '3e35d2c37601f53989e02eca7fff12c3049adbd5faa9021f220b9baa54a6ebcd'},
         "code": [{'path': 'python/src/azoth/process/reference/depressurization.py', 'sha256': '31a0745ebfa94d1383e9432561039104bd3927370c070b3b8544d7e45115ce2e'}, {'path': 'crates/azoth-process/src/models/depressurization.rs', 'sha256': 'd9e577d81565cb5ea4faf1d7646bef19ec3a70e53a61bca99d00c1b90aa17379'}],
         "source": 'NeqSim process/safety/depressurization/DepressurizationSimulator.java',
         "verification": 'partially_verified',
@@ -4726,7 +4726,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.depressurization_acceptance': {
         "calc_id": 'process.depressurization_acceptance',
         "name": 'Depressurization acceptance',
-        "spec": {'path': 'specs/models/process/depressurization_acceptance.toml', 'sha256': '8913af87d9fed86aee9c8e415603dad934c5be287ca2e3f94233476e020456c1'},
+        "spec": {'path': 'specs/models/process/depressurization_acceptance.toml', 'sha256': '8d4236404c296fb322468b5270641392c98bca4e6e84ea87497a2382c9fa666b'},
         "code": [{'path': 'python/src/azoth/process/reference/depressurization_acceptance.py', 'sha256': '840ad1e94f6f2dc3cb5c9c5f681888fcd7c9362b71bcfed220a236d5500c1272'}, {'path': 'crates/azoth-process/src/models/depressurization_acceptance.rs', 'sha256': '774111dc5954962abda902003bee9b07d63a4ec605d954d280681cf32b63d649'}],
         "source": 'NeqSim process/safety/depressurization/STS0131AcceptanceCriteria.java',
         "verification": 'partially_verified',
@@ -4737,7 +4737,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.distillation_column': {
         "calc_id": 'process.distillation_column',
         "name": 'Distillation column',
-        "spec": {'path': 'specs/models/process/distillation_column.toml', 'sha256': 'b899ceb634e726b0fcb8e7c68dceacb31c9b011212c6af0c5efafe0cc7b1e528'},
+        "spec": {'path': 'specs/models/process/distillation_column.toml', 'sha256': 'a056177b5ed077babf638cabf803e05fe57398485b115a48fc1ef49ad262ff55'},
         "code": [{'path': 'python/src/azoth/process/reference/distillation_column.py', 'sha256': '292e8e9d7af419e9d8b0e069ddedae7be3216f48647ae11310c4acdbdb91408f'}, {'path': 'crates/azoth-process/src/models/distillation_column.rs', 'sha256': '2660ae778b954a9b4a3fad245fe2f46efd98ba5642e957121ebe5e561d04066f'}],
         "source": 'NeqSim process/equipment/distillation/DistillationColumn.java',
         "verification": 'partially_verified',
@@ -4748,7 +4748,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.drift_flux_release': {
         "calc_id": 'process.drift_flux_release',
         "name": 'Vertical drift-flux orifice release',
-        "spec": {'path': 'specs/models/process/drift_flux_release.toml', 'sha256': 'c1e8e216340ad28f45937156b363bfc284a6642e9359b179839f6ebbdfd64c98'},
+        "spec": {'path': 'specs/models/process/drift_flux_release.toml', 'sha256': '05447f7c340cf46069f2cde3796dc48ef5a027795ba03f14793597c918786b39'},
         "code": [{'path': 'python/src/azoth/process/reference/drift_flux_release.py', 'sha256': '40f9f261008c34faf13f26b633936c4d116496a38cc4b34b2144bb6c7e650dd8'}, {'path': 'crates/azoth-process/src/models/drift_flux_release.rs', 'sha256': '707175555b57ec8856e55b73aa441639b30be68374ca100ddc399f8d8e84cddc'}],
         "source": 'NeqSim process/safety/release/DriftFluxHomogeneousEquilibriumReleaseModel.java',
         "verification": 'partially_verified',
@@ -4759,7 +4759,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.dynamic_psv_sizing': {
         "calc_id": 'process.dynamic_psv_sizing',
         "name": 'Dynamic PSV sizing',
-        "spec": {'path': 'specs/models/process/dynamic_psv_sizing.toml', 'sha256': '3159041163b30fc2558376d127076e2f4d24de420948cf8edd1896cef72ea6f2'},
+        "spec": {'path': 'specs/models/process/dynamic_psv_sizing.toml', 'sha256': '2e4559d4e7b45a773ca866d2b72ddfcc087c2f6105bef9f8f067d6d2c70bdf86'},
         "code": [{'path': 'python/src/azoth/process/reference/dynamic_psv_sizing.py', 'sha256': '1688a7fc3020162673514581d00aca77030f69acd3614e6c20284e97613bec99'}, {'path': 'crates/azoth-process/src/models/dynamic_psv_sizing.rs', 'sha256': '079e4ceb857af0efa13473d122dcf90a0f6260fa9a6cc434d7d274b442861198'}],
         "source": 'NeqSim process/safety/depressurization/DynamicPsvSizingStudy.java',
         "verification": 'partially_verified',
@@ -4770,7 +4770,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.ejector': {
         "calc_id": 'process.ejector',
         "name": 'Ejector',
-        "spec": {'path': 'specs/models/process/ejector.toml', 'sha256': 'c78bbce425bfb9f5b3c74d4fa0552dfdcce21732dd08ed7d8b5091b23e34e685'},
+        "spec": {'path': 'specs/models/process/ejector.toml', 'sha256': 'df2ac900c651911b33e6557ba2881eeef72a670b8847e30790500e7ead3d3aa6'},
         "code": [{'path': 'python/src/azoth/process/reference/ejector.py', 'sha256': 'f584875e8c7c3cd5d983b421f390eaedcabb7346f4db577ed77224aa65918625'}, {'path': 'crates/azoth-process/src/models/ejector.rs', 'sha256': 'cc35125f886bdf6085fa0fe5f30e686d14030150c69a8e0306c47bd7da52c39e'}],
         "source": 'NeqSim process/equipment/ejector/Ejector.java',
         "verification": 'partially_verified',
@@ -4781,7 +4781,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.equipment_cost_estimate': {
         "calc_id": 'process.equipment_cost_estimate',
         "name": 'Equipment cost estimate',
-        "spec": {'path': 'specs/models/process/equipment_cost_estimate.toml', 'sha256': 'f1fc5bfc4c57b3e69a3715b997a49e664316f4330540e34ca9014004a6afc5cf'},
+        "spec": {'path': 'specs/models/process/equipment_cost_estimate.toml', 'sha256': 'e412578645a74fd0acc37c7618a49eb540cde2d6fbcfda490790d350ad431b88'},
         "code": [{'path': 'python/src/azoth/process/reference/equipment_cost_estimate.py', 'sha256': 'f041c0075c8811baac51528da6e99487ad079a0378f5f3c4d1331bc3bf06cd94'}, {'path': 'crates/azoth-process/src/models/equipment_cost_estimate.rs', 'sha256': '156230f27d2c26c367e1baeca6c7542ea881ce119a61f89e5dc88c0b65846d9c'}],
         "source": 'NeqSim process/costestimation/UnitCostEstimateBaseClass.java',
         "verification": 'partially_verified',
@@ -4792,7 +4792,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.escalation_graph': {
         "calc_id": 'process.escalation_graph',
         "name": 'Escalation graph analysis',
-        "spec": {'path': 'specs/models/process/escalation_graph.toml', 'sha256': 'b6488c7094f7053060290fba19fa95607295e9ef4560a1939fb92b8375048be4'},
+        "spec": {'path': 'specs/models/process/escalation_graph.toml', 'sha256': 'dd06bbbaa6f4cb0e3482782670368211a7fb008e5f0102946ebe0c73a9167c70'},
         "code": [{'path': 'python/src/azoth/process/reference/escalation_graph.py', 'sha256': 'acd95bd154bf6c8467acaee0a718d7e9bbddc86553306e388103f50ee9266d20'}, {'path': 'crates/azoth-process/src/models/escalation_graph.rs', 'sha256': '10adb40e2d2749785d8665e94bef75134cc1d8572578513eb995227d5a590487'}],
         "source": 'NeqSim process/safety/escalation/EscalationGraphAnalyzer.java',
         "verification": 'partially_verified',
@@ -4803,7 +4803,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.esd_response_time': {
         "calc_id": 'process.esd_response_time',
         "name": 'ESD response time',
-        "spec": {'path': 'specs/models/process/esd_response_time.toml', 'sha256': '9377fed4f7800d08394205ab3bba3f09ab68b22d75b2cef8bb124cbb68ef2c45'},
+        "spec": {'path': 'specs/models/process/esd_response_time.toml', 'sha256': '69123fae2e279d083e6b0ca9928598233e28f4e3235b3ba87f947c15dd9ec92d'},
         "code": [{'path': 'python/src/azoth/process/reference/esd_response_time.py', 'sha256': '548eb1addf6e2a4cd1116ce659a43db5b6e801b837e62ce51432e86362558d72'}, {'path': 'crates/azoth-process/src/models/esd_response_time.rs', 'sha256': 'e641b5c7803c7e6a65f2272c53c8818f19aefd83942009d92dae39c543c182a7'}],
         "source": 'NeqSim process/safety/esd/EsdResponseTimeSimulator.java',
         "verification": 'partially_verified',
@@ -4814,7 +4814,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.event_tree': {
         "calc_id": 'process.event_tree',
         "name": 'Event tree',
-        "spec": {'path': 'specs/models/process/event_tree.toml', 'sha256': 'f002c0e2e78e7d89d860ac4196d04481d36d2ea95b7dc3643210ebd4dc0bec1d'},
+        "spec": {'path': 'specs/models/process/event_tree.toml', 'sha256': '8534b830560f966859948f2ba4e56d29427340e00c4e4c7b61c60de2f4b40312'},
         "code": [{'path': 'python/src/azoth/process/reference/event_tree.py', 'sha256': '50a8a3505fa27611f24038b2e865da7002fd550219677afdc13f3c6b974b4881'}, {'path': 'crates/azoth-process/src/models/event_tree.rs', 'sha256': '375250677a03457b5a05da81f43ff4043edc9115841f763ba26c5a72c07ec0c3'}],
         "source": 'NeqSim process/safety/risk/eta/EventTreeAnalyzer.java',
         "verification": 'partially_verified',
@@ -4825,7 +4825,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.expander': {
         "calc_id": 'process.expander',
         "name": 'Expander',
-        "spec": {'path': 'specs/models/process/expander.toml', 'sha256': '1da56335ece54f435e0ffaad25330370130dec43fdddfb239ade8d0b0baf0df4'},
+        "spec": {'path': 'specs/models/process/expander.toml', 'sha256': 'e5d65f5f3b3af65adb6337d76e8f4ad2683b0b0ba71c1922e374f6b235d1d5d4'},
         "code": [{'path': 'python/src/azoth/process/reference/expander.py', 'sha256': 'fb609696806ae1602defbf483d47c2fa8e758ecb922415cc67cd2cce8fb4aee6'}, {'path': 'crates/azoth-process/src/models/expander.rs', 'sha256': '68572af89c9b50b02766ebbd78cac409162bec0c32ffe9698edf36909c095c4a'}],
         "source": 'NeqSim process/equipment/compressor/Compressor.java',
         "verification": 'partially_verified',
@@ -4836,7 +4836,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.fault_tree': {
         "calc_id": 'process.fault_tree',
         "name": 'Fault tree',
-        "spec": {'path': 'specs/models/process/fault_tree.toml', 'sha256': '3e11bed322541821065942c044de8f24e2e85d23e96b94fa5f67ec38a401124c'},
+        "spec": {'path': 'specs/models/process/fault_tree.toml', 'sha256': '1568745edfffabd60bdaa7aef006542884e3ebdf0c246eb67089200ac17c26ba'},
         "code": [{'path': 'python/src/azoth/process/reference/fault_tree.py', 'sha256': '01d35780d247f42237be6281a0321290e24fa8149e96069fb26c7ae0311f1552'}, {'path': 'crates/azoth-process/src/models/fault_tree.rs', 'sha256': 'e38d955bd81f3687986b8862f2283c6c3a84ad19201c0a86e25be5ee29cda477'}],
         "source": 'NeqSim process/safety/risk/fta/FaultTreeAnalyzer.java',
         "verification": 'partially_verified',
@@ -4847,7 +4847,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.filter': {
         "calc_id": 'process.filter',
         "name": 'Filter',
-        "spec": {'path': 'specs/models/process/filter.toml', 'sha256': '44e9f3c666f51b26ba0c2efce322b07fdad345fa3b64968d4b5536e8acc91ffa'},
+        "spec": {'path': 'specs/models/process/filter.toml', 'sha256': '83d7873461aed334c4825e41e14f3082d461b1b2a8c818c2eb55a8f1e0ffd1e1'},
         "code": [{'path': 'python/src/azoth/process/reference/filter.py', 'sha256': '8124ad5083f33fdb828532ac6af5621865d92d02f307c5ddba916605091eb264'}, {'path': 'crates/azoth-process/src/models/filter.rs', 'sha256': '781c4a47194b30a495127fdc5d4859625c45582a44e1cf9a8c1753f9007fa48a'}],
         "source": 'NeqSim process/equipment/filter/Filter.java',
         "verification": 'partially_verified',
@@ -4858,7 +4858,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.finite_rate_release': {
         "calc_id": 'process.finite_rate_release',
         "name": 'Finite-rate drift-flux orifice release',
-        "spec": {'path': 'specs/models/process/finite_rate_release.toml', 'sha256': '91128308a69088014c7c0ff0922f530f9fca72b45d976a04b8a5036a32183c4b'},
+        "spec": {'path': 'specs/models/process/finite_rate_release.toml', 'sha256': '273995a431d4f9face106194c38c769fde2b3ce31a870b91feb78b3a6319f6f3'},
         "code": [{'path': 'python/src/azoth/process/reference/finite_rate_release.py', 'sha256': 'ccab9993582e3b6b01205be7d5004df6ba0e975d3e1a441512a3987aadb882e9'}, {'path': 'crates/azoth-process/src/models/finite_rate_release.rs', 'sha256': '57200dece0eadaa224bd0369aaab97c514f546ad6b228acabc9bfb8e318360b1'}],
         "source": 'NeqSim process/safety/release/FiniteRateDriftFluxReleaseModel.java',
         "verification": 'partially_verified',
@@ -4869,7 +4869,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.fire_case_relief': {
         "calc_id": 'process.fire_case_relief',
         "name": 'Fire case relief',
-        "spec": {'path': 'specs/models/process/fire_case_relief.toml', 'sha256': '4dc0c6f384d0277872ebf5e040cf7f74db2e7b0474d8426b5d34433b4c058e69'},
+        "spec": {'path': 'specs/models/process/fire_case_relief.toml', 'sha256': 'a2cdbce9ac78ee47a5f7d0243b9da41217bd4e383923d281b68e8cecbda55bc6'},
         "code": [{'path': 'python/src/azoth/process/reference/fire_case_relief.py', 'sha256': '3e7f823e1b41756203e8368230fe256c07ec7346392ba8a4cf0596a529697f64'}, {'path': 'crates/azoth-process/src/models/fire_case_relief.rs', 'sha256': 'b5aae7793b0c6b58000a73eb148c3b9f4c4a35e21f99b096bb57cfb493264eb1'}],
         "source": 'NeqSim process/safety/overpressure/FireCaseRelief.java',
         "verification": 'partially_verified',
@@ -4880,7 +4880,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.fire_monitor_coverage': {
         "calc_id": 'process.fire_monitor_coverage',
         "name": 'Fire monitor coverage',
-        "spec": {'path': 'specs/models/process/fire_monitor_coverage.toml', 'sha256': '3ab59d1c218fca2aa9fabc9257c8a1c33eb3ac805beb144ef0acb6d3f1145c62'},
+        "spec": {'path': 'specs/models/process/fire_monitor_coverage.toml', 'sha256': '203a9501cb9428400b3ccad95047d293b69c00094fec7641f3216aa0117ac620'},
         "code": [{'path': 'python/src/azoth/process/reference/fire_monitor_coverage.py', 'sha256': '9406f1a8e9a05e9900a8d73b97f8163e6369d925d7e604a4504eb7183abc7d8d'}, {'path': 'crates/azoth-process/src/models/fire_monitor_coverage.rs', 'sha256': '929f6e1ef293384eae71abbee777c95370ba1c2f2a7dc2bad701ba3d51af442b'}],
         "source": 'NeqSim process/safety/firewater/FireMonitorCoverage.java',
         "verification": 'partially_verified',
@@ -4891,7 +4891,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.fire_water_coverage_assessment': {
         "calc_id": 'process.fire_water_coverage_assessment',
         "name": 'Fire-water coverage assessment',
-        "spec": {'path': 'specs/models/process/fire_water_coverage_assessment.toml', 'sha256': 'd66a1efb6388b538dfe3cbff53ef9c9632409b36b5498c1afdc3f0594d1bf97a'},
+        "spec": {'path': 'specs/models/process/fire_water_coverage_assessment.toml', 'sha256': '8fea845edf0ed9fb89b7de9a6768b9a09e06a50f6240d6fa7a9774b0a9cb8380'},
         "code": [{'path': 'python/src/azoth/process/reference/fire_water_coverage_assessment.py', 'sha256': 'af57ce6772b87cdae396d47939f790b2b8cde651af126d252889c7eaab5fb0f3'}, {'path': 'crates/azoth-process/src/models/fire_water_coverage_assessment.rs', 'sha256': '84428b166cfb3f5fb0f6996db89c0b394f569812fc394c9a796b35a3a9ba7cf8'}],
         "source": 'NeqSim process/safety/firewater/FireWaterCoverageAssessment.java',
         "verification": 'partially_verified',
@@ -4902,7 +4902,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.fire_water_demand': {
         "calc_id": 'process.fire_water_demand',
         "name": 'Fire-water demand',
-        "spec": {'path': 'specs/models/process/fire_water_demand.toml', 'sha256': '464d1730c2f4e2d98e301abc519dc3147bd9cfa2a7a4a1342240d08ff465d71e'},
+        "spec": {'path': 'specs/models/process/fire_water_demand.toml', 'sha256': 'a3f3b35843373a9b6f4846269bdb107bd05fc535b7346254866f8c21c64be904'},
         "code": [{'path': 'python/src/azoth/process/reference/fire_water_demand.py', 'sha256': '213ef53d546e653782f028c0c537bb1bd59fdb93a50d3f1a9c1e402277a459a3'}, {'path': 'crates/azoth-process/src/models/fire_water_demand.rs', 'sha256': '331f7e08b529cb2f8ddf0277450f6c78f2b4373a25c61d194eb2fceecfaf15e2'}],
         "source": 'NeqSim process/safety/firewater/FireWaterDemandCalculator.java',
         "verification": 'partially_verified',
@@ -4913,7 +4913,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.flare': {
         "calc_id": 'process.flare',
         "name": 'Flare',
-        "spec": {'path': 'specs/models/process/flare.toml', 'sha256': '0caa660f2824990d242c39089ae145a44d7bb39e32b7bc5b4b56a77bb42d2587'},
+        "spec": {'path': 'specs/models/process/flare.toml', 'sha256': '4b8a81e4399a3693ba7c511cb5eea0404ede676237bd8d82bf01f2a71dd39352'},
         "code": [{'path': 'python/src/azoth/process/reference/flare.py', 'sha256': 'e8c3f649a80547035171711f14560f2a202faf5a03685fde0b0786e35754be35'}, {'path': 'crates/azoth-process/src/models/flare.rs', 'sha256': 'e49499aef85e10be4bba5e32dba70d5777d8aa0a4a06d7b3888a4c7e887212dc'}],
         "source": 'NeqSim process/equipment/flare/Flare.java',
         "verification": 'partially_verified',
@@ -4924,7 +4924,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.flow_induced_pulsation_screening': {
         "calc_id": 'process.flow_induced_pulsation_screening',
         "name": 'Flow-induced pulsation screening',
-        "spec": {'path': 'specs/models/process/flow_induced_pulsation_screening.toml', 'sha256': '6a693356ea569dd74066ca74c08f7c904c1efd403778622d2ea878b987071838'},
+        "spec": {'path': 'specs/models/process/flow_induced_pulsation_screening.toml', 'sha256': 'd2359aaefc34bb43dfe932d21fb3a6c203cd4ce1f01e6225d91bd8926e2602db'},
         "code": [{'path': 'python/src/azoth/process/reference/flow_induced_pulsation_screening.py', 'sha256': 'cd5eec85763a97fd83f3ceb8bb087bad308e8ec930d70e523703f7e6e8dc999c'}, {'path': 'crates/azoth-process/src/models/flow_induced_pulsation_screening.rs', 'sha256': '5218a9b6e4c457258385037a7f1681a12ddf5f5ae19956a16c8d38501efca0a4'}],
         "source": 'NeqSim process/safety/vibration/FlowInducedPulsationScreening.java',
         "verification": 'partially_verified',
@@ -4935,7 +4935,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.fmea_worksheet': {
         "calc_id": 'process.fmea_worksheet',
         "name": 'FMEA worksheet',
-        "spec": {'path': 'specs/models/process/fmea_worksheet.toml', 'sha256': '1ffd4ef2915839897870980c6b192760556c5b69a3cc5e9a457752056e0b2412'},
+        "spec": {'path': 'specs/models/process/fmea_worksheet.toml', 'sha256': 'f9c36f689eeab72dbe4cb75a01a024a16c19181547c402798ea6c3a06b3bdc56'},
         "code": [{'path': 'python/src/azoth/process/reference/fmea_worksheet.py', 'sha256': 'a0f3842780a07f00729be0b4aa3a13faab7f565be4bd71a2db673b67cd2f49f3'}, {'path': 'crates/azoth-process/src/models/fmea_worksheet.rs', 'sha256': '3a9a4b39c8c5568801d2884335eb0c686d4fc9b596367b4db3926df9723ee416'}],
         "source": 'NeqSim process/safety/hazid/FMEAWorksheet.java',
         "verification": 'partially_verified',
@@ -4946,7 +4946,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.gas_blowby': {
         "calc_id": 'process.gas_blowby',
         "name": 'Gas blowby through a restriction',
-        "spec": {'path': 'specs/models/process/gas_blowby.toml', 'sha256': 'f45154fc03dc9f9484b221d1b59abe75e3569e1e45443e4381c673daa4b8d46f'},
+        "spec": {'path': 'specs/models/process/gas_blowby.toml', 'sha256': '1806a464d04ca48adf904f521bf4c01e43ac096d3ffcc2ffb386c016d5d45a71'},
         "code": [{'path': 'python/src/azoth/process/reference/gas_blowby.py', 'sha256': 'b58d1e311415776ea4977c8ed34dccc038ad0a9e04dbf177fc5ff0b62f4fa43d'}, {'path': 'crates/azoth-process/src/models/gas_blowby.rs', 'sha256': 'c49e0aeb68981afb8c38f75654e9d3253e8df49eccd333405736edcd8a18031e'}],
         "source": 'NeqSim process/safety/blowby/GasBlowbyAnalyzer.java',
         "verification": 'partially_verified',
@@ -4957,7 +4957,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.gas_dispersion': {
         "calc_id": 'process.gas_dispersion',
         "name": 'Gas dispersion screening',
-        "spec": {'path': 'specs/models/process/gas_dispersion.toml', 'sha256': '5d9c6f973c27038b231c691515b71e6de59d12007420273da11b27bc58e1c961'},
+        "spec": {'path': 'specs/models/process/gas_dispersion.toml', 'sha256': '322c3b825ac697e20c2ac56f7960cf8f0c7064c4d63b3d2f2fc276df2119df40'},
         "code": [{'path': 'python/src/azoth/process/reference/gas_dispersion.py', 'sha256': 'a1f4315d6cf1deadfa1f2e84f0f81d447de42e762e52121275183d159da6e5f2'}, {'path': 'crates/azoth-process/src/models/gas_dispersion.rs', 'sha256': 'a74058afdd2055358b963d5e3fba003f9a4058004fc710c632f55e7025d59674'}],
         "source": 'NeqSim process/safety/dispersion/GasDispersionAnalyzer.java',
         "verification": 'partially_verified',
@@ -4968,7 +4968,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.gas_scrubber': {
         "calc_id": 'process.gas_scrubber',
         "name": 'Gas scrubber',
-        "spec": {'path': 'specs/models/process/gas_scrubber.toml', 'sha256': 'e4e063382d97eda2842d6cc4ef80584d78712ddce7eb1c4a4e0902aaf11ef4fd'},
+        "spec": {'path': 'specs/models/process/gas_scrubber.toml', 'sha256': 'edb37efd35af64ddd7b07492a6851cb8d5dcac616552de988c1a98c8e535b7f3'},
         "code": [{'path': 'python/src/azoth/process/reference/gas_scrubber.py', 'sha256': '6ff5bc1743ecddea18bf6ad216808211a19714490fd80d549cb46329a6d4be33'}, {'path': 'crates/azoth-process/src/models/gas_scrubber.rs', 'sha256': '5affef0bd3c8d9fa0de39df26d204eb31c035be40db65b107eacefa9a7f2c016'}],
         "source": 'NeqSim process/equipment/separator/GasScrubber.java',
         "verification": 'partially_verified',
@@ -4979,7 +4979,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.gaussian_plume': {
         "calc_id": 'process.gaussian_plume',
         "name": 'Gaussian plume dispersion',
-        "spec": {'path': 'specs/models/process/gaussian_plume.toml', 'sha256': '464eed7e83432435baad0bcbcff9a251d8b643ea87f9f7844bcdd3cec82f4641'},
+        "spec": {'path': 'specs/models/process/gaussian_plume.toml', 'sha256': 'efae8f3ac5b1cb981fc6b1198b72c260453a78c256a9f50668e56dfbac8b922e'},
         "code": [{'path': 'python/src/azoth/process/reference/gaussian_plume.py', 'sha256': '729a53bdc60530feb15fa6ff7e573ddc9a9fd254f95ae856873b9256b3dd70b0'}, {'path': 'crates/azoth-process/src/models/gaussian_plume.rs', 'sha256': 'f8d43d552c18ffcbf8c0a1564823fdc480fa7fa701ee7298ea636938e7152b13'}],
         "source": 'NeqSim process/safety/dispersion/GaussianPlume.java',
         "verification": 'partially_verified',
@@ -4990,7 +4990,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.gibbs_reactor': {
         "calc_id": 'process.gibbs_reactor',
         "name": 'Gibbs reactor',
-        "spec": {'path': 'specs/models/process/gibbs_reactor.toml', 'sha256': '563da86a61911f169849f70d5f570fdbd0543b30425d0eb596f14fc671ec615a'},
+        "spec": {'path': 'specs/models/process/gibbs_reactor.toml', 'sha256': '3237444884c29959904f9fb0ed86e69b512166a79aaf4c07e6a17535b7b05521'},
         "code": [{'path': 'python/src/azoth/process/reference/gibbs_reactor.py', 'sha256': '778d1deab7a7447287031c596105de8da4ba067dc7aa07f4518855dfce75cf00'}, {'path': 'crates/azoth-process/src/models/gibbs_reactor.rs', 'sha256': 'dd4ebc822aee627477d67042040c9b2b1f44c41d7b22dc264730a1ff7219c75b'}],
         "source": 'NeqSim process/equipment/reactor/GibbsReactor.java',
         "verification": 'partially_verified',
@@ -5001,7 +5001,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.hazardous_area': {
         "calc_id": 'process.hazardous_area',
         "name": 'Hazardous-area classification',
-        "spec": {'path': 'specs/models/process/hazardous_area.toml', 'sha256': 'c30d984e4d502fd91e8590bc63a001c73d87b5407038b0d6ea99c068cd523a58'},
+        "spec": {'path': 'specs/models/process/hazardous_area.toml', 'sha256': '875b4f4e0dcb04a51b2e5970857ffd52e312b1460a570ffed108f8dc270ed92d'},
         "code": [{'path': 'python/src/azoth/process/reference/hazardous_area.py', 'sha256': '45641fc81784deca15e397e4efc8dac0848832637b3394e53324325bbb3d563d'}, {'path': 'crates/azoth-process/src/models/hazardous_area.rs', 'sha256': 'ce0433085f9f6e5c0fb02340e913c118bcfe0e6422a74a412e3c0c41cb2c44eb'}],
         "source": 'NeqSim process/safety/dispersion/HazardousAreaCalculator.java',
         "verification": 'partially_verified',
@@ -5012,7 +5012,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.hazop_consequence_population': {
         "calc_id": 'process.hazop_consequence_population',
         "name": 'HAZOP consequence population',
-        "spec": {'path': 'specs/models/process/hazop_consequence_population.toml', 'sha256': '8e818ca3acbc7ff2a867a20c1d52aaff7ced39383f97513511e96b182726229b'},
+        "spec": {'path': 'specs/models/process/hazop_consequence_population.toml', 'sha256': '5a8c5e01112217d3e63ac197c6c731b2561e675f1396ce2963cdea2c961c03a9'},
         "code": [{'path': 'python/src/azoth/process/reference/hazop_consequence_population.py', 'sha256': '7b0eb6460fddbcc73eb09e311f7d2ee33e2d5bcd7732d4425e68899bc0b8c04b'}, {'path': 'crates/azoth-process/src/models/hazop_consequence_population.rs', 'sha256': '5fbb1c5662d92782594ef1e5dbb7075a74739694e4ae239a0bfe4434f7ada9e6'}],
         "source": 'NeqSim process/safety/hazid/HazopConsequenceAutoPopulator.java',
         "verification": 'partially_verified',
@@ -5023,7 +5023,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.hazop_template': {
         "calc_id": 'process.hazop_template',
         "name": 'HAZOP template',
-        "spec": {'path': 'specs/models/process/hazop_template.toml', 'sha256': 'c1fa4e3411921cb14f6f7b01005d307639c36406676c55a9887c2a8cc97eff51'},
+        "spec": {'path': 'specs/models/process/hazop_template.toml', 'sha256': '04a3d0dbe2a2b80a9545928ef01d07092cf7b70d0a966955625e34560e4b87d2'},
         "code": [{'path': 'python/src/azoth/process/reference/hazop_template.py', 'sha256': '1210cb5cb7b2fadd746aae0da32e4a8308392b8f5cac312437570ac9d2949a55'}, {'path': 'crates/azoth-process/src/models/hazop_template.rs', 'sha256': '45c62842c5287aac951c519de651aa06e0c985cdc5d671d55f469b9c1914b3fd'}],
         "source": 'NeqSim process/safety/hazid/HAZOPTemplate.java',
         "verification": 'partially_verified',
@@ -5034,7 +5034,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.heat_exchanger': {
         "calc_id": 'process.heat_exchanger',
         "name": 'Heat exchanger',
-        "spec": {'path': 'specs/models/process/heat_exchanger.toml', 'sha256': '25689eab27e28977784db45783397ae821a308287d7e91fa0d96fc1dcef6e38f'},
+        "spec": {'path': 'specs/models/process/heat_exchanger.toml', 'sha256': '89a13d6e419616a7ba2a8ef9632cf335fd0fe7503876f9cf4d20f22c3f7186c4'},
         "code": [{'path': 'python/src/azoth/process/reference/heat_exchanger.py', 'sha256': '5ed649ed343d41f545e273000e554a9e9730a5ed3897aa523f03714ed2ae24f7'}, {'path': 'crates/azoth-process/src/models/heat_exchanger.rs', 'sha256': 'a9776b34eaae9d86e258babe30ae313bbf7541a9988ed35b1f321f6d563d1f12'}],
         "source": 'NeqSim process/equipment/heatexchanger/HeatExchanger.java',
         "verification": 'partially_verified',
@@ -5045,7 +5045,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.heater': {
         "calc_id": 'process.heater',
         "name": 'Heater',
-        "spec": {'path': 'specs/models/process/heater.toml', 'sha256': '515b9f7d58a12365e7e3ad807eac91cd121514ba62efbfb924ee288bcc3bc604'},
+        "spec": {'path': 'specs/models/process/heater.toml', 'sha256': 'e917e1d691f20a90689c027bdae5045577d6c69b1b39786287515531718da053'},
         "code": [{'path': 'python/src/azoth/process/reference/heater.py', 'sha256': '86c31e31cf6a308f3a8c886c8d9c9d61798966170072950631dd0cc35fec2939'}, {'path': 'crates/azoth-process/src/models/heater.rs', 'sha256': '294fc32ec8c6294566b35efebd82a73f2ad8b04397cee41a611fb24303678de8'}],
         "source": 'NeqSim process/equipment/heatexchanger/Heater.java',
         "verification": 'partially_verified',
@@ -5056,7 +5056,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.heavy_gas_dispersion': {
         "calc_id": 'process.heavy_gas_dispersion',
         "name": 'Heavy-gas dispersion',
-        "spec": {'path': 'specs/models/process/heavy_gas_dispersion.toml', 'sha256': 'df74d700da8be3f504b1372d61541806dd478ab2a9d475a38c2c40741883da1e'},
+        "spec": {'path': 'specs/models/process/heavy_gas_dispersion.toml', 'sha256': 'ded852d0b67de21e869ecdebf550ba4aa1abd4d0b87a06b99a5b4a8a4e99db90'},
         "code": [{'path': 'python/src/azoth/process/reference/heavy_gas_dispersion.py', 'sha256': '30f90dce72c542a65150cf948c6617d112dafe13761d391ad08d49a5d8e1451d'}, {'path': 'crates/azoth-process/src/models/heavy_gas_dispersion.rs', 'sha256': '711d05cd0ac43e1fcd4e5d79fc9fe9c83f4998140b8a8ec374ddead2c8a37bc9'}],
         "source": 'NeqSim process/safety/dispersion/HeavyGasDispersion.java',
         "verification": 'partially_verified',
@@ -5067,7 +5067,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.hem_release': {
         "calc_id": 'process.hem_release',
         "name": 'Homogeneous-equilibrium orifice release',
-        "spec": {'path': 'specs/models/process/hem_release.toml', 'sha256': '6576909f497fc0db76743632b3378b39dc709f27ed3769143c449322bd6e8b34'},
+        "spec": {'path': 'specs/models/process/hem_release.toml', 'sha256': '94644c5faca37033234a4a1b5d2601cb123e7d1fb0e6cda66d920f886436d79d'},
         "code": [{'path': 'python/src/azoth/process/reference/hem_release.py', 'sha256': '9c17ba49edb4b919e0a19dd021bb647a4dfeb637a10efe1a2e229d57e1533490'}, {'path': 'crates/azoth-process/src/models/hem_release.rs', 'sha256': '889c12aff34fcf0ca2ecedaec9c479146f399ff9a848abaccf0ef6621b7fe3c9'}],
         "source": 'NeqSim process/safety/release/HomogeneousEquilibriumReleaseModel.java',
         "verification": 'partially_verified',
@@ -5078,7 +5078,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.ideal_gas_fanno_release': {
         "calc_id": 'process.ideal_gas_fanno_release',
         "name": 'Ideal-gas Fanno pipe release',
-        "spec": {'path': 'specs/models/process/ideal_gas_fanno_release.toml', 'sha256': 'dcdca2a8de99ee432740f5ccc93e00db7dfd27486c5b50214dc744554deabb5e'},
+        "spec": {'path': 'specs/models/process/ideal_gas_fanno_release.toml', 'sha256': '2ad2e9e42bdc777c3a01caeb4bf6741e5ba194e70b61367b2e2ac462e2e79ecc'},
         "code": [{'path': 'python/src/azoth/process/reference/ideal_gas_fanno_release.py', 'sha256': '3d4ebbfece68db1477b4eedb9f9df93ce7c56e25affdfcbe0f382e29f3e0a729'}, {'path': 'crates/azoth-process/src/models/ideal_gas_fanno_release.rs', 'sha256': 'bc7e5fc7e6ff46944f02c449543ff1bb18f9c68f5e7382eec2aaec74e6d23463'}],
         "source": 'NeqSim process/safety/release/IdealGasFannoPipeReleaseModel.java',
         "verification": 'partially_verified',
@@ -5089,7 +5089,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.ideal_gas_release': {
         "calc_id": 'process.ideal_gas_release',
         "name": 'Ideal-gas isentropic orifice release',
-        "spec": {'path': 'specs/models/process/ideal_gas_release.toml', 'sha256': '309d81a1aec96d1ed8ecb23a0a87ea25ba94cb238d0fcd59bce6aa357708ce38'},
+        "spec": {'path': 'specs/models/process/ideal_gas_release.toml', 'sha256': '98e8f8dade76b4beb6b9ccbb0731f959c1dcb60b082bc01e376782d8a3f2137a'},
         "code": [{'path': 'python/src/azoth/process/reference/ideal_gas_release.py', 'sha256': '44ce9ae53bb21506c8709b3cb2c81c745a5be7109371405ba0f101e2a772e68d'}, {'path': 'crates/azoth-process/src/models/ideal_gas_release.rs', 'sha256': 'e5615cccefcb2cbf7b5469e6e5a738537be5a93d5dfb3392f82db0d59dabb6d0'}],
         "source": 'NeqSim process/safety/release/IdealGasReleaseModel.java',
         "verification": 'partially_verified',
@@ -5100,7 +5100,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.inherent_safety': {
         "calc_id": 'process.inherent_safety',
         "name": 'Inherent-safety index',
-        "spec": {'path': 'specs/models/process/inherent_safety.toml', 'sha256': '1d0dabe809b58962c78460fb8431d790ea407cc744910359b9d84cb8b48a1883'},
+        "spec": {'path': 'specs/models/process/inherent_safety.toml', 'sha256': 'c518170bbc9669327817459abe8c00704729dd52266c4caf9a990636ae336bf8'},
         "code": [{'path': 'python/src/azoth/process/reference/inherent_safety.py', 'sha256': '92de9c22e0df8073128adba129be02c1b35592fe603377a55c3a04883054b657'}, {'path': 'crates/azoth-process/src/models/inherent_safety.rs', 'sha256': '4f36f6f32df31e9dbd469e94f1ac74bf970021a0cc6b92ffe19b91533a200919'}],
         "source": 'NeqSim process/safety/inherent/InherentSafetyEvaluator.java',
         "verification": 'partially_verified',
@@ -5111,7 +5111,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.jet_fire': {
         "calc_id": 'process.jet_fire',
         "name": 'Jet fire radiation',
-        "spec": {'path': 'specs/models/process/jet_fire.toml', 'sha256': 'b2a1a76ea995322ddd9ac43b6ebf86f5ce3a26ca4453ce10529219a83dc992b0'},
+        "spec": {'path': 'specs/models/process/jet_fire.toml', 'sha256': '79eea2d0350eba6f3789b78cc24e2226b29abc135bbc4512969b67f1620118d4'},
         "code": [{'path': 'python/src/azoth/process/reference/jet_fire.py', 'sha256': '9c9bb353c14083e7a2e22bb0bab71d173af1d4870f14b175c0b742c1d13ddf07'}, {'path': 'crates/azoth-process/src/models/jet_fire.rs', 'sha256': 'cc7970ceb7686369d5a7f07e1962b1e457af97f33b9f7ded1aa4764b8240026d'}],
         "source": 'NeqSim process/safety/fire/JetFireModel.java',
         "verification": 'partially_verified',
@@ -5122,7 +5122,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.leak_blowdown': {
         "calc_id": 'process.leak_blowdown',
         "name": 'Vessel leak blowdown',
-        "spec": {'path': 'specs/models/process/leak_blowdown.toml', 'sha256': 'c47dbe1d69955a71a89bd158b526715f50a472a379c8544bd72261bfa1d40ae4'},
+        "spec": {'path': 'specs/models/process/leak_blowdown.toml', 'sha256': '5a6098708ab2803c1db0c5d88b540935e1f95a415a4ad05f1c24b8e739865d3a'},
         "code": [{'path': 'python/src/azoth/process/reference/leak_blowdown.py', 'sha256': '6385eb24a4d1182a294edae7bbfd946152164c4e22d7906464c1fe63e437887e'}, {'path': 'crates/azoth-process/src/models/leak_blowdown.rs', 'sha256': '22478259cab1410c4562c967607d96ed297b9e521c0114b238f1a306cca7e33d'}],
         "source": 'NeqSim process/safety/release/LeakModel.java',
         "verification": 'partially_verified',
@@ -5133,7 +5133,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.legacy_screening_release': {
         "calc_id": 'process.legacy_screening_release',
         "name": 'Legacy orifice screening release',
-        "spec": {'path': 'specs/models/process/legacy_screening_release.toml', 'sha256': '27a767d943d235bd58c541d20ecee65677f9fbaed6acd24f8ab76b67059a651f'},
+        "spec": {'path': 'specs/models/process/legacy_screening_release.toml', 'sha256': 'a125b91154c90b17aa5fe490344f31ab29f0f40feb47475331a90d3371c14fb1'},
         "code": [{'path': 'python/src/azoth/process/reference/legacy_screening_release.py', 'sha256': '150f5849a5fbe9182833d3cc41950076bf463b16249ef46092ed488a5f38d0f0'}, {'path': 'crates/azoth-process/src/models/legacy_screening_release.rs', 'sha256': '87ced21e12549e8ca7da27701d8fbe41acc26635ba038bff09d500e1eac95f4e'}],
         "source": 'NeqSim process/safety/release/LegacyScreeningReleaseModel.java',
         "verification": 'partially_verified',
@@ -5144,7 +5144,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.lopa': {
         "calc_id": 'process.lopa',
         "name": 'Layer of protection analysis',
-        "spec": {'path': 'specs/models/process/lopa.toml', 'sha256': '639e317a54ff2e148746c2f1ffbdaba92e1b029d13ce1d4f0ddc537441fdc7a9'},
+        "spec": {'path': 'specs/models/process/lopa.toml', 'sha256': 'b9b71eea416f05a0af1f3697a69bf9a52d32df8d6babb771f8e20e1b7c8d73cc'},
         "code": [{'path': 'python/src/azoth/process/reference/lopa.py', 'sha256': '6c7ece50411629b74959784f48dde200fb9d67e26fa5159a02ba90ebc8d3df57'}, {'path': 'crates/azoth-process/src/models/lopa.rs', 'sha256': '4836bab32bb4da5db6252030c7e8246fdf525b762fdde786b830b31a15b3b417'}],
         "source": 'NeqSim process/safety/risk/sis/LOPAResult.java',
         "verification": 'partially_verified',
@@ -5155,7 +5155,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.mah_bow_tie_skeleton': {
         "calc_id": 'process.mah_bow_tie_skeleton',
         "name": 'MAH bow-tie skeleton',
-        "spec": {'path': 'specs/models/process/mah_bow_tie_skeleton.toml', 'sha256': '334f3f4e13a822ad56ba91a55c2bfedd073fe2910daea12282e77f56d2bac34e'},
+        "spec": {'path': 'specs/models/process/mah_bow_tie_skeleton.toml', 'sha256': '207a269c24971eac3d04279c2725e07d5f5acba3f1f66174a1f9ac0bb5db2b6f'},
         "code": [{'path': 'python/src/azoth/process/reference/mah_bow_tie_skeleton.py', 'sha256': '05c19f25fbddac8da7c31a001f84cd5e365b48d8769758d4daa96bafe1006e3c'}, {'path': 'crates/azoth-process/src/models/mah_bow_tie_skeleton.rs', 'sha256': '0845053f4dd3ae93deeaa9b931e0f3d5521a8c07fc4def908bbee4fff1564b97'}],
         "source": 'NeqSim process/safety/hazid/MahBowTieBuilder.java',
         "verification": 'partially_verified',
@@ -5166,7 +5166,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.manifold': {
         "calc_id": 'process.manifold',
         "name": 'Manifold',
-        "spec": {'path': 'specs/models/process/manifold.toml', 'sha256': '89d753c0e9828dc30aeb6b5cfc677c840af4418f99fb2187793d51a428e3d0af'},
+        "spec": {'path': 'specs/models/process/manifold.toml', 'sha256': 'ceb16439f36ce3814a5c31e179c8f8a9289125568bde7dc856348e70fab5a665'},
         "code": [{'path': 'python/src/azoth/process/reference/manifold.py', 'sha256': 'a50d11c36d762d7eff85134509e0324bd5a38c4d817f92e8580569f0de110e02'}, {'path': 'crates/azoth-process/src/models/manifold.rs', 'sha256': '84a8c32834e8dfe78af26c89470b2de76382f8c89852b887c4a96d09440a9fa0'}],
         "source": 'NeqSim process/equipment/manifold/Manifold.java',
         "verification": 'partially_verified',
@@ -5177,7 +5177,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.map_turbo_expander_compressor': {
         "calc_id": 'process.map_turbo_expander_compressor',
         "name": 'Map turbo-expander compressor',
-        "spec": {'path': 'specs/models/process/map_turbo_expander_compressor.toml', 'sha256': '03219ca6911b21976329c872e5842bce029ec5ab7f41af9d6cbbf9db1dab6ac9'},
+        "spec": {'path': 'specs/models/process/map_turbo_expander_compressor.toml', 'sha256': '4d44a1a080e0b207a9da30aa8210dd5a018c11aa160fcdaeb2b4d60b3639da19'},
         "code": [{'path': 'python/src/azoth/process/reference/map_turbo_expander_compressor.py', 'sha256': '08ae6fb453218b9dc4c46caee57bfc376adefffd3aa1c91ba0aae2cc7cd67bda'}, {'path': 'crates/azoth-process/src/models/map_turbo_expander_compressor.rs', 'sha256': 'f4a04cdf02f8ad3bfff7238541d1e88fafa239c6f2f24fb403b560df6c89d22d'}],
         "source": 'NeqSim process/equipment/expander/MapTurboExpanderCompressor.java',
         "verification": 'partially_verified',
@@ -5188,7 +5188,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.mass_balance_leak_detection': {
         "calc_id": 'process.mass_balance_leak_detection',
         "name": 'Mass-balance leak sensitivity',
-        "spec": {'path': 'specs/models/process/mass_balance_leak_detection.toml', 'sha256': '53d17f89d7411a377a065d6fe5934c35eba7ce4eb0efee76041784c43f7ed2b0'},
+        "spec": {'path': 'specs/models/process/mass_balance_leak_detection.toml', 'sha256': 'e679d0116e7d830b53417416966b02e4ac573697302c43d0d2fbf189a593a3ed'},
         "code": [{'path': 'python/src/azoth/process/reference/mass_balance_leak_detection.py', 'sha256': '8582579691e559f02a4503214a55539fae9aa4d515114621fde6c0fb1719810c'}, {'path': 'crates/azoth-process/src/models/mass_balance_leak_detection.rs', 'sha256': 'a997332b2c6075b81c6c9b6d6bb9a73cf9d0d27ecb1664538f041c69ab5f2956'}],
         "source": 'NeqSim process/safety/leakdetection/MassBalanceLeakDetector.java',
         "verification": 'partially_verified',
@@ -5199,7 +5199,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.mdmt': {
         "calc_id": 'process.mdmt',
         "name": 'Minimum design metal temperature',
-        "spec": {'path': 'specs/models/process/mdmt.toml', 'sha256': '54b40ae5120d08678c655d9900be462e30c97e89ee4ca51b3c2f0955f0d11da8'},
+        "spec": {'path': 'specs/models/process/mdmt.toml', 'sha256': '1a47323656337b29dadaab970b704063e36af67e3d2690381d122a869796ac8a'},
         "code": [{'path': 'python/src/azoth/process/reference/mdmt.py', 'sha256': '3540ca2bbe4a90b32874c88eae1c6c383b539475bfdcae80ef8d71169bc16f3b'}, {'path': 'crates/azoth-process/src/models/mdmt.rs', 'sha256': '4f605e97b8996b642bff15f22271d4fb198a9622331f3d6b549ac1335ac2804f'}],
         "source": 'NeqSim process/safety/mdmt/MDMTCalculator.java',
         "verification": 'partially_verified',
@@ -5210,7 +5210,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.mercury_removal_bed': {
         "calc_id": 'process.mercury_removal_bed',
         "name": 'Mercury removal bed',
-        "spec": {'path': 'specs/models/process/mercury_removal_bed.toml', 'sha256': '2ee57bd7d6fec69dfd57669cd2ab1b9deeb4c6b03ad425b7fe5b19da216ef772'},
+        "spec": {'path': 'specs/models/process/mercury_removal_bed.toml', 'sha256': '7206249100c23f6aaba4a93264a58f56406bb3dea7a69046f79b7bdf62bd9edc'},
         "code": [{'path': 'python/src/azoth/process/reference/mercury_removal_bed.py', 'sha256': '5ab32df499528770c6d18e88338b9a9fb2c484abf70eef9c9d1a4c08480b72a3'}, {'path': 'crates/azoth-process/src/models/mercury_removal_bed.rs', 'sha256': '7259c04f7efa75e12d1aa75f7252630e12fdd2949f1206957351ba85033a6440'}],
         "source": 'NeqSim process/equipment/adsorber/MercuryRemovalBed.java',
         "verification": 'partially_verified',
@@ -5221,7 +5221,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.mixer': {
         "calc_id": 'process.mixer',
         "name": 'Mixer',
-        "spec": {'path': 'specs/models/process/mixer.toml', 'sha256': 'e8df202af40dd8986db98756ff16e128b76a9faaa0aaeb363785474c6216b028'},
+        "spec": {'path': 'specs/models/process/mixer.toml', 'sha256': '32f00ebf02de1c36edf383c0dd17e71dce2560c2382af87ad25c703aef35b7b0'},
         "code": [{'path': 'python/src/azoth/process/reference/mixer.py', 'sha256': '3e3258046127e2314f45ca6de37ad5d91933182d1817f07e38768f0cc3e30d57'}, {'path': 'crates/azoth-process/src/models/mixer.rs', 'sha256': 'c23077c4d5fd15990ca65771374f3f65f11290cb6996ea879a9f3093211e914a'}],
         "source": 'NeqSim process/equipment/mixer/Mixer.java',
         "verification": 'partially_verified',
@@ -5232,7 +5232,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.multi_vessel_blowdown_study': {
         "calc_id": 'process.multi_vessel_blowdown_study',
         "name": 'Multi-vessel blowdown study',
-        "spec": {'path': 'specs/models/process/multi_vessel_blowdown_study.toml', 'sha256': 'a2985a06bf9a440d7d93f4aa639727cd62869b6c4f4e78308bcbe3eb1677339d'},
+        "spec": {'path': 'specs/models/process/multi_vessel_blowdown_study.toml', 'sha256': '4a20355068e9e7dd9448b3510f4fa6dd70c6644642333747ffa1a29741cfa0a4'},
         "code": [{'path': 'python/src/azoth/process/reference/multi_vessel_blowdown_study.py', 'sha256': '08f2518da68003b11ce75540dfdbf9e416fac8e91d62a2832f7ce14da0d8f561'}, {'path': 'crates/azoth-process/src/models/multi_vessel_blowdown_study.rs', 'sha256': 'f389ef55636d498513b020e68ec58fb68b8a65745817812ef63e9a6b4fccf9f7'}],
         "source": 'NeqSim process/safety/depressurization/MultiVesselBlowdownStudy.java',
         "verification": 'partially_verified',
@@ -5243,7 +5243,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.nog070_sil_determination': {
         "calc_id": 'process.nog070_sil_determination',
         "name": 'NOG 070 SIL determination',
-        "spec": {'path': 'specs/models/process/nog070_sil_determination.toml', 'sha256': '3e71febdaf23e023199b82af3901a2f6c9e6c70f1d552fa2dc6d23d516e9d813'},
+        "spec": {'path': 'specs/models/process/nog070_sil_determination.toml', 'sha256': '83ccb423c483d8d0514bdf61b548137c5f18cc6ce3614c001b77278ba79542f9'},
         "code": [{'path': 'python/src/azoth/process/reference/nog070_sil_determination.py', 'sha256': '89799dd45cea456bd29bab85b8dca7a92bd567cdcc2e1857e8a923a1d5778aa0'}, {'path': 'crates/azoth-process/src/models/nog070_sil_determination.rs', 'sha256': 'f024f6526109e80718a1d7c2b3c650c07416f5c1a65361a140b6f4afc315bbfd'}],
         "source": 'NeqSim process/safety/risk/sis/nog070/Nog070SilDetermination.java',
         "verification": 'partially_verified',
@@ -5254,7 +5254,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.non_equilibrium_blowdown': {
         "calc_id": 'process.non_equilibrium_blowdown',
         "name": 'Non-equilibrium blowdown',
-        "spec": {'path': 'specs/models/process/non_equilibrium_blowdown.toml', 'sha256': '4efc706667a8b1cc7f9891318989257d747b9c18cabb4b416bf3d4db19af922e'},
+        "spec": {'path': 'specs/models/process/non_equilibrium_blowdown.toml', 'sha256': '190305a843f7883a7e0d2554fa48b80c20b71622d8bd9d0523d85bd643977ef4'},
         "code": [{'path': 'python/src/azoth/process/reference/non_equilibrium_blowdown.py', 'sha256': '244d3cd286b6b7db7349df15718bbd34c578c0a6986dd098ad8db488428bbb4f'}, {'path': 'crates/azoth-process/src/models/non_equilibrium_blowdown.rs', 'sha256': '20c2e170df930965dd3489a07f71592ff9a7b61f5d04d8a7b39b5392d5114035'}],
         "source": 'NeqSim process/safety/depressurization/NonEquilibriumBlowdownModel.java',
         "verification": 'partially_verified',
@@ -5265,7 +5265,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.norsok_p002_compliance': {
         "calc_id": 'process.norsok_p002_compliance',
         "name": 'NORSOK P-002 point-check compliance',
-        "spec": {'path': 'specs/models/process/norsok_p002_compliance.toml', 'sha256': '75c04207fd9f81597d9fb1e2f28c583304f92f863da3ca6d8365cc0cf52ac942'},
+        "spec": {'path': 'specs/models/process/norsok_p002_compliance.toml', 'sha256': '655b6881c8402a114304fd4638d6c3be3e0b60688fe4af7cf0fc810cdd9fa28f'},
         "code": [{'path': 'python/src/azoth/process/reference/norsok_p002_compliance.py', 'sha256': 'ae7744517877c5498f88870c1ad1d59ff0874de8b341dd908df5eb036d56b865'}, {'path': 'crates/azoth-process/src/models/norsok_p002_compliance.rs', 'sha256': '87a16c3f54becc96f9394b79f232d6299061f336acb9dd7113ed04539c174f54'}],
         "source": 'NeqSim process/safety/compliance/NorsokP002ComplianceChecker.java',
         "verification": 'partially_verified',
@@ -5276,7 +5276,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.open_drain_review': {
         "calc_id": 'process.open_drain_review',
         "name": 'NORSOK S-001 open-drain review',
-        "spec": {'path': 'specs/models/process/open_drain_review.toml', 'sha256': 'ed07955efa3254b6b7f1b6966599793659ce9c398b105b856964c3b872321eb8'},
+        "spec": {'path': 'specs/models/process/open_drain_review.toml', 'sha256': '75d7c0aac65f28eb31016493f619931ebec62e46217ca02e9b49c4722325be9b'},
         "code": [{'path': 'python/src/azoth/process/reference/open_drain_review.py', 'sha256': '21babe94d13779cc83da6be3ea0b74371b5d1bc50eddfff3f4b957ae3439c815'}, {'path': 'crates/azoth-process/src/models/open_drain_review.rs', 'sha256': 'ae3608e9468f7ad89fc25d1d40fa6bc434ee9d7339bf1659ae6944095234a431'}],
         "source": 'NeqSim process/safety/opendrain/OpenDrainReviewEngine.java',
         "verification": 'partially_verified',
@@ -5287,7 +5287,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.overpressure_acceptance': {
         "calc_id": 'process.overpressure_acceptance',
         "name": 'Overpressure acceptance',
-        "spec": {'path': 'specs/models/process/overpressure_acceptance.toml', 'sha256': '8bfc1e1fc796e75eeb79cd066cd1221b9319fd802e49af7c1fd2129bb75eef8f'},
+        "spec": {'path': 'specs/models/process/overpressure_acceptance.toml', 'sha256': 'be4609301548757266213f99dfb8d2a8606cf8c2166a9c4c95b279aa5a528e69'},
         "code": [{'path': 'python/src/azoth/process/reference/overpressure_acceptance.py', 'sha256': 'd42f1aeedd42438557071d6234fd1b97d4628eb57fb6e2c1babdabe4983d0a38'}, {'path': 'crates/azoth-process/src/models/overpressure_acceptance.rs', 'sha256': 'fa3078abdcaec28defcfe8ac48e677c4a7b82c332d3dba3f01b32bf871ab16be'}],
         "source": 'NeqSim process/safety/overpressure/OverpressureAcceptanceChecker.java',
         "verification": 'partially_verified',
@@ -5298,7 +5298,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.overpressure_protection_study': {
         "calc_id": 'process.overpressure_protection_study',
         "name": 'Overpressure protection study',
-        "spec": {'path': 'specs/models/process/overpressure_protection_study.toml', 'sha256': '0d662c61d1165264c31fb90faacbc5fff9f226a8afcee624c66b57260de3f2be'},
+        "spec": {'path': 'specs/models/process/overpressure_protection_study.toml', 'sha256': 'f1da7c8e622c5c617e29240ac75e29a23864202f0f2e33cdd4d8292a7df99f0b'},
         "code": [{'path': 'python/src/azoth/process/reference/overpressure_protection_study.py', 'sha256': '9eefbd7ddcfd194cfa5b9faa569733147da4ecbf8f74ff30fe541ab7694fc1ed'}, {'path': 'crates/azoth-process/src/models/overpressure_protection_study.rs', 'sha256': '099ce1e1440b20fb5eb1ac544409fdb9afc3b44c076ee2dc6ba19cdd9ffcb98a'}],
         "source": 'NeqSim process/safety/overpressure/OverpressureProtectionStudy.java',
         "verification": 'partially_verified',
@@ -5309,7 +5309,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.packed_column': {
         "calc_id": 'process.packed_column',
         "name": 'Packed column',
-        "spec": {'path': 'specs/models/process/packed_column.toml', 'sha256': 'c423c04462a44a3f62094ed163426a52cd9d50f6a2e7bc1d1e068de034b7c9d5'},
+        "spec": {'path': 'specs/models/process/packed_column.toml', 'sha256': 'b36c91cb4f18ed22e98188c3eec1174cd27051c8a7f5b9e4337b5f68e242de50'},
         "code": [{'path': 'python/src/azoth/process/reference/packed_column.py', 'sha256': '486ecce0e6c59316d7067273ed91432f77640fe7a910660226774d071e68ed75'}, {'path': 'crates/azoth-process/src/models/packed_column.rs', 'sha256': '220dd97a63466787f8ff047e16e0227328734c6783d1f4eec9611943ab14d7af'}],
         "source": 'NeqSim process/equipment/distillation/PackedColumn.java',
         "verification": 'partially_verified',
@@ -5320,7 +5320,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.pfp_demand': {
         "calc_id": 'process.pfp_demand',
         "name": 'Passive fire protection demand',
-        "spec": {'path': 'specs/models/process/pfp_demand.toml', 'sha256': '382ee6b360cf05406216337ccdacab49a079ce879f14fb1a121714bdc23f566e'},
+        "spec": {'path': 'specs/models/process/pfp_demand.toml', 'sha256': 'b779a4fcca6e18412142058e857df4fd1a9c2ac2664e6a4e5169b946df41a5f5'},
         "code": [{'path': 'python/src/azoth/process/reference/pfp_demand.py', 'sha256': 'a10c107cd5accd75c977403c3f0b8f0556e532f793012501e7b989b114bb7025'}, {'path': 'crates/azoth-process/src/models/pfp_demand.rs', 'sha256': '687cb84fe2924eb0ca62e584fad47ce8d52e1d72f572f75846c90c50171204b8'}],
         "source": 'NeqSim process/safety/fire/PfpDemandCalculator.java',
         "verification": 'partially_verified',
@@ -5331,7 +5331,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.pipe': {
         "calc_id": 'process.pipe',
         "name": 'Pipe',
-        "spec": {'path': 'specs/models/process/pipe.toml', 'sha256': '3bc1cbdfd849239c20d586871b4d769c426208db43eb5fb80c9924530fd5df42'},
+        "spec": {'path': 'specs/models/process/pipe.toml', 'sha256': '519cc8460dd6cc365a0288f434fe4c1e328e6bc9296bd1e81d9c1e42d1f85d2e'},
         "code": [{'path': 'python/src/azoth/process/reference/pipe.py', 'sha256': 'da0df9ab9d15bcab8a8881ae7bc566b03916f535c785e325fe46c9a7dd5cbbad'}, {'path': 'crates/azoth-process/src/models/pipe.rs', 'sha256': 'a189cad2466bf1cd9a649bd028ca883651c03dcfe0547e3a6ed234c6292047f4'}],
         "source": 'NeqSim process/equipment/pipeline/AdiabaticPipe.java',
         "verification": 'partially_verified',
@@ -5342,7 +5342,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.pipe_fire_rupture': {
         "calc_id": 'process.pipe_fire_rupture',
         "name": 'Pipe fire rupture',
-        "spec": {'path': 'specs/models/process/pipe_fire_rupture.toml', 'sha256': '83ce1775c9ac95fc6e752257e07e6b3bb25c56285dee374eaf308c857168aa02'},
+        "spec": {'path': 'specs/models/process/pipe_fire_rupture.toml', 'sha256': 'd120379a4cbf1e02a547b6c0f442c6e402876adcd91ad5562d2d7f81bb01dc77'},
         "code": [{'path': 'python/src/azoth/process/reference/pipe_fire_rupture.py', 'sha256': '62b1400f481a2e000444eb498e3f9f05e4e313c25db091f348b6171766099800'}, {'path': 'crates/azoth-process/src/models/pipe_fire_rupture.rs', 'sha256': 'fa96bc98e121b48a279e1a765c8543a334582ed4ae64dd9acee4601f57b2f03f'}],
         "source": 'NeqSim process/safety/rupture/PipeFireRuptureStudy.java',
         "verification": 'partially_verified',
@@ -5353,7 +5353,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.pipe_fire_rupture_material': {
         "calc_id": 'process.pipe_fire_rupture_material',
         "name": 'Pipe fire-rupture material',
-        "spec": {'path': 'specs/models/process/pipe_fire_rupture_material.toml', 'sha256': 'ddd53e213bccfb39a1789999bd3d8895ab83eba7dbb1969fd2250e3f20c2b15d'},
+        "spec": {'path': 'specs/models/process/pipe_fire_rupture_material.toml', 'sha256': 'a8ad062395c71c60391dfb15716a7bd60bf1f5120c3fe02109962438d58323b4'},
         "code": [{'path': 'python/src/azoth/process/reference/pipe_fire_rupture_material.py', 'sha256': '3eb149a99cc1b8d9c74451db667dfa27487f028f851556d439b65288a8de14ff'}, {'path': 'crates/azoth-process/src/models/pipe_fire_rupture_material.rs', 'sha256': '7471f34665f26baddd3dd4b20fcba077f2c8f785165d8d1f07d669eca65ef750'}],
         "source": 'NeqSim process/safety/rupture/PipeFireRuptureMaterial.java',
         "verification": 'partially_verified',
@@ -5364,7 +5364,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.pipeline_pressure_protection': {
         "calc_id": 'process.pipeline_pressure_protection',
         "name": 'Pipeline pressure protection',
-        "spec": {'path': 'specs/models/process/pipeline_pressure_protection.toml', 'sha256': 'debc8cbcd19b81a780505bc5852e75e28eb6b58f27ed5042c2e8829c14b4d1df'},
+        "spec": {'path': 'specs/models/process/pipeline_pressure_protection.toml', 'sha256': 'c2f5dbfbd5c21f8f456b9a0d640c75e3cbfb267634368e0867845a0821a7790c'},
         "code": [{'path': 'python/src/azoth/process/reference/pipeline_pressure_protection.py', 'sha256': '79e2a62c9656209014e256795f2924d4bb094585931430e7a9d437947df05a71'}, {'path': 'crates/azoth-process/src/models/pipeline_pressure_protection.rs', 'sha256': 'b328a9e667768ba934b3c62a1d95683c0a319bc1a813924f60de33a320b41ad5'}],
         "source": 'NeqSim process/safety/overpressure/PipelinePressureProtectionCalculator.java',
         "verification": 'partially_verified',
@@ -5375,7 +5375,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.piping_fiv_gas': {
         "calc_id": 'process.piping_fiv_gas',
         "name": 'Gas-line flow-induced vibration screening',
-        "spec": {'path': 'specs/models/process/piping_fiv_gas.toml', 'sha256': 'ae24599ed177fe57c8d4e014eeb2d3007d7e8badb6dd6da2d0a268a4077c912a'},
+        "spec": {'path': 'specs/models/process/piping_fiv_gas.toml', 'sha256': 'fbff9ad65a98bd2ee36845dee6cc2ee0df65c0d28290697158ede124e12a6002'},
         "code": [{'path': 'python/src/azoth/process/reference/piping_fiv_gas.py', 'sha256': '4b96853c6bb69dc880582de1191c7032ec3d7e55928a7ef032dee535ed114efe'}, {'path': 'crates/azoth-process/src/models/piping_fiv_gas.rs', 'sha256': '3b676f5f9fcd6d03330c83bdf638617678d9d23eb40e3756cc7d2e40cfa610f9'}],
         "source": 'NeqSim process/safety/vibration/PipingFivScreening.java',
         "verification": 'partially_verified',
@@ -5386,7 +5386,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.piping_fiv_liquid': {
         "calc_id": 'process.piping_fiv_liquid',
         "name": 'Liquid-line flow-induced vibration screening',
-        "spec": {'path': 'specs/models/process/piping_fiv_liquid.toml', 'sha256': 'ddf8cf837f2b7362dc9527eda24c2063b92060e982583c8d23560518c809c81e'},
+        "spec": {'path': 'specs/models/process/piping_fiv_liquid.toml', 'sha256': '5bc8d44742035a1259df6916c97c07d7c6bdda3ee5652654a4a91602df0904e0'},
         "code": [{'path': 'python/src/azoth/process/reference/piping_fiv_liquid.py', 'sha256': 'e5b14cc1efff9fd36b018d27dfb36211c9ab93c109d55f66118213a6e5535ec8'}, {'path': 'crates/azoth-process/src/models/piping_fiv_liquid.rs', 'sha256': 'fff4d53104c876d88a0bddc46ff17bae466365b7bd1a83ffb41d0020c941bfbe'}],
         "source": 'NeqSim process/safety/vibration/PipingFivScreening.java',
         "verification": 'partially_verified',
@@ -5397,7 +5397,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.plug_flow_reactor': {
         "calc_id": 'process.plug_flow_reactor',
         "name": 'Plug-flow reactor',
-        "spec": {'path': 'specs/models/process/plug_flow_reactor.toml', 'sha256': '17f9b77f4815154fab6905a1012a36b3e94e9cd82bade6e6e596cb5cca8e90c7'},
+        "spec": {'path': 'specs/models/process/plug_flow_reactor.toml', 'sha256': '468790c4f78061e4308aee5ec2975435b470276c6239feab260509c500b46cf6'},
         "code": [{'path': 'python/src/azoth/process/reference/plug_flow_reactor.py', 'sha256': '3fe8cb49a956d68e8fb99479d6190fa441a299e20e995e50659d7685b5184f15'}, {'path': 'crates/azoth-process/src/models/plug_flow_reactor.rs', 'sha256': '4f5680f777625df5480ff85de7d8c3f03cde193eb453b3c8b0b4965f9c1cb1b2'}],
         "source": 'NeqSim process/equipment/reactor/PlugFlowReactor.java',
         "verification": 'partially_verified',
@@ -5408,7 +5408,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.pool_fire': {
         "calc_id": 'process.pool_fire',
         "name": 'Pool fire radiation',
-        "spec": {'path': 'specs/models/process/pool_fire.toml', 'sha256': '4da7ad1fbf09e323632d9ab582d1502c33799d43697bcf7f17782aef7dc8a463'},
+        "spec": {'path': 'specs/models/process/pool_fire.toml', 'sha256': 'eca4c3033b342916925b78db3272f0abc1e8db3a0e4460b2462d3810c2d00272'},
         "code": [{'path': 'python/src/azoth/process/reference/pool_fire.py', 'sha256': '3e8b44ac865135ab7fb02b5480e0112f66f38b7e2ac6319a1b02a47fba13e55e'}, {'path': 'crates/azoth-process/src/models/pool_fire.rs', 'sha256': '22d7c7eeecb935cbe098d5cafd0683e9b41c97c5b19630c83c332b77c38fa4a6'}],
         "source": 'NeqSim process/safety/fire/PoolFireModel.java',
         "verification": 'partially_verified',
@@ -5419,7 +5419,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.porous_media_self_heating': {
         "calc_id": 'process.porous_media_self_heating',
         "name": 'Porous media self-heating',
-        "spec": {'path': 'specs/models/process/porous_media_self_heating.toml', 'sha256': '25fd1c8e98fb42330667ada04adc64e29034fa058e21fd3f57d144cbe0768182'},
+        "spec": {'path': 'specs/models/process/porous_media_self_heating.toml', 'sha256': '0cba7064a89af4d201f9988348c2a67382f9c620ff518d6cdb70ccef29046b70'},
         "code": [{'path': 'python/src/azoth/process/reference/porous_media_self_heating.py', 'sha256': '58142c78b9580fe392ed00bac6c106a80ded1e043b3ba76a7eb8ad5a0f4c9871'}, {'path': 'crates/azoth-process/src/models/porous_media_self_heating.rs', 'sha256': '586751c98883610b4561658f85efdd1d56f903935a02f9e53afd36c01215f0b0'}],
         "source": 'NeqSim process/safety/selfheating/PorousMediaSelfHeatingAnalyzer.java',
         "verification": 'partially_verified',
@@ -5430,7 +5430,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.prescribed_slip_release': {
         "calc_id": 'process.prescribed_slip_release',
         "name": 'Prescribed-slip orifice release',
-        "spec": {'path': 'specs/models/process/prescribed_slip_release.toml', 'sha256': '99d9ad314095c8983cb944b739c5d08e843beccd0a921e069fa0fb0aad7e5421'},
+        "spec": {'path': 'specs/models/process/prescribed_slip_release.toml', 'sha256': 'aa68365c51a5c4063e28292ff449d00448b2799d7abbad066ed00a6befd920a1'},
         "code": [{'path': 'python/src/azoth/process/reference/prescribed_slip_release.py', 'sha256': '61f936140a416316bd87c08a56c918df70551877aa779e1a4450f46cda3cf0bb'}, {'path': 'crates/azoth-process/src/models/prescribed_slip_release.rs', 'sha256': 'b9b551ea67476c1e20d26b5afb25255dfadd507423e844de8595c3cf0540965a'}],
         "source": 'NeqSim process/safety/release/SlipCorrectedHomogeneousEquilibriumReleaseModel.java',
         "verification": 'partially_verified',
@@ -5441,7 +5441,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.probit': {
         "calc_id": 'process.probit',
         "name": 'Probit dose-response',
-        "spec": {'path': 'specs/models/process/probit.toml', 'sha256': '223e9d0aa916bfd9067a99f9d3c7ada9a5cd436a2aaf3d6ae7d3c1bf325310e0'},
+        "spec": {'path': 'specs/models/process/probit.toml', 'sha256': 'f09a5ecf06a694be13d524c114fb567276589bf375e46e7a9d39da0f490db720'},
         "code": [{'path': 'python/src/azoth/process/reference/probit.py', 'sha256': 'eac5939015f6fef3e213c9991674751effebb6e2dc4d3229dd1aa8cfd7b01a03'}, {'path': 'crates/azoth-process/src/models/probit.rs', 'sha256': '661328842ba6158ad2b2b7d4c107ab6c6b6a5829251542fd2145ec4c84cd537e'}],
         "source": 'NeqSim process/safety/dispersion/ProbitModel.java',
         "verification": 'partially_verified',
@@ -5452,7 +5452,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.process_cost_estimate': {
         "calc_id": 'process.process_cost_estimate',
         "name": 'Process cost estimate',
-        "spec": {'path': 'specs/models/process/process_cost_estimate.toml', 'sha256': 'fa645dd73cba0408f2ed1ee308644f272a177967d52ea7aafe21a04bf7ccb45c'},
+        "spec": {'path': 'specs/models/process/process_cost_estimate.toml', 'sha256': 'dc0134f639757fb256e7517540871328d38e30d381120a50a4a76f2a66e4714a'},
         "code": [{'path': 'python/src/azoth/process/reference/process_cost_estimate.py', 'sha256': '56a096553e09912cc5afc74d76d9f23051b03dfab16d5fa28de0806360bc98a6'}, {'path': 'crates/azoth-process/src/models/process_cost_estimate.rs', 'sha256': 'e37ebb71a6b38964aabd09f6c00cd5569f2a36db8183348c0c05d90bd67d6bda'}],
         "source": 'NeqSim process/costestimation/ProcessCostEstimate.java',
         "verification": 'partially_verified',
@@ -5463,7 +5463,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.psv_fire_sizing': {
         "calc_id": 'process.psv_fire_sizing',
         "name": 'PSV fire sizing',
-        "spec": {'path': 'specs/models/process/psv_fire_sizing.toml', 'sha256': 'b0ff7c1e70da55bb515a7a6d99554f0fa96499e8a888a6b510cd1e6be4c00397'},
+        "spec": {'path': 'specs/models/process/psv_fire_sizing.toml', 'sha256': '5e55970bcf2337f6fef70a1e4854c81d91dd8a7173647f56b754972fafe8299c'},
         "code": [{'path': 'python/src/azoth/process/reference/psv_fire_sizing.py', 'sha256': '41af53ee028a290d5f3661a90d81b3332e4ed9ef11688d5a71330349ba34e4d2'}, {'path': 'crates/azoth-process/src/models/psv_fire_sizing.rs', 'sha256': '4fe8480955e2b89e5099ff5af33aaf2a4e31ec0cd3d4bc114aeb1a5190944a5f'}],
         "source": 'NeqSim process/util/fire/ReliefValveSizing.java',
         "verification": 'partially_verified',
@@ -5474,7 +5474,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.psv_sizing': {
         "calc_id": 'process.psv_sizing',
         "name": 'PSV sizing',
-        "spec": {'path': 'specs/models/process/psv_sizing.toml', 'sha256': '4cecaf00c7cf13605308d894ea363c5e10ddc3d3e1f1059bdcfa9f0faa0e250d'},
+        "spec": {'path': 'specs/models/process/psv_sizing.toml', 'sha256': '3d09271b9b2936179a38cbb0c3cd154923a521aa89f81508ad4a789057946828'},
         "code": [{'path': 'python/src/azoth/process/reference/psv_sizing.py', 'sha256': 'bd924a00fa3bb747c661a7bdc828d55a1bce97a6d50513b04f953859f38407c3'}, {'path': 'crates/azoth-process/src/models/psv_sizing.rs', 'sha256': 'b2414cf1d7caef7dcad205d2c052aad9dfecfea52077dcd43d71fc498a607bb5'}],
         "source": 'NeqSim process/util/fire/ReliefValveSizing.java',
         "verification": 'partially_verified',
@@ -5485,7 +5485,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.psv_valve': {
         "calc_id": 'process.psv_valve',
         "name": 'PSV latch and relief flow',
-        "spec": {'path': 'specs/models/process/psv_valve.toml', 'sha256': 'cf754a68f931133c5accdec59badb0c395aa5b92d4195b5c4644aff971cb9ee7'},
+        "spec": {'path': 'specs/models/process/psv_valve.toml', 'sha256': 'db693c5f709c35c8859ddc7b088e22acedddb8f66cf96aba9e94b3b2b5b7db6c'},
         "code": [{'path': 'python/src/azoth/process/reference/psv_valve.py', 'sha256': 'bcf27899d5dc1e52b07d3da9490256aef0492ae6e758d667804ca131756accef'}, {'path': 'crates/azoth-process/src/models/psv_valve.rs', 'sha256': '5bf488d2c434a7660d63040405ebe914a568fe88e98a6d50b8e0b10eaf8d5d3d'}],
         "source": 'NeqSim process/safety/depressurization/PsvValveModel.java',
         "verification": 'partially_verified',
@@ -5496,7 +5496,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.pump': {
         "calc_id": 'process.pump',
         "name": 'Pump',
-        "spec": {'path': 'specs/models/process/pump.toml', 'sha256': '3a0ba34bb1a077b65d3dd1e4680d73fb401ad3977effeebdf21b56481799e0ca'},
+        "spec": {'path': 'specs/models/process/pump.toml', 'sha256': '2ddba72d0154430019190016067f3b7872643a62ee77b76d9e911cd2e01ca43a'},
         "code": [{'path': 'python/src/azoth/process/reference/pump.py', 'sha256': '1db61a8f8cea134858b0fdacb254beea2d303005415473afbd35f524e325fcb8'}, {'path': 'crates/azoth-process/src/models/pump.rs', 'sha256': '0a98fe791dc98d2004e0921a1b29effbb8a8f585d9a1b011e4dc1ce4fb09d857'}],
         "source": 'NeqSim process/equipment/pump/Pump.java and process/equipment/pump/PumpChart.java',
         "verification": 'partially_verified',
@@ -5507,7 +5507,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.pump_deadhead': {
         "calc_id": 'process.pump_deadhead',
         "name": 'Pump deadhead and minimum-flow temperature rise',
-        "spec": {'path': 'specs/models/process/pump_deadhead.toml', 'sha256': '785016b5cd5cf894e75be8bf27a38047ee64b83ec8a42178c5ded3ecc48cccec'},
+        "spec": {'path': 'specs/models/process/pump_deadhead.toml', 'sha256': 'eaf3e05c9d646cb302545fe64fc2a917b7eb6a74a1dac8f33649d3c24beca365'},
         "code": [{'path': 'python/src/azoth/process/reference/pump_deadhead.py', 'sha256': 'fd92ca78abaa9be2472ff77dac32774a0c68fb86a1236e930cb1b9886711c4eb'}, {'path': 'crates/azoth-process/src/models/pump_deadhead.rs', 'sha256': '4b38b5ee0aac51ce3cb8950c2f7827b9526f3c128c46274917ffc9a9a1761113'}],
         "source": 'NeqSim process/safety/pump/PumpDeadheadAnalyzer.java',
         "verification": 'partially_verified',
@@ -5518,7 +5518,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.ranz_marshall_release': {
         "calc_id": 'process.ranz_marshall_release',
         "name": 'Ranz-Marshall component-transfer orifice release',
-        "spec": {'path': 'specs/models/process/ranz_marshall_release.toml', 'sha256': 'd9ba74283467772dabf8eacff3c637253fbca7221f1af6533a5cd642054d3a0b'},
+        "spec": {'path': 'specs/models/process/ranz_marshall_release.toml', 'sha256': 'dd716604e96613a3a337bb3f9c1d1c54c24d23ee6e904305e0cf019132b01bba'},
         "code": [{'path': 'python/src/azoth/process/reference/ranz_marshall_release.py', 'sha256': '853878fb5dc81ded62ecdc9b42660fcfc6a15051757907843064d103ccb07c1a'}, {'path': 'crates/azoth-process/src/models/ranz_marshall_release.rs', 'sha256': '570513572cbf2c6fda4efdf7a3ecc9cc938c8c3a04aec70e35cb1a5a097564e0'}],
         "source": 'NeqSim process/safety/release/RanzMarshallFiniteRateReleaseModel.java',
         "verification": 'partially_verified',
@@ -5529,7 +5529,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.rate_based_packed_column': {
         "calc_id": 'process.rate_based_packed_column',
         "name": 'Rate-based packed column',
-        "spec": {'path': 'specs/models/process/rate_based_packed_column.toml', 'sha256': 'ff982b63040b2d87863a3e8ad8f3c9d34d0f5ba16b495f3bed8914a4eb1d82a6'},
+        "spec": {'path': 'specs/models/process/rate_based_packed_column.toml', 'sha256': '52e0e45d66f7e1be3ffb01ae1d2ee5874849f09959a54adab2bd2722d2b58df9'},
         "code": [{'path': 'python/src/azoth/process/reference/rate_based_packed_column.py', 'sha256': '597c754342950255f49cb26068dfa148e3804a0a84af92dea36c860eb910cc43'}, {'path': 'crates/azoth-process/src/models/rate_based_packed_column.rs', 'sha256': '3b1e429770d48e9b29f2e5f989a423692637d2b9e25035615c61f0274332c20c'}],
         "source": 'NeqSim process/equipment/distillation/RateBasedPackedColumn.java',
         "verification": 'partially_verified',
@@ -5540,7 +5540,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.real_gas_fanno_release': {
         "calc_id": 'process.real_gas_fanno_release',
         "name": 'Real-gas Fanno pipe release',
-        "spec": {'path': 'specs/models/process/real_gas_fanno_release.toml', 'sha256': '51869af901aef5066313a13811dc6abc0d1072ab6ec1c8fcbe3039773b55320e'},
+        "spec": {'path': 'specs/models/process/real_gas_fanno_release.toml', 'sha256': '0782ce45fb667ffa4d6f496d462d57fc24ec839e384f2436e4b90d2bce543e7b'},
         "code": [{'path': 'python/src/azoth/process/reference/real_gas_fanno_release.py', 'sha256': 'd858f989b8ec3d9f9f6679d22d04880832d389e82d49b88d13946f85a3a44326'}, {'path': 'crates/azoth-process/src/models/real_gas_fanno_release.rs', 'sha256': '475e255f875c482713188d01f91dce06693ed321ca4b41eaa046de94f814d536'}],
         "source": 'NeqSim process/safety/release/RealGasFannoPipeReleaseModel.java',
         "verification": 'partially_verified',
@@ -5551,7 +5551,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.relief_disposal_network': {
         "calc_id": 'process.relief_disposal_network',
         "name": 'Relief disposal network',
-        "spec": {'path': 'specs/models/process/relief_disposal_network.toml', 'sha256': 'e2fbb79e9596e8cba7ab7ee28ea02cd3dc84d185ab1949928ef0c5bd95e177be'},
+        "spec": {'path': 'specs/models/process/relief_disposal_network.toml', 'sha256': 'd8ce3401f160ed3ee23a5a556b44ae1c445baeeff1ccf4aaf3a235e639f0284e'},
         "code": [{'path': 'python/src/azoth/process/reference/relief_disposal_network.py', 'sha256': '54d4c718af23ebd5bd1a94cfd3dc63178c5f146799df75d3be4e8c4cc96ca50f'}, {'path': 'crates/azoth-process/src/models/relief_disposal_network.rs', 'sha256': '558962fca145766280ccfe3d4ef18712dfb807e79648e3535705daeb595238ab'}],
         "source": 'NeqSim process/safety/overpressure/ReliefDisposalNetwork.java',
         "verification": 'partially_verified',
@@ -5562,7 +5562,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.risk_matrix': {
         "calc_id": 'process.risk_matrix',
         "name": 'Risk matrix',
-        "spec": {'path': 'specs/models/process/risk_matrix.toml', 'sha256': '059f57cbe41b71b3b09e1057fd8116fd2ac6a24cee2b83d9bfc3dee3835393d7'},
+        "spec": {'path': 'specs/models/process/risk_matrix.toml', 'sha256': '0e49c586b495835272e3d9aee90bb97cbb0644206065c98e16e1ec783c0a1447'},
         "code": [{'path': 'python/src/azoth/process/reference/risk_matrix.py', 'sha256': 'b20275554127998a97b2f14668c58be5f57f14cb236f75e758e9ad791f672875'}, {'path': 'crates/azoth-process/src/models/risk_matrix.rs', 'sha256': 'f926aae81f654740261b7808d94ecb13e62eafee7590843076c04197de7931a2'}],
         "source": 'NeqSim process/safety/risk/RiskMatrix.java',
         "verification": 'partially_verified',
@@ -5573,7 +5573,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.runaway_reaction': {
         "calc_id": 'process.runaway_reaction',
         "name": 'Runaway reaction screening',
-        "spec": {'path': 'specs/models/process/runaway_reaction.toml', 'sha256': 'fbc675736a802e12472968a45082ca4a428de9ea2948cc57fa59c42c07b04f80'},
+        "spec": {'path': 'specs/models/process/runaway_reaction.toml', 'sha256': 'e202a2f6ad0ac135ea05a948ffb5f71086dd745c8b3b1a977415736589defddf'},
         "code": [{'path': 'python/src/azoth/process/reference/runaway_reaction.py', 'sha256': '201b43ff1e1916dad856a8eb3cba56ca331e142155f835381762be9762e663ca'}, {'path': 'crates/azoth-process/src/models/runaway_reaction.rs', 'sha256': '4cd0bd1265038c75e8e6e0c3b56c23f5657656f23729cffaf932b1d9e037d687'}],
         "source": 'NeqSim process/safety/reaction/RunawayReactionAnalyzer.java',
         "verification": 'partially_verified',
@@ -5584,7 +5584,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.s001_clause10_review': {
         "calc_id": 'process.s001_clause10_review',
         "name": 'NORSOK S-001 Clause 10 review',
-        "spec": {'path': 'specs/models/process/s001_clause10_review.toml', 'sha256': 'c0536b083084cb25d65b366fe89677c79ecd1b049eda0bf5cad851311ccc09ab'},
+        "spec": {'path': 'specs/models/process/s001_clause10_review.toml', 'sha256': 'c5b4aa055eb6a1e79c7063f212b02a267240464a2c888cbc331972e264e0a29a'},
         "code": [{'path': 'python/src/azoth/process/reference/s001_clause10_review.py', 'sha256': '9069b6297baf35f637d5624bfb4bb3f3a37a9c57166e345b3cda32bfe3a11924'}, {'path': 'crates/azoth-process/src/models/s001_clause10_review.rs', 'sha256': '91d567995bcb9606a372765dbcda7507e42651aef5a5f8dbf72eadbe7aa5b56b'}],
         "source": 'NeqSim process/safety/processsafetysystem/ProcessSafetySystemReviewEngine.java',
         "verification": 'partially_verified',
@@ -5595,7 +5595,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.s001_secondary_pressure_protection': {
         "calc_id": 'process.s001_secondary_pressure_protection',
         "name": 'NORSOK S-001 secondary pressure protection',
-        "spec": {'path': 'specs/models/process/s001_secondary_pressure_protection.toml', 'sha256': 'e1f6f492af101e5c577842fe6758b6ddef0e772557f6b57f4de982560d288e0e'},
+        "spec": {'path': 'specs/models/process/s001_secondary_pressure_protection.toml', 'sha256': 'ed37475b090c2590fb3a9bf73d939db564b5d02cc6ed788247e7cee63754d8e6'},
         "code": [{'path': 'python/src/azoth/process/reference/s001_secondary_pressure_protection.py', 'sha256': '553ecec1633708b8fcef6fbe61e97505d46dbd9bf76cb67ed022bb1a73102a65'}, {'path': 'crates/azoth-process/src/models/s001_secondary_pressure_protection.rs', 'sha256': 'cf016d03c7009cee57d257a564ed60ccaf43c966f145e196af8fd476d5a8eaf2'}],
         "source": 'NeqSim process/safety/processsafetysystem/S001SecondaryPressureProtectionCriteria.java',
         "verification": 'partially_verified',
@@ -5606,8 +5606,8 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.safety_envelope': {
         "calc_id": 'process.safety_envelope',
         "name": 'Safety envelope',
-        "spec": {'path': 'specs/models/process/safety_envelope.toml', 'sha256': '7865ae481afbf78e59392da434711beb7452aa69397f7c895e9b64150a1fecbc'},
-        "code": [{'path': 'python/src/azoth/process/reference/safety_envelope.py', 'sha256': 'a1f710cfaac9539fb7217d0ab8f5df4b64edd52e7ac71655b0fd8ae4b8524f80'}, {'path': 'crates/azoth-process/src/models/safety_envelope.rs', 'sha256': '6027cfb68b37b722621fb0272d12cbe066d4befa84e036d909c63002f838e6da'}],
+        "spec": {'path': 'specs/models/process/safety_envelope.toml', 'sha256': 'd27ba93b8401edf79d1823c7bb100f1ef1efe867e61d74d6128b06b3a4a3dfe6'},
+        "code": [{'path': 'python/src/azoth/process/reference/safety_envelope.py', 'sha256': '3ff8b7d233047ee4d250327a9f866b4f638e6dc858d4ebd8eb3e8db459f2496f'}, {'path': 'crates/azoth-process/src/models/safety_envelope.rs', 'sha256': '87980dfd020781791df965a402573673addd14809ef433943d0bc11e6400b7a3'}],
         "source": 'NeqSim process/safety/envelope/SafetyEnvelopeCalculator.java',
         "verification": 'partially_verified',
         "validation_cases": 0,
@@ -5617,7 +5617,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.safety_instrumented_function': {
         "calc_id": 'process.safety_instrumented_function',
         "name": 'Safety instrumented function',
-        "spec": {'path': 'specs/models/process/safety_instrumented_function.toml', 'sha256': '19f8917e92336ca5d7eb06af4098f92c8e53d082a9776a81765f1647c5bac590'},
+        "spec": {'path': 'specs/models/process/safety_instrumented_function.toml', 'sha256': '44f6327559ce4b3a059240ab49a8eca4ddc21657eb740ec00224a40214bd1c10'},
         "code": [{'path': 'python/src/azoth/process/reference/safety_instrumented_function.py', 'sha256': 'f5fcf0e64dad20641990f61e729a55d4ffcb9d6aef85dc1f6fe1e7124899992f'}, {'path': 'crates/azoth-process/src/models/safety_instrumented_function.rs', 'sha256': '777345bc37cc7d9ff47c71af88bff4dd437c87b5098262bef4e91fc59ae7297c'}],
         "source": 'NeqSim process/safety/risk/sis/SafetyInstrumentedFunction.java',
         "verification": 'partially_verified',
@@ -5628,7 +5628,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.safety_system_performance': {
         "calc_id": 'process.safety_system_performance',
         "name": 'Safety-system performance assessment',
-        "spec": {'path': 'specs/models/process/safety_system_performance.toml', 'sha256': '71e2f305c1e17c256baf6600dc985acc1018ca3aa9406b0f239cc5bd4a089b95'},
+        "spec": {'path': 'specs/models/process/safety_system_performance.toml', 'sha256': '29e951edfa6da2777435e6876b49bd4ade71a6db9f81b0b1a9bbe1130ea3b226'},
         "code": [{'path': 'python/src/azoth/process/reference/safety_system_performance.py', 'sha256': '2398d8286c111f438bc71b5ffd3171a4cb0267f2a992c57b57f9ca0b4e5a1050'}, {'path': 'crates/azoth-process/src/models/safety_system_performance.rs', 'sha256': 'a191bbfd3dc0ea86afebfcdb4b56bc82c842a20546aa9df348f1e348e703367a'}],
         "source": 'NeqSim process/safety/barrier/SafetySystemPerformanceAnalyzer.java',
         "verification": 'partially_verified',
@@ -5639,7 +5639,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.self_heating_induction': {
         "calc_id": 'process.self_heating_induction',
         "name": 'Self-heating induction time',
-        "spec": {'path': 'specs/models/process/self_heating_induction.toml', 'sha256': 'c2b43b9d39f7f5bcd6446032dff2ca45e831171ae9a6d33f754d29180f4a970c'},
+        "spec": {'path': 'specs/models/process/self_heating_induction.toml', 'sha256': '5578c87f649afcb2bc0e860c11f2301edd8aad139c8b81741d2a465429a0fe57'},
         "code": [{'path': 'python/src/azoth/process/reference/self_heating_induction.py', 'sha256': 'aa9909772555015b3b33944ea5073312cd3c896924e4e5d060c7fb2a793d4261'}, {'path': 'crates/azoth-process/src/models/self_heating_induction.rs', 'sha256': 'b2bbf502b5597b23d00a1f9c7f1be686acb340d922bbc2835be1fb923135232b'}],
         "source": 'NeqSim process/safety/selfheating/SelfHeatingInductionSolver.java',
         "verification": 'partially_verified',
@@ -5650,7 +5650,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.semenov_self_heating': {
         "calc_id": 'process.semenov_self_heating',
         "name": 'Semenov self-heating',
-        "spec": {'path': 'specs/models/process/semenov_self_heating.toml', 'sha256': '78b39e9f9cf919117b4492cde379bf717cc7e58332decfb75f043e77fe078692'},
+        "spec": {'path': 'specs/models/process/semenov_self_heating.toml', 'sha256': '5d947ce16a49b562ef8242588792077a8e5bdd8ddda0c5f08a45e87811aefc6f'},
         "code": [{'path': 'python/src/azoth/process/reference/semenov_self_heating.py', 'sha256': '33bea41bc202749b257eb3a1690a082f7169b87f5280528201a5e243e8143051'}, {'path': 'crates/azoth-process/src/models/semenov_self_heating.rs', 'sha256': '723afd053eec84121644512e2119f0c8bf1db5d83d4136fe0fb4327a9bb242e2'}],
         "source": 'NeqSim process/safety/selfheating/SemenovSelfHeatingAnalyzer.java',
         "verification": 'partially_verified',
@@ -5661,8 +5661,8 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.separator': {
         "calc_id": 'process.separator',
         "name": 'Separator',
-        "spec": {'path': 'specs/models/process/separator.toml', 'sha256': 'f01c99616c0490c90ba6f3cf40a3e4e8fb22996affb3449bf4cedf637e734171'},
-        "code": [{'path': 'python/src/azoth/process/reference/separator.py', 'sha256': '5b71eea91965edab4af378d155234653b02e1c57e56d17acf770f90ac04aa0b5'}, {'path': 'crates/azoth-process/src/models/separator.rs', 'sha256': '30a62eb3372f567c89d4ab85473bcfabca60abb40a257733b52dd805ae90877c'}],
+        "spec": {'path': 'specs/models/process/separator.toml', 'sha256': 'dac1dca384c4b6a7587fb377d8c5cedd00263ac1c7b6899e7399342fcad79227'},
+        "code": [{'path': 'python/src/azoth/process/reference/separator.py', 'sha256': 'be051ecc808b5abc1687003a6f1dd2743d4cc2cc63ac2705b0f87e7a5bf7a9ea'}, {'path': 'crates/azoth-process/src/models/separator.rs', 'sha256': '30a62eb3372f567c89d4ab85473bcfabca60abb40a257733b52dd805ae90877c'}],
         "source": 'NeqSim process/equipment/separator/Separator.java',
         "verification": 'partially_verified',
         "validation_cases": 0,
@@ -5672,7 +5672,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.separator_capacity_assessment': {
         "calc_id": 'process.separator_capacity_assessment',
         "name": 'Separator capacity assessment',
-        "spec": {'path': 'specs/models/process/separator_capacity_assessment.toml', 'sha256': '0159620612ba533046ff70439c32cb160b6b2ee53b8ec4fa4beb6ab85e677ba2'},
+        "spec": {'path': 'specs/models/process/separator_capacity_assessment.toml', 'sha256': '376a21339dc60a02022ca75ae7433a5a1883bd915b5d25afb663a5d49d928a87'},
         "code": [{'path': 'python/src/azoth/process/reference/separator_capacity_assessment.py', 'sha256': 'd44f68510b3e587267a0d22c16fcda6279c3a4792665c716f779d70050a7a158'}, {'path': 'crates/azoth-process/src/models/separator_capacity_assessment.rs', 'sha256': '5163245200d872af36e86f5950353ffa2963542b98062eeab492b18d1293aef7'}],
         "source": 'NeqSim process/equipment/separator/SeparatorCapacityAssessment.java',
         "verification": 'partially_verified',
@@ -5683,7 +5683,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.separator_performance': {
         "calc_id": 'process.separator_performance',
         "name": 'Separator performance calculator',
-        "spec": {'path': 'specs/models/process/separator_performance.toml', 'sha256': '18bb169fc897c390f7dd4e5440fb2e22c12657d6444e6c82c01b7b92fa3e85a8'},
+        "spec": {'path': 'specs/models/process/separator_performance.toml', 'sha256': 'ee8d5237741206a394c09cc3366447e893008175aa910aa33fd211513fdc7d40'},
         "code": [{'path': 'python/src/azoth/process/reference/separator_performance.py', 'sha256': 'a2430b5f1a49080f23588dc90c0691fb192361509815ac8e964c150850fda4a2'}, {'path': 'crates/azoth-process/src/models/separator_performance.rs', 'sha256': '6211935c008dc9a9f693b6b67ae830d724bc1df05e98c227c6839dad463d6f7a'}],
         "source": 'NeqSim process/equipment/separator/entrainment/SeparatorPerformanceCalculator.java',
         "verification": 'partially_verified',
@@ -5694,7 +5694,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.settle_out_pressure': {
         "calc_id": 'process.settle_out_pressure',
         "name": 'Settle-out pressure of connected gas volumes',
-        "spec": {'path': 'specs/models/process/settle_out_pressure.toml', 'sha256': 'e709e43d6d6c85c23ff5eab79d6060fcb4337d1428af4510d9cc694e019f67e0'},
+        "spec": {'path': 'specs/models/process/settle_out_pressure.toml', 'sha256': '345c983453e8c9ab289da4cbaaf1d1a3bff8c19bd6fc1156207e0aded6278f08'},
         "code": [{'path': 'python/src/azoth/process/reference/settle_out_pressure.py', 'sha256': '0d0e42f091f43c3d02c6c92bcb60d79ca4c96bf0c9ce844d80dea751b6f89e93'}, {'path': 'crates/azoth-process/src/models/settle_out_pressure.rs', 'sha256': '34a315e7489518d486209b3bf6e1aabd01728a66579020816bf3e3eabe25017f'}],
         "source": 'NeqSim process/safety/settleout/SettleOutPressureAnalyzer.java',
         "verification": 'partially_verified',
@@ -5705,7 +5705,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.shortcut_distillation_column': {
         "calc_id": 'process.shortcut_distillation_column',
         "name": 'Shortcut distillation column',
-        "spec": {'path': 'specs/models/process/shortcut_distillation_column.toml', 'sha256': '1e90321ed700fe2d0c3e24411a4ba821b0a273f0ae87baf2d49a1ed743f87afe'},
+        "spec": {'path': 'specs/models/process/shortcut_distillation_column.toml', 'sha256': 'e520e1804cff7c60daaf865025a65ca8121ce3a2fb29e5c149d4cff559574a17'},
         "code": [{'path': 'python/src/azoth/process/reference/shortcut_distillation_column.py', 'sha256': '3ffd929bd207a81425a1be34dd81c805a77c2691da4b28f5f2cfe4f08441a0f0'}, {'path': 'crates/azoth-process/src/models/shortcut_distillation_column.rs', 'sha256': '4fff7b05342360cd8a96d794d062cd28e4490dccbfeac3b7d4dc182848de645c'}],
         "source": 'NeqSim process/equipment/distillation/ShortcutDistillationColumn.java',
         "verification": 'partially_verified',
@@ -5716,7 +5716,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.sil_verification': {
         "calc_id": 'process.sil_verification',
         "name": 'SIL verification',
-        "spec": {'path': 'specs/models/process/sil_verification.toml', 'sha256': '3df763f81d9ae80c30be5977b8543362eed3e2443784f9a143328c818da4a4a4'},
+        "spec": {'path': 'specs/models/process/sil_verification.toml', 'sha256': 'f904b67c189a050626aa2b0cf305b7e7d11aea85c763e614987e6b130d86b857'},
         "code": [{'path': 'python/src/azoth/process/reference/sil_verification.py', 'sha256': '774365283e0fe9a3a8fa216fd68e6515281ac077fe32a9d9529b5465f608a16b'}, {'path': 'crates/azoth-process/src/models/sil_verification.rs', 'sha256': 'aa2118d60be13a4866bd1610373842b4dd33461622ed193c2df5ceb7e3c64c17'}],
         "source": 'NeqSim process/safety/risk/sis/SILVerificationResult.java',
         "verification": 'partially_verified',
@@ -5727,7 +5727,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.simple_amine_absorber': {
         "calc_id": 'process.simple_amine_absorber',
         "name": 'Simple amine absorber',
-        "spec": {'path': 'specs/models/process/simple_amine_absorber.toml', 'sha256': '2bdf2b4fb6d7e1a049b9fdc00b51fefc7c1a578d427c0358aa09461039c371f7'},
+        "spec": {'path': 'specs/models/process/simple_amine_absorber.toml', 'sha256': '2ee67665d9ec563ea2f39e165e2a9dd17be3ab83efb47e7c69c331dbb26c4702'},
         "code": [{'path': 'python/src/azoth/process/reference/simple_amine_absorber.py', 'sha256': 'bc5c17d3cc65f691863ef541ad7dde0cd909746b655b5859deb88c2127669c49'}, {'path': 'crates/azoth-process/src/models/simple_amine_absorber.rs', 'sha256': 'aef6833ce8dd484add35b51f1685b3376c98c5a272fb1caa176aef446d377458'}],
         "source": 'NeqSim process/equipment/absorber/SimpleAmineAbsorber.java',
         "verification": 'partially_verified',
@@ -5738,7 +5738,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.simple_amine_regenerator': {
         "calc_id": 'process.simple_amine_regenerator',
         "name": 'Simple amine regenerator',
-        "spec": {'path': 'specs/models/process/simple_amine_regenerator.toml', 'sha256': '9ea20f7b7f2831ace267a1b16482a24419a0e9aba14963da3c29ae502540508e'},
+        "spec": {'path': 'specs/models/process/simple_amine_regenerator.toml', 'sha256': 'af939dbea4a5ec3779f122a84ab84abe9093dfbd3ff5ae1273c9442a8b4aef9c'},
         "code": [{'path': 'python/src/azoth/process/reference/simple_amine_regenerator.py', 'sha256': 'dde12ea4bfef8b2cc0d44a6cf2d6eec033899b9359e664b044c15540d00fe379'}, {'path': 'crates/azoth-process/src/models/simple_amine_regenerator.rs', 'sha256': '67edbd924823bc1a67d289f2ae0e64440c981c12688be0ffea5f127ece80e3c0'}],
         "source": 'NeqSim process/equipment/absorber/SimpleAmineRegenerator.java',
         "verification": 'partially_verified',
@@ -5749,7 +5749,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.simple_teg_absorber': {
         "calc_id": 'process.simple_teg_absorber',
         "name": 'Simple TEG absorber',
-        "spec": {'path': 'specs/models/process/simple_teg_absorber.toml', 'sha256': 'a7b1f468a952344cdbfafba67b5827618e91a80fc0ae5b49be629f671067ea55'},
+        "spec": {'path': 'specs/models/process/simple_teg_absorber.toml', 'sha256': 'ed973ee550e994bd7b0e2639ccc75f07aeb6ae0b44fb8566d164f9cbfbe6c2a2'},
         "code": [{'path': 'python/src/azoth/process/reference/simple_teg_absorber.py', 'sha256': '3969c062aa0b301940f21ec9e18a68807cc73ba99b281e30d5f00dae46eb1288'}, {'path': 'crates/azoth-process/src/models/simple_teg_absorber.rs', 'sha256': 'c33de49d675382edbba59818a2bafb9af3cf6e35980ff833c0140e65ba7b4a3c'}],
         "source": 'NeqSim process/equipment/absorber/SimpleTEGAbsorber.java',
         "verification": 'partially_verified',
@@ -5760,7 +5760,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.splitter': {
         "calc_id": 'process.splitter',
         "name": 'Splitter',
-        "spec": {'path': 'specs/models/process/splitter.toml', 'sha256': '9ac2fe99f368d983a88d7167627596caa7894514752e5bff8bda37167bf4e636'},
+        "spec": {'path': 'specs/models/process/splitter.toml', 'sha256': '885495f09cdd2567cb2b27d57016f74eb2301ac336a3ca6c9e3ff6bfc5645f8a'},
         "code": [{'path': 'python/src/azoth/process/reference/splitter.py', 'sha256': '5efe3b4f73582e3a974e0499b4a1a44393a6f4032c082e97c7a210309873e0b1'}, {'path': 'crates/azoth-process/src/models/splitter.rs', 'sha256': '64cc6d492084d42309c3802ed5722a423421cda012319d3d2dca94218296884f'}],
         "source": 'NeqSim process/equipment/splitter/Splitter.java',
         "verification": 'partially_verified',
@@ -5771,7 +5771,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.stirred_tank_reactor': {
         "calc_id": 'process.stirred_tank_reactor',
         "name": 'Stirred-tank reactor',
-        "spec": {'path': 'specs/models/process/stirred_tank_reactor.toml', 'sha256': '0a12f7a928397d9047b2454f270a94a4e57f452164160e67252647926165afa0'},
+        "spec": {'path': 'specs/models/process/stirred_tank_reactor.toml', 'sha256': 'd6983048101bc5a5955c26e0e1cd7aca081eedf9a8bdf4de5d7c17bd34a7c155'},
         "code": [{'path': 'python/src/azoth/process/reference/stirred_tank_reactor.py', 'sha256': 'cad67f5e57cfc2ee9604fb7ecf976fb2836642cfde51c244037c0c668865c8a4'}, {'path': 'crates/azoth-process/src/models/stirred_tank_reactor.rs', 'sha256': '1a54e56dfa4497b5ea7c831520bfa454fdd4b032ecc12f94d51c6fa37467b016'}],
         "source": 'NeqSim process/equipment/reactor/StirredTankReactor.java',
         "verification": 'partially_verified',
@@ -5782,7 +5782,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.stripping_column': {
         "calc_id": 'process.stripping_column',
         "name": 'Stripping column',
-        "spec": {'path': 'specs/models/process/stripping_column.toml', 'sha256': '60890de501a6bd69c300aa5079e9e4f9c7740a7d115b2fdc6f5cf2aa9913cf39'},
+        "spec": {'path': 'specs/models/process/stripping_column.toml', 'sha256': '2f1b65bc2517af208aad3f0c14eb85d3baade0b95f2626a7021484ec35fd7f86'},
         "code": [{'path': 'python/src/azoth/process/reference/stripping_column.py', 'sha256': '95696ed694ba49ce87fae401e7156eb5f75d369ed94d6ff1676f961e6eb696de'}, {'path': 'crates/azoth-process/src/models/stripping_column.rs', 'sha256': '2a58f185f2cc27a85b361f732b3f7b287947bd9cf7871769e05cecb2c4625b8f'}],
         "source": 'NeqSim process/equipment/absorber/StrippingColumn.java',
         "verification": 'partially_verified',
@@ -5793,7 +5793,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.sts0131_gate': {
         "calc_id": 'process.sts0131_gate',
         "name": 'STS-0131 acceptance gate',
-        "spec": {'path': 'specs/models/process/sts0131_gate.toml', 'sha256': '077082a0a8e5268313e3d538164cced5f652adea3e97b150e2df34ba2773aed3'},
+        "spec": {'path': 'specs/models/process/sts0131_gate.toml', 'sha256': 'a1bdb6502799f26072d3802a4324c7d4f6ff40e5451c8222fe5220fdca4d3709'},
         "code": [{'path': 'python/src/azoth/process/reference/sts0131_gate.py', 'sha256': '3adaba362c2228b654efde41e3489137a1f4827a855a1d09861a7a5b11446aa2'}, {'path': 'crates/azoth-process/src/models/sts0131_gate.rs', 'sha256': '3befa8b6a6bf7d9d46583a856024d207d404f7414c4411be9337d7d7fe62af82'}],
         "source": 'NeqSim process/safety/compliance/Sts0131Gate.java',
         "verification": 'partially_verified',
@@ -5804,7 +5804,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.tank': {
         "calc_id": 'process.tank',
         "name": 'Tank',
-        "spec": {'path': 'specs/models/process/tank.toml', 'sha256': '1a9d24cbb2efe048096eacefca34b2484625a5b97dbfaae03c2c5f2910c19ac9'},
+        "spec": {'path': 'specs/models/process/tank.toml', 'sha256': '36ad8c370ba778aa753801f8d83acb4180db97feacdbc23e2801f7528918bce6'},
         "code": [{'path': 'python/src/azoth/process/reference/tank.py', 'sha256': 'bf406d71ebbc39ce9428087ead3cbc01cab68904e1249c8eaa0c2351c7c64d9d'}, {'path': 'crates/azoth-process/src/models/tank.rs', 'sha256': 'af47b4809776c7e24dd040a28a4f1e0a28dad51b304314f7e5de6e921d062698'}],
         "source": 'NeqSim process/equipment/tank/Tank.java',
         "verification": 'partially_verified',
@@ -5815,7 +5815,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.three_phase_separator': {
         "calc_id": 'process.three_phase_separator',
         "name": 'Three-phase separator',
-        "spec": {'path': 'specs/models/process/three_phase_separator.toml', 'sha256': '26c12a873b9f78d12a4a19cac236265b6db4cfc51b606b73093b9408fef959fb'},
+        "spec": {'path': 'specs/models/process/three_phase_separator.toml', 'sha256': '89771675abc3d77065698c6bd6f72dd40a91500ee0a54ad2883b5feedb734448'},
         "code": [{'path': 'python/src/azoth/process/reference/three_phase_separator.py', 'sha256': '08a3f4bc2f9fe3ce7bc2872f4de5180afc310f5175b27494eb6dc27d5c9ebb96'}, {'path': 'crates/azoth-process/src/models/three_phase_separator.rs', 'sha256': '1401191864f9dc825a12470b53bcc54d3e0852a8ee973d9a7f828b4c39ee38fe'}],
         "source": 'NeqSim process/equipment/separator/ThreePhaseSeparator.java',
         "verification": 'partially_verified',
@@ -5826,7 +5826,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.throttling_valve': {
         "calc_id": 'process.throttling_valve',
         "name": 'Throttling valve',
-        "spec": {'path': 'specs/models/process/throttling_valve.toml', 'sha256': 'cada0056a76d69e015450603f72ca13b5bd44af6255a91923e45766840affd2f'},
+        "spec": {'path': 'specs/models/process/throttling_valve.toml', 'sha256': '7319c7f398652c835e1fbd1ad44589effce128f5103f1d30ac91533ee9121101'},
         "code": [{'path': 'python/src/azoth/process/reference/throttling_valve.py', 'sha256': 'adc6533d190370df338c06119720732ba0ac5d7f53b049403ba9f600b6d85d11'}, {'path': 'crates/azoth-process/src/models/throttling_valve.rs', 'sha256': 'd50623e84425d10c27eb33d6fc71ef4b69c54a0d30381e198e14c8e1636fd813'}],
         "source": 'NeqSim process/equipment/valve/ThrottlingValve.java',
         "verification": 'partially_verified',
@@ -5837,7 +5837,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.topsides_facility_cost': {
         "calc_id": 'process.topsides_facility_cost',
         "name": 'Topsides facility cost',
-        "spec": {'path': 'specs/models/process/topsides_facility_cost.toml', 'sha256': '167d7f1da15c029b2b539ef050953e207a6214e5b0c88fab3621b3ae9d1713bf'},
+        "spec": {'path': 'specs/models/process/topsides_facility_cost.toml', 'sha256': 'c50ac904d516c1e096ddef56ecdb75377b62ecc9f8285ef365da5cee4877f7b2'},
         "code": [{'path': 'python/src/azoth/process/reference/topsides_facility_cost.py', 'sha256': '1aaf755ba9ae127ce68c62d21e5905296367a7ecaa0e8563c0c814b9c187161f'}, {'path': 'crates/azoth-process/src/models/topsides_facility_cost.rs', 'sha256': '19f1bf66911b248376b167f28fa529cddc358ea5ef073e69f57e5987d0605fa4'}],
         "source": 'NeqSim process/costestimation/topsides/TopsidesFacilityCostEstimator.java',
         "verification": 'partially_verified',
@@ -5848,7 +5848,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.toxic_library': {
         "calc_id": 'process.toxic_library',
         "name": 'Toxic-exposure thresholds',
-        "spec": {'path': 'specs/models/process/toxic_library.toml', 'sha256': 'fd85056200bc1efeaba547bfb1f717f6646265eaf290b3f25af7169a9891131c'},
+        "spec": {'path': 'specs/models/process/toxic_library.toml', 'sha256': 'eb9866bb8c3d5c2bc2ae07ddca68ee3e4b4ae0faf9cb96da722e26b1cd4e2ac8'},
         "code": [{'path': 'python/src/azoth/process/reference/toxic_library.py', 'sha256': '1ff4aa1fffbda58de92b9259cf921e1f9f33f8ac8c58158f60f6b0a33b8f0bd1'}, {'path': 'crates/azoth-process/src/models/toxic_library.rs', 'sha256': '09bba3353322df2991cfd87356977cffb95db07a6db59f47e66329a42b593c9d'}],
         "source": 'NeqSim process/safety/dispersion/ToxicLibrary.java',
         "verification": 'partially_verified',
@@ -5859,7 +5859,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.tr3001_compliance': {
         "calc_id": 'process.tr3001_compliance',
         "name": 'TR3001 compliance',
-        "spec": {'path': 'specs/models/process/tr3001_compliance.toml', 'sha256': 'bacd932a742f161fae25ec4f279a689b73ddc205b2b0611b8b050a19d3e96aa3'},
+        "spec": {'path': 'specs/models/process/tr3001_compliance.toml', 'sha256': 'e269662b47bead45d7f2e3912e7bd032c889f1f4c9b44c63d082accead087232'},
         "code": [{'path': 'python/src/azoth/process/reference/tr3001_compliance.py', 'sha256': '901b5321faaa83dde7258dff260c621cfd5d9d61bd2d0ff44adc50604a6f3acc'}, {'path': 'crates/azoth-process/src/models/tr3001_compliance.rs', 'sha256': '06a59522fad40e001177332b3f7f3cbf119ae96ac5254b89cb1731ec09c2c2f7'}],
         "source": 'NeqSim process/safety/overpressure/TR3001ComplianceChecker.java',
         "verification": 'partially_verified',
@@ -5870,7 +5870,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.trapped_inventory': {
         "calc_id": 'process.trapped_inventory',
         "name": 'Trapped inventory',
-        "spec": {'path': 'specs/models/process/trapped_inventory.toml', 'sha256': '05224c0cc9fb943fb65bb83b4066a9bcfb6e95de0fa0f19807fa097a84c8ec58'},
+        "spec": {'path': 'specs/models/process/trapped_inventory.toml', 'sha256': 'a6b66530350f83c698e1e3cb0649c34048ae36b0996f1d32678f62231161676e'},
         "code": [{'path': 'python/src/azoth/process/reference/trapped_inventory.py', 'sha256': '3335639b61f2f4170e1c10d0c2b47902b1da19bc074c4f21c52230fc3d4063bb'}, {'path': 'crates/azoth-process/src/models/trapped_inventory.rs', 'sha256': '7e76c03c41af16cbb9e8eab23988ffd8fbf905dfa904696d226c6ed1cba5e397'}],
         "source": 'NeqSim process/safety/inventory/TrappedInventoryCalculator.java',
         "verification": 'partially_verified',
@@ -5881,7 +5881,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.trapped_liquid_fire_rupture': {
         "calc_id": 'process.trapped_liquid_fire_rupture',
         "name": 'Trapped-liquid fire rupture',
-        "spec": {'path': 'specs/models/process/trapped_liquid_fire_rupture.toml', 'sha256': '09993ae3cbcfa52e5c09acd513b5bb721874acf8162f470d7b543d847eff93b8'},
+        "spec": {'path': 'specs/models/process/trapped_liquid_fire_rupture.toml', 'sha256': 'af2691663d97d20384aa95d30c8c88c62ab10aab72b74e8b0b77421d05cff07d'},
         "code": [{'path': 'python/src/azoth/process/reference/trapped_liquid_fire_rupture.py', 'sha256': '5acfee48a65aed4ef63bec997fbfdd1f1ee7a1d1feb523267c740b2989c645bb'}, {'path': 'crates/azoth-process/src/models/trapped_liquid_fire_rupture.rs', 'sha256': '135a0ac2e14b32bd8843ba17901db9cf913fa7b94897c1af6879ab5c9c9b10e3'}],
         "source": 'NeqSim process/safety/rupture/TrappedLiquidFireRuptureStudy.java',
         "verification": 'partially_verified',
@@ -5892,7 +5892,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.tube_rupture_relief': {
         "calc_id": 'process.tube_rupture_relief',
         "name": 'Tube rupture relief',
-        "spec": {'path': 'specs/models/process/tube_rupture_relief.toml', 'sha256': 'a43647f84b71628fc6f10fc3a93122c102f4304ccda12f14b77fbdcc9892b67f'},
+        "spec": {'path': 'specs/models/process/tube_rupture_relief.toml', 'sha256': '58015538436426d6db18d68ece5f9d0595ef82008efcdb091d5f4087a17c7277'},
         "code": [{'path': 'python/src/azoth/process/reference/tube_rupture_relief.py', 'sha256': 'c9c2a522b10044e1e84eadf02dc8a8ce8de3ec87b73c9240bb84bbf4c15579af'}, {'path': 'crates/azoth-process/src/models/tube_rupture_relief.rs', 'sha256': '7c94ba9a6769dad6af31a39df417a2d17b3d8a13baffe024b9b67b50beeee69a'}],
         "source": 'NeqSim process/safety/overpressure/TubeRuptureRelief.java',
         "verification": 'partially_verified',
@@ -5903,7 +5903,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.turbo_expander_compressor': {
         "calc_id": 'process.turbo_expander_compressor',
         "name": 'Turbo-expander compressor',
-        "spec": {'path': 'specs/models/process/turbo_expander_compressor.toml', 'sha256': 'a719f356a31e0f9842dad2c3b15a93fbcaa5de65485d603e1a5c10c0a772bf40'},
+        "spec": {'path': 'specs/models/process/turbo_expander_compressor.toml', 'sha256': 'b0e84c9fd366a4a07fab3d9681ba0b07ce70741149ccc8f16df06ea3693958a3'},
         "code": [{'path': 'python/src/azoth/process/reference/turbo_expander_compressor.py', 'sha256': '7a833d91fb9bc456aab93711e2ddfaa5299bbcaadc24545626579c12ea635de5'}, {'path': 'crates/azoth-process/src/models/turbo_expander_compressor.rs', 'sha256': 'da576b57f069a1b09a50947a13efac5406a485cff4f721569cc0d7e4169fe428'}],
         "source": 'NeqSim process/equipment/expander/TurboExpanderCompressor.java',
         "verification": 'partially_verified',
@@ -5914,7 +5914,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.vacuum_collapse': {
         "calc_id": 'process.vacuum_collapse',
         "name": 'Vacuum collapse screening',
-        "spec": {'path': 'specs/models/process/vacuum_collapse.toml', 'sha256': '45e5896a0d3ce48868ccd09f0c53058b0ea5ae7e14c90efbfc21fc5fd99de265'},
+        "spec": {'path': 'specs/models/process/vacuum_collapse.toml', 'sha256': '92f6184ffa2eeff3b85700ceac6d4a0aaed5e90fe6ff7364aa0b876a17b102a5'},
         "code": [{'path': 'python/src/azoth/process/reference/vacuum_collapse.py', 'sha256': '3832a106b1ee1f82aceaa7150481cd8bb47549da88f077141f2674dd4f38d57a'}, {'path': 'crates/azoth-process/src/models/vacuum_collapse.rs', 'sha256': '7da9a569f7f4b3b0b955f025ceb4663687367653979c14ddbd8222d047949f89'}],
         "source": 'NeqSim process/safety/vacuum/VacuumCollapseAnalyzer.java',
         "verification": 'partially_verified',
@@ -5925,7 +5925,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.vce': {
         "calc_id": 'process.vce',
         "name": 'Vapour-cloud explosion overpressure',
-        "spec": {'path': 'specs/models/process/vce.toml', 'sha256': '026b5e954664ed6a9d95c9c8258f6965abfed33f7a512e85e9a060a384d7b74a'},
+        "spec": {'path': 'specs/models/process/vce.toml', 'sha256': '6642b62ed89854e09919279e539abc8ab0651cafbf263f4dc7b916412f4849ce'},
         "code": [{'path': 'python/src/azoth/process/reference/vce.py', 'sha256': '645ff40f498ec41bd1f270198ffc9f7e937f0c4ce1bde9ac4ac3b1dfc2bc7e74'}, {'path': 'crates/azoth-process/src/models/vce.rs', 'sha256': '2cdf0b496a6dca095ba650212b111965b5b801295743fe0926470ed07c35a4d6'}],
         "source": 'NeqSim process/safety/fire/VCEModel.java',
         "verification": 'partially_verified',
@@ -5936,7 +5936,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.vessel_filling': {
         "calc_id": 'process.vessel_filling',
         "name": 'Vessel filling',
-        "spec": {'path': 'specs/models/process/vessel_filling.toml', 'sha256': '0dbd9ea0dd00af338dcbc3c4f30e85001b01caf4a8f18bee2b09f597976d458e'},
+        "spec": {'path': 'specs/models/process/vessel_filling.toml', 'sha256': '826a35fdcf0dd1ae57c70700c18244688048fa6b37c52631d5cf38063608775f'},
         "code": [{'path': 'python/src/azoth/process/reference/vessel_filling.py', 'sha256': '6385eabb666696bce92f4ed0f0c04771d56c8dd6d4200ca9cc17bdfa34f1559c'}, {'path': 'crates/azoth-process/src/models/vessel_filling.rs', 'sha256': 'c0ed7a0b1fe9c9db91aed4cf604136673147f14b2f6efff74e30d05ed62a0348'}],
         "source": 'NeqSim process/safety/depressurization/VesselFillingSimulator.java',
         "verification": 'partially_verified',
@@ -5947,7 +5947,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.vessel_rupture': {
         "calc_id": 'process.vessel_rupture',
         "name": 'Vessel rupture',
-        "spec": {'path': 'specs/models/process/vessel_rupture.toml', 'sha256': '1e78a0156a5101bebe3868fa9cab76286f2a17f529cbd17c4b7d6c9654a20a08'},
+        "spec": {'path': 'specs/models/process/vessel_rupture.toml', 'sha256': '933d7f1c3f38787ee2ed938cba3f8e1fd86346fa0547a481b93576c87861d773'},
         "code": [{'path': 'python/src/azoth/process/reference/vessel_rupture.py', 'sha256': '5f9087a7589a881801e119726485e97a3de8275e64b7477ce1bb838e32a77bb6'}, {'path': 'crates/azoth-process/src/models/vessel_rupture.rs', 'sha256': 'f0808196a1fba32738b1083ac351b826071638f46c55fe1f6f7df711c5e1bcba'}],
         "source": 'NeqSim process/safety/rupture/VesselRuptureAnalyzer.java',
         "verification": 'partially_verified',
@@ -5958,7 +5958,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'pvt.asphaltene_onset_fitting': {
         "calc_id": 'pvt.asphaltene_onset_fitting',
         "name": 'Asphaltene onset parameter fitting',
-        "spec": {'path': 'specs/models/pvt/asphaltene_onset_fitting.toml', 'sha256': '9055490034376ac1616a0f9d849407d04270ec3fe898111973b7cf025828d986'},
+        "spec": {'path': 'specs/models/pvt/asphaltene_onset_fitting.toml', 'sha256': '4f9e53008834857ab044166cc9436f4fab33f24f64caeaf01b024e88c109fb92'},
         "code": [{'path': 'python/src/azoth/pvt/reference/asphaltene_onset_fitting.py', 'sha256': '061c7f8e1b6c9d4e7edba8070b7b0fb3c6e7325d8bff29303f96559d5863b7ea'}, {'path': 'crates/azoth-pvt/src/asphaltene_onset_fitting.rs', 'sha256': '974d92308da868be989a9b8f9666c540f08b35909e1dc5c1ab8c3b58d1a5d65c'}],
         "source": 'NeqSim master `AsphalteneOnsetFitting`',
         "verification": 'partially_verified',
@@ -5969,7 +5969,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'pvt.black_oil_correlations': {
         "calc_id": 'pvt.black_oil_correlations',
         "name": 'Black-oil correlation table',
-        "spec": {'path': 'specs/models/pvt/black_oil_correlations.toml', 'sha256': 'aff4122225625130e4ddc8a20faafc526bb06bc677984d611b248505b28b5573'},
+        "spec": {'path': 'specs/models/pvt/black_oil_correlations.toml', 'sha256': '891f7a5449020daf16efa231dad763a18d2f2414b267df79f1ee3e9c39f79568'},
         "code": [{'path': 'python/src/azoth/pvt/reference/black_oil_correlations.py', 'sha256': 'ba3ce13be708e0e5f3f8cbf1c9a17cd9f6d4881b12c136c9989752f97bb5e31a'}, {'path': 'crates/azoth-pvt/src/black_oil_correlations.rs', 'sha256': 'be438cbe847956142122a50d6e3cab0a244fac66ea8eefaf99c295ccf109b7a6'}],
         "source": 'NeqSim pvtsimulation/util/BlackOilCorrelations.java and SaturationPressureCorrelation.java',
         "verification": 'partially_verified',
@@ -5980,7 +5980,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'pvt.constant_mass_expansion': {
         "calc_id": 'pvt.constant_mass_expansion',
         "name": 'Constant mass expansion',
-        "spec": {'path': 'specs/models/pvt/constant_mass_expansion.toml', 'sha256': '3cc2bf19c7af2f7bd8d7ab799802d1c23d3db19387b78ca0470b42c97f2d6e1e'},
+        "spec": {'path': 'specs/models/pvt/constant_mass_expansion.toml', 'sha256': 'cb081b780fbdc98a9dbc7d4365662e5b66105af7478e07d3bc15aca94ab8a496'},
         "code": [{'path': 'python/src/azoth/pvt/reference/constant_mass_expansion.py', 'sha256': '78f3fac9d4b4e55ef64dc6b0671525547dc0269580625381d09e5ae1fa134808'}, {'path': 'crates/azoth-pvt/src/constant_mass_expansion.rs', 'sha256': '9ccc645b111b11e8e619e182ae3cd799f40ed3d62eed333a5e82d21f346a1141'}],
         "source": 'NeqSim pvtsimulation/simulation/ConstantMassExpansion.java',
         "verification": 'partially_verified',
@@ -5991,7 +5991,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'pvt.constant_volume_depletion': {
         "calc_id": 'pvt.constant_volume_depletion',
         "name": 'Constant volume depletion',
-        "spec": {'path': 'specs/models/pvt/constant_volume_depletion.toml', 'sha256': '7a81e24a4f1b33ae11c2046ac71883843e5aff2162f0ec63ea0bd1c19032aaf7'},
+        "spec": {'path': 'specs/models/pvt/constant_volume_depletion.toml', 'sha256': '70c55fa044fe81e373f729e1a44202c74dd85bd04b37d6cc158c7e951ef44b19'},
         "code": [{'path': 'python/src/azoth/pvt/reference/constant_volume_depletion.py', 'sha256': 'fac4334bbbac3706b4eb54846df549a90b804d10585f9bfe87bac4d0784c8b1e'}, {'path': 'crates/azoth-pvt/src/constant_volume_depletion.rs', 'sha256': 'df9a5431bb39ba650dbc38ca022a08ac641dc09392cc39b2526e34cb70d5d1a0'}],
         "source": 'NeqSim pvtsimulation/simulation/ConstantVolumeDepletion.java',
         "verification": 'partially_verified',
@@ -6002,7 +6002,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'pvt.cvd_material_balance': {
         "calc_id": 'pvt.cvd_material_balance',
         "name": 'CVD material balance',
-        "spec": {'path': 'specs/models/pvt/cvd_material_balance.toml', 'sha256': 'cae765eaf5595b63c4b0c81ba9d8a2a0d5fa0a6551372f29823f701403dadf73'},
+        "spec": {'path': 'specs/models/pvt/cvd_material_balance.toml', 'sha256': 'a3da5f5d013f97df675f5c628fa54c75db555235dfb8317aade4d817ca3b7cdf'},
         "code": [{'path': 'python/src/azoth/pvt/reference/cvd_material_balance.py', 'sha256': 'c8847c0326454cecd368563c8b3ded6c6c2cf248aab722dfcff5b7517bf3c67e'}, {'path': 'crates/azoth-pvt/src/cvd_material_balance.rs', 'sha256': 'f57d11bf8909c85ebf3e6fc5897bb1010c96a5b1b3f986e672ce638bf509dfac'}],
         "source": 'NeqSim pvtsimulation/util/CvdMaterialBalance.java',
         "verification": 'partially_verified',
@@ -6013,7 +6013,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'pvt.decline_curve': {
         "calc_id": 'pvt.decline_curve',
         "name": 'Decline-curve analysis',
-        "spec": {'path': 'specs/models/pvt/decline_curve.toml', 'sha256': '820753b41b85de0404732ab8dec91bb7a189baf9197eac24aa3a4cbffd51b78f'},
+        "spec": {'path': 'specs/models/pvt/decline_curve.toml', 'sha256': 'bf411b56cc0163dbebf026e92eb1f82a2dadc5f8b96fcee367556719c8cf7212'},
         "code": [{'path': 'python/src/azoth/pvt/reference/decline_curve.py', 'sha256': 'affa0a889d5d04622d6b225126b201b098384e0bb61eb88a6a5aca700e50b110'}, {'path': 'crates/azoth-pvt/src/decline_curve.rs', 'sha256': 'ad4f3a165cc3b44bdbd732b4f222ab2588ada5307c6c353fe63693e71baf3463'}],
         "source": 'NeqSim pvtsimulation/util/DeclineCurveAnalysis.java',
         "verification": 'partially_verified',
@@ -6024,7 +6024,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'pvt.differential_liberation': {
         "calc_id": 'pvt.differential_liberation',
         "name": 'Differential liberation',
-        "spec": {'path': 'specs/models/pvt/differential_liberation.toml', 'sha256': '78629129fbfcd9057dd5ec356252e2ee25ff46e5a697d0db6673314de07990d4'},
+        "spec": {'path': 'specs/models/pvt/differential_liberation.toml', 'sha256': '9041ecec0be618218ec84e7d0882e97877b661669fcab784466fd457d60179ec'},
         "code": [{'path': 'python/src/azoth/pvt/reference/differential_liberation.py', 'sha256': '7619e33913464025553390c112ed2b1e49b58d34198530b9ba5d6fa345a423b7'}, {'path': 'crates/azoth-pvt/src/differential_liberation.rs', 'sha256': '37760943b24b89ec7b482345c99ad646c1d264b67a8611040836343472d0e86b'}],
         "source": 'NeqSim pvtsimulation/simulation/DifferentialLiberation.java',
         "verification": 'partially_verified',
@@ -6035,7 +6035,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'pvt.fetkovich_aquifer': {
         "calc_id": 'pvt.fetkovich_aquifer',
         "name": 'Fetkovich aquifer',
-        "spec": {'path': 'specs/models/pvt/fetkovich_aquifer.toml', 'sha256': 'ae65b229d2c62b101e51cd3ec7dd58e163487ac5fb7ac6bffe600e93ac29da43'},
+        "spec": {'path': 'specs/models/pvt/fetkovich_aquifer.toml', 'sha256': '8c4c6ca50435217d245b34bf3916516a55c60eeff42b57d837bd98a87c76f8af'},
         "code": [{'path': 'python/src/azoth/pvt/reference/fetkovich_aquifer.py', 'sha256': 'bea78f7a94410dc822e3334166cd870485f7657bd2099d66c1d2c14bc7040271'}, {'path': 'crates/azoth-pvt/src/fetkovich_aquifer.rs', 'sha256': '984252f875a03db674bf7cdb3e7914055c0f200984e259ca5ed435ad35017392'}],
         "source": 'NeqSim pvtsimulation/reservoirproperties/materialbalance/FetkovichAquifer.java',
         "verification": 'partially_verified',
@@ -6046,7 +6046,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'pvt.gas_correlations': {
         "calc_id": 'pvt.gas_correlations',
         "name": 'Gas correlation table',
-        "spec": {'path': 'specs/models/pvt/gas_correlations.toml', 'sha256': 'b05ed5769406f69aac7fe53294cf80bef952e1a9dcaece6eecd25ef3c1d05a92'},
+        "spec": {'path': 'specs/models/pvt/gas_correlations.toml', 'sha256': 'e899b143674a73379cf7a1a2117d1583344d28bc315f117d65ac3ca177e0d45a'},
         "code": [{'path': 'python/src/azoth/pvt/reference/gas_correlations.py', 'sha256': 'd6b6655bc1282ab349d1b165e8593f25aa99f6e66b7d3bb1b261bd710b4b7cc6'}, {'path': 'crates/azoth-pvt/src/gas_correlations.rs', 'sha256': 'bc34bb7ca04cda9ce5ca5fee0d40676f0d98c75a09110d811feee851df87c49e'}],
         "source": 'NeqSim pvtsimulation/util/ZFactorCorrelations.java, GasPseudoCriticalProperties.java, GasPseudoPressure.java and reservoirproperties/CompositionEstimation.java',
         "verification": 'partially_verified',
@@ -6057,7 +6057,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'pvt.gas_density_consistency': {
         "calc_id": 'pvt.gas_density_consistency',
         "name": 'Gas-density consistency',
-        "spec": {'path': 'specs/models/pvt/gas_density_consistency.toml', 'sha256': 'c496e4979f748d72031b1c605cab083ef07ee8261b0257817369785e0dafccc0'},
+        "spec": {'path': 'specs/models/pvt/gas_density_consistency.toml', 'sha256': '3e25a1061e7997b3047c46d30a5c1e2ef0eaa97d8bb0b61beb00e66027ac5e2b'},
         "code": [{'path': 'python/src/azoth/pvt/reference/gas_density_consistency.py', 'sha256': 'a23fc5381f9e26145d21c4de3e3fa563f7ad6d3ec4ddd0ed89a4736f821d5d7c'}, {'path': 'crates/azoth-pvt/src/gas_density_consistency.rs', 'sha256': '38c151444b57482c5f29d7e961827b506a0a30c9e194bc743e88521c5d33fb4f'}],
         "source": 'NeqSim pvtsimulation/util/PvtGasDensityConsistency.java',
         "verification": 'partially_verified',
@@ -6068,7 +6068,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'pvt.gas_material_balance': {
         "calc_id": 'pvt.gas_material_balance',
         "name": 'Gas material balance',
-        "spec": {'path': 'specs/models/pvt/gas_material_balance.toml', 'sha256': 'e2e4f4d91600530f7300dc69b2a42ecafcadf63a69205930410c856b0e4fc266'},
+        "spec": {'path': 'specs/models/pvt/gas_material_balance.toml', 'sha256': 'eecaffd81876cd5da81f0cd2d38867a84f401c48a3a6f635f12986007956e3c6'},
         "code": [{'path': 'python/src/azoth/pvt/reference/gas_material_balance.py', 'sha256': 'ea0cd74a95df42c13f444d914a718196ee57be40649b1e0295e7013d58008076'}, {'path': 'crates/azoth-pvt/src/gas_material_balance.rs', 'sha256': '7cbae9222886b45e7dd29a95f207d98146619797cb838713a25a2d6eebb147cf'}],
         "source": 'NeqSim reservoirproperties/materialbalance/GasMaterialBalance.java',
         "verification": 'partially_verified',
@@ -6079,7 +6079,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'pvt.generalized_material_balance': {
         "calc_id": 'pvt.generalized_material_balance',
         "name": 'Generalized material balance',
-        "spec": {'path': 'specs/models/pvt/generalized_material_balance.toml', 'sha256': '6e5e552ff0b23b6011e3d1b1a37e4ca3df20ee92f388a921b132760c6d9fe5bd'},
+        "spec": {'path': 'specs/models/pvt/generalized_material_balance.toml', 'sha256': '94b7bc4703570db1e7ee1c82c6a61ecbf87c7d7f0621c0c98edbaa017701c6d8'},
         "code": [{'path': 'python/src/azoth/pvt/reference/generalized_material_balance.py', 'sha256': '69a6c0f35b247916eead40fdd593dfdb07657700a1d6061a2b86e7a725d0d73c'}, {'path': 'crates/azoth-pvt/src/generalized_material_balance.rs', 'sha256': '11eb041c543a332dfb520c924a6c37a47b4e9401dc88b84bd67f7180de24225f'}],
         "source": 'NeqSim pvtsimulation/reservoirproperties/materialbalance/GeneralizedMaterialBalance.java',
         "verification": 'partially_verified',
@@ -6090,7 +6090,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'pvt.mmp': {
         "calc_id": 'pvt.mmp',
         "name": 'Minimum miscibility pressure',
-        "spec": {'path': 'specs/models/pvt/mmp.toml', 'sha256': '049f15d36ff1664d0dc7b5aca994d5d9499473fee1670d85c24f7c10089b6435'},
+        "spec": {'path': 'specs/models/pvt/mmp.toml', 'sha256': 'b724d57b308f04a8f911adc2a383b23016a33553b52b18635bf73f1c153d26aa'},
         "code": [{'path': 'python/src/azoth/pvt/reference/mmp.py', 'sha256': 'f5ec188f7bf2922d42330b53d04c38cf06abbc47a10b7409085e4833f07ff013'}, {'path': 'crates/azoth-pvt/src/mmp.rs', 'sha256': 'a9bbeb2e9f9772782e07f081113376ab3ad93d7580f09369ead0719f6bdfc921'}],
         "source": 'NeqSim pvtsimulation/simulation/MMPCalculator.java',
         "verification": 'partially_verified',
@@ -6101,7 +6101,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'pvt.oil_material_balance': {
         "calc_id": 'pvt.oil_material_balance',
         "name": 'Oil material balance',
-        "spec": {'path': 'specs/models/pvt/oil_material_balance.toml', 'sha256': '53dada0ef3832796bea0b3aecda5080dcde43a268a4867ae1227c4fa5b12821b'},
+        "spec": {'path': 'specs/models/pvt/oil_material_balance.toml', 'sha256': 'a0fa3d7c5eb88e5988d8c922dcfc4f91dcfe5c90442238952c3dcaa8004add35'},
         "code": [{'path': 'python/src/azoth/pvt/reference/oil_material_balance.py', 'sha256': '4c838929280d54291a68a38b045bfb7267f4083fceb0ee57d1f08713ee8ba4b1'}, {'path': 'crates/azoth-pvt/src/oil_material_balance.rs', 'sha256': '54ae9edde9829e4e5b0f886e3a4fae73419ffcad42f39715fa38df2f096eaffd'}],
         "source": 'NeqSim reservoirproperties/materialbalance/OilMaterialBalance.java',
         "verification": 'partially_verified',
@@ -6112,7 +6112,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'pvt.property_sweep': {
         "calc_id": 'pvt.property_sweep',
         "name": 'Property sweep',
-        "spec": {'path': 'specs/models/pvt/property_sweep.toml', 'sha256': 'b6fc4cc7bdffa41abc8016c21da07012ba75004e7497e67542bad33ae71a9d2d'},
+        "spec": {'path': 'specs/models/pvt/property_sweep.toml', 'sha256': 'cec4ea2b476184cd103a5c4aafc39b446a551ac9930c63a191fd168db3d41918'},
         "code": [{'path': 'python/src/azoth/pvt/reference/property_sweep.py', 'sha256': '1e0bb26cc60722e3a6c4bc89dcdde3345b580d311c8705ab3e96157861cf17f3'}, {'path': 'crates/azoth-pvt/src/property_sweep.rs', 'sha256': 'b1662a124aa21a9694d0c5fc4c62ee06803e147a41143219ca574412e896ac22'}],
         "source": 'NeqSim pvtsimulation/simulation/DensitySim.java and ViscositySim.java',
         "verification": 'partially_verified',
@@ -6123,7 +6123,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'pvt.regression': {
         "calc_id": 'pvt.regression',
         "name": 'PVT multi-target regression',
-        "spec": {'path': 'specs/models/pvt/regression.toml', 'sha256': 'a3b3c03767fd7ab1e05dabf4c7e0e77fdf1a1913ea5e31b6439bac0fd482c7d4'},
+        "spec": {'path': 'specs/models/pvt/regression.toml', 'sha256': 'eca59a739b3f61916d089d3c4b8171061af187400ed1ae96cbcd0738f5bc1c30'},
         "code": [{'path': 'python/src/azoth/pvt/reference/regression.py', 'sha256': '4e43f40de93df32c08edffdf68af70b405c875f32f4206e0161d00c5eb6bad85'}, {'path': 'crates/azoth-pvt/src/regression.rs', 'sha256': '58aa2bb96f67955e7d68e9b39fb5f1ee2c4113bfc5f40d37071679535c9f519c'}],
         "source": 'NeqSim pvtsimulation/regression/PVTRegression.java',
         "verification": 'partially_verified',
@@ -6134,7 +6134,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'pvt.relative_permeability': {
         "calc_id": 'pvt.relative_permeability',
         "name": 'Relative permeability',
-        "spec": {'path': 'specs/models/pvt/relative_permeability.toml', 'sha256': 'c3606ff3e29c09122462d929b55dd20f35b9ec0c92d040d2358403272e417cd9'},
+        "spec": {'path': 'specs/models/pvt/relative_permeability.toml', 'sha256': '58b3abf8bbc743e7d91a1d0a2921a896461c2102c1f7226795bdf26d75dcf14a'},
         "code": [{'path': 'python/src/azoth/pvt/reference/relative_permeability.py', 'sha256': '06c964896bb8e1a1f57bb86969614580c80e924a20803fffcd1fac651232ed7e'}, {'path': 'crates/azoth-pvt/src/relative_permeability.rs', 'sha256': 'cffda3b6ad69d8e4677c4f998c482d09886d8d126f8507416dbb0d3775c59fb1'}],
         "source": 'NeqSim pvtsimulation/reservoirproperties/relpermeability/RelativePermeabilityGenerator.java',
         "verification": 'partially_verified',
@@ -6145,7 +6145,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'pvt.saturation_test': {
         "calc_id": 'pvt.saturation_test',
         "name": 'Saturation test',
-        "spec": {'path': 'specs/models/pvt/saturation_test.toml', 'sha256': '3af2c8a59575254747fdea749c03b2f136f5a18b65a04898ec37e165d1586b7c'},
+        "spec": {'path': 'specs/models/pvt/saturation_test.toml', 'sha256': 'f644843f1284ca2370636d47b0b9fee48c536cd0c3d267fc71192443a8b9755d'},
         "code": [{'path': 'python/src/azoth/pvt/reference/saturation_test.py', 'sha256': '76c7b5b5b7c914699f803c4b7b569d69e1f9b696a631ff50f638657d47bf9ad6'}, {'path': 'crates/azoth-pvt/src/saturation_test.rs', 'sha256': 'c979b37eed24e866cb4cf897997c20067ca0aaac2c39cbe4a2cd2ba121c10c4c'}],
         "source": 'NeqSim pvtsimulation/simulation/SaturationPressure.java and SaturationTemperature.java',
         "verification": 'partially_verified',
@@ -6156,7 +6156,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'pvt.separator_path': {
         "calc_id": 'pvt.separator_path',
         "name": 'Separator path',
-        "spec": {'path': 'specs/models/pvt/separator_path.toml', 'sha256': '7d11616d09daad0935422507f3ad44e5c939748e14e681dc03e274373ee4eaf6'},
+        "spec": {'path': 'specs/models/pvt/separator_path.toml', 'sha256': '48814cc312236aa85bd50371056da7790266c624e441a985e133ec061e73b619'},
         "code": [{'path': 'python/src/azoth/pvt/reference/separator_path.py', 'sha256': '6f8cdfef4dd09367c665c1898de8382b9bb9990dcd68faa1319b99ebfa984ab8'}, {'path': 'crates/azoth-pvt/src/separator_path.rs', 'sha256': 'ff57252b3b94e13093df89b2976f0b1f34b2baa178c9304b71c021220bdaf19f'}],
         "source": 'NeqSim pvtsimulation/util/PvtSeparatorPath.java',
         "verification": 'partially_verified',
@@ -6167,7 +6167,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'pvt.separator_test': {
         "calc_id": 'pvt.separator_test',
         "name": 'Separator test',
-        "spec": {'path': 'specs/models/pvt/separator_test.toml', 'sha256': '2061a10cb480a94077a7f71130daf31dd901ea523c9774e3553e216f9e020795'},
+        "spec": {'path': 'specs/models/pvt/separator_test.toml', 'sha256': 'f65f32127011141ae3623d5fecf6a451556ddc0b5de27e949737cc0963c11cb5'},
         "code": [{'path': 'python/src/azoth/pvt/reference/separator_test.py', 'sha256': '8f082dda2363f5978c16ba055051d9e2b83d667c8518fcaa6b6cd500100a7a0c'}, {'path': 'crates/azoth-pvt/src/separator_test.rs', 'sha256': 'cf936369744b757dc973e72071605d651817b542115d09f2ec5cbfbcb66a13a0'}],
         "source": 'NeqSim pvtsimulation/simulation/{GOR,SeparatorTest,MultiStageSeparatorTest}.java',
         "verification": 'partially_verified',
@@ -6178,7 +6178,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'pvt.swelling_test': {
         "calc_id": 'pvt.swelling_test',
         "name": 'Swelling test',
-        "spec": {'path': 'specs/models/pvt/swelling_test.toml', 'sha256': 'afa467b316ef087ee3a783c22318d6809f9b88e81019f0a41b88cfc4b7ed520a'},
+        "spec": {'path': 'specs/models/pvt/swelling_test.toml', 'sha256': 'c85c11c7119f317b0543e0f647020c0784fa5b4fd818276f938e8752323bff66'},
         "code": [{'path': 'python/src/azoth/pvt/reference/swelling_test.py', 'sha256': 'ac1f405c9877c3a87174f2b9afa5bd9ce65aec9381ed1a72712225a0e6cd5c27'}, {'path': 'crates/azoth-pvt/src/swelling_test.rs', 'sha256': '99ee87280732f3e736f21f1a77b119082aa08a4aceca52d9c6fc0062ae66a00c'}],
         "source": 'NeqSim pvtsimulation/simulation/SwellingTest.java',
         "verification": 'partially_verified',
@@ -6189,7 +6189,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'pvt.tune_to_saturation': {
         "calc_id": 'pvt.tune_to_saturation',
         "name": 'Plus-molar-mass saturation tuning',
-        "spec": {'path': 'specs/models/pvt/tune_to_saturation.toml', 'sha256': '3653fb4c473f4c387deb0baa364332eb4ae1fe1d60cf9728f5129fe24ef9be3c'},
+        "spec": {'path': 'specs/models/pvt/tune_to_saturation.toml', 'sha256': 'e1182127fcf928798b254aba1fad7b1cd7f8352cfcbd6bc93aa60a1631a9de58'},
         "code": [{'path': 'python/src/azoth/pvt/reference/tune_to_saturation.py', 'sha256': '35df2b80d517a11cf768913fe4c5ec0587886cdd4824ef005c3191c5d16c1983'}, {'path': 'crates/azoth-pvt/src/tune_to_saturation.rs', 'sha256': 'fce821389ff3023233205839e8d5bbeb50b685362fbcbc67e3bed375754dc7c9'}],
         "source": 'NeqSim pvtsimulation/modeltuning/TuneToSaturation.java',
         "verification": 'partially_verified',
@@ -6200,7 +6200,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'pvt.van_everdingen_hurst_aquifer': {
         "calc_id": 'pvt.van_everdingen_hurst_aquifer',
         "name": 'Van Everdingen-Hurst aquifer',
-        "spec": {'path': 'specs/models/pvt/van_everdingen_hurst_aquifer.toml', 'sha256': 'a4de649967000a8955aabe3a418da751d30c9c6a655c6c21095fd5dfc340fa7a'},
+        "spec": {'path': 'specs/models/pvt/van_everdingen_hurst_aquifer.toml', 'sha256': '51a4b8ce3be3548d41f4796cf1d1e1b3c7196486b11389d293af8ce527d7fc86'},
         "code": [{'path': 'python/src/azoth/pvt/reference/van_everdingen_hurst_aquifer.py', 'sha256': '25688c2e1b309111fc75627d29226ab662c2eb891bdc971debf78f2930bfa546'}, {'path': 'crates/azoth-pvt/src/van_everdingen_hurst_aquifer.rs', 'sha256': '7fa2d15e0645bda09b9d0ec14d0a809e4bf90dc49c00bc3c658ae70bafdadc4f'}],
         "source": 'NeqSim pvtsimulation/reservoirproperties/materialbalance/VanEverdingenHurstAquifer.java and RadialInfiniteInfluence.java',
         "verification": 'partially_verified',
@@ -6211,7 +6211,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'pvt.water_correlations': {
         "calc_id": 'pvt.water_correlations',
         "name": 'Water and brine correlation table',
-        "spec": {'path': 'specs/models/pvt/water_correlations.toml', 'sha256': '2fc5ffe9161c89e0a1420adfb60c98efba2ac1fcd69476a238b77d5c581f2629'},
+        "spec": {'path': 'specs/models/pvt/water_correlations.toml', 'sha256': 'db61a0403a6323b850992af2fe4736a512d0d2759ab000a88e1b036086f2cf23'},
         "code": [{'path': 'python/src/azoth/pvt/reference/water_correlations.py', 'sha256': 'f9c91c112a83123cc1a2a456f2cb339c89cc0e885b63d9f97cd015b725661b76'}, {'path': 'crates/azoth-pvt/src/water_correlations.rs', 'sha256': '0b7a69c00c20cff71da46e6c75111c2c8bcc08f92b8273ff2f35e516cddad48f'}],
         "source": 'NeqSim pvtsimulation/util/WaterPropertyCorrelations.java and SolutionGasWaterRatio.java',
         "verification": 'partially_verified',
@@ -6222,7 +6222,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'reactions.amine_electrolyte_bubble_pressure': {
         "calc_id": 'reactions.amine_electrolyte_bubble_pressure',
         "name": 'MDEA/CO2/water electrolyte bubble-point pressure',
-        "spec": {'path': 'specs/models/reactions/amine_electrolyte_bubble_pressure.toml', 'sha256': '2cd879f7d4ce041d943ad44389424bb9a3dd4a2139465a00f4cdf1b2479ad443'},
+        "spec": {'path': 'specs/models/reactions/amine_electrolyte_bubble_pressure.toml', 'sha256': '7d06b26dfd0eca98e6bcd1430b9f822fcea79e651b732a2757f229aa2da96a19'},
         "code": [{'path': 'python/src/azoth/reactions/reference/amine_electrolyte_bubble_pressure.py', 'sha256': '8a7d4e508aa33568a69f69a965b5572e74c7a61d377cb0ea9b56c6623e84b576'}, {'path': 'crates/azoth-reactions/src/amine_electrolyte_bubble_pressure.rs', 'sha256': 'f0e3b41d429f7b43f0e280f74db570bb9cede1bc6a168ca41de899e0d48cb901'}],
         "source": 'NeqSim master `AmineSystem` bubble-point accessors and `ThermodynamicOperations.bubblePointPressureFlash`',
         "verification": 'partially_verified',
@@ -6233,7 +6233,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'reactions.amine_electrolyte_speciation': {
         "calc_id": 'reactions.amine_electrolyte_speciation',
         "name": 'Closed MDEA/CO2/water aqueous electrolyte speciation',
-        "spec": {'path': 'specs/models/reactions/amine_electrolyte_speciation.toml', 'sha256': 'db71ca9dc9d0015e31f1d584c6c4d88b428387999faad651f7b585df4b0f8540'},
+        "spec": {'path': 'specs/models/reactions/amine_electrolyte_speciation.toml', 'sha256': 'df4ec7bb45b11791863dc074f41386785d0596325187c3d4c0bbcdedd0ed1e17'},
         "code": [{'path': 'python/src/azoth/reactions/reference/amine_electrolyte_speciation.py', 'sha256': 'acd6cd6b74333784c792aa52c0d292bb0fe3e79b039a082c90ea8b8d3fdb6e37'}, {'path': 'crates/azoth-reactions/src/amine_electrolyte_speciation.rs', 'sha256': '67f0f1d36873fb1f649f80e3c87c43e57c5c94f57b267b78f9dec60e0bfb5fcb'}],
         "source": 'NeqSim master `AmineSystem` electrolyte-CPA chemistry',
         "verification": 'partially_verified',
@@ -6244,7 +6244,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'reactions.amine_electrolyte_tp_flash': {
         "calc_id": 'reactions.amine_electrolyte_tp_flash',
         "name": 'Coupled MDEA/CO2/water electrolyte TP flash',
-        "spec": {'path': 'specs/models/reactions/amine_electrolyte_tp_flash.toml', 'sha256': 'f944f4ff4bf2489f6bc17e20bfedd97d3ef5b97a6f0355d5de94a9ed83417ac3'},
+        "spec": {'path': 'specs/models/reactions/amine_electrolyte_tp_flash.toml', 'sha256': '374c9aadbf840154430c4be6646146dc41b9fbcc2f286740783f08b04b68497e'},
         "code": [{'path': 'python/src/azoth/reactions/reference/amine_electrolyte_tp_flash.py', 'sha256': '610607957447acddc1bbc73ade34fe851cce933ac68b47fd75a3f0f06f8a3969'}, {'path': 'crates/azoth-reactions/src/amine_electrolyte_tp_flash.rs', 'sha256': 'e2d85104af00350012288b3ccf757541eb6516a44b96ee9f040d55390b20ecb6'}],
         "source": 'NeqSim master `ReactiveAmineFlash` and `TPflash` (PR #5951)',
         "verification": 'partially_verified',
@@ -6255,7 +6255,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'reactions.amine_system_bubble_point': {
         "calc_id": 'reactions.amine_system_bubble_point',
         "name": 'AmineSystem bubble point and rigorous CO2 partial pressure',
-        "spec": {'path': 'specs/models/reactions/amine_system_bubble_point.toml', 'sha256': 'b41190b8f0c9fad2a646b6072631ddf74bf78b6a21e74c52b3804ce068b938eb'},
+        "spec": {'path': 'specs/models/reactions/amine_system_bubble_point.toml', 'sha256': 'e1b9862335facc58095a19af5f176f05f3b3d413d770e87674e577d3dad61085'},
         "code": [{'path': 'python/src/azoth/reactions/reference/amine_system_bubble_point.py', 'sha256': 'e595b443ff66a7114096657560805be27b1b537257765cee268af01bddbedd3b'}, {'path': 'crates/azoth-reactions/src/amine_system_bubble_point.rs', 'sha256': '081694dc8d9d3c5cd35b5bcf0e6a94481b933b1ee97187933d70d12b63ede328'}],
         "source": 'NeqSim master `AmineSystem` bubble-point accessors and `ThermodynamicOperations.bubblePointPressureFlash`',
         "verification": 'partially_verified',
@@ -6266,7 +6266,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'reactions.amine_system_flash': {
         "calc_id": 'reactions.amine_system_flash',
         "name": 'AmineSystem runTPflash on the coupled electrolyte slate',
-        "spec": {'path': 'specs/models/reactions/amine_system_flash.toml', 'sha256': '256b3b424722cd4e4ed34fad46d7f6d5e253efb7723a480eac3104e71d6318fb'},
+        "spec": {'path': 'specs/models/reactions/amine_system_flash.toml', 'sha256': 'acfae4da5616834a932258e0d80e093ecf565bf313b4ebcb602d2444f0ce1061'},
         "code": [{'path': 'python/src/azoth/reactions/reference/amine_system_flash.py', 'sha256': 'ae5e8ce288bcd78829befd7a0753f350bfaf6910c245dd53f60ca425cd852478'}, {'path': 'crates/azoth-reactions/src/amine_system_flash.rs', 'sha256': '5fe16c9dd6457ca8fe089309c5e91dcf69d7f943639ebb0ebd3d6943710627a5'}],
         "source": 'NeqSim master `AmineSystem` and `TPflash` (PR #5951)',
         "verification": 'partially_verified',
@@ -6277,7 +6277,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'reactions.chemical_equilibrium': {
         "calc_id": 'reactions.chemical_equilibrium',
         "name": 'Reactive chemical equilibrium by the Smith-Missen method',
-        "spec": {'path': 'specs/models/reactions/chemical_equilibrium.toml', 'sha256': '945259d9178870e4142dc59e541b4f019b1b639d020ef3766fc29318032a6433'},
+        "spec": {'path': 'specs/models/reactions/chemical_equilibrium.toml', 'sha256': '3200a4ee538ec4e0abb04ec64022a34946251411881425f26f08a646710d0743'},
         "code": [{'path': 'python/src/azoth/reactions/reference/chemical_equilibrium.py', 'sha256': '9bc71ba1ea65e75cb21f3296f2fb05021d4cda6dcb41f7df0e21b46988d3429b'}, {'path': 'crates/azoth-reactions/src/chemical_equilibrium.rs', 'sha256': '15327bd80d89050d084c81234f510ec3f140598d4800491352a58d608d272ef5'}],
         "source": 'NeqSim master `ChemicalEquilibrium`',
         "verification": 'partially_verified',
@@ -6288,7 +6288,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'reactions.equilibrium_constant': {
         "calc_id": 'reactions.equilibrium_constant',
         "name": 'Equilibrium constant of one reaction',
-        "spec": {'path': 'specs/calcs/reactions/equilibrium_constant.toml', 'sha256': '5a6792d71de53f187d75d4a3a011cb197b6291bf03872b3c61f6a80e7d4c0bfc'},
+        "spec": {'path': 'specs/calcs/reactions/equilibrium_constant.toml', 'sha256': '5e13f56be753c2aef34b6fced745d672caa467d71583e3263d2bf393d6c2e3ab'},
         "code": [{'path': 'python/src/azoth/reactions/reference/equilibrium_constant.py', 'sha256': 'a8ddc43a2e15fbc3cc4682a7f2321821a58e5f58ceffc6c057d648a046727686'}, {'path': 'crates/azoth-reactions/src/equilibrium_constant.rs', 'sha256': '20a9bb06ee6fb8a2b2d0c394b3757a1ece3573606b9da973b7fd0684030c6842'}],
         "source": 'NeqSim master `ChemicalReaction`',
         "verification": 'partially_verified',
@@ -6299,7 +6299,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'reactions.kinetic_rate_law': {
         "calc_id": 'reactions.kinetic_rate_law',
         "name": "A reaction's kinetic rate factor",
-        "spec": {'path': 'specs/models/reactions/kinetic_rate_law.toml', 'sha256': '7ad12021dbf6a2127371de8c5cb0168f15ef0b3aafd228296215d05fac3669e1'},
+        "spec": {'path': 'specs/models/reactions/kinetic_rate_law.toml', 'sha256': '9407f5d5890c7d21250fe9002c8a7df74f198daf50d0246454440772595a899c'},
         "code": [{'path': 'python/src/azoth/reactions/reference/kinetic_rate_law.py', 'sha256': '7abb0230277636beb4e4dfdde550fac1c684622a89f2414f92a8457ebfe457c1'}, {'path': 'crates/azoth-reactions/src/kinetic_rate_law.rs', 'sha256': 'c700351756eb7c546ea0e5f0cffc3e72dbbeb12f3d29ddc266005cbb35cbb9c2'}],
         "source": 'NeqSim master `ChemicalReaction`',
         "verification": 'partially_verified',
@@ -6310,7 +6310,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'reactions.kinetics': {
         "calc_id": 'reactions.kinetics',
         "name": 'The Krishna-Standart mass-transfer rate matrix',
-        "spec": {'path': 'specs/models/reactions/kinetics.toml', 'sha256': '7b7414d526027d2adc6983f78d05cff58e3b014c03cfd4204f837c016c009ae4'},
+        "spec": {'path': 'specs/models/reactions/kinetics.toml', 'sha256': '374ea42f7add6fb48d1e67f4c022abbfc73d4ee96887d9bfacc05607999d94cd'},
         "code": [{'path': 'python/src/azoth/reactions/reference/kinetics.py', 'sha256': 'a6ae57fc13cd02e0865aa3e9a79fb805fadb7b5a490f3288f5edf0695b5d1f81'}, {'path': 'crates/azoth-reactions/src/kinetics.rs', 'sha256': '41c44a682d621e3e92d6fc057df1aa33c3e8b66367b1adebd853b5a69dbb5401'}],
         "source": 'NeqSim master `Kinetics`',
         "verification": 'partially_verified',
@@ -6321,7 +6321,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'reactions.reactive_co2_brine_phase_equilibrium': {
         "calc_id": 'reactions.reactive_co2_brine_phase_equilibrium',
         "name": 'Reactive CO2/brine phase equilibrium',
-        "spec": {'path': 'specs/models/reactions/reactive_co2_brine_phase_equilibrium.toml', 'sha256': 'ff494da954a0175f02325668a1d59af42a39dc92819d6cb47257fc24abc2cf9d'},
+        "spec": {'path': 'specs/models/reactions/reactive_co2_brine_phase_equilibrium.toml', 'sha256': '7fb52eb2dfc3781a6bdc162d10f58a9a0aa06273da8ba8e7a7bfcc14bb5434e0'},
         "code": [{'path': 'python/src/azoth/reactions/reference/reactive_co2_brine_phase_equilibrium.py', 'sha256': '66ec16493c0403cba27f50cc52d45c386266cee1d0573c51b292daee72b08867'}, {'path': 'crates/azoth-reactions/src/reactive_co2_brine_phase_equilibrium.rs', 'sha256': 'cf86f160f75b06a2f5093cc79e133783588cab8219ae8610d48fe28229277060'}],
         "source": 'NeqSim master `ReactiveCO2BrinePhaseEquilibrium`',
         "verification": 'partially_verified',
@@ -6332,7 +6332,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'reactions.reactive_hybrid_eos_ge_flash': {
         "calc_id": 'reactions.reactive_hybrid_eos_ge_flash',
         "name": 'Reactive fixed-role gas-oil-brine flash',
-        "spec": {'path': 'specs/models/reactions/reactive_hybrid_eos_ge_flash.toml', 'sha256': 'aac7d1e678e2a1a053ae572153287c8c4c9488772f1f4c5e1ee3a49c4f4746ca'},
+        "spec": {'path': 'specs/models/reactions/reactive_hybrid_eos_ge_flash.toml', 'sha256': '32d5800d0a41d3f8e90775a93273e60ff8ee4871aa3fd33894c45f72e1cc0be7'},
         "code": [{'path': 'python/src/azoth/reactions/reference/reactive_hybrid_eos_ge_flash.py', 'sha256': '9d1f3b34fcf667cfe7991153a7946eb8ff2a7f8a096180c1ba145cf75c337b67'}, {'path': 'crates/azoth-reactions/src/reactive_hybrid_eos_ge_flash.rs', 'sha256': 'd9d3df247a1bcca248c24fb6dbc2d8f674417519fb16c15204e096827a6fa755'}],
         "source": "NeqSim master `TPHybridEosGeFlash`'s reactive route",
         "verification": 'partially_verified',
@@ -6343,7 +6343,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'reactions.reactive_ph_flash': {
         "calc_id": 'reactions.reactive_ph_flash',
         "name": 'Reactive flash at fixed pressure and enthalpy',
-        "spec": {'path': 'specs/models/reactions/reactive_ph_flash.toml', 'sha256': '94e5f1a4c66c3f932016f6f6d29449f6180e26e9b82aa5fea7f3323328806286'},
+        "spec": {'path': 'specs/models/reactions/reactive_ph_flash.toml', 'sha256': '1974837b62993f40b75d18ab82410ef18c46daf64b55d9dcaadfe83a4d1e2631'},
         "code": [{'path': 'python/src/azoth/reactions/reference/reactive_ph_flash.py', 'sha256': '1ee4cb2906a6c67e15d63a111532f29a368e31c4210cda4930b8fdcb05929ed9'}, {'path': 'crates/azoth-reactions/src/reactive_ph_flash.rs', 'sha256': '6be9dcc4d37ffaf3dec3afd3c26ddd53c47551f992a8990b17865b34518bbc6e'}],
         "source": 'NeqSim master `ReactiveMultiphasePHflash`',
         "verification": 'partially_verified',
@@ -6354,7 +6354,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'reactions.reactive_phase_equilibrium': {
         "calc_id": 'reactions.reactive_phase_equilibrium',
         "name": 'Reactive equilibrium as an operation on one phase',
-        "spec": {'path': 'specs/models/reactions/reactive_phase_equilibrium.toml', 'sha256': '68a820b80a0f61d9735462a4fe50204e646efdd27f13fc5c44b4f17d203bc82a'},
+        "spec": {'path': 'specs/models/reactions/reactive_phase_equilibrium.toml', 'sha256': '7ca34712ac7094928598d819fce14e10d47e1af3df3ceba9ac9f5881ab2dae99'},
         "code": [{'path': 'python/src/azoth/reactions/reference/reactive_phase_equilibrium.py', 'sha256': '82570568f1238358385d5191d3017093b7518552e510be3b9ef25868c86a4350'}, {'path': 'crates/azoth-reactions/src/reactive_phase_equilibrium.rs', 'sha256': 'b490fc9538c0bb7993274435983806cb3355e08cfbff58b3c9b59b07af8a2282'}],
         "source": 'NeqSim master `ChemicalReactionOperations`',
         "verification": 'partially_verified',
@@ -6365,7 +6365,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'reactions.reactive_tp_flash': {
         "calc_id": 'reactions.reactive_tp_flash',
         "name": 'Reactive flash at fixed temperature and pressure',
-        "spec": {'path': 'specs/models/reactions/reactive_tp_flash.toml', 'sha256': 'e3fe8992707ee646512d1509e285f0a2e4abf2ead7034d22d36b037e4be46b93'},
+        "spec": {'path': 'specs/models/reactions/reactive_tp_flash.toml', 'sha256': '60c54026bf6123bb643f08db88a5cc618c97529b61f48d9bd34acd928cf37a17'},
         "code": [{'path': 'python/src/azoth/reactions/reference/reactive_tp_flash.py', 'sha256': '202f419687f5b591faf197b420c9591ad791050bc972597e113f2d5bbce0527c'}, {'path': 'crates/azoth-reactions/src/reactive_tp_flash.rs', 'sha256': '706fcefc9a3098c5a8d6a69b0662000f92cd3dca3e698a68d744e3ad414d9eb7'}],
         "source": 'NeqSim master `ReactiveMultiphaseTPflash`',
         "verification": 'partially_verified',
@@ -6376,7 +6376,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'reactions.reference_potentials': {
         "calc_id": 'reactions.reference_potentials',
         "name": 'Reference potentials from an independent reaction basis',
-        "spec": {'path': 'specs/models/reactions/reference_potentials.toml', 'sha256': 'a73a0a91775dc4e254f933100d61bd0e074569924387b1e0395e077c76024f8e'},
+        "spec": {'path': 'specs/models/reactions/reference_potentials.toml', 'sha256': 'c876f5c1eb03f2fbb9f89bf200f72f9588e29a613ddef9e0b0afb58216260b75'},
         "code": [{'path': 'python/src/azoth/reactions/reference/reference_potentials.py', 'sha256': '6489faf190ca620a1dfd0458f2037178af007c214bd9a5252737f0f055d7993b'}, {'path': 'crates/azoth-reactions/src/reference_potentials.rs', 'sha256': 'd0c115012f3dee52dd1b930e25a9d0e08a178cb42a3593d2d5f56f4eb2d880f8'}],
         "source": 'NeqSim master `ChemicalReactionList`',
         "verification": 'partially_verified',
@@ -6387,7 +6387,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'standards.iso6976': {
         "calc_id": 'standards.iso6976',
         "name": 'Calorific values and density of a natural gas (ISO 6976)',
-        "spec": {'path': 'specs/models/standards/iso6976.toml', 'sha256': 'b65a92150dd5004c3f28b1f39be19db9bc76c95e140873ab8eebab204d8a561a'},
+        "spec": {'path': 'specs/models/standards/iso6976.toml', 'sha256': 'd6f75251616f7bed869a233ba080259e6ac8ec5ff0432b156b6fc191e267b471'},
         "code": [{'path': 'python/src/azoth/standards/reference/iso6976.py', 'sha256': '097a897fe50c486f70051907e9228bbf02ba915e6c48a65fc402d17772a7dd9d'}, {'path': 'crates/azoth-standards/src/iso6976.rs', 'sha256': '6208d77ea8984cfdb741563cfbcebe3ca7ae58b9315fd427a1b58532f21766b6'}],
         "source": 'ISO 6976',
         "verification": 'partially_verified',
@@ -6398,7 +6398,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'thermal.boiling_heat_transfer': {
         "calc_id": 'thermal.boiling_heat_transfer',
         "name": 'Flow boiling heat transfer, Chen and Gungor-Winterton',
-        "spec": {'path': 'specs/calcs/thermal/boiling_heat_transfer.toml', 'sha256': '7c1a55a57adc09248bdf77a9f44448d820af6341e481e6fe7a71ec84f86cc3bd'},
+        "spec": {'path': 'specs/calcs/thermal/boiling_heat_transfer.toml', 'sha256': 'db71abc038949b7226a4614d53147ea1082aa0293e6cde2cbf12c20ecb874911'},
         "code": [{'path': 'python/src/azoth/thermal/reference/boiling_heat_transfer.py', 'sha256': '9a08df5df6bc77f0af17a5df6da7ef8b6ef30ef9cd2149bd4bb6406584ff829b'}, {'path': 'crates/azoth-thermal/src/boiling_heat_transfer.rs', 'sha256': '3c8ca1a9042cf5d8a06734a5c4b983ae7734a343c9dc07d93f4ccdf949b6d0c2'}],
         "source": 'NeqSim process/mechanicaldesign/heatexchanger/BoilingHeatTransfer.java',
         "verification": 'partially_verified',
@@ -6409,7 +6409,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'thermal.conduction_plane_wall': {
         "calc_id": 'thermal.conduction_plane_wall',
         "name": 'Steady conduction through a plane wall',
-        "spec": {'path': 'specs/calcs/thermal/conduction_plane_wall.toml', 'sha256': '659df63ef4cf09c25b38b9ee286f95f06b46e551c6a3d751298ec4bc610164f8'},
+        "spec": {'path': 'specs/calcs/thermal/conduction_plane_wall.toml', 'sha256': 'd47adecb556985e00fbf727c96fe57f2172ac36ac0e73a005b0abb2bdce53664'},
         "code": [{'path': 'python/src/azoth/thermal/reference/conduction_plane_wall.py', 'sha256': '0c529e2ab3cf9eb34f324c6beb6967d547a9e9f1688758a4b4a318ff57997132'}, {'path': 'crates/azoth-thermal/src/conduction_plane_wall.rs', 'sha256': '7a0b5e996728267812b82f71be8dbea3c4341bbab9e0f07916e0dfc60647cfd1'}],
         "source": 'Fourier, J. (1822)',
         "verification": 'partially_verified',
@@ -6420,7 +6420,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'thermal.fouling_model': {
         "calc_id": 'thermal.fouling_model',
         "name": 'Heat-exchanger fouling, fixed, Kern-Seaton and Ebert-Panchal',
-        "spec": {'path': 'specs/calcs/thermal/fouling_model.toml', 'sha256': 'f9d6ff0498d08bebd91502b49e13f241c6cfb03c5751433b0b0d20e611b66079'},
+        "spec": {'path': 'specs/calcs/thermal/fouling_model.toml', 'sha256': '969e45aad135106912f6fb422ca9414066cd7039d7c72c1097e0651c2bcb71eb'},
         "code": [{'path': 'python/src/azoth/thermal/reference/fouling_model.py', 'sha256': '4dd2f2004b91d582036b41a246b37aa5c653a20722b747311badbf88c6fe8c54'}, {'path': 'crates/azoth-thermal/src/fouling_model.rs', 'sha256': '2cbf70175dff50e3786e78b1b093dd2c3afb1ac987a55b385aa008924d49cdbe'}],
         "source": 'NeqSim process/mechanicaldesign/heatexchanger/FoulingModel.java',
         "verification": 'partially_verified',
@@ -6431,7 +6431,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'thermal.incremental_zone_analysis': {
         "calc_id": 'thermal.incremental_zone_analysis',
         "name": "A shell-and-tube exchanger's incremental zone analysis",
-        "spec": {'path': 'specs/calcs/thermal/incremental_zone_analysis.toml', 'sha256': 'b83af39488d782a49a1bcc1230e5eb6d5a818a09c0f2d63d1a70892b87594fbb'},
+        "spec": {'path': 'specs/calcs/thermal/incremental_zone_analysis.toml', 'sha256': '1d7b3a3fd138a72fc0ec7014d3e703d090f91c9f0144e2b02afff0bdbb676aa6'},
         "code": [{'path': 'python/src/azoth/thermal/reference/incremental_zone_analysis.py', 'sha256': '569615cc5aa9a1e86c381e2015e4b7825ca37a54ff9e99ce6de29fb6b2f71e85'}, {'path': 'crates/azoth-thermal/src/incremental_zone_analysis.rs', 'sha256': 'cad10fc6a066471fb6a955c1d2dafcff532065ac595cd60c4b36f2c9de4c76c6'}],
         "source": 'NeqSim process/mechanicaldesign/heatexchanger/IncrementalZoneAnalysis.java',
         "verification": 'partially_verified',
@@ -6442,7 +6442,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'thermal.lmtd_correction_factor': {
         "calc_id": 'thermal.lmtd_correction_factor',
         "name": 'The LMTD correction factor for a shell-and-tube exchanger',
-        "spec": {'path': 'specs/calcs/thermal/lmtd_correction_factor.toml', 'sha256': '917dddd8dd4438085540e43b0a11432c8ba19df6e1dae774b5a948c121e6afa8'},
+        "spec": {'path': 'specs/calcs/thermal/lmtd_correction_factor.toml', 'sha256': '1319d1034d27165c081ff628bb3d67aaa2aa3280ee1d88ea852b36ad6f024937'},
         "code": [{'path': 'python/src/azoth/thermal/reference/lmtd_correction_factor.py', 'sha256': '489b4371f3447a6839858ec436645b043e4f943f791eddb51c1640f7227666e3'}, {'path': 'crates/azoth-thermal/src/lmtd_correction_factor.rs', 'sha256': '3d17f857269509a7966e31aebf60465e01bdd12d54d27602bab5b9665c2e790b'}],
         "source": 'NeqSim process/mechanicaldesign/heatexchanger/LMTDcorrectionFactor.java',
         "verification": 'partially_verified',
@@ -6453,7 +6453,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'thermal.shah_condensation': {
         "calc_id": 'thermal.shah_condensation',
         "name": "In-tube condensation heat transfer, Shah's correlation",
-        "spec": {'path': 'specs/calcs/thermal/shah_condensation.toml', 'sha256': '9898ee50410ea3b78b22327d831e79f20f78eadfd6955bd5bcd9e029e6c26de4'},
+        "spec": {'path': 'specs/calcs/thermal/shah_condensation.toml', 'sha256': '3706737de46479ca9a4c0190bb21065812cadface6d9b345f5e33ca1614e214e'},
         "code": [{'path': 'python/src/azoth/thermal/reference/shah_condensation.py', 'sha256': '3b4f858ecc659310aa9958b764e6bdb485daa80532c08638011d30702caba9d4'}, {'path': 'crates/azoth-thermal/src/shah_condensation.rs', 'sha256': 'd456a61024ba1344803900eca3e444aeede5a84a3cca4fc17b633afe4e3c1be9'}],
         "source": 'NeqSim process/mechanicaldesign/heatexchanger/ShahCondensation.java',
         "verification": 'partially_verified',
@@ -6464,7 +6464,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'thermal.shell_and_tube_design': {
         "calc_id": 'thermal.shell_and_tube_design',
         "name": "A shell-and-tube exchanger's detailed TEMA design",
-        "spec": {'path': 'specs/calcs/thermal/shell_and_tube_design.toml', 'sha256': '6660dfc346b453c20e92f9c00f8c5dd0d099b0407148eb0d416211c84591033d'},
+        "spec": {'path': 'specs/calcs/thermal/shell_and_tube_design.toml', 'sha256': '300d92f4ed40d280b6b75ee729c6b5daab0d69ebbb77ccd93a6c8961deca1d68'},
         "code": [{'path': 'python/src/azoth/thermal/reference/shell_and_tube_design.py', 'sha256': '3726c45286bfb04bd65fc47a32ece51ad0ae21a32c0db2655fe1abdef97cd7a2'}, {'path': 'crates/azoth-thermal/src/shell_and_tube_design.rs', 'sha256': 'd8f8191399609b8bb29cae4978010bb5869d3c86c1f64594134652b0c16ede94'}],
         "source": 'NeqSim process/mechanicaldesign/heatexchanger/ShellAndTubeDesignCalculator.java',
         "verification": 'partially_verified',
@@ -6475,7 +6475,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'thermal.shell_and_tube_rating': {
         "calc_id": 'thermal.shell_and_tube_rating',
         "name": "A shell-and-tube exchanger's thermal-hydraulic rating",
-        "spec": {'path': 'specs/calcs/thermal/shell_and_tube_rating.toml', 'sha256': '9eae2d6fa6ca77e9957ce3b5b0e29164eb6f04e531ba50e41b187fecc33d1971'},
+        "spec": {'path': 'specs/calcs/thermal/shell_and_tube_rating.toml', 'sha256': '030752c3017046fd018a2d73318932e3b14a1a7af1e399111500d513644a94b2'},
         "code": [{'path': 'python/src/azoth/thermal/reference/shell_and_tube_rating.py', 'sha256': 'da2765520c9b37e8f83a0fde36b54982234b78210d4cb26bf6776384844105e2'}, {'path': 'crates/azoth-thermal/src/shell_and_tube_rating.rs', 'sha256': '5201f7901c921d6d9321c9e5830f874d8bfb4e8d751a6c2e0dd33a7a96a4cac6'}],
         "source": 'NeqSim process/mechanicaldesign/heatexchanger/ThermalDesignCalculator.java',
         "verification": 'partially_verified',
@@ -6486,7 +6486,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'thermal.shell_and_tube_vibration': {
         "calc_id": 'thermal.shell_and_tube_vibration',
         "name": "A shell-and-tube exchanger's tube-vibration screen",
-        "spec": {'path': 'specs/calcs/thermal/shell_and_tube_vibration.toml', 'sha256': '11fab61180a51e3e1fea6f229ac363710866b0b046035a4e7209533acd309588'},
+        "spec": {'path': 'specs/calcs/thermal/shell_and_tube_vibration.toml', 'sha256': '403e5549a5451763daf257fadcb3162631639c36849d8a2c9860be0b101bdf46'},
         "code": [{'path': 'python/src/azoth/thermal/reference/shell_and_tube_vibration.py', 'sha256': '92770f1afbb0d5db1cbc27f46abb49370765d90cdd932dad5ef2097d302b1f11'}, {'path': 'crates/azoth-thermal/src/shell_and_tube_vibration.rs', 'sha256': '92fcf0ba97e901d76b6800bb78419ca82715d245bb13fb33a09943d3096e5b69'}],
         "source": 'NeqSim process/mechanicaldesign/heatexchanger/VibrationAnalysis.java',
         "verification": 'partially_verified',
@@ -6497,7 +6497,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'thermal.tema_standard': {
         "calc_id": 'thermal.tema_standard',
         "name": 'TEMA configuration, class limits and layout rules',
-        "spec": {'path': 'specs/calcs/thermal/tema_standard.toml', 'sha256': '3ceba56e526e756572de0d24b940b2d3dae0b915c787f7b4541edef35b7ac7aa'},
+        "spec": {'path': 'specs/calcs/thermal/tema_standard.toml', 'sha256': '58592f07548d010ca345d9f5111f868ad761c61d3cdb33f7b6c1ab5d70bceeb0'},
         "code": [{'path': 'python/src/azoth/thermal/reference/tema_standard.py', 'sha256': 'edb318b20057505fd2f1c8f1e446c879e3cec2066f12fd4c294fbd96a5476851'}, {'path': 'crates/azoth-thermal/src/tema_standard.rs', 'sha256': 'c69fff09274ff404c70eee2394f22355d8cf2799cb472051614428010f6a362f'}],
         "source": 'NeqSim process/mechanicaldesign/heatexchanger/TEMAStandard.java',
         "verification": 'partially_verified',
@@ -6508,7 +6508,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'thermal.tube_insert_model': {
         "calc_id": 'thermal.tube_insert_model',
         "name": 'Tube-insert heat-transfer enhancement and pressure-drop penalty',
-        "spec": {'path': 'specs/calcs/thermal/tube_insert_model.toml', 'sha256': '14bbfb852ae51466ac559704fcce60242700ec409cd9a568c3e69014fc5ed451'},
+        "spec": {'path': 'specs/calcs/thermal/tube_insert_model.toml', 'sha256': 'af1a5bcf8611dcad4bc7e5aef7123fa3f29b5273dd18348e0b58dd72cb74098f'},
         "code": [{'path': 'python/src/azoth/thermal/reference/tube_insert_model.py', 'sha256': 'a2e8a8b40bbed86297f2655fec0cc274c653e0fa3fa8df0ed97d2d7f161628ef'}, {'path': 'crates/azoth-thermal/src/tube_insert_model.rs', 'sha256': '1141d8185daaceffc708485713517421492981cdcb59038377540ac3d00c205c'}],
         "source": 'NeqSim process/mechanicaldesign/heatexchanger/TubeInsertModel.java',
         "verification": 'partially_verified',
@@ -6519,7 +6519,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'thermal.two_phase_pressure_drop': {
         "calc_id": 'thermal.two_phase_pressure_drop',
         "name": 'Two-phase pressure drop, Friedel and Muller-Steinhagen-Heck',
-        "spec": {'path': 'specs/calcs/thermal/two_phase_pressure_drop.toml', 'sha256': '9bfb9212b58a561e688ab60f4e107fb06ae541c7046db4f549c514f59d8d68b2'},
+        "spec": {'path': 'specs/calcs/thermal/two_phase_pressure_drop.toml', 'sha256': '4b2ef187caed6c3e29ed7b81bfa0c9d69562daa6183b84cb75cf06ad133b4161'},
         "code": [{'path': 'python/src/azoth/thermal/reference/two_phase_pressure_drop.py', 'sha256': '318882f36cce8c89393c2685e69f36a52df1b53365529ee049a41a403b5887ca'}, {'path': 'crates/azoth-thermal/src/two_phase_pressure_drop.rs', 'sha256': 'a191e8225ab4f79fb4b043648879e6368c9aa0a9cb7b9c39cc507880109595f5'}],
         "source": 'NeqSim process/mechanicaldesign/heatexchanger/TwoPhasePressureDrop.java',
         "verification": 'partially_verified',
@@ -6530,7 +6530,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'thermal.zone_rating': {
         "calc_id": 'thermal.zone_rating',
         "name": 'A shell-and-tube exchanger rated zone by zone',
-        "spec": {'path': 'specs/calcs/thermal/zone_rating.toml', 'sha256': 'd0e78a3f347444ced10d26268bb14eabb34580e976746f488c98e40ae017e7cb'},
+        "spec": {'path': 'specs/calcs/thermal/zone_rating.toml', 'sha256': '002286e4bd9fe0fc53aece734a8baa47cba7beb9793bc6b442efeb89ea1f33d4'},
         "code": [{'path': 'python/src/azoth/thermal/reference/zone_rating.py', 'sha256': '95eeb7129070485ae8716809a496a04e977c983b69d163718307713b744234ce'}, {'path': 'crates/azoth-thermal/src/zone_rating.rs', 'sha256': '3b6f47e87ac03139cebd3ca4eacdb0e4c9a1823999e78cc162d006a280e79a4b'}],
         "source": 'NeqSim process/mechanicaldesign/heatexchanger/ThermalDesignCalculator.java',
         "verification": 'partially_verified',

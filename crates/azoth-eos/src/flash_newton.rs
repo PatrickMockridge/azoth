@@ -89,12 +89,12 @@ fn gibbs_energy(
 /// NeqSim's `isFeasible`: every `u_i` strictly between zero and `z_i`, and `beta`
 /// strictly inside `(0, 1)`. A step that leaves this region has asked for a negative
 /// mole number, and the compositions below would take its logarithm.
-fn is_feasible(feed: &[f64], u: &[f64]) -> bool {
+fn is_feasible(feed: &[f64], u: &[f64], scale_trace: bool) -> bool {
     const EDGE: f64 = 1.0e-15;
-    if u.iter()
-        .zip(feed)
-        .any(|(&ui, &zi)| ui < EDGE || ui > zi - EDGE)
-    {
+    if u.iter().zip(feed).any(|(&ui, &zi)| {
+        let edge = if scale_trace { EDGE * zi } else { EDGE };
+        ui < edge || ui > zi - edge
+    }) {
         return false;
     }
     let beta: f64 = u.iter().sum();
@@ -116,6 +116,7 @@ pub(crate) fn step(
     algorithm: &ModelAlgorithm,
 ) -> Result<Step> {
     let n = feed.len();
+    let scale_trace = mixture.scales_trace_amounts(feed);
     let (_, x, y) = split(feed, u);
     let liquid = mixture.phase_state(reduced, &x, RootSide::Liquid)?;
     let vapour = mixture.phase_state(reduced, &y, RootSide::Vapour)?;
@@ -142,13 +143,21 @@ pub(crate) fn step(
                 + (d_liquid.d_ln_phi_dn[i][j] + dij / x[i] - 1.0) / (1.0 - beta);
         }
     }
-    // Levenberg-Marquardt regularisation, NeqSim's and at NeqSim's magnitude: the
-    // diagonal is made strictly dominant enough to keep the solve away from a
-    // singular matrix at a point where the two phases have nearly met.
-    let trace: f64 = (0..n).map(|i| jacobian[i][i].abs()).sum();
-    let lambda = 1.0e-8 * trace / n as f64;
-    for (i, row) in jacobian.iter_mut().enumerate() {
-        row[i] += lambda;
+    // Levenberg-Marquardt regularisation: the diagonal is made strictly dominant
+    // enough to keep the solve away from a singular matrix. A trace component's
+    // inverse amount would otherwise dominate the mean damping and stall the bulk
+    // components, so it gets the per-entry scaling NeqSim gives a neutral SRK/PR flash.
+    if scale_trace {
+        for (i, row) in jacobian.iter_mut().enumerate() {
+            let diagonal = row[i];
+            row[i] += 1.0e-8 * diagonal.abs().max(1.0);
+        }
+    } else {
+        let trace: f64 = (0..n).map(|i| jacobian[i][i].abs()).sum();
+        let lambda = 1.0e-8 * trace / n as f64;
+        for (i, row) in jacobian.iter_mut().enumerate() {
+            row[i] += lambda;
+        }
     }
 
     let delta = solve(&jacobian, &residual, algorithm)?;
@@ -170,7 +179,7 @@ pub(crate) fn step(
     let mut alpha = 1.0;
     for _ in 0..8 {
         let trial: Vec<f64> = (0..n).map(|i| u[i] - alpha * delta[i]).collect();
-        if is_feasible(feed, &trial) {
+        if is_feasible(feed, &trial, scale_trace) {
             if let Ok(trial_energy) = gibbs_energy(mixture, reduced, feed, &trial) {
                 if trial_energy <= current - 1.0e-4 * alpha * slope {
                     break;

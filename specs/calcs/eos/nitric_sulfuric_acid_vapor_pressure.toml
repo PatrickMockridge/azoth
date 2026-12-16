@@ -23,7 +23,7 @@ doi = "10.1029/96JD02155"
 [source.neqsim]
 class = "NitricSulfuricAcidVaporPressure"
 members = ["NitricSulfuricAcidVaporPressure"]
-commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
+commit = "d9957c3fe5cad6a209326be03cb62c761425e4e7"
 
 [inputs]
 [inputs.T]

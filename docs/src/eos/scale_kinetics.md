@@ -160,7 +160,7 @@ declared checks *that call* could not evaluate.
 
 ## References
 
-- NeqSim master, `process/chemistry/scale/ScaleKinetics.java`, Apache-2.0, commit 588eeac33876026318887e4ef4a5697e0cfe9a80.
+- NeqSim master, `process/chemistry/scale/ScaleKinetics.java`, Apache-2.0, commit d9957c3fe5cad6a209326be03cb62c761425e4e7.
 - `validation/neqsim/captures/process_scale_probe.tsv` - the `kinetics` rows: the subsaturated and saturated states, the supersaturation grid, both limiting regimes, custom nucleation and order, and the clamped setters.
 
 

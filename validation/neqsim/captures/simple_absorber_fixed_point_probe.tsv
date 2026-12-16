@@ -177,8 +177,8 @@ feed_methane120_co2_20_target_0.75.constructed.outlet1.phase.1.beta	0.4359269481
 feed_methane120_co2_20_target_0.75.constructed.outlet1.phase.1.moles	108.98173702590778
 feed_methane120_co2_20_target_0.75.constructed.outlet1.phase.1.temperature	353.15000000000000
 feed_methane120_co2_20_target_0.75.constructed.outlet1.phase.1.pressure	50.000000000000000
-feed_methane120_co2_20_target_0.75.constructed.outlet1.phase.1.density	757.46631176616000
-feed_methane120_co2_20_target_0.75.constructed.outlet1.phase.1.molar_mass	0.027337683761048028
+feed_methane120_co2_20_target_0.75.constructed.outlet1.phase.1.density	757.46633132017220
+feed_methane120_co2_20_target_0.75.constructed.outlet1.phase.1.molar_mass	0.027337684466771040
 feed_methane120_co2_20_target_0.75.constructed.outlet1.phase.1.enthalpy_J	-4699240.3882103300
 feed_methane120_co2_20_target_0.75.constructed.outlet1.phase.1.entropy_J_per_K	-11719.763306355446
 feed_methane120_co2_20_target_0.75.constructed.outlet1.phase.1.ph_activity	5.2694946404521230
@@ -285,8 +285,8 @@ feed_methane120_co2_20_target_0.75.after_run.outlet1.phase.0.beta	0.999999999999
 feed_methane120_co2_20_target_0.75.after_run.outlet1.phase.0.moles	140.03263588111807
 feed_methane120_co2_20_target_0.75.after_run.outlet1.phase.0.temperature	353.15000000000000
 feed_methane120_co2_20_target_0.75.after_run.outlet1.phase.0.pressure	50.000000000000000
-feed_methane120_co2_20_target_0.75.after_run.outlet1.phase.0.density	35.637580772916770
-feed_methane120_co2_20_target_0.75.after_run.outlet1.phase.0.molar_mass	0.020039839116189673
+feed_methane120_co2_20_target_0.75.after_run.outlet1.phase.0.density	35.637580772916785
+feed_methane120_co2_20_target_0.75.after_run.outlet1.phase.0.molar_mass	0.020039839116189680
 feed_methane120_co2_20_target_0.75.after_run.outlet1.phase.0.enthalpy_J	315339.90818384156
 feed_methane120_co2_20_target_0.75.after_run.outlet1.phase.0.entropy_J_per_K	-2959.1359291823040
 feed_methane120_co2_20_target_0.75.after_run.outlet1.phase.0.ph_activity	NaN
@@ -554,8 +554,8 @@ feed_methane120_co2_20_target_0.50.constructed.outlet1.phase.1.beta	0.4359269481
 feed_methane120_co2_20_target_0.50.constructed.outlet1.phase.1.moles	108.98173702590778
 feed_methane120_co2_20_target_0.50.constructed.outlet1.phase.1.temperature	353.15000000000000
 feed_methane120_co2_20_target_0.50.constructed.outlet1.phase.1.pressure	50.000000000000000
-feed_methane120_co2_20_target_0.50.constructed.outlet1.phase.1.density	757.46631176616000
-feed_methane120_co2_20_target_0.50.constructed.outlet1.phase.1.molar_mass	0.027337683761048028
+feed_methane120_co2_20_target_0.50.constructed.outlet1.phase.1.density	757.46633132017220
+feed_methane120_co2_20_target_0.50.constructed.outlet1.phase.1.molar_mass	0.027337684466771040
 feed_methane120_co2_20_target_0.50.constructed.outlet1.phase.1.enthalpy_J	-4699240.3882103300
 feed_methane120_co2_20_target_0.50.constructed.outlet1.phase.1.entropy_J_per_K	-11719.763306355446
 feed_methane120_co2_20_target_0.50.constructed.outlet1.phase.1.ph_activity	5.2694946404521230
@@ -662,8 +662,8 @@ feed_methane120_co2_20_target_0.50.after_run.outlet1.phase.0.beta	0.999999999999
 feed_methane120_co2_20_target_0.50.after_run.outlet1.phase.0.moles	140.05057224493288
 feed_methane120_co2_20_target_0.50.after_run.outlet1.phase.0.temperature	353.15000000000000
 feed_methane120_co2_20_target_0.50.after_run.outlet1.phase.0.pressure	50.000000000000000
-feed_methane120_co2_20_target_0.50.after_run.outlet1.phase.0.density	35.639220174344990
-feed_methane120_co2_20_target_0.50.after_run.outlet1.phase.0.molar_mass	0.020040864143525700
+feed_methane120_co2_20_target_0.50.after_run.outlet1.phase.0.density	35.639220174345006
+feed_methane120_co2_20_target_0.50.after_run.outlet1.phase.0.molar_mass	0.020040864143525707
 feed_methane120_co2_20_target_0.50.after_run.outlet1.phase.0.enthalpy_J	315761.67969864640
 feed_methane120_co2_20_target_0.50.after_run.outlet1.phase.0.entropy_J_per_K	-2958.3465260395033
 feed_methane120_co2_20_target_0.50.after_run.outlet1.phase.0.ph_activity	NaN
@@ -931,8 +931,8 @@ feed_methane120_co2_20_target_0.00.constructed.outlet1.phase.1.beta	0.4359269481
 feed_methane120_co2_20_target_0.00.constructed.outlet1.phase.1.moles	108.98173702590778
 feed_methane120_co2_20_target_0.00.constructed.outlet1.phase.1.temperature	353.15000000000000
 feed_methane120_co2_20_target_0.00.constructed.outlet1.phase.1.pressure	50.000000000000000
-feed_methane120_co2_20_target_0.00.constructed.outlet1.phase.1.density	757.46631176616000
-feed_methane120_co2_20_target_0.00.constructed.outlet1.phase.1.molar_mass	0.027337683761048028
+feed_methane120_co2_20_target_0.00.constructed.outlet1.phase.1.density	757.46633132017220
+feed_methane120_co2_20_target_0.00.constructed.outlet1.phase.1.molar_mass	0.027337684466771040
 feed_methane120_co2_20_target_0.00.constructed.outlet1.phase.1.enthalpy_J	-4699240.3882103300
 feed_methane120_co2_20_target_0.00.constructed.outlet1.phase.1.entropy_J_per_K	-11719.763306355446
 feed_methane120_co2_20_target_0.00.constructed.outlet1.phase.1.ph_activity	5.2694946404521230
@@ -1095,8 +1095,8 @@ feed_methane120_co2_20_target_0.00.after_run.outlet1.phase.1.beta	0.571355802426
 feed_methane120_co2_20_target_0.00.after_run.outlet1.phase.1.moles	187.64259650500446
 feed_methane120_co2_20_target_0.00.after_run.outlet1.phase.1.temperature	353.15000000000000
 feed_methane120_co2_20_target_0.00.after_run.outlet1.phase.1.pressure	50.000000000000000
-feed_methane120_co2_20_target_0.00.after_run.outlet1.phase.1.density	757.33481395845770
-feed_methane120_co2_20_target_0.00.after_run.outlet1.phase.1.molar_mass	0.027289556085075488
+feed_methane120_co2_20_target_0.00.after_run.outlet1.phase.1.density	757.33483380171740
+feed_methane120_co2_20_target_0.00.after_run.outlet1.phase.1.molar_mass	0.027289556800101047
 feed_methane120_co2_20_target_0.00.after_run.outlet1.phase.1.enthalpy_J	-8087508.3584823240
 feed_methane120_co2_20_target_0.00.after_run.outlet1.phase.1.entropy_J_per_K	-20174.835807265816
 feed_methane120_co2_20_target_0.00.after_run.outlet1.phase.1.ph_activity	5.2757515183429050

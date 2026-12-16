@@ -1425,10 +1425,10 @@ flash_mdea_50wt_l0.4.co2_loading.heat_co2_loading	0.40000000000000000
 flash_mdea_50wt_l0.4.co2_loading.heat_temperature	313.15000000000000
 flash_mdea_50wt_l0.4.co2_loading.amine_molar_mass	119.16000000000000
 flash_mdea_50wt_l0.4.co2_loading.ke_amine_type	MDEA
-flash_mdea_50wt_l0.4.flash.run_tpflash_phases	2.0000000000000000	777
-flash_mdea_50wt_l0.4.flash.bubble_point_pressure	REFUSED	java.lang.RuntimeException: Bubble point pressure flash failed	17097
+flash_mdea_50wt_l0.4.flash.run_tpflash_phases	2.0000000000000000	695
+flash_mdea_50wt_l0.4.flash.bubble_point_pressure	REFUSED	java.lang.RuntimeException: Bubble point pressure flash failed	18050
 flash_mdea_50wt_l0.4.flash.ph	NaN	0
-flash_mdea_50wt_l0.4.flash.rigorous_co2_partial_pressure	0.0000000000000000	355
+flash_mdea_50wt_l0.4.flash.rigorous_co2_partial_pressure	0.0000000000000000	401
 flash_mdea_50wt_l0.4.after_flash.amine_mass_fraction	0.50000000000000000
 flash_mdea_50wt_l0.4.after_flash.amine_mol_fraction	0.13132859486057957
 flash_mdea_50wt_l0.4.after_flash.water_mol_fraction	0.86867140513942040
