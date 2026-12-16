@@ -398,11 +398,8 @@ fn hydrate_arm(
     let mut margins = Vec::with_capacity(pressure_bar.len());
     for pressure in pressure_bar {
         match hydrate_formation_temperature(mixture, pascals(pressure * 1.0e5), z) {
-            Ok(result) => temperatures.push(Some(if result.temperature.value < 273.15 {
-                f64::NAN
-            } else {
-                result.temperature.value
-            })),
+            Ok(result) => temperatures
+                .push((result.temperature.value >= 273.15).then_some(result.temperature.value)),
             Err(_) => {
                 temperatures.push(None);
                 warnings.push(Warning::for_field(
