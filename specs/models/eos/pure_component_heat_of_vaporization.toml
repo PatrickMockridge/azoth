@@ -1,0 +1,59 @@
+id = "eos.pure_component_heat_of_vaporization"
+name = "Pure-component heat of vaporisation from the component databank"
+kind = "direct"
+summary = "NeqSim's pure-component latent heat from the active component table's heat-of-vaporisation coefficients."
+assumptions = [
+    "**the class is `Component.getPureComponentHeatOfVaporization(double temperature)`**, reading the active component row's `HEATOFVAPORIZATIONCOEFS1`-`4` and its critical temperature.",
+    "**the fifth coefficient is zero on every row of both tables at the pin**, so the four carried coefficients reproduce the class's exponent `c1 + Tr*(c2 + Tr*(c3 + Tr*c4))` with `c4 = 0`.",
+    "**the state is the class's guard**: `T`, `Tc` and `c0` must be positive and finite, the exponent must be positive and finite, and the result must be finite and positive; a state failing the class's guard is refused rather than reported as its `NaN`.",
+    "the component is resolved through the active databank, so the extended component table is reachable through the same mode switch as every other component lookup.",
+    "no further defaults or caps: the coefficients are the table's, in NeqSim's internal scale, and the `1e-3` factor is the class's recovery of `J/mol`.",
+]
+references = [
+    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `thermo/component/Component.java`, `Component.getPureComponentHeatOfVaporization(double)` is the port source.",
+    "`validation/neqsim/ExtendedComponentDatabaseProbe.java` and `captures/extended_component_database_probe.tsv` - the standard and extended component values this model is held to.",
+]
+[source]
+standard = "NeqSim `Component.getPureComponentHeatOfVaporization`"
+edition = "The pure-component heat-of-vaporisation ratio correlation over the active component table's `HEATOFVAPORIZATIONCOEFS1`-`4`."
+
+[source.neqsim]
+class = "Component"
+members = ["Component.getPureComponentHeatOfVaporization"]
+commit = "d9957c3fe5cad6a209326be03cb62c761425e4e7"
+
+[inputs]
+[inputs.components]
+type = "components"
+length = "exactly one"
+description = "the pure substance, by name, resolved against the active component table"
+[inputs.T]
+unit = "K"
+description = "absolute temperature"
+
+[outputs]
+[outputs.hov]
+unit = "J/mol"
+description = "the pure-component heat of vaporisation at `T`"
+
+[[valid_range]]
+quantity = "T"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute temperature; zero and below are not states"
+[[valid_range]]
+quantity = "t_over_tc"
+computed_from = ["T", "components"]
+max = 1
+max_inclusive = false
+severity = "error"
+rationale = "the class returns NaN at and above the critical temperature; a state with no latent heat is refused"
+
+[provenance.inputs]
+default = "caller"
+[provenance.outputs]
+default = "NeqSim Component.getPureComponentHeatOfVaporization"
+[implementations]
+python = "azoth.eos.pure_component_heat_of_vaporization"
+rust = "azoth_eos::pure_component_heat_of_vaporization"

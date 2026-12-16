@@ -1,0 +1,44 @@
+model = "eos.pure_component_heat_of_vaporization"
+
+# The states are `validation/neqsim/ExtendedComponentDatabaseProbe.java`'s component
+# blocks; the capture is `validation/neqsim/captures/extended_component_database_probe.tsv`.
+
+[[cases]]
+id = "nc16_at_300_k"
+tolerance = 1e-09
+source = "`extended_component_database_probe.tsv`, `extended.nC16.heat_of_vaporization_300k`."
+[cases.inputs]
+components = ["nC16"]
+T = 300.0
+[cases.expected]
+hov = 44924.1453294548
+
+[[cases]]
+id = "mdea_at_300_k"
+tolerance = 1e-09
+source = "`extended_component_database_probe.tsv`, `extended.MDEA.heat_of_vaporization_300k`."
+[cases.inputs]
+components = ["MDEA"]
+T = 300.0
+[cases.expected]
+hov = 44308.0671496600
+
+[[cases]]
+id = "h2s_at_300_k"
+tolerance = 1e-09
+source = "`extended_component_database_probe.tsv`, `extended.H2S.heat_of_vaporization_300k`."
+[cases.inputs]
+components = ["H2S"]
+T = 300.0
+[cases.expected]
+hov = 31165.6682956191
+
+[[cases]]
+id = "acetone_at_300_k"
+tolerance = 1e-09
+source = "`extended_component_database_probe.tsv`, `extended.acetone.heat_of_vaporization_300k`."
+[cases.inputs]
+components = ["acetone"]
+T = 300.0
+[cases.expected]
+hov = 40405.3515434958

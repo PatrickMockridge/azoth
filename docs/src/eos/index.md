@@ -296,6 +296,7 @@ The calculations above are equations; these are *procedures*. A model's spec fix
 | [`eos.pt_phase_envelope`](./pt_phase_envelope.md) | `phase_envelope_continuation` | Michelsen, M. L. (1980), with NeqSim `RobustPhaseEnvelope` for the fallback and `eos.critical_point` for the critical point |
 | [`eos.pt_phase_envelope_grid`](./pt_phase_envelope_grid.md) | `beta_grid_transition_bisection` | NeqSim master `PTphaseEnvelopeNew3` |
 | [`eos.pu_flash`](./pu_flash.md) | `pu_flash_inverse_temperature_newton` | Standard thermodynamics, as in Michelsen & Mollerup |
+| [`eos.pure_component_heat_of_vaporization`](./pure_component_heat_of_vaporization.md) | `direct composition` | NeqSim `Component.getPureComponentHeatOfVaporization` |
 | [`eos.pure_saturation`](./pure_saturation.md) | `saturation_pressure_bisection` | Peng, D. Y.; Robinson, D. B. (1976) |
 | [`eos.pv_flash`](./pv_flash.md) | `pv_flash_inverse_temperature_newton` | Standard thermodynamics, as in Michelsen & Mollerup |
 | [`eos.pv_reflux_flash`](./pv_reflux_flash.md) | `reflux_flash_secant_temperature` | Standard thermodynamics, as in Michelsen & Mollerup |

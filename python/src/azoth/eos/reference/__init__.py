@@ -29,6 +29,9 @@ from azoth.eos.reference.pr_z_factor import pr_z_factor
 from azoth.eos.reference.ps_flash import ps_flash
 from azoth.eos.reference.pt_flash import pt_flash
 from azoth.eos.reference.pt_phase_envelope import pt_phase_envelope
+from azoth.eos.reference.pure_component_heat_of_vaporization import (
+    pure_component_heat_of_vaporization,
+)
 from azoth.eos.reference.pure_saturation import pure_saturation
 from azoth.eos.reference.pv_reflux_flash import pv_reflux_flash
 from azoth.eos.reference.pvf_flash import pvf_flash
@@ -60,6 +63,7 @@ __all__ = [
     "ps_flash",
     "pt_flash",
     "pt_phase_envelope",
+    "pure_component_heat_of_vaporization",
     "pure_saturation",
     "pv_reflux_flash",
     "pvf_flash",

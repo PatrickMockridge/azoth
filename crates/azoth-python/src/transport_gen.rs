@@ -17323,6 +17323,47 @@ impl From<&azoth_eos::results::PuFlashResult> for PyPuFlashResult {
         }
     }
 }
+/// Result of `eos.pure_component_heat_of_vaporization`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "PureComponentHeatOfVaporizationResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyPureComponentHeatOfVaporizationResult {
+    /// the pure-component heat of vaporisation at `T`
+    #[pyo3(get)]
+    pub hov: PyQty,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyPureComponentHeatOfVaporizationResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "PureComponentHeatOfVaporizationResult(hov={:?}, {} warning(s))",
+            self.hov,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::PureComponentHeatOfVaporizationResult>
+    for PyPureComponentHeatOfVaporizationResult
+{
+    fn from(r: &azoth_eos::results::PureComponentHeatOfVaporizationResult) -> Self {
+        Self {
+            hov: PyQty {
+                magnitude_si: r.hov.value,
+                unit: "J/mol".to_string(),
+            },
+            warnings: transport(&r.warnings),
+        }
+    }
+}
 /// Result of `eos.pure_saturation`, transported.
 #[pyclass(
     frozen,

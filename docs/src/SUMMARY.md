@@ -323,6 +323,7 @@
   - [PT phase envelope](./eos/pt_phase_envelope.md)
   - [PT phase envelope by a beta grid](./eos/pt_phase_envelope_grid.md)
   - [Pressure-internal-energy flash](./eos/pu_flash.md)
+  - [Pure-component heat of vaporisation from the component databank](./eos/pure_component_heat_of_vaporization.md)
   - [Pure-component saturation pressure](./eos/pure_saturation.md)
   - [Pressure-volume flash](./eos/pv_flash.md)
   - [Pressure and reflux-ratio flash](./eos/pv_reflux_flash.md)

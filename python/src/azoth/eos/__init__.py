@@ -312,6 +312,7 @@ from azoth.core.result import (
     PtPhaseEnvelopeGridResult,
     PtPhaseEnvelopeResult,
     PuFlashResult,
+    PureComponentHeatOfVaporizationResult,
     PureSaturationResult,
     PvfFlashResult,
     PvFlashResult,
@@ -451,6 +452,7 @@ from azoth.eos.components import (
     component,
     from_model,
     from_names,
+    use_extended_component_database,
     wilke_chang_phi,
 )
 from azoth.eos.components import available as available_components
@@ -664,6 +666,7 @@ __all__ = [
     "pt_phase_envelope",
     "pt_phase_envelope_grid",
     "pu_flash",
+    "pure_component_heat_of_vaporization",
     "pure_saturation",
     "pv_flash",
     "pv_reflux_flash",
@@ -739,6 +742,7 @@ __all__ = [
     "unifac_psrk_activity_coefficients",
     "unifac_umrpru_activity_coefficients",
     "uniquac_activity_coefficients",
+    "use_extended_component_database",
     "van_laar_acid_activity_coefficients",
     "vdw1f_mix_binary",
     "vh_flash",
@@ -991,6 +995,7 @@ _SULFUR_DEW_POINT = "eos.sulfur_dew_point"
 _SULFUR_S8_HEAT_CAPACITY = "eos.sulfur_s8_heat_capacity"
 _SULFUR_SPECIES_DATA = "eos.sulfur_species_data"
 _TP_MULTIFLASH = "eos.tp_multiflash"
+_PURE_COMPONENT_HEAT_OF_VAPORIZATION = "eos.pure_component_heat_of_vaporization"
 _PURE_SATURATION = "eos.pure_saturation"
 _PR_ALPHA_AB = "eos.pr_alpha_ab"
 _PR_DANESH_ALPHA = "eos.pr_danesh_alpha"
@@ -7315,6 +7320,28 @@ def tp_multiflash(mixture: Mixture, T: Q, P: Q, z: list[float]) -> TpMultiflashR
     See :func:`azoth.eos.reference.tp_multiflash`.
     """
     return resolve(_TP_MULTIFLASH)(mixture=mixture, T=T, P=P, z=z)  # type: ignore[no-any-return]
+
+
+def pure_component_heat_of_vaporization(
+    components: list[str], T: Q
+) -> PureComponentHeatOfVaporizationResult:
+    """The pure-component heat of vaporisation from the active component databank.
+
+    Reads the active component table's ``HEATOFVAPORIZATIONCOEFS1``-``4`` through
+    NeqSim's ``Component.getPureComponentHeatOfVaporization`` correlation.
+
+    Raises:
+        InvalidInputError: if ``components`` is not exactly one entry.
+        PropertyUnavailableError: if the name is not in the active table or its
+            heat-of-vaporisation coefficients are absent or invalid.
+        OutOfRangeError: if ``T`` is not positive, ``T >= Tc``, or the class's
+            positivity guards fail.
+
+    See :func:`azoth.eos.reference.pure_component_heat_of_vaporization`.
+    """
+    return resolve(_PURE_COMPONENT_HEAT_OF_VAPORIZATION)(  # type: ignore[no-any-return]
+        components=components, T=T
+    )
 
 
 def pure_saturation(Tc: Q, Pc: Q, omega: float, T: Q) -> PureSaturationResult:

@@ -284,6 +284,7 @@ Every registered calculation and model, grouped by namespace, with what it is fo
 | [`eos.pt_phase_envelope`](../eos/pt_phase_envelope.md) | PT phase envelope | `partially_verified` | — |
 | [`eos.pt_phase_envelope_grid`](../eos/pt_phase_envelope_grid.md) | PT phase envelope by a beta grid | `partially_verified` | — |
 | [`eos.pu_flash`](../eos/pu_flash.md) | Pressure-internal-energy flash | `partially_verified` | — |
+| [`eos.pure_component_heat_of_vaporization`](../eos/pure_component_heat_of_vaporization.md) | NeqSim's pure-component latent heat from the active component table's heat-of-vaporisation coefficients. | `partially_verified` | — |
 | [`eos.pure_saturation`](../eos/pure_saturation.md) | Pure-component saturation pressure | `partially_verified` | `azoth-eos-phase-boundary`, `azoth-pump-hydraulics-screening` |
 | [`eos.pv_flash`](../eos/pv_flash.md) | Pressure-volume flash | `partially_verified` | — |
 | [`eos.pv_reflux_flash`](../eos/pv_reflux_flash.md) | Pressure and reflux-ratio flash | `partially_verified` | — |

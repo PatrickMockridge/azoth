@@ -15,13 +15,14 @@ calculation taking them as caller arguments.
 
 # What is in it, and what is not
 
-286 substances: NeqSim's `COMP.csv` filtered to the types a cubic equation of state
-can describe. The ions are excluded because a cubic has no notion of one and NeqSim
-fills their critical properties with a shared default - the 62 ion rows carry only 26
-distinct critical sets between them, the commonest shared by 27, which is not a
-coincidence, and shipping them would ship plausible-looking wrong numbers.
-`COMP_EXT.csv` is not vendored at all: 86 MB of heavy fluids this library cannot
-characterise.
+The standard table holds NeqSim's `COMP.csv` filtered to the types a cubic equation of
+state can describe. The ions are excluded there because a cubic has no notion of one and
+NeqSim fills their critical properties with a shared default - the ion rows carry only a
+handful of distinct critical sets between them, the commonest shared by many, which is
+not a coincidence, and shipping them would ship plausible-looking wrong numbers.
+The extended table compiled from NeqSim's `COMP_EXT.csv` is available through
+:func:`use_extended_component_database`, NeqSim's `useExtendedComponentDatabase`
+switch; it is selected only in that mode.
 
 # Looking up is a call the caller makes
 
@@ -42,6 +43,7 @@ for 286 rows would be a citation-shaped thing that is not a citation.
 from __future__ import annotations
 
 import csv
+import gzip
 import io
 import math
 from collections.abc import Callable, Mapping, Sequence
@@ -82,6 +84,7 @@ from azoth.eos.reference.srk_kappa import srk_kappa
 from azoth.eos.reference.srk_peneloux_shift import srk_peneloux_shift
 
 COMPONENTS_CSV = "data/components/components.csv"
+COMPONENTS_EXTENDED_CSV = "data/components/components_extended.csv.gz"
 KIJ_CSV = "data/components/kij.csv"
 UNIFAC_COMP_CSV = "data/components/UNIFACcomp.csv"
 UNIFAC_GROUP_CSV = "data/components/UNIFACGroupParam.csv"
@@ -204,6 +207,10 @@ COLUMNS = (
     "msaft",
     "sigma_saft_m",
     "epsiksaft",
+    "heatofvaporizationcoefs1",
+    "heatofvaporizationcoefs2",
+    "heatofvaporizationcoefs3",
+    "heatofvaporizationcoefs4",
     "citation",
 )
 
@@ -644,6 +651,10 @@ class DatabankEntry:
     #: substance and not only the solids - NeqSim's ``Component`` constructor reads them
     #: unconditionally, and methane's own `941.0` J/mol at `90.69` K is what that gives.
     heat_of_fusion: float
+    #: The four heat-of-vaporisation correlation coefficients, in NeqSim's internal scale:
+    #: NeqSim's ``HEATOFVAPORIZATIONCOEFS1``-``4``, read by
+    #: :func:`azoth.eos.pure_component_heat_of_vaporization`.
+    heat_of_vaporization_coefs: tuple[float, float, float, float]
     triple_point_temperature: float
     #: The melting-point temperature in K: NeqSim's ``MELTINGPOINTTEMPERATURE``, which the
     #: table states *beside* the triple point and not as the same number - water's is
@@ -831,21 +842,53 @@ def _absent_is_zero(text: str) -> float:
     return float(text) if text.strip() else 0.0
 
 
-@cache
-def _table() -> dict[str, DatabankEntry]:
-    """Every component, keyed by lower-case name.
+#: Whether component lookups use the extended table, NeqSim's
+#: `NeqSimDataBase.useExtendedComponentDatabase` flag.
+_EXTENDED_COMPONENT_DATABASE = False
 
-    Cached because the file is immutable within a process and every lookup would
-    otherwise re-read and re-parse it.
+
+def use_extended_component_database(enabled: bool) -> None:
+    """Switch component lookups between the standard and extended component tables.
+
+    Mirrors ``NeqSimDataBase.useExtendedComponentDatabase``: the mode is process-wide
+    and selects the extended table compiled from ``COMP_EXT.csv`` after NeqSim's
+    standard-component synchronisation. The Rust backend is switched in step.
     """
+    global _EXTENDED_COMPONENT_DATABASE
+    if enabled:
+        try:
+            with gzip.open(find(COMPONENTS_EXTENDED_CSV), "rt", encoding="utf-8") as handle:
+                header = handle.readline().strip()
+                first = handle.readline().strip()
+        except OSError as error:
+            raise InvalidInputError(
+                "databank",
+                f"the extended component table could not be read: {error}",
+            ) from error
+        if not header or not first:
+            raise InvalidInputError(
+                "databank",
+                "the extended component table is missing its header or rows; "
+                "the mode was not changed",
+            )
+    try:
+        from azoth import _core
+    except ImportError:
+        pass
+    else:
+        _core.use_extended_component_database(bool(enabled))
+    _EXTENDED_COMPONENT_DATABASE = bool(enabled)
+
+
+def _parse_table(text: str, source: str, first_wins: bool) -> dict[str, DatabankEntry]:
     entries: dict[str, DatabankEntry] = {}
-    for row in _rows(find(COMPONENTS_CSV).read_text(encoding="utf-8")):
+    for row in _rows(text):
         missing = [column for column in COLUMNS if column not in row]
         if missing:
-            raise InvalidInputError(
-                COMPONENTS_CSV, f"a row is missing {missing}; the file is malformed"
-            )
+            raise InvalidInputError(source, f"a row is missing {missing}; the file is malformed")
         name = row["name"]
+        if first_wins and name in entries:
+            continue
         entries[name] = DatabankEntry(
             name=name,
             cas=row["cas"],
@@ -910,6 +953,12 @@ def _table() -> dict[str, DatabankEntry]:
             # and not one of the `yes`/`no` flags beside it.
             wax_former=float(row["waxformer"]) == 1.0,
             heat_of_fusion=float(row["heatoffusion"]),
+            heat_of_vaporization_coefs=(
+                float(row["heatofvaporizationcoefs1"]),
+                float(row["heatofvaporizationcoefs2"]),
+                float(row["heatofvaporizationcoefs3"]),
+                float(row["heatofvaporizationcoefs4"]),
+            ),
             parachor=float(row["parachor"]),
             parachor_cpa=float(row["parachor_cpa"]),
             triple_point_temperature=float(row["triplepointtemperature"]),
@@ -984,6 +1033,24 @@ def _table() -> dict[str, DatabankEntry]:
             citation=row["citation"],
         )
     return entries
+
+
+@cache
+def _table_standard() -> dict[str, DatabankEntry]:
+    return _parse_table(
+        find(COMPONENTS_CSV).read_text(encoding="utf-8"), COMPONENTS_CSV, first_wins=False
+    )
+
+
+@cache
+def _table_extended() -> dict[str, DatabankEntry]:
+    text = gzip.decompress(find(COMPONENTS_EXTENDED_CSV).read_bytes()).decode("utf-8")
+    return _parse_table(text, COMPONENTS_EXTENDED_CSV, first_wins=True)
+
+
+def _table() -> dict[str, DatabankEntry]:
+    """Every component in the active table, keyed by lower-case name."""
+    return _table_extended() if _EXTENDED_COMPONENT_DATABASE else _table_standard()
 
 
 def _three(row: Mapping[str, str], a: str, b: str, c: str) -> tuple[float, float, float]:
@@ -1959,6 +2026,7 @@ def entry(name: str, *, card: keycard.Keycard | None = None) -> DatabankEntry:
             # a substance a card supplies has no table row to inherit either from.
             wax_former=wax_former if wax_former is not None else False,
             heat_of_fusion=_card_number(override, "heat_of_fusion", 0.0),
+            heat_of_vaporization_coefs=(0.0, 0.0, 0.0, 0.0),
             parachor=_card_number(override, "parachor", 0.0),
             parachor_cpa=_card_number(override, "parachor", 0.0),
             triple_point_temperature=_card_number(override, "triple_point_temperature", 0.0),
@@ -4609,6 +4677,7 @@ __all__ = [
     "unifac_psrk_parameters",
     "unifac_umrpru_parameters",
     "uniquac_parameters",
+    "use_extended_component_database",
     "van_laar_acid_parameters",
     "wilke_chang_phi",
 ]

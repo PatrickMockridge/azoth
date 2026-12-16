@@ -104,6 +104,8 @@ fn _core(py: Python<'_>, m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(data::fluid_rows, m)?)?;
     m.add_function(wrap_pyfunction!(data::component_rows, m)?)?;
     m.add_function(wrap_pyfunction!(data::kij_rows, m)?)?;
+    m.add_function(wrap_pyfunction!(data::use_extended_component_database, m)?)?;
+    m.add_function(wrap_pyfunction!(data::extended_components_gzip, m)?)?;
     m.add_function(wrap_pyfunction!(results::warning_codes, m)?)?;
     m.add_class::<overlay::PyOverlay>()?;
     m.add_function(wrap_pyfunction!(overlay::overlay, m)?)?;

@@ -407,6 +407,7 @@ Five sections, and the difference between them is the point:
 - [`eos.pt_phase_envelope`](./eos/pt_phase_envelope.md) — PT phase envelope
 - [`eos.pt_phase_envelope_grid`](./eos/pt_phase_envelope_grid.md) — PT phase envelope by a beta grid
 - [`eos.pu_flash`](./eos/pu_flash.md) — Pressure-internal-energy flash
+- [`eos.pure_component_heat_of_vaporization`](./eos/pure_component_heat_of_vaporization.md) — Pure-component heat of vaporisation from the component databank
 - [`eos.pure_saturation`](./eos/pure_saturation.md) — Pure-component saturation pressure
 - [`eos.pv_flash`](./eos/pv_flash.md) — Pressure-volume flash
 - [`eos.pv_reflux_flash`](./eos/pv_reflux_flash.md) — Pressure and reflux-ratio flash

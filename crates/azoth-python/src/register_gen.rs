@@ -288,6 +288,7 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<crate::transport_gen::PyPtPhaseEnvelopeResult>()?;
     m.add_class::<crate::transport_gen::PyPtPhaseEnvelopeGridResult>()?;
     m.add_class::<crate::transport_gen::PyPuFlashResult>()?;
+    m.add_class::<crate::transport_gen::PyPureComponentHeatOfVaporizationResult>()?;
     m.add_class::<crate::transport_gen::PyPureSaturationResult>()?;
     m.add_class::<crate::transport_gen::PyPvFlashResult>()?;
     m.add_class::<crate::transport_gen::PyPvRefluxFlashResult>()?;
@@ -1531,6 +1532,10 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
         m
     )?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::pu_flash, m)?)?;
+    m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::pure_component_heat_of_vaporization,
+        m
+    )?)?;
     m.add_function(wrap_pyfunction!(crate::eos::pure_saturation, m)?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::pv_flash, m)?)?;
     m.add_function(wrap_pyfunction!(crate::eos::pv_reflux_flash, m)?)?;

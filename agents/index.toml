@@ -3566,6 +3566,19 @@ lead = "azoth-lead-core"
 skills = []
 
 [[id]]
+id = "eos.pure_component_heat_of_vaporization"
+name = "Pure-component heat of vaporisation from the component databank"
+kind = "model"
+namespace = "eos"
+summary = "NeqSim's pure-component latent heat from the active component table's heat-of-vaporisation coefficients."
+summary_source = "spec"
+verification = "partially_verified"
+source_standard = "NeqSim `Component.getPureComponentHeatOfVaporization`"
+group = "core"
+lead = "azoth-lead-core"
+skills = []
+
+[[id]]
 id = "eos.pure_saturation"
 name = "Pure-component saturation pressure"
 kind = "model"

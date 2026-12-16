@@ -521,6 +521,7 @@ from azoth.core.result import (
     PumpDeadheadResult,
     PumpPowerResult,
     PumpResult,
+    PureComponentHeatOfVaporizationResult,
     PvfFlashResult,
     PvFlashResult,
     PvRefluxFlashResult,
@@ -1209,6 +1210,7 @@ __all__ = [
     "pump",
     "pump_deadhead",
     "pump_power",
+    "pure_component_heat_of_vaporization",
     "pv_flash",
     "pv_reflux_flash",
     "pvf_flash",
@@ -7146,6 +7148,19 @@ def pu_flash(mixture: Mixture, ideal_gas: IdealGasModel, P: Q, U: Q, z: list[flo
         z_vapour=result.z_vapour,
         iterations=result.iterations,
         residual=result.residual,
+        warnings=_warnings(result.warnings),
+    )
+
+
+def pure_component_heat_of_vaporization(components: list[str], T: Q) -> PureComponentHeatOfVaporizationResult:
+    """``eos.pure_component_heat_of_vaporization``, computed in Rust."""
+    spec = _models_gen.model("eos.pure_component_heat_of_vaporization")
+    result = _core.pure_component_heat_of_vaporization(
+        list(components),
+        input_to_si(spec, "T", T),
+    )
+    return PureComponentHeatOfVaporizationResult(
+        hov=from_si(result.hov.magnitude_si, result.hov.unit),
         warnings=_warnings(result.warnings),
     )
 

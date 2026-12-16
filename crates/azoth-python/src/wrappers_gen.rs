@@ -7217,6 +7217,26 @@ pub fn pu_flash(
     .map_err(|e| to_pyerr(py, e))
 }
 
+/// Pure-component heat of vaporisation from the component databank.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (components, T))]
+#[pyo3(text_signature = "(components, T)")]
+#[allow(non_snake_case)] // symbols from the published equation
+pub fn pure_component_heat_of_vaporization(
+    py: Python<'_>,
+    components: Vec<String>,
+    T: f64,
+) -> PyResult<crate::transport_gen::PyPureComponentHeatOfVaporizationResult> {
+    azoth_eos::pure_component_heat_of_vaporization::pure_component_heat_of_vaporization(
+        &components,
+        kelvins(T),
+    )
+    .map(|r| crate::transport_gen::PyPureComponentHeatOfVaporizationResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
 /// Pressure-volume flash.
 ///
 /// All arguments are SI magnitudes. See the module documentation for why.

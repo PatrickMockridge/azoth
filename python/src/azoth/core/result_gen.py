@@ -6904,6 +6904,19 @@ class PuFlashResult(_HasWarnings):
 
 
 @dataclass(frozen=True, slots=True, eq=False)
+class PureComponentHeatOfVaporizationResult(_HasWarnings):
+    """Result of ``eos.pure_component_heat_of_vaporization``."""
+
+    CALC_ID: ClassVar[str] = "eos.pure_component_heat_of_vaporization"
+
+    #: the pure-component heat of vaporisation at `T`
+    hov: Q
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
 class PureSaturationResult(_HasWarnings):
     """Result of ``eos.pure_saturation``."""
 

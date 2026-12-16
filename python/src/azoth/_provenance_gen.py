@@ -2974,6 +2974,17 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
         "tests_active": 1,
         "tests_skipped": 0,
     },
+    'eos.pure_component_heat_of_vaporization': {
+        "calc_id": 'eos.pure_component_heat_of_vaporization',
+        "name": 'Pure-component heat of vaporisation from the component databank',
+        "spec": {'path': 'specs/models/eos/pure_component_heat_of_vaporization.toml', 'sha256': '87be719b0b58bb052b5b2fd20f60b04f707adc3d1d6ce92a1d1418622c4eee32'},
+        "code": [{'path': 'python/src/azoth/eos/reference/pure_component_heat_of_vaporization.py', 'sha256': '5708a92df1253da482e73ca2f3eb9ef7bedf6ed2637b1fd96efc21b5c8c9a34a'}, {'path': 'crates/azoth-eos/src/pure_component_heat_of_vaporization.rs', 'sha256': 'c558f20f3b8706103119901d5bbdc8b6c5a0a3bc46653094ffe1442768112d59'}],
+        "source": 'NeqSim `Component.getPureComponentHeatOfVaporization`',
+        "verification": 'partially_verified',
+        "validation_cases": 0,
+        "tests_active": 4,
+        "tests_skipped": 0,
+    },
     'eos.pure_saturation': {
         "calc_id": 'eos.pure_saturation',
         "name": 'Pure-component saturation pressure',

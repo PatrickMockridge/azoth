@@ -33,15 +33,17 @@ which fixes those two and rules out Pa, kPa and m**3/mol.
 `COMPONENT_COLUMNS` below is the list. The reasons are not here: every one of
 `COMP.csv`'s 170 columns and `INTER.csv`'s 39 is dispositioned in
 `databank/manifest.toml`, and this tool asserts at startup that the two agree.
-`COMP_EXT.csv` (86 MB, 76,705 rows) is vendored whole and is **not compiled into the component
-table**: `components.csv` comes from `COMP.csv` alone, and the manifest disposes the extended
-file's columns as unread.
+`COMP_EXT.csv` is vendored whole and compiled to `components_extended.csv.gz` after
+NeqSim's `useExtendedComponentDatabase` synchronisation with `COMP.csv`: `components.csv`
+comes from `COMP.csv` alone, and the extended table is selected only when the extended
+database mode is on.
 """
 
 from __future__ import annotations
 
 import argparse
 import csv
+import gzip
 import io
 import math
 import re
@@ -484,6 +486,11 @@ CITATION = (
     f"retrieved {_file_upstream('neqsim/COMP.csv', 'retrieved')}"
 )
 
+CITATION_EXTENDED = (
+    f"NeqSim master ({NEQSIM_COMMIT[:7]}) COMP_EXT.csv + COMP.csv synchronisation "
+    f"(Equinor/NTNU), Apache-2.0, retrieved {_upstream('retrieved')}"
+)
+
 #: Output column -> (NeqSim column, conversion). The conversions are the ones
 #: documented above, each with the reason it is that and not another.
 #: How an upstream value becomes the unit the manifest records for that column.
@@ -643,6 +650,26 @@ KIJ_HEADER: tuple[str, ...] = tuple(name for name, _, _ in INTER_COLUMNS)
 #: cannot disagree about the order.
 COMPONENT_HEADER = (*(name for name, _, _ in COMPONENT_COLUMNS), "citation")
 
+
+def _extended_component_header() -> tuple[str, ...]:
+    """The compiled extended table's header, from the manifest's own order.
+
+    The extended source has no `FORMATIONENTHALPYSOURCE`; the sync writes it from the
+    standard row for the names the standard states, so it is a generated column there.
+    """
+    found, problems = manifest_module.read()
+    if problems:
+        raise SystemExit("gen_databank: " + "\n  ".join(problems))
+    entry = found.file("neqsim/COMP_EXT.csv")
+    return tuple(
+        column.as_field or ""
+        for column in entry.columns
+        if column.disposition in manifest_module.CARRIED
+    ) + tuple(entry.generated)
+
+
+EXTENDED_COMPONENT_HEADER = _extended_component_header()
+
 #: Values known independently of NeqSim, which is the point: if the conversions above
 #: are wrong, these catch it rather than agreeing with the file they were read from.
 #: Methane's critical point is a published constant, not a NeqSim output.
@@ -713,6 +740,80 @@ def build_components(source: Path) -> list[dict[str, str]]:
         values["citation"] = CITATION
         out.append(values)
     return out
+
+
+def build_components_extended(resources: Path) -> list[dict[str, str]]:
+    """`data/components/components_extended.csv`: COMP_EXT.csv after NeqSim's sync.
+
+    The sync is `NeqSimDataBase.includeMissingStandardComponents`: insert the standard
+    names absent from the extended table; overwrite every matching neutral standard row
+    with the standard columns except ID/COMPINDEX/NAME; copy the reviewed formation
+    enthalpy and provenance; copy the reviewed Antoine corrections. Rows are matched on
+    the exact NAME, as the SQL prepared statements are. The source rows and values are
+    otherwise carried verbatim, converted by the same column mapping as `components.csv`.
+    """
+    standard = read_rows(resources / "COMP.csv")
+    by_standard = {row["NAME"]: row for row in standard}
+    standard_columns = list(standard[0]) if standard else []
+    protected = {"ID", "COMPINDEX", "NAME"}
+    sync_columns = [column for column in standard_columns if column not in protected]
+    antoine_columns = [
+        "AntoineVapPresLiqType",
+        "ANTOINEA",
+        "ANTOINEB",
+        "ANTOINEC",
+        "ANTOINED",
+        "ANTOINEE",
+    ]
+
+    def compile_row(row: dict[str, str], where: str) -> dict[str, str]:
+        values: dict[str, str] = {}
+        for out_name, src, convert in COMPONENT_COLUMNS:
+            raw = (row.get(src) or "").strip()
+            if not raw:
+                values[out_name] = ""
+                continue
+            try:
+                converted = convert(raw)
+            except ValueError as error:
+                raise ValueError(
+                    f"{where}: {src} = {raw!r} could not be converted: {error}"
+                ) from error
+            values[out_name] = repr(converted) if isinstance(converted, float) else str(converted)
+        values["citation"] = CITATION_EXTENDED
+        return values
+
+    rows: list[dict[str, str]] = []
+    extended_names: set[str] = set()
+    with (resources / "COMP_EXT.csv").open(newline="", encoding="utf-8") as handle:
+        reader = csv.DictReader(handle)
+        for raw in reader:
+            if not (raw.get("NAME") or "").strip():
+                continue
+            row = {key: (value or "") for key, value in raw.items()}
+            for column in standard_columns:
+                row.setdefault(column, "")
+            name = row["NAME"]
+            extended_names.add(name)
+            std = by_standard.get(name)
+            if std is not None:
+                if (std.get("COMPTYPE") or "").strip() != "ion":
+                    for column in sync_columns:
+                        row[column] = std.get(column, "")
+                source = (std.get("FORMATIONENTHALPYSOURCE") or "").strip()
+                if source:
+                    row["ENTHALPYOFFORMATION"] = std.get("ENTHALPYOFFORMATION", "")
+                    row["FORMATIONENTHALPYSOURCE"] = source
+                antoine_type = (std.get("AntoineVapPresLiqType") or "").strip()
+                if antoine_type == "none" or std["NAME"] in ("acetone", "ammonia", "H2S"):
+                    for column in antoine_columns:
+                        row[column] = std.get(column, "")
+            rows.append(compile_row(row, f"COMP_EXT.csv row {reader.line_num}"))
+
+    for row in standard:
+        if row["NAME"] not in extended_names:
+            rows.append(compile_row(dict(row), f"COMP.csv row {row['NAME']!r}"))
+    return rows
 
 
 def build_tube_materials(source: Path) -> tuple[tuple[str, ...], list[dict[str, str]]]:
@@ -1440,6 +1541,7 @@ def main(argv: list[str] | None = None) -> int:
 
     try:
         components = build_components(resources)
+        extended = build_components_extended(resources)
         # The catalogue is a `.dat` and its own parser, so its refusals - a short row, a
         # duplicate key - arrive here rather than from the shared path.
         phreeqc = build_phreeqc(phreeqc_source(args.neqsim, resources))
@@ -1487,6 +1589,12 @@ def main(argv: list[str] | None = None) -> int:
 
     outputs = [
         (OUT_DIR / "components.csv", COMPONENT_HEADER, components, render),
+        (
+            OUT_DIR / "components_extended.csv.gz",
+            EXTENDED_COMPONENT_HEADER,
+            extended,
+            render,
+        ),
         (OUT_DIR / "kij.csv", KIJ_HEADER, kij, render),
         *[
             (OUT_DIR / compiled, *build_unifac(resources / source, file_id), render)
@@ -1507,19 +1615,26 @@ def main(argv: list[str] | None = None) -> int:
         (ADSORPTION_DIR / ADSORPTION[1], *adsorption, render),
     ]
 
+    def read_output(path: Path) -> str:
+        return (
+            gzip.decompress(path.read_bytes()).decode("utf-8")
+            if path.suffix == ".gz"
+            else path.read_text(encoding="utf-8")
+        )
+
     if args.check:
         stale = [
             path
             for path, header, rows, renderer in outputs
-            if (path.read_text(encoding="utf-8") if path.is_file() else "")
-            != renderer(header, rows)
+            if (read_output(path) if path.is_file() else "") != renderer(header, rows)
         ]
         for path in stale:
             print(f"gen_databank: {path.relative_to(ROOT)} is out of date")
         if stale:
             return 1
         print(
-            f"gen_databank: {len(components)} component(s), {len(kij)} kij row(s), "
+            f"gen_databank: {len(components)} component(s), {len(extended)} extended "
+            f"component(s), {len(kij)} kij row(s), "
             f"{len(phreeqc[1])} PHREEQC Pitzer row(s), {len(furst[1])} Furst "
             f"constant(s), {len(fittings[1])} fitting coefficient row(s), "
             f"{len(reactor[1])} Gibbs reactor species, "
@@ -1531,11 +1646,15 @@ def main(argv: list[str] | None = None) -> int:
 
     for path, header, rows, renderer in outputs:
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(renderer(header, rows), encoding="utf-8")
+        content = renderer(header, rows)
+        if path.suffix == ".gz":
+            path.write_bytes(gzip.compress(content.encode("utf-8"), mtime=0))
+        else:
+            path.write_text(content, encoding="utf-8")
 
     print(
-        f"gen_databank: {len(components)} component(s) and {len(kij)} kij row(s) "
-        f"from NeqSim {NEQSIM_VERSION}"
+        f"gen_databank: {len(components)} component(s), {len(extended)} extended "
+        f"component(s) and {len(kij)} kij row(s) from NeqSim {NEQSIM_VERSION}"
     )
     return 0
 

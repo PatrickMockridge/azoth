@@ -111,7 +111,7 @@ features = ["pyo3/extension-module"]
 include = [
   "data/fittings/*.csv",
   "data/fluids/*.csv",
-  "data/components/*.csv",
+  "data/components/*.csv*",
   "data/packing/*.csv",
   "data/heat_exchanger/*.csv",
   "data/adsorption/*.csv",
