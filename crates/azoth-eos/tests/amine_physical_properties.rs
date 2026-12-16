@@ -172,7 +172,7 @@ fn the_density_is_the_corrected_molar_volume() {
         .find(|candidate| candidate.id == "mdea_light_loading_313k_10bar")
         .expect("case present");
     let result = compute(case);
-    let masses = [0.119_163_2_f64, 0.120_163_2, 0.044_01, 0.018_015];
+    let masses = [0.119_163_2_f64, 0.120_172_0, 0.044_01, 0.018_015];
     let z = case.vector("z").expect("z");
     let molar_volume = common::input(case, "molar_volume");
     let correction: f64 = z
