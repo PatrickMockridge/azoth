@@ -7758,7 +7758,7 @@ pub static ALL_PROVENANCE: &[ProvenanceStatic] = &[
         calc_id: "process.simple_teg_absorber",
         name: "Simple TEG absorber",
         spec_path: "specs/models/process/simple_teg_absorber.toml",
-        spec_sha256: "3b18ddc8f8c2e6914af0868b1d0c5f35fd1007c4862ec91ab284c920438076a4",
+        spec_sha256: "a7b1f468a952344cdbfafba67b5827618e91a80fc0ae5b49be629f671067ea55",
         python_path: "python/src/azoth/process/reference/simple_teg_absorber.py",
         python_sha256: "3969c062aa0b301940f21ec9e18a68807cc73ba99b281e30d5f00dae46eb1288",
         rust_path: "crates/azoth-process/src/models/simple_teg_absorber.rs",

@@ -19,13 +19,13 @@ A **direct** model: a computation over vectors, with no iteration and therefore 
 
 | Name | Unit | Description |
 |---|---|---|
-| `fluid_package` | classic_srk / statoil_cpa | the fluid package; classic SRK is SystemSrkEos with classic mixing, Statoil CPA is SystemSrkCPAstatoil with mixing rule 10 and the Chapman RDF. |
 | `gas_in_components` | - | the gas inlet's substances, by name; the component order is the first part of the merged outlet order. |
+| `solvent_in_components` | - | the solvent inlet's substances, by name; substances not already in the gas list are appended to the merged order. |
+| `fluid_package` | classic_srk / statoil_cpa | the fluid package; classic SRK is SystemSrkEos with classic mixing, Statoil CPA is SystemSrkCPAstatoil with mixing rule 10 and the Chapman RDF. |
 | `gas_in_n` | mol/s | the gas inlet's molar flow. |
 | `gas_in_z` | dimensionless | the gas inlet composition, summing to one. |
 | `gas_in_p` | Pa | the gas inlet pressure, and the pressure of the mixed contactor state. |
 | `gas_in_t` | K | the gas inlet temperature. |
-| `solvent_in_components` | - | the solvent inlet's substances, by name; substances not already in the gas list are appended to the merged order. |
 | `solvent_in_n` | mol/s | the solvent inlet's molar flow. |
 | `solvent_in_z` | dimensionless | the solvent inlet composition, summing to one. |
 | `solvent_in_p` | Pa | the solvent inlet pressure, used to evaluate its inlet enthalpy; the mixed state takes the gas pressure as the class's clone does. |

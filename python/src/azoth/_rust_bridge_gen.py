@@ -14109,13 +14109,13 @@ def simple_teg_absorber(fluid_package: str, gas_in_components: list[str], gas_in
     """``process.simple_teg_absorber``, computed in Rust."""
     spec = _models_gen.model("process.simple_teg_absorber")
     result = _core.simple_teg_absorber(
-        fluid_package,
         list(gas_in_components),
+        list(solvent_in_components),
+        fluid_package,
         input_to_si(spec, "gas_in_n", gas_in_n),
         list(gas_in_z),
         input_to_si(spec, "gas_in_p", gas_in_p),
         input_to_si(spec, "gas_in_t", gas_in_t),
-        list(solvent_in_components),
         input_to_si(spec, "solvent_in_n", solvent_in_n),
         list(solvent_in_z),
         input_to_si(spec, "solvent_in_p", solvent_in_p),

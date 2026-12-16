@@ -5694,7 +5694,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.simple_teg_absorber': {
         "calc_id": 'process.simple_teg_absorber',
         "name": 'Simple TEG absorber',
-        "spec": {'path': 'specs/models/process/simple_teg_absorber.toml', 'sha256': '3b18ddc8f8c2e6914af0868b1d0c5f35fd1007c4862ec91ab284c920438076a4'},
+        "spec": {'path': 'specs/models/process/simple_teg_absorber.toml', 'sha256': 'a7b1f468a952344cdbfafba67b5827618e91a80fc0ae5b49be629f671067ea55'},
         "code": [{'path': 'python/src/azoth/process/reference/simple_teg_absorber.py', 'sha256': '3969c062aa0b301940f21ec9e18a68807cc73ba99b281e30d5f00dae46eb1288'}, {'path': 'crates/azoth-process/src/models/simple_teg_absorber.rs', 'sha256': '292ad36e54609aa918a4b94cea9151ab0e81d6ddc85542f349159f650e273f26'}],
         "source": 'NeqSim process/equipment/absorber/SimpleTEGAbsorber.java',
         "verification": 'partially_verified',

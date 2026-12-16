@@ -4746,16 +4746,23 @@ static ALL: &[ModelInputs] = &[
         model: "process.simple_teg_absorber",
         inputs: &[
             ModelInput {
-                name: "fluid_package",
-                kind: "enum",
-                values: &["classic_srk", "statoil_cpa"],
+                name: "gas_in_components",
+                kind: "components",
+                values: &[],
                 optional: false,
                 dimension: None,
             },
             ModelInput {
-                name: "gas_in_components",
+                name: "solvent_in_components",
                 kind: "components",
                 values: &[],
+                optional: false,
+                dimension: None,
+            },
+            ModelInput {
+                name: "fluid_package",
+                kind: "enum",
+                values: &["classic_srk", "statoil_cpa"],
                 optional: false,
                 dimension: None,
             },
@@ -4786,13 +4793,6 @@ static ALL: &[ModelInputs] = &[
                 values: &[],
                 optional: false,
                 dimension: Some("thermodynamic_temperature"),
-            },
-            ModelInput {
-                name: "solvent_in_components",
-                kind: "components",
-                values: &[],
-                optional: false,
-                dimension: None,
             },
             ModelInput {
                 name: "solvent_in_n",

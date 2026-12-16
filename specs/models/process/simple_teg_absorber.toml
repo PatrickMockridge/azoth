@@ -64,13 +64,16 @@ members = [
 commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
 
 [inputs]
+[inputs.gas_in_components]
+type = "components"
+description = "the gas inlet's substances, by name; the component order is the first part of the merged outlet order.\n"
+[inputs.solvent_in_components]
+type = "components"
+description = "the solvent inlet's substances, by name; substances not already in the gas list are appended to the merged order.\n"
 [inputs.fluid_package]
 type = "enum"
 values = ["classic_srk", "statoil_cpa"]
 description = "the fluid package; classic SRK is SystemSrkEos with classic mixing, Statoil CPA is SystemSrkCPAstatoil with mixing rule 10 and the Chapman RDF.\n"
-[inputs.gas_in_components]
-type = "components"
-description = "the gas inlet's substances, by name; the component order is the first part of the merged outlet order.\n"
 [inputs.gas_in_n]
 unit = "mol/s"
 description = "the gas inlet's molar flow.\n"
@@ -85,9 +88,6 @@ description = "the gas inlet pressure, and the pressure of the mixed contactor s
 [inputs.gas_in_t]
 unit = "K"
 description = "the gas inlet temperature.\n"
-[inputs.solvent_in_components]
-type = "components"
-description = "the solvent inlet's substances, by name; substances not already in the gas list are appended to the merged order.\n"
 [inputs.solvent_in_n]
 unit = "mol/s"
 description = "the solvent inlet's molar flow.\n"

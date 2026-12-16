@@ -14359,20 +14359,20 @@ pub fn simple_amine_regenerator(
 ///
 /// All arguments are SI magnitudes. See the module documentation for why.
 #[pyfunction]
-#[pyo3(signature = (fluid_package, gas_in_components, gas_in_n, gas_in_z, gas_in_p, gas_in_t, solvent_in_components, solvent_in_n, solvent_in_z, solvent_in_p, solvent_in_t, number_of_stages, stage_efficiency, water_in_dry_gas, hydrocarbon_liquid_routing, hydrocarbon_liquid_check))]
+#[pyo3(signature = (gas_in_components, solvent_in_components, fluid_package, gas_in_n, gas_in_z, gas_in_p, gas_in_t, solvent_in_n, solvent_in_z, solvent_in_p, solvent_in_t, number_of_stages, stage_efficiency, water_in_dry_gas, hydrocarbon_liquid_routing, hydrocarbon_liquid_check))]
 #[pyo3(
-    text_signature = "(fluid_package, gas_in_components, gas_in_n, gas_in_z, gas_in_p, gas_in_t, solvent_in_components, solvent_in_n, solvent_in_z, solvent_in_p, solvent_in_t, number_of_stages, stage_efficiency, water_in_dry_gas, hydrocarbon_liquid_routing, hydrocarbon_liquid_check)"
+    text_signature = "(gas_in_components, solvent_in_components, fluid_package, gas_in_n, gas_in_z, gas_in_p, gas_in_t, solvent_in_n, solvent_in_z, solvent_in_p, solvent_in_t, number_of_stages, stage_efficiency, water_in_dry_gas, hydrocarbon_liquid_routing, hydrocarbon_liquid_check)"
 )]
 #[allow(clippy::too_many_arguments)] // The signature is the spec's declared inputs.
 pub fn simple_teg_absorber(
     py: Python<'_>,
-    fluid_package: &str,
     gas_in_components: Vec<String>,
+    solvent_in_components: Vec<String>,
+    fluid_package: &str,
     gas_in_n: f64,
     gas_in_z: Vec<f64>,
     gas_in_p: f64,
     gas_in_t: f64,
-    solvent_in_components: Vec<String>,
     solvent_in_n: f64,
     solvent_in_z: Vec<f64>,
     solvent_in_p: f64,

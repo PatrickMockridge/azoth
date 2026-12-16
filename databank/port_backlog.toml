@@ -1102,3 +1102,17 @@ size = "S"
 classes = [
     "CO2CaptureTemplate",
 ]
+
+[[package]]
+id = "tier4.teg_equipment.internal"
+tier = 4
+title = "Simple TEG absorber"
+state = "internal"
+loc = 863
+deps = 0
+capture = "validation/neqsim/SimpleTEGAbsorberProbe.java"
+new_solver = false
+size = "M"
+classes = [
+    "SimpleTEGAbsorber",
+]
