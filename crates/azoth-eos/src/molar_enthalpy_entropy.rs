@@ -217,6 +217,36 @@ pub fn molar_enthalpy_entropy(
     })
 }
 
+/// The ideal-gas sensible enthalpy `getHID(T)` of a composition, from the same
+/// 273.15 K reference the full model uses.
+#[must_use]
+pub(crate) fn ideal_gas_enthalpy(ideal_gas: &IdealGasModel, temperature: f64, z: &[f64]) -> f64 {
+    let t_ref = REFERENCE_TEMPERATURE;
+    let (t, t2, t3, t4, t5) = (
+        temperature,
+        temperature.powi(2),
+        temperature.powi(3),
+        temperature.powi(4),
+        temperature.powi(5),
+    );
+    let (r2, r3, r4, r5) = (
+        t_ref * t_ref,
+        t_ref * t_ref * t_ref,
+        t_ref.powi(4),
+        t_ref.powi(5),
+    );
+    z.iter()
+        .enumerate()
+        .map(|(i, &z_i)| {
+            z_i * (ideal_gas.cp_a[i] * (t - t_ref)
+                + ideal_gas.cp_b[i] * (t2 - r2) / 2.0
+                + ideal_gas.cp_c[i] * (t3 - r3) / 3.0
+                + ideal_gas.cp_d[i] * (t4 - r4) / 4.0
+                + ideal_gas.cp_e[i] * (t5 - r5) / 5.0)
+        })
+        .sum()
+}
+
 /// A composition must be one entry per component, in `[0, 1]`, summing to one.
 fn check_composition(values: &[f64], n: usize) -> Result<()> {
     if values.len() != n {

@@ -252,6 +252,7 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<crate::transport_gen::PyPfctMod86ViscosityResult>()?;
     m.add_class::<crate::transport_gen::PyPhFlashResult>()?;
     m.add_class::<crate::transport_gen::PyPhFlashSingleCompResult>()?;
+    m.add_class::<crate::transport_gen::PyPhSolidFlashResult>()?;
     m.add_class::<crate::transport_gen::PyPhaseTransportResult>()?;
     m.add_class::<crate::transport_gen::PyPipeBeggsAndBrillsResult>()?;
     m.add_class::<crate::transport_gen::PyPipelineCooldownResult>()?;
@@ -323,7 +324,9 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<crate::transport_gen::PySilicaDissolutionConstantResult>()?;
     m.add_class::<crate::transport_gen::PySilicaScaleSaturationResult>()?;
     m.add_class::<crate::transport_gen::PySipsAdsorptionResult>()?;
+    m.add_class::<crate::transport_gen::PySolidDensityResult>()?;
     m.add_class::<crate::transport_gen::PySolidFugacityResult>()?;
+    m.add_class::<crate::transport_gen::PySolidHelmholtzPhaseResult>()?;
     m.add_class::<crate::transport_gen::PySoreideWhitson2026AqueousKijResult>()?;
     m.add_class::<crate::transport_gen::PySoreideWhitson2026NonAqueousKijResult>()?;
     m.add_class::<crate::transport_gen::PySoreideWhitsonAlphaResult>()?;
@@ -1456,6 +1459,7 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
         crate::wrappers_gen::ph_flash_single_comp,
         m
     )?)?;
+    m.add_function(wrap_pyfunction!(crate::wrappers_gen::ph_solid_flash, m)?)?;
     m.add_function(wrap_pyfunction!(crate::eos::phase_transport, m)?)?;
     m.add_function(wrap_pyfunction!(
         crate::wrappers_gen::pipe_beggs_and_brills,
@@ -1623,7 +1627,12 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
         m
     )?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::sips_adsorption, m)?)?;
+    m.add_function(wrap_pyfunction!(crate::wrappers_gen::solid_density, m)?)?;
     m.add_function(wrap_pyfunction!(crate::eos::solid_fugacity, m)?)?;
+    m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::solid_helmholtz_phase,
+        m
+    )?)?;
     m.add_function(wrap_pyfunction!(
         crate::wrappers_gen::soreide_whitson_2026_aqueous_kij,
         m

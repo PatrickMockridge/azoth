@@ -499,6 +499,123 @@ impl CalcResult for ParahydrogenSolidPhaseResult {
     }
 }
 
+/// Result of `eos.solid_helmholtz_phase`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct SolidHelmholtzPhaseResult {
+    /// The molar volume.
+    pub molar_volume: MolarVolume,
+    /// The mass density, molar mass over molar volume.
+    pub density: MassDensity,
+    /// The compressibility factor `Z = P v/(R T)` on the phase class's gas constant.
+    pub z_factor: f64,
+    /// The molar Helmholtz energy.
+    pub helmholtz_energy: MolarEnergy,
+    /// The molar internal energy.
+    pub internal_energy: MolarEnergy,
+    /// The molar entropy.
+    pub entropy: MolarHeatCapacity,
+    /// The molar enthalpy.
+    pub enthalpy: MolarEnergy,
+    /// The molar Gibbs energy.
+    pub gibbs_energy: MolarEnergy,
+    /// The isobaric heat capacity.
+    pub cp: MolarHeatCapacity,
+    /// The isochoric heat capacity.
+    pub cv: MolarHeatCapacity,
+    /// The natural logarithm of the pure solid's fugacity coefficient.
+    pub ln_fugacity_coefficient: f64,
+    /// The pure solid's fugacity coefficient.
+    pub fugacity_coefficient: f64,
+    /// The pure solid's chemical potential, its molar Gibbs energy.
+    pub chemical_potential: MolarEnergy,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for SolidHelmholtzPhaseResult {
+    const CALC_ID: &'static str = "eos.solid_helmholtz_phase";
+    const FIELDS: &'static [&'static str] = &[
+        "molar_volume",
+        "density",
+        "z_factor",
+        "helmholtz_energy",
+        "internal_energy",
+        "entropy",
+        "enthalpy",
+        "gibbs_energy",
+        "cp",
+        "cv",
+        "ln_fugacity_coefficient",
+        "fugacity_coefficient",
+        "chemical_potential",
+        "warnings",
+    ];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// Result of `eos.solid_density`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct SolidDensityResult {
+    /// The solid physical-properties density.
+    pub density: MassDensity,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for SolidDensityResult {
+    const CALC_ID: &'static str = "eos.solid_density";
+    const FIELDS: &'static [&'static str] = &["density", "warnings"];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// Result of `eos.ph_solid_flash`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct PhSolidFlashResult {
+    /// The temperature at which the solid-check flash matches the specified enthalpy.
+    pub temperature: ThermodynamicTemperature,
+    /// Outer PH steps taken.
+    pub iterations: u32,
+    /// How many phases the feed splits into, the solid counted when it is there.
+    pub phase_count: u32,
+    /// The mole fraction of the feed in each phase, summing to one, the solid last.
+    pub phase_fractions: Vec<f64>,
+    /// The composition of each phase, one vector per phase, each summing to one.
+    pub x: Vec<Vec<f64>>,
+    /// The fraction of the feed's moles in the pure solid, and zero where none forms.
+    pub solid_fraction: f64,
+    /// The pure solid's fugacity coefficient.
+    pub solid_fugacity_coefficient: f64,
+    /// Whether the outer temperature step met the tolerance.
+    pub converged: bool,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for PhSolidFlashResult {
+    const CALC_ID: &'static str = "eos.ph_solid_flash";
+    const FIELDS: &'static [&'static str] = &[
+        "temperature",
+        "iterations",
+        "phase_count",
+        "phase_fractions",
+        "x",
+        "solid_fraction",
+        "solid_fugacity_coefficient",
+        "converged",
+        "warnings",
+    ];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
 /// Result of `eos.eos_cg_phase`.
 #[derive(Debug, Clone, PartialEq)]
 pub struct EosCgPhaseResult {

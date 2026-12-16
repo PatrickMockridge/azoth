@@ -6167,6 +6167,37 @@ pub fn ph_flash_single_comp(
     .map_err(|e| to_pyerr(py, e))
 }
 
+/// PH flash with a solid check.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (components, z, P, H, initial_temperature, solid, eos))]
+#[pyo3(text_signature = "(components, z, P, H, initial_temperature, solid, eos)")]
+#[allow(non_snake_case)] // symbols from the published equation
+#[allow(clippy::too_many_arguments)] // The signature is the spec's declared inputs.
+pub fn ph_solid_flash(
+    py: Python<'_>,
+    components: Vec<String>,
+    z: Vec<f64>,
+    P: f64,
+    H: f64,
+    initial_temperature: f64,
+    solid: &str,
+    eos: &str,
+) -> PyResult<crate::transport_gen::PyPhSolidFlashResult> {
+    azoth_eos::ph_solid_flash::ph_solid_flash(
+        &components,
+        &z,
+        pascals(P),
+        joules_per_mole(H),
+        kelvins(initial_temperature),
+        solid,
+        eos,
+    )
+    .map(|r| crate::transport_gen::PyPhSolidFlashResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
 /// Segmented pipeline pressure and temperature profile by Beggs and Brill.
 ///
 /// All arguments are SI magnitudes. See the module documentation for why.
@@ -8101,6 +8132,65 @@ pub fn sips_adsorption(
         solid,
     )
     .map(|r| crate::transport_gen::PySipsAdsorptionResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
+/// Solid phase density.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (components, z, molar_volume, volume_correction, use_volume_correction, phase_kind, phase_density))]
+#[pyo3(
+    text_signature = "(components, z, molar_volume, volume_correction, use_volume_correction, phase_kind, phase_density)"
+)]
+#[allow(clippy::too_many_arguments)] // The signature is the spec's declared inputs.
+pub fn solid_density(
+    py: Python<'_>,
+    components: Vec<String>,
+    z: Vec<f64>,
+    molar_volume: f64,
+    volume_correction: Vec<f64>,
+    use_volume_correction: bool,
+    phase_kind: &str,
+    phase_density: Option<f64>,
+) -> PyResult<crate::transport_gen::PySolidDensityResult> {
+    azoth_eos::solid_density::solid_density(
+        &components,
+        &z,
+        cubic_meters_per_mole(molar_volume),
+        &volume_correction
+            .iter()
+            .map(|v| cubic_meters_per_mole(*v))
+            .collect::<Vec<_>>(),
+        use_volume_correction,
+        phase_kind,
+        phase_density.map(kilograms_per_cubic_meter),
+    )
+    .map(|r| crate::transport_gen::PySolidDensityResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
+/// Solid Helmholtz phase state.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (components, equation, T, P))]
+#[pyo3(text_signature = "(components, equation, T, P)")]
+#[allow(non_snake_case)] // symbols from the published equation
+pub fn solid_helmholtz_phase(
+    py: Python<'_>,
+    components: Vec<String>,
+    equation: &str,
+    T: f64,
+    P: f64,
+) -> PyResult<crate::transport_gen::PySolidHelmholtzPhaseResult> {
+    azoth_eos::solid_helmholtz_phase::solid_helmholtz_phase(
+        &components,
+        equation,
+        kelvins(T),
+        pascals(P),
+    )
+    .map(|r| crate::transport_gen::PySolidHelmholtzPhaseResult::from(&r))
     .map_err(|e| to_pyerr(py, e))
 }
 

@@ -1,0 +1,68 @@
+id = "eos.solid_density"
+name = "Solid phase density"
+kind = "direct"
+summary = "NeqSim's solid physical-properties density: the asphaltene/hydrate early return and the corrected molar-volume division."
+assumptions = [
+    "**the class is `neqsim.physicalproperties.methods.solidphysicalproperties.density.Density.calcDensity`**, the solid `Density`, not the gas or liquid classes of the same simple name.",
+    "for `PhaseType.ASPHALTENE` or a `PhaseHydrate` phase the class returns `phase.getDensity()` directly; this model carries that as the required `phase_density` input for `asphaltene` and `hydrate`, because the literature or lattice density belongs to those phase models rather than this class.",
+    "otherwise `tempVar = sum_i x_i (getVolumeCorrection() + getVolumeCorrectionT() * (T - 288.15))` when the phase's `useVolumeCorrection()` is true, and zero when false. `volume_correction` carries each component's summand already evaluated at `T`, so `288.15` is the caller's evaluation reference.",
+    "the result is `1 / (molarVolume_internal - tempVar) * getMolarMass() * 1e5`. The phase's stored molar volume is on NeqSim's `1e5 x m3/mol` internal scale, so in SI this is `molar_mass / (molar_volume - sum_i x_i volume_correction_i)`.",
+    "`solid`, `wax` and `solid_complex` take the formula branch; `asphaltene` and `hydrate` take the early return. A non-positive density denominator is refused rather than divided by.",
+]
+references = [
+    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `physicalproperties/methods/solidphysicalproperties/density/Density.java` is the port source.",
+    "`validation/neqsim/SolidHelmholtzRemainderProbe.java` and `captures/solid_helmholtz_remainder_probe.tsv` - the volume-correction off/on and asphaltene branch states this model is held to.",
+]
+[source]
+standard = "NeqSim master `solidphysicalproperties.density.Density`"
+edition = "The solid density calculator's phase-type early return and `1 / (V - sum x_i dv_i) * M * 1e5` formula."
+[source.neqsim]
+class = "Density"
+members = ["Density.calcDensity"]
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
+[inputs]
+[inputs.components]
+type = "components"
+length = "one entry per component"
+description = "the solid phase's substances, by name, resolved against the databank for their molar masses"
+[inputs.z]
+type = "vector"
+unit = "dimensionless"
+length = "one per component"
+description = "the solid phase's mole fractions, checked rather than renormalised"
+[inputs.molar_volume]
+unit = "m**3/mol"
+description = "the phase's molar volume in SI"
+[inputs.volume_correction]
+type = "vector"
+unit = "m**3/mol"
+length = "one per component"
+description = "each component's `getVolumeCorrection() + getVolumeCorrectionT() * (T - 288.15)`, evaluated at the state"
+[inputs.use_volume_correction]
+type = "boolean"
+description = "the phase's `useVolumeCorrection()` flag; false sets the correction sum to zero"
+[inputs.phase_kind]
+type = "enum"
+values = ["solid", "wax", "solid_complex", "asphaltene", "hydrate"]
+description = "the phase type the calculator dispatches on"
+[inputs.phase_density]
+unit = "kg/m**3"
+optional = true
+description = "the phase's own `getDensity()` for the `asphaltene` and `hydrate` early return; required for those kinds, ignored otherwise"
+[outputs]
+[outputs.density]
+unit = "kg/m**3"
+description = "the solid physical-properties density, `Density.calcDensity()`"
+[[valid_range]]
+quantity = "molar_volume"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "a molar volume; zero and below are not states"
+[provenance.inputs]
+default = "caller"
+[provenance.outputs]
+default = "NeqSim solidphysicalproperties.density.Density"
+[implementations]
+python = "azoth.eos.solid_density"
+rust = "azoth_eos::solid_density"

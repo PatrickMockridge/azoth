@@ -132,7 +132,7 @@ fn tabulated_molar_volume(
     }
 }
 
-fn cubic_of(eos: &str) -> Result<Cubic> {
+pub(crate) fn cubic_of(eos: &str) -> Result<Cubic> {
     match eos {
         "pr" => Ok(Cubic::Pr),
         "srk" => Ok(Cubic::Srk),
@@ -356,6 +356,20 @@ pub(crate) fn tp_solid_flash_on(
     P: Pressure,
     z: &[f64],
 ) -> Result<TpSolidFlashResult> {
+    tp_solid_flash_solve_on(mixture, index, solid, T, P, z).map(|(result, _)| result)
+}
+
+/// The same solve, with the surviving fluid phases kept for a caller that needs their
+/// roots (the PH outer loop's enthalpy assembly).
+#[allow(non_snake_case)]
+fn tp_solid_flash_solve_on(
+    mixture: &Mixture,
+    index: usize,
+    solid: &str,
+    T: ThermodynamicTemperature,
+    P: Pressure,
+    z: &[f64],
+) -> Result<(TpSolidFlashResult, Vec<FluidPhase>)> {
     let spec = &model_gen::TP_SOLID_FLASH_SPEC;
     let mut warnings = Vec::new();
     // **Above the triple point the screen is left to answer**, and it answers a negative
@@ -418,29 +432,54 @@ pub(crate) fn tp_solid_flash_on(
     }
     if candidate <= 1.0e-20 {
         let split = flash.vapour_fraction.unwrap_or(0.0);
-        return Ok(TpSolidFlashResult {
-            solid_fraction: 0.0,
-            phase_count: 2,
-            phase_fractions: vec![1.0 - split, split],
-            x: vec![flash.x.clone(), flash.y.clone()],
-            solid_fugacity_coefficient: phi_solid,
-            iterations: 0,
-            residual: 0.0,
-            converged: true,
-            warnings,
-        });
+        return Ok((
+            TpSolidFlashResult {
+                solid_fraction: 0.0,
+                phase_count: 2,
+                phase_fractions: vec![1.0 - split, split],
+                x: vec![flash.x.clone(), flash.y.clone()],
+                solid_fugacity_coefficient: phi_solid,
+                iterations: 0,
+                residual: 0.0,
+                converged: true,
+                warnings,
+            },
+            phases,
+        ));
     }
 
-    let mut iterations = 0;
-    let mut residual = f64::NAN;
-    let mut converged = false;
+    let mut iterations;
+    let mut residual;
+    let mut converged;
     let mut solid_fraction = candidate;
     let mut restarts = 0;
     'restart: loop {
-        // `run()`: the Newton, then `setXY` and the solid's material balance, until the solid's
-        // amount stops moving.
+        // `run()`: one fraction solve before the loop, then `setXY`, `init(1)` and a
+        // fraction solve per outer pass - the class's own order, which decides where the
+        // `1e-3` outer stop falls.
+        let (steps, left, met, removed) = solve_beta(
+            mixture,
+            &reduced,
+            z,
+            &mut phases,
+            index,
+            phi_solid,
+            &mut solid_fraction,
+            algorithm,
+        )?;
+        iterations = steps;
+        residual = left;
+        converged = met;
+        if removed {
+            if restarts < MAX_RESTARTS {
+                restarts += 1;
+                continue 'restart;
+            }
+            break 'restart;
+        }
         for outer in 1..=MAX_OUTER {
             let previous = solid_fraction;
+            set_compositions(mixture, &reduced, z, &mut phases, index, phi_solid)?;
             let (steps, left, met, removed) = solve_beta(
                 mixture,
                 &reduced,
@@ -461,14 +500,6 @@ pub(crate) fn tp_solid_flash_on(
                 }
                 break 'restart;
             }
-            set_compositions(mixture, &reduced, z, &mut phases, index, phi_solid)?;
-            let phi = coefficients(mixture, &reduced, &phases)?;
-            solid_fraction = z[index]
-                - phases
-                    .iter()
-                    .enumerate()
-                    .map(|(k, phase)| phase.fraction * phi_solid / phi[k][index])
-                    .sum::<f64>();
             if outer >= MINIMUM_OUTER && (solid_fraction - previous).abs() <= SOLID_TOLERANCE {
                 break;
             }
@@ -490,18 +521,69 @@ pub(crate) fn tp_solid_flash_on(
         .filter(|&k| beta[k] >= FRACTION_DROP)
         .collect();
     let solid_present = keep.last().is_some_and(|&k| k == phases.len());
+    let kept_phases: Vec<FluidPhase> = keep
+        .iter()
+        .filter(|&&k| k < phases.len())
+        .map(|&k| phases[k].clone())
+        .collect();
 
-    Ok(TpSolidFlashResult {
-        solid_fraction: if solid_present { solid_fraction } else { 0.0 },
-        phase_count: keep.len() as u32,
-        phase_fractions: keep.iter().map(|&k| beta[k]).collect(),
-        x: keep.iter().map(|&k| x[k].clone()).collect(),
-        solid_fugacity_coefficient: phi_solid,
-        iterations,
-        residual,
-        converged,
-        warnings,
-    })
+    Ok((
+        TpSolidFlashResult {
+            solid_fraction: if solid_present { solid_fraction } else { 0.0 },
+            phase_count: keep.len() as u32,
+            phase_fractions: keep.iter().map(|&k| beta[k]).collect(),
+            x: keep.iter().map(|&k| x[k].clone()).collect(),
+            solid_fugacity_coefficient: phi_solid,
+            iterations,
+            residual,
+            converged,
+            warnings,
+        },
+        kept_phases,
+    ))
+}
+
+/// The solid flash and the total molar enthalpy of the flashed state.
+///
+/// NeqSim's `PHsolidFlash` steps temperature against `system.getEnthalpy()`: the fluid
+/// phases carry `h_ideal + h_departure`, and the pure-solid phase's `PhaseSolid.getEnthalpy`
+/// is `getHID(T) - heat_of_fusion`. Exposed for the outer loop in `eos.ph_solid_flash`.
+///
+/// # Errors
+/// As [`tp_solid_flash`].
+#[allow(clippy::too_many_arguments, non_snake_case)]
+pub(crate) fn tp_solid_flash_with_enthalpy_on(
+    mixture: &Mixture,
+    ideal_gas: &crate::molar_enthalpy_entropy::IdealGasModel,
+    index: usize,
+    solid: &str,
+    T: ThermodynamicTemperature,
+    P: Pressure,
+    z: &[f64],
+) -> Result<(TpSolidFlashResult, f64)> {
+    let (result, fluid_phases) = tp_solid_flash_solve_on(mixture, index, solid, T, P, z)?;
+    let reduced = mixture.reduced_parameters(T, P)?;
+    let mut enthalpy = 0.0;
+    for phase in &fluid_phases {
+        let state = mixture.phase_state(&reduced, &phase.composition, phase.side)?;
+        let phase_state = crate::molar_enthalpy_entropy::molar_enthalpy_entropy(
+            mixture,
+            ideal_gas,
+            T,
+            P,
+            &phase.composition,
+            state.z,
+        )?;
+        enthalpy += phase.fraction * phase_state.h.value;
+    }
+    if result.solid_fraction > 0.0 {
+        let component = &mixture.components()[index];
+        let mut pure = vec![0.0; mixture.len()];
+        pure[index] = 1.0;
+        let h_ideal = crate::molar_enthalpy_entropy::ideal_gas_enthalpy(ideal_gas, T.value, &pure);
+        enthalpy += result.solid_fraction * (h_ideal - component.heat_of_fusion);
+    }
+    Ok((result, enthalpy))
 }
 
 /// One `solveBeta` call: the Newton on the fluid fractions with the coefficients frozen.

@@ -1,0 +1,115 @@
+id = "eos.ph_solid_flash"
+name = "PH flash with a solid check"
+kind = "procedure"
+summary = "NeqSim's PHsolidFlash: the outer temperature secant around a solid-check TPflash at a specified molar enthalpy."
+assumptions = [
+    "**the inner flash is the solid-check `TPflash(system, true)`**, which reaches `Flash.solidPhaseFlash()`/`SolidFlash`; this model calls `eos.tp_solid_flash`'s solve at every trial temperature and adds no separate flash.",
+    "**the outer loop is NeqSim's two-step start and relaxed secant**: pass one shifts `T` by `±0.1 K` from the sign of `Hspec - H`; later passes use the last two residual temperatures, cap `|dt|` at `2 K` and step `T -= 0.8*dt`, stopping on `|dt| <= 1e-8` or 200 passes.",
+    "a non-finite or zero secant derivative is refused rather than stepped; the probe's states converge before the cap.",
+    "the enthalpy is the total molar enthalpy of the flashed state: each fluid phase's `h_ideal + h_departure` at its composition and root, plus the pure solid's `getHID(T) - heat_of_fusion` weighted by `solid_fraction`. `getHID` integrates each component's Cp polynomial from `273.15 K`.",
+    "the feed is on a one-mole basis, so `H` is J/mol; `PHsolidFlash`'s total-enthalpy residual and its derivative scale together with the extent, so the path is scale-invariant and the scaled example reproduces the same temperature.",
+    "the phases are reported in `eos.tp_solid_flash`'s order, fluid phases then the solid last; the probe prints NeqSim's system order (solid first) and the case pins the scalars.",
+    "`thermodynamicModelSettings`'s warm-start flag is saved/set/restored by the class; it only changes K seeding, is recorded by the probe, and is not a state input here.",
+    "`z` is checked (non-negative, sums to one) rather than renormalised.",
+]
+references = [
+    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `thermodynamicoperations/flashops/PHsolidFlash.java` is the outer loop; `SolidFlash` and `Flash.solidPhaseFlash()` are the inner flash; `PhaseSolid.getEnthalpy` and `Component.getHID` give the solid and ideal-gas enthalpy.",
+    "NeqSim's `VLSolidTPFLash` example and `validation/neqsim/PHsolidFlashProbe.java` with `captures/ph_solid_flash_probe.tsv` - the states this model is held to.",
+]
+[source]
+standard = "NeqSim master `PHsolidFlash`"
+edition = "A temperature iteration around the solid-check TPflash, matching the specified enthalpy from the fluid phases' absolute enthalpy and the solid's `getHID - heat_of_fusion`."
+[source.neqsim]
+class = "PHsolidFlash"
+members = ["PHsolidFlash"]
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
+[algorithm]
+scheme = "ph_solid_secant"
+initialisation = "temperature_shift_0_1_k"
+convergence = "absolute"
+tolerance = 1e-08
+max_iterations = 200
+[inputs]
+[inputs.components]
+type = "components"
+length = "one entry per component"
+description = "the feed's substances, by name, resolved against the component databank"
+[inputs.z]
+type = "vector"
+unit = "dimensionless"
+length = "one per component"
+description = "overall mole fractions, checked rather than renormalised"
+[inputs.P]
+unit = "Pa"
+description = "absolute pressure"
+[inputs.H]
+unit = "J/mol"
+description = "the specified molar enthalpy, on a one-mole feed basis"
+[inputs.initial_temperature]
+unit = "K"
+description = "the starting temperature the class reads from the system before its first flash"
+[inputs.solid]
+type = "string"
+description = "the one component allowed to precipitate, the name passed to `setSolidPhaseCheck`"
+[inputs.eos]
+type = "enum"
+values = ["pr", "srk"]
+description = "the cubic the fluid and solid reference phase run"
+[outputs]
+[outputs.temperature]
+unit = "K"
+description = "the temperature at which the solid-check flash matches `H`"
+[outputs.iterations]
+unit = "dimensionless"
+description = "outer PH passes taken"
+[outputs.phase_count]
+unit = "dimensionless"
+description = "how many phases the feed splits into, the solid counted when it is there"
+[outputs.phase_fractions]
+type = "vector"
+unit = "dimensionless"
+length = "one per phase"
+description = "the mole fraction of the feed in each phase, summing to one, the solid last"
+[outputs.x]
+type = "matrix"
+unit = "dimensionless"
+shape = "one row per phase, one column per component"
+description = "the composition of each phase, one row per phase"
+[outputs.solid_fraction]
+unit = "dimensionless"
+description = "the fraction of the feed's moles in the pure solid, and zero where none forms"
+[outputs.solid_fugacity_coefficient]
+unit = "dimensionless"
+description = "the pure solid's fugacity coefficient at the answer"
+[outputs.converged]
+type = "boolean"
+description = "whether the last step met the temperature-step tolerance"
+[[valid_range]]
+quantity = "P"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute pressure; zero and below are not states"
+[[valid_range]]
+quantity = "initial_temperature"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute temperature; zero and below are not states"
+[provenance.inputs]
+default = "caller"
+[provenance.outputs]
+default = "NeqSim PHsolidFlash"
+[provenance.algorithm.scheme]
+source = "NeqSim PHsolidFlash.runInternal"
+[provenance.algorithm.initialisation]
+source = "NeqSim PHsolidFlash.runInternal"
+[provenance.algorithm.convergence]
+source = "NeqSim PHsolidFlash.runInternal"
+[provenance.algorithm.tolerance]
+source = "NeqSim PHsolidFlash.runInternal"
+[provenance.algorithm.max_iterations]
+source = "NeqSim PHsolidFlash.runInternal"
+[implementations]
+python = "azoth.eos.ph_solid_flash"
+rust = "azoth_eos::ph_solid_flash"

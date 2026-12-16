@@ -3098,6 +3098,19 @@ lead = "azoth-lead-core"
 skills = []
 
 [[id]]
+id = "eos.ph_solid_flash"
+name = "PH flash with a solid check"
+kind = "model"
+namespace = "eos"
+summary = "NeqSim's PHsolidFlash: the outer temperature secant around a solid-check TPflash at a specified molar enthalpy."
+summary_source = "spec"
+verification = "partially_verified"
+source_standard = "NeqSim master `PHsolidFlash`"
+group = "core"
+lead = "azoth-lead-core"
+skills = []
+
+[[id]]
 id = "eos.phase_transport"
 name = "A phase's transport properties, by NeqSim's phase-type dispatch"
 kind = "model"
@@ -4021,6 +4034,19 @@ lead = "azoth-lead-core"
 skills = []
 
 [[id]]
+id = "eos.solid_density"
+name = "Solid phase density"
+kind = "model"
+namespace = "eos"
+summary = "NeqSim's solid physical-properties density: the asphaltene/hydrate early return and the corrected molar-volume division."
+summary_source = "spec"
+verification = "partially_verified"
+source_standard = "NeqSim master `solidphysicalproperties.density.Density`"
+group = "core"
+lead = "azoth-lead-core"
+skills = []
+
+[[id]]
 id = "eos.solid_fugacity"
 name = "Pure solid fugacity coefficient"
 kind = "calc"
@@ -4029,6 +4055,19 @@ summary = "Pure solid fugacity coefficient from fusion properties. Use it for wa
 summary_source = "spec"
 verification = "partially_verified"
 source_standard = "NeqSim master `ComponentSolid.fugcoef2`"
+group = "core"
+lead = "azoth-lead-core"
+skills = []
+
+[[id]]
+id = "eos.solid_helmholtz_phase"
+name = "Solid Helmholtz phase state"
+kind = "model"
+namespace = "eos"
+summary = "The one-phase pure-solid Helmholtz system state: the phase and component lifecycle around the already-ported argon and para-hydrogen solid equations."
+summary_source = "spec"
+verification = "partially_verified"
+source_standard = "NeqSim master `SystemSolidHelmholtzEos`"
 group = "core"
 lead = "azoth-lead-core"
 skills = []

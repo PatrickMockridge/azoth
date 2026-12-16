@@ -277,6 +277,7 @@ from azoth.core.result import (
     PhaseTransportResult,
     PhFlashResult,
     PhFlashSingleCompResult,
+    PhSolidFlashResult,
     PipeBeggsAndBrillsResult,
     PipelineCooldownResult,
     PitzerHydrateFormationPressureResult,
@@ -347,7 +348,9 @@ from azoth.core.result import (
     SilicaDissolutionConstantResult,
     SilicaScaleSaturationResult,
     SipsAdsorptionResult,
+    SolidDensityResult,
     SolidFugacityResult,
+    SolidHelmholtzPhaseResult,
     SoreideWhitson2026AqueousKijResult,
     SoreideWhitson2026NonAqueousKijResult,
     SoreideWhitsonAlphaResult,
@@ -636,6 +639,7 @@ __all__ = [
     "pfct_mod86_viscosity",
     "ph_flash",
     "ph_flash_single_comp",
+    "ph_solid_flash",
     "phase_transport",
     "pitzer_phase",
     "pr78_kappa",
@@ -688,7 +692,9 @@ __all__ = [
     "silica_dissolution_constant",
     "silica_scale_saturation",
     "sips_adsorption",
+    "solid_density",
     "solid_fugacity",
+    "solid_helmholtz_phase",
     "soreide_whitson_phase",
     "sound_speed",
     "srk_alpha_ab",
@@ -946,6 +952,9 @@ _ELECTROLYTE_PHASE_BOUNDARY_PRESSURE = "eos.electrolyte_phase_boundary_pressure"
 _CAPILLARY_DEW_POINT = "eos.capillary_dew_point"
 _PH_FLASH = "eos.ph_flash"
 _PH_FLASH_SINGLE_COMP = "eos.ph_flash_single_comp"
+_PH_SOLID_FLASH = "eos.ph_solid_flash"
+_SOLID_DENSITY = "eos.solid_density"
+_SOLID_HELMHOLTZ_PHASE = "eos.solid_helmholtz_phase"
 _PHASE_TRANSPORT = "eos.phase_transport"
 _PFCT_MOD86_VISCOSITY = "eos.pfct_mod86_viscosity"
 _KENT_EISENBERG_PHASE = "eos.kent_eisenberg_phase"
@@ -4341,6 +4350,75 @@ def tp_solid_flash(
     """
     return resolve("eos.tp_solid_flash")(  # type: ignore[no-any-return]
         components=components, solid=solid, T=T, P=P, z=z, eos=eos
+    )
+
+
+def ph_solid_flash(
+    components: list[str],
+    z: list[float],
+    P: Q,
+    H: Q,
+    initial_temperature: Q,
+    solid: str,
+    eos: str,
+) -> PhSolidFlashResult:
+    """The temperature at which a solid-check flash matches an enthalpy.
+
+    NeqSim's ``PHsolidFlash``: the outer two-step start and relaxed secant around the
+    solid-check TPflash of :func:`tp_solid_flash`.
+
+    See :func:`azoth.eos.reference.ph_solid_flash`.
+    """
+    return resolve(_PH_SOLID_FLASH)(  # type: ignore[no-any-return]
+        components=components,
+        z=z,
+        P=P,
+        H=H,
+        initial_temperature=initial_temperature,
+        solid=solid,
+        eos=eos,
+    )
+
+
+def solid_density(
+    components: list[str],
+    z: Sequence[float],
+    molar_volume: Q,
+    volume_correction: Sequence[Q],
+    use_volume_correction: bool,
+    phase_kind: str,
+    phase_density: Q | None = None,
+) -> SolidDensityResult:
+    """NeqSim's solid physical-properties ``Density.calcDensity``.
+
+    ``asphaltene`` and ``hydrate`` return the phase's own density as ``phase_density``;
+    the other solid kinds divide molar mass by the corrected molar volume.
+
+    See :func:`azoth.eos.reference.solid_density`.
+    """
+    return resolve(_SOLID_DENSITY)(  # type: ignore[no-any-return]
+        components=components,
+        z=z,
+        molar_volume=molar_volume,
+        volume_correction=volume_correction,
+        use_volume_correction=use_volume_correction,
+        phase_kind=phase_kind,
+        phase_density=phase_density,
+    )
+
+
+def solid_helmholtz_phase(
+    components: list[str], equation: str, T: Q, P: Q
+) -> SolidHelmholtzPhaseResult:
+    """The one-phase pure-solid Helmholtz system state.
+
+    The ``SystemSolidHelmholtzEos`` lifecycle around the ported argon and para-hydrogen
+    solid equations, with the phase's ``R = 8.3144621`` and its solid-state record.
+
+    See :func:`azoth.eos.reference.solid_helmholtz_phase`.
+    """
+    return resolve(_SOLID_HELMHOLTZ_PHASE)(  # type: ignore[no-any-return]
+        components=components, equation=equation, T=T, P=P
     )
 
 
