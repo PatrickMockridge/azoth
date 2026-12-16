@@ -4432,7 +4432,6 @@ def electrolyte_cpa_statoil_mixture_of(
             # that is what makes the pair's `DeltaNog` `5.5315` rather than the zero a
             # geometric mean of `CO2`'s strength and water's gives.
             cross=cpa_cross_for(resolved),
-            kij_directional=_cpa_directional_matrices(resolved, card=card),
         ),
         ideal_gas,
     )
