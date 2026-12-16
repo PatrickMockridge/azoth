@@ -28,6 +28,7 @@ use azoth_eos::molar_enthalpy_entropy::IdealGasModel;
 use crate::chemical_equilibrium::{ConcentrationBasis, MIN_MOLES};
 use crate::databank::{ReactionDataSource, ReactionRow, ionic_charge, reactions, stoichiometry};
 use crate::equilibrium_constant::ln_k_of;
+use crate::linalg::compensated_sum;
 use crate::reactive_phase_equilibrium::{
     ELEMENT_BALANCE_RESIDUAL_TOLERANCE_MOLES, REACTION_LOG_RESIDUAL_TOLERANCE,
     REACTIVE_PHASE_CHARGE_TOLERANCE_MOLES, ReactionSeed, reactive_phase_equilibrium,
@@ -218,7 +219,7 @@ impl ElectrolyteContext {
     }
 
     pub(crate) fn evaluate(&self, moles: &[f64], initial: &[f64]) -> Result<Diagnostics> {
-        let total: f64 = moles.iter().sum();
+        let total = compensated_sum(moles.iter().copied());
         if total <= 0.0 {
             return Err(AzothError::invalid_input(
                 "moles",
@@ -240,26 +241,28 @@ impl ElectrolyteContext {
         x: &[f64],
         ln_gamma: &[f64],
     ) -> Result<Diagnostics> {
-        let net_charge_moles: f64 = self
-            .charges
-            .iter()
-            .zip(moles)
-            .map(|(charge, moles)| charge * moles)
-            .sum();
+        let net_charge_moles = compensated_sum(
+            self.charges
+                .iter()
+                .zip(moles)
+                .map(|(charge, moles)| charge * moles),
+        );
 
         let charge_row = self.a_matrix.len() - 1;
         let mut max_element_residual = 0.0_f64;
         for row in 0..charge_row {
-            let now: f64 = self.a_matrix[row]
-                .iter()
-                .zip(moles)
-                .map(|(coefficient, moles)| coefficient * moles)
-                .sum();
-            let before: f64 = self.a_matrix[row]
-                .iter()
-                .zip(initial)
-                .map(|(coefficient, moles)| coefficient * moles)
-                .sum();
+            let now = compensated_sum(
+                self.a_matrix[row]
+                    .iter()
+                    .zip(moles)
+                    .map(|(coefficient, moles)| coefficient * moles),
+            );
+            let before = compensated_sum(
+                self.a_matrix[row]
+                    .iter()
+                    .zip(initial)
+                    .map(|(coefficient, moles)| coefficient * moles),
+            );
             max_element_residual = max_element_residual.max((now - before).abs());
         }
 
@@ -297,13 +300,13 @@ impl ElectrolyteContext {
 
     /// One fixed-activity reaction solve on a phase, as the coupled loop's chemistry step.
     pub(crate) fn reaction_step(&self, current: &[f64], ln_gamma: &[f64]) -> Result<Vec<f64>> {
-        let total: f64 = current.iter().sum();
-        let phase_charge: f64 = self
-            .charges
-            .iter()
-            .zip(current)
-            .map(|(charge, moles)| charge * moles)
-            .sum();
+        let total = compensated_sum(current.iter().copied());
+        let phase_charge = compensated_sum(
+            self.charges
+                .iter()
+                .zip(current)
+                .map(|(charge, moles)| charge * moles),
+        );
         let solved = reactive_phase_equilibrium(
             &self.components,
             ReactionDataSource::Standard,
@@ -347,18 +350,18 @@ impl ElectrolyteContext {
         let mut last_warnings = Vec::new();
         for outer in 0..MAX_OUTER_ITERATIONS {
             iterations = outer + 1;
-            let total: f64 = current.iter().sum();
+            let total = compensated_sum(current.iter().copied());
             let x_start: Vec<f64> = current.iter().map(|m| m / total).collect();
             let state = self
                 .mixture
                 .phase_state(&self.reduced, &x_start, RootSide::Liquid)?;
             let ln_gamma = self.ln_gamma(&state.ln_phi);
-            let phase_charge: f64 = self
-                .charges
-                .iter()
-                .zip(&current)
-                .map(|(charge, moles)| charge * moles)
-                .sum();
+            let phase_charge = compensated_sum(
+                self.charges
+                    .iter()
+                    .zip(&current)
+                    .map(|(charge, moles)| charge * moles),
+            );
             let solved = reactive_phase_equilibrium(
                 &self.components,
                 ReactionDataSource::Standard,
