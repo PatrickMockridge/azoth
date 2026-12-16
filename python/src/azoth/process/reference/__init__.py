@@ -37,6 +37,7 @@ from azoth.process.reference.separator import separator
 from azoth.process.reference.shortcut_distillation_column import shortcut_distillation_column
 from azoth.process.reference.simple_amine_absorber import simple_amine_absorber
 from azoth.process.reference.simple_amine_regenerator import simple_amine_regenerator
+from azoth.process.reference.simple_teg_absorber import simple_teg_absorber
 from azoth.process.reference.splitter import splitter
 from azoth.process.reference.stirred_tank_reactor import stirred_tank_reactor
 from azoth.process.reference.stripping_column import stripping_column
@@ -70,6 +71,7 @@ __all__ = [
     "shortcut_distillation_column",
     "simple_amine_absorber",
     "simple_amine_regenerator",
+    "simple_teg_absorber",
     "splitter",
     "stirred_tank_reactor",
     "stripping_column",

@@ -21,6 +21,7 @@ pub mod expander_chart;
 pub mod flowsheet;
 pub mod kernels;
 pub mod load;
+pub mod material_state;
 pub mod middleware;
 pub mod model_gen;
 pub mod model_inputs_gen;
@@ -94,9 +95,10 @@ pub use models::{
     SafetySystemPerformanceResult, SelfHeatingInductionResult, SemenovSelfHeatingResult,
     SeparatorPerformanceResult, SeparatorResult, SettleOutPressureResult,
     ShortcutDistillationColumnResult, SilVerificationResult, SimpleAmineAbsorberResult,
-    SimpleAmineRegeneratorResult, SplitterResult, StirredTankReactorResult, StrippingColumnResult,
-    Sts0131GateResult, TankResult, ThreePhaseSeparatorResult, ThrottlingValveResult,
-    TopsidesFacilityCostResult, ToxicLibraryResult, Tr3001ComplianceResult, TrappedInventoryResult,
+    SimpleAmineRegeneratorResult, SimpleTegAbsorberResult, SplitterResult,
+    StirredTankReactorResult, StrippingColumnResult, Sts0131GateResult, TankResult,
+    ThreePhaseSeparatorResult, ThrottlingValveResult, TopsidesFacilityCostResult,
+    ToxicLibraryResult, Tr3001ComplianceResult, TrappedInventoryResult,
     TrappedLiquidFireRuptureResult, TubeRuptureReliefResult, TurboExpanderResult,
     VacuumCollapseResult, VceResult, VesselFillingPoint, VesselFillingResult, VesselRuptureResult,
     absorption_column, acoustic_induced_vibration_screening, active_fire_protection_screening,
@@ -126,10 +128,11 @@ pub use models::{
     safety_system_performance, self_heating_induction, semenov_self_heating, separator,
     separator_capacity_assessment, separator_performance, settle_out_pressure,
     shortcut_distillation_column, sil_verification, simple_amine_absorber,
-    simple_amine_regenerator, splitter, stirred_tank_reactor, stripping_column, sts0131_gate, tank,
-    three_phase_separator, throttling_valve, topsides_facility_cost, toxic_library,
-    tr3001_compliance, trapped_inventory, trapped_liquid_fire_rupture, tube_rupture_relief,
-    turbo_expander_compressor, vacuum_collapse, vce, vessel_filling, vessel_rupture,
+    simple_amine_regenerator, simple_teg_absorber, splitter, stirred_tank_reactor,
+    stripping_column, sts0131_gate, tank, three_phase_separator, throttling_valve,
+    topsides_facility_cost, toxic_library, tr3001_compliance, trapped_inventory,
+    trapped_liquid_fire_rupture, tube_rupture_relief, turbo_expander_compressor, vacuum_collapse,
+    vce, vessel_filling, vessel_rupture,
 };
 pub use stream::Stream;
 pub use unit_op::{Param, Source, UnitOpSpec};

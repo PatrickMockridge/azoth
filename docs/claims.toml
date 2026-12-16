@@ -100,8 +100,8 @@ measure = { count = "provenance.partially_verified", ids = "provenance.ids" }
 
 [[claim]]
 page = "ROADMAP.md"
-text = "declares {declared} unit operations of which **{kernels} carry kernels**"
-measure = { declared = "unit_ops.declared", kernels = "unit_ops.kernels" }
+text = "declares {declared} unit operations of which **{models} carry models and {kernels} carry runnable kernels**"
+measure = { declared = "unit_ops.declared", models = "unit_ops.models", kernels = "unit_ops.kernels" }
 
 [[claim]]
 page = "docs/src/architecture/specification.md"
@@ -110,8 +110,8 @@ measure = { declared = "unit_ops.declared" }
 
 [[claim]]
 page = "docs/src/architecture/process-schema.md"
-text = "**{kernels} of the {declared} palette entries carry a registered `process.*` id**"
-measure = { kernels = "unit_ops.kernels", declared = "unit_ops.declared" }
+text = "**{models} of the {declared} palette entries carry a registered `process.*` model id**, and {kernels} are runnable in the unit-op executor"
+measure = { models = "unit_ops.models", kernels = "unit_ops.kernels", declared = "unit_ops.declared" }
 
 [[claim]]
 page = "docs/src/index.md"

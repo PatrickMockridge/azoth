@@ -16094,6 +16094,94 @@ class SimpleAmineRegeneratorResult(_HasWarnings):
 
 
 @dataclass(frozen=True, slots=True, eq=False)
+class SimpleTegAbsorberResult(_HasWarnings):
+    """Result of ``process.simple_teg_absorber``."""
+
+    CALC_ID: ClassVar[str] = "process.simple_teg_absorber"
+
+    #: the gas outlet's total molar flow.
+    gas_out_n: Q
+
+    #: the gas outlet's overall mole fractions over the merged component order.
+    gas_out_z: tuple[float, ...]
+
+    #: the gas outlet pressure.
+    gas_out_p: Q
+
+    #: the gas outlet temperature.
+    gas_out_t: Q
+
+    #: the gas outlet molar enthalpy on the selected package's reference state.
+    gas_out_h: Q
+
+    #: how many phases the gas outlet carries; two when hydrocarbon liquid is routed to it.
+    gas_out_phase_count: float
+
+    #: the rich-solvent outlet's total molar flow.
+    solvent_out_n: Q
+
+    #: the rich-solvent outlet's overall mole fractions over the merged component order.
+    solvent_out_z: tuple[float, ...]
+
+    #: the rich-solvent outlet pressure.
+    solvent_out_p: Q
+
+    #: the rich-solvent outlet temperature.
+    solvent_out_t: Q
+
+    #: the rich-solvent outlet molar enthalpy on the selected package's reference state.
+    solvent_out_h: Q
+
+    #: how many phases the rich-solvent outlet carries; two when hydrocarbon liquid is routed to it.
+    solvent_out_phase_count: float
+
+    #: the combined pre-recombination hydrocarbon-liquid molar flow; absent when no separate hydrocarbon liquid formed.
+    hydrocarbon_liquid_n: Q | None
+
+    #: the hydrocarbon-liquid overall compositions over the merged component order; absent when no separate hydrocarbon liquid formed.
+    hydrocarbon_liquid_z: tuple[float, ...] | None
+
+    #: the hydrocarbon-liquid pressure; absent when no separate hydrocarbon liquid formed.
+    hydrocarbon_liquid_p: Q | None
+
+    #: the hydrocarbon-liquid temperature; absent when no separate hydrocarbon liquid formed.
+    hydrocarbon_liquid_t: Q | None
+
+    #: the hydrocarbon-liquid molar enthalpy; absent when no separate hydrocarbon liquid formed.
+    hydrocarbon_liquid_h: Q | None
+
+    #: the water K-value `y_water(gas)/x_water(solvent)` used by the Kremser calculation, with the class's 1e-5 zero-liquid guard.
+    kwater: float
+
+    #: the Kremser absorption factor `A = n_solvent/n_gas/kwater`.
+    absorption_factor: float
+
+    #: the Kremser absorption efficiency `(A^(N+1)-A)/(A^(N+1)-1)`.
+    absorption_efficiency: float
+
+    #: the theoretical stage count after the dry-gas target's 2.0 override.
+    number_of_theoretical_stages: float
+
+    #: `calcNTU(y0, y1, y_inlet, y_mean)`, the class's logarithmic transfer-unit expression.
+    ntu: float
+
+    #: the TEG weight fraction of the equilibrium liquid phase that set `kwater`; absent when the fluid carries no TEG component.
+    equilibrium_liquid_teg_weight_fraction: float | None
+
+    #: whether the K-value liquid is glycol-rich (TEG weight fraction >= 0.5, or true when no TEG is present).
+    equilibrium_liquid_glycol_rich: bool
+
+    #: whether the equilibrium flash found a separate hydrocarbon liquid phase.
+    has_hydrocarbon_liquid: bool
+
+    #: the feed mole fraction that formed a separate hydrocarbon liquid; zero when none formed.
+    hydrocarbon_liquid_mole_fraction: float
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
 class SplitterResult(_HasWarnings):
     """Result of ``process.splitter``."""
 

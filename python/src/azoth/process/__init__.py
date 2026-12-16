@@ -138,6 +138,7 @@ from azoth.core.result import (
     SilVerificationResult,
     SimpleAmineAbsorberResult,
     SimpleAmineRegeneratorResult,
+    SimpleTegAbsorberResult,
     SplitterResult,
     StirredTankReactorResult,
     StrippingColumnResult,
@@ -308,6 +309,7 @@ __all__ = [
     "sil_verification",
     "simple_amine_absorber",
     "simple_amine_regenerator",
+    "simple_teg_absorber",
     "splitter",
     "stirred_tank_reactor",
     "stripping_column",
@@ -424,6 +426,7 @@ _SEPARATOR_CAPACITY_ASSESSMENT = "process.separator_capacity_assessment"
 _CO2_CAPTURE_TEMPLATE = "process.co2_capture_template"
 _SIMPLE_AMINE_ABSORBER = "process.simple_amine_absorber"
 _SIMPLE_AMINE_REGENERATOR = "process.simple_amine_regenerator"
+_SIMPLE_TEG_ABSORBER = "process.simple_teg_absorber"
 _SEPARATOR_PERFORMANCE = "process.separator_performance"
 _SETTLE_OUT_PRESSURE = "process.settle_out_pressure"
 _SHORTCUT_DISTILLATION_COLUMN = "process.shortcut_distillation_column"
@@ -6390,4 +6393,46 @@ def simple_amine_regenerator(
         reboiler_temperature=reboiler_temperature,
         condenser_temperature=condenser_temperature,
         stripping_steam_mol_ratio=stripping_steam_mol_ratio,
+    )
+
+
+def simple_teg_absorber(
+    fluid_package: str,
+    gas_in_components: list[str],
+    gas_in_n: Q,
+    gas_in_z: list[float],
+    gas_in_p: Q,
+    gas_in_t: Q,
+    solvent_in_components: list[str],
+    solvent_in_n: Q,
+    solvent_in_z: list[float],
+    solvent_in_p: Q,
+    solvent_in_t: Q,
+    number_of_stages: float | None = None,
+    stage_efficiency: float | None = None,
+    water_in_dry_gas: float | None = None,
+    hydrocarbon_liquid_routing: str | None = None,
+    hydrocarbon_liquid_check: bool | None = None,
+) -> SimpleTegAbsorberResult:
+    """Run the three-phase TEG contactor.
+
+    See :func:`azoth.process.reference.simple_teg_absorber`.
+    """
+    return resolve(_SIMPLE_TEG_ABSORBER)(  # type: ignore[no-any-return]
+        fluid_package=fluid_package,
+        gas_in_components=gas_in_components,
+        gas_in_n=gas_in_n,
+        gas_in_z=gas_in_z,
+        gas_in_p=gas_in_p,
+        gas_in_t=gas_in_t,
+        solvent_in_components=solvent_in_components,
+        solvent_in_n=solvent_in_n,
+        solvent_in_z=solvent_in_z,
+        solvent_in_p=solvent_in_p,
+        solvent_in_t=solvent_in_t,
+        number_of_stages=number_of_stages,
+        stage_efficiency=stage_efficiency,
+        water_in_dry_gas=water_in_dry_gas,
+        hydrocarbon_liquid_routing=hydrocarbon_liquid_routing,
+        hydrocarbon_liquid_check=hydrocarbon_liquid_check,
     )

@@ -363,6 +363,40 @@ class AssociationParameters:
 
 
 @dataclass(frozen=True, slots=True)
+class CpaFittedParameters:
+    """The fitted CPA cubic set, whether or not the row names an association scheme.
+
+    NeqSim's ``ComponentSrkCPA.calca/calcb`` substitute ``aCPA``/``bCPA`` whenever
+    ``|aCPA| > 1e-6``; hydrocarbons such as propane carry a fitted set with scheme ``0``.
+    """
+
+    a_srk: float
+    b_srk: float
+    m_srk: float
+    a_pr: float
+    b_pr: float
+    m_pr: float
+
+    def has_fitted_set(self, family: str) -> bool:
+        """Whether this row carries a usable set at one cubic family."""
+        return abs(self.a_srk if family == "srk" else self.a_pr) > 1.0e-6
+
+    def attraction(self, family: str) -> float:
+        """The fitted attraction in SI, ``Pa*m**6/mol**2``."""
+        internal = self.a_srk if family == "srk" else self.a_pr
+        return internal * NEQSIM_INTERNAL_TO_SI
+
+    def covolume(self, family: str) -> float:
+        """The fitted covolume in SI, ``m**3/mol``."""
+        internal = self.b_srk if family == "srk" else self.b_pr
+        return internal * NEQSIM_INTERNAL_TO_SI
+
+    def alpha_m(self, family: str) -> float:
+        """The fitted Soave alpha coefficient."""
+        return self.m_srk if family == "srk" else self.m_pr
+
+
+@dataclass(frozen=True, slots=True)
 class FurstSpecies:
     """One component of a Fürst mixture, as the model reads it."""
 
@@ -547,6 +581,8 @@ class DatabankEntry:
     #: scheme - which is 182 of the 350 compiled rows, and is the table's own marker
     #: rather than a missing value.
     association: AssociationParameters | None
+    #: The fitted CPA cubic set, independent of whether a site scheme is named.
+    cpa_fitted: CpaFittedParameters | None
     #: PC-SAFT's segment number ``m``, dimensionless. **Zero means the table carries no
     #: PC-SAFT set**, which is how 107 of the 350 rows spell absence - the column is never
     #: blank - so a model must refuse a zero rather than solve for a fluid with no
@@ -717,6 +753,7 @@ class DatabankEntry:
             # classical phase over the same methanol and water that `SystemSrkCPA` builds
             # an associating one over.
             association=self.association,
+            cpa_fitted=self.cpa_fitted,
         )
 
     def antoine_form(self) -> str:
@@ -897,6 +934,7 @@ def _table() -> dict[str, DatabankEntry]:
             reference_state=row["referencestatetype"].strip(),
             component_type=row["comptype"].strip().lower(),
             association=_association(row),
+            cpa_fitted=_cpa_fitted(row),
             m_saft=float(row["msaft"]),
             sigma_saft=float(row["sigma_saft_m"]),
             epsik_saft=float(row["epsiksaft"]),
@@ -962,6 +1000,27 @@ def _association(row: Mapping[str, str]) -> AssociationParameters | None:
         racket_z=value("racketzcpa"),
         volume_correction=value("volcorrcpa_t"),
         umr_cpa=_parse_umr_cpa(value),
+    )
+
+
+def _cpa_fitted(row: Mapping[str, str]) -> CpaFittedParameters | None:
+    """The fitted CPA cubic set on one row, whether or not it names a site scheme."""
+
+    def value(column: str) -> float:
+        raw = row.get(column, "").strip()
+        return 0.0 if not raw else float(raw)
+
+    a_srk = value("acpa_srk")
+    a_pr = value("acpa_pr")
+    if abs(a_srk) <= 1.0e-6 and abs(a_pr) <= 1.0e-6:
+        return None
+    return CpaFittedParameters(
+        a_srk=a_srk,
+        b_srk=value("bcpa_srk"),
+        m_srk=value("mcpa_srk"),
+        a_pr=a_pr,
+        b_pr=value("bcpa_pr"),
+        m_pr=value("mcpa_pr"),
     )
 
 
@@ -1189,6 +1248,56 @@ def _cpa_kij_t() -> dict[tuple[str, str], float]:
         pairs[(a, b)] = value
         pairs[(b, a)] = value
     return pairs
+
+
+@cache
+def _cpa_kij_directional() -> tuple[dict[tuple[str, str], float], dict[tuple[str, str], float]]:
+    """The two ordered CPA interaction columns, ``cpakijx_SRK`` and ``cpakjix_SRK``.
+
+    NeqSim stores each row's first direction in both ordered keys, transposed, so the
+    ordered lookup is already the matrix entry. A pair whose two columns agree is a
+    symmetric interaction; the three pairs in the table that differ are the ones for which
+    NeqSim's rule 10 selects ``ClassicSRKT2x``.
+    """
+    forward: dict[tuple[str, str], float] = {}
+    reverse: dict[tuple[str, str], float] = {}
+    for row in _rows(find(KIJ_CSV).read_text(encoding="utf-8")):
+        a, b = row["component_a"], row["component_b"]
+        x = _absent_is_zero(row["cpakijx_srk"])
+        ji = _absent_is_zero(row["cpakjix_srk"])
+        forward[(a, b)] = x
+        reverse[(a, b)] = ji
+        forward[(b, a)] = ji
+        reverse[(b, a)] = x
+    return forward, reverse
+
+
+def _cpa_directional_matrices(
+    resolved: tuple[str, ...], *, card: keycard.Keycard | None
+) -> tuple[tuple[tuple[float, ...], ...], tuple[tuple[float, ...], ...]] | None:
+    """The ordered CPA matrices when they differ, else ``None`` for the symmetric rule."""
+    forward_table, reverse_table = _cpa_kij_directional()
+    n = len(resolved)
+    forward = [[0.0] * n for _ in range(n)]
+    reverse = [[0.0] * n for _ in range(n)]
+    differs = False
+    for i in range(n):
+        a = resolved[i].strip().lower()
+        for j in range(i + 1, n):
+            b = resolved[j].strip().lower()
+            override = card.cpa_kij_for(a, b, "srk") if card is not None else None
+            if override is not None:
+                x = ji = override
+            else:
+                x = forward_table.get((a, b), 0.0)
+                ji = reverse_table.get((a, b), 0.0)
+            forward[i][j], forward[j][i] = x, ji
+            reverse[i][j], reverse[j][i] = ji, x
+            if abs(x - ji) > 1.0e-8:
+                differs = True
+    if not differs:
+        return None
+    return tuple(map(tuple, forward)), tuple(map(tuple, reverse))
 
 
 def _dense(pairs: dict[tuple[int, int], float], n: int) -> tuple[tuple[float, ...], ...]:
@@ -1849,6 +1958,7 @@ def entry(name: str, *, card: keycard.Keycard | None = None) -> DatabankEntry:
             # A card-added substance has no table row to inherit an association from, so
             # the card's is the whole of it - or none, if it states none.
             association=None if stated is None else _card_association(None, stated),
+            cpa_fitted=None,
             # A card carries no PC-SAFT set, and zero is how this table spells absence:
             # a card states the parameters a cubic reads, and a model needing `m`, `sigma`
             # and `epsilon/k` refuses rather than inventing them.
@@ -1913,6 +2023,7 @@ def entry(name: str, *, card: keycard.Keycard | None = None) -> DatabankEntry:
         association=(
             base.association if stated is None else _card_association(base.association, stated)
         ),
+        cpa_fitted=base.cpa_fitted,
         # **The class is the table's and a card never changes it.** It is what decides
         # whether a cubic may be built at all, so a card able to clear it could hand a
         # cubic the filler the refusal exists to keep out of one.
@@ -3460,6 +3571,7 @@ def from_names(
     entries = [entry(name, card=card) for name in resolved]
     _refuse_ions([e.name for e in entries if e.component_type == ION])
     components = tuple(e.component(alpha=alpha_name) for e in entries)
+    family = family_of(eos) if associating else None
     return mixture(
         components,
         kij=_interaction_pairs(resolved, eos, associating=associating, card=card),
@@ -3467,7 +3579,7 @@ def from_names(
         # `cpakijT_SRK` beside `cpakij_SRK`, and on `water`/`methane` the coefficient
         # crosses the constant's sign inside a produced-water range. The classical rule
         # has no companion column and gets nothing.
-        kij_t=(cpa_kij_t_for(tuple(resolved), family_of(eos)) if associating else None),
+        kij_t=(cpa_kij_t_for(tuple(resolved), family) if associating and family else None),
         cubic=cubic,
         alpha=alpha_name,
         associating=associating,
@@ -3477,6 +3589,9 @@ def from_names(
         # **The names travel with it**, because a `Component` carries critical constants and
         # no name: a model that has to look a substance up by name has nowhere else to read it.
         names=resolved,
+        kij_directional=(
+            _cpa_directional_matrices(tuple(resolved), card=card) if family == "srk" else None
+        ),
     )
 
 
@@ -3916,6 +4031,7 @@ def _assemble(
             f"needs `Tc`, `Pc` and `omega` and an enthalpy needs the polynomial as well",
         )
 
+    family = family_of(eos) if associating else None
     return (
         mixture(
             tuple(
@@ -3928,7 +4044,7 @@ def _assemble(
             kij=_interaction_pairs(resolved, eos, associating=associating, card=card),
             # **The CPA rule is temperature-dependent**, exactly as in `from_names`
             # above: rule 10 adds `cpakijT_SRK * T` and a classical rule has no column.
-            kij_t=(cpa_kij_t_for(tuple(resolved), family_of(eos)) if associating else None),
+            kij_t=(cpa_kij_t_for(tuple(resolved), family) if associating and family else None),
             cubic=_cubic(eos),
             alpha=_alpha_name(eos, alpha),
             associating=associating,
@@ -3939,6 +4055,9 @@ def _assemble(
             # one has nowhere else to read it.
             cross=cpa_cross_for(tuple(resolved)) if associating else (),
             names=resolved,
+            kij_directional=(
+                _cpa_directional_matrices(tuple(resolved), card=card) if family == "srk" else None
+            ),
         ),
         IdealGasModel(
             cp_a=tuple(e.cp[0] for e in entries),  # type: ignore[index]
@@ -4133,6 +4252,7 @@ def electrolyte_cpa_statoil_mixture_of(
             # that is what makes the pair's `DeltaNog` `5.5315` rather than the zero a
             # geometric mean of `CO2`'s strength and water's gives.
             cross=cpa_cross_for(resolved),
+            kij_directional=_cpa_directional_matrices(resolved, card=card),
         ),
         ideal_gas,
     )

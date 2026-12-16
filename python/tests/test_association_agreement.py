@@ -541,3 +541,56 @@ def test_the_multiflash_reads_the_temperature_dependent_matrix() -> None:
     for a, b in zip(python.x, rust.x, strict=True):
         for left, right in zip(a, b, strict=True):
             assert left == pytest.approx(right, abs=1.0e-9)
+
+
+def test_cpa_statoil_alpha_derivatives_match_finite_differences() -> None:
+    from azoth.eos.alpha_term import CpaStatoil
+
+    term = CpaStatoil(0.903477158616734, 1.514853438, -1.86430399826)
+    h = 1.0e-6
+    for tr in (0.5, 0.7, 1.0, 1.3, 1.8):
+        up, down = tr * math.exp(h), tr * math.exp(-h)
+        psi_numeric = (math.log(term.alpha(up)) - math.log(term.alpha(down))) / (2.0 * h)
+        assert term.psi(tr) == pytest.approx(psi_numeric, rel=1.0e-9)
+        psi_t_numeric = (term.psi(up) - term.psi(down)) / (2.0 * h)
+        assert term.psi_t(tr) == pytest.approx(psi_t_numeric, rel=1.0e-9)
+
+
+def test_the_directional_cpa_matrix_and_derivative_refusal() -> None:
+    from azoth.core.errors import InvalidInputError
+    from azoth.eos.reference._mixture_state import (
+        phase_derivatives,
+        phase_state,
+        reduced_parameters,
+    )
+
+    fluid, _ = components.mixture_of(["water", "TEG", "methane"], eos="srk", associating=True)
+    assert fluid.kij_directional is not None
+    reduced = reduced_parameters(fluid, 320.0, 5.0e6)
+    x = [0.2, 0.5, 0.3]
+    kij = fluid.phase_kij(reduced, x)
+    forward, reverse = fluid.kij_directional
+    for i in range(3):
+        for j in range(3):
+            if i == j:
+                assert kij[i][j] == 0.0
+                continue
+            total = x[i] + x[j]
+            expected = (x[i] * forward[i][j] + x[j] * reverse[i][j]) / total
+            slope = fluid.kij_t[i][j] * reduced.t_kelvin if fluid.kij_t else 0.0
+            assert kij[i][j] == pytest.approx(expected + slope, abs=1.0e-12)
+    state = phase_state(reduced, kij, x, liquid=True)
+    with pytest.raises(InvalidInputError, match="composition"):
+        phase_derivatives(reduced, kij, x, state.z, temperature=320.0, pressure=5.0e6)
+
+
+def test_cpa_fitted_parameters_reach_a_non_associating_component() -> None:
+    from azoth.eos.reference._mixture_state import reduced_parameters
+
+    entry = components.entry("propane")
+    assert entry.cpa_fitted is not None
+    fitted, _ = components.mixture_of(["propane", "methane"], eos="srk", associating=True)
+    classical, _ = components.mixture_of(["propane", "methane"], eos="srk")
+    fitted_reduced = reduced_parameters(fitted, 300.0, 1.0e6)
+    classical_reduced = reduced_parameters(classical, 300.0, 1.0e6)
+    assert fitted_reduced.b[0] != pytest.approx(classical_reduced.b[0])

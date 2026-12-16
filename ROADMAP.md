@@ -746,8 +746,8 @@ complete rather than silent about them:
 unit-operation tier, which the specification puts at tranche P11, and the flowsheet executor
 at P12. It is founded on the process calculus — `crates/azoth-process` carries the channel
 types, the stream record, the palette loader, the checker and the executor, and `specs/unit_ops/`
-declares 33 unit operations of which **31 carry kernels**. The two that do not say why, and
-the executor refuses them by name. **`unit_ops.simple_absorber` is refused on measured
+declares 33 unit operations of which **32 carry models and 31 carry runnable kernels**. The
+two that are not runnable say why, and the executor refuses them by name. **`unit_ops.simple_absorber` is refused on measured
 evidence**: `SimpleAbsorber` is not the stage-wise absorber its ports describe but a fixed-point
 loop over MDEA/CO₂ loading whose `setNumberOfStages` writes a field its `run` never reads:
 `run` adds MDEA and water, calls `chemicalReactionInit()` and `setMixingRule(4)`, then flashes
@@ -759,9 +759,10 @@ all three targets hit the 30-iteration cap (target 0.00 ends at residual `-0.018
 targets 0.75 and 0.50 lose the aqueous phase while the loading reads a stale phase 1. The
 class failure is recorded and no convergence path is invented. `process.simple_amine_absorber`
 and `unit_ops.simple_teg_absorber` are the separate absorber ports.
-**`unit_ops.simple_teg_absorber` is declared with its four ports and stage parameter, and its
-`SimpleTEGAbsorber` kernel is a separate unit-op port**: the CO2 capture template plan's preflight
-reports the contactor as unimplemented and the plan as not runnable.
+**`process.simple_teg_absorber` is now a registered process model**, and
+`unit_ops.simple_teg_absorber` declares its four ports and stage parameter; its unit-op
+executor kernel is still a separate port, so the CO2 capture template plan's preflight reports
+the contactor as unimplemented and the plan as not runnable.
 
 **The distillation column is no longer parked, and the family it founded is ported.**
 `unit_ops.distillation_column` is the one entry that is a solver rather than a composition of

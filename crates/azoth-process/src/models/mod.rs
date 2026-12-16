@@ -162,6 +162,7 @@ pub mod shortcut_distillation_column;
 pub mod sil_verification;
 pub mod simple_amine_absorber;
 pub mod simple_amine_regenerator;
+pub mod simple_teg_absorber;
 pub mod splitter;
 pub mod stirred_tank_reactor;
 pub mod stripping_column;
@@ -423,6 +424,7 @@ pub use sil_verification::{
 };
 pub use simple_amine_absorber::{SimpleAmineAbsorberResult, simple_amine_absorber};
 pub use simple_amine_regenerator::{SimpleAmineRegeneratorResult, simple_amine_regenerator};
+pub use simple_teg_absorber::{SimpleTegAbsorberResult, simple_teg_absorber};
 pub use splitter::{SplitterResult, splitter};
 pub use stirred_tank_reactor::{StirredTankReactorResult, stirred_tank_reactor};
 pub use stripping_column::{StrippingColumnResult, stripping_column};

@@ -30,6 +30,7 @@ from azoth.core.numerics import divide, natural_log
 from azoth.core.result import Phase
 from azoth.core.warnings import Warning, WarningCode
 from azoth.eos.alpha_term import (
+    CpaStatoil,
     Danesh,
     Delft1998,
     Gassem2001,
@@ -118,7 +119,6 @@ from azoth.eos.reference.srk_z_factor import srk_z_factor
 from azoth.eos.reference.twu_kappa import twu_kappa
 
 if TYPE_CHECKING:
-    from azoth.eos.components import AssociationParameters
     from azoth.eos.mixture import Component
 
 #: NeqSim's ``R``, which the Fürst electrolyte's electrostatics are built on - and it is
@@ -245,10 +245,14 @@ class ReducedParameters(NamedTuple):
     #: parameters should not have to recover `Tc_i` from them to do so.
     reduced_temperatures: tuple[float, ...] = ()
     #: Whether the mixture's interaction matrix is a function of the *phase composition*.
-    #: True only for the Soreide-Whitson rule, and carried so that
-    #: :func:`phase_derivatives` can refuse it: `A_ij` then has a composition derivative
-    #: the classical surface does not have.
+    #: True for the Soreide-Whitson rule and for a directional CPA interaction matrix;
+    #: carried so that :func:`phase_derivatives` can refuse it: `A_ij` then has a
+    #: composition derivative the classical surface does not have.
     composition_dependent_kij: bool = False
+    #: The ordered forward/reverse CPA interaction matrices when they differ.
+    kij_directional: Any = None
+    #: The CPA temperature coefficient matrix, when the mixture carries one.
+    kij_t: Any = ()
     #: The Huron-Vidal rule's fitted matrices, or `None` for every mixture that does not
     #: name that rule. Present is what makes :func:`mixture_parameters` mix by the
     #: co-volume-weighted NRTL.
@@ -423,7 +427,16 @@ def reduced_parameters(mixture: Mixture, temperature: float, pressure: float) ->
                 psi_t.append(umr_term.psi_t(reduced_temperature))
                 continue
             family, record = fitted  # type: ignore[misc]
-            term = Soave(kappa=record.alpha_m(family))
+            name = (
+                mixture.names[index]
+                if mixture.names is not None and index < len(mixture.names)
+                else ""
+            )
+            term: Any
+            if name.lower() == "teg":
+                term = CpaStatoil(0.903477158616734, 1.514853438, -1.86430399826)
+            else:
+                term = Soave(kappa=record.alpha_m(family))
             a.append(
                 record.attraction(family) * term.alpha(reduced_temperature) * pressure / (r_t * r_t)
             )
@@ -682,7 +695,11 @@ def reduced_parameters(mixture: Mixture, temperature: float, pressure: float) ->
         cubic=mixture.cubic,
         warnings=warnings,
         reduced_temperatures=tuple(reduced_temperatures),
-        composition_dependent_kij=mixture.mixing_rule == "soreide_whitson",
+        composition_dependent_kij=(
+            mixture.mixing_rule == "soreide_whitson" or mixture.kij_directional is not None
+        ),
+        kij_directional=mixture.kij_directional,
+        kij_t=mixture.kij_t,
         huron_vidal=mixture.huron_vidal,
         furst=mixture.furst,
     )
@@ -708,18 +725,18 @@ def _unifac_tables(mixture: Mixture) -> UnifacTables | None:
     )
 
 
-def _fitted_set(mixture: Mixture, component: Component) -> tuple[str, AssociationParameters] | None:
+def _fitted_set(mixture: Mixture, component: Component) -> tuple[str, Any] | None:
     """The fitted cubic set one component reads, or ``None`` when it reads none.
 
-    Three conditions, and each is a separate refusal rather than one test: the *mixture*
-    must be running association (the same substances are a classical fluid under another
-    phase model), the *component* must carry a record, and the record must carry a usable
-    set at this family - NeqSim's ``|aCPA| > 1e-6`` guard, without which CO2's all-zero
-    ``2A`` row gives a covolume of zero and a ``NaN`` reduced pressure.
+    NeqSim's ``ComponentSrkCPA.calca/calcb`` substitute ``aCPA``/``bCPA`` whenever
+    ``|aCPA| > 1e-6``, including components with no association scheme; a component that
+    carries a fitted CPA set therefore reads it at this family.
     """
     if not mixture.associating:
         return None
-    record = component.association
+    record: Any = component.cpa_fitted
+    if record is None:
+        record = component.association
     if record is None:
         return None
     family = family_of(mixture.cubic.name)
@@ -953,6 +970,73 @@ def mixture_parameters(
     return a_mix, b_mix
 
 
+def phase_kij_at(
+    reduced: ReducedParameters,
+    kij: tuple[tuple[float, ...], ...],
+    x: list[float],
+) -> tuple[tuple[float, ...], ...]:
+    """The interaction matrix at one phase composition.
+
+    A symmetric rule returns the matrix it was given. NeqSim's directional CPA rule mixes
+    the ordered ``cpakijx_SRK``/``cpakjix_SRK`` matrices by the two components' mole
+    fractions and adds the temperature coefficient.
+    """
+    if reduced.kij_directional is None:
+        return kij
+    forward, reverse = reduced.kij_directional
+    n = len(x)
+    out: list[tuple[float, ...]] = []
+    for i in range(n):
+        row: list[float] = []
+        for j in range(n):
+            if i == j:
+                row.append(0.0)
+                continue
+            total = x[i] + x[j]
+            if total < 1.0e-100:
+                row.append(0.0)
+                continue
+            value = (x[i] * forward[i][j] + x[j] * reverse[i][j]) / total
+            if reduced.kij_t:
+                value += reduced.kij_t[i][j] * reduced.t_kelvin
+            row.append(value)
+        out.append(tuple(row))
+    return tuple(out)
+
+
+def asymmetric_kij_terms(reduced: ReducedParameters, x: list[float]) -> list[float]:
+    """The composition-derivative terms of NeqSim's directional CPA rule."""
+    n = len(x)
+    if reduced.kij_directional is None:
+        return [0.0] * n
+    forward, reverse = reduced.kij_directional
+    terms = [0.0] * n
+    for i in range(n):
+        for j in range(n):
+            if i == j:
+                continue
+            kij_dir = forward[i][j]
+            kji_dir = reverse[i][j]
+            if abs(kij_dir - kji_dir) < 1.0e-10:
+                continue
+            total = x[i] + x[j]
+            if total <= 1.0e-100:
+                continue
+            mixed = (x[i] * kij_dir + x[j] * kji_dir) / total
+            root = math.sqrt(reduced.a[i] * reduced.a[j])
+            terms[i] += -2.0 * x[i] * x[j] * root * (kij_dir - mixed) / total
+    return terms
+
+
+def t_d_kij_matrix(
+    reduced: ReducedParameters, temperature: float
+) -> tuple[tuple[float, ...], ...] | None:
+    """``T d kij/dT`` for the linear CPA rule, or ``None`` when the rule is constant."""
+    if not reduced.kij_t:
+        return None
+    return tuple(tuple(slope * temperature for slope in row) for row in reduced.kij_t)
+
+
 def phase_state(
     reduced: ReducedParameters,
     kij: tuple[tuple[float, ...], ...],
@@ -968,6 +1052,7 @@ def phase_state(
     :func:`phase_state_at` instead, which does not re-derive it.
     """
     alpha_mix, b_der = _ge_state(reduced, x)
+    kij = phase_kij_at(reduced, kij, x)
     a_mix, b_mix = mixture_parameters(reduced.a, reduced.b, kij, x, alpha_mix, b_der)
     roots = (
         srk_z_factor(a_mix, b_mix)
@@ -1225,16 +1310,16 @@ def _root_with_extra_pressure(
     """
 
     def bisect(lo: float, hi: float) -> float:
-        """The zero of `residual` in `[lo, hi]`, by bisection.
-
-        The count is fixed rather than converged on a residual: near the covolume the
-        residual is a difference of two large terms, and a bisection stopping at an
-        absolute tolerance there would stop early.
-        """
+        """The zero of `residual` in `[lo, hi]`, by bisection."""
         sign = _sign(residual(lo))
         for _ in range(200):
             mid = 0.5 * (lo + hi)
-            if _sign(residual(mid)) == sign:
+            if mid in (lo, hi):
+                return mid
+            value = residual(mid)
+            if value == 0.0 or abs(hi - lo) <= 1.0e-15 * max(1.0, abs(lo), abs(hi)):
+                return mid
+            if _sign(value) == sign:
                 lo = mid
             else:
                 hi = mid
@@ -1260,7 +1345,8 @@ def _root_with_extra_pressure(
             z_try = floor * (seed / floor) ** (step / steps)
             value = residual(z_try)
             if _sign(previous_value) != _sign(value):
-                return bisect(previous, z_try)
+                seed = 0.5 * (previous + z_try)
+                break
             previous, previous_value = z_try, value
 
     # Newton, with the step capped to a tenth of the distance to the covolume so it cannot
@@ -1330,6 +1416,7 @@ def phase_state_at(
     a, b = reduced.a, reduced.b
     c = reduced.cubic
     n = len(x)
+    kij = phase_kij_at(reduced, kij, x)
     alpha_mix, b_der = _ge_state(reduced, x)
     a_mix, b_mix = mixture_parameters(a, b, kij, x, alpha_mix, b_der)
     if not z > b_mix:
@@ -1370,11 +1457,12 @@ def phase_state_at(
             fv = alpha_mix * bd * z / ((z + delta1 * b_mix) * (z + delta2 * b_mix))
             ln_phi.append(-ln_z_minus_b + bd / (z - b_mix) - (ader[i] / c.delta_diff) * i_term - fv)
     else:
+        asymmetric = asymmetric_kij_terms(reduced, x)
         for i in range(n):
             b_ratio = b[i] / b_mix
             # The cross-sum factor, which is 1 for a pure component and makes this
             # identical to `eos.pr_departure` at N = 1.
-            factor = 2.0 * cross[i] / a_mix - b_ratio
+            factor = (2.0 * cross[i] + asymmetric[i]) / a_mix - b_ratio
             ln_phi.append(b_ratio * z_minus_one - ln_z_minus_b - coefficient * factor * i_term)
 
     # The Wertheim association, when the mixture runs it. Its `ln phi` adds to the cubic's
@@ -1423,17 +1511,26 @@ def phase_state_at(
     weight_total = 0.0
     weighted_psi = 0.0
     weighted_psi_t = 0.0
+    t_dkij = t_d_kij_matrix(reduced, reduced.t_kelvin)
     for i in range(n):
         for j in range(n):
-            weight = x[i] * x[j] * (1.0 - kij[i][j]) * math.sqrt(a[i] * a[j])
-            psi_pair = 0.5 * (reduced.psi[i] + reduced.psi[j])
+            one_minus_kij = 1.0 - kij[i][j]
+            weight = x[i] * x[j] * one_minus_kij * math.sqrt(a[i] * a[j])
+            if t_dkij is not None and abs(one_minus_kij) > 1.0e-30:
+                q = t_dkij[i][j] / one_minus_kij
+                t_d_q = t_dkij[i][j] / one_minus_kij + q * q
+            else:
+                q = 0.0
+                t_d_q = 0.0
+            psi_pair = 0.5 * (reduced.psi[i] + reduced.psi[j]) - q
             weight_total += weight
             weighted_psi += weight * psi_pair
             # ``T*d(weight*psi_pair)/dT`` for this pair. The weight carries
             # ``sqrt(A_i A_j)``, whose logarithmic derivative is ``psi_pair - 2``, and
-            # ``psi_pair`` carries the two components' own derivatives.
+            # ``psi_pair`` carries the two components' own derivatives and the
+            # temperature derivative of the interaction parameter.
             weighted_psi_t += weight * (
-                (psi_pair - 2.0) * psi_pair + 0.5 * (reduced.psi_t[i] + reduced.psi_t[j])
+                (psi_pair - 2.0) * psi_pair + 0.5 * (reduced.psi_t[i] + reduced.psi_t[j]) - t_d_q
             )
     psi_bar = weighted_psi / weight_total
     t_dpsi_bar = weighted_psi_t / weight_total - psi_bar * (psi_bar - 2.0)
@@ -1642,23 +1739,22 @@ def phase_derivatives(
     carry the Gibbs-Duhem sum rule ``sum_i x_i d ln phi_i / d n_j = 0`` at that scale -
     the property a constant-composition derivative would not have.
 
-    ``kij`` is the same matrix :func:`phase_state_at` takes, and it is the *constant*
-    one: the rules whose interaction parameter moves with temperature are on the Rust
-    side alone, so this takes no ``T * dkij/dT`` and none is silently assumed.
+    ``kij`` is the same matrix :func:`phase_state_at` takes. The interaction's
+    temperature derivative, when the rule carries one, enters through
+    :attr:`ReducedParameters.kij_t`.
     """
     a, b = reduced.a, reduced.b
     c = reduced.cubic
     n = len(x)
     if reduced.composition_dependent_kij:
-        # The Soreide-Whitson rule's matrix is a function of the composition this is
-        # differentiated against, so `A_ij` below would carry a term nothing here supplies.
-        # The same refusal Rust's `Mixture::phase_derivatives` makes.
+        # The Soreide-Whitson and directional CPA rules make the matrix a function of the
+        # composition this is differentiated against, so `A_ij` carries a term nothing
+        # here supplies.
         raise InvalidInputError(
             "mixing_rule",
-            "the Soreide-Whitson rule resolves its interaction matrix against the phase "
-            "composition, so its `A_ij` carries a composition derivative this classical "
-            "one does not have. The derivative surface covers the rules whose matrix is "
-            "fixed by the state",
+            "the interaction matrix depends on the phase composition, so its `A_ij` "
+            "carries a composition derivative this classical surface does not have. The "
+            "derivative surface covers the rules whose matrix is fixed by the state",
         )
     if reduced.umr is not None:
         # The activity-coefficient rules write `ln phi` as `ader`, `alpha_mix` and
@@ -1673,6 +1769,7 @@ def phase_derivatives(
             "rather than this classical one. The derivative surface covers the cubic "
             "family, and this rule is outside it",
         )
+    kij = phase_kij_at(reduced, kij, x)
     a_mix, b_mix = mixture_parameters(a, b, kij, x)
     if not z > b_mix:
         raise OutOfRangeError(
@@ -1712,10 +1809,13 @@ def phase_derivatives(
     # here rather than below because the association's root sensitivities need both.
     t_d_a_ij = [[0.0] * n for _ in range(n)]
     t_d_abar = [0.0] * n
+    t_dkij = t_d_kij_matrix(reduced, temperature)
     for i in range(n):
         for j in range(n):
             psi_pair = 0.5 * (reduced.psi[i] + reduced.psi[j])
             t_d_a_ij[i][j] = a_ij[i][j] * (psi_pair - 2.0)
+            if t_dkij is not None:
+                t_d_a_ij[i][j] -= t_dkij[i][j] * math.sqrt(a[i] * a[j])
             t_d_abar[i] += x[j] * t_d_a_ij[i][j]
     t_d_a = sum(x[i] * t_d_abar[i] for i in range(n))
     t_d_b = -b_mix

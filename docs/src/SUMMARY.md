@@ -531,6 +531,7 @@
   - [SIL verification](./process/sil_verification.md)
   - [Simple amine absorber](./process/simple_amine_absorber.md)
   - [Simple amine regenerator](./process/simple_amine_regenerator.md)
+  - [Simple TEG absorber](./process/simple_teg_absorber.md)
   - [Splitter](./process/splitter.md)
   - [Stirred-tank reactor](./process/stirred_tank_reactor.md)
   - [Stripping column](./process/stripping_column.md)

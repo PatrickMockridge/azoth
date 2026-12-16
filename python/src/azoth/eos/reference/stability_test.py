@@ -33,6 +33,7 @@ from azoth.eos.reference._mixture_state import (
     helmholtz_energy,
     mixture_parameters,
     normalise,
+    phase_kij_at,
     phase_state,
     phase_state_at,
     reduced_parameters,
@@ -80,6 +81,7 @@ def _feed_state(
 
     A single admissible root is the common case and is taken directly.
     """
+    kij = phase_kij_at(reduced, kij, z)
     a_mix, b_mix = mixture_parameters(reduced.a, reduced.b, kij, z)
     roots = (
         srk_z_factor(a_mix, b_mix)

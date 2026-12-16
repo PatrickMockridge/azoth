@@ -29,6 +29,7 @@ if TYPE_CHECKING:
     from azoth.core.units import Q
     from azoth.eos.components import (
         AssociationParameters,
+        CpaFittedParameters,
         FurstElectrolyte,
         HuronVidalParameters,
         UnifacUmrpruParameters,
@@ -86,6 +87,8 @@ class Component:
     molar_mass: Q | None = None
     alpha_params: tuple[float, ...] = ()
     association: AssociationParameters | None = None
+    #: The fitted CPA cubic parameters, independent of whether the component associates.
+    cpa_fitted: CpaFittedParameters | None = None
     #: Whether the substance precipitates as wax: the databank's ``waxformer``, and the flag
     #: that decides whether it can be in a wax phase at all. ``ComponentWax.fugcoef`` returns
     #: a ``1e50`` marker for one that is not, so the exclusion is a *number* the fraction
@@ -232,6 +235,11 @@ class Mixture:
     #: against a constant of ``-0.27686``, so the pair's parameter crosses zero inside the
     #: range a brine is computed at. See :meth:`effective_kij`.
     kij_t: tuple[tuple[float, ...], ...] = field(default=())
+    #: The ordered forward/reverse CPA interaction matrices (`cpakijx_SRK` and
+    #: `cpakjix_SRK`) when they differ; ``None`` for every symmetric or constant rule.
+    kij_directional: tuple[tuple[tuple[float, ...], ...], tuple[tuple[float, ...], ...]] | None = (
+        field(default=None)
+    )
     #: The association's cross-rule matrix, flattened row-major, or empty for every pair
     #: :data:`azoth.eos.reference._association.ELLIOTT`. Carried rather than looked up in the
     #: association for the reason :attr:`furst` is: the table is keyed by name and the
@@ -352,6 +360,17 @@ class Mixture:
                 f"a mixture of {n} components needs an N x N coefficient matrix, but the "
                 f"matrix given is {len(self.kij_t)} x {len(self.kij_t[0]) if self.kij_t else 0}",
             )
+        if self.kij_directional is not None:
+            for label, matrix in zip(("forward", "reverse"), self.kij_directional, strict=True):
+                if len(matrix) != n or any(len(row) != n for row in matrix):
+                    raise InvalidInputError(
+                        "kij_directional",
+                        f"the {label} directional matrix needs to be {n} x {n}",
+                    )
+                if any(matrix[i][i] != 0.0 for i in range(n)):
+                    raise InvalidInputError(
+                        "kij_directional", f"the {label} directional diagonal must be zero"
+                    )
 
     def __len__(self) -> int:
         """How many components there are."""
@@ -369,11 +388,12 @@ class Mixture:
         multiple of the absolute temperature, and ``KIJTType`` is ``0`` on every in-scope
         pair, which is the linear form.
         """
+        base = self.kij_directional[0] if self.kij_directional is not None else self.kij
         if not self.kij_t:
-            return self.kij
+            return base
         return tuple(
-            tuple(base + slope * t_kelvin for base, slope in zip(row, row_t, strict=True))
-            for row, row_t in zip(self.kij, self.kij_t, strict=True)
+            tuple(value + slope * t_kelvin for value, slope in zip(row, row_t, strict=True))
+            for row, row_t in zip(base, self.kij_t, strict=True)
         )
 
     def phase_kij(
@@ -390,6 +410,26 @@ class Mixture:
         molecules in a thousand keeps the base matrix, which is why a model that skipped
         the gate would agree with the oracle on a gas and be wrong on every brine.
         """
+        if self.kij_directional is not None:
+            forward, reverse = self.kij_directional
+            n = len(x)
+            out: list[tuple[float, ...]] = []
+            for i in range(n):
+                row: list[float] = []
+                for j in range(n):
+                    if i == j:
+                        row.append(0.0)
+                        continue
+                    total = x[i] + x[j]
+                    if total < 1.0e-100:
+                        row.append(0.0)
+                        continue
+                    mixed = (x[i] * forward[i][j] + x[j] * reverse[i][j]) / total
+                    if self.kij_t:
+                        mixed += self.kij_t[i][j] * reduced.t_kelvin
+                    row.append(mixed)
+                out.append(tuple(row))
+            return tuple(out)
         parameters = self.soreide_whitson
         base = self.effective_kij(reduced.t_kelvin)
         if self.mixing_rule != "soreide_whitson" or parameters is None:
@@ -466,6 +506,8 @@ def mixture(
     furst: FurstElectrolyte | None = None,
     cross: tuple[CrossRule, ...] = (),
     names: Iterable[str] | None = None,
+    kij_directional: tuple[tuple[tuple[float, ...], ...], tuple[tuple[float, ...], ...]]
+    | None = None,
 ) -> Mixture:
     """A :class:`Mixture` from a component list and sparse interaction pairs.
 
@@ -539,4 +581,5 @@ def mixture(
         furst=furst,
         cross=cross,
         names=None if names is None else tuple(names),
+        kij_directional=kij_directional,
     )

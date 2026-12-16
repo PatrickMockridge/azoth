@@ -1,0 +1,308 @@
+id = "process.simple_teg_absorber"
+name = "Simple TEG absorber"
+summary = "The three-phase glycol contactor run of NeqSim's SimpleTEGAbsorber: feed mixing, TP and PH equilibrium flash, phase classification, water K-value, Kremser water transfer, outlet extraction and hydrocarbon-liquid routing."
+kind = "direct"
+assumptions = [
+    "**the package is declared, not read from inlets.** `classic_srk` is `SystemSrkEos` with classic mixing; `statoil_cpa` is `SystemSrkCPAstatoil` with mixing rule 10 and the Chapman RDF. Merged order is gas components, then solvent-only components.\n",
+    "**the mixed enthalpy is the sum of the inlet total enthalpies.** Each inlet flashes at its own temperature and pressure; the mixed molar enthalpy is that sum over the mixed total moles, and the guess temperature is the mole-weighted inlet temperature.\n",
+    "**TPflash allows three phases when the hydrocarbon-liquid check is enabled.** A two-phase result is re-flashed as two phases at the mixed enthalpy; if it loses inventory or its liquid TEG weight fraction is below 0.5, the three-phase start returns for a multiphase TPflash and PHflash.\n",
+    "**the gas phase is the first gas-typed phase; the solvent phase is the non-gas phase of greatest TEG weight fraction, else greatest polar weight fraction.** Remaining phases are hydrocarbon liquid. Inventory is conserved to `1e-10` relative.\n",
+    "**the water K-value is `y_water(gas)/x_water(solvent)` when `x_water > 1e-10`, else `1e-5`.** `A = n_solvent/n_gas/kwater`; Kremser efficiency is `(A^(N+1)-A)/(A^(N+1)-1)`; theoretical stages are `stage_efficiency * number_of_stages`.\n",
+    "**the dry-gas target overrides theoretical stages to 2.0 after the efficiency is computed.** `y0` uses the solvent inlet water fraction and the equilibrium water fugacity coefficients; `y1` is the target or the inlet-water formula.\n",
+    "**water transfer is a prescribed edit, not a flash.** `(y_mean - y1) * n_gas` moves from gas to solvent, then compositions and phase fractions/properties are recomputed in the captured order.\n",
+    "**hydrocarbon liquid is extracted with its kind preserved and recombined into the selected outlet by a multiphase TPflash.** Its informational copy is the pre-recombination state and appears in the chosen outlet once.\n",
+    "**outlets are overall states.** A multiphase outlet is reported by phase count, overall composition, temperature, pressure and molar enthalpy over the merged order.\n",
+    "**an unevaluable state is refused.** The class catches non-inventory exceptions and logs them; this id returns an error rather than a stale or partial state.\n",
+    "**classic-SRK is verified on the standalone default case only.** The other captured cases use Statoil CPA with mixing rule 10; the classic probe is a standalone contactor basis and not the `DehydrationTemplate` fluid.\n",
+    "**density and volume are the uncorrected molar-volume forms.** `SystemSrkCPAstatoil` enables CPA volume correction, which NeqSim's physical-property density applies; the captured phase density is `phase.getDensity()`, the uncorrected molar-volume density, and that is what this port matches.\n",
+    "**`molar_enthalpy_entropy`'s `cp` warns for associating mixtures.** The association contribution to cp is not differentiated; cp carries only the ideal-gas and cubic departure terms.\n",
+]
+references = [
+    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `process/equipment/absorber/SimpleTEGAbsorber.java` is the port source through `run`, `classifyPhases`, `extractLogicalPhase`, `combineAndFlash`, and the run diagnostics.",
+    "`validation/neqsim/captures/simple_teg_absorber_probe.tsv` - the ten Statoil-CPA upstream cases and their states, diagnostics and balances.",
+    "`validation/neqsim/captures/simple_teg_absorber_classic_probe.tsv` - the standalone classic-SRK default case.",
+]
+[source]
+standard = "NeqSim process/equipment/absorber/SimpleTEGAbsorber.java"
+edition = "Its fields, `addGasInStream`/`addSolventInStream`, `run`, `mixStream`, `guessTemperature`, `calcMixStreamEnthalpy`, `calcEa`, `calcY0`, `calcNumberOfTheoreticalStages`, `calcNTU`, `classifyPhases`, `extractLogicalPhase`, `combineAndFlash` and `HydrocarbonLiquidRouting`."
+
+[source.neqsim]
+class = "SimpleTEGAbsorber"
+members = [
+    "SimpleTEGAbsorber.SimpleTEGAbsorber",
+    "SimpleTEGAbsorber.addGasInStream",
+    "SimpleTEGAbsorber.addSolventInStream",
+    "SimpleTEGAbsorber.setNumberOfStages",
+    "SimpleTEGAbsorber.setStageEfficiency",
+    "SimpleTEGAbsorber.setWaterInDryGas",
+    "SimpleTEGAbsorber.setHydrocarbonLiquidRouting",
+    "SimpleTEGAbsorber.setHydrocarbonLiquidCheck",
+    "SimpleTEGAbsorber.mixStream",
+    "SimpleTEGAbsorber.guessTemperature",
+    "SimpleTEGAbsorber.calcMixStreamEnthalpy",
+    "SimpleTEGAbsorber.calcEa",
+    "SimpleTEGAbsorber.calcY0",
+    "SimpleTEGAbsorber.calcNumberOfTheoreticalStages",
+    "SimpleTEGAbsorber.calcNTU",
+    "SimpleTEGAbsorber.run",
+    "SimpleTEGAbsorber.classifyPhases",
+    "SimpleTEGAbsorber.extractLogicalPhase",
+    "SimpleTEGAbsorber.combineAndFlash",
+    "SimpleTEGAbsorber.getGasOutStream",
+    "SimpleTEGAbsorber.getLiquidOutStream",
+    "SimpleTEGAbsorber.getSolventOutStream",
+    "SimpleTEGAbsorber.getGasInStream",
+    "SimpleTEGAbsorber.getSolventInStream",
+    "SimpleTEGAbsorber.getKwater",
+    "SimpleTEGAbsorber.getAbsorptionFactor",
+    "SimpleTEGAbsorber.getEquilibriumLiquidTEGWeightFraction",
+    "SimpleTEGAbsorber.isEquilibriumLiquidGlycolRich",
+    "SimpleTEGAbsorber.hasHydrocarbonLiquid",
+    "SimpleTEGAbsorber.getHydrocarbonLiquidMoleFraction",
+    "SimpleTEGAbsorber.getHydrocarbonLiquidOutStream",
+]
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
+
+[inputs]
+[inputs.fluid_package]
+type = "enum"
+values = ["classic_srk", "statoil_cpa"]
+description = "the fluid package; classic SRK is SystemSrkEos with classic mixing, Statoil CPA is SystemSrkCPAstatoil with mixing rule 10 and the Chapman RDF.\n"
+[inputs.gas_in_components]
+type = "components"
+description = "the gas inlet's substances, by name; the component order is the first part of the merged outlet order.\n"
+[inputs.gas_in_n]
+unit = "mol/s"
+description = "the gas inlet's molar flow.\n"
+[inputs.gas_in_z]
+type = "vector"
+unit = "dimensionless"
+length = "one per gas_in_components entry"
+description = "the gas inlet composition, summing to one.\n"
+[inputs.gas_in_p]
+unit = "Pa"
+description = "the gas inlet pressure, and the pressure of the mixed contactor state.\n"
+[inputs.gas_in_t]
+unit = "K"
+description = "the gas inlet temperature.\n"
+[inputs.solvent_in_components]
+type = "components"
+description = "the solvent inlet's substances, by name; substances not already in the gas list are appended to the merged order.\n"
+[inputs.solvent_in_n]
+unit = "mol/s"
+description = "the solvent inlet's molar flow.\n"
+[inputs.solvent_in_z]
+type = "vector"
+unit = "dimensionless"
+length = "one per solvent_in_components entry"
+description = "the solvent inlet composition, summing to one.\n"
+[inputs.solvent_in_p]
+unit = "Pa"
+description = "the solvent inlet pressure, used to evaluate its inlet enthalpy; the mixed state takes the gas pressure as the class's clone does.\n"
+[inputs.solvent_in_t]
+unit = "K"
+description = "the solvent inlet temperature, used for the mole-weighted guess temperature.\n"
+[inputs.number_of_stages]
+unit = "dimensionless"
+optional = true
+description = "the stage count `SimpleAbsorber.setNumberOfStages` stores; absent is the class default 5.\n"
+[inputs.stage_efficiency]
+unit = "dimensionless"
+optional = true
+description = "the stage efficiency `SimpleAbsorber.setStageEfficiency` stores; absent is the class default 0.25.\n"
+[inputs.water_in_dry_gas]
+unit = "dimensionless"
+optional = true
+description = "the dry-gas water mole fraction target passed to `setWaterInDryGas`; present sets the target mode, absent leaves the inlet-water formula.\n"
+[inputs.hydrocarbon_liquid_routing]
+type = "enum"
+values = ["gas_outlet", "rich_solvent_outlet"]
+optional = true
+description = "where a separate hydrocarbon liquid leaves; absent is the class default `GAS_OUTLET`.\n"
+[inputs.hydrocarbon_liquid_check]
+type = "boolean"
+optional = true
+description = "whether the contactor TP flash enables the multiphase stability check for a separate hydrocarbon liquid; absent is the class default true.\n"
+
+[outputs]
+[outputs.gas_out_n]
+unit = "mol/s"
+description = "the gas outlet's total molar flow.\n"
+[outputs.gas_out_z]
+type = "vector"
+unit = "dimensionless"
+length = "one per merged component"
+description = "the gas outlet's overall mole fractions over the merged component order.\n"
+[outputs.gas_out_p]
+unit = "Pa"
+description = "the gas outlet pressure.\n"
+[outputs.gas_out_t]
+unit = "K"
+description = "the gas outlet temperature.\n"
+[outputs.gas_out_h]
+unit = "J/mol"
+description = "the gas outlet molar enthalpy on the selected package's reference state.\n"
+[outputs.gas_out_phase_count]
+unit = "dimensionless"
+description = "how many phases the gas outlet carries; two when hydrocarbon liquid is routed to it.\n"
+[outputs.solvent_out_n]
+unit = "mol/s"
+description = "the rich-solvent outlet's total molar flow.\n"
+[outputs.solvent_out_z]
+type = "vector"
+unit = "dimensionless"
+length = "one per merged component"
+description = "the rich-solvent outlet's overall mole fractions over the merged component order.\n"
+[outputs.solvent_out_p]
+unit = "Pa"
+description = "the rich-solvent outlet pressure.\n"
+[outputs.solvent_out_t]
+unit = "K"
+description = "the rich-solvent outlet temperature.\n"
+[outputs.solvent_out_h]
+unit = "J/mol"
+description = "the rich-solvent outlet molar enthalpy on the selected package's reference state.\n"
+[outputs.solvent_out_phase_count]
+unit = "dimensionless"
+description = "how many phases the rich-solvent outlet carries; two when hydrocarbon liquid is routed to it.\n"
+[outputs.hydrocarbon_liquid_n]
+unit = "mol/s"
+optional = true
+description = "the combined pre-recombination hydrocarbon-liquid molar flow; absent when no separate hydrocarbon liquid formed.\n"
+[outputs.hydrocarbon_liquid_z]
+type = "vector"
+unit = "dimensionless"
+length = "one per merged component"
+optional = true
+description = "the hydrocarbon-liquid overall compositions over the merged component order; absent when no separate hydrocarbon liquid formed.\n"
+[outputs.hydrocarbon_liquid_p]
+unit = "Pa"
+optional = true
+description = "the hydrocarbon-liquid pressure; absent when no separate hydrocarbon liquid formed.\n"
+[outputs.hydrocarbon_liquid_t]
+unit = "K"
+optional = true
+description = "the hydrocarbon-liquid temperature; absent when no separate hydrocarbon liquid formed.\n"
+[outputs.hydrocarbon_liquid_h]
+unit = "J/mol"
+optional = true
+description = "the hydrocarbon-liquid molar enthalpy; absent when no separate hydrocarbon liquid formed.\n"
+[outputs.kwater]
+unit = "dimensionless"
+description = "the water K-value `y_water(gas)/x_water(solvent)` used by the Kremser calculation, with the class's 1e-5 zero-liquid guard.\n"
+[outputs.absorption_factor]
+unit = "dimensionless"
+description = "the Kremser absorption factor `A = n_solvent/n_gas/kwater`.\n"
+[outputs.absorption_efficiency]
+unit = "dimensionless"
+description = "the Kremser absorption efficiency `(A^(N+1)-A)/(A^(N+1)-1)`.\n"
+[outputs.number_of_theoretical_stages]
+unit = "dimensionless"
+description = "the theoretical stage count after the dry-gas target's 2.0 override.\n"
+[outputs.ntu]
+unit = "dimensionless"
+description = "`calcNTU(y0, y1, y_inlet, y_mean)`, the class's logarithmic transfer-unit expression.\n"
+[outputs.equilibrium_liquid_teg_weight_fraction]
+unit = "dimensionless"
+optional = true
+description = "the TEG weight fraction of the equilibrium liquid phase that set `kwater`; absent when the fluid carries no TEG component.\n"
+[outputs.equilibrium_liquid_glycol_rich]
+type = "boolean"
+description = "whether the K-value liquid is glycol-rich (TEG weight fraction >= 0.5, or true when no TEG is present).\n"
+[outputs.has_hydrocarbon_liquid]
+type = "boolean"
+description = "whether the equilibrium flash found a separate hydrocarbon liquid phase.\n"
+[outputs.hydrocarbon_liquid_mole_fraction]
+unit = "dimensionless"
+description = "the feed mole fraction that formed a separate hydrocarbon liquid; zero when none formed.\n"
+[[valid_range]]
+quantity = "gas_in_n"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "a gas inlet's molar flow is positive.\n"
+[[valid_range]]
+quantity = "gas_in_p"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute pressure is positive.\n"
+[[valid_range]]
+quantity = "gas_in_t"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute temperature is positive.\n"
+[[valid_range]]
+quantity = "solvent_in_n"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "a solvent inlet's molar flow is positive.\n"
+[[valid_range]]
+quantity = "solvent_in_p"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute pressure is positive.\n"
+[[valid_range]]
+quantity = "solvent_in_t"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute temperature is positive.\n"
+[[valid_range]]
+quantity = "number_of_stages"
+min = 1
+min_inclusive = true
+severity = "error"
+rationale = "a contactor with no stages is not a contactor.\n"
+
+[provenance.inputs]
+default = "caller"
+[provenance.inputs.overrides.fluid_package]
+source = "the class reads each inlet stream's thermo system; this id states the package because a palette stream has no EOS field"
+[provenance.inputs.overrides.gas_in_components]
+source = "`SimpleTEGAbsorber.addGasInStream`"
+[provenance.inputs.overrides.solvent_in_components]
+source = "`SimpleTEGAbsorber.addSolventInStream`"
+[provenance.inputs.overrides.number_of_stages]
+source = "`SimpleAbsorber.numberOfStages` default 5; `SimpleTEGAbsorber.setNumberOfStages`"
+[provenance.inputs.overrides.stage_efficiency]
+source = "`SimpleAbsorber.stageEfficiency` default 0.25; `SimpleTEGAbsorber.setStageEfficiency`"
+[provenance.inputs.overrides.water_in_dry_gas]
+source = "`SimpleTEGAbsorber.setWaterInDryGas`; absent means `isSetWaterInDryGas` remains false"
+[provenance.inputs.overrides.hydrocarbon_liquid_routing]
+source = "`SimpleTEGAbsorber.hydrocarbonLiquidRouting` default `GAS_OUTLET`; `setHydrocarbonLiquidRouting`"
+[provenance.inputs.overrides.hydrocarbon_liquid_check]
+source = "`SimpleTEGAbsorber.hydrocarbonLiquidCheck` default true; `setHydrocarbonLiquidCheck`"
+[provenance.outputs]
+default = "NeqSim SimpleTEGAbsorber run getters and arithmetic"
+[provenance.outputs.overrides.gas_out_n]
+source = "`SimpleTEGAbsorber.getGasOutStream`; outlet total moles"
+[provenance.outputs.overrides.solvent_out_n]
+source = "`SimpleTEGAbsorber.getSolventOutStream`; outlet total moles"
+[provenance.outputs.overrides.hydrocarbon_liquid_n]
+source = "`SimpleTEGAbsorber.getHydrocarbonLiquidOutStream`"
+[provenance.outputs.overrides.kwater]
+source = "`SimpleTEGAbsorber.kwater`; `getKwater`"
+[provenance.outputs.overrides.absorption_factor]
+source = "`SimpleTEGAbsorber.calcEa`; `getAbsorptionFactor`"
+[provenance.outputs.overrides.absorption_efficiency]
+source = "`SimpleTEGAbsorber.calcEa`; `absorptionEfficiency`"
+[provenance.outputs.overrides.number_of_theoretical_stages]
+source = "`SimpleTEGAbsorber.calcNumberOfTheoreticalStages`; dry-gas override to 2.0"
+[provenance.outputs.overrides.ntu]
+source = "`SimpleTEGAbsorber.calcNTU`"
+[provenance.outputs.overrides.equilibrium_liquid_teg_weight_fraction]
+source = "`SimpleTEGAbsorber.getEquilibriumLiquidTEGWeightFraction`"
+[provenance.outputs.overrides.equilibrium_liquid_glycol_rich]
+source = "`SimpleTEGAbsorber.isEquilibriumLiquidGlycolRich`"
+[provenance.outputs.overrides.has_hydrocarbon_liquid]
+source = "`SimpleTEGAbsorber.hasHydrocarbonLiquid`"
+[provenance.outputs.overrides.hydrocarbon_liquid_mole_fraction]
+source = "`SimpleTEGAbsorber.getHydrocarbonLiquidMoleFraction`"
+
+[implementations]
+python = "azoth.process.simple_teg_absorber"
+rust = "azoth_process::simple_teg_absorber"

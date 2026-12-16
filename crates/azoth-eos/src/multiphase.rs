@@ -380,6 +380,7 @@ pub fn solve_phase_fractions(
     let mut iterations = 0;
     let mut residual = f64::NAN;
     let mut gradient_norm = f64::INFINITY;
+    let mut floor_hits = 0_u32;
     for step in 1..=algorithm.max_iterations {
         iterations = step;
         let phi = coefficients(mixture, reduced, phases)?;
@@ -430,20 +431,39 @@ pub fn solve_phase_fractions(
             .sum::<f64>()
             .sqrt();
 
-        // The step is damped by `n/(n+3)` - a half at the first iteration, approaching
-        // one - and the fractions are clamped away from the ends. A fraction at zero is a
-        // phase that is not there, and the caller decides whether to drop it.
-        let scale = f64::from(step) / (f64::from(step) + 3.0);
+        // The step is damped by `iter/(iter+3)` with `iter = step + 1` - upstream's first
+        // body runs at `iter = 2`, so the first scale is 0.4 - and the fractions are
+        // clamped away from the ends. A fraction at zero is a phase that is not there,
+        // and the caller decides whether to drop it.
+        let scale = f64::from(step + 1) / (f64::from(step) + 4.0);
         let mut total = 0.0;
+        let mut floor_hit = false;
         for (k, phase) in phases.iter_mut().enumerate() {
             // numerics-ok: upstream keeps a phase fraction strictly inside (0, 1) - see
             // `FRACTION_FLOOR` - and the caller drops a phase that is not there.
             let candidate = phase.fraction - scale * correction[k];
+            if candidate <= FRACTION_FLOOR {
+                floor_hit = true;
+            }
             phase.fraction = candidate.clamp(FRACTION_FLOOR, 1.0 - FRACTION_FLOOR);
             total += phase.fraction;
         }
         for phase in phases.iter_mut() {
             phase.fraction /= total;
+        }
+
+        // The split denominator at the updated fractions, before the compositions are
+        // rebuilt - upstream's `calcE()` between `normalizeBeta()` and `setXY()`.
+        let mut e = vec![0.0; n];
+        for (k, phase) in phases.iter().enumerate() {
+            for i in 0..n {
+                e[i] += phase.fraction / phi[k][i];
+            }
+        }
+        for value in &mut e {
+            if *value < MINIMUM_E {
+                *value = MINIMUM_E;
+            }
         }
 
         // The compositions the material balance gives at those fractions, in the same
@@ -462,6 +482,12 @@ pub fn solve_phase_fractions(
             }
         }
 
+        if floor_hit {
+            floor_hits += 1;
+        }
+        if floor_hits >= 2 {
+            break;
+        }
         if step >= MINIMUM_STEPS
             && residual <= algorithm.tolerance
             && gradient_norm <= GRADIENT_TOLERANCE

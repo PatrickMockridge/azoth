@@ -269,18 +269,18 @@ the checker's `UnknownInstance` explains, and which is reported rather than repa
 
 ## The kernels
 
-A kernel is a unit operation's arithmetic, a pure function of its inlets. **Thirty-one of the
-33 palette entries carry a registered `process.*` id** — a spec, a kernel, a Python reference, a
+A kernel is a unit operation's arithmetic, a pure function of its inlets. **32 of the 33 palette entries carry a registered `process.*` model id**, and 31 are runnable in the unit-op executor — a spec, a Python reference, a
 case set and a NeqSim capture — composing the calculations in `azoth-eos` rather than adding new
-physics. Two do not: `unit_ops.simple_absorber` is refused on measured evidence, because the
-`SimpleAbsorber` fixed-point loop over MDEA/CO₂ loading does not converge in the NeqSim oracle
-on the upstream test's feed (all three captured targets hit its 30-pass cap, and targets 0.75 and
-0.50 lose the aqueous phase while the loading reads a stale phase 1), so there is no fixed-point
-state to carry; `process.simple_amine_absorber` is the separate amine absorber model. And
-`unit_ops.simple_teg_absorber` declares the three-phase TEG contactor's ports and
-`number_of_stages` parameter while the `SimpleTEGAbsorber` kernel is a separate unit-op port, so
-the CO2 capture template plan's preflight reports it as unimplemented and the plan as not
-runnable.
+physics. One has no model:
+`unit_ops.simple_absorber` is refused on measured evidence, because the `SimpleAbsorber`
+fixed-point loop over MDEA/CO₂ loading does not converge in the NeqSim oracle on the upstream
+test's feed (all three captured targets hit its 30-pass cap, and targets 0.75 and 0.50 lose the
+aqueous phase while the loading reads a stale phase 1), so there is no fixed-point state to
+carry; `process.simple_amine_absorber` is the separate amine absorber model.
+`unit_ops.simple_teg_absorber` carries the `process.simple_teg_absorber` model and declares the
+three-phase TEG contactor's ports and `number_of_stages` parameter, while its unit-op executor
+kernel is still a separate port, so the CO2 capture template plan's preflight reports it as
+unimplemented and the plan as not runnable.
 
 **The flowsheet executor is built**, and it is `crates/azoth-process`'s `executor` module: the
 `unit_ops.*` → kernel dispatch table, the execution order, the tear with `Recycle`'s own four

@@ -45,6 +45,38 @@ class Soave:
         )
 
 
+class CpaStatoil:
+    """NeqSim's ``AttractiveTermCPAstatoil``: ``alpha = (1 + p0 u + p1 u^2 + p2 u^3)^2``."""
+
+    def __init__(self, p0: float, p1: float, p2: float) -> None:
+        self.p0 = p0
+        self.p1 = p1
+        self.p2 = p2
+
+    def _polynomial(self, tr: float) -> tuple[float, float, float, float]:
+        u = 1.0 - math.sqrt(tr)
+        var = 1.0 + self.p0 * u + self.p1 * u * u + self.p2 * u * u * u
+        q = self.p0 + 2.0 * self.p1 * u + 3.0 * self.p2 * u * u
+        q_t = 2.0 * self.p1 + 6.0 * self.p2 * u
+        return u, var, q, q_t
+
+    def alpha(self, tr: float) -> float:
+        """The attraction scale at reduced temperature ``Tr``."""
+        _, var, _, _ = self._polynomial(tr)
+        return var * var
+
+    def psi(self, tr: float) -> float:
+        """``d ln alpha / d ln T``."""
+        _, var, q, _ = self._polynomial(tr)
+        return -math.sqrt(tr) * q / var
+
+    def psi_t(self, tr: float) -> float:
+        """``T * d(psi)/dT``."""
+        s = math.sqrt(tr)
+        _, var, q, q_t = self._polynomial(tr)
+        return -0.5 * s * q / var + 0.5 * tr * q_t / var - 0.5 * tr * q * q / (var * var)
+
+
 class Danesh:
     """Danesh's correlation: Soave's form with ``m`` scaled by 1.21 above the critical
     temperature. The base ``m`` is ``eos.pr78_kappa``.

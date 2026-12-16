@@ -517,6 +517,7 @@
 //!   - specs/models/process/sil_verification.toml
 //!   - specs/models/process/simple_amine_absorber.toml
 //!   - specs/models/process/simple_amine_regenerator.toml
+//!   - specs/models/process/simple_teg_absorber.toml
 //!   - specs/models/process/splitter.toml
 //!   - specs/models/process/stirred_tank_reactor.toml
 //!   - specs/models/process/stripping_column.toml
@@ -8626,6 +8627,41 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
     (
         "process.simple_amine_regenerator",
         "stripping_steam_mol_ratio",
+        "dimensionless",
+    ),
+    ("process.simple_teg_absorber", "gas_in_n", "molar_flow"),
+    ("process.simple_teg_absorber", "gas_in_z", "dimensionless"),
+    ("process.simple_teg_absorber", "gas_in_p", "pressure"),
+    (
+        "process.simple_teg_absorber",
+        "gas_in_t",
+        "thermodynamic_temperature",
+    ),
+    ("process.simple_teg_absorber", "solvent_in_n", "molar_flow"),
+    (
+        "process.simple_teg_absorber",
+        "solvent_in_z",
+        "dimensionless",
+    ),
+    ("process.simple_teg_absorber", "solvent_in_p", "pressure"),
+    (
+        "process.simple_teg_absorber",
+        "solvent_in_t",
+        "thermodynamic_temperature",
+    ),
+    (
+        "process.simple_teg_absorber",
+        "number_of_stages",
+        "dimensionless",
+    ),
+    (
+        "process.simple_teg_absorber",
+        "stage_efficiency",
+        "dimensionless",
+    ),
+    (
+        "process.simple_teg_absorber",
+        "water_in_dry_gas",
         "dimensionless",
     ),
     ("process.splitter", "feed_n", "molar_flow"),

@@ -536,6 +536,7 @@ pub fn result_fields(calc_id: &str) -> Vec<String> {
         "process.sil_verification" => azoth_process::models::sil_verification::SilVerificationResult::FIELDS.to_vec(),
         "process.simple_amine_absorber" => azoth_process::models::simple_amine_absorber::SimpleAmineAbsorberResult::FIELDS.to_vec(),
         "process.simple_amine_regenerator" => azoth_process::models::simple_amine_regenerator::SimpleAmineRegeneratorResult::FIELDS.to_vec(),
+        "process.simple_teg_absorber" => azoth_process::models::simple_teg_absorber::SimpleTegAbsorberResult::FIELDS.to_vec(),
         "process.splitter" => azoth_process::models::splitter::SplitterResult::FIELDS.to_vec(),
         "process.stirred_tank_reactor" => azoth_process::models::stirred_tank_reactor::StirredTankReactorResult::FIELDS.to_vec(),
         "process.stripping_column" => azoth_process::models::stripping_column::StrippingColumnResult::FIELDS.to_vec(),

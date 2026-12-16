@@ -120,6 +120,7 @@
 //!   - specs/models/process/sil_verification.toml
 //!   - specs/models/process/simple_amine_absorber.toml
 //!   - specs/models/process/simple_amine_regenerator.toml
+//!   - specs/models/process/simple_teg_absorber.toml
 //!   - specs/models/process/splitter.toml
 //!   - specs/models/process/stirred_tank_reactor.toml
 //!   - specs/models/process/stripping_column.toml

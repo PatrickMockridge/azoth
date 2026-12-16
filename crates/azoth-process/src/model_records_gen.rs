@@ -130,6 +130,7 @@ use crate::models::shortcut_distillation_column::ShortcutDistillationColumnResul
 use crate::models::sil_verification::SilVerificationResult;
 use crate::models::simple_amine_absorber::SimpleAmineAbsorberResult;
 use crate::models::simple_amine_regenerator::SimpleAmineRegeneratorResult;
+use crate::models::simple_teg_absorber::SimpleTegAbsorberResult;
 use crate::models::splitter::SplitterResult;
 use crate::models::stirred_tank_reactor::StirredTankReactorResult;
 use crate::models::stripping_column::StrippingColumnResult;
@@ -2998,6 +2999,43 @@ impl CalcResult for SimpleAmineRegeneratorResult {
         "stripping_duty",
         "reboiler_duty",
         "specific_reboiler_duty",
+        "warnings",
+    ];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+impl CalcResult for SimpleTegAbsorberResult {
+    const CALC_ID: &'static str = "process.simple_teg_absorber";
+    const FIELDS: &'static [&'static str] = &[
+        "gas_out_n",
+        "gas_out_z",
+        "gas_out_p",
+        "gas_out_t",
+        "gas_out_h",
+        "gas_out_phase_count",
+        "solvent_out_n",
+        "solvent_out_z",
+        "solvent_out_p",
+        "solvent_out_t",
+        "solvent_out_h",
+        "solvent_out_phase_count",
+        "hydrocarbon_liquid_n",
+        "hydrocarbon_liquid_z",
+        "hydrocarbon_liquid_p",
+        "hydrocarbon_liquid_t",
+        "hydrocarbon_liquid_h",
+        "kwater",
+        "absorption_factor",
+        "absorption_efficiency",
+        "number_of_theoretical_stages",
+        "ntu",
+        "equilibrium_liquid_teg_weight_fraction",
+        "equilibrium_liquid_glycol_rich",
+        "has_hydrocarbon_liquid",
+        "hydrocarbon_liquid_mole_fraction",
         "warnings",
     ];
 

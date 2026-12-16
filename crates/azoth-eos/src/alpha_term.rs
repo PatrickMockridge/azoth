@@ -263,6 +263,46 @@ impl AlphaTerm for Soave {
     }
 }
 
+/// NeqSim's `AttractiveTermCPAstatoil`: `alpha = (1 + p0 u + p1 u^2 + p2 u^3)^2`,
+/// with `u = 1 - sqrt(Tr)`.
+#[derive(Debug, Clone, Copy)]
+pub struct CpaStatoil {
+    /// The linear coefficient.
+    pub p0: f64,
+    /// The quadratic coefficient.
+    pub p1: f64,
+    /// The cubic coefficient.
+    pub p2: f64,
+}
+
+impl CpaStatoil {
+    fn polynomial(&self, tr: f64) -> (f64, f64, f64, f64) {
+        let u = 1.0 - tr.sqrt();
+        let var = 1.0 + self.p0 * u + self.p1 * u * u + self.p2 * u * u * u;
+        let q = self.p0 + 2.0 * self.p1 * u + 3.0 * self.p2 * u * u;
+        let q_t = 2.0 * self.p1 + 6.0 * self.p2 * u;
+        (u, var, q, q_t)
+    }
+}
+
+impl AlphaTerm for CpaStatoil {
+    fn alpha(&self, tr: f64) -> f64 {
+        let (_, var, _, _) = self.polynomial(tr);
+        var * var
+    }
+
+    fn psi(&self, tr: f64) -> f64 {
+        let (_, var, q, _) = self.polynomial(tr);
+        -tr.sqrt() * q / var
+    }
+
+    fn psi_t(&self, tr: f64) -> f64 {
+        let s = tr.sqrt();
+        let (_, var, q, q_t) = self.polynomial(tr);
+        -0.5 * s * q / var + 0.5 * tr * q_t / var - 0.5 * tr * q * q / (var * var)
+    }
+}
+
 /// Water's ISO 18453 / GERG term, `AttractiveTermGERG`'s water branch.
 ///
 /// `alpha = P(u)^2` with `u = 1 - sqrt(Tr)` and `P = 1 + c1 u + c2 u^2 + c3 u^4`. The

@@ -61,17 +61,15 @@ const refused = decodeEnvelope(brokenJson);
 const safety = decodeSafetyEnvelope(safetyJson);
 
 describe("the catalogue", () => {
-  it("is the palette, with a model for all but two and a kernel for all but two", () => {
-    // **The two counts move together, and that is the entries that moved them.** Thirty-one of
-    // the thirty-three carry a model and a kernel - and `simple_absorber` and
-    // `simple_teg_absorber` are the two entries left with neither, refused on measured evidence
-    // rather than for want of a port.
+  it("is the palette, with a model for all but one and a kernel for all but two", () => {
+    // Thirty-two of the thirty-three carry a model; only `simple_absorber` has none.
+    // `simple_absorber` and `simple_teg_absorber` remain the two non-runnable entries,
+    // refused on measured evidence rather than for want of a port.
     expect(catalogue.unit_ops).toHaveLength(33);
-    expect(catalogue.unit_ops.filter((entry) => entry.model !== null)).toHaveLength(31);
+    expect(catalogue.unit_ops.filter((entry) => entry.model !== null)).toHaveLength(32);
     expect(catalogue.unit_ops.filter((entry) => entry.runnable)).toHaveLength(31);
     expect(catalogue.unit_ops.filter((entry) => entry.model === null).map((e) => e.id)).toEqual([
       "unit_ops.simple_absorber",
-      "unit_ops.simple_teg_absorber",
     ]);
     expect(catalogue.tools).toHaveLength(20);
   });
@@ -254,23 +252,20 @@ describe("the catalogue", () => {
     expect(pressure?.required).toBe(true);
     expect(controlFor(pressure?.kind ?? "unknown")).toBe("number");
 
-    // **One unmodelled entry declares a parameter**, `unit_ops.simple_teg_absorber`'s
-    // `number_of_stages`, and it says `unknown` until its kernel and model land - the same fact
-    // `crates/azoth-process/tests/middleware.rs` pins on the form. Every other declared parameter
-    // has a kind, so no other widget is chosen by `unknown`.
+    // Every declared parameter now has a kind: the one unmodelled entry carries no parameters.
     const unknown = catalogue.unit_ops.flatMap((entry) =>
       entry.parameters
         .filter((parameter) => parameter.kind === "unknown")
         .map((parameter) => `${entry.id}.${parameter.name}`),
     );
-    expect(unknown).toEqual(["unit_ops.simple_teg_absorber.number_of_stages"]);
+    expect(unknown).toEqual([]);
     expect(
       catalogue.unit_ops
         .filter((entry) => entry.model === null)
         .flatMap((entry) =>
           entry.parameters.map((parameter) => `${entry.id}.${parameter.name}`),
         ),
-    ).toEqual(["unit_ops.simple_teg_absorber.number_of_stages"]);
+    ).toEqual([]);
   });
 
   it("carries a model's bound with the sentence that explains it", () => {

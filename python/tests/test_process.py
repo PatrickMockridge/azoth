@@ -273,7 +273,7 @@ def test_the_palette_comes_back_as_a_form_per_entry() -> None:
     """The declaration a unit-op window *is*, and the embedded bundle is the shipped palette."""
     entries = process.forms()
     assert len(entries) == 33
-    assert sum(1 for entry in entries if entry["model"]) == 31
+    assert sum(1 for entry in entries if entry["model"]) == 32
     assert sum(1 for entry in entries if entry["runnable"]) == 31
 
     pump = next(entry for entry in entries if entry["id"] == "unit_ops.pump")

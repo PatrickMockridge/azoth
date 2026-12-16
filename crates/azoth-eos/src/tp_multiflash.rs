@@ -73,7 +73,7 @@
 //! possible at all.
 
 use azoth_core::units::{Pressure, ThermodynamicTemperature};
-use azoth_core::{AzothError, Result, Warning, WarningCode, apply_checks};
+use azoth_core::{AzothError, ModelAlgorithm, Result, Warning, WarningCode, apply_checks};
 
 use crate::algorithm_of;
 use crate::databank::ION;
@@ -93,6 +93,42 @@ use crate::stability_test::feed_state;
 /// not give an amount to. This sits a hair above that floor so a pinned phase is dropped while
 /// one the solve settled just above it is kept.
 const FRACTION_DROP: f64 = 1.1e-12;
+
+/// Solve the phase fractions, dropping a phase pinned at the floor and re-solving.
+fn solve_with_removal(
+    mixture: &Mixture,
+    reduced: &ReducedParameters,
+    feed: &[f64],
+    phases: &mut Vec<MultiphasePhase>,
+    provenance: &mut Vec<TpMultiflashSeed>,
+    algorithm: &ModelAlgorithm,
+) -> Result<MultiphaseSplit> {
+    let mut split = solve_phase_fractions(mixture, reduced, feed, phases, algorithm)?;
+    for _ in 0..4 {
+        let keep: Vec<usize> = phases
+            .iter()
+            .enumerate()
+            .filter_map(|(index, phase)| (phase.fraction > FRACTION_DROP).then_some(index))
+            .collect();
+        if keep.len() == phases.len() || keep.len() < 2 {
+            break;
+        }
+        let mut kept_phases = Vec::with_capacity(keep.len());
+        let mut kept_provenance = Vec::with_capacity(keep.len());
+        for index in keep {
+            kept_phases.push(phases[index].clone());
+            kept_provenance.push(provenance[index]);
+        }
+        let total: f64 = kept_phases.iter().map(|phase| phase.fraction).sum();
+        for phase in &mut kept_phases {
+            phase.fraction /= total;
+        }
+        *phases = kept_phases;
+        *provenance = kept_provenance;
+        split = solve_phase_fractions(mixture, reduced, feed, phases, algorithm)?;
+    }
+    Ok(split)
+}
 
 /// Two phases at the same composition are one phase, **whatever roots they were labelled
 /// with**: a seeded phase can land on a composition that sits on one root only, where the
@@ -378,7 +414,14 @@ pub fn tp_multiflash(
         for phase in &mut phases {
             phase.fraction /= total;
         }
-        solve_phase_fractions(mixture, &reduced, z, &mut phases, algorithm)?
+        solve_with_removal(
+            mixture,
+            &reduced,
+            z,
+            &mut phases,
+            &mut provenance,
+            algorithm,
+        )?
     } else {
         MultiphaseSplit {
             fractions: phases.iter().map(|phase| phase.fraction).collect(),
@@ -408,7 +451,14 @@ pub fn tp_multiflash(
             for phase in &mut phases {
                 phase.fraction /= total;
             }
-            solve_phase_fractions(mixture, &reduced, z, &mut phases, algorithm)?
+            solve_with_removal(
+                mixture,
+                &reduced,
+                z,
+                &mut phases,
+                &mut provenance,
+                algorithm,
+            )?
         } else {
             MultiphaseSplit {
                 fractions: phases.iter().map(|phase| phase.fraction).collect(),
@@ -454,7 +504,14 @@ pub fn tp_multiflash(
             for phase in &mut phases {
                 phase.fraction /= total;
             }
-            split = solve_phase_fractions(mixture, &reduced, z, &mut phases, algorithm)?;
+            split = solve_with_removal(
+                mixture,
+                &reduced,
+                z,
+                &mut phases,
+                &mut provenance,
+                algorithm,
+            )?;
         }
     }
 
