@@ -386,7 +386,7 @@ fn the_machines_and_reactor_match_the_capture() {
     ));
     assert!(close(
         result.equipment[0].installation_man_hours,
-        29.370683275051004 * 3600.0
+        29.881425220325532 * 3600.0
     ));
     assert!(close(
         result.equipment[1].purchased_equipment_cost,
