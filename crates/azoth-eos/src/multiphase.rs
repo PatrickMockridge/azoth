@@ -381,6 +381,9 @@ pub fn solve_phase_fractions(
     let mut residual = f64::NAN;
     let mut gradient_norm = f64::INFINITY;
     let mut floor_hits = 0_u32;
+    let has_wax_phase = phases
+        .iter()
+        .any(|phase| matches!(phase.kind, PhaseKind::Wax(_)));
     for step in 1..=algorithm.max_iterations {
         iterations = step;
         let phi = coefficients(mixture, reduced, phases)?;
@@ -485,7 +488,9 @@ pub fn solve_phase_fractions(
         if floor_hit {
             floor_hits += 1;
         }
-        if floor_hits >= 2 {
+        // A wax phase is seeded at the floor and grows out of it, so the floor-hit stop
+        // belongs to the cubic-phase solve where a phase at the floor is being driven out.
+        if floor_hits >= 2 && !has_wax_phase {
             break;
         }
         if step >= MINIMUM_STEPS
