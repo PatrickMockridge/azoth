@@ -101,5 +101,5 @@ declared checks *that call* could not evaluate.
 
 ## References
 
-- NeqSim master, `pvtsimulation/flowassurance/FlowlineScaleProfile.java`, Apache-2.0, commit 588eeac33876026318887e4ef4a5697e0cfe9a80.
+- NeqSim master, `pvtsimulation/flowassurance/FlowlineScaleProfile.java`, Apache-2.0, commit d9957c3fe5cad6a209326be03cb62c761425e4e7.
 - `validation/neqsim/captures/scale_family_probe.tsv` - the `flowline_scale_profile` rows: an 11-point produced-water profile, the one-segment clamp, the inert pH argument and a high-sulphate water whose barite and celestite ions are absent.

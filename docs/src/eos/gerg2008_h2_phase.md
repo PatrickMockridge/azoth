@@ -84,4 +84,4 @@ declared checks *that call* could not evaluate.
 
 - Beckmüller, R.; Thol, M.; Sampson, I.; Lemmon, E. W.; Span, R. (2022). "Extension of the equation of state for natural gases GERG-2008 with improved hydrogen parameters." Fluid Phase Equilibria 557, 113411.
 - Kunz, O.; Wagner, W. (2012). "The GERG-2008 wide-range equation of state for natural gases and other mixtures: An expansion of GERG-2004." Journal of Chemical & Engineering Data 57(11), 3032-3091.
-- NeqSim master, `thermo/util/gerg/GERG2008H2.java`, Apache-2.0, commit 588eeac33876026318887e4ef4a5697e0cfe9a80.
+- NeqSim master, `thermo/util/gerg/GERG2008H2.java`, Apache-2.0, commit d9957c3fe5cad6a209326be03cb62c761425e4e7.

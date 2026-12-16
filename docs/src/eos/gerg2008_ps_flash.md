@@ -85,5 +85,5 @@ declared checks *that call* could not evaluate.
 - Kunz, O.; Wagner, W. (2012). "The GERG-2008 wide-range equation of state for natural gases and other mixtures: An expansion of GERG-2004." Journal of Chemical & Engineering Data 57(11), 3032-3091.
 - Beckmuller, R.; Thol, M.; Sampson, I.; Lemmon, E. W.; Span, R. (2022). "Extension of the equation of state for natural gases GERG-2008 with improved hydrogen parameters." Fluid Phase Equilibria 557, 113411.
 - Neumann, T.; Herrig, S.; Bell, I. H.; Beckmuller, R.; Span, R.; Thol, M. (2020). "Ammonia as a constituent in natural gases - Tables for the GERG-2008 mixture model." Fluid Phase Equilibria 511, 112496.
-- NeqSim master, `thermodynamicoperations/flashops/PSFlashGERG2008.java` and `thermo/system/SystemGERG2008Eos.java`, Apache-2.0, commit 588eeac33876026318887e4ef4a5697e0cfe9a80.
+- NeqSim master, `thermodynamicoperations/flashops/PSFlashGERG2008.java` and `thermo/system/SystemGERG2008Eos.java`, Apache-2.0, commit d9957c3fe5cad6a209326be03cb62c761425e4e7.
 - `validation/neqsim/captures/gerg_leachman_flash_probe.tsv` - the converged temperatures, the model-type variants, the closures and the two-phase early return.

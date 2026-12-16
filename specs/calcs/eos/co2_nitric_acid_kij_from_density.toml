@@ -7,7 +7,7 @@ assumptions = [
     "**the density is clamped to `[319, 1054] kg/m3`** before the quadratic, which is the interval the fit was made over; the returned `clamped_density` is the value the polynomial read.",
 ]
 references = [
-    "NeqSim master, `thermo/system/SystemVanLaarActivitySRK.java` (`carbonDioxideNitricAcidKijFromDensity`), Apache-2.0, commit 588eeac33876026318887e4ef4a5697e0cfe9a80.",
+    "NeqSim master, `thermo/system/SystemVanLaarActivitySRK.java` (`carbonDioxideNitricAcidKijFromDensity`), Apache-2.0, commit d9957c3fe5cad6a209326be03cb62c761425e4e7.",
     "`validation/neqsim/captures/van_laar_carrier_probe.tsv` - the grid, including both clamp ends.",
 ]
 [source]
@@ -17,7 +17,7 @@ edition = "The fitted quadratic and its density clamp."
 [source.neqsim]
 class = "SystemVanLaarActivitySRK"
 members = ["SystemVanLaarActivitySRK.carbonDioxideNitricAcidKijFromDensity"]
-commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
+commit = "d9957c3fe5cad6a209326be03cb62c761425e4e7"
 
 [inputs]
 [inputs.density_kg_per_m3]

@@ -16,8 +16,8 @@ assumptions = [
 ]
 references = [
     "Burgoyne, W.; Nielsen, R.; Stanko, J. (1992). The BNS Peng-Robinson correlation for natural-gas systems, as NeqSim's `SystemBnsEos` carries it.",
-    "NeqSim master, `thermo/phase/PhaseBNS.java` and `thermo/component/ComponentBNS.java`, Apache-2.0, commit 588eeac33876026318887e4ef4a5697e0cfe9a80.",
-    "NeqSim master, `thermo/component/ComponentBNS.java` (`fugcoef`), `thermo/component/ComponentPR.java` (`getVolumeCorrection`) and `thermo/phase/PhaseEos.java` (`molarVolume`), Apache-2.0, commit 588eeac33876026318887e4ef4a5697e0cfe9a80.",
+    "NeqSim master, `thermo/phase/PhaseBNS.java` and `thermo/component/ComponentBNS.java`, Apache-2.0, commit d9957c3fe5cad6a209326be03cb62c761425e4e7.",
+    "NeqSim master, `thermo/component/ComponentBNS.java` (`fugcoef`), `thermo/component/ComponentPR.java` (`getVolumeCorrection`) and `thermo/phase/PhaseEos.java` (`molarVolume`), Apache-2.0, commit d9957c3fe5cad6a209326be03cb62c761425e4e7.",
 ]
 [source]
 standard = "NeqSim master `PhaseBNS`"
@@ -26,7 +26,7 @@ edition = "The class's fixed component order, ten-pair temperature-dependent BIP
 [source.neqsim]
 class = "PhaseBNS"
 members = ["PhaseBNS.setBnsBips", "ComponentBNS.calca", "ComponentBNS.calcb", "ComponentBNS.getOmegaB", "ComponentBNS.fugcoef"]
-commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
+commit = "d9957c3fe5cad6a209326be03cb62c761425e4e7"
 
 [inputs]
 [inputs.tc]

@@ -69,6 +69,6 @@ declared checks *that call* could not evaluate.
 
 ## References
 
-- NeqSim master, `process/chemistry/scale/ScaleRemediationAdvisor.java`, Apache-2.0, commit 588eeac33876026318887e4ef4a5697e0cfe9a80.
+- NeqSim master, `process/chemistry/scale/ScaleRemediationAdvisor.java`, Apache-2.0, commit d9957c3fe5cad6a209326be03cb62c761425e4e7.
 - NeqSim master, `src/main/resources/data/scale_remediation.csv` at the same commit, vendored as `data/scale/scale_remediation.csv`.
 - `validation/neqsim/captures/process_scale_probe.tsv` - the `remediation` rows: every canonical deposit, the aliases, the unknown fallback, the multi-mineral call and the effectiveness order.

@@ -6,7 +6,7 @@ assumptions = [
     "the component need not be the source acid - water in a nitric acid source is the class's own second use of the helper.",
 ]
 references = [
-    "NeqSim master, `thermo/system/SystemVanLaarActivitySRK.java` (`componentSolubilityInCarbonDioxidePpm`), Apache-2.0, commit 588eeac33876026318887e4ef4a5697e0cfe9a80.",
+    "NeqSim master, `thermo/system/SystemVanLaarActivitySRK.java` (`componentSolubilityInCarbonDioxidePpm`), Apache-2.0, commit d9957c3fe5cad6a209326be03cb62c761425e4e7.",
     "`validation/neqsim/captures/van_laar_carrier_probe.tsv` - the water-in-CO2 values beside the acid ones.",
 ]
 [source]
@@ -16,7 +16,7 @@ edition = "The source liquid's `x_i phi_i^L P` over the trace carrier's `phi_i P
 [source.neqsim]
 class = "SystemVanLaarActivitySRK"
 members = ["SystemVanLaarActivitySRK.componentSolubilityInCarbonDioxidePpm"]
-commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
+commit = "d9957c3fe5cad6a209326be03cb62c761425e4e7"
 
 [inputs]
 [inputs.component]

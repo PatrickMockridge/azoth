@@ -94,5 +94,5 @@ declared checks *that call* could not evaluate.
 ## References
 
 - Gernert, J.; Span, R. (2016). "EOS-CG: A Helmholtz energy mixture model for humid gases and CCS mixtures." Journal of Chemical Thermodynamics 93, 274-293.
-- NeqSim master, `thermo/util/gerg/NeqSimEOSCG.java` and `thermo/util/gerg/ReferenceEosLiquidDensitySolver.java`, Apache-2.0, commit 588eeac33876026318887e4ef4a5697e0cfe9a80.
+- NeqSim master, `thermo/util/gerg/NeqSimEOSCG.java` and `thermo/util/gerg/ReferenceEosLiquidDensitySolver.java`, Apache-2.0, commit d9957c3fe5cad6a209326be03cb62c761425e4e7.
 - `validation/neqsim/captures/eos_cg_properties_probe.tsv` - the gas and liquid roots at four states, in SI.

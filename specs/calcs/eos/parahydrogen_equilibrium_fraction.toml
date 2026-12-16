@@ -23,7 +23,7 @@ edition = "The even-J para and odd-J ortho hydrogen spin isomers, three to one."
 [source.neqsim]
 class = "ParaOrthoH2Correction"
 members = ["ParaOrthoH2Correction.getEquilibriumParaFraction"]
-commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
+commit = "d9957c3fe5cad6a209326be03cb62c761425e4e7"
 
 [inputs.T]
 unit = "K"

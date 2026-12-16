@@ -22,7 +22,7 @@ edition = "Its `update` and `massFlowKgPerS`: the API 520 open/reseat hysteresis
 [source.neqsim]
 class = "PsvValveModel"
 members = ["PsvValveModel.update"]
-commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
+commit = "d9957c3fe5cad6a209326be03cb62c761425e4e7"
 
 [algorithm]
 scheme = "psv_latch_one_step"

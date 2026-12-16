@@ -22,7 +22,7 @@ edition = "The secant and its two branches, over this library's own hydrate form
 [source.neqsim]
 class = "HydrateInhibitorConcentrationFlash"
 members = ["HydrateInhibitorConcentrationFlash"]
-commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
+commit = "d9957c3fe5cad6a209326be03cb62c761425e4e7"
 
 [algorithm]
 scheme = "inhibitor_moles_secant"

@@ -92,4 +92,4 @@ declared checks *that call* could not evaluate.
 - Neumann, T.; Thol, M.; Bell, I. H.; Lemmon, E. W.; Span, R. (2020). "A new extension of the GERG-2008 equation of state with ammonia." Fluid Phase Equilibria 511, 112496; corrigendum Fluid Phase Equilibria 521, 112749 (2020).
 - Gao, K.; Wu, J.; Bell, I. H.; Lemmon, E. W. (2020). "Thermodynamic Properties of Ammonia." Journal of Physical and Chemical Reference Data.
 - Kunz, O.; Wagner, W. (2012). "The GERG-2008 wide-range equation of state for natural gases and other mixtures: An expansion of GERG-2004." Journal of Chemical & Engineering Data 57(11), 3032-3091.
-- NeqSim master, `thermo/util/gerg/GERG2008NH3.java`, Apache-2.0, commit 588eeac33876026318887e4ef4a5697e0cfe9a80.
+- NeqSim master, `thermo/util/gerg/GERG2008NH3.java`, Apache-2.0, commit d9957c3fe5cad6a209326be03cb62c761425e4e7.

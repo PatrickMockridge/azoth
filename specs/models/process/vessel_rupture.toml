@@ -25,7 +25,7 @@ edition = "Its `analyze`, over `MaterialStrengthCurve`'s `forApi5LPipeGrade` and
 [source.neqsim]
 class = "VesselRuptureAnalyzer"
 members = ["VesselRuptureAnalyzer.analyze"]
-commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
+commit = "d9957c3fe5cad6a209326be03cb62c761425e4e7"
 
 [algorithm]
 scheme = "thin_wall_vessel_rupture_crossover"

@@ -135,7 +135,7 @@ declared checks *that call* could not evaluate.
 
 ## References
 
-- NeqSim master, `pvtsimulation/flowassurance/ScaleMassCalculator.java`, Apache-2.0, commit 588eeac33876026318887e4ef4a5697e0cfe9a80.
+- NeqSim master, `pvtsimulation/flowassurance/ScaleMassCalculator.java`, Apache-2.0, commit d9957c3fe5cad6a209326be03cb62c761425e4e7.
 - `validation/neqsim/captures/scale_family_probe.tsv` - the five minerals over four states, including the 0.99 cap and the below-saturation zero.
 
 

@@ -99,5 +99,5 @@ declared checks *that call* could not evaluate.
 
 ## References
 
-- NeqSim master, `process/chemistry/scale/StreamScaleAnalyzer.java`, Apache-2.0, commit 588eeac33876026318887e4ef4a5697e0cfe9a80.
+- NeqSim master, `process/chemistry/scale/StreamScaleAnalyzer.java`, Apache-2.0, commit d9957c3fe5cad6a209326be03cb62c761425e4e7.
 - `validation/neqsim/captures/stream_scale_analyzer_probe.tsv` - the equilibrium's own brines in Davies and B-dot, the co-precipitating water, the zero-flow, no-mineral, absent-barium and auto-pH corners, with each mineral's indices, mass and rate.

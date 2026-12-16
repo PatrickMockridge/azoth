@@ -17,7 +17,7 @@ edition = "NeqSim master `thermodynamicoperations/flashops/THflash`, whose `solv
 [source.neqsim]
 class = "THflash"
 members = ["THflash.run", "THflash.solveQ"]
-commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
+commit = "d9957c3fe5cad6a209326be03cb62c761425e4e7"
 
 [algorithm]
 scheme = "th_flash_inverse_pressure_newton"

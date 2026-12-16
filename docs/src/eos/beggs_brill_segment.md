@@ -186,7 +186,7 @@ declared checks *that call* could not evaluate.
 
 ## References
 
-- NeqSim master, `process/equipment/pipeline/PipeBeggsAndBrills.java`, Apache-2.0, commit 588eeac33876026318887e4ef4a5697e0cfe9a80.
+- NeqSim master, `process/equipment/pipeline/PipeBeggsAndBrills.java`, Apache-2.0, commit d9957c3fe5cad6a209326be03cb62c761425e4e7.
 - `validation/neqsim/captures/pipe_beggs_and_brills_probe.tsv` - the `correlation` rows, one flashed segment per fluid and inclination with its phase properties and correlation outputs, and the twelve line states that reach every regime.
 - Beggs, H. D.; Brill, J. P. (1973). J. Pet. Technol. 25(5), 607-617.
 

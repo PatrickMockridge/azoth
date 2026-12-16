@@ -22,7 +22,7 @@ edition = "Its name-to-carbon-number parse, its choice of the largest by that nu
 [source.neqsim]
 class = "PlusCharacterize"
 members = ["PlusCharacterize.densLastTBP"]
-commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
+commit = "d9957c3fe5cad6a209326be03cb62c761425e4e7"
 
 [inputs]
 [inputs.names]

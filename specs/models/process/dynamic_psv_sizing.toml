@@ -23,7 +23,7 @@ edition = "Its `run`: the steady API 521 area, the ideal-gas PSV-cycling march a
 [source.neqsim]
 class = "DynamicPsvSizingStudy"
 members = ["DynamicPsvSizingStudy"]
-commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
+commit = "d9957c3fe5cad6a209326be03cb62c761425e4e7"
 
 [algorithm]
 scheme = "bisection_over_psv_area"

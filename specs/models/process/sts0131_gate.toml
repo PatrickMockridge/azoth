@@ -23,7 +23,7 @@ edition = "Its six `add...` methods, `isAcceptable` and `countFailures`."
 [source.neqsim]
 class = "Sts0131Gate"
 members = ["Sts0131Gate.isAcceptable"]
-commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
+commit = "d9957c3fe5cad6a209326be03cb62c761425e4e7"
 
 [algorithm]
 scheme = "sts0131_acceptance_gate"

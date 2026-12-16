@@ -90,5 +90,5 @@ declared checks *that call* could not evaluate.
 
 ## References
 
-- NeqSim master, `thermo/phase/PhaseCSPsrkEos.java`, `thermo/component/ComponentCSPsrk.java`, `thermo/system/SystemCSPsrkEos.java` and `thermo/phase/PhaseBWRSEos.java`, Apache-2.0, commit 588eeac33876026318887e4ef4a5697e0cfe9a80 (the merge of equinor/neqsim#5397 that fixes equinor/neqsim#5388).
+- NeqSim master, `thermo/phase/PhaseCSPsrkEos.java`, `thermo/component/ComponentCSPsrk.java`, `thermo/system/SystemCSPsrkEos.java` and `thermo/phase/PhaseBWRSEos.java`, Apache-2.0, commit d9957c3fe5cad6a209326be03cb62c761425e4e7 (the merge of equinor/neqsim#5397 that fixes equinor/neqsim#5388).
 - `validation/neqsim/captures/phase_csp_srk_eos_probe.tsv` - both fixed-test states, the forced liquid and the pure-methane mapping states, with every scale, reference variable and Helmholtz derivative.

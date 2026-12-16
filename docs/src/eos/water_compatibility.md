@@ -73,5 +73,5 @@ declared checks *that call* could not evaluate.
 
 ## References
 
-- NeqSim master, `pvtsimulation/flowassurance/WaterCompatibilityScreener.java`, Apache-2.0, commit 588eeac33876026318887e4ef4a5697e0cfe9a80.
+- NeqSim master, `pvtsimulation/flowassurance/WaterCompatibilityScreener.java`, Apache-2.0, commit d9957c3fe5cad6a209326be03cb62c761425e4e7.
 - `validation/neqsim/captures/scale_family_probe.tsv` - the `water_compatibility` rows: an eleven-ratio seawater flood, the single ratio, the inert pH argument at 4 and 11, and a five-ratio grid whose worst case moves to 75 percent.

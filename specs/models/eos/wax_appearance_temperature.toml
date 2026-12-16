@@ -19,7 +19,7 @@ edition = "Its `validateInput`, the ten-kelvin bracket walk, the `1e-4` K bisect
 [source.neqsim]
 class = "WATcalc"
 members = ["WATcalc.run", "WATcalc.validateInput", "WATcalc.hasWax"]
-commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
+commit = "d9957c3fe5cad6a209326be03cb62c761425e4e7"
 
 [algorithm]
 scheme = "bracket_walk_and_bisection"

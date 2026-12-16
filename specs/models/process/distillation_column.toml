@@ -61,7 +61,7 @@ edition = "Its `init` and its `solveSequential` under the default `DIRECT_SUBSTI
 [source.neqsim]
 class = "DistillationColumn"
 members = ["DistillationColumn.init"]
-commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
+commit = "d9957c3fe5cad6a209326be03cb62c761425e4e7"
 
 [algorithm]
 scheme = "sequential_substitution_sweeps"

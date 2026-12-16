@@ -74,4 +74,4 @@ declared checks *that call* could not evaluate.
 ## References
 
 - Gross, J.; Sadowski, G. (2001). "Perturbed-Chain SAFT: An Equation of State Based on a Perturbation Theory for Chain Molecules." Industrial & Engineering Chemistry Research 40(4), 1244-1260. DOI 10.1021/ie0003887
-- NeqSim master, `PhasePCSAFT.java` / `PhasePCSAFTRahmat.java` / `ComponentPCSAFT.java`, Apache-2.0, commit 588eeac33876026318887e4ef4a5697e0cfe9a80.
+- NeqSim master, `PhasePCSAFT.java` / `PhasePCSAFTRahmat.java` / `ComponentPCSAFT.java`, Apache-2.0, commit d9957c3fe5cad6a209326be03cb62c761425e4e7.

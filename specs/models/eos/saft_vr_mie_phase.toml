@@ -15,7 +15,7 @@ assumptions = [
 ]
 references = [
     "Lafitte, T.; Apostolakou, A.; Avendano, C.; Galindo, A.; Adjiman, C. S.; Muller, E. A.; Jackson, G. (2013). \"Accurate statistical associating fluid theory for chain molecules formed from Mie segments.\" The Journal of Chemical Physics 139(15), 154504. DOI 10.1063/1.4819786",
-    "NeqSim master, `PhaseSAFTVRMie.java` / `ComponentSAFTVRMie.java`, Apache-2.0, commit 588eeac33876026318887e4ef4a5697e0cfe9a80.",
+    "NeqSim master, `PhaseSAFTVRMie.java` / `ComponentSAFTVRMie.java`, Apache-2.0, commit d9957c3fe5cad6a209326be03cb62c761425e4e7.",
 ]
 [source]
 standard = "Lafitte, T. et al. (2013)"
@@ -25,7 +25,7 @@ doi = "10.1063/1.4819786"
 [source.neqsim]
 class = "PhaseSAFTVRMie"
 members = ["PhaseSAFTVRMie"]
-commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
+commit = "d9957c3fe5cad6a209326be03cb62c761425e4e7"
 
 [inputs]
 [inputs.components]

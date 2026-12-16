@@ -97,5 +97,5 @@ declared checks *that call* could not evaluate.
 ## References
 
 - Leachman, J. W.; Jacobsen, R. T.; Penoncello, S. G.; Lemmon, E. W. (2009). "Fundamental Equations of State for Parahydrogen, Normal Hydrogen, and Orthohydrogen." Journal of Physical and Chemical Reference Data 38(3), 721-748.
-- NeqSim master, `thermo/util/leachman/` (`Leachman.java`, `NeqSimLeachman.java`), `thermo/phase/PhaseLeachmanEos.java`, `thermo/component/ComponentLeachmanEos.java` and `thermo/system/SystemLeachmanEos.java`, Apache-2.0, commit 588eeac33876026318887e4ef4a5697e0cfe9a80.
+- NeqSim master, `thermo/util/leachman/` (`Leachman.java`, `NeqSimLeachman.java`), `thermo/phase/PhaseLeachmanEos.java`, `thermo/component/ComponentLeachmanEos.java` and `thermo/system/SystemLeachmanEos.java`, Apache-2.0, commit d9957c3fe5cad6a209326be03cb62c761425e4e7.
 - `validation/neqsim/captures/leachman_eos_phase_probe.tsv` - the gas, triple-point and dense roots, the 15-slot property vector, the phase getters, the solver's slope-supplied candidate and the refused states.

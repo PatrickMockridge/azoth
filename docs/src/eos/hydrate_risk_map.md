@@ -87,5 +87,5 @@ declared checks *that call* could not evaluate.
 
 ## References
 
-- NeqSim master, `pvtsimulation/flowassurance/HydrateRiskMapper.java`, Apache-2.0, commit 588eeac33876026318887e4ef4a5697e0cfe9a80.
+- NeqSim master, `pvtsimulation/flowassurance/HydrateRiskMapper.java`, Apache-2.0, commit d9957c3fe5cad6a209326be03cb62c761425e4e7.
 - `validation/neqsim/captures/flow_assurance_remainder_probe.tsv` - the six profiles: four wet-gas points across the bands, a profile chosen for one point per band, tightened thresholds, a single point, a dry fluid and a zero-water fluid.

@@ -80,4 +80,4 @@ declared checks *that call* could not evaluate.
 ## References
 
 - Younglove, B. A.; Ely, J. F. (1987). "Thermophysical Properties of Fluids. II. Methane, Ethane, Propane, Isobutane, and Normal Butane." Journal of Physical and Chemical Reference Data 16(4), 577-798. DOI 10.1063/1.555785
-- NeqSim master, `ComponentBWRS.java` / `PhaseBWRSEos.java`, Apache-2.0, commit 588eeac33876026318887e4ef4a5697e0cfe9a80.
+- NeqSim master, `ComponentBWRS.java` / `PhaseBWRSEos.java`, Apache-2.0, commit d9957c3fe5cad6a209326be03cb62c761425e4e7.

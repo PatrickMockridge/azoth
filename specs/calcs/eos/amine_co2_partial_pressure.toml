@@ -26,7 +26,7 @@ edition = "Charge, carbon and amine balances plus Henry's law; 200-iteration geo
 [source.neqsim]
 class = "AmineKentEisenberg"
 members = ["AmineKentEisenberg.partialPressureCO2Bara", "AmineKentEisenberg.AmineType"]
-commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
+commit = "d9957c3fe5cad6a209326be03cb62c761425e4e7"
 
 [inputs.amine_type]
 type = "enum"

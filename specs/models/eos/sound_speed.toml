@@ -22,7 +22,7 @@ edition = "Its `getSoundSpeed`: `bs = -(1/V) Cv/Cp / dPdVTn`, `sqrt(V/Mw/bs)`, w
 [source.neqsim]
 class = "PhaseEos"
 members = ["PhaseEos.getSoundSpeed"]
-commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
+commit = "d9957c3fe5cad6a209326be03cb62c761425e4e7"
 
 [inputs]
 [inputs.components]

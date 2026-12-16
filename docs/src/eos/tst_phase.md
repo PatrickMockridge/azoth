@@ -72,5 +72,5 @@ declared checks *that call* could not evaluate.
 ## References
 
 - Twu, C. H.; Sim, W. D.; Tassone, V. (2002). "A cubic equation of state with a new alpha function and a new mixing rule." Fluid Phase Equilibria 191(1-2), 41-52. DOI 10.1016/S0378-3812(01)00622-0.
-- NeqSim master, `thermo/phase/PhaseTSTEos.java` and `thermo/component/ComponentTST.java`, Apache-2.0, commit 588eeac33876026318887e4ef4a5697e0cfe9a80.
-- NeqSim master, `thermo/component/attractiveeosterm/AttractiveTermTwu.java` and `thermo/phase/PhaseEos.java` (`molarVolume`), Apache-2.0, commit 588eeac33876026318887e4ef4a5697e0cfe9a80.
+- NeqSim master, `thermo/phase/PhaseTSTEos.java` and `thermo/component/ComponentTST.java`, Apache-2.0, commit d9957c3fe5cad6a209326be03cb62c761425e4e7.
+- NeqSim master, `thermo/component/attractiveeosterm/AttractiveTermTwu.java` and `thermo/phase/PhaseEos.java` (`molarVolume`), Apache-2.0, commit d9957c3fe5cad6a209326be03cb62c761425e4e7.

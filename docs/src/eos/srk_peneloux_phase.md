@@ -72,5 +72,5 @@ declared checks *that call* could not evaluate.
 ## References
 
 - Peneloux, A.; Rauzy, E.; Freze, R. (1982). "A consistent correction for Redlich-Kwong-Soave volumes." Fluid Phase Equilibria 8(1), 7-23. DOI 10.1016/0378-3812(82)80002-2.
-- NeqSim master, `thermo/phase/PhaseSrkPenelouxEos.java` and `thermo/component/ComponentSrkPeneloux.java`, Apache-2.0, commit 588eeac33876026318887e4ef4a5697e0cfe9a80.
-- NeqSim master, `thermo/component/ComponentEos.java` (`fugcoef`) and `thermo/phase/PhaseEos.java` (`molarVolume`), Apache-2.0, commit 588eeac33876026318887e4ef4a5697e0cfe9a80.
+- NeqSim master, `thermo/phase/PhaseSrkPenelouxEos.java` and `thermo/component/ComponentSrkPeneloux.java`, Apache-2.0, commit d9957c3fe5cad6a209326be03cb62c761425e4e7.
+- NeqSim master, `thermo/component/ComponentEos.java` (`fugcoef`) and `thermo/phase/PhaseEos.java` (`molarVolume`), Apache-2.0, commit d9957c3fe5cad6a209326be03cb62c761425e4e7.

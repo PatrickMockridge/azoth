@@ -104,5 +104,5 @@ declared checks *that call* could not evaluate.
 
 ## References
 
-- NeqSim master, `process/chemistry/scale/ProductionChemicalScaleScenario.java` and `process/chemistry/ProductionChemical.java`, Apache-2.0, commit 588eeac33876026318887e4ef4a5697e0cfe9a80.
+- NeqSim master, `process/chemistry/scale/ProductionChemicalScaleScenario.java` and `process/chemistry/ProductionChemical.java`, Apache-2.0, commit d9957c3fe5cad6a209326be03cb62c761425e4e7.
 - `validation/neqsim/captures/production_chemical_scenario_probe.tsv` - caustic, MDEA and HCl adjusters, two triazine doses, a scale and a corrosion inhibitor, no bicarbonate, a large caustic dose, the B-dot and Pitzer models, and an unsupported active.

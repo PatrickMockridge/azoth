@@ -24,7 +24,7 @@ edition = "Its `coverageGapM2`, `coverageFraction`, `flowDeficitLpm`, `isFlowFea
 [source.neqsim]
 class = "FireWaterCoverageAssessment"
 members = ["FireWaterCoverageAssessment.coverageGapM2"]
-commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
+commit = "d9957c3fe5cad6a209326be03cb62c761425e4e7"
 
 [algorithm]
 scheme = "closed_form_fire_water_coverage_assessment"

@@ -10,7 +10,7 @@ assumptions = [
     "the inhibitor rows carry their own conditions and dose, because the class's assessor evaluates a configured `ScaleInhibitorPerformance` rather than deriving one from the water.\n",
 ]
 references = [
-    "NeqSim master, `process/chemistry/scale/ScaleControlAssessor.java`, Apache-2.0, commit 588eeac33876026318887e4ef4a5697e0cfe9a80.",
+    "NeqSim master, `process/chemistry/scale/ScaleControlAssessor.java`, Apache-2.0, commit d9957c3fe5cad6a209326be03cb62c761425e4e7.",
     "`validation/neqsim/captures/process_scale_probe.tsv` - the `control_assessor` rows: the RCA state with calcite inhibition, the skill state with barite inhibition, no inhibitor, a zero dose and a dose past the cap.",
 ]
 [source]
@@ -20,7 +20,7 @@ edition = "`evaluate`, `getKineticRiskIndex`, `getWorstKineticRiskIndex` and `is
 [source.neqsim]
 class = "ScaleControlAssessor"
 members = ["ScaleControlAssessor.evaluate"]
-commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
+commit = "d9957c3fe5cad6a209326be03cb62c761425e4e7"
 
 [inputs]
 [inputs.calcium]

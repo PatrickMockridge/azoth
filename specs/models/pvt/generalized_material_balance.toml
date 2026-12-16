@@ -23,7 +23,7 @@ edition = "The initial-PVT coefficients, the four fits, the column-scaled least 
 [source.neqsim]
 class = "GeneralizedMaterialBalance"
 members = ["GeneralizedMaterialBalance"]
-commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
+commit = "d9957c3fe5cad6a209326be03cb62c761425e4e7"
 
 [algorithm]
 scheme = "scaled_least_squares_condition_gate"

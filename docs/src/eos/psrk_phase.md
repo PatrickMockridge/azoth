@@ -70,5 +70,5 @@ declared checks *that call* could not evaluate.
 ## References
 
 - Mathias, P. M.; Copeman, T. W. (1983). "Extension of the Peng-Robinson equation of state to complex mixtures: evaluation of the various forms of the local composition concept." Fluid Phase Equilibria 13, 91-108. DOI 10.1016/0378-3812(83)80084-3.
-- NeqSim master, `thermo/system/SystemPsrkEos.java`, `thermo/component/ComponentEos.java` (`selectAttractiveTerm` case 4) and `thermo/component/attractiveeosterm/AttractiveTermMatCop.java`, Apache-2.0, commit 588eeac33876026318887e4ef4a5697e0cfe9a80.
+- NeqSim master, `thermo/system/SystemPsrkEos.java`, `thermo/component/ComponentEos.java` (`selectAttractiveTerm` case 4) and `thermo/component/attractiveeosterm/AttractiveTermMatCop.java`, Apache-2.0, commit d9957c3fe5cad6a209326be03cb62c761425e4e7.
 - `validation/neqsim/captures/psrk_phase_probe.tsv` - the installed parameter triple, the alpha on a reduced-temperature grid and the gas and liquid states.
