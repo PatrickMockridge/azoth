@@ -7792,7 +7792,7 @@ pub static ALL_PROVENANCE: &[ProvenanceStatic] = &[
         python_path: "python/src/azoth/process/reference/simple_teg_absorber.py",
         python_sha256: "3969c062aa0b301940f21ec9e18a68807cc73ba99b281e30d5f00dae46eb1288",
         rust_path: "crates/azoth-process/src/models/simple_teg_absorber.rs",
-        rust_sha256: "05a342fa487d12dc1aafa29c7eda82f0d161038008700036e59f74a7b1d66d70",
+        rust_sha256: "c33de49d675382edbba59818a2bafb9af3cf6e35980ff833c0140e65ba7b4a3c",
         source: "NeqSim process/equipment/absorber/SimpleTEGAbsorber.java",
         verification: VerificationStatus::PartiallyVerified,
         validation_cases: 0,

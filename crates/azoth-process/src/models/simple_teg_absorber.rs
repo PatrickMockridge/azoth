@@ -245,8 +245,7 @@ pub fn simple_teg_absorber(
     let x_water_liquid = mixed.phase_composition(solvent_index)?[water];
     let y_water_gas = mixed.phase_composition(gas_index)?[water];
     let equilibrium_teg = phase_teg_weight_fraction(&components, &mixed, solvent_index)?;
-    let glycol_rich =
-        equilibrium_teg.is_none_or(|value| value >= GLYCOL_RICH_TEG_WEIGHT_FRACTION);
+    let glycol_rich = equilibrium_teg.is_none_or(|value| value >= GLYCOL_RICH_TEG_WEIGHT_FRACTION);
     let kwater = if x_water_liquid > 1.0e-10 {
         y_water_gas / x_water_liquid
     } else {
