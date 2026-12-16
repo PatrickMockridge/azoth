@@ -6,7 +6,7 @@
     "verification": "verified",
     "notes": "The fifteen-value vector at a fixed density, so the case isolates the Helmholtz derivatives from the root solve. The capture prints SI directly; the string-keyed `getProperties` is not the contract (see the spec)."
   },
-  "derivation": "The EOS-CG property surface at a density the caller states: pressure and its derivatives, the caloric properties, the speed of sound and the isentropic exponent.\n\nThe probe was run as `java -cp .:neqsim-588eeac.jar EosCgPropertiesProbe`, reading `eos_cg_properties_probe.tsv`; this is its state 0, whose own header line is:\n\n    # fixed CO2 T=298.15 D_mol_per_L=0.4\n\nThe case compares against the values that header's block prints, which are in the capture verbatim.",
+  "derivation": "The EOS-CG property surface at a density the caller states: pressure and its derivatives, the caloric properties, the speed of sound and the isentropic exponent.\n\nThe probe was run as `java -cp .:neqsim-d9957c3.jar EosCgPropertiesProbe`, reading `eos_cg_properties_probe.tsv`; this is its state 0, whose own header line is:\n\n    # fixed CO2 T=298.15 D_mol_per_L=0.4\n\nThe case compares against the values that header's block prints, which are in the capture verbatim.",
   "inputs": {
     "components": ["CO2"],
     "T": 298.15,

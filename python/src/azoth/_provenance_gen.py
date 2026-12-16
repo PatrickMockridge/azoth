@@ -491,7 +491,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.aqueous_viscosity': {
         "calc_id": 'eos.aqueous_viscosity',
         "name": 'Liquid viscosity of an aqueous phase',
-        "spec": {'path': 'specs/models/eos/aqueous_viscosity.toml', 'sha256': '24867a53301c2726a368352683261063fbc2d2cc5dcac6fd2cb55c9c1878f2fa'},
+        "spec": {'path': 'specs/models/eos/aqueous_viscosity.toml', 'sha256': 'cb804360ddcca68e538bfef59b10bc10c0c659a048e86a301b28e675a6829cea'},
         "code": [{'path': 'python/src/azoth/eos/reference/aqueous_viscosity.py', 'sha256': '53504e1b8cf6eaeb41ac35d604673685af8d73202030e4da6535c5afaec30835'}, {'path': 'crates/azoth-eos/src/aqueous_viscosity.rs', 'sha256': '044ee1f6039c6ab7870118c607a0f0477e2e06fefb61a60d59b37ee5096b1298'}],
         "source": 'NeqSim physicalproperties/methods/liquidphysicalproperties/viscosity/Viscosity.java',
         "verification": 'partially_verified',
@@ -2922,12 +2922,12 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.pt_flash': {
         "calc_id": 'eos.pt_flash',
         "name": 'Pressure-temperature flash',
-        "spec": {'path': 'specs/models/eos/pt_flash.toml', 'sha256': '3edd91783b194ff18eb63f098392ba88c45abf58281ef1190f6696b9a461eb86'},
+        "spec": {'path': 'specs/models/eos/pt_flash.toml', 'sha256': '25f5f8cd90fa69a64fb819fe97dc152786587b48fe7d2f2563443f1df637c564'},
         "code": [{'path': 'python/src/azoth/eos/reference/pt_flash.py', 'sha256': '8b1f48cc75edefd1306d4b9497ab188ce94941a1658517e252cec7cec2962b19'}, {'path': 'crates/azoth-eos/src/pt_flash.rs', 'sha256': 'bcd773d5ac60575a1df4087f35f37b5d4bffd6fd0a602c5e531741d237225e69'}],
         "source": 'Rachford, H. H.; Rice, J. D. (1952); Michelsen, M. L. (1982)',
         "verification": 'partially_verified',
         "validation_cases": 20,
-        "tests_active": 4,
+        "tests_active": 5,
         "tests_skipped": 0,
     },
     'eos.pt_phase_envelope': {

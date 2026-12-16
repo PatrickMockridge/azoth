@@ -6,7 +6,7 @@
     "verification": "verified",
     "notes": "The gas Newton root at a state the existing `eos.eos_cg_phase` case also pins, so the two ids agree where they should. The capture prints SI."
   },
-  "derivation": "The root-solving entry point: the density and its volume, then the same fifteen-value property vector.\n\nThe probe was run as `java -cp .:neqsim-588eeac.jar EosCgPropertiesProbe`, reading `eos_cg_properties_probe.tsv`; this is its state 4, whose own header line is:\n\n    # phase CO2 T=298.15 P=10.0 root=GAS\n\nThe case compares against the values that header's block prints, which are in the capture verbatim.",
+  "derivation": "The root-solving entry point: the density and its volume, then the same fifteen-value property vector.\n\nThe probe was run as `java -cp .:neqsim-d9957c3.jar EosCgPropertiesProbe`, reading `eos_cg_properties_probe.tsv`; this is its state 4, whose own header line is:\n\n    # phase CO2 T=298.15 P=10.0 root=GAS\n\nThe case compares against the values that header's block prints, which are in the capture verbatim.",
   "inputs": {
     "components": ["CO2"],
     "T": 298.15,

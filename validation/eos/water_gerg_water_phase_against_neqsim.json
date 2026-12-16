@@ -6,7 +6,7 @@
     "verification": "verified",
     "notes": "The cold liquid state exercises the ice coefficient set; the probe prints both alpha sets either side of 273.16 K as evidence."
   },
-  "derivation": "The GERG-water system's phase state: the installed term's water alpha, the fugacity coefficients and the residual properties at the chosen root.\n\nThe probe was run as `java -cp .:neqsim-588eeac.jar GergWaterEosProbe`, reading `gerg_water_eos_probe.tsv`; this is its state 0, whose own header line is:\n\n    # water_liquid_cold T=250.0 P=1.0 phase=LIQUID\n\nThe case compares against the values that header's block prints, which are in the capture verbatim.",
+  "derivation": "The GERG-water system's phase state: the installed term's water alpha, the fugacity coefficients and the residual properties at the chosen root.\n\nThe probe was run as `java -cp .:neqsim-d9957c3.jar GergWaterEosProbe`, reading `gerg_water_eos_probe.tsv`; this is its state 0, whose own header line is:\n\n    # water_liquid_cold T=250.0 P=1.0 phase=LIQUID\n\nThe case compares against the values that header's block prints, which are in the capture verbatim.",
   "inputs": {
     "components": ["water"],
     "T": 250.0,

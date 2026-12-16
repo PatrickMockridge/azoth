@@ -353,10 +353,10 @@ fn the_machines_and_reactor_match_the_capture() {
     reactor.design_pressure_bara = Some(Pressure::new::<bar>(110.00000000000001));
     reactor.catalyst_mass = Some(Mass::new::<kilogram>(157.0102926847301));
     reactor.number_of_beds = Some(1.0);
-    reactor.total_equipped_weight = Some(Mass::new::<kilogram>(839.1623792871716));
+    reactor.total_equipped_weight = Some(Mass::new::<kilogram>(853.755006295015));
     reactor.mechanical_design_present = Some(true);
     reactor.max_design_pressure = Some(Pressure::new::<bar>(110.00000000000001));
-    reactor.weight_total = Some(Mass::new::<kilogram>(839.1623792871716));
+    reactor.weight_total = Some(Mass::new::<kilogram>(853.755006295015));
 
     let mut compressor = row("compressor");
     compressor.power = Some(Power::new::<kilowatt>(1314.898215238133));
