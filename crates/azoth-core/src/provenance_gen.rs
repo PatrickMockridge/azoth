@@ -8510,7 +8510,7 @@ pub static ALL_PROVENANCE: &[ProvenanceStatic] = &[
         spec_path: "specs/models/reactions/chemical_equilibrium.toml",
         spec_sha256: "945259d9178870e4142dc59e541b4f019b1b639d020ef3766fc29318032a6433",
         python_path: "python/src/azoth/reactions/reference/chemical_equilibrium.py",
-        python_sha256: "a957f50ab7a3f04d3940073af511541684db78b51c72f394f174ed7e010d1778",
+        python_sha256: "9bc71ba1ea65e75cb21f3296f2fb05021d4cda6dcb41f7df0e21b46988d3429b",
         rust_path: "crates/azoth-reactions/src/chemical_equilibrium.rs",
         rust_sha256: "15327bd80d89050d084c81234f510ec3f140598d4800491352a58d608d272ef5",
         source: "NeqSim master `ChemicalEquilibrium`",

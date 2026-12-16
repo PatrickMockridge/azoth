@@ -40,10 +40,10 @@ use azoth_core::{AzothError, Result};
 
 /// Sum a sequence of floats with Neumaier compensation.
 ///
-/// The Python mirror's built-in `sum` folds floats this way since Python 3.12, so an
-/// uncompensated loop here would make the two implementations differ in the last bits.
-/// On an ill-conditioned bordered system those bits are amplified, so the Rust side uses
-/// the same fold rather than a different rounding of the same arithmetic.
+/// The Python mirror's built-in `sum` folds floats this way since Python 3.12, while a
+/// plain `+=` loop differs by an ulp on ordinary lists. On an ill-conditioned bordered
+/// system those bits are amplified, so the Rust side uses the same fold rather than a
+/// different rounding of the same arithmetic.
 #[must_use]
 pub fn compensated_sum<I: IntoIterator<Item = f64>>(values: I) -> f64 {
     let mut sum = 0.0_f64;
