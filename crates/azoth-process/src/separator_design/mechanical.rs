@@ -256,13 +256,41 @@ pub fn mechanical_design(
             * retention
             * inputs.foam_allowance_factor
             * inputs.volume_safety_factor;
-        if liquid_area_fraction > 0.0 {
-            inner_diameter = inner_diameter.max(
-                (4.0 * required_volume / (5.0 * std::f64::consts::PI * liquid_area_fraction))
-                    .cbrt(),
-            );
+        let mut fraction = liquid_area_fraction;
+        if horizontal && fraction < 0.5 {
+            let gas_flow = max_design_volume_flow / 3600.0;
+            let level_at = |diameter: f64| {
+                let area = std::f64::consts::PI * diameter * diameter / 4.0;
+                (1.0 - gas_flow / (allowable_gas_velocity * area)).clamp(fraction, 0.5)
+            };
+            let area = std::f64::consts::PI * inner_diameter * inner_diameter / 4.0;
+            let level = level_at(inner_diameter);
+            let mut diameter = inner_diameter;
+            if required_volume / (level * area) > 5.0 * diameter {
+                let mut lo = diameter;
+                let mut hi = (2.0 * diameter).max(
+                    (4.0 * required_volume / (5.0 * std::f64::consts::PI * fraction.max(1.0e-6)))
+                        .cbrt(),
+                );
+                for _ in 0..200 {
+                    let mid = 0.5 * (lo + hi);
+                    let area = std::f64::consts::PI * mid * mid / 4.0;
+                    if 5.0 * mid * level_at(mid) * area >= required_volume {
+                        hi = mid;
+                    } else {
+                        lo = mid;
+                    }
+                }
+                diameter = hi;
+            }
+            fraction = fraction.max(level_at(diameter));
+            inner_diameter = diameter;
+        }
+        if fraction > 0.0 {
+            inner_diameter = inner_diameter
+                .max((4.0 * required_volume / (5.0 * std::f64::consts::PI * fraction)).cbrt());
             let liquid_area =
-                std::f64::consts::PI * inner_diameter * inner_diameter * liquid_area_fraction / 4.0;
+                std::f64::consts::PI * inner_diameter * inner_diameter * fraction / 4.0;
             tantan_length = tantan_length
                 .max(2.0 * inner_diameter)
                 .max(required_volume / liquid_area);

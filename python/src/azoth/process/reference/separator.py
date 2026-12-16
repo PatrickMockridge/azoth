@@ -1060,12 +1060,42 @@ def _mechanical_design(
         required_volume = (
             liquid_volume_flow * retention * foam_allowance_factor * volume_safety_factor
         )
-        if liquid_area_fraction > 0.0:
+        fraction = liquid_area_fraction
+        if horizontal and fraction < 0.5:
+            gas_flow = max_design_volume_flow / 3600.0
+
+            def level_at(diameter: float) -> float:
+                area = math.pi * diameter * diameter / 4.0
+                level = 1.0 - gas_flow / (allowable_gas_velocity * area)
+                return min(0.5, max(fraction, level))
+
+            area = math.pi * inner_diameter * inner_diameter / 4.0
+            level = level_at(inner_diameter)
+            diameter = inner_diameter
+            if required_volume / (level * area) > 5.0 * diameter:
+                lo = diameter
+                hi = max(
+                    2.0 * diameter,
+                    (4.0 * required_volume / (5.0 * math.pi * max(fraction, 1.0e-6)))
+                    ** (1.0 / 3.0),
+                )
+                for _ in range(200):
+                    mid = 0.5 * (lo + hi)
+                    area = math.pi * mid * mid / 4.0
+                    if 5.0 * mid * level_at(mid) * area >= required_volume:
+                        hi = mid
+                    else:
+                        lo = mid
+                diameter = hi
+            fraction = max(fraction, level_at(diameter))
+            inner_diameter = diameter
+            gas_area_fraction = 1.0 - fraction
+        if fraction > 0.0:
             inner_diameter = max(
                 inner_diameter,
-                (4.0 * required_volume / (5.0 * math.pi * liquid_area_fraction)) ** (1.0 / 3.0),
+                (4.0 * required_volume / (5.0 * math.pi * fraction)) ** (1.0 / 3.0),
             )
-            liquid_area = math.pi * inner_diameter * inner_diameter * liquid_area_fraction / 4.0
+            liquid_area = math.pi * inner_diameter * inner_diameter * fraction / 4.0
             tantan_length = max(2.0 * inner_diameter, required_volume / liquid_area)
         else:
             tantan_length = 2.0 * inner_diameter

@@ -32,6 +32,8 @@ second-law statement of the same head.
 
 from __future__ import annotations
 
+import math
+
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass
 from pathlib import Path
@@ -9911,6 +9913,13 @@ def compare(
         if key not in block:
             continue
         theirs = float(block[key])
+        if mine != mine and theirs != theirs:
+            out.append(
+                LayerDiff(
+                    key=key, capture=theirs, azoth=mine, by="case", bound=0.0, gap=0.0, ok=True
+                )
+            )
+            continue
         if key in divergence:
             declared = divergence[key]
             # **The distance between the two, in whichever direction it runs.** A divergence
