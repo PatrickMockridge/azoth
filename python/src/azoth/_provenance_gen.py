@@ -3395,7 +3395,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.solid_helmholtz_phase': {
         "calc_id": 'eos.solid_helmholtz_phase',
         "name": 'Solid Helmholtz phase state',
-        "spec": {'path': 'specs/models/eos/solid_helmholtz_phase.toml', 'sha256': '23f9a95e4324217f245416228c06824e939883e022e2e938d77206317fe17b3f'},
+        "spec": {'path': 'specs/models/eos/solid_helmholtz_phase.toml', 'sha256': '1ce7680b9104f5f96ec1c0971a51a302f85b65c358031a56649c280d840322c5'},
         "code": [{'path': 'python/src/azoth/eos/reference/solid_helmholtz_phase.py', 'sha256': 'c74e1e7bf30e2bac2a61fd4db5c408a69106723d150908c984902fcea51ffe3b'}, {'path': 'crates/azoth-eos/src/solid_helmholtz_phase.rs', 'sha256': 'dc638ff3f6d5a75dd5c1f192798b93732fdcc0392e5015fc3fb2cfa8ba8a88c7'}],
         "source": 'NeqSim master `SystemSolidHelmholtzEos`',
         "verification": 'partially_verified',

@@ -4623,7 +4623,7 @@ pub static ALL_PROVENANCE: &[ProvenanceStatic] = &[
         calc_id: "eos.solid_helmholtz_phase",
         name: "Solid Helmholtz phase state",
         spec_path: "specs/models/eos/solid_helmholtz_phase.toml",
-        spec_sha256: "23f9a95e4324217f245416228c06824e939883e022e2e938d77206317fe17b3f",
+        spec_sha256: "1ce7680b9104f5f96ec1c0971a51a302f85b65c358031a56649c280d840322c5",
         python_path: "python/src/azoth/eos/reference/solid_helmholtz_phase.py",
         python_sha256: "c74e1e7bf30e2bac2a61fd4db5c408a69106723d150908c984902fcea51ffe3b",
         rust_path: "crates/azoth-eos/src/solid_helmholtz_phase.rs",

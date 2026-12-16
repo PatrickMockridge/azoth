@@ -22,7 +22,6 @@ edition = "The one-phase solid Helmholtz system wrapper over the fundamental Hel
 class = "SystemSolidHelmholtzEos"
 members = [
     "SystemSolidHelmholtzEos",
-    "PhaseSolidHelmholtzEos",
     "ComponentSolidHelmholtzEos",
     "SolidHelmholtzState",
 ]
