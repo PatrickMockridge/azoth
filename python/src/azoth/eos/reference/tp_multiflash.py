@@ -461,8 +461,8 @@ def _solve_phase_fractions(
 
         if floor_hit:
             floor_hits += 1
-        # A wax phase is seeded at the floor and grows out of it, so the floor-hit stop
-        # belongs to the cubic-phase solve where a phase at the floor is being driven out.
+        # A wax phase is seeded at the floor and grows out of it, so the consecutive
+        # floor-hit stop belongs to the solve with no wax phase to grow out of the floor.
         if floor_hits >= 2 and not has_wax_phase:
             converged = (
                 step >= MINIMUM_STEPS
