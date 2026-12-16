@@ -1,0 +1,103 @@
+id = "eos.solid_helmholtz_phase"
+name = "Solid Helmholtz phase state"
+kind = "direct"
+summary = "The one-phase pure-solid Helmholtz system state: the phase and component lifecycle around the already-ported argon and para-hydrogen solid equations."
+assumptions = [
+    "**the class is `SystemSolidHelmholtzEos`**, one `PhaseSolidHelmholtzEos` around a `SolidHelmholtzEquation`: one component, one phase, one mole (the constructor adds `1.0` mol), `useVolumeCorrection(false)`, and the three fugacity-derivative flags false.",
+    "`SystemSolidHelmholtzEos` canonicalises the component name through `ComponentInterface.getComponentNameFromAlias` and refuses a blank name; `addComponent` refuses any canonical name other than the constructor's.",
+    "`PhaseSolidHelmholtzEos.init` stays `PhaseType.SOLID`, requires one component, evaluates at `P` in bara, stores molar volume internally as `1e5 * state.molarVolume`, and computes `Z = P_bara * v_internal / (R T)` with `R = 8.3144621`, not argon's `8.314462618`.",
+    "`ComponentSolidHelmholtzEos` contributes `a = b = 0` and no attractive term; `Finit` is a no-op; `fugcoef` reads the state's log fugacity coefficient into its cache and returns `exp(ln phi)`, and `getChemicalPotential` returns the state's molar Gibbs energy.",
+    "`SolidHelmholtzState` is the immutable nine-value record; its constructor refuses only a non-positive or non-finite molar volume, and the state's `logFugacityCoefficient` is the phase component's coefficient.",
+    "the total phase property getters multiply the molar state by `numberOfMolesInPhase`; with the constructor's one mole and `beta = 1` they equal the molar values. The model publishes SI molar values.",
+    "no defaults or caps; `eos.argon_solid_phase`'s and `eos.parahydrogen_solid_phase`'s own temperature and pressure ranges remain the equations' ranges.",
+]
+references = [
+    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `thermo/system/SystemSolidHelmholtzEos.java`, `thermo/phase/PhaseSolidHelmholtzEos.java`, `thermo/component/ComponentSolidHelmholtzEos.java` and `thermo/util/solid/SolidHelmholtzState.java` are the port source.",
+    "`validation/neqsim/SolidHelmholtzRemainderProbe.java` and `captures/solid_helmholtz_remainder_probe.tsv` - the argon and para-hydrogen states this model is held to.",
+]
+[source]
+standard = "NeqSim master `SystemSolidHelmholtzEos`"
+edition = "The one-phase solid Helmholtz system wrapper over the fundamental Helmholtz equations in `thermo/util/solid/`."
+[source.neqsim]
+class = "SystemSolidHelmholtzEos"
+members = [
+    "SystemSolidHelmholtzEos",
+    "PhaseSolidHelmholtzEos",
+    "ComponentSolidHelmholtzEos",
+    "SolidHelmholtzState",
+]
+commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
+[inputs]
+[inputs.components]
+type = "components"
+length = "exactly one"
+description = "the pure solid's substance, by name, resolved against the databank for the density's molar mass"
+[inputs.equation]
+type = "enum"
+values = ["argon", "para-hydrogen"]
+description = "which ported `SolidHelmholtzEquation` the phase evaluates"
+[inputs.T]
+unit = "K"
+description = "absolute temperature"
+[inputs.P]
+unit = "Pa"
+description = "absolute pressure"
+[outputs]
+[outputs.molar_volume]
+unit = "m**3/mol"
+description = "the solid's molar volume in SI; `PhaseSolidHelmholtzEos` stores it 1e5 times larger"
+[outputs.density]
+unit = "kg/m**3"
+description = "`Phase.getDensity()`: molar mass over molar volume"
+[outputs.z_factor]
+unit = "dimensionless"
+description = "`PhaseSolidHelmholtzEos.init`: `P_bara * molarVolume_internal / (R T)` with `R = 8.3144621`"
+[outputs.helmholtz_energy]
+unit = "J/mol"
+description = "the molar Helmholtz energy from the solid state"
+[outputs.internal_energy]
+unit = "J/mol"
+description = "the molar internal energy from the solid state"
+[outputs.entropy]
+unit = "J/(mol*K)"
+description = "the molar entropy from the solid state"
+[outputs.enthalpy]
+unit = "J/mol"
+description = "the molar enthalpy from the solid state"
+[outputs.gibbs_energy]
+unit = "J/mol"
+description = "the molar Gibbs energy from the solid state"
+[outputs.cp]
+unit = "J/(mol*K)"
+description = "the molar isobaric heat capacity from the solid state"
+[outputs.cv]
+unit = "J/(mol*K)"
+description = "the molar isochoric heat capacity from the solid state"
+[outputs.ln_fugacity_coefficient]
+unit = "dimensionless"
+description = "the solid state's `logFugacityCoefficient`"
+[outputs.fugacity_coefficient]
+unit = "dimensionless"
+description = "`ComponentSolidHelmholtzEos.fugcoef`: `exp(ln phi)`"
+[outputs.chemical_potential]
+unit = "J/mol"
+description = "`ComponentSolidHelmholtzEos.getChemicalPotential`: the solid state's molar Gibbs energy"
+[[valid_range]]
+quantity = "T"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute temperature; zero and below are not states"
+[[valid_range]]
+quantity = "P"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute pressure; zero and below are not states"
+[provenance.inputs]
+default = "caller"
+[provenance.outputs]
+default = "NeqSim SystemSolidHelmholtzEos"
+[implementations]
+python = "azoth.eos.solid_helmholtz_phase"
+rust = "azoth_eos::solid_helmholtz_phase"

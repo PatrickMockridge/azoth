@@ -194,6 +194,9 @@ def _solve_volume(temperature: float, pressure_pa: float) -> float:
             lower_residual = _pressure_residual(temperature, lower, pressure_pa)
             iteration += 1
 
+    if lower_residual * upper_residual >= 0.0:
+        raise RuntimeError("solid argon volume solver did not bracket the root")
+
     current = 0.5 * (lower + upper)
     for _ in range(100):
         volume = math.exp(current)
@@ -212,6 +215,8 @@ def _solve_volume(temperature: float, pressure_pa: float) -> float:
             lower = candidate
             lower_residual = candidate_residual
         current = candidate
+        if upper - lower < 1.0e-14:
+            return math.exp(0.5 * (lower + upper))
     raise RuntimeError("solid argon volume solver did not converge")
 
 

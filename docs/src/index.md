@@ -384,6 +384,7 @@ Five sections, and the difference between them is the point:
 - [`eos.pfct_mod86_viscosity`](./eos/pfct_mod86_viscosity.md) — Liquid viscosity from the Pedersen 1986 (PFCT Mod86) correlation
 - [`eos.ph_flash`](./eos/ph_flash.md) — Pressure-enthalpy flash
 - [`eos.ph_flash_single_comp`](./eos/ph_flash_single_comp.md) — Pressure-enthalpy state of a pure component
+- [`eos.ph_solid_flash`](./eos/ph_solid_flash.md) — PH flash with a solid check
 - [`eos.phase_transport`](./eos/phase_transport.md) — A phase's transport properties, by NeqSim's phase-type dispatch
 - [`eos.pipe_beggs_and_brills`](./eos/pipe_beggs_and_brills.md) — Segmented pipeline pressure and temperature profile by Beggs and Brill
 - [`eos.pipeline_cooldown`](./eos/pipeline_cooldown.md) — Lumped pipeline cooldown after shutdown
@@ -429,6 +430,8 @@ Five sections, and the difference between them is the point:
 - [`eos.seawater_phase`](./eos/seawater_phase.md) — Seawater utility phase state
 - [`eos.silica_dissolution_constant`](./eos/silica_dissolution_constant.md) — Silica dissolution constant at one atmosphere
 - [`eos.silica_scale_saturation`](./eos/silica_scale_saturation.md) — Silica scale saturation index
+- [`eos.solid_density`](./eos/solid_density.md) — Solid phase density
+- [`eos.solid_helmholtz_phase`](./eos/solid_helmholtz_phase.md) — Solid Helmholtz phase state
 - [`eos.soreide_whitson_phase`](./eos/soreide_whitson_phase.md) — Phase state of a Soreide-Whitson fluid
 - [`eos.sound_speed`](./eos/sound_speed.md) — Speed of sound of a mixture
 - [`eos.srk_cpa_phase`](./eos/srk_cpa_phase.md) — Soave-Redlich-Kwong CPA phase state

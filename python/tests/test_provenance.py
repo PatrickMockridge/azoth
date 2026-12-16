@@ -235,8 +235,10 @@ def test_the_block_exists_for_every_registered_id() -> None:
     # alkaline reserve; 580-581: the simple amine absorber and regenerator; 582: the CO2
     # capture template screening surface; 583: the closed MDEA/CO2/water electrolyte
     # speciation model; 584-585: the coupled MDEA/CO2/water TP flash and bubble pressure;
-    # 586-587: the AmineSystem flash and bubble-point accessors; 588: the TEG absorber.
-    assert len(registered) == 588
+    # 586-587: the AmineSystem flash and bubble-point accessors; 588: the TEG absorber;
+    # 589: the UMR-CPA volume-translated phase; 590: the term-19 UMR-PRU-MC flash;
+    # 591-593: the solid Helmholtz phase, solid density and PH solid flash.
+    assert len(registered) == 593
 
 
 def test_the_rust_table_carries_exactly_the_same_ids() -> None:

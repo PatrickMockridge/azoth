@@ -295,11 +295,28 @@ def _solid_flash_on(
     eos: str,
     warnings: list[Warning],
 ) -> TpSolidFlashResult:
+    """The solid flash on a mixture the caller has already built."""
+    return _solid_flash_with_phases_on(mixture, index, solid, T, P, t_si, p_si, z, eos, warnings)[0]
+
+
+def _solid_flash_with_phases_on(
+    mixture: Mixture,
+    index: int,
+    solid: str,
+    T: Q,
+    P: Q,
+    t_si: float,
+    p_si: float,
+    z: list[float],
+    eos: str,
+    warnings: list[Warning],
+) -> tuple[TpSolidFlashResult, list[_FluidPhase]]:
     """The solid flash on a mixture the caller has already built.
 
-    The seam exists for the asphaltene onset function, whose binary-interaction and
-    molar-mass modes change the fluid before the same flash; the name-built mixture the
-    public id takes cannot express a custom ``kij`` or a re-characterised asphaltene.
+    The seam exists for the asphaltene onset function and the PH solid flash, whose
+    outer loop needs the surviving fluid phases' roots as well as the split; the
+    name-built mixture the public id takes cannot express a custom ``kij`` or a
+    re-characterised asphaltene.
     """
     spec = _models_gen.model(MODEL_ID)
     n = len(z)
@@ -342,7 +359,7 @@ def _solid_flash_on(
     for k, phase in enumerate(phases):
         candidate -= phase.fraction * phi_solid / start[k][index]
     if candidate <= 1.0e-20:
-        return fluid_only(0, 0.0, True)
+        return fluid_only(0, 0.0, True), phases
 
     solid_fraction = candidate
     iterations = 0
@@ -416,21 +433,20 @@ def _solid_flash_on(
             phases[k] = _FluidPhase(phase.fraction, row, phase.liquid)
 
     # `run()`, restarted when a fluid phase is removed - the same `continue 'restart` the
-    # Rust kernel's labelled loop performs.
+    # Rust kernel's labelled loop performs. The class runs one fraction solve before the
+    # loop, then each pass updates the compositions (`setXY`), re-initialises the phases
+    # (`init(1)`), and solves the fractions again before comparing the solid's amount.
+    iterations, residual, converged, _ = solve_beta()
     while True:
         restart = False
         for outer in range(1, MAX_OUTER + 1):
             previous = solid_fraction
+            set_compositions()
             iterations, residual, converged, removed = solve_beta()
             if removed:
                 restart = restarts < MAX_RESTARTS
                 restarts += 1
                 break
-            set_compositions()
-            phi = _coefficients(reduced, mixture.effective_kij(reduced.t_kelvin), phases)
-            solid_fraction = z[index] - sum(
-                phase.fraction * phi_solid / phi[k][index] for k, phase in enumerate(phases)
-            )
             if outer >= MINIMUM_OUTER and abs(solid_fraction - previous) <= SOLID_TOLERANCE:
                 break
         if not restart:
@@ -443,6 +459,7 @@ def _solid_flash_on(
     x.append(row)
     keep = [k for k in range(len(beta)) if beta[k] >= FRACTION_DROP]
     solid_present = keep and keep[-1] == len(phases)
+    kept_phases = [phases[k] for k in keep if k < len(phases)]
 
     return TpSolidFlashResult(
         solid_fraction=solid_fraction if solid_present else 0.0,
@@ -454,7 +471,7 @@ def _solid_flash_on(
         residual=residual,
         converged=converged,
         warnings=tuple(warnings),
-    )
+    ), kept_phases
 
 
 __all__ = ["tp_solid_flash"]

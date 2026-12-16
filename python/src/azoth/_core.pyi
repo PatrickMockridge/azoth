@@ -5145,6 +5145,18 @@ class PhFlashSingleCompResult:
     warnings: list[Warning]
 
 @final
+class PhSolidFlashResult:
+    temperature: Qty
+    iterations: int
+    phase_count: int
+    phase_fractions: list[float]
+    x: list[list[float]]
+    solid_fraction: float
+    solid_fugacity_coefficient: float
+    converged: bool
+    warnings: list[Warning]
+
+@final
 class PhaseTransportResult:
     mu: Qty
     k: Qty
@@ -5816,8 +5828,30 @@ class SipsAdsorptionResult:
     warnings: list[Warning]
 
 @final
+class SolidDensityResult:
+    density: Qty
+    warnings: list[Warning]
+
+@final
 class SolidFugacityResult:
     fugacity_coefficient: float
+    warnings: list[Warning]
+
+@final
+class SolidHelmholtzPhaseResult:
+    molar_volume: Qty
+    density: Qty
+    z_factor: float
+    helmholtz_energy: Qty
+    internal_energy: Qty
+    entropy: Qty
+    enthalpy: Qty
+    gibbs_energy: Qty
+    cp: Qty
+    cv: Qty
+    ln_fugacity_coefficient: float
+    fugacity_coefficient: float
+    chemical_potential: Qty
     warnings: list[Warning]
 
 @final
@@ -11652,6 +11686,15 @@ def ph_flash_single_comp(
     alpha: str = "pr",
     alpha_params: list[list[float]] | None = None,
 ) -> PhFlashSingleCompResult: ...
+def ph_solid_flash(
+    components: list[str],
+    z: list[float],
+    P: float,
+    H: float,
+    initial_temperature: float,
+    solid: str,
+    eos: str,
+) -> PhSolidFlashResult: ...
 def phase_transport(
     components: list[str],
     phase: str,
@@ -12208,6 +12251,15 @@ def sips_adsorption(
     T: float,
     solid: str | None = None,
 ) -> SipsAdsorptionResult: ...
+def solid_density(
+    components: list[str],
+    z: list[float],
+    molar_volume: float,
+    volume_correction: list[float],
+    use_volume_correction: bool,
+    phase_kind: str,
+    phase_density: float | None = None,
+) -> SolidDensityResult: ...
 def solid_fugacity(
     heat_of_fusion: float,
     triple_point_temperature: float,
@@ -12220,6 +12272,12 @@ def solid_fugacity(
     P: float,
     eos: str | None = None,
 ) -> SolidFugacityResult: ...
+def solid_helmholtz_phase(
+    components: list[str],
+    equation: str,
+    T: float,
+    P: float,
+) -> SolidHelmholtzPhaseResult: ...
 def soreide_whitson_2026_aqueous_kij(
     gas: str,
     T: float,

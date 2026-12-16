@@ -4522,3 +4522,42 @@ cd validation/neqsim
 ../../tools/gated.sh /tmp/jdk21/bin/java -cp .:neqsim-588eeac.jar UmrPruMcNewProbe \
   > captures/umr_pru_mc_new_probe.tsv
 ```
+
+**`SolidHelmholtzRemainderProbe` records the solid Helmholtz row around the already-ported
+equations.** It builds `SystemSolidHelmholtzEos` with `ArgonSolidHelmholtzEquation` at
+70 K / 10 bara and 20 K / 0.01 bara and with `ParaHydrogenSolidHelmholtzEquation` at
+4.2 K / 0.07042 bara and 20 K / 1000 bara, printing the phase type, canonical component,
+internal and SI molar volume, phase `z_factor` (`R = 8.3144621`), density, all nine
+`SolidHelmholtzState` fields, the component `a`/`b`, `fugcoef`, log fugacity, chemical
+potential and the raw equation state beside the phase. It also records the solid
+physical-property `Density.calcDensity` with `useVolumeCorrection` off and on with a set
+`0.50` correction and `0.01` T derivative (the `288.15` reference), the asphaltene early
+return, the empty-component/null-equation/other-component refusals, and the
+`PhaseSolidComplex` label. The reachability grep at this pin is: `PhaseSolidComplex` has one
+construction site in `src/main`, `SystemThermo.java:925` in the non-`"wax"` branch of
+`addSolidComplexPhase`; every production call passes `"wax"` (`SystemThermo.java:5935`,
+`WaxFractionSim.java:155`, `TestWaxTuning.java:49`), which constructs `PhaseWax`, and the
+only non-wax mention is the commented `HydrateFlash.java:71`.
+
+```bash
+cd validation/neqsim
+../../tools/gated.sh /tmp/jdk21/bin/javac -proc:none -cp neqsim-588eeac.jar SolidHelmholtzRemainderProbe.java
+../../tools/gated.sh /tmp/jdk21/bin/java -cp .:neqsim-588eeac.jar SolidHelmholtzRemainderProbe \
+  > captures/solid_helmholtz_remainder_probe.tsv
+```
+
+**`PHsolidFlashProbe` records the PH flash with a solid check.** It reproduces NeqSim's
+`VLSolidTPFLash` example (PR feed of nitrogen/CO2/methane/ethane/propane/i-butane/
+n-butane/i-pentane/n-pentane/n-hexane/n-heptane at 208.2 K and 18.34 bara, mixing rule 2,
+`setSolidPhaseCheck("CO2")`, `TPflash`, `PHsolidFlash(enthalpy - 1000 J)`) and repeats the
+same composition scaled to one mole. The output records `Hspec` total and molar, the final
+temperature, phase count, every phase's type/fraction/composition/enthalpy and solid
+fugacity, the warm-start flag before and after, and the state before and after the
+trailing `init(3)`.
+
+```bash
+cd validation/neqsim
+../../tools/gated.sh /tmp/jdk21/bin/javac -proc:none -cp neqsim-588eeac.jar PHsolidFlashProbe.java
+../../tools/gated.sh /tmp/jdk21/bin/java -cp .:neqsim-588eeac.jar PHsolidFlashProbe \
+  > captures/ph_solid_flash_probe.tsv
+```

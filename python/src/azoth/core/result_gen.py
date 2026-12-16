@@ -5953,6 +5953,40 @@ class PhFlashSingleCompResult(_HasWarnings):
 
 
 @dataclass(frozen=True, slots=True, eq=False)
+class PhSolidFlashResult(_HasWarnings):
+    """Result of ``eos.ph_solid_flash``."""
+
+    CALC_ID: ClassVar[str] = "eos.ph_solid_flash"
+
+    #: the temperature at which the solid-check flash matches `H`
+    temperature: Q
+
+    #: outer PH passes taken
+    iterations: int
+
+    #: how many phases the feed splits into, the solid counted when it is there
+    phase_count: int
+
+    #: the mole fraction of the feed in each phase, summing to one, the solid last
+    phase_fractions: tuple[float, ...]
+
+    #: the composition of each phase, one row per phase
+    x: tuple[tuple[float, ...], ...]
+
+    #: the fraction of the feed's moles in the pure solid, and zero where none forms
+    solid_fraction: float
+
+    #: the pure solid's fugacity coefficient at the answer
+    solid_fugacity_coefficient: float
+
+    #: whether the last step met the temperature-step tolerance
+    converged: bool
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
 class PhaseTransportResult(_HasWarnings):
     """Result of ``eos.phase_transport``."""
 
@@ -7824,6 +7858,19 @@ class SipsAdsorptionResult(_HasWarnings):
 
 
 @dataclass(frozen=True, slots=True, eq=False)
+class SolidDensityResult(_HasWarnings):
+    """Result of ``eos.solid_density``."""
+
+    CALC_ID: ClassVar[str] = "eos.solid_density"
+
+    #: the solid physical-properties density, `Density.calcDensity()`
+    density: Q
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
 class SolidFugacityResult(_HasWarnings):
     """Result of ``eos.solid_fugacity``."""
 
@@ -7831,6 +7878,55 @@ class SolidFugacityResult(_HasWarnings):
 
     #: The solid's fugacity coefficient for this component, `f_i^solid/(P x_i)`, which is `phi_liq exp(...)` because the `x` cancels.
     fugacity_coefficient: float
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class SolidHelmholtzPhaseResult(_HasWarnings):
+    """Result of ``eos.solid_helmholtz_phase``."""
+
+    CALC_ID: ClassVar[str] = "eos.solid_helmholtz_phase"
+
+    #: the solid's molar volume in SI; `PhaseSolidHelmholtzEos` stores it 1e5 times larger
+    molar_volume: Q
+
+    #: `Phase.getDensity()`: molar mass over molar volume
+    density: Q
+
+    #: `PhaseSolidHelmholtzEos.init`: `P_bara * molarVolume_internal / (R T)` with `R = 8.3144621`
+    z_factor: float
+
+    #: the molar Helmholtz energy from the solid state
+    helmholtz_energy: Q
+
+    #: the molar internal energy from the solid state
+    internal_energy: Q
+
+    #: the molar entropy from the solid state
+    entropy: Q
+
+    #: the molar enthalpy from the solid state
+    enthalpy: Q
+
+    #: the molar Gibbs energy from the solid state
+    gibbs_energy: Q
+
+    #: the molar isobaric heat capacity from the solid state
+    cp: Q
+
+    #: the molar isochoric heat capacity from the solid state
+    cv: Q
+
+    #: the solid state's `logFugacityCoefficient`
+    ln_fugacity_coefficient: float
+
+    #: `ComponentSolidHelmholtzEos.fugcoef`: `exp(ln phi)`
+    fugacity_coefficient: float
+
+    #: `ComponentSolidHelmholtzEos.getChemicalPotential`: the solid state's molar Gibbs energy
+    chemical_potential: Q
 
     #: Caveats.
     warnings: tuple[Warning, ...]

@@ -659,16 +659,21 @@ Port on demand, as a caller needs them:
   belong to Tier 3's asphaltene bullet and `WaxCurveCalculator` to its wax bullet; neither
   is here.
 - **Solids.** Ported, each with the id that carries it: `ComponentSolid`
-  (`eos.solid_fugacity`, the tabulated coefficient) and `SolidFlash`
-  (`eos.tp_solid_flash`, the fluid flash carrying one pure solid), over the
-  `PhasePureComponentSolid` route. **Not ported**: `ComponentSolidHelmholtzEos`,
-  `PhaseSolidComplex`, `PhaseSolidHelmholtzEos`, `SystemSolidHelmholtzEos`, `SolidFlash1`,
-  `PHsolidFlash` and `thermo/util/solid/` — `SolidFlash1` because it normalises nothing and
-  leaves phases whose compositions do not sum to one (measured on a water/methane feed: `x`
-  summing to `0.819`). **Unreachable upstream**: `SolidFlash12`, which has no `new` in
-  `src/main` and no reference outside its own file, and `SystemArgonSolidHelmholtzEos`, whose
-  only sites are two tests and an inventory file — so the argon solid this library carries as
-  `eos.argon_solid_phase` is a phase state with no system that builds it.
+  (`eos.solid_fugacity`, the tabulated coefficient), `SolidFlash`
+  (`eos.tp_solid_flash`, the fluid flash carrying one pure solid), `PHsolidFlash`
+  (`eos.ph_solid_flash`, the outer PH temperature loop around it), `SystemSolidHelmholtzEos`,
+  `PhaseSolidHelmholtzEos`, `ComponentSolidHelmholtzEos` and `SolidHelmholtzState`
+  (`eos.solid_helmholtz_phase`, the one-phase pure-solid Helmholtz system state), and the
+  solid physical-properties `Density` (`eos.solid_density`). The `thermo/util/solid/`
+  equations are `eos.argon_solid_phase` and `eos.parahydrogen_solid_phase`.
+  `PhaseSolidComplex` is a 39-line phase-type marker whose non-`"wax"` branch has no
+  production caller and is carried in the internal inventory. **Not ported**: `SolidFlash1`,
+  because it normalises nothing and leaves phases whose compositions do not sum to one
+  (measured on a water/methane feed: `x` summing to `0.819`). **Unreachable upstream**:
+  `SolidFlash12`, which has no `new` in `src/main` and no reference outside its own file, and
+  `SystemArgonSolidHelmholtzEos`, whose only sites are two tests and an inventory file — so
+  the argon solid this library carries as `eos.argon_solid_phase` is a phase state with no
+  system that builds it.
 - **Humid air.** Carried by six ids over `HumidAir`: `eos.humid_air_saturation_pressure`,
   `eos.humid_air_humidity_ratio`, `eos.humid_air_relative_humidity`,
   `eos.humid_air_dew_point`, `eos.humid_air_enthalpy` and

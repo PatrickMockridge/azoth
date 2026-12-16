@@ -14893,6 +14893,80 @@ impl From<&azoth_eos::results::PhFlashSingleCompResult> for PyPhFlashSingleCompR
         }
     }
 }
+/// Result of `eos.ph_solid_flash`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "PhSolidFlashResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyPhSolidFlashResult {
+    /// the temperature at which the solid-check flash matches `H`
+    #[pyo3(get)]
+    pub temperature: PyQty,
+    /// outer PH passes taken
+    #[pyo3(get)]
+    pub iterations: u32,
+    /// how many phases the feed splits into, the solid counted when it is there
+    #[pyo3(get)]
+    pub phase_count: u32,
+    /// the mole fraction of the feed in each phase, summing to one, the solid last
+    #[pyo3(get)]
+    pub phase_fractions: Vec<f64>,
+    /// the composition of each phase, one row per phase
+    #[pyo3(get)]
+    pub x: Vec<Vec<f64>>,
+    /// the fraction of the feed's moles in the pure solid, and zero where none forms
+    #[pyo3(get)]
+    pub solid_fraction: f64,
+    /// the pure solid's fugacity coefficient at the answer
+    #[pyo3(get)]
+    pub solid_fugacity_coefficient: f64,
+    /// whether the last step met the temperature-step tolerance
+    #[pyo3(get)]
+    pub converged: bool,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyPhSolidFlashResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "PhSolidFlashResult(temperature={:?}, iterations={:?}, phase_count={:?}, phase_fractions={:?}, x={:?}, solid_fraction={:?}, solid_fugacity_coefficient={:?}, converged={:?}, {} warning(s))",
+            self.temperature,
+            self.iterations,
+            self.phase_count,
+            self.phase_fractions,
+            self.x,
+            self.solid_fraction,
+            self.solid_fugacity_coefficient,
+            self.converged,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::PhSolidFlashResult> for PyPhSolidFlashResult {
+    fn from(r: &azoth_eos::results::PhSolidFlashResult) -> Self {
+        Self {
+            temperature: PyQty {
+                magnitude_si: r.temperature.value,
+                unit: "K".to_string(),
+            },
+            iterations: r.iterations,
+            phase_count: r.phase_count,
+            phase_fractions: r.phase_fractions.clone(),
+            x: r.x.clone(),
+            solid_fraction: r.solid_fraction,
+            solid_fugacity_coefficient: r.solid_fugacity_coefficient,
+            converged: r.converged,
+            warnings: transport(&r.warnings),
+        }
+    }
+}
 /// Result of `eos.phase_transport`, transported.
 #[pyclass(
     frozen,
@@ -19553,6 +19627,45 @@ impl From<&azoth_eos::results::SipsAdsorptionResult> for PySipsAdsorptionResult 
         }
     }
 }
+/// Result of `eos.solid_density`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "SolidDensityResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PySolidDensityResult {
+    /// the solid physical-properties density, `Density.calcDensity()`
+    #[pyo3(get)]
+    pub density: PyQty,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PySolidDensityResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "SolidDensityResult(density={:?}, {} warning(s))",
+            self.density,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::SolidDensityResult> for PySolidDensityResult {
+    fn from(r: &azoth_eos::results::SolidDensityResult) -> Self {
+        Self {
+            density: PyQty {
+                magnitude_si: r.density.value,
+                unit: "kg/m**3".to_string(),
+            },
+            warnings: transport(&r.warnings),
+        }
+    }
+}
 /// Result of `eos.solid_fugacity`, transported.
 #[pyclass(
     frozen,
@@ -19585,6 +19698,132 @@ impl From<&azoth_eos::results::SolidFugacityResult> for PySolidFugacityResult {
     fn from(r: &azoth_eos::results::SolidFugacityResult) -> Self {
         Self {
             fugacity_coefficient: r.fugacity_coefficient,
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `eos.solid_helmholtz_phase`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "SolidHelmholtzPhaseResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PySolidHelmholtzPhaseResult {
+    /// the solid's molar volume in SI; `PhaseSolidHelmholtzEos` stores it 1e5 times larger
+    #[pyo3(get)]
+    pub molar_volume: PyQty,
+    /// `Phase.getDensity()`: molar mass over molar volume
+    #[pyo3(get)]
+    pub density: PyQty,
+    /// `PhaseSolidHelmholtzEos.init`: `P_bara * molarVolume_internal / (R T)` with `R = 8.3144621`
+    #[pyo3(get)]
+    pub z_factor: f64,
+    /// the molar Helmholtz energy from the solid state
+    #[pyo3(get)]
+    pub helmholtz_energy: PyQty,
+    /// the molar internal energy from the solid state
+    #[pyo3(get)]
+    pub internal_energy: PyQty,
+    /// the molar entropy from the solid state
+    #[pyo3(get)]
+    pub entropy: PyQty,
+    /// the molar enthalpy from the solid state
+    #[pyo3(get)]
+    pub enthalpy: PyQty,
+    /// the molar Gibbs energy from the solid state
+    #[pyo3(get)]
+    pub gibbs_energy: PyQty,
+    /// the molar isobaric heat capacity from the solid state
+    #[pyo3(get)]
+    pub cp: PyQty,
+    /// the molar isochoric heat capacity from the solid state
+    #[pyo3(get)]
+    pub cv: PyQty,
+    /// the solid state's `logFugacityCoefficient`
+    #[pyo3(get)]
+    pub ln_fugacity_coefficient: f64,
+    /// `ComponentSolidHelmholtzEos.fugcoef`: `exp(ln phi)`
+    #[pyo3(get)]
+    pub fugacity_coefficient: f64,
+    /// `ComponentSolidHelmholtzEos.getChemicalPotential`: the solid state's molar Gibbs energy
+    #[pyo3(get)]
+    pub chemical_potential: PyQty,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PySolidHelmholtzPhaseResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "SolidHelmholtzPhaseResult(molar_volume={:?}, density={:?}, z_factor={:?}, helmholtz_energy={:?}, internal_energy={:?}, entropy={:?}, enthalpy={:?}, gibbs_energy={:?}, cp={:?}, cv={:?}, ln_fugacity_coefficient={:?}, fugacity_coefficient={:?}, chemical_potential={:?}, {} warning(s))",
+            self.molar_volume,
+            self.density,
+            self.z_factor,
+            self.helmholtz_energy,
+            self.internal_energy,
+            self.entropy,
+            self.enthalpy,
+            self.gibbs_energy,
+            self.cp,
+            self.cv,
+            self.ln_fugacity_coefficient,
+            self.fugacity_coefficient,
+            self.chemical_potential,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::SolidHelmholtzPhaseResult> for PySolidHelmholtzPhaseResult {
+    fn from(r: &azoth_eos::results::SolidHelmholtzPhaseResult) -> Self {
+        Self {
+            molar_volume: PyQty {
+                magnitude_si: r.molar_volume.value,
+                unit: "m**3/mol".to_string(),
+            },
+            density: PyQty {
+                magnitude_si: r.density.value,
+                unit: "kg/m**3".to_string(),
+            },
+            z_factor: r.z_factor,
+            helmholtz_energy: PyQty {
+                magnitude_si: r.helmholtz_energy.value,
+                unit: "J/mol".to_string(),
+            },
+            internal_energy: PyQty {
+                magnitude_si: r.internal_energy.value,
+                unit: "J/mol".to_string(),
+            },
+            entropy: PyQty {
+                magnitude_si: r.entropy.value,
+                unit: "J/(mol*K)".to_string(),
+            },
+            enthalpy: PyQty {
+                magnitude_si: r.enthalpy.value,
+                unit: "J/mol".to_string(),
+            },
+            gibbs_energy: PyQty {
+                magnitude_si: r.gibbs_energy.value,
+                unit: "J/mol".to_string(),
+            },
+            cp: PyQty {
+                magnitude_si: r.cp.value,
+                unit: "J/(mol*K)".to_string(),
+            },
+            cv: PyQty {
+                magnitude_si: r.cv.value,
+                unit: "J/(mol*K)".to_string(),
+            },
+            ln_fugacity_coefficient: r.ln_fugacity_coefficient,
+            fugacity_coefficient: r.fugacity_coefficient,
+            chemical_potential: PyQty {
+                magnitude_si: r.chemical_potential.value,
+                unit: "J/mol".to_string(),
+            },
             warnings: transport(&r.warnings),
         }
     }
