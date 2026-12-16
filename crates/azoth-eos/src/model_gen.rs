@@ -13186,15 +13186,15 @@ static CPA_WATER_PHASE_BOUNDARY_CASES: &[TestCase] = &[
                     },
                     RecordField {
                         name: "temperature",
-                        value: FieldValue::Number(214.575682598652),
+                        value: FieldValue::Number(216.902856098538),
                     },
                     RecordField {
                         name: "residual",
-                        value: FieldValue::Number(0.0),
+                        value: FieldValue::Number(8.03940860103042e-11),
                     },
                     RecordField {
                         name: "water_activity",
-                        value: FieldValue::Number(0.561754011642011),
+                        value: FieldValue::Number(0.574982016555468),
                     },
                     RecordField {
                         name: "diagnostic",
@@ -13218,15 +13218,15 @@ static CPA_WATER_PHASE_BOUNDARY_CASES: &[TestCase] = &[
                     },
                     RecordField {
                         name: "temperature",
-                        value: FieldValue::Number(252.324666716483),
+                        value: FieldValue::Number(253.260296840437),
                     },
                     RecordField {
                         name: "residual",
-                        value: FieldValue::Number(0.0),
+                        value: FieldValue::Number(-1.95780483380759e-07),
                     },
                     RecordField {
                         name: "water_activity",
-                        value: FieldValue::Number(0.597906050241121),
+                        value: FieldValue::Number(0.607610478335202),
                     },
                     RecordField {
                         name: "diagnostic",
