@@ -43056,16 +43056,263 @@
     {
       "family": "column",
       "id": "unit_ops.simple_teg_absorber",
-      "model": null,
+      "model": "process.simple_teg_absorber",
       "name": "Simple TEG absorber",
-      "outputs": [],
+      "outputs": [
+        {
+          "description": "the gas outlet's total molar flow.\n",
+          "dimension": "molar_flow",
+          "kind": "quantity",
+          "name": "gas_out_n",
+          "optional": false,
+          "unit": "mol/s",
+          "values": []
+        },
+        {
+          "description": "the gas outlet's overall mole fractions over the merged component order.\n",
+          "dimension": "dimensionless",
+          "kind": "vector",
+          "name": "gas_out_z",
+          "optional": false,
+          "unit": "dimensionless",
+          "values": []
+        },
+        {
+          "description": "the gas outlet pressure.\n",
+          "dimension": "pressure",
+          "kind": "quantity",
+          "name": "gas_out_p",
+          "optional": false,
+          "unit": "Pa",
+          "values": []
+        },
+        {
+          "description": "the gas outlet temperature.\n",
+          "dimension": "thermodynamic_temperature",
+          "kind": "quantity",
+          "name": "gas_out_t",
+          "optional": false,
+          "unit": "K",
+          "values": []
+        },
+        {
+          "description": "the gas outlet molar enthalpy on the selected package's reference state.\n",
+          "dimension": "molar_energy",
+          "kind": "quantity",
+          "name": "gas_out_h",
+          "optional": false,
+          "unit": "J/mol",
+          "values": []
+        },
+        {
+          "description": "how many phases the gas outlet carries; two when hydrocarbon liquid is routed to it.\n",
+          "dimension": "dimensionless",
+          "kind": "quantity",
+          "name": "gas_out_phase_count",
+          "optional": false,
+          "unit": "dimensionless",
+          "values": []
+        },
+        {
+          "description": "the rich-solvent outlet's total molar flow.\n",
+          "dimension": "molar_flow",
+          "kind": "quantity",
+          "name": "solvent_out_n",
+          "optional": false,
+          "unit": "mol/s",
+          "values": []
+        },
+        {
+          "description": "the rich-solvent outlet's overall mole fractions over the merged component order.\n",
+          "dimension": "dimensionless",
+          "kind": "vector",
+          "name": "solvent_out_z",
+          "optional": false,
+          "unit": "dimensionless",
+          "values": []
+        },
+        {
+          "description": "the rich-solvent outlet pressure.\n",
+          "dimension": "pressure",
+          "kind": "quantity",
+          "name": "solvent_out_p",
+          "optional": false,
+          "unit": "Pa",
+          "values": []
+        },
+        {
+          "description": "the rich-solvent outlet temperature.\n",
+          "dimension": "thermodynamic_temperature",
+          "kind": "quantity",
+          "name": "solvent_out_t",
+          "optional": false,
+          "unit": "K",
+          "values": []
+        },
+        {
+          "description": "the rich-solvent outlet molar enthalpy on the selected package's reference state.\n",
+          "dimension": "molar_energy",
+          "kind": "quantity",
+          "name": "solvent_out_h",
+          "optional": false,
+          "unit": "J/mol",
+          "values": []
+        },
+        {
+          "description": "how many phases the rich-solvent outlet carries; two when hydrocarbon liquid is routed to it.\n",
+          "dimension": "dimensionless",
+          "kind": "quantity",
+          "name": "solvent_out_phase_count",
+          "optional": false,
+          "unit": "dimensionless",
+          "values": []
+        },
+        {
+          "description": "the combined pre-recombination hydrocarbon-liquid molar flow; absent when no separate hydrocarbon liquid formed.\n",
+          "dimension": "molar_flow",
+          "kind": "quantity",
+          "name": "hydrocarbon_liquid_n",
+          "optional": true,
+          "unit": "mol/s",
+          "values": []
+        },
+        {
+          "description": "the hydrocarbon-liquid overall compositions over the merged component order; absent when no separate hydrocarbon liquid formed.\n",
+          "dimension": "dimensionless",
+          "kind": "vector",
+          "name": "hydrocarbon_liquid_z",
+          "optional": true,
+          "unit": "dimensionless",
+          "values": []
+        },
+        {
+          "description": "the hydrocarbon-liquid pressure; absent when no separate hydrocarbon liquid formed.\n",
+          "dimension": "pressure",
+          "kind": "quantity",
+          "name": "hydrocarbon_liquid_p",
+          "optional": true,
+          "unit": "Pa",
+          "values": []
+        },
+        {
+          "description": "the hydrocarbon-liquid temperature; absent when no separate hydrocarbon liquid formed.\n",
+          "dimension": "thermodynamic_temperature",
+          "kind": "quantity",
+          "name": "hydrocarbon_liquid_t",
+          "optional": true,
+          "unit": "K",
+          "values": []
+        },
+        {
+          "description": "the hydrocarbon-liquid molar enthalpy; absent when no separate hydrocarbon liquid formed.\n",
+          "dimension": "molar_energy",
+          "kind": "quantity",
+          "name": "hydrocarbon_liquid_h",
+          "optional": true,
+          "unit": "J/mol",
+          "values": []
+        },
+        {
+          "description": "the water K-value `y_water(gas)/x_water(solvent)` used by the Kremser calculation, with the class's 1e-5 zero-liquid guard.\n",
+          "dimension": "dimensionless",
+          "kind": "quantity",
+          "name": "kwater",
+          "optional": false,
+          "unit": "dimensionless",
+          "values": []
+        },
+        {
+          "description": "the Kremser absorption factor `A = n_solvent/n_gas/kwater`.\n",
+          "dimension": "dimensionless",
+          "kind": "quantity",
+          "name": "absorption_factor",
+          "optional": false,
+          "unit": "dimensionless",
+          "values": []
+        },
+        {
+          "description": "the Kremser absorption efficiency `(A^(N+1)-A)/(A^(N+1)-1)`.\n",
+          "dimension": "dimensionless",
+          "kind": "quantity",
+          "name": "absorption_efficiency",
+          "optional": false,
+          "unit": "dimensionless",
+          "values": []
+        },
+        {
+          "description": "the theoretical stage count after the dry-gas target's 2.0 override.\n",
+          "dimension": "dimensionless",
+          "kind": "quantity",
+          "name": "number_of_theoretical_stages",
+          "optional": false,
+          "unit": "dimensionless",
+          "values": []
+        },
+        {
+          "description": "`calcNTU(y0, y1, y_inlet, y_mean)`, the class's logarithmic transfer-unit expression.\n",
+          "dimension": "dimensionless",
+          "kind": "quantity",
+          "name": "ntu",
+          "optional": false,
+          "unit": "dimensionless",
+          "values": []
+        },
+        {
+          "description": "the TEG weight fraction of the equilibrium liquid phase that set `kwater`; absent when the fluid carries no TEG component.\n",
+          "dimension": "dimensionless",
+          "kind": "quantity",
+          "name": "equilibrium_liquid_teg_weight_fraction",
+          "optional": true,
+          "unit": "dimensionless",
+          "values": []
+        },
+        {
+          "description": "whether the K-value liquid is glycol-rich (TEG weight fraction >= 0.5, or true when no TEG is present).\n",
+          "dimension": null,
+          "kind": "boolean",
+          "name": "equilibrium_liquid_glycol_rich",
+          "optional": false,
+          "unit": null,
+          "values": []
+        },
+        {
+          "description": "whether the equilibrium flash found a separate hydrocarbon liquid phase.\n",
+          "dimension": null,
+          "kind": "boolean",
+          "name": "has_hydrocarbon_liquid",
+          "optional": false,
+          "unit": null,
+          "values": []
+        },
+        {
+          "description": "the feed mole fraction that formed a separate hydrocarbon liquid; zero when none formed.\n",
+          "dimension": "dimensionless",
+          "kind": "quantity",
+          "name": "hydrocarbon_liquid_mole_fraction",
+          "optional": false,
+          "unit": "dimensionless",
+          "values": []
+        }
+      ],
       "parameters": [
         {
           "description": "the stage count `SimpleAbsorber.setNumberOfStages` stores; the class default is 5 and the CO2 capture template sets 20 or its `absorberStages` parameter",
           "dimension": "dimensionless",
-          "kind": "unknown",
+          "kind": "quantity",
           "name": "number_of_stages",
-          "range": [],
+          "range": [
+            {
+              "band": "outside",
+              "code": "OUT_OF_VALID_RANGE",
+              "equals": null,
+              "max": null,
+              "max_inclusive": true,
+              "min": 1.0,
+              "min_inclusive": true,
+              "rationale": "a contactor with no stages is not a contactor.",
+              "severity": "error"
+            }
+          ],
           "required": true,
           "unit": "dimensionless",
           "values": []
@@ -43204,7 +43451,14 @@
       "refusal": "not implemented: `SimpleTEGAbsorber` is a three-phase TP/PH contactor with its own water K-value and hydrocarbon-liquid routing, a separate unit-op port; the CO2 capture template plan declares it and is not runnable",
       "runnable": false,
       "source": "NeqSim process/equipment/absorber/SimpleTEGAbsorber.java",
-      "unmodelled_ranges": []
+      "unmodelled_ranges": [
+        "gas_in_n",
+        "gas_in_p",
+        "gas_in_t",
+        "solvent_in_n",
+        "solvent_in_p",
+        "solvent_in_t"
+      ]
     },
     {
       "family": "column",

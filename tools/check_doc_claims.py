@@ -278,6 +278,19 @@ def unit_ops_kernels() -> int:
     return len(_palette_ids() & declared)
 
 
+def unit_ops_models() -> int:
+    """The palette entries that name a registered `process.*` model."""
+    text = (ROOT / "crates" / "azoth-process" / "src" / "model_inputs_gen.rs").read_text(
+        encoding="utf-8"
+    )
+    mapped = set(re.findall(r'unit_op: "unit_ops\.(\w+)"', text))
+    if not mapped:
+        raise ProbeError("no model mappings parsed from model_inputs_gen.rs")
+    if not mapped <= _palette_ids():
+        raise ProbeError(f"model mappings name unknown unit ops: {sorted(mapped - _palette_ids())}")
+    return len(mapped)
+
+
 #: The two files an `executor::dispatch` table can be in. `UNRUNNABLE` is hand-written and stays
 #: where it is; `DISPATCH` is generated, and read here from whichever file carries it rather than
 #: from a path that moves when a table does.
@@ -730,6 +743,7 @@ MEASURES = {
     "notebooks.count": notebooks_count,
     "unit_ops.declared": unit_ops_declared,
     "unit_ops.kernels": unit_ops_kernels,
+    "unit_ops.models": unit_ops_models,
     "unit_ops.dispatch": unit_ops_dispatch,
     "unit_ops.refusals": unit_ops_refusals,
     "vocabulary.units": vocabulary_units,

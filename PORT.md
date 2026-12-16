@@ -36,7 +36,7 @@ Do not edit. A row is checked when every class it names is named by a spec.
 
 No checkbox: these classes are plumbing, dead, or excluded.
 
-### internal — 280 classes
+### internal — 281 classes
 - Cubic EOS breadth (4 classes)
 - Plumbing (125 classes)
 - the gas diffusivity method (1 classes)
@@ -72,6 +72,7 @@ No checkbox: these classes are plumbing, dead, or excluded.
 - CPA (1 classes)
 - Plumbing (2 classes)
 - Solids (4 classes)
+- Simple TEG absorber (1 classes)
 
 ### unreachable — 24 classes
 - Transport properties (1 classes) — unreachable upstream

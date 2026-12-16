@@ -132,6 +132,7 @@ The calculations above are equations; these are *procedures*. A model's spec fix
 | [`process.sil_verification`](./sil_verification.md) | `closed_form_sil_verification` | NeqSim process/safety/risk/sis/SILVerificationResult.java |
 | [`process.simple_amine_absorber`](./simple_amine_absorber.md) | `direct composition` | NeqSim process/equipment/absorber/SimpleAmineAbsorber.java |
 | [`process.simple_amine_regenerator`](./simple_amine_regenerator.md) | `direct composition` | NeqSim process/equipment/absorber/SimpleAmineRegenerator.java |
+| [`process.simple_teg_absorber`](./simple_teg_absorber.md) | `direct composition` | NeqSim process/equipment/absorber/SimpleTEGAbsorber.java |
 | [`process.splitter`](./splitter.md) | `direct composition` | NeqSim process/equipment/splitter/Splitter.java |
 | [`process.stirred_tank_reactor`](./stirred_tank_reactor.md) | `direct composition` | NeqSim process/equipment/reactor/StirredTankReactor.java |
 | [`process.stripping_column`](./stripping_column.md) | `direct composition` | NeqSim process/equipment/absorber/StrippingColumn.java |

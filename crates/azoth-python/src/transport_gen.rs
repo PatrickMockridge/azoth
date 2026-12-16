@@ -40073,6 +40073,208 @@ impl From<&azoth_process::models::simple_amine_regenerator::SimpleAmineRegenerat
         }
     }
 }
+/// Result of `process.simple_teg_absorber`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "SimpleTegAbsorberResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PySimpleTegAbsorberResult {
+    /// the gas outlet's total molar flow.
+    #[pyo3(get)]
+    pub gas_out_n: PyQty,
+    /// the gas outlet's overall mole fractions over the merged component order.
+    #[pyo3(get)]
+    pub gas_out_z: Vec<f64>,
+    /// the gas outlet pressure.
+    #[pyo3(get)]
+    pub gas_out_p: PyQty,
+    /// the gas outlet temperature.
+    #[pyo3(get)]
+    pub gas_out_t: PyQty,
+    /// the gas outlet molar enthalpy on the selected package's reference state.
+    #[pyo3(get)]
+    pub gas_out_h: PyQty,
+    /// how many phases the gas outlet carries; two when hydrocarbon liquid is routed to it.
+    #[pyo3(get)]
+    pub gas_out_phase_count: f64,
+    /// the rich-solvent outlet's total molar flow.
+    #[pyo3(get)]
+    pub solvent_out_n: PyQty,
+    /// the rich-solvent outlet's overall mole fractions over the merged component order.
+    #[pyo3(get)]
+    pub solvent_out_z: Vec<f64>,
+    /// the rich-solvent outlet pressure.
+    #[pyo3(get)]
+    pub solvent_out_p: PyQty,
+    /// the rich-solvent outlet temperature.
+    #[pyo3(get)]
+    pub solvent_out_t: PyQty,
+    /// the rich-solvent outlet molar enthalpy on the selected package's reference state.
+    #[pyo3(get)]
+    pub solvent_out_h: PyQty,
+    /// how many phases the rich-solvent outlet carries; two when hydrocarbon liquid is routed to it.
+    #[pyo3(get)]
+    pub solvent_out_phase_count: f64,
+    /// the combined pre-recombination hydrocarbon-liquid molar flow; absent when no separate hydrocarbon liquid formed.
+    #[pyo3(get)]
+    pub hydrocarbon_liquid_n: Option<PyQty>,
+    /// the hydrocarbon-liquid overall compositions over the merged component order; absent when no separate hydrocarbon liquid formed.
+    #[pyo3(get)]
+    pub hydrocarbon_liquid_z: Option<Vec<f64>>,
+    /// the hydrocarbon-liquid pressure; absent when no separate hydrocarbon liquid formed.
+    #[pyo3(get)]
+    pub hydrocarbon_liquid_p: Option<PyQty>,
+    /// the hydrocarbon-liquid temperature; absent when no separate hydrocarbon liquid formed.
+    #[pyo3(get)]
+    pub hydrocarbon_liquid_t: Option<PyQty>,
+    /// the hydrocarbon-liquid molar enthalpy; absent when no separate hydrocarbon liquid formed.
+    #[pyo3(get)]
+    pub hydrocarbon_liquid_h: Option<PyQty>,
+    /// the water K-value `y_water(gas)/x_water(solvent)` used by the Kremser calculation, with the class's 1e-5 zero-liquid guard.
+    #[pyo3(get)]
+    pub kwater: f64,
+    /// the Kremser absorption factor `A = n_solvent/n_gas/kwater`.
+    #[pyo3(get)]
+    pub absorption_factor: f64,
+    /// the Kremser absorption efficiency `(A^(N+1)-A)/(A^(N+1)-1)`.
+    #[pyo3(get)]
+    pub absorption_efficiency: f64,
+    /// the theoretical stage count after the dry-gas target's 2.0 override.
+    #[pyo3(get)]
+    pub number_of_theoretical_stages: f64,
+    /// `calcNTU(y0, y1, y_inlet, y_mean)`, the class's logarithmic transfer-unit expression.
+    #[pyo3(get)]
+    pub ntu: f64,
+    /// the TEG weight fraction of the equilibrium liquid phase that set `kwater`; absent when the fluid carries no TEG component.
+    #[pyo3(get)]
+    pub equilibrium_liquid_teg_weight_fraction: Option<f64>,
+    /// whether the K-value liquid is glycol-rich (TEG weight fraction >= 0.5, or true when no TEG is present).
+    #[pyo3(get)]
+    pub equilibrium_liquid_glycol_rich: bool,
+    /// whether the equilibrium flash found a separate hydrocarbon liquid phase.
+    #[pyo3(get)]
+    pub has_hydrocarbon_liquid: bool,
+    /// the feed mole fraction that formed a separate hydrocarbon liquid; zero when none formed.
+    #[pyo3(get)]
+    pub hydrocarbon_liquid_mole_fraction: f64,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PySimpleTegAbsorberResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "SimpleTegAbsorberResult(gas_out_n={:?}, gas_out_z={:?}, gas_out_p={:?}, gas_out_t={:?}, gas_out_h={:?}, gas_out_phase_count={:?}, solvent_out_n={:?}, solvent_out_z={:?}, solvent_out_p={:?}, solvent_out_t={:?}, solvent_out_h={:?}, solvent_out_phase_count={:?}, hydrocarbon_liquid_n={:?}, hydrocarbon_liquid_z={:?}, hydrocarbon_liquid_p={:?}, hydrocarbon_liquid_t={:?}, hydrocarbon_liquid_h={:?}, kwater={:?}, absorption_factor={:?}, absorption_efficiency={:?}, number_of_theoretical_stages={:?}, ntu={:?}, equilibrium_liquid_teg_weight_fraction={:?}, equilibrium_liquid_glycol_rich={:?}, has_hydrocarbon_liquid={:?}, hydrocarbon_liquid_mole_fraction={:?}, {} warning(s))",
+            self.gas_out_n,
+            self.gas_out_z,
+            self.gas_out_p,
+            self.gas_out_t,
+            self.gas_out_h,
+            self.gas_out_phase_count,
+            self.solvent_out_n,
+            self.solvent_out_z,
+            self.solvent_out_p,
+            self.solvent_out_t,
+            self.solvent_out_h,
+            self.solvent_out_phase_count,
+            self.hydrocarbon_liquid_n,
+            self.hydrocarbon_liquid_z,
+            self.hydrocarbon_liquid_p,
+            self.hydrocarbon_liquid_t,
+            self.hydrocarbon_liquid_h,
+            self.kwater,
+            self.absorption_factor,
+            self.absorption_efficiency,
+            self.number_of_theoretical_stages,
+            self.ntu,
+            self.equilibrium_liquid_teg_weight_fraction,
+            self.equilibrium_liquid_glycol_rich,
+            self.has_hydrocarbon_liquid,
+            self.hydrocarbon_liquid_mole_fraction,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_process::models::simple_teg_absorber::SimpleTegAbsorberResult>
+    for PySimpleTegAbsorberResult
+{
+    fn from(r: &azoth_process::models::simple_teg_absorber::SimpleTegAbsorberResult) -> Self {
+        Self {
+            gas_out_n: PyQty {
+                magnitude_si: r.gas_out_n,
+                unit: "mol/s".to_string(),
+            },
+            gas_out_z: r.gas_out_z.clone(),
+            gas_out_p: PyQty {
+                magnitude_si: r.gas_out_p.value,
+                unit: "Pa".to_string(),
+            },
+            gas_out_t: PyQty {
+                magnitude_si: r.gas_out_t.value,
+                unit: "K".to_string(),
+            },
+            gas_out_h: PyQty {
+                magnitude_si: r.gas_out_h.value,
+                unit: "J/mol".to_string(),
+            },
+            gas_out_phase_count: r.gas_out_phase_count,
+            solvent_out_n: PyQty {
+                magnitude_si: r.solvent_out_n,
+                unit: "mol/s".to_string(),
+            },
+            solvent_out_z: r.solvent_out_z.clone(),
+            solvent_out_p: PyQty {
+                magnitude_si: r.solvent_out_p.value,
+                unit: "Pa".to_string(),
+            },
+            solvent_out_t: PyQty {
+                magnitude_si: r.solvent_out_t.value,
+                unit: "K".to_string(),
+            },
+            solvent_out_h: PyQty {
+                magnitude_si: r.solvent_out_h.value,
+                unit: "J/mol".to_string(),
+            },
+            solvent_out_phase_count: r.solvent_out_phase_count,
+            hydrocarbon_liquid_n: r.hydrocarbon_liquid_n.map(|v| PyQty {
+                magnitude_si: v,
+                unit: "mol/s".to_string(),
+            }),
+            hydrocarbon_liquid_z: r
+                .hydrocarbon_liquid_z
+                .as_ref()
+                .map(|values| values.to_vec()),
+            hydrocarbon_liquid_p: r.hydrocarbon_liquid_p.map(|v| PyQty {
+                magnitude_si: v.value,
+                unit: "Pa".to_string(),
+            }),
+            hydrocarbon_liquid_t: r.hydrocarbon_liquid_t.map(|v| PyQty {
+                magnitude_si: v.value,
+                unit: "K".to_string(),
+            }),
+            hydrocarbon_liquid_h: r.hydrocarbon_liquid_h.map(|v| PyQty {
+                magnitude_si: v.value,
+                unit: "J/mol".to_string(),
+            }),
+            kwater: r.kwater,
+            absorption_factor: r.absorption_factor,
+            absorption_efficiency: r.absorption_efficiency,
+            number_of_theoretical_stages: r.number_of_theoretical_stages,
+            ntu: r.ntu,
+            equilibrium_liquid_teg_weight_fraction: r.equilibrium_liquid_teg_weight_fraction,
+            equilibrium_liquid_glycol_rich: r.equilibrium_liquid_glycol_rich,
+            has_hydrocarbon_liquid: r.has_hydrocarbon_liquid,
+            hydrocarbon_liquid_mole_fraction: r.hydrocarbon_liquid_mole_fraction,
+            warnings: transport(&r.warnings),
+        }
+    }
+}
 /// Result of `process.splitter`, transported.
 #[pyclass(
     frozen,

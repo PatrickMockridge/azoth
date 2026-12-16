@@ -211,6 +211,66 @@ pub struct AssociationRecord {
     pub umr_cpa: Option<UmrCpaRecord>,
 }
 
+/// The fitted CPA cubic set a databank row carries, independent of association scheme.
+///
+/// NeqSim's `ComponentSrkCPA.calca/calcb` substitute `aCPA`/`bCPA` for every component whose
+/// `|aCPA| > 1e-6`, including components with no association sites; the alpha coefficient
+/// is `mCPA` for those components and the `AttractiveTermCPAstatoil` polynomial for TEG.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct CpaFitted {
+    /// The fitted attraction for SRK-CPA, in NeqSim's internal scale.
+    pub a_srk: f64,
+    /// The fitted covolume for SRK-CPA, in NeqSim's internal scale.
+    pub b_srk: f64,
+    /// The SRK alpha correlation's `m`.
+    pub m_srk: f64,
+    /// The fitted attraction for PR-CPA, in NeqSim's internal scale.
+    pub a_pr: f64,
+    /// The fitted covolume for PR-CPA, in NeqSim's internal scale.
+    pub b_pr: f64,
+    /// The PR alpha correlation's `m`.
+    pub m_pr: f64,
+}
+
+impl CpaFitted {
+    /// Whether this row carries a fitted set at one cubic family.
+    #[must_use]
+    pub fn has_fitted_set(&self, cubic: AssociationCubic) -> bool {
+        let a = match cubic {
+            AssociationCubic::Srk => self.a_srk,
+            AssociationCubic::Pr => self.a_pr,
+        };
+        a.abs() > 1.0e-6
+    }
+
+    /// The fitted attraction in SI, `Pa m**6/mol**2`.
+    #[must_use]
+    pub fn attraction(&self, cubic: AssociationCubic) -> f64 {
+        match cubic {
+            AssociationCubic::Srk => self.a_srk * NEQSIM_INTERNAL_TO_SI,
+            AssociationCubic::Pr => self.a_pr * NEQSIM_INTERNAL_TO_SI,
+        }
+    }
+
+    /// The fitted covolume in SI, `m**3/mol`.
+    #[must_use]
+    pub fn covolume(&self, cubic: AssociationCubic) -> f64 {
+        match cubic {
+            AssociationCubic::Srk => self.b_srk * NEQSIM_INTERNAL_TO_SI,
+            AssociationCubic::Pr => self.b_pr * NEQSIM_INTERNAL_TO_SI,
+        }
+    }
+
+    /// The fitted Soave alpha coefficient.
+    #[must_use]
+    pub fn alpha_m(&self, cubic: AssociationCubic) -> f64 {
+        match cubic {
+            AssociationCubic::Srk => self.m_srk,
+            AssociationCubic::Pr => self.m_pr,
+        }
+    }
+}
+
 /// The `UMRCPA_*` fitted set, in the scale the table states it in.
 ///
 /// NeqSim's own conversions, from `Component.java:526-539`: `UMRCPA_a0` is in

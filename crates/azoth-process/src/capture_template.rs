@@ -140,10 +140,16 @@ pub fn preflight(flowsheet: &Flowsheet, palette: &[UnitOpSpec]) -> PlanPreflight
         let Some(spec) = palette.iter().find(|spec| spec.id == instance.unit) else {
             continue;
         };
-        let neqsim_class = spec
-            .unported
-            .as_ref()
-            .map_or_else(|| "unimplemented".to_string(), |entry| entry.class.clone());
+        let neqsim_class = spec.unported.as_ref().map_or_else(
+            || {
+                spec.source
+                    .as_ref()
+                    .and_then(|source| source.standard.rsplit('/').next())
+                    .map(|name| name.trim_end_matches(".java").to_string())
+                    .unwrap_or_else(|| "unimplemented".to_string())
+            },
+            |entry| entry.class.clone(),
+        );
         let reason = UNRUNNABLE
             .iter()
             .find(|(id, _)| *id == instance.unit)

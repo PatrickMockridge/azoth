@@ -22,7 +22,7 @@ from azoth.core.errors import InvalidInputError
 from azoth.core.range import apply_checks, checks_for
 from azoth.core.result import MolarEnthalpyEntropyResult
 from azoth.core.units import Q, from_si, input_to_si
-from azoth.core.warnings import Warning
+from azoth.core.warnings import Warning, WarningCode
 from azoth.eos.mixture import Mixture
 from azoth.eos.reference._mixture_state import phase_state_at, reduced_parameters
 from azoth.eos.reference.pr_molar_volume import MOLAR_GAS_CONSTANT
@@ -198,6 +198,17 @@ def molar_enthalpy_entropy(
     h_departure = MOLAR_GAS_CONSTANT * t_si * state.h_dep_rt
     s_departure = MOLAR_GAS_CONSTANT * state.s_dep_r
     cp_departure = MOLAR_GAS_CONSTANT * state.cp_dep_r
+    if mixture.associating:
+        warnings.append(
+            Warning(
+                code=WarningCode.MISSING_EVIDENCE,
+                field="cp",
+                message=(
+                    "the association contribution to cp is not differentiated; cp carries only "
+                    "the ideal-gas and cubic departure terms"
+                ),
+            )
+        )
 
     return MolarEnthalpyEntropyResult(
         h=from_si(h_ideal + h_departure, "J/mol"),

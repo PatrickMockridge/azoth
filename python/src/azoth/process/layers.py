@@ -5290,6 +5290,14 @@ NO_INTERIOR: dict[str, str] = {
         "and the only hidden step is the composed eos CO2 heat correlation, itself carried by "
         "its own registered id. The capture's PR and SRK blocks are the case evidence"
     ),
+    "process.simple_teg_absorber": (
+        "the model's record carries both outlets and the hydrocarbon-liquid state, together "
+        "with the water K-value, absorption factor and efficiency, theoretical stages, NTU and "
+        "the equilibrium liquid TEG weight fraction. The mixed stream and phase fractions are "
+        "the TP/PH and multiphase flashes' own states, already carried by the eos flash ids "
+        "and printed in the capture; a dumper would repeat that layer rather than name a new "
+        "one beneath the record. The capture's blocks are the case evidence"
+    ),
 }
 
 

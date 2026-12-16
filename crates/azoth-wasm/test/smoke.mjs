@@ -30,13 +30,11 @@ const check = (what, condition, detail = "") => {
 const catalogue = JSON.parse(azoth.palette_json(false));
 check("33 palette entries", catalogue.unit_ops.length === 33, `${catalogue.unit_ops.length}`);
 // **Two censuses, and both print what they found rather than only what they wanted.**
-// `unit_ops.simple_absorber` and `unit_ops.simple_teg_absorber` are the two entries with neither
-// a model nor a kernel, so both counts sit two short of the entry count. A census has to move when
-// the palette grows; a failure that named only the expected number is how these two went stale
-// unnoticed.
+// One entry (`unit_ops.simple_absorber`) has no model and two are not runnable
+// (`simple_absorber`, `simple_teg_absorber`). A census has to move when the palette grows.
 const withModel = catalogue.unit_ops.filter((entry) => entry.model !== null).length;
 const runnable = catalogue.unit_ops.filter((entry) => entry.runnable).length;
-check("31 with a model", withModel === 31, `${withModel}`);
+check("32 with a model", withModel === 32, `${withModel}`);
 check("31 runnable", runnable === 31, `${runnable}`);
 const withTools = JSON.parse(azoth.palette_json(true));
 check("20 tools", withTools.tools.length === 20, `${withTools.tools.length}`);

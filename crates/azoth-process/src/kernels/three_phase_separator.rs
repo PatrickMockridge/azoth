@@ -5,9 +5,7 @@ use azoth_core::units::{
 };
 use azoth_core::{AzothError, Result};
 use azoth_eos::hydrate_inhibitor_wt::{PhaseLabel, label};
-use azoth_eos::{
-    IdealGasModel, Mixture, RootSide, molar_enthalpy_entropy, ph_flash, tp_multiflash,
-};
+use azoth_eos::{Mixture, RootSide, multiphase_ph_temperature, tp_multiflash};
 
 use crate::segment::phase::{Pick, molar_mass_of, phase_view_from_feed};
 use crate::stream::Stream;
@@ -234,7 +232,13 @@ pub fn three_phase_separator(
             // enthalpy it moves is per mole, so it divides by the same flow a case states in
             // mol/s.
             let target = feed.h.value + power.value / feed.n;
-            let t = solve_temperature(&mixture, &ideal_gas, p_out, target, &feed.z)?;
+            let t = multiphase_ph_temperature(
+                &mixture,
+                &ideal_gas,
+                p_out,
+                joules_per_mole(target),
+                &feed.z,
+            )?;
             (t, split(&mixture, t, p_out, &feed.z)?)
         }
         None => (feed.t.value, split(&mixture, feed.t.value, p_out, &feed.z)?),
@@ -356,84 +360,6 @@ fn split(mixture: &Mixture, t: f64, p_out: Pressure, z: &[f64]) -> Result<Phases
         } = Some(phase);
     }
     Ok(phases)
-}
-
-/// The temperature at which a multiphase flash carries the target molar enthalpy.
-///
-/// NeqSim's `PHflash` iterates on its own flash; this solves the same equation on
-/// [`tp_multiflash`], which is the flash `run` enabled `multiPhaseCheck` for. The iteration
-/// starts at the two-phase `PH` flash's own temperature and bisects a bracket that widens
-/// from there: a mixture's enthalpy is monotone in the temperature at fixed pressure and
-/// composition, so a bracket that straddles the target holds the root.
-fn solve_temperature(
-    mixture: &Mixture,
-    ideal_gas: &IdealGasModel,
-    p_out: Pressure,
-    target: f64,
-    z: &[f64],
-) -> Result<f64> {
-    let at = |t: f64| -> Result<f64> {
-        let flash = tp_multiflash(mixture, kelvins(t), p_out, z)?;
-        let mut total = 0.0;
-        for index in 0..flash.phase_count as usize {
-            let state = molar_enthalpy_entropy(
-                mixture,
-                ideal_gas,
-                kelvins(t),
-                p_out,
-                &flash.x[index],
-                flash.z_factor[index],
-            )?;
-            total += flash.phase_fractions[index] * state.h.value;
-        }
-        Ok(total)
-    };
-
-    let seed = ph_flash(mixture, ideal_gas, p_out, joules_per_mole(target), z)?
-        .temperature
-        .value;
-    let (mut low, mut high) = (seed - 25.0, seed + 25.0);
-    let (mut h_low, mut h_high) = (at(low)?, at(high)?);
-    for _ in 0..40 {
-        if h_low <= target && target <= h_high {
-            break;
-        }
-        let step = 0.5 * (high - low);
-        if h_low > target {
-            if low - step <= 0.0 {
-                break;
-            }
-            low -= step;
-            h_low = at(low)?;
-        } else {
-            high += step;
-            h_high = at(high)?;
-        }
-    }
-    if !(h_low <= target && target <= h_high) {
-        return Err(AzothError::out_of_range(
-            "heat_input",
-            target,
-            "no temperature in the bracket carries this enthalpy",
-        ));
-    }
-
-    for _ in 0..200 {
-        let middle = 0.5 * (low + high);
-        let h_middle = at(middle)?;
-        if (h_middle - target).abs() < 1.0e-9 {
-            return Ok(middle);
-        }
-        if h_middle < target {
-            low = middle;
-            h_low = h_middle;
-        } else {
-            high = middle;
-            h_high = h_middle;
-        }
-    }
-    let _ = (h_low, h_high);
-    Ok(0.5 * (low + high))
 }
 
 /// The two retention times, in seconds; `None` where the class answers `Infinity`.

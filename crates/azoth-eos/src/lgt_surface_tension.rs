@@ -186,13 +186,13 @@ pub fn lgt_surface_tension(
         let x: Vec<f64> = rho.iter().map(|value| value / total).collect();
         let volume = 1.0 / total;
 
+        let kij = mixture.phase_kij(&reduced, &x);
         let mut b_mix = 0.0;
         let mut a_mix = 0.0;
         for i in 0..count {
             b_mix += x[i] * b_abs[i];
             for j in 0..count {
-                let kij = reduced.kij[i * count + j];
-                a_mix += x[i] * x[j] * (1.0 - kij) * (a_abs[i] * a_abs[j]).sqrt();
+                a_mix += x[i] * x[j] * (1.0 - kij[i * count + j]) * (a_abs[i] * a_abs[j]).sqrt();
             }
         }
         let p_step =

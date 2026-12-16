@@ -8714,6 +8714,36 @@ class SimpleAmineRegeneratorResult:
     warnings: list[Warning]
 
 @final
+class SimpleTegAbsorberResult:
+    gas_out_n: Qty
+    gas_out_z: list[float]
+    gas_out_p: Qty
+    gas_out_t: Qty
+    gas_out_h: Qty
+    gas_out_phase_count: float
+    solvent_out_n: Qty
+    solvent_out_z: list[float]
+    solvent_out_p: Qty
+    solvent_out_t: Qty
+    solvent_out_h: Qty
+    solvent_out_phase_count: float
+    hydrocarbon_liquid_n: Qty | None
+    hydrocarbon_liquid_z: list[float] | None
+    hydrocarbon_liquid_p: Qty | None
+    hydrocarbon_liquid_t: Qty | None
+    hydrocarbon_liquid_h: Qty | None
+    kwater: float
+    absorption_factor: float
+    absorption_efficiency: float
+    number_of_theoretical_stages: float
+    ntu: float
+    equilibrium_liquid_teg_weight_fraction: float | None
+    equilibrium_liquid_glycol_rich: bool
+    has_hydrocarbon_liquid: bool
+    hydrocarbon_liquid_mole_fraction: float
+    warnings: list[Warning]
+
+@final
 class SplitterResult:
     products_n: list[Qty]
     products_z: list[list[float]]
@@ -14546,6 +14576,24 @@ def simple_amine_regenerator(
     condenser_temperature: float | None = None,
     stripping_steam_mol_ratio: float | None = None,
 ) -> SimpleAmineRegeneratorResult: ...
+def simple_teg_absorber(
+    gas_in_components: list[str],
+    solvent_in_components: list[str],
+    fluid_package: str,
+    gas_in_n: float,
+    gas_in_z: list[float],
+    gas_in_p: float,
+    gas_in_t: float,
+    solvent_in_n: float,
+    solvent_in_z: list[float],
+    solvent_in_p: float,
+    solvent_in_t: float,
+    number_of_stages: float | None = None,
+    stage_efficiency: float | None = None,
+    water_in_dry_gas: float | None = None,
+    hydrocarbon_liquid_routing: str | None = None,
+    hydrocarbon_liquid_check: bool | None = None,
+) -> SimpleTegAbsorberResult: ...
 def splitter(
     components: list[str],
     feed_n: float,

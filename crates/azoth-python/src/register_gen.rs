@@ -535,6 +535,7 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<crate::transport_gen::PySilVerificationResult>()?;
     m.add_class::<crate::transport_gen::PySimpleAmineAbsorberResult>()?;
     m.add_class::<crate::transport_gen::PySimpleAmineRegeneratorResult>()?;
+    m.add_class::<crate::transport_gen::PySimpleTegAbsorberResult>()?;
     m.add_class::<crate::transport_gen::PySplitterResult>()?;
     m.add_class::<crate::transport_gen::PyStirredTankReactorResult>()?;
     m.add_class::<crate::transport_gen::PyStrippingColumnResult>()?;
@@ -2109,6 +2110,10 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(crate::process::simple_amine_absorber, m)?)?;
     m.add_function(wrap_pyfunction!(
         crate::wrappers_gen::simple_amine_regenerator,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::simple_teg_absorber,
         m
     )?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::splitter, m)?)?;

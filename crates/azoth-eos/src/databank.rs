@@ -19,7 +19,9 @@ use std::sync::OnceLock;
 use azoth_core::units::{kelvins, pascals};
 use azoth_core::{AzothError, Result};
 
-use crate::association::{AssociationCubic, AssociationRecord, SiteScheme, UmrCpaRecord};
+use crate::association::{
+    AssociationCubic, AssociationRecord, CpaFitted, SiteScheme, UmrCpaRecord,
+};
 use crate::bwrs::BwrsCoefficients;
 use crate::cubic::Cubic;
 use crate::ge_phase::{HenryState, ReferenceState};
@@ -311,6 +313,8 @@ pub struct Entry {
     /// 182 of the 350 compiled rows carry `0` in the scheme column and are non-associating;
     /// the rest name `1A`, `2A`, `2B` or `4C`.
     pub association: Option<AssociationRecord>,
+    /// The fitted CPA cubic parameters for every component that carries them.
+    pub cpa_fitted: Option<CpaFitted>,
     /// PC-SAFT's segment number `m`, dimensionless.
     ///
     /// **Zero means the table carries no PC-SAFT set**, which is how 107 of the 350 rows
@@ -581,7 +585,8 @@ impl Entry {
                     .value,
                 )
                 .with_alpha_params(self.alpha_params.clone())
-                .with_association(self.association.clone()),
+                .with_association(self.association.clone())
+                .with_cpa_fitted(self.cpa_fitted),
         )
     }
 }
@@ -1200,6 +1205,13 @@ struct Interaction {
     /// Only the Soave family: `PhasePrCPA` sets the coefficient to zero outright, so
     /// `cpakij_PR` is never temperature-dependent.
     cpa_kij_t_srk: f64,
+    /// NeqSim's `cpakijx_SRK`, the `i -> j` directional CPA interaction.
+    ///
+    /// The directional pair is read only when the two matrices differ; most pairs carry
+    /// the same value in both directions.
+    cpa_kij_x_srk: f64,
+    /// NeqSim's `cpakjix_SRK`, the `j -> i` directional CPA interaction.
+    cpa_kij_ji_srk: f64,
     /// NeqSim's `cpakij_PR`, the CPA rule's parameter for the Peng-Robinson family.
     cpa_kij_pr: f64,
     /// Whether this pair takes NeqSim's CR-1 cross-association branch, from
@@ -1449,6 +1461,32 @@ fn parse_association(
         racket_z: fitted("racketzcpa")?,
         volume_correction: fitted("volcorrcpa_t")?,
         umr_cpa,
+    }))
+}
+
+/// The fitted CPA cubic parameters on one row, whether or not the row names an association scheme.
+fn parse_cpa_fitted(
+    record: &csv::StringRecord,
+    index: &HashMap<&str, usize>,
+    row: usize,
+) -> Result<Option<CpaFitted>> {
+    let read = |name: &str| optional_number(record, index[name], name, row);
+    let a_srk = read("acpa_srk")?;
+    let b_srk = read("bcpa_srk")?;
+    let m_srk = read("mcpa_srk")?;
+    let a_pr = read("acpa_pr")?;
+    let b_pr = read("bcpa_pr")?;
+    let m_pr = read("mcpa_pr")?;
+    if a_srk.abs() <= 1.0e-6 && a_pr.abs() <= 1.0e-6 {
+        return Ok(None);
+    }
+    Ok(Some(CpaFitted {
+        a_srk,
+        b_srk,
+        m_srk,
+        a_pr,
+        b_pr,
+        m_pr,
     }))
 }
 
@@ -1738,6 +1776,7 @@ fn parse_components() -> Result<HashMap<String, Entry>> {
                     .trim()
                     .to_string(),
                 association: parse_association(&record, &index, row)?,
+                cpa_fitted: parse_cpa_fitted(&record, &index, row)?,
                 hydrate_langmuir_a: {
                     let mut fitted = [[0.0; 2]; 2];
                     for (structure, cavities) in fitted.iter_mut().enumerate() {
@@ -1953,6 +1992,8 @@ fn parse_kij() -> Result<HashMap<(String, String), Interaction>> {
         "kijwsunifac",
         "cpakij_srk",
         "cpakijt_srk",
+        "cpakijx_srk",
+        "cpakjix_srk",
         "cpakij_pr",
         "cpaassosiationtype",
         "cpabetacross",
@@ -2015,6 +2056,8 @@ fn parse_kij() -> Result<HashMap<(String, String), Interaction>> {
         let gij_visc = optional_number(&record, index["gijvisc"], "gijvisc", row)?;
         let cpa_kij_srk = optional_number(&record, index["cpakij_srk"], "cpakij_srk", row)?;
         let cpa_kij_t_srk = optional_number(&record, index["cpakijt_srk"], "cpakijt_srk", row)?;
+        let cpa_kij_x_srk = optional_number(&record, index["cpakijx_srk"], "cpakijx_srk", row)?;
+        let cpa_kij_ji_srk = optional_number(&record, index["cpakjix_srk"], "cpakjix_srk", row)?;
         let cpa_kij_pr = optional_number(&record, index["cpakij_pr"], "cpakij_pr", row)?;
         // A selector rather than a value, read as a flag the way `calc_wij` is.
         let cpa_cr1 = optional_number(
@@ -2053,6 +2096,8 @@ fn parse_kij() -> Result<HashMap<(String, String), Interaction>> {
                 gij_visc,
                 cpa_kij_srk,
                 cpa_kij_t_srk,
+                cpa_kij_x_srk,
+                cpa_kij_ji_srk,
                 cpa_kij_pr,
                 cpa_cr1,
                 cpa_beta_cross,
@@ -2084,6 +2129,8 @@ fn parse_kij() -> Result<HashMap<(String, String), Interaction>> {
                 gij_visc,
                 cpa_kij_srk,
                 cpa_kij_t_srk,
+                cpa_kij_x_srk: cpa_kij_ji_srk,
+                cpa_kij_ji_srk: cpa_kij_x_srk,
                 cpa_kij_pr,
                 cpa_cr1,
                 cpa_beta_cross,
@@ -2231,6 +2278,7 @@ pub fn entry(name: &str, overlay: Option<&Overlay>) -> Result<Entry> {
                 liqvisc_model: over.liqvisc_model.unwrap_or_default(),
                 antoine: None,
                 association: over.association.as_ref().map(|a| a.applied_to(None)),
+                cpa_fitted: None,
                 // **A card carries no PC-SAFT set**, and zero is how this table spells
                 // absence: a card states the parameters a cubic reads, and a model that
                 // needed `m`, `sigma` and `epsilon/k` would refuse rather than invent them.
@@ -2421,6 +2469,7 @@ pub fn entry(name: &str, overlay: Option<&Overlay>) -> Result<Entry> {
                 .as_ref()
                 .map(|a| a.applied_to(base.association.as_ref()))
                 .or(base.association),
+            cpa_fitted: base.cpa_fitted,
             name: base.name,
         }),
     }
@@ -3115,6 +3164,66 @@ pub fn cpa_kij_t(names: &[&str], cubic: crate::association::AssociationCubic) ->
     out
 }
 
+/// The `i -> j` directional CPA interaction matrix (`cpakijx_SRK`).
+///
+/// NeqSim's rule 10 uses this matrix when it differs from [`cpa_kij_ji`], mixing the
+/// two directions by component mole fraction. `cpa_kij` remains the symmetric
+/// `cpakij_SRK` column used by the non-directional rule.
+#[must_use]
+pub fn cpa_kij_x(
+    names: &[&str],
+    cubic: crate::association::AssociationCubic,
+    overlay: Option<&Overlay>,
+) -> Vec<f64> {
+    let n = names.len();
+    let mut out = vec![0.0; n * n];
+    for i in 0..n {
+        for j in 0..n {
+            if let Some(value) = overlay.and_then(|o| o.cpa_kij_value(names[i], names[j], cubic)) {
+                out[i * n + j] = value;
+                continue;
+            }
+            let key = (
+                names[i].trim().to_lowercase(),
+                names[j].trim().to_lowercase(),
+            );
+            out[i * n + j] = tables().1.get(&key).map_or(0.0, |interaction| match cubic {
+                crate::association::AssociationCubic::Srk => interaction.cpa_kij_x_srk,
+                crate::association::AssociationCubic::Pr => interaction.cpa_kij_pr,
+            });
+        }
+    }
+    out
+}
+
+/// The `j -> i` directional CPA interaction matrix (`cpakjix_SRK`).
+#[must_use]
+pub fn cpa_kij_ji(
+    names: &[&str],
+    cubic: crate::association::AssociationCubic,
+    overlay: Option<&Overlay>,
+) -> Vec<f64> {
+    let n = names.len();
+    let mut out = vec![0.0; n * n];
+    for i in 0..n {
+        for j in 0..n {
+            if let Some(value) = overlay.and_then(|o| o.cpa_kij_value(names[i], names[j], cubic)) {
+                out[i * n + j] = value;
+                continue;
+            }
+            let key = (
+                names[i].trim().to_lowercase(),
+                names[j].trim().to_lowercase(),
+            );
+            out[i * n + j] = tables().1.get(&key).map_or(0.0, |interaction| match cubic {
+                crate::association::AssociationCubic::Srk => interaction.cpa_kij_ji_srk,
+                crate::association::AssociationCubic::Pr => interaction.cpa_kij_pr,
+            });
+        }
+    }
+    out
+}
+
 /// The CPA cross-association rule for each ordered pair, flattened row-major.
 ///
 /// **`cpaAssosiationType`, `cpaBetaCross` and `cpaEpsCross` decide the association's cross
@@ -3217,19 +3326,48 @@ pub fn associating_mixture_of(
     let family = AssociationCubic::of(cubic);
     let (mixture, ideal_gas) = mixture_of(names, cubic, overlay)?;
     let mixture = with_cpa_parachors(mixture, names, overlay)?;
+    let interaction_count = names.len() * names.len();
+    let mixing_rule = match family {
+        AssociationCubic::Srk => {
+            let forward = cpa_kij_x(names, family, overlay);
+            let reverse = cpa_kij_ji(names, family, overlay);
+            let slopes = cpa_kij_t(names, family);
+            let directional = (0..interaction_count)
+                .any(|index| (forward[index] - reverse[index]).abs() > 1.0e-8);
+            if directional {
+                MixingRule::ClassicT2x {
+                    kij: forward,
+                    kij_ji: reverse,
+                    kij_t: slopes,
+                    // `KIJTType` is `0` on every in-scope pair, which is the linear form.
+                    // The `1/T` form has no pair to exercise it, so the selector is not carried.
+                    inverse_temperature: vec![false; interaction_count],
+                }
+            } else if slopes.iter().any(|value| value.abs() >= 1.0e-8) {
+                MixingRule::ClassicT2 {
+                    kij: cpa_kij(names, family, overlay),
+                    kij_t: slopes,
+                    inverse_temperature: vec![false; interaction_count],
+                }
+            } else {
+                MixingRule::Classic {
+                    kij: cpa_kij(names, family, overlay),
+                }
+            }
+        }
+        AssociationCubic::Pr => MixingRule::ClassicT2 {
+            kij: cpa_kij(names, family, overlay),
+            kij_t: cpa_kij_t(names, family),
+            inverse_temperature: vec![false; interaction_count],
+        },
+    };
     let mixture = mixture
         // **The rule is temperature-dependent, not constant.** NeqSim's rule 10 reads
         // `cpakijT_SRK` beside `cpakij_SRK` and adds them as `kij + kijT * T`, and the
         // coefficient is not small: on `water`/`methane` it is `0.0026055` against a constant
         // of `-0.827413423`, so the pair's parameter crosses zero inside the range a
         // produced-water fluid is computed at - which is what the saturation cases measure.
-        .with_mixing_rule(MixingRule::ClassicT2 {
-            kij: cpa_kij(names, family, overlay),
-            kij_t: cpa_kij_t(names, family),
-            // `KIJTType` is `0` on every in-scope pair, which is the linear form. The `1/T`
-            // form has no pair to exercise it, so the selector is not carried.
-            inverse_temperature: vec![false; names.len() * names.len()],
-        })
+        .with_mixing_rule(mixing_rule)
         .with_cubic(cubic)
         .with_association()?
         // The CPA mixing rule is what reads the cross-association table, so a mixture that

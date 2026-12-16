@@ -15,7 +15,7 @@
 use azoth_core::units::{
     Pressure, ThermodynamicTemperature, joules_per_mole, joules_per_mole_kelvin,
 };
-use azoth_core::{AzothError, Result, apply_checks};
+use azoth_core::{AzothError, Result, Warning, WarningCode, apply_checks};
 
 use crate::mixture::Mixture;
 use crate::pr_molar_volume::MOLAR_GAS_CONSTANT;
@@ -193,6 +193,14 @@ pub fn molar_enthalpy_entropy(
     let s_departure = MOLAR_GAS_CONSTANT * state.s_dep_r;
 
     let cp_departure = MOLAR_GAS_CONSTANT * state.cp_dep_r;
+    if mixture.association().is_some() {
+        warnings.push(Warning::for_field(
+            WarningCode::MissingEvidence,
+            "cp",
+            "the association contribution to cp is not differentiated; cp carries only the \
+             ideal-gas and cubic departure terms",
+        ));
+    }
 
     Ok(MolarEnthalpyEntropyResult {
         h: joules_per_mole(h_ideal + h_departure),

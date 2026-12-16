@@ -207,6 +207,12 @@ SELF_ASSERTED_EXPECTATIONS: frozenset[str] = frozenset(
         "has_unit_cost",
         "has_cost",
         "contributing",
+        # The TEG absorber's flags are read by
+        # `python/tests/models/test_model_cases.py` through the raw case expected block and by
+        # `crates/azoth-process/tests/simple_teg_absorber.rs` for its classic and
+        # hydrocarbon-rich captures.
+        "equilibrium_liquid_glycol_rich",
+        "has_hydrocarbon_liquid",
         # The asphaltene solid model's two flags. `python/tests/models/test_model_cases.py`
         # compares every expected key of a case, boolean or not, with the model's answer.
         # The onset scans' `onset_found` is the same kind of flag: the "no transition"

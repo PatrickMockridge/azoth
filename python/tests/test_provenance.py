@@ -235,8 +235,8 @@ def test_the_block_exists_for_every_registered_id() -> None:
     # alkaline reserve; 580-581: the simple amine absorber and regenerator; 582: the CO2
     # capture template screening surface; 583: the closed MDEA/CO2/water electrolyte
     # speciation model; 584-585: the coupled MDEA/CO2/water TP flash and bubble pressure;
-    # 586-587: the AmineSystem flash and bubble-point accessors.
-    assert len(registered) == 587
+    # 586-587: the AmineSystem flash and bubble-point accessors; 588: the TEG absorber.
+    assert len(registered) == 588
 
 
 def test_the_rust_table_carries_exactly_the_same_ids() -> None:

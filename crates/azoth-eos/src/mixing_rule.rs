@@ -67,6 +67,23 @@ pub enum MixingRule {
         /// `kij_t * T`.
         inverse_temperature: Vec<bool>,
     },
+    /// Composition-weighted directional CPA interaction, NeqSim's `ClassicSRKT2x`.
+    ///
+    /// `kij` and `kij_ji` are the two directional matrices (`cpakijx_SRK`/`cpakjix_SRK`
+    /// in the table). A pair whose two directions differ is mixed with the component mole
+    /// fractions, `(x_i kij_ij + x_j kij_ji)/(x_i + x_j)`, so this rule needs the phase
+    /// composition and is resolved in [`MixingRule::phase_kij_at`].
+    ClassicT2x {
+        /// The `i -> j` interaction matrix.
+        kij: Vec<f64>,
+        /// The `j -> i` interaction matrix.
+        kij_ji: Vec<f64>,
+        /// The temperature coefficient, one entry per interaction.
+        kij_t: Vec<f64>,
+        /// One flag per interaction: `true` for the `kij_t / T` form, `false` for
+        /// `kij_t * T`.
+        inverse_temperature: Vec<bool>,
+    },
     /// The salinity-dependent Soreide-Whitson aqueous rule, NeqSim's
     /// `WhitsonSoreideMixingRule`.
     ///
@@ -202,6 +219,7 @@ impl MixingRule {
             MixingRule::Classic { kij }
             | MixingRule::ClassicT { kij, .. }
             | MixingRule::ClassicT2 { kij, .. }
+            | MixingRule::ClassicT2x { kij, .. }
             | MixingRule::SoreideWhitson { kij, .. }
             | MixingRule::HuronVidal { kij, .. }
             | MixingRule::WongSandler { kij, .. }
@@ -251,6 +269,23 @@ impl MixingRule {
                     }
                 })
                 .collect(),
+            MixingRule::ClassicT2x {
+                kij,
+                kij_t,
+                inverse_temperature,
+                ..
+            } => kij
+                .iter()
+                .zip(kij_t)
+                .zip(inverse_temperature)
+                .map(|((k0, kt), inverse)| {
+                    if *inverse {
+                        k0 + kt / t_kelvin
+                    } else {
+                        k0 + kt * t_kelvin
+                    }
+                })
+                .collect(),
             MixingRule::SoreideWhitson { kij, .. }
             | MixingRule::HuronVidal { kij, .. }
             | MixingRule::WongSandler { kij, .. }
@@ -287,6 +322,11 @@ impl MixingRule {
                 kij_t,
                 inverse_temperature,
                 ..
+            }
+            | MixingRule::ClassicT2x {
+                kij_t,
+                inverse_temperature,
+                ..
             } => kij_t
                 .iter()
                 .zip(inverse_temperature)
@@ -302,6 +342,43 @@ impl MixingRule {
         }
     }
 
+    /// `T * d(T dkij/dT)/dT` - the second temperature derivative in the same
+    /// `T`-scaled form as [`MixingRule::t_d_effective_kij`].
+    #[must_use]
+    pub fn t2_d2_effective_kij(&self, t_kelvin: f64) -> Vec<f64> {
+        match self {
+            MixingRule::ClassicT {
+                kij_t,
+                inverse_temperature,
+                ..
+            } => kij_t
+                .iter()
+                .map(|kt| {
+                    if *inverse_temperature {
+                        2.0 * kt / t_kelvin
+                    } else {
+                        0.0
+                    }
+                })
+                .collect(),
+            MixingRule::ClassicT2 {
+                kij_t,
+                inverse_temperature,
+                ..
+            }
+            | MixingRule::ClassicT2x {
+                kij_t,
+                inverse_temperature,
+                ..
+            } => kij_t
+                .iter()
+                .zip(inverse_temperature)
+                .map(|(kt, inverse)| if *inverse { 2.0 * kt / t_kelvin } else { 0.0 })
+                .collect(),
+            _ => vec![0.0; self.interaction_count()],
+        }
+    }
+
     /// How many interactions the rule's matrix has, diagonal included.
     #[must_use]
     pub fn interaction_count(&self) -> usize {
@@ -309,6 +386,7 @@ impl MixingRule {
             MixingRule::Classic { kij }
             | MixingRule::ClassicT { kij, .. }
             | MixingRule::ClassicT2 { kij, .. }
+            | MixingRule::ClassicT2x { kij, .. }
             | MixingRule::SoreideWhitson { kij, .. }
             | MixingRule::HuronVidal { kij, .. }
             | MixingRule::WongSandler { kij, .. }
@@ -393,5 +471,59 @@ impl MixingRule {
                 })
             })
             .collect()
+    }
+
+    /// The interaction matrix at a phase's composition and absolute temperature.
+    ///
+    /// This is [`MixingRule::phase_kij`] plus the composition-weighted directional rule
+    /// [`MixingRule::ClassicT2x`], which cannot be resolved before the phase composition
+    /// is known.
+    #[must_use]
+    pub fn phase_kij_at(
+        &self,
+        base: &[f64],
+        reduced_temperatures: &[f64],
+        acentric_factors: &[f64],
+        x: &[f64],
+        t_kelvin: f64,
+    ) -> Vec<f64> {
+        let MixingRule::ClassicT2x {
+            kij,
+            kij_ji,
+            kij_t,
+            inverse_temperature,
+        } = self
+        else {
+            return self.phase_kij(base, reduced_temperatures, acentric_factors, x);
+        };
+        let n = x.len();
+        let mut out = vec![0.0; n * n];
+        for i in 0..n {
+            for j in 0..n {
+                if i == j {
+                    continue;
+                }
+                let index = i * n + j;
+                let kij0 = kij[index];
+                let kji = kij_ji[index];
+                let tot = x[i] + x[j];
+                if tot < 1.0e-100 {
+                    out[index] = 0.0;
+                    continue;
+                }
+                let mut mixed = if kij0 == kji {
+                    kij0
+                } else {
+                    (x[i] * kij0 + x[j] * kji) / tot
+                };
+                mixed += if inverse_temperature[index] {
+                    kij_t[index] / t_kelvin
+                } else {
+                    kij_t[index] * t_kelvin
+                };
+                out[index] = mixed;
+            }
+        }
+        out
     }
 }

@@ -39,6 +39,7 @@ from azoth.eos.reference._mixture_state import (
     ReducedParameters,
     helmholtz_energy,
     mixture_parameters,
+    phase_kij_at,
     phase_state,
     reduced_parameters,
     wilson_k,
@@ -104,6 +105,7 @@ def _is_liquid(reduced: ReducedParameters, kij: Any, x: list[float]) -> bool:
     one, so the side a seeded phase is placed on cannot disagree with the reference the trial
     was measured from.
     """
+    kij = phase_kij_at(reduced, kij, x)
     a_mix, b_mix = mixture_parameters(reduced.a, reduced.b, kij, x)
     roots = (
         srk_z_factor(a_mix, b_mix)
@@ -372,6 +374,7 @@ def _solve_phase_fractions(
     gradient_norm = math.inf
     converged = False
     iterations = 0
+    floor_hits = 0
 
     for step in range(1, cap + 1):
         iterations = step
@@ -413,13 +416,17 @@ def _solve_phase_fractions(
             raise SolverNotConvergedError(iterations, math.nan, tolerance)
         residual = math.sqrt(sum(value * value for value in correction))
 
-        # Damped by `n/(n+3)` - a quarter at the first step, approaching one - and clamped
-        # away from the ends, because a fraction at zero is a phase that is not there.
-        scale = step / (step + 3.0)
+        # Damped by `iter/(iter+3)` with `iter = step + 1` - upstream's first body runs at
+        # `iter = 2`, so the first scale is 0.4 - and clamped away from the ends, because
+        # a fraction at zero is a phase that is not there.
+        scale = (step + 1.0) / (step + 4.0)
         updated: list[_Phase] = []
         total = 0.0
+        floor_hit = False
         for k, phase in enumerate(phases):
             candidate = phase.fraction - scale * correction[k]
+            if candidate <= FRACTION_FLOOR:
+                floor_hit = True
             fraction = min(max(candidate, FRACTION_FLOOR), 1.0 - FRACTION_FLOOR)
             updated.append(_Phase(fraction, phase.composition, phase.liquid, phase.wax))
             total += fraction
@@ -431,8 +438,18 @@ def _solve_phase_fractions(
                 updated[k].wax,
             )
 
-        # The compositions the material balance gives at those fractions, in the same closed
-        # form and from the same frozen coefficients.
+        # The split denominator at the updated fractions, before the compositions are
+        # rebuilt - upstream's `calcE()` between `normalizeBeta()` and `setXY()`.
+        e = [0.0] * n
+        for k, phase in enumerate(updated):
+            for i in range(n):
+                e[i] += phase.fraction / phi[k][i]
+        for i in range(n):
+            if e[i] < 1.0e-100:
+                e[i] = 1.0e-100
+
+        # The compositions the material balance gives at those fractions, in the same
+        # closed form and from the same frozen coefficients.
         for k in range(count):
             row = [feed[i] / (e[i] * phi[k][i]) for i in range(n)]
             row_total = sum(row)
@@ -441,11 +458,48 @@ def _solve_phase_fractions(
             updated[k] = _Phase(updated[k].fraction, row, updated[k].liquid, updated[k].wax)
         phases = updated
 
+        if floor_hit:
+            floor_hits += 1
+        if floor_hits >= 2:
+            converged = (
+                step >= MINIMUM_STEPS
+                and residual <= tolerance
+                and gradient_norm <= GRADIENT_TOLERANCE
+            )
+            break
         if step >= MINIMUM_STEPS and residual <= tolerance and gradient_norm <= GRADIENT_TOLERANCE:
             converged = True
             break
 
     return phases, iterations, max(residual, gradient_norm), converged
+
+
+def _solve_with_removal(
+    reduced: ReducedParameters,
+    kij: Any,
+    feed: list[float],
+    phases: list[_Phase],
+    provenance: list[TpMultiflashSeed],
+    tolerance: float,
+    cap: int,
+) -> tuple[list[_Phase], list[TpMultiflashSeed], int, float, bool]:
+    split = _solve_phase_fractions(reduced, kij, feed, phases, tolerance, cap)
+    phases, iterations, residual, converged = split
+    for _ in range(4):
+        keep = [index for index, phase in enumerate(phases) if phase.fraction > 1.1e-12]
+        if len(keep) == len(phases) or len(keep) < 2:
+            break
+        phases = [phases[index] for index in keep]
+        provenance = [provenance[index] for index in keep]
+        total = sum(phase.fraction for phase in phases)
+        phases = [
+            _Phase(phase.fraction / total, phase.composition, phase.liquid, phase.wax)
+            for phase in phases
+        ]
+        phases, iterations, residual, converged = _solve_phase_fractions(
+            reduced, kij, feed, phases, tolerance, cap
+        )
+    return phases, provenance, iterations, residual, converged
 
 
 def tp_multiflash(mixture: Mixture, T: Q, P: Q, z: list[float]) -> TpMultiflashResult:
@@ -609,8 +663,8 @@ def tp_multiflash(mixture: Mixture, T: Q, P: Q, z: list[float]) -> TpMultiflashR
         phases = [
             _Phase(phase.fraction / total, phase.composition, phase.liquid) for phase in phases
         ]
-        phases, iterations, residual, converged = _solve_phase_fractions(
-            reduced, kij, feed, phases, tolerance, cap
+        phases, provenance, iterations, residual, converged = _solve_with_removal(
+            reduced, kij, feed, phases, provenance, tolerance, cap
         )
     else:
         iterations, residual, converged = 0, 0.0, True
@@ -632,8 +686,8 @@ def tp_multiflash(mixture: Mixture, T: Q, P: Q, z: list[float]) -> TpMultiflashR
             phases = [
                 _Phase(phase.fraction / total, phase.composition, phase.liquid) for phase in phases
             ]
-            phases, iterations, residual, converged = _solve_phase_fractions(
-                reduced, kij, feed, phases, tolerance, cap
+            phases, provenance, iterations, residual, converged = _solve_with_removal(
+                reduced, kij, feed, phases, provenance, tolerance, cap
             )
         else:
             iterations, residual, converged = 0, 0.0, True
@@ -663,8 +717,8 @@ def tp_multiflash(mixture: Mixture, T: Q, P: Q, z: list[float]) -> TpMultiflashR
             phases = [
                 _Phase(phase.fraction / total, phase.composition, phase.liquid) for phase in phases
             ]
-            phases, iterations, residual, converged = _solve_phase_fractions(
-                reduced, kij, feed, phases, tolerance, cap
+            phases, provenance, iterations, residual, converged = _solve_with_removal(
+                reduced, kij, feed, phases, provenance, tolerance, cap
             )
 
     # **The inline aqueous seed.** `run()` adds an AQUEOUS phase where none exists, the water

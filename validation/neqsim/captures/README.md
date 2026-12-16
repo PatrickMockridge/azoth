@@ -4362,3 +4362,135 @@ cd validation/neqsim
 ../../tools/gated.sh /tmp/jdk21/bin/java -cp .:neqsim-588eeac.jar CO2CaptureTemplateCreateProbe \
   > captures/co2_capture_template_create_probe.tsv
 ```
+
+**`TegPhaseOpsProbe` records the phase-state calls `SimpleTEGAbsorber` makes.** It flashes
+a two-phase Statoil-CPA methane/ethane/propane/CO2/N2/water/TEG state at 303.15 K and 70
+bara and prints every phase's type, beta, moles, temperature, pressure, enthalpy, entropy,
+component x/moles/fugacity coefficient before and after `init(0)`, `init(2)`, `init(3)`,
+`initBeta`, `init_x_y`, a signed water transfer with `addComponent(name, delta, phaseIndex)`,
+and `phaseToSystem` extraction. `init(0)` resets both phases to the overall composition and
+beta 1; `init_2` restores the flashed compositions and properties; `init_x_y` recomputes
+phase compositions after the water transfer without re-equilibrating; `init(2)` recomputes
+phase enthalpies while keeping the edited compositions; extraction preserves the parent
+phase enthalpy (`-189.67001650918735` J against `-189.67001650918712` J for the gas phase)
+and leaves the source unchanged.
+
+```bash
+cd validation/neqsim
+../../tools/gated.sh /tmp/jdk21/bin/javac -proc:none -cp neqsim-588eeac.jar TegPhaseOpsProbe.java
+../../tools/gated.sh /tmp/jdk21/bin/java -cp .:neqsim-588eeac.jar TegPhaseOpsProbe \
+  > captures/teg_phase_ops_probe.tsv
+```
+
+**`TegFluidPackageProbe` separates classic SRK from Statoil CPA.** On the same
+methane/ethane/propane/CO2/N2/water/TEG composition at 303.15 K and 70 bara it records the
+pre-flash and flashed states for `SystemSrkEos` with classic mixing and
+`SystemSrkCPAstatoil` with mixing rule 10: class, mixing-rule name, phase types, amounts,
+compositions, enthalpies and fugacity coefficients. The flashed total enthalpies differ
+(`-14021.953431652011` J against `-9727.1313006709550` J) and the aqueous TEG mole fraction
+differs (`0.9432522790759966` against `0.9200246685911256`), so the template's classic-SRK
+streams and the absorber tests' Statoil-CPA streams are distinct packages.
+
+```bash
+cd validation/neqsim
+../../tools/gated.sh /tmp/jdk21/bin/javac -proc:none -cp neqsim-588eeac.jar TegFluidPackageProbe.java
+../../tools/gated.sh /tmp/jdk21/bin/java -cp .:neqsim-588eeac.jar TegFluidPackageProbe \
+  > captures/teg_fluid_package_probe.tsv
+```
+
+**`SimpleTEGAbsorberProbe` records the contactor's upstream cases.** Ten Statoil-CPA
+cases cover the default different-slate feed, dry-gas target `30e-6`, low-pressure/high-water
+feed, the low-water non-NaN case, hydrocarbon-liquid routing to gas and to rich solvent,
+stability check disabled, the lean no-hydrocarbon case, and the 14.4/21.6 MSm3/day
+m-xylene phase-diagnostics pair. The capture prints each inlet and outlet stream, every
+phase's composition and properties, the mixed stream, hydrocarbon-liquid reporting,
+`kwater`, absorption factor/efficiency, theoretical stages, NTU, Fs factor and
+diameter helpers, the lean-TEG equilibrium water dew point, and the active-phase component
+balance. The
+gas outlet is one phase unless a separate hydrocarbon liquid is routed to it (two phases in
+the gas-routed cases); the rich-solvent outlet is one aqueous phase or two phases (oil +
+aqueous) when hydrocarbon liquid is routed there.
+
+```bash
+cd validation/neqsim
+../../tools/gated.sh /tmp/jdk21/bin/javac -proc:none -cp neqsim-588eeac.jar SimpleTEGAbsorberProbe.java
+../../tools/gated.sh /tmp/jdk21/bin/java -cp .:neqsim-588eeac.jar SimpleTEGAbsorberProbe \
+  > captures/simple_teg_absorber_probe.tsv
+```
+
+**`SimpleTEGAbsorberClassicProbe` records a standalone classic-SRK contactor fluid.** It runs
+1 MSm3/day of methane/ethane/propane/CO2/nitrogen/water gas at 303.15 K and 70 bara with
+100 kg/hr of TEG/water solvent at 308.15 K, 6 stages at 0.25 efficiency and a 2 m diameter
+through `SimpleTEGAbsorber` from a `ProcessSystem`, printing
+both inlets, the mixed stream, both outlets, the diagnostics and the private phase indices.
+The gas inlet is two-phase (gas and aqueous), the mixed PH flash settles at 303.545 K, and
+the outlets are single-phase gas and aqueous with `kwater = 0.00041553303299846355` and
+absorption factor `2.670609060005284`.
+
+```bash
+cd validation/neqsim
+../../tools/gated.sh /tmp/jdk21/bin/javac -proc:none -cp neqsim-588eeac.jar SimpleTEGAbsorberClassicProbe.java
+../../tools/gated.sh /tmp/jdk21/bin/java -cp .:neqsim-588eeac.jar SimpleTEGAbsorberClassicProbe \
+  > captures/simple_teg_absorber_classic_probe.tsv
+```
+
+**`TegCombinedFlashProbe` records the exact rich-solvent + hydrocarbon recombination state.**
+At the captured temperature and composition it runs both `TPflash` with multiphase check and a
+two-phase-seeded `TPmultiflash`, recording the phase types, fractions, compositions and
+component balances. Both return the two-phase oil/aqueous split
+(`oil 0.8273824586136`, `aqueous 0.1726175413864`).
+
+```bash
+cd validation/neqsim
+../../tools/gated.sh /tmp/jdk21/bin/javac -proc:none -cp neqsim-588eeac.jar TegCombinedFlashProbe.java
+../../tools/gated.sh /tmp/jdk21/bin/java -cp .:neqsim-588eeac.jar TegCombinedFlashProbe \
+  > captures/teg_combined_flash_probe.tsv
+```
+
+**`TegAbsorberTraceProbe` records the states inside `SimpleTEGAbsorber.run`.** It repeats
+the default and dry-gas-target cases step by step on the protected mixed stream: after
+mixing, after `TPflash`, after the two-phase `PHflash` (and the three-phase fallback test),
+after `classifyPhases`, after phase extraction, after the Kremser water transfer, and after
+`initBeta`, `init_x_y`, `init(2)`. The trace reproduces the run's diagnostics
+(`A = 1.1651681554731073`, absorption efficiency `0.64514439127144350`, `y0 =
+3.5016424573840945e-6`; target mode sets the theoretical stages to `2.0`), the gas outlet
+totals `489.62464820900385` mol (default) and `489.50288542107836` mol (target), and the
+phase-extraction enthalpy identity.
+
+```bash
+cd validation/neqsim
+../../tools/gated.sh /tmp/jdk21/bin/javac -proc:none -cp neqsim-588eeac.jar TegAbsorberTraceProbe.java
+../../tools/gated.sh /tmp/jdk21/bin/java -cp .:neqsim-588eeac.jar TegAbsorberTraceProbe \
+  > captures/teg_absorber_trace_probe.tsv
+```
+
+**`WaterStripperProbe` records the legacy stripper shortcut.** It runs the upstream
+`TEGstripperProcess` gas and hot water/TEG feeds at 1.21 bara plus single-gas and
+single-aqueous branch attempts. The two-phase case flashes to gas and aqueous phases, computes
+`kwater = 9.71255523804105`, applies the reverse water transfer (aqueous to gas), and reports
+the dew-point defaults `263.15` K / `70` bara; the single-phase attempts show the pin's
+empty-system routing (`solvent_out` has zero phases in the gas-only branch and `gas_out` has
+zero phases in the aqueous-only branch).
+
+```bash
+cd validation/neqsim
+../../tools/gated.sh /tmp/jdk21/bin/javac -proc:none -cp neqsim-588eeac.jar WaterStripperProbe.java
+../../tools/gated.sh /tmp/jdk21/bin/java -cp .:neqsim-588eeac.jar WaterStripperProbe \
+  > captures/water_stripper_probe.tsv
+```
+
+**`DehydrationTemplateProbe` records the TEG dehydration template and its static
+correlations.** It evaluates `calculateTEGRate` and `estimateEquilibriumWater` at several
+inputs (including the purity-1.0 infinite water-content answer) and records `create` for an
+explicit basis, the class fallback basis and a custom basis: the ten units, their stream
+getters and states, stage count, stage efficiency, and the declared valve/heater/pump fields.
+The topology is the wet-gas and lean-TEG streams, `SimpleTEGAbsorber`, rich-glycol valve,
+flash-drum separator, rich-glycol heater, regeneration reboiler heater, regeneration still
+separator, lean-glycol pump and cooler.
+
+```bash
+cd validation/neqsim
+../../tools/gated.sh /tmp/jdk21/bin/javac -proc:none -cp neqsim-588eeac.jar DehydrationTemplateProbe.java
+../../tools/gated.sh /tmp/jdk21/bin/java -cp .:neqsim-588eeac.jar DehydrationTemplateProbe \
+  > captures/dehydration_template_probe.tsv
+```

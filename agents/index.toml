@@ -6777,6 +6777,19 @@ lead = "azoth-lead-process"
 skills = []
 
 [[id]]
+id = "process.simple_teg_absorber"
+name = "Simple TEG absorber"
+kind = "model"
+namespace = "process"
+summary = "The three-phase glycol contactor run of NeqSim's SimpleTEGAbsorber: feed mixing, TP and PH equilibrium flash, phase classification, water K-value, Kremser water transfer, outlet extraction and hydrocarbon-liquid routing."
+summary_source = "spec"
+verification = "partially_verified"
+source_standard = "NeqSim process/equipment/absorber/SimpleTEGAbsorber.java"
+group = "process"
+lead = "azoth-lead-process"
+skills = []
+
+[[id]]
 id = "process.splitter"
 name = "Splitter"
 kind = "model"

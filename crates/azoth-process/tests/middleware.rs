@@ -368,15 +368,16 @@ fn every_palette_entry_has_a_form_and_every_form_a_palette_entry() {
 
 /// **The count of entries a form can render, three ways.**
 ///
-/// Thirty-three palette entries, thirty-one with a model, thirty-one with a kernel - **and two
+/// Thirty-three palette entries, thirty-two with a model, thirty-one with a kernel - **and two
 /// that are not runnable**. `unit_ops.simple_absorber` declares no parameter at all;
-/// `unit_ops.simple_teg_absorber` declares its stage count and four ports.
+/// `unit_ops.simple_teg_absorber` carries a model, declares its stage count and four ports,
+/// and still has no kernel.
 #[test]
 fn the_two_entries_that_do_not_run_declare_their_refusals() {
     let palette = palette();
     let forms = forms(&palette);
     assert_eq!(forms.len(), 33);
-    assert_eq!(forms.iter().filter(|f| f.model.is_some()).count(), 31);
+    assert_eq!(forms.iter().filter(|f| f.model.is_some()).count(), 32);
     assert_eq!(forms.iter().filter(|f| f.runnable).count(), 31);
 
     let refused: Vec<&FormSpec> = forms.iter().filter(|f| !f.runnable).collect();
@@ -402,9 +403,10 @@ fn the_two_entries_that_do_not_run_declare_their_refusals() {
     assert!(absorber.parameters.is_empty());
     assert_eq!(absorber.ports.len(), 4);
     let teg = by_id("unit_ops.simple_teg_absorber");
-    assert!(teg.model.is_none());
+    assert_eq!(teg.model.as_deref(), Some("process.simple_teg_absorber"));
     assert!(!teg.runnable);
     assert_eq!(teg.parameters.len(), 1);
+    assert_eq!(teg.parameters[0].kind, "quantity");
     assert_eq!(teg.ports.len(), 4);
 }
 
@@ -418,14 +420,8 @@ fn every_parameter_of_a_modelled_entry_has_a_kind_and_the_other_two_do_not() {
             }
         }
     }
-    // Measured: the kinds are the five `executor::dispatch` has a reader for, so the kind rule
-    // covers every parameter of every entry that has a model. The one unmodelled entry that
-    // declares a parameter, `unit_ops.simple_teg_absorber`, has no model input to take a kind
-    // from and says `unknown` until its kernel and model land.
-    assert_eq!(
-        unknown,
-        vec!["unit_ops.simple_teg_absorber.number_of_stages".to_string()]
-    );
+    // Every declared parameter has a kind: the one unmodelled entry declares none.
+    assert!(unknown.is_empty());
 
     // Every other kind is one the shim reads, which is what makes the rule total.
     let readable = ["quantity", "vector", "boolean", "enum", "string"];
@@ -528,7 +524,9 @@ fn every_model_bound_lands_on_a_parameter_or_in_the_unmodelled_list() {
     // pressure, its bed diameter and length, its void fraction, its mercury capacity, its
     // degradation factor, its bypass fraction, its replacement utilisation and its maximum
     // operating pressure - 210 + 10 = 220.
-    assert_eq!(checked, 220, "the bounds this test walked");
+    // **And the TEG absorber's seven** - its feed and solvent scalars and its stage count -
+    // `220 + 7 = 227`.
+    assert_eq!(checked, 227, "the bounds this test walked");
 }
 
 /// **The generated input table is the spec files' own, read a second time.**
@@ -745,7 +743,9 @@ fn the_generated_input_table_is_the_models_own() {
     // degradation and bypass fractions, its replacement utilisation, its pressure-drop flag, its
     // mechanical-design flag and selection, its sorbent type, its maximum operating pressure and
     // its material grade and design code - 757 + 24 = 781.
-    assert_eq!(walked, 781, "the inputs this test walked");
+    // **And the TEG absorber's sixteen** - the package, both slates and their scalars, the
+    // optional controls and the routing/check pair - `781 + 16 = 797`.
+    assert_eq!(walked, 797, "the inputs this test walked");
 }
 
 /// **The generated output table is the spec files' own, read a second time.**

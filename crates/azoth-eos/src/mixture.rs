@@ -12,12 +12,13 @@ use azoth_core::units::{Pressure, ThermodynamicTemperature};
 use azoth_core::{AzothError, Result, Warning};
 
 use crate::alpha_term::{
-    Alpha, AlphaTerm, Danesh, Delft1998, Gassem2001, GergWater, MatCop, MatCopFallback, Mollerup,
-    RkAlpha, Schwartzentruber, Soave, SoreideWhitsonWater, TwuCoon, TwuCoonParam, matcop_kappa,
-    umr_kappa,
+    Alpha, AlphaTerm, CpaStatoil, Danesh, Delft1998, Gassem2001, GergWater, MatCop, MatCopFallback,
+    Mollerup, RkAlpha, Schwartzentruber, Soave, SoreideWhitsonWater, TwuCoon, TwuCoonParam,
+    matcop_kappa, umr_kappa,
 };
 use crate::association::{
-    Association, AssociationCubic, AssociationRecord, NON_ASSOCIATING, R, SiteDerivatives,
+    Association, AssociationCubic, AssociationRecord, CpaFitted, NON_ASSOCIATING, R,
+    SiteDerivatives,
 };
 use crate::cubic::Cubic;
 use crate::mixing_rule::{MixingRule, SoreideWhitsonRole, UMR_HWFC};
@@ -240,6 +241,11 @@ pub struct Component {
     /// m³/mol against `0.08664 R Tc/Pc`'s 2.11e-5 - so an associating equation of state
     /// reads this in place of what the cubic would derive.
     pub association: Option<AssociationRecord>,
+    /// The fitted CPA cubic parameters, independent of whether the row names a site scheme.
+    ///
+    /// NeqSim's `ComponentSrkCPA` substitutes `aCPA`/`bCPA` whenever `|aCPA| > 1e-6`, so
+    /// a hydrocarbon such as propane carries a fitted set even with `associationscheme = 0`.
+    pub cpa_fitted: Option<CpaFitted>,
 }
 
 impl Component {
@@ -295,6 +301,7 @@ impl Component {
             solid_density_coefs: [0.0; 4],
             liquid_density_coefs: [0.0; 4],
             association: None,
+            cpa_fitted: None,
         })
     }
 
@@ -305,6 +312,13 @@ impl Component {
     #[must_use]
     pub fn with_association(mut self, association: Option<AssociationRecord>) -> Self {
         self.association = association;
+        self
+    }
+
+    /// This component, with its fitted CPA cubic parameters attached.
+    #[must_use]
+    pub fn with_cpa_fitted(mut self, cpa_fitted: Option<CpaFitted>) -> Self {
+        self.cpa_fitted = cpa_fitted;
         self
     }
 
@@ -1192,6 +1206,39 @@ impl Mixture {
                 continue;
             }
             if self.associating
+                && let Some(cpa) = &component.cpa_fitted
+                && cpa.has_fitted_set(family)
+            {
+                let r_t = R * t.value;
+                let term_name = self
+                    .names
+                    .as_ref()
+                    .and_then(|names| names.get(index))
+                    .map_or("", String::as_str);
+                if term_name.eq_ignore_ascii_case("TEG") {
+                    let term = CpaStatoil {
+                        p0: 0.903_477_158_616_734,
+                        p1: 1.514_853_438,
+                        p2: -1.864_303_998_26,
+                    };
+                    let alpha = term.alpha(reduced_temperature);
+                    a.push(cpa.attraction(family) * alpha * p.value / (r_t * r_t));
+                    b.push(cpa.covolume(family) * p.value / r_t);
+                    psi.push(term.psi(reduced_temperature));
+                    psi_t.push(term.psi_t(reduced_temperature));
+                } else {
+                    let term = Soave {
+                        kappa: cpa.alpha_m(family),
+                    };
+                    let alpha = term.alpha(reduced_temperature);
+                    a.push(cpa.attraction(family) * alpha * p.value / (r_t * r_t));
+                    b.push(cpa.covolume(family) * p.value / r_t);
+                    psi.push(term.psi(reduced_temperature));
+                    psi_t.push(term.psi_t(reduced_temperature));
+                }
+                continue;
+            }
+            if self.associating
                 && let Some(record) = &component.association
                 && record.has_fitted_set(family)
             {
@@ -1470,6 +1517,7 @@ impl Mixture {
         side: RootSide,
         what: &str,
     ) -> Result<f64> {
+        let mut seed = seed;
         /// The zero of `f` in `[lo, hi]`, by bisection. The count is fixed rather than
         /// converged on a residual: near the covolume `f` is a difference of two large
         /// terms, and a bisection that stopped at an absolute tolerance there would stop
@@ -1479,7 +1527,14 @@ impl Mixture {
             let sign = f(lo)?.signum();
             for _ in 0..200 {
                 let mid = 0.5 * (lo + hi);
-                if f(mid)?.signum() == sign {
+                if mid == lo || mid == hi {
+                    return Ok(mid);
+                }
+                let value = f(mid)?;
+                if value == 0.0 || (hi - lo) <= 1.0e-15 * 1.0_f64.max(lo.abs()).max(hi.abs()) {
+                    return Ok(mid);
+                }
+                if value.signum() == sign {
                     lo = mid;
                 } else {
                     hi = mid;
@@ -1508,7 +1563,8 @@ impl Mixture {
                 let z_try = floor * (seed / floor).powf((step as f64) / (steps as f64));
                 let value = residual(z_try)?;
                 if previous_value.signum() != value.signum() {
-                    return bisect(&residual, previous, z_try);
+                    seed = 0.5 * (previous + z_try);
+                    break;
                 }
                 previous = z_try;
                 previous_value = value;
@@ -1623,6 +1679,7 @@ impl Mixture {
                     .sum::<f64>()
             })
             .collect();
+        let asymmetric_kij_terms = self.asymmetric_kij_terms(reduced, x);
 
         let i_term = self.cubic.i_term(z, b_mix);
         let coefficient = self.cubic.coefficient(a_mix, b_mix);
@@ -1656,8 +1713,10 @@ impl Mixture {
                     let b_ratio = reduced.b[i] / b_mix;
                     // The factor that is 1 for a pure component: `2 * sum_j x_j A_ij / A
                     // - B_i / B`. At N = 1 the sum is `A_11 = A` with `k11 = 0`, so it is
-                    // `2 - 1`, and this whole expression becomes `pr_departure`'s.
-                    let factor = 2.0 * cross[i] / a_mix - b_ratio;
+                    // `2 - 1`, and this whole expression becomes `pr_departure`'s. The
+                    // directional CPA rule adds the `A2` composition derivative of its
+                    // kij, which is zero for every symmetric rule.
+                    let factor = (2.0 * cross[i] + asymmetric_kij_terms[i]) / a_mix - b_ratio;
                     b_ratio * z_minus_one - ln_z_minus_b - coefficient * factor * i_term
                 })
                 .collect(),
@@ -1729,18 +1788,32 @@ impl Mixture {
         let mut weight_total = 0.0;
         let mut weighted_psi = 0.0;
         let mut weighted_psi_t = 0.0;
+        let t_dkij = self.mixing_rule.t_d_effective_kij(reduced.t_kelvin);
+        let t2_d2kij = self.mixing_rule.t2_d2_effective_kij(reduced.t_kelvin);
         for i in 0..n {
             for j in 0..n {
-                let weight =
-                    x[i] * x[j] * (1.0 - kij[i * n + j]) * (reduced.a[i] * reduced.a[j]).sqrt();
-                let psi_pair = 0.5 * (reduced.psi[i] + reduced.psi[j]);
+                let one_minus_kij = 1.0 - kij[i * n + j];
+                let weight = x[i] * x[j] * one_minus_kij * (reduced.a[i] * reduced.a[j]).sqrt();
+                let kij_t = if one_minus_kij.abs() > 1.0e-30 {
+                    t_dkij[i * n + j] / one_minus_kij
+                } else {
+                    0.0
+                };
+                let t_d_kij_t = if one_minus_kij.abs() > 1.0e-30 {
+                    (t_dkij[i * n + j] + t2_d2kij[i * n + j]) / one_minus_kij + kij_t * kij_t
+                } else {
+                    0.0
+                };
+                let psi_pair = 0.5 * (reduced.psi[i] + reduced.psi[j]) - kij_t;
                 weight_total += weight;
                 weighted_psi += weight * psi_pair;
                 // `T*d(weight*psi_pair)/dT` for this pair. The weight carries
                 // `sqrt(A_i A_j)`, whose logarithmic derivative is `psi_pair - 2`, and
-                // `psi_pair` carries the two components' own derivatives.
+                // `psi_pair` carries the two components' own derivatives plus the
+                // interaction parameter's temperature derivative.
                 weighted_psi_t += weight
-                    * ((psi_pair - 2.0) * psi_pair + 0.5 * (reduced.psi_t[i] + reduced.psi_t[j]));
+                    * ((psi_pair - 2.0) * psi_pair + 0.5 * (reduced.psi_t[i] + reduced.psi_t[j])
+                        - t_d_kij_t);
             }
         }
         let psi_bar = weighted_psi / weight_total;
@@ -1962,6 +2035,14 @@ impl Mixture {
                      the *phase composition*, so its `A_ij` carries a composition \
                      derivative this classical one does not have. The derivative \
                      surface covers the rules whose matrix is fixed by the state",
+                ));
+            }
+            MixingRule::ClassicT2x { .. } => {
+                return Err(AzothError::invalid_input(
+                    "mixing_rule",
+                    "the directional CPA rule resolves its interaction matrix against \
+                     the *phase composition*, so its `A_ij` carries a composition \
+                     derivative this classical surface does not have",
                 ));
             }
             _ => {}
@@ -2242,10 +2323,44 @@ impl Mixture {
     /// The phase-independent rules resolve their matrix in [`Self::reduced_parameters`];
     /// this returns it untouched. The Soreide-Whitson rule resolves here, against the
     /// phase composition, because its salinity correlation is phase-dependent.
-    fn phase_kij(&self, reduced: &ReducedParameters, x: &[f64]) -> Vec<f64> {
+    pub(crate) fn phase_kij(&self, reduced: &ReducedParameters, x: &[f64]) -> Vec<f64> {
         let acentric: Vec<f64> = self.components.iter().map(|c| c.omega).collect();
-        self.mixing_rule
-            .phase_kij(&reduced.kij, &reduced.reduced_temperatures, &acentric, x)
+        self.mixing_rule.phase_kij_at(
+            &reduced.kij,
+            &reduced.reduced_temperatures,
+            &acentric,
+            x,
+            reduced.t_kelvin,
+        )
+    }
+
+    /// The `A2` composition-derivative terms of NeqSim's directional CPA rule.
+    fn asymmetric_kij_terms(&self, reduced: &ReducedParameters, x: &[f64]) -> Vec<f64> {
+        let MixingRule::ClassicT2x { kij, kij_ji, .. } = &self.mixing_rule else {
+            return vec![0.0; self.len()];
+        };
+        let n = self.len();
+        let mut terms = vec![0.0; n];
+        for i in 0..n {
+            for j in 0..n {
+                if i == j {
+                    continue;
+                }
+                let kij_dir = kij[i * n + j];
+                let kji_dir = kij_ji[i * n + j];
+                if (kij_dir - kji_dir).abs() < 1.0e-10 {
+                    continue;
+                }
+                let tot = x[i] + x[j];
+                if tot <= 1.0e-100 {
+                    continue;
+                }
+                let mixed = (x[i] * kij_dir + x[j] * kji_dir) / tot;
+                let root = (reduced.a[i] * reduced.a[j]).sqrt();
+                terms[i] += -2.0 * x[i] * x[j] * root * (kij_dir - mixed) / tot;
+            }
+        }
+        terms
     }
 
     /// The GE-model attraction coefficients `A_i/B_i - ln gamma_i / Lambda`.
