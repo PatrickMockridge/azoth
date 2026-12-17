@@ -5,7 +5,7 @@ Do not edit. A row is checked when every class it names is named by a spec.
 
 - open rows: 4
 - open classes: 57
-- remaining not-ported columns: 107
+- remaining not-ported columns: 85
 
 ## Tier 4 — batch 4.1 (762 loc)
 
@@ -168,25 +168,3 @@ No checkbox: these classes are plumbing, dead, or excluded.
 - [ ] neqsim/UNIFACcompUMRPRU.csv.CompNumber
 - [ ] neqsim/UNIFACcompUMRPRU.csv.qUNIQUAQ
 - [ ] neqsim/UNIFACcompUMRPRU.csv.rUNIQUAQ
-- [ ] neqsim/ISO6976constants2016.csv.ID
-- [ ] neqsim/ISO6976constants2016.csv.ComponentName
-- [ ] neqsim/ISO6976constants2016.csv.MolarMass
-- [ ] neqsim/ISO6976constants2016.csv.Z0
-- [ ] neqsim/ISO6976constants2016.csv.Z15
-- [ ] neqsim/ISO6976constants2016.csv.Z60F
-- [ ] neqsim/ISO6976constants2016.csv.Z20
-- [ ] neqsim/ISO6976constants2016.csv.srtb0
-- [ ] neqsim/ISO6976constants2016.csv.srtb15
-- [ ] neqsim/ISO6976constants2016.csv.srtb60F
-- [ ] neqsim/ISO6976constants2016.csv.srtb20
-- [ ] neqsim/ISO6976constants2016.csv.Hsupmolar0
-- [ ] neqsim/ISO6976constants2016.csv.Hsupmolar15
-- [ ] neqsim/ISO6976constants2016.csv.Hsupmolar20
-- [ ] neqsim/ISO6976constants2016.csv.Hsupmolar25
-- [ ] neqsim/ISO6976constants2016.csv.Hsupmolar60F
-- [ ] neqsim/ISO6976constants2016.csv.Hinfmolar0
-- [ ] neqsim/ISO6976constants2016.csv.Hinfmolar15
-- [ ] neqsim/ISO6976constants2016.csv.Hinfmolar20
-- [ ] neqsim/ISO6976constants2016.csv.Hinfmolar25
-- [ ] neqsim/ISO6976constants2016.csv.Hinfmolar60F
-- [ ] neqsim/ISO6976constants2016.csv.numberOfCarbon

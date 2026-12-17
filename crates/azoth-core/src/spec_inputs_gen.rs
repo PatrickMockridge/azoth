@@ -582,6 +582,7 @@
 //!   - specs/models/reactions/reactive_tp_flash.toml
 //!   - specs/models/reactions/reference_potentials.toml
 //!   - specs/models/standards/iso6976.toml
+//!   - specs/models/standards/iso6976_2016.toml
 //!   - specs/calcs/thermal/boiling_heat_transfer.toml
 //!   - specs/calcs/thermal/conduction_plane_wall.toml
 //!   - specs/calcs/thermal/fouling_model.toml
@@ -10024,6 +10025,17 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
     ),
     (
         "standards.iso6976",
+        "energy_reference_temperature",
+        "thermodynamic_temperature",
+    ),
+    ("standards.iso6976_2016", "z", "dimensionless"),
+    (
+        "standards.iso6976_2016",
+        "volumetric_reference_temperature",
+        "thermodynamic_temperature",
+    ),
+    (
+        "standards.iso6976_2016",
         "energy_reference_temperature",
         "thermodynamic_temperature",
     ),

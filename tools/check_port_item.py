@@ -98,6 +98,10 @@ def check(root: Path = ROOT, revision_range: str = "origin/main..HEAD") -> list[
             problems.append(f"Port-Item {item!r} names no backlog row")
             continue
         scope.update(str(name) for name in row.get("classes", []))
+    known = {str(name) for row in rows.values() for name in row.get("classes", [])}
+    scope_index = root / backlog.SCOPE_REL
+    if scope_index.exists():
+        known.update(backlog.scope(root))
 
     specs = per_spec(root)
     added: dict[str, set[str]] = {}
@@ -119,7 +123,7 @@ def check(root: Path = ROOT, revision_range: str = "origin/main..HEAD") -> list[
             owners.setdefault(name, set()).add(path)
 
     for path in changed:
-        new = added[path] - covered_at_base
+        new = (added[path] - covered_at_base) & known
         if not new:
             continue
         if not ids:

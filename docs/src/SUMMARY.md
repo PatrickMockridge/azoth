@@ -599,6 +599,7 @@
   - [Reference potentials from an independent reaction basis](./reactions/reference_potentials.md)
 - [Standards](./standards/index.md)
   - [Calorific values and density of a natural gas (ISO 6976)](./standards/iso6976.md)
+  - [Calorific values and density of a natural gas (ISO 6976:2016)](./standards/iso6976_2016.md)
 - [Heat transfer](./thermal/index.md)
   - [Flow boiling heat transfer, Chen and Gungor-Winterton](./thermal/boiling_heat_transfer.md)
   - [Steady conduction through a plane wall](./thermal/conduction_plane_wall.md)

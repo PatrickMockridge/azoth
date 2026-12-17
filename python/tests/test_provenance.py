@@ -238,8 +238,8 @@ def test_the_block_exists_for_every_registered_id() -> None:
     # 586-587: the AmineSystem flash and bubble-point accessors; 588: the TEG absorber;
     # 589: the UMR-CPA volume-translated phase; 590: the term-19 UMR-PRU-MC flash;
     # 591-593: the solid Helmholtz phase, solid density and PH solid flash; 594: the
-    # databank-backed pure-component heat of vaporization.
-    assert len(registered) == 594
+    # databank-backed pure-component heat of vaporization; 595: the ISO 6976:2016 revision.
+    assert len(registered) == 595
 
 
 def test_the_rust_table_carries_exactly_the_same_ids() -> None:

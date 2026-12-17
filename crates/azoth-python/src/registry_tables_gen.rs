@@ -601,6 +601,7 @@ pub fn result_fields(calc_id: &str) -> Vec<String> {
         "reactions.reactive_tp_flash" => azoth_reactions::reactive_tp_flash::ReactiveTpFlashResult::FIELDS.to_vec(),
         "reactions.reference_potentials" => azoth_reactions::reference_potentials::ReferencePotentialsResult::FIELDS.to_vec(),
         "standards.iso6976" => azoth_standards::results::Iso6976Result::FIELDS.to_vec(),
+        "standards.iso6976_2016" => azoth_standards::results::Iso69762016Result::FIELDS.to_vec(),
         "thermal.boiling_heat_transfer" => azoth_thermal::results::BoilingHeatTransferResult::FIELDS.to_vec(),
         "thermal.conduction_plane_wall" => azoth_thermal::results::ConductionPlaneWallResult::FIELDS.to_vec(),
         "thermal.fouling_model" => azoth_thermal::results::FoulingModelResult::FIELDS.to_vec(),

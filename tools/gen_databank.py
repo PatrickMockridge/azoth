@@ -316,10 +316,10 @@ PLUS_FRACTION_SOURCE = (
 #: against `890.580` kJ/mol at 25 °C - a revision of the constants moves them, which is what
 #: a revision is for. `unit_ops.flare`'s duty is
 #: `Stream.LCV()` and `Stream.LCV()` builds `new Standard_ISO6976(fluid, 0, 15.55,
-#: "volume")`, so the table the flare reads is this one. Compiling the 2016 file instead
-#: would be porting the sibling class, and the port would then disagree with the machine it
-#: is porting.
+#: "volume")`, so the table the flare reads is this one. The 2016 file is a separate table
+#: for the separate `standards.iso6976_2016` model, not a replacement.
 ISO6976_CONSTANTS = ("ISO6976constants.csv", "iso6976.csv")
+ISO6976_2016_CONSTANTS = ("ISO6976constants2016.csv", "iso6976_2016.csv")
 
 #: Where the compiled standard constants go.
 STANDARDS_DIR = ROOT / "data" / "standards"
@@ -470,6 +470,11 @@ def _file_upstream(file_id: str, key: str) -> str:
 ISO6976_CITATION = (
     f"NeqSim master ({NEQSIM_COMMIT[:7]}) ISO6976constants.csv (Equinor/NTNU), Apache-2.0, "
     f"retrieved {_upstream('retrieved')}"
+)
+
+ISO6976_2016_CITATION = (
+    f"NeqSim master ({NEQSIM_COMMIT[:7]}) ISO6976constants2016.csv (Equinor/NTNU), "
+    f"Apache-2.0, retrieved {_upstream('retrieved')}"
 )
 
 #: The reactor database's own citation: one pin and two files, because the table is the
@@ -1038,6 +1043,31 @@ ISO6976_HEADER = (
     "citation",
 )
 
+ISO6976_2016_HEADER = (
+    "name",
+    "molar_mass_kg_per_mol",
+    "compression_factor_0c",
+    "compression_factor_15c",
+    "compression_factor_60f",
+    "compression_factor_20c",
+    "summation_factor_0c",
+    "summation_factor_15c",
+    "summation_factor_60f",
+    "summation_factor_20c",
+    "superior_calorific_value_j_per_mol_0c",
+    "superior_calorific_value_j_per_mol_15c",
+    "superior_calorific_value_j_per_mol_20c",
+    "superior_calorific_value_j_per_mol_25c",
+    "superior_calorific_value_j_per_mol_60f",
+    "inferior_calorific_value_j_per_mol_0c",
+    "inferior_calorific_value_j_per_mol_15c",
+    "inferior_calorific_value_j_per_mol_20c",
+    "inferior_calorific_value_j_per_mol_25c",
+    "inferior_calorific_value_j_per_mol_60f",
+    "carbon_count",
+    "citation",
+)
+
 #: NeqSim column -> compiled column, for the fields that cross unchanged in value.
 ISO6976_PASSTHROUGH = {
     "Z0": "compression_factor_0c",
@@ -1046,6 +1076,12 @@ ISO6976_PASSTHROUGH = {
     "srtb0": "summation_factor_0c",
     "srtb15": "summation_factor_15c",
     "srtb20": "summation_factor_20c",
+}
+
+ISO6976_2016_PASSTHROUGH = {
+    **ISO6976_PASSTHROUGH,
+    "Z60F": "compression_factor_60f",
+    "srtb60F": "summation_factor_60f",
 }
 
 #: The calorific values, whose NeqSim columns are in kJ/mol and whose compiled columns are
@@ -1065,7 +1101,12 @@ ISO6976_CALORIFIC = {
 
 
 def build_iso6976(
-    source: Path, components: set[str]
+    source: Path,
+    components: set[str],
+    *,
+    header: tuple[str, ...] = ISO6976_HEADER,
+    passthrough: dict[str, str] | None = None,
+    citation: str = ISO6976_CITATION,
 ) -> tuple[tuple[str, ...], list[dict[str, str]]]:
     """The standard's gas-quality constants, for the components the databank carries.
 
@@ -1082,6 +1123,7 @@ def build_iso6976(
     monoxide and the rest - and a composition is built from databank names, so those rows
     are unreachable rather than merely unused.
     """
+    passthrough = ISO6976_PASSTHROUGH if passthrough is None else passthrough
     rows: list[dict[str, str]] = []
     skipped: list[str] = []
     reader = csv.DictReader(source.open(encoding="utf-8"))
@@ -1090,8 +1132,8 @@ def build_iso6976(
         if name not in components:
             skipped.append(row["ComponentName"])
             continue
-        values = {"name": name, "citation": ISO6976_CITATION}
-        for upstream, compiled in ISO6976_PASSTHROUGH.items():
+        values = {"name": name, "citation": citation}
+        for upstream, compiled in passthrough.items():
             values[compiled] = repr(float(row[upstream]))
         for upstream, compiled in ISO6976_CALORIFIC.items():
             values[compiled] = repr(float(row[upstream]) * 1000.0)
@@ -1101,7 +1143,27 @@ def build_iso6976(
     if not rows:
         raise ValueError(f"{source.name}: no row matched a component the databank carries")
     rows.sort(key=lambda row: row["name"])
-    return ISO6976_HEADER, rows
+    return header, rows
+
+
+def build_iso6976_2016(
+    source: Path, components: set[str]
+) -> tuple[tuple[str, ...], list[dict[str, str]]]:
+    """The 2016 revision's gas-quality constants, for the components the databank carries."""
+    with source.open(encoding="utf-8") as handle:
+        source_rows = sum(1 for _ in handle) - 1
+    if source_rows != 56:
+        raise ValueError(f"{source.name}: expected 56 source rows, got {source_rows}")
+    header, rows = build_iso6976(
+        source,
+        components,
+        header=ISO6976_2016_HEADER,
+        passthrough=ISO6976_2016_PASSTHROUGH,
+        citation=ISO6976_2016_CITATION,
+    )
+    if len(rows) != 40:
+        raise ValueError(f"{source.name}: expected 40 databank component rows, got {len(rows)}")
+    return header, rows
 
 
 #: The compiled columns that carry an element count or charge, and the twelve that carry
@@ -1572,6 +1634,9 @@ def main(argv: list[str] | None = None) -> int:
 
     kij = build_kij(resources, {row["name"] for row in components})
     iso6976 = build_iso6976(SOURCES / ISO6976_CONSTANTS[0], {row["name"] for row in components})
+    iso6976_2016 = build_iso6976_2016(
+        SOURCES / ISO6976_2016_CONSTANTS[0], {row["name"] for row in components}
+    )
     reactor = build_gibbs_reactor(SOURCES, {row["name"] for row in components})
     coeffs = build_gibbs_coeffs(SOURCES, {row["name"] for row in reactor[1]})
 
@@ -1604,6 +1669,7 @@ def main(argv: list[str] | None = None) -> int:
         (OUT_DIR / FURST_CONSTANTS[2], *furst, render),
         (CHARACTERIZATION_DIR / PLUS_FRACTION_SOURCE[2], *plus_fraction, render),
         (STANDARDS_DIR / ISO6976_CONSTANTS[1], *iso6976, render),
+        (STANDARDS_DIR / ISO6976_2016_CONSTANTS[1], *iso6976_2016, render),
         (REACTORS_DIR / GIBBS_REACTOR[1], *reactor, render),
         (REACTORS_DIR / GIBBS_COEFFS[1], *coeffs, render),
         (

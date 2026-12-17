@@ -46143,6 +46143,87 @@ impl From<&azoth_standards::results::Iso6976Result> for PyIso6976Result {
         }
     }
 }
+/// Result of `standards.iso6976_2016`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "Iso69762016Result"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyIso69762016Result {
+    /// the mixture's molar mass, `sum z_i M_i`.
+    #[pyo3(get)]
+    pub molar_mass: PyQty,
+    /// the mixture's compression factor at the volumetric reference temperature, `1 - (sum z_i sqrt(b_i))**2`.
+    #[pyo3(get)]
+    pub compression_factor: f64,
+    /// the mixture's density relative to dry air at the volumetric reference temperature: `sum z_i M_i / M_air * Z_air / Z`.
+    #[pyo3(get)]
+    pub relative_density: f64,
+    /// the density of an ideal gas of this molar mass at the reference pressure and volumetric reference temperature, `P M / (R T)`.
+    #[pyo3(get)]
+    pub density_ideal: PyQty,
+    /// the ideal density divided by the mixture compression factor, the standard's real-gas density.
+    #[pyo3(get)]
+    pub density_real: PyQty,
+    /// the mixture's superior (gross) molar calorific value, `sum z_i Hsup_i`, at the energy reference temperature.
+    #[pyo3(get)]
+    pub superior_calorific_value: PyQty,
+    /// the mixture's inferior (net) molar calorific value, `sum z_i Hinf_i`, at the energy reference temperature.
+    #[pyo3(get)]
+    pub inferior_calorific_value: PyQty,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyIso69762016Result {
+    fn __repr__(&self) -> String {
+        format!(
+            "Iso69762016Result(molar_mass={:?}, compression_factor={:?}, relative_density={:?}, density_ideal={:?}, density_real={:?}, superior_calorific_value={:?}, inferior_calorific_value={:?}, {} warning(s))",
+            self.molar_mass,
+            self.compression_factor,
+            self.relative_density,
+            self.density_ideal,
+            self.density_real,
+            self.superior_calorific_value,
+            self.inferior_calorific_value,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_standards::results::Iso69762016Result> for PyIso69762016Result {
+    fn from(r: &azoth_standards::results::Iso69762016Result) -> Self {
+        Self {
+            molar_mass: PyQty {
+                magnitude_si: r.molar_mass.value,
+                unit: "kg/mol".to_string(),
+            },
+            compression_factor: r.compression_factor.value,
+            relative_density: r.relative_density.value,
+            density_ideal: PyQty {
+                magnitude_si: r.density_ideal.value,
+                unit: "kg/m**3".to_string(),
+            },
+            density_real: PyQty {
+                magnitude_si: r.density_real.value,
+                unit: "kg/m**3".to_string(),
+            },
+            superior_calorific_value: PyQty {
+                magnitude_si: r.superior_calorific_value.value,
+                unit: "J/mol".to_string(),
+            },
+            inferior_calorific_value: PyQty {
+                magnitude_si: r.inferior_calorific_value.value,
+                unit: "J/mol".to_string(),
+            },
+            warnings: transport(&r.warnings),
+        }
+    }
+}
 /// Result of `thermal.boiling_heat_transfer`, transported.
 #[pyclass(
     frozen,

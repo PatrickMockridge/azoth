@@ -46,3 +46,42 @@ impl CalcResult for Iso6976Result {
         &self.warnings
     }
 }
+
+/// Result of `standards.iso6976_2016`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct Iso69762016Result {
+    /// The mixture's molar mass.
+    pub molar_mass: MolarMass,
+    /// The mixture's compression factor at the volumetric reference temperature.
+    pub compression_factor: Ratio,
+    /// Density relative to dry air at the volumetric reference temperature.
+    pub relative_density: Ratio,
+    /// The ideal-gas density at the reference pressure and volumetric reference temperature.
+    pub density_ideal: MassDensity,
+    /// The real-gas density there, which is the ideal one over the compression factor.
+    pub density_real: MassDensity,
+    /// Superior (gross) molar calorific value at the energy reference temperature.
+    pub superior_calorific_value: MolarEnergy,
+    /// Inferior (net) molar calorific value at the energy reference temperature.
+    pub inferior_calorific_value: MolarEnergy,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for Iso69762016Result {
+    const CALC_ID: &'static str = "standards.iso6976_2016";
+    const FIELDS: &'static [&'static str] = &[
+        "molar_mass",
+        "compression_factor",
+        "relative_density",
+        "density_ideal",
+        "density_real",
+        "superior_calorific_value",
+        "inferior_calorific_value",
+        "warnings",
+    ];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}

@@ -1,0 +1,109 @@
+model = "standards.iso6976_2016"
+
+[[cases]]
+id = "test_gas_0_15_55"
+tolerance = 1e-09
+source = "NeqSim master, `Standard_ISO6976_2016` on the test gas methane/ethane/nitrogen/CO2 at the volumetric reference 0.0 C and the energy reference 15.55 C, from `validation/neqsim/captures/iso6976_2016_probe.tsv`. The reference type is `molar` and the reference state `real`; the capture prints g/mol and kJ/mol and this case states SI."
+[cases.inputs]
+components = ["methane", "ethane", "nitrogen", "CO2"]
+z = [0.9477767165770071, 0.02605671694317219, 0.010511990382062793, 0.01565457609775795]
+volumetric_reference_temperature = 273.15
+energy_reference_temperature = 288.7
+[cases.expected]
+molar_mass = 0.01697159718679405
+compression_factor = 0.9974581843581334
+relative_density = 0.5870771657884608
+density_ideal = 0.7571884226206144
+density_real = 0.759117960526703
+superior_calorific_value = 885607.1870279902
+inferior_calorific_value = 798001.5114991105
+
+[[cases]]
+id = "test_gas_15_55_15_55"
+tolerance = 1e-09
+source = "NeqSim master, `Standard_ISO6976_2016` on the test gas at the volumetric reference 15.55 C and the energy reference 15.55 C, from `validation/neqsim/captures/iso6976_2016_probe.tsv`. This exercises the explicit 60 F summation column and the 60 F air compression factor. The reference type is `molar` and the reference state `real`."
+[cases.inputs]
+components = ["methane", "ethane", "nitrogen", "CO2"]
+z = [0.9477767165770071, 0.02605671694317219, 0.010511990382062793, 0.01565457609775795]
+volumetric_reference_temperature = 288.7
+energy_reference_temperature = 288.7
+[cases.expected]
+molar_mass = 0.01697159718679405
+compression_factor = 0.9979032915991916
+relative_density = 0.5869221669165331
+density_ideal = 0.7164046333177029
+density_real = 0.717909880996211
+superior_calorific_value = 885607.1870279902
+inferior_calorific_value = 798001.5114991105
+
+[[cases]]
+id = "test_gas_15_25"
+tolerance = 1e-09
+source = "NeqSim master, `Standard_ISO6976_2016` on the test gas at the volumetric reference 15.0 C and the energy reference 25.0 C, from `validation/neqsim/captures/iso6976_2016_probe.tsv`. The reference type is `molar` and the reference state `real`."
+[cases.inputs]
+components = ["methane", "ethane", "nitrogen", "CO2"]
+z = [0.9477767165770071, 0.02605671694317219, 0.010511990382062793, 0.01565457609775795]
+volumetric_reference_temperature = 288.15
+energy_reference_temperature = 298.15
+[cases.expected]
+molar_mass = 0.01697159718679405
+compression_factor = 0.9978890055467821
+relative_density = 0.5869270464659929
+density_ideal = 0.7177720549672768
+density_real = 0.7192904731663835
+superior_calorific_value = 884737.4458151903
+inferior_calorific_value = 797911.2608183993
+
+[[cases]]
+id = "test_gas_20_25"
+tolerance = 1e-09
+source = "NeqSim master, `Standard_ISO6976_2016` on the test gas at the volumetric reference 20.0 C and the energy reference 25.0 C, from `validation/neqsim/captures/iso6976_2016_probe.tsv`. The reference type is `molar` and the reference state `real`."
+[cases.inputs]
+components = ["methane", "ethane", "nitrogen", "CO2"]
+z = [0.9477767165770071, 0.02605671694317219, 0.010511990382062793, 0.01565457609775795]
+volumetric_reference_temperature = 293.15
+energy_reference_temperature = 298.15
+[cases.expected]
+molar_mass = 0.01697159718679405
+compression_factor = 0.9980149082808805
+relative_density = 0.5868823583033496
+density_ideal = 0.7055296525288105
+density_real = 0.7069329793320551
+superior_calorific_value = 884737.4458151903
+inferior_calorific_value = 797911.2608183993
+
+[[cases]]
+id = "methane_butane_15_55_15_55"
+tolerance = 1e-09
+source = "NeqSim master, `Standard_ISO6976_2016` on 0.9/0.1 methane/n-butane at the volumetric reference 15.55 C and the energy reference 15.55 C, from `validation/neqsim/captures/iso6976_2016_probe.tsv`. The reference type is `molar` and the reference state `real`."
+[cases.inputs]
+components = ["methane", "n-butane"]
+z = [0.9, 0.1]
+volumetric_reference_temperature = 288.7
+energy_reference_temperature = 288.7
+[cases.expected]
+molar_mass = 0.020250434
+compression_factor = 0.996604257471
+relative_density = 0.701225739578401
+density_ideal = 0.854810810356902
+density_real = 0.8577234182463604
+superior_calorific_value = 1090277.0
+inferior_calorific_value = 988179.0000000001
+
+[[cases]]
+id = "sales_gas_15_25"
+tolerance = 1e-09
+source = "NeqSim master, `Standard_ISO6976_2016` on a sales gas - 0.85/0.07/0.03/0.02/0.03 methane/ethane/propane/n-butane/nitrogen at the volumetric reference 15.0 C and the energy reference 25.0 C, from `validation/neqsim/captures/iso6976_2016_probe.tsv`. The reference type is `molar` and the reference state `real`."
+[cases.inputs]
+components = ["methane", "ethane", "propane", "n-butane", "nitrogen"]
+z = [0.85, 0.07, 0.03, 0.02, 0.03]
+volumetric_reference_temperature = 288.15
+energy_reference_temperature = 298.15
+[cases.expected]
+molar_mass = 0.0190666384
+compression_factor = 0.997244064991
+relative_density = 0.6598060829111106
+density_ideal = 0.8063766818797092
+density_real = 0.8086051451075686
+superior_calorific_value = 990364.4
+inferior_calorific_value = 896654.5000000001

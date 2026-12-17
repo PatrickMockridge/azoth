@@ -59,6 +59,11 @@ def repository(tmp_path: Path, classes: str) -> Path:
     root = tmp_path / "repo"
     (root / "specs" / "calcs" / "eos").mkdir(parents=True)
     (root / "databank").mkdir()
+    (root / "data" / "neqsim").mkdir(parents=True)
+    (root / "data" / "neqsim" / "port_scope.toml").write_text(
+        '[[class]]\nname = "Alpha"\n[[class]]\nname = "Beta"\n[[class]]\nname = "Gamma"\n',
+        encoding="utf-8",
+    )
     (root / "databank" / "port_backlog.toml").write_text(BACKLOG % classes, encoding="utf-8")
     (root / "specs" / "calcs" / "eos" / "example.toml").write_text(BASE_SPEC, encoding="utf-8")
     git(root, "init")
@@ -86,6 +91,18 @@ def test_a_new_class_with_no_trailer_is_refused(tmp_path: Path) -> None:
     commit(root, "add beta")
     problems = check.check(root, "HEAD^..HEAD")
     assert any("no Port-Item" in problem for problem in problems)
+
+
+def test_a_class_outside_the_port_scope_needs_no_trailer(tmp_path: Path) -> None:
+    """A standards class outside the physics scope has no backlog row to name."""
+    root = repository(tmp_path, "Gamma")
+    path = root / "specs" / "calcs" / "eos" / "example.toml"
+    path.write_text(
+        NEXT_SPEC.replace('class = "Beta"', 'class = "Delta"').replace('"Beta.run"', '"Delta.run"'),
+        encoding="utf-8",
+    )
+    commit(root, "add delta")
+    assert check.check(root, "HEAD^..HEAD") == []
 
 
 def test_a_new_class_outside_the_item_is_refused(tmp_path: Path) -> None:

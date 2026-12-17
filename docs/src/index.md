@@ -705,6 +705,7 @@ Five sections, and the difference between them is the point:
 *Models* — whose specs fix a procedure rather than an equation:
 
 - [`standards.iso6976`](./standards/iso6976.md) — Calorific values and density of a natural gas (ISO 6976)
+- [`standards.iso6976_2016`](./standards/iso6976_2016.md) — Calorific values and density of a natural gas (ISO 6976:2016)
 
 **Heat transfer** - [`thermal/index.md`](./thermal/index.md):
 

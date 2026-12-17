@@ -7,12 +7,15 @@
 //! because `unit_ops.flare`'s duty reads it through `Stream.LCV()`.
 //!
 //! * [`iso6976`] - calorific values and density from a composition
+//! * [`iso6976_2016`] - the 2016 revision of the same standard
 //! * [`iso6976_constants`] - the standard's per-component table, compiled from NeqSim
 
 pub mod iso6976;
+pub mod iso6976_2016;
 pub mod iso6976_constants;
 pub mod model_gen;
 pub mod results;
 
 pub use iso6976::iso6976;
-pub use results::Iso6976Result;
+pub use iso6976_2016::iso6976_2016;
+pub use results::{Iso6976Result, Iso69762016Result};

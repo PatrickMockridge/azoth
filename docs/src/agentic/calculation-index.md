@@ -621,6 +621,7 @@ Every registered calculation and model, grouped by namespace, with what it is fo
 | id | Purpose | Verification | Covering skill |
 |---|---|---|---|
 | [`standards.iso6976`](../standards/iso6976.md) | Calorific values and density of a natural gas (ISO 6976) | `partially_verified` | — |
+| [`standards.iso6976_2016`](../standards/iso6976_2016.md) | The 2016 revision of ISO 6976's calorific values, density and relative density from composition. | `partially_verified` | — |
 
 ## Heat transfer
 

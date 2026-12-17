@@ -10,10 +10,10 @@ See :func:`azoth.standards.iso6976`.
 
 from __future__ import annotations
 
-from azoth.core.result import Iso6976Result
+from azoth.core.result import Iso6976Result, Iso69762016Result
 from azoth.core.units import Q
 
-__all__ = ["Iso6976Result", "iso6976"]
+__all__ = ["Iso6976Result", "Iso69762016Result", "iso6976", "iso6976_2016"]
 
 
 def iso6976(
@@ -34,6 +34,29 @@ def iso6976(
     from azoth._dispatch import resolve
 
     return resolve("standards.iso6976")(  # type: ignore[no-any-return]
+        components=components,
+        z=z,
+        volumetric_reference_temperature=volumetric_reference_temperature,
+        energy_reference_temperature=energy_reference_temperature,
+    )
+
+
+def iso6976_2016(
+    components: list[str],
+    z: list[float],
+    volumetric_reference_temperature: float | Q,
+    energy_reference_temperature: float | Q,
+) -> Iso69762016Result:
+    """The calorific values and density of a natural gas, by ISO 6976:2016.
+
+    The 2016 revision reads its own table and constants. The reference temperatures are in
+    kelvin; the volumetric set is 0, 15, 15.55 and 20 C, and the energy set adds 25 C.
+
+    See :func:`azoth.standards.reference.iso6976_2016`.
+    """
+    from azoth._dispatch import resolve
+
+    return resolve("standards.iso6976_2016")(  # type: ignore[no-any-return]
         components=components,
         z=z,
         volumetric_reference_temperature=volumetric_reference_temperature,
