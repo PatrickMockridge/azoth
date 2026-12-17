@@ -760,3 +760,31 @@ class AlarpVerdict(StrEnum):
 
     IMPLEMENT = "implement"
     REJECT = "reject"
+
+
+class CompatibilityVerdict(StrEnum):
+    """Overall verdict of a production-chemical compatibility assessment."""
+
+    COMPATIBLE = "compatible"
+    CAUTION = "caution"
+    INCOMPATIBLE = "incompatible"
+
+
+class CompatibilitySeverity(StrEnum):
+    """Severity of an interaction rule or compatibility issue."""
+
+    HIGH = "high"
+    MEDIUM = "medium"
+    LOW = "low"
+    INFO = "info"
+
+
+class MatrixLabel(StrEnum):
+    """One cell's label in the pairwise interaction matrix."""
+
+    SELF = "self"
+    OK = "ok"
+    HIGH = "high"
+    MEDIUM = "medium"
+    LOW = "low"
+    INFO = "info"

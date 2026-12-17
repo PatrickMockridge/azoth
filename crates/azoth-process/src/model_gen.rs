@@ -17,6 +17,7 @@
 //!   - specs/models/process/bow_tie.toml
 //!   - specs/models/process/bubble_transfer_zone_release.toml
 //!   - specs/models/process/check_valve_leak_relief.toml
+//!   - specs/models/process/chemical_compatibility_assessor.toml
 //!   - specs/models/process/co2_capture_template.toml
 //!   - specs/models/process/co2_tax_schedule.toml
 //!   - specs/models/process/component_selective_release.toml
@@ -10964,6 +10965,1715 @@ pub static CHECK_VALVE_LEAK_RELIEF_SPEC: ModelSpec = ModelSpec {
     algorithm: Some(&CHECK_VALVE_LEAK_RELIEF_ALGORITHM),
     checks: CHECK_VALVE_LEAK_RELIEF_CHECKS,
     cases: CHECK_VALVE_LEAK_RELIEF_CASES,
+};
+
+static CHEMICAL_COMPATIBILITY_ASSESSOR_CHECKS: &[SpecCheck] = &[];
+
+static CHEMICAL_COMPATIBILITY_ASSESSOR_CASES: &[TestCase] = &[
+    TestCase {
+        id: "thermal_exceeded",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[
+            ("temperature", 333.15),
+            ("calcium", 0.0),
+            ("iron", 0.0),
+            ("bicarbonate", 0.0),
+        ],
+        flags: &[],
+        lists: &[],
+        strings: &[("material", "carbon_steel")],
+        vectors: &[],
+        matrices: &[],
+        expected: &[],
+        expected_vectors: &[],
+        expected_strings: &[("verdict", "incompatible"), ("highest_severity", "high")],
+        records: &[(
+            "chemicals",
+            &[&[
+                RecordField {
+                    name: "name",
+                    value: FieldValue::Name("CI"),
+                },
+                RecordField {
+                    name: "chemical_type",
+                    value: FieldValue::Name("corrosion_inhibitor"),
+                },
+                RecordField {
+                    name: "active_ingredient",
+                    value: FieldValue::Name("imidazoline"),
+                },
+                RecordField {
+                    name: "min_temperature",
+                    value: FieldValue::Number(252.64999999999998),
+                },
+                RecordField {
+                    name: "max_temperature",
+                    value: FieldValue::Number(332.65),
+                },
+            ]],
+        )],
+        expected_records: &[
+            (
+                "issues",
+                &[&[
+                    RecordField {
+                        name: "category",
+                        value: FieldValue::Name("Thermal stability exceeded"),
+                    },
+                    RecordField {
+                        name: "severity",
+                        value: FieldValue::Name("high"),
+                    },
+                    RecordField {
+                        name: "chemical1",
+                        value: FieldValue::Name("CI"),
+                    },
+                    RecordField {
+                        name: "chemical2",
+                        value: FieldValue::Name(""),
+                    },
+                    RecordField {
+                        name: "mechanism",
+                        value: FieldValue::Name(
+                            "Chemical CI has stability range [-20.5, 59.5] C; operating temperature is 60.0 C",
+                        ),
+                    },
+                    RecordField {
+                        name: "mitigation",
+                        value: FieldValue::Name(
+                            "Switch to a chemistry rated for the operating temperature",
+                        ),
+                    },
+                ]],
+            ),
+            (
+                "interaction_matrix",
+                &[&[
+                    RecordField {
+                        name: "chemical",
+                        value: FieldValue::Name("CI"),
+                    },
+                    RecordField {
+                        name: "other",
+                        value: FieldValue::Name("CI"),
+                    },
+                    RecordField {
+                        name: "label",
+                        value: FieldValue::Name("self"),
+                    },
+                ]],
+            ),
+            (
+                "thermal_stability",
+                &[&[
+                    RecordField {
+                        name: "chemical",
+                        value: FieldValue::Name("CI"),
+                    },
+                    RecordField {
+                        name: "stable",
+                        value: FieldValue::Flag(false),
+                    },
+                ]],
+            ),
+            (
+                "standards_applied",
+                &[
+                    &[
+                        RecordField {
+                            name: "code",
+                            value: FieldValue::Name("NACE MR0175 / ISO 15156"),
+                        },
+                        RecordField {
+                            name: "organisation",
+                            value: FieldValue::Name("AMPP/NACE / ISO"),
+                        },
+                        RecordField {
+                            name: "topic",
+                            value: FieldValue::Name(
+                                "Materials for use in H2S-containing environments in oil and gas production",
+                            ),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "code",
+                            value: FieldValue::Name("NORSOK M-001"),
+                        },
+                        RecordField {
+                            name: "organisation",
+                            value: FieldValue::Name("Standards Norway"),
+                        },
+                        RecordField {
+                            name: "topic",
+                            value: FieldValue::Name("Materials selection"),
+                        },
+                    ],
+                ],
+            ),
+        ],
+    },
+    TestCase {
+        id: "pair_high",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[
+            ("temperature", 333.15),
+            ("calcium", 0.0),
+            ("iron", 0.0),
+            ("bicarbonate", 0.0),
+        ],
+        flags: &[],
+        lists: &[],
+        strings: &[("material", "carbon_steel")],
+        vectors: &[],
+        matrices: &[],
+        expected: &[],
+        expected_vectors: &[],
+        expected_strings: &[("verdict", "incompatible"), ("highest_severity", "high")],
+        records: &[(
+            "chemicals",
+            &[
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("CI"),
+                    },
+                    RecordField {
+                        name: "chemical_type",
+                        value: FieldValue::Name("corrosion_inhibitor"),
+                    },
+                    RecordField {
+                        name: "active_ingredient",
+                        value: FieldValue::Name("imidazoline"),
+                    },
+                    RecordField {
+                        name: "min_temperature",
+                        value: FieldValue::Number(273.15),
+                    },
+                    RecordField {
+                        name: "max_temperature",
+                        value: FieldValue::Number(423.15),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("SI"),
+                    },
+                    RecordField {
+                        name: "chemical_type",
+                        value: FieldValue::Name("scale_inhibitor"),
+                    },
+                    RecordField {
+                        name: "active_ingredient",
+                        value: FieldValue::Name("phosphonate"),
+                    },
+                    RecordField {
+                        name: "min_temperature",
+                        value: FieldValue::Number(273.15),
+                    },
+                    RecordField {
+                        name: "max_temperature",
+                        value: FieldValue::Number(448.15),
+                    },
+                ],
+            ],
+        )],
+        expected_records: &[
+            (
+                "issues",
+                &[&[
+                    RecordField {
+                        name: "category",
+                        value: FieldValue::Name("Chemical-chemical interaction (co_injection)"),
+                    },
+                    RecordField {
+                        name: "severity",
+                        value: FieldValue::Name("high"),
+                    },
+                    RecordField {
+                        name: "chemical1",
+                        value: FieldValue::Name("CI"),
+                    },
+                    RecordField {
+                        name: "chemical2",
+                        value: FieldValue::Name("SI"),
+                    },
+                    RecordField {
+                        name: "mechanism",
+                        value: FieldValue::Name(
+                            "Cationic CI reacts with anionic SI forming insoluble salts; loss of both treatments and possible plugging",
+                        ),
+                    },
+                    RecordField {
+                        name: "mitigation",
+                        value: FieldValue::Name(
+                            "Inject at separate points or use compatible non-ionic SI; bench test before deployment",
+                        ),
+                    },
+                ]],
+            ),
+            (
+                "interaction_matrix",
+                &[
+                    &[
+                        RecordField {
+                            name: "chemical",
+                            value: FieldValue::Name("CI"),
+                        },
+                        RecordField {
+                            name: "other",
+                            value: FieldValue::Name("CI"),
+                        },
+                        RecordField {
+                            name: "label",
+                            value: FieldValue::Name("self"),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "chemical",
+                            value: FieldValue::Name("CI"),
+                        },
+                        RecordField {
+                            name: "other",
+                            value: FieldValue::Name("SI"),
+                        },
+                        RecordField {
+                            name: "label",
+                            value: FieldValue::Name("high"),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "chemical",
+                            value: FieldValue::Name("SI"),
+                        },
+                        RecordField {
+                            name: "other",
+                            value: FieldValue::Name("CI"),
+                        },
+                        RecordField {
+                            name: "label",
+                            value: FieldValue::Name("high"),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "chemical",
+                            value: FieldValue::Name("SI"),
+                        },
+                        RecordField {
+                            name: "other",
+                            value: FieldValue::Name("SI"),
+                        },
+                        RecordField {
+                            name: "label",
+                            value: FieldValue::Name("self"),
+                        },
+                    ],
+                ],
+            ),
+            (
+                "thermal_stability",
+                &[
+                    &[
+                        RecordField {
+                            name: "chemical",
+                            value: FieldValue::Name("CI"),
+                        },
+                        RecordField {
+                            name: "stable",
+                            value: FieldValue::Flag(true),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "chemical",
+                            value: FieldValue::Name("SI"),
+                        },
+                        RecordField {
+                            name: "stable",
+                            value: FieldValue::Flag(true),
+                        },
+                    ],
+                ],
+            ),
+            (
+                "standards_applied",
+                &[
+                    &[
+                        RecordField {
+                            name: "code",
+                            value: FieldValue::Name("NACE MR0175 / ISO 15156"),
+                        },
+                        RecordField {
+                            name: "organisation",
+                            value: FieldValue::Name("AMPP/NACE / ISO"),
+                        },
+                        RecordField {
+                            name: "topic",
+                            value: FieldValue::Name(
+                                "Materials for use in H2S-containing environments in oil and gas production",
+                            ),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "code",
+                            value: FieldValue::Name("NORSOK M-001"),
+                        },
+                        RecordField {
+                            name: "organisation",
+                            value: FieldValue::Name("Standards Norway"),
+                        },
+                        RecordField {
+                            name: "topic",
+                            value: FieldValue::Name("Materials selection"),
+                        },
+                    ],
+                ],
+            ),
+        ],
+    },
+    TestCase {
+        id: "pair_reverse_input",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[
+            ("temperature", 333.15),
+            ("calcium", 0.0),
+            ("iron", 0.0),
+            ("bicarbonate", 0.0),
+        ],
+        flags: &[],
+        lists: &[],
+        strings: &[("material", "carbon_steel")],
+        vectors: &[],
+        matrices: &[],
+        expected: &[],
+        expected_vectors: &[],
+        expected_strings: &[("verdict", "incompatible"), ("highest_severity", "high")],
+        records: &[(
+            "chemicals",
+            &[
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("SI"),
+                    },
+                    RecordField {
+                        name: "chemical_type",
+                        value: FieldValue::Name("scale_inhibitor"),
+                    },
+                    RecordField {
+                        name: "active_ingredient",
+                        value: FieldValue::Name("phosphonate"),
+                    },
+                    RecordField {
+                        name: "min_temperature",
+                        value: FieldValue::Number(273.15),
+                    },
+                    RecordField {
+                        name: "max_temperature",
+                        value: FieldValue::Number(448.15),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("CI"),
+                    },
+                    RecordField {
+                        name: "chemical_type",
+                        value: FieldValue::Name("corrosion_inhibitor"),
+                    },
+                    RecordField {
+                        name: "active_ingredient",
+                        value: FieldValue::Name("imidazoline"),
+                    },
+                    RecordField {
+                        name: "min_temperature",
+                        value: FieldValue::Number(273.15),
+                    },
+                    RecordField {
+                        name: "max_temperature",
+                        value: FieldValue::Number(423.15),
+                    },
+                ],
+            ],
+        )],
+        expected_records: &[
+            (
+                "issues",
+                &[&[
+                    RecordField {
+                        name: "category",
+                        value: FieldValue::Name("Chemical-chemical interaction (co_injection)"),
+                    },
+                    RecordField {
+                        name: "severity",
+                        value: FieldValue::Name("high"),
+                    },
+                    RecordField {
+                        name: "chemical1",
+                        value: FieldValue::Name("SI"),
+                    },
+                    RecordField {
+                        name: "chemical2",
+                        value: FieldValue::Name("CI"),
+                    },
+                    RecordField {
+                        name: "mechanism",
+                        value: FieldValue::Name(
+                            "Cationic CI reacts with anionic SI forming insoluble salts; loss of both treatments and possible plugging",
+                        ),
+                    },
+                    RecordField {
+                        name: "mitigation",
+                        value: FieldValue::Name(
+                            "Inject at separate points or use compatible non-ionic SI; bench test before deployment",
+                        ),
+                    },
+                ]],
+            ),
+            (
+                "interaction_matrix",
+                &[
+                    &[
+                        RecordField {
+                            name: "chemical",
+                            value: FieldValue::Name("SI"),
+                        },
+                        RecordField {
+                            name: "other",
+                            value: FieldValue::Name("SI"),
+                        },
+                        RecordField {
+                            name: "label",
+                            value: FieldValue::Name("self"),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "chemical",
+                            value: FieldValue::Name("SI"),
+                        },
+                        RecordField {
+                            name: "other",
+                            value: FieldValue::Name("CI"),
+                        },
+                        RecordField {
+                            name: "label",
+                            value: FieldValue::Name("high"),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "chemical",
+                            value: FieldValue::Name("CI"),
+                        },
+                        RecordField {
+                            name: "other",
+                            value: FieldValue::Name("SI"),
+                        },
+                        RecordField {
+                            name: "label",
+                            value: FieldValue::Name("high"),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "chemical",
+                            value: FieldValue::Name("CI"),
+                        },
+                        RecordField {
+                            name: "other",
+                            value: FieldValue::Name("CI"),
+                        },
+                        RecordField {
+                            name: "label",
+                            value: FieldValue::Name("self"),
+                        },
+                    ],
+                ],
+            ),
+            (
+                "thermal_stability",
+                &[
+                    &[
+                        RecordField {
+                            name: "chemical",
+                            value: FieldValue::Name("SI"),
+                        },
+                        RecordField {
+                            name: "stable",
+                            value: FieldValue::Flag(true),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "chemical",
+                            value: FieldValue::Name("CI"),
+                        },
+                        RecordField {
+                            name: "stable",
+                            value: FieldValue::Flag(true),
+                        },
+                    ],
+                ],
+            ),
+            (
+                "standards_applied",
+                &[
+                    &[
+                        RecordField {
+                            name: "code",
+                            value: FieldValue::Name("NACE MR0175 / ISO 15156"),
+                        },
+                        RecordField {
+                            name: "organisation",
+                            value: FieldValue::Name("AMPP/NACE / ISO"),
+                        },
+                        RecordField {
+                            name: "topic",
+                            value: FieldValue::Name(
+                                "Materials for use in H2S-containing environments in oil and gas production",
+                            ),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "code",
+                            value: FieldValue::Name("NORSOK M-001"),
+                        },
+                        RecordField {
+                            name: "organisation",
+                            value: FieldValue::Name("Standards Norway"),
+                        },
+                        RecordField {
+                            name: "topic",
+                            value: FieldValue::Name("Materials selection"),
+                        },
+                    ],
+                ],
+            ),
+        ],
+    },
+    TestCase {
+        id: "order_and_environment",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[
+            ("temperature", 333.15),
+            ("calcium", 2.5),
+            ("iron", 0.0),
+            ("bicarbonate", 0.0),
+        ],
+        flags: &[],
+        lists: &[],
+        strings: &[("material", "carbon_steel")],
+        vectors: &[],
+        matrices: &[],
+        expected: &[],
+        expected_vectors: &[],
+        expected_strings: &[("verdict", "incompatible"), ("highest_severity", "high")],
+        records: &[(
+            "chemicals",
+            &[
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("A"),
+                    },
+                    RecordField {
+                        name: "chemical_type",
+                        value: FieldValue::Name("corrosion_inhibitor"),
+                    },
+                    RecordField {
+                        name: "active_ingredient",
+                        value: FieldValue::Name("imidazoline"),
+                    },
+                    RecordField {
+                        name: "min_temperature",
+                        value: FieldValue::Number(273.15),
+                    },
+                    RecordField {
+                        name: "max_temperature",
+                        value: FieldValue::Number(323.15),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("B"),
+                    },
+                    RecordField {
+                        name: "chemical_type",
+                        value: FieldValue::Name("scale_inhibitor"),
+                    },
+                    RecordField {
+                        name: "active_ingredient",
+                        value: FieldValue::Name("phosphonate"),
+                    },
+                    RecordField {
+                        name: "min_temperature",
+                        value: FieldValue::Number(273.15),
+                    },
+                    RecordField {
+                        name: "max_temperature",
+                        value: FieldValue::Number(473.15),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("C"),
+                    },
+                    RecordField {
+                        name: "chemical_type",
+                        value: FieldValue::Name("demulsifier"),
+                    },
+                    RecordField {
+                        name: "active_ingredient",
+                        value: FieldValue::Name("nonionic"),
+                    },
+                    RecordField {
+                        name: "min_temperature",
+                        value: FieldValue::Number(273.15),
+                    },
+                    RecordField {
+                        name: "max_temperature",
+                        value: FieldValue::Number(313.15),
+                    },
+                ],
+            ],
+        )],
+        expected_records: &[
+            (
+                "issues",
+                &[
+                    &[
+                        RecordField {
+                            name: "category",
+                            value: FieldValue::Name("Thermal stability exceeded"),
+                        },
+                        RecordField {
+                            name: "severity",
+                            value: FieldValue::Name("high"),
+                        },
+                        RecordField {
+                            name: "chemical1",
+                            value: FieldValue::Name("A"),
+                        },
+                        RecordField {
+                            name: "chemical2",
+                            value: FieldValue::Name(""),
+                        },
+                        RecordField {
+                            name: "mechanism",
+                            value: FieldValue::Name(
+                                "Chemical A has stability range [0.0, 50.0] C; operating temperature is 60.0 C",
+                            ),
+                        },
+                        RecordField {
+                            name: "mitigation",
+                            value: FieldValue::Name(
+                                "Switch to a chemistry rated for the operating temperature",
+                            ),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "category",
+                            value: FieldValue::Name("Thermal stability exceeded"),
+                        },
+                        RecordField {
+                            name: "severity",
+                            value: FieldValue::Name("high"),
+                        },
+                        RecordField {
+                            name: "chemical1",
+                            value: FieldValue::Name("C"),
+                        },
+                        RecordField {
+                            name: "chemical2",
+                            value: FieldValue::Name(""),
+                        },
+                        RecordField {
+                            name: "mechanism",
+                            value: FieldValue::Name(
+                                "Chemical C has stability range [0.0, 40.0] C; operating temperature is 60.0 C",
+                            ),
+                        },
+                        RecordField {
+                            name: "mitigation",
+                            value: FieldValue::Name(
+                                "Switch to a chemistry rated for the operating temperature",
+                            ),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "category",
+                            value: FieldValue::Name("Chemical-chemical interaction (co_injection)"),
+                        },
+                        RecordField {
+                            name: "severity",
+                            value: FieldValue::Name("high"),
+                        },
+                        RecordField {
+                            name: "chemical1",
+                            value: FieldValue::Name("A"),
+                        },
+                        RecordField {
+                            name: "chemical2",
+                            value: FieldValue::Name("B"),
+                        },
+                        RecordField {
+                            name: "mechanism",
+                            value: FieldValue::Name(
+                                "Cationic CI reacts with anionic SI forming insoluble salts; loss of both treatments and possible plugging",
+                            ),
+                        },
+                        RecordField {
+                            name: "mitigation",
+                            value: FieldValue::Name(
+                                "Inject at separate points or use compatible non-ionic SI; bench test before deployment",
+                            ),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "category",
+                            value: FieldValue::Name("Chemical-chemical interaction (co_injection)"),
+                        },
+                        RecordField {
+                            name: "severity",
+                            value: FieldValue::Name("medium"),
+                        },
+                        RecordField {
+                            name: "chemical1",
+                            value: FieldValue::Name("A"),
+                        },
+                        RecordField {
+                            name: "chemical2",
+                            value: FieldValue::Name("C"),
+                        },
+                        RecordField {
+                            name: "mechanism",
+                            value: FieldValue::Name(
+                                "Strong cationic CI can disrupt demulsifier action and stabilise emulsions",
+                            ),
+                        },
+                        RecordField {
+                            name: "mitigation",
+                            value: FieldValue::Name(
+                                "Bench test compatibility; consider lower CI dose",
+                            ),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "category",
+                            value: FieldValue::Name(
+                                "Chemical-chemical interaction (produced_water)",
+                            ),
+                        },
+                        RecordField {
+                            name: "severity",
+                            value: FieldValue::Name("low"),
+                        },
+                        RecordField {
+                            name: "chemical1",
+                            value: FieldValue::Name("B"),
+                        },
+                        RecordField {
+                            name: "chemical2",
+                            value: FieldValue::Name("C"),
+                        },
+                        RecordField {
+                            name: "mechanism",
+                            value: FieldValue::Name(
+                                "Some SIs stabilise water-in-oil emulsions and antagonise demulsifiers",
+                            ),
+                        },
+                        RecordField {
+                            name: "mitigation",
+                            value: FieldValue::Name("Confirm with bottle test"),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "category",
+                            value: FieldValue::Name(
+                                "Chemical-environment interaction (produced_water)",
+                            ),
+                        },
+                        RecordField {
+                            name: "severity",
+                            value: FieldValue::Name("medium"),
+                        },
+                        RecordField {
+                            name: "chemical1",
+                            value: FieldValue::Name("B"),
+                        },
+                        RecordField {
+                            name: "chemical2",
+                            value: FieldValue::Name(""),
+                        },
+                        RecordField {
+                            name: "mechanism",
+                            value: FieldValue::Name(
+                                "Phosphonate forms Ca-phosphonate precipitate above critical Ca concentration",
+                            ),
+                        },
+                        RecordField {
+                            name: "mitigation",
+                            value: FieldValue::Name("Switch to polyacrylate or polymaleate SI"),
+                        },
+                    ],
+                ],
+            ),
+            (
+                "interaction_matrix",
+                &[
+                    &[
+                        RecordField {
+                            name: "chemical",
+                            value: FieldValue::Name("A"),
+                        },
+                        RecordField {
+                            name: "other",
+                            value: FieldValue::Name("A"),
+                        },
+                        RecordField {
+                            name: "label",
+                            value: FieldValue::Name("self"),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "chemical",
+                            value: FieldValue::Name("A"),
+                        },
+                        RecordField {
+                            name: "other",
+                            value: FieldValue::Name("B"),
+                        },
+                        RecordField {
+                            name: "label",
+                            value: FieldValue::Name("high"),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "chemical",
+                            value: FieldValue::Name("A"),
+                        },
+                        RecordField {
+                            name: "other",
+                            value: FieldValue::Name("C"),
+                        },
+                        RecordField {
+                            name: "label",
+                            value: FieldValue::Name("medium"),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "chemical",
+                            value: FieldValue::Name("B"),
+                        },
+                        RecordField {
+                            name: "other",
+                            value: FieldValue::Name("A"),
+                        },
+                        RecordField {
+                            name: "label",
+                            value: FieldValue::Name("high"),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "chemical",
+                            value: FieldValue::Name("B"),
+                        },
+                        RecordField {
+                            name: "other",
+                            value: FieldValue::Name("B"),
+                        },
+                        RecordField {
+                            name: "label",
+                            value: FieldValue::Name("self"),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "chemical",
+                            value: FieldValue::Name("B"),
+                        },
+                        RecordField {
+                            name: "other",
+                            value: FieldValue::Name("C"),
+                        },
+                        RecordField {
+                            name: "label",
+                            value: FieldValue::Name("low"),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "chemical",
+                            value: FieldValue::Name("C"),
+                        },
+                        RecordField {
+                            name: "other",
+                            value: FieldValue::Name("A"),
+                        },
+                        RecordField {
+                            name: "label",
+                            value: FieldValue::Name("medium"),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "chemical",
+                            value: FieldValue::Name("C"),
+                        },
+                        RecordField {
+                            name: "other",
+                            value: FieldValue::Name("B"),
+                        },
+                        RecordField {
+                            name: "label",
+                            value: FieldValue::Name("low"),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "chemical",
+                            value: FieldValue::Name("C"),
+                        },
+                        RecordField {
+                            name: "other",
+                            value: FieldValue::Name("C"),
+                        },
+                        RecordField {
+                            name: "label",
+                            value: FieldValue::Name("self"),
+                        },
+                    ],
+                ],
+            ),
+            (
+                "thermal_stability",
+                &[
+                    &[
+                        RecordField {
+                            name: "chemical",
+                            value: FieldValue::Name("A"),
+                        },
+                        RecordField {
+                            name: "stable",
+                            value: FieldValue::Flag(false),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "chemical",
+                            value: FieldValue::Name("B"),
+                        },
+                        RecordField {
+                            name: "stable",
+                            value: FieldValue::Flag(true),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "chemical",
+                            value: FieldValue::Name("C"),
+                        },
+                        RecordField {
+                            name: "stable",
+                            value: FieldValue::Flag(false),
+                        },
+                    ],
+                ],
+            ),
+            (
+                "standards_applied",
+                &[
+                    &[
+                        RecordField {
+                            name: "code",
+                            value: FieldValue::Name("NACE MR0175 / ISO 15156"),
+                        },
+                        RecordField {
+                            name: "organisation",
+                            value: FieldValue::Name("AMPP/NACE / ISO"),
+                        },
+                        RecordField {
+                            name: "topic",
+                            value: FieldValue::Name(
+                                "Materials for use in H2S-containing environments in oil and gas production",
+                            ),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "code",
+                            value: FieldValue::Name("NORSOK M-001"),
+                        },
+                        RecordField {
+                            name: "organisation",
+                            value: FieldValue::Name("Standards Norway"),
+                        },
+                        RecordField {
+                            name: "topic",
+                            value: FieldValue::Name("Materials selection"),
+                        },
+                    ],
+                ],
+            ),
+        ],
+    },
+    TestCase {
+        id: "info_only",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[
+            ("temperature", 333.15),
+            ("calcium", 0.0),
+            ("iron", 0.0),
+            ("bicarbonate", 0.201),
+        ],
+        flags: &[],
+        lists: &[],
+        strings: &[("material", "carbon_steel")],
+        vectors: &[],
+        matrices: &[],
+        expected: &[],
+        expected_vectors: &[],
+        expected_strings: &[("verdict", "compatible"), ("highest_severity", "info")],
+        records: &[(
+            "chemicals",
+            &[&[
+                RecordField {
+                    name: "name",
+                    value: FieldValue::Name("HCL"),
+                },
+                RecordField {
+                    name: "chemical_type",
+                    value: FieldValue::Name("acid"),
+                },
+                RecordField {
+                    name: "active_ingredient",
+                    value: FieldValue::Name("HCl"),
+                },
+                RecordField {
+                    name: "min_temperature",
+                    value: FieldValue::Number(273.15),
+                },
+                RecordField {
+                    name: "max_temperature",
+                    value: FieldValue::Number(473.15),
+                },
+            ]],
+        )],
+        expected_records: &[
+            (
+                "issues",
+                &[&[
+                    RecordField {
+                        name: "category",
+                        value: FieldValue::Name(
+                            "Chemical-environment interaction (produced_water)",
+                        ),
+                    },
+                    RecordField {
+                        name: "severity",
+                        value: FieldValue::Name("info"),
+                    },
+                    RecordField {
+                        name: "chemical1",
+                        value: FieldValue::Name("HCL"),
+                    },
+                    RecordField {
+                        name: "chemical2",
+                        value: FieldValue::Name(""),
+                    },
+                    RecordField {
+                        name: "mechanism",
+                        value: FieldValue::Name(
+                            "Acid will react with carbonate forming CO2; expected reaction during stimulation",
+                        ),
+                    },
+                    RecordField {
+                        name: "mitigation",
+                        value: FieldValue::Name(
+                            "Design acid volume for stoichiometry; monitor effluent pH",
+                        ),
+                    },
+                ]],
+            ),
+            (
+                "interaction_matrix",
+                &[&[
+                    RecordField {
+                        name: "chemical",
+                        value: FieldValue::Name("HCL"),
+                    },
+                    RecordField {
+                        name: "other",
+                        value: FieldValue::Name("HCL"),
+                    },
+                    RecordField {
+                        name: "label",
+                        value: FieldValue::Name("self"),
+                    },
+                ]],
+            ),
+            (
+                "thermal_stability",
+                &[&[
+                    RecordField {
+                        name: "chemical",
+                        value: FieldValue::Name("HCL"),
+                    },
+                    RecordField {
+                        name: "stable",
+                        value: FieldValue::Flag(true),
+                    },
+                ]],
+            ),
+            (
+                "standards_applied",
+                &[
+                    &[
+                        RecordField {
+                            name: "code",
+                            value: FieldValue::Name("NACE MR0175 / ISO 15156"),
+                        },
+                        RecordField {
+                            name: "organisation",
+                            value: FieldValue::Name("AMPP/NACE / ISO"),
+                        },
+                        RecordField {
+                            name: "topic",
+                            value: FieldValue::Name(
+                                "Materials for use in H2S-containing environments in oil and gas production",
+                            ),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "code",
+                            value: FieldValue::Name("NORSOK M-001"),
+                        },
+                        RecordField {
+                            name: "organisation",
+                            value: FieldValue::Name("Standards Norway"),
+                        },
+                        RecordField {
+                            name: "topic",
+                            value: FieldValue::Name("Materials selection"),
+                        },
+                    ],
+                ],
+            ),
+        ],
+    },
+    TestCase {
+        id: "material_carbon_steel",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[
+            ("temperature", 343.15),
+            ("calcium", 0.0),
+            ("iron", 0.0),
+            ("bicarbonate", 0.0),
+        ],
+        flags: &[],
+        lists: &[],
+        strings: &[("material", "Carbon Steel")],
+        vectors: &[],
+        matrices: &[],
+        expected: &[],
+        expected_vectors: &[],
+        expected_strings: &[("verdict", "incompatible"), ("highest_severity", "high")],
+        records: &[(
+            "chemicals",
+            &[&[
+                RecordField {
+                    name: "name",
+                    value: FieldValue::Name("HCL"),
+                },
+                RecordField {
+                    name: "chemical_type",
+                    value: FieldValue::Name("acid"),
+                },
+                RecordField {
+                    name: "active_ingredient",
+                    value: FieldValue::Name("HCl"),
+                },
+                RecordField {
+                    name: "min_temperature",
+                    value: FieldValue::Number(273.15),
+                },
+                RecordField {
+                    name: "max_temperature",
+                    value: FieldValue::Number(473.15),
+                },
+            ]],
+        )],
+        expected_records: &[
+            (
+                "issues",
+                &[&[
+                    RecordField {
+                        name: "category",
+                        value: FieldValue::Name("Chemical-environment interaction (operating)"),
+                    },
+                    RecordField {
+                        name: "severity",
+                        value: FieldValue::Name("high"),
+                    },
+                    RecordField {
+                        name: "chemical1",
+                        value: FieldValue::Name("HCL"),
+                    },
+                    RecordField {
+                        name: "chemical2",
+                        value: FieldValue::Name(""),
+                    },
+                    RecordField {
+                        name: "mechanism",
+                        value: FieldValue::Name(
+                            "HCl above 5wt% causes severe corrosion of carbon steel above 60 C without inhibitor",
+                        ),
+                    },
+                    RecordField {
+                        name: "mitigation",
+                        value: FieldValue::Name(
+                            "Always co-inject acid corrosion inhibitor (propargyl alcohol-based)",
+                        ),
+                    },
+                ]],
+            ),
+            (
+                "interaction_matrix",
+                &[&[
+                    RecordField {
+                        name: "chemical",
+                        value: FieldValue::Name("HCL"),
+                    },
+                    RecordField {
+                        name: "other",
+                        value: FieldValue::Name("HCL"),
+                    },
+                    RecordField {
+                        name: "label",
+                        value: FieldValue::Name("self"),
+                    },
+                ]],
+            ),
+            (
+                "thermal_stability",
+                &[&[
+                    RecordField {
+                        name: "chemical",
+                        value: FieldValue::Name("HCL"),
+                    },
+                    RecordField {
+                        name: "stable",
+                        value: FieldValue::Flag(true),
+                    },
+                ]],
+            ),
+            (
+                "standards_applied",
+                &[
+                    &[
+                        RecordField {
+                            name: "code",
+                            value: FieldValue::Name("NACE MR0175 / ISO 15156"),
+                        },
+                        RecordField {
+                            name: "organisation",
+                            value: FieldValue::Name("AMPP/NACE / ISO"),
+                        },
+                        RecordField {
+                            name: "topic",
+                            value: FieldValue::Name(
+                                "Materials for use in H2S-containing environments in oil and gas production",
+                            ),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "code",
+                            value: FieldValue::Name("NORSOK M-001"),
+                        },
+                        RecordField {
+                            name: "organisation",
+                            value: FieldValue::Name("Standards Norway"),
+                        },
+                        RecordField {
+                            name: "topic",
+                            value: FieldValue::Name("Materials selection"),
+                        },
+                    ],
+                ],
+            ),
+        ],
+    },
+    TestCase {
+        id: "material_316l",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[
+            ("temperature", 343.15),
+            ("calcium", 0.0),
+            ("iron", 0.0),
+            ("bicarbonate", 0.0),
+        ],
+        flags: &[],
+        lists: &[],
+        strings: &[("material", "316L")],
+        vectors: &[],
+        matrices: &[],
+        expected: &[],
+        expected_vectors: &[],
+        expected_strings: &[("verdict", "compatible"), ("highest_severity", "info")],
+        records: &[(
+            "chemicals",
+            &[&[
+                RecordField {
+                    name: "name",
+                    value: FieldValue::Name("HCL"),
+                },
+                RecordField {
+                    name: "chemical_type",
+                    value: FieldValue::Name("acid"),
+                },
+                RecordField {
+                    name: "active_ingredient",
+                    value: FieldValue::Name("HCl"),
+                },
+                RecordField {
+                    name: "min_temperature",
+                    value: FieldValue::Number(273.15),
+                },
+                RecordField {
+                    name: "max_temperature",
+                    value: FieldValue::Number(473.15),
+                },
+            ]],
+        )],
+        expected_records: &[
+            (
+                "interaction_matrix",
+                &[&[
+                    RecordField {
+                        name: "chemical",
+                        value: FieldValue::Name("HCL"),
+                    },
+                    RecordField {
+                        name: "other",
+                        value: FieldValue::Name("HCL"),
+                    },
+                    RecordField {
+                        name: "label",
+                        value: FieldValue::Name("self"),
+                    },
+                ]],
+            ),
+            (
+                "thermal_stability",
+                &[&[
+                    RecordField {
+                        name: "chemical",
+                        value: FieldValue::Name("HCL"),
+                    },
+                    RecordField {
+                        name: "stable",
+                        value: FieldValue::Flag(true),
+                    },
+                ]],
+            ),
+            (
+                "standards_applied",
+                &[
+                    &[
+                        RecordField {
+                            name: "code",
+                            value: FieldValue::Name("NACE MR0175 / ISO 15156"),
+                        },
+                        RecordField {
+                            name: "organisation",
+                            value: FieldValue::Name("AMPP/NACE / ISO"),
+                        },
+                        RecordField {
+                            name: "topic",
+                            value: FieldValue::Name(
+                                "Materials for use in H2S-containing environments in oil and gas production",
+                            ),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "code",
+                            value: FieldValue::Name("NORSOK M-001"),
+                        },
+                        RecordField {
+                            name: "organisation",
+                            value: FieldValue::Name("Standards Norway"),
+                        },
+                        RecordField {
+                            name: "topic",
+                            value: FieldValue::Name("Materials selection"),
+                        },
+                    ],
+                ],
+            ),
+        ],
+    },
+    TestCase {
+        id: "duplicate_names",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-12,
+        numbers: &[
+            ("temperature", 333.15),
+            ("calcium", 0.0),
+            ("iron", 0.0),
+            ("bicarbonate", 0.0),
+        ],
+        flags: &[],
+        lists: &[],
+        strings: &[("material", "carbon_steel")],
+        vectors: &[],
+        matrices: &[],
+        expected: &[],
+        expected_vectors: &[],
+        expected_strings: &[("verdict", "incompatible"), ("highest_severity", "high")],
+        records: &[(
+            "chemicals",
+            &[
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("DUP"),
+                    },
+                    RecordField {
+                        name: "chemical_type",
+                        value: FieldValue::Name("corrosion_inhibitor"),
+                    },
+                    RecordField {
+                        name: "active_ingredient",
+                        value: FieldValue::Name("imidazoline"),
+                    },
+                    RecordField {
+                        name: "min_temperature",
+                        value: FieldValue::Number(273.15),
+                    },
+                    RecordField {
+                        name: "max_temperature",
+                        value: FieldValue::Number(323.15),
+                    },
+                ],
+                &[
+                    RecordField {
+                        name: "name",
+                        value: FieldValue::Name("DUP"),
+                    },
+                    RecordField {
+                        name: "chemical_type",
+                        value: FieldValue::Name("scale_inhibitor"),
+                    },
+                    RecordField {
+                        name: "active_ingredient",
+                        value: FieldValue::Name("phosphonate"),
+                    },
+                    RecordField {
+                        name: "min_temperature",
+                        value: FieldValue::Number(273.15),
+                    },
+                    RecordField {
+                        name: "max_temperature",
+                        value: FieldValue::Number(448.15),
+                    },
+                ],
+            ],
+        )],
+        expected_records: &[
+            (
+                "issues",
+                &[
+                    &[
+                        RecordField {
+                            name: "category",
+                            value: FieldValue::Name("Thermal stability exceeded"),
+                        },
+                        RecordField {
+                            name: "severity",
+                            value: FieldValue::Name("high"),
+                        },
+                        RecordField {
+                            name: "chemical1",
+                            value: FieldValue::Name("DUP"),
+                        },
+                        RecordField {
+                            name: "chemical2",
+                            value: FieldValue::Name(""),
+                        },
+                        RecordField {
+                            name: "mechanism",
+                            value: FieldValue::Name(
+                                "Chemical DUP has stability range [0.0, 50.0] C; operating temperature is 60.0 C",
+                            ),
+                        },
+                        RecordField {
+                            name: "mitigation",
+                            value: FieldValue::Name(
+                                "Switch to a chemistry rated for the operating temperature",
+                            ),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "category",
+                            value: FieldValue::Name("Chemical-chemical interaction (co_injection)"),
+                        },
+                        RecordField {
+                            name: "severity",
+                            value: FieldValue::Name("high"),
+                        },
+                        RecordField {
+                            name: "chemical1",
+                            value: FieldValue::Name("DUP"),
+                        },
+                        RecordField {
+                            name: "chemical2",
+                            value: FieldValue::Name("DUP"),
+                        },
+                        RecordField {
+                            name: "mechanism",
+                            value: FieldValue::Name(
+                                "Cationic CI reacts with anionic SI forming insoluble salts; loss of both treatments and possible plugging",
+                            ),
+                        },
+                        RecordField {
+                            name: "mitigation",
+                            value: FieldValue::Name(
+                                "Inject at separate points or use compatible non-ionic SI; bench test before deployment",
+                            ),
+                        },
+                    ],
+                ],
+            ),
+            (
+                "interaction_matrix",
+                &[&[
+                    RecordField {
+                        name: "chemical",
+                        value: FieldValue::Name("DUP"),
+                    },
+                    RecordField {
+                        name: "other",
+                        value: FieldValue::Name("DUP"),
+                    },
+                    RecordField {
+                        name: "label",
+                        value: FieldValue::Name("high"),
+                    },
+                ]],
+            ),
+            (
+                "thermal_stability",
+                &[&[
+                    RecordField {
+                        name: "chemical",
+                        value: FieldValue::Name("DUP"),
+                    },
+                    RecordField {
+                        name: "stable",
+                        value: FieldValue::Flag(true),
+                    },
+                ]],
+            ),
+            (
+                "standards_applied",
+                &[
+                    &[
+                        RecordField {
+                            name: "code",
+                            value: FieldValue::Name("NACE MR0175 / ISO 15156"),
+                        },
+                        RecordField {
+                            name: "organisation",
+                            value: FieldValue::Name("AMPP/NACE / ISO"),
+                        },
+                        RecordField {
+                            name: "topic",
+                            value: FieldValue::Name(
+                                "Materials for use in H2S-containing environments in oil and gas production",
+                            ),
+                        },
+                    ],
+                    &[
+                        RecordField {
+                            name: "code",
+                            value: FieldValue::Name("NORSOK M-001"),
+                        },
+                        RecordField {
+                            name: "organisation",
+                            value: FieldValue::Name("Standards Norway"),
+                        },
+                        RecordField {
+                            name: "topic",
+                            value: FieldValue::Name("Materials selection"),
+                        },
+                    ],
+                ],
+            ),
+        ],
+    },
+];
+
+/// Registry entry for `process.chemical_compatibility_assessor`.
+pub static CHEMICAL_COMPATIBILITY_ASSESSOR_SPEC: ModelSpec = ModelSpec {
+    id: "process.chemical_compatibility_assessor",
+    kind: "direct",
+    algorithm: None,
+    checks: CHEMICAL_COMPATIBILITY_ASSESSOR_CHECKS,
+    cases: CHEMICAL_COMPATIBILITY_ASSESSOR_CASES,
 };
 
 static CO2_CAPTURE_TEMPLATE_CHECKS: &[SpecCheck] = &[SpecCheck {
@@ -113784,6 +115494,7 @@ static ALL_MODELS: &[&ModelSpec] = &[
     &BOW_TIE_SPEC,
     &BUBBLE_TRANSFER_ZONE_RELEASE_SPEC,
     &CHECK_VALVE_LEAK_RELIEF_SPEC,
+    &CHEMICAL_COMPATIBILITY_ASSESSOR_SPEC,
     &CO2_CAPTURE_TEMPLATE_SPEC,
     &CO2_TAX_SCHEDULE_SPEC,
     &COMPONENT_SELECTIVE_RELEASE_SPEC,

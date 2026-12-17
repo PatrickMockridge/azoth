@@ -12,7 +12,7 @@ see `azoth._rust_bridge`.
 
 from typing import TypedDict, final
 
-from azoth.core.result_base import AlkalineMarginVerdict, AsphalteneComparisonConfidence, AsphalteneComparisonVerdict, AsphalteneOnsetKind, AsphalteneOnsetStatus, AsphalteneRisk, BeggsBrillRegime, BenchmarkConsensus, BenchmarkMethod, BlowbyVerdict, ConvergenceReason, CooldownVerdict, CorrosionSeverity, DeBoerRisk, DeadheadVerdict, EmulsionType, ErosionRiskLevel, FailureMode, FeSMorphology, FivLikelihood, FlowRegime, FluidBasis, GoverningCriterion, HenryStatus, HydrateRiskLevel, HydrateStructure, KentEisenbergAmineType, MultiflashSeedPath, NaphthenateRisk, OpenDrainVerdict, OverallVerdict, PerformanceVerdict, Phase, PlusModel, ReliefPhase, RiStability, RootStructure, RunawayVerdict, RuptureStatus, SelfHeatingGeometry, SelfHeatingVerdict, SettleOutVerdict, SpeciesPhase, SpeciesPressureModel, StabilityVerdict, Sts0131PressureCategory, SupplyVerdict, TpMultiflashSeed, VacuumVerdict
+from azoth.core.result_base import AlkalineMarginVerdict, AsphalteneComparisonConfidence, AsphalteneComparisonVerdict, AsphalteneOnsetKind, AsphalteneOnsetStatus, AsphalteneRisk, BeggsBrillRegime, BenchmarkConsensus, BenchmarkMethod, BlowbyVerdict, CompatibilitySeverity, CompatibilityVerdict, ConvergenceReason, CooldownVerdict, CorrosionSeverity, DeBoerRisk, DeadheadVerdict, EmulsionType, ErosionRiskLevel, FailureMode, FeSMorphology, FivLikelihood, FlowRegime, FluidBasis, GoverningCriterion, HenryStatus, HydrateRiskLevel, HydrateStructure, KentEisenbergAmineType, MultiflashSeedPath, NaphthenateRisk, OpenDrainVerdict, OverallVerdict, PerformanceVerdict, Phase, PlusModel, ReliefPhase, RiStability, RootStructure, RunawayVerdict, RuptureStatus, SelfHeatingGeometry, SelfHeatingVerdict, SettleOutVerdict, SpeciesPhase, SpeciesPressureModel, StabilityVerdict, Sts0131PressureCategory, SupplyVerdict, TpMultiflashSeed, VacuumVerdict
 
 # --- transport types ------------------------------------------------------
 # The values that cross the boundary and are not results. Hand-written here
@@ -654,6 +654,15 @@ class BowTieBarrier(TypedDict):
     pfd: float
     barrier_type: str
     functional: bool | None
+
+class CompatibilityChemical(TypedDict):
+    """One row of a `record_list` input, as the extension takes it: the named fields the spec declares, each as the SI magnitude it crosses as."""
+
+    name: str
+    chemical_type: str
+    active_ingredient: str
+    min_temperature: float
+    max_temperature: float
 
 class DepositMass(TypedDict):
     """One row of a `record_list` input, as the extension takes it: the named fields the spec declares, each as the SI magnitude it crosses as."""
@@ -1924,6 +1933,40 @@ class HemReleaseDiagnostic:
 
     code: str
     message: str
+
+@final
+class CompatibilityIssueRow:
+    """`getIssues()`, in insertion order: thermal issues, pairwise issues, then environment issues."""
+
+    category: str
+    severity: str
+    chemical1: str
+    chemical2: str
+    mechanism: str
+    mitigation: str
+
+@final
+class CompatibilityMatrixRow:
+    """`getInteractionMatrix()`, flattened in outer-key then inner-key insertion order."""
+
+    chemical: str
+    other: str
+    label: str
+
+@final
+class CompatibilityStabilityRow:
+    """`getThermalStability()`, one row per name in map order."""
+
+    chemical: str
+    stable: bool
+
+@final
+class CompatibilityStandardRow:
+    """`getStandardsApplied()`, the two constant references in order."""
+
+    code: str
+    organisation: str
+    topic: str
 
 @final
 class ComponentSelectiveReleaseStation:
@@ -6892,6 +6935,16 @@ class CheckValveLeakReliefResult:
     compressibility: float
     specific_heat_ratio: float
     assumptions: list[str]
+    warnings: list[Warning]
+
+@final
+class ChemicalCompatibilityAssessorResult:
+    verdict: CompatibilityVerdict
+    highest_severity: CompatibilitySeverity
+    issues: list[CompatibilityIssueRow]
+    interaction_matrix: list[CompatibilityMatrixRow]
+    thermal_stability: list[CompatibilityStabilityRow]
+    standards_applied: list[CompatibilityStandardRow]
     warnings: list[Warning]
 
 @final
@@ -13243,6 +13296,14 @@ def check_valve_leak_relief(
     discharge_coefficient: float | None = None,
     scenario_name: str | None = None,
 ) -> CheckValveLeakReliefResult: ...
+def chemical_compatibility_assessor(
+    chemicals: list[CompatibilityChemical],
+    temperature: float,
+    calcium: float,
+    iron: float,
+    bicarbonate: float,
+    material: str,
+) -> ChemicalCompatibilityAssessorResult: ...
 def co2_capture_template(
     feed_components: list[str],
     amine_type: str | None = None,

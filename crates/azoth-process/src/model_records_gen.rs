@@ -27,6 +27,7 @@ use crate::models::blowdown_pressure_profile::BlowdownPressureProfileResult;
 use crate::models::bow_tie::BowTieResult;
 use crate::models::bubble_transfer_zone_release::BubbleTransferZoneReleaseResult;
 use crate::models::check_valve_leak_relief::CheckValveLeakReliefResult;
+use crate::models::chemical_compatibility_assessor::ChemicalCompatibilityAssessorResult;
 use crate::models::co2_capture_template::Co2CaptureTemplateResult;
 use crate::models::co2_tax_schedule::Co2TaxScheduleResult;
 use crate::models::component_selective_release::ComponentSelectiveReleaseResult;
@@ -442,6 +443,23 @@ impl CalcResult for CheckValveLeakReliefResult {
         "compressibility",
         "specific_heat_ratio",
         "assumptions",
+        "warnings",
+    ];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+impl CalcResult for ChemicalCompatibilityAssessorResult {
+    const CALC_ID: &'static str = "process.chemical_compatibility_assessor";
+    const FIELDS: &'static [&'static str] = &[
+        "verdict",
+        "highest_severity",
+        "issues",
+        "interaction_matrix",
+        "thermal_stability",
+        "standards_applied",
         "warnings",
     ];
 

@@ -189,6 +189,38 @@ CO2_TAX_SCHEDULE = ("powergeneration/co2_tax_norway.csv", "co2_tax_norway.csv")
 CO2_TAX_SCHEDULE_HEADER = ("year", "total_nok_per_tonne")
 CO2_TAX_SCHEDULE_ROWS = 13
 
+CHEMISTRY_DIR = ROOT / "data" / "chemistry"
+
+#: The production-chemical interaction rules behind
+#: `process.chemical_compatibility_assessor`. The source loader splits on commas
+#: without a CSV parser, so every field is plain text; the compiled table keeps the
+#: manifest's `as` names and the file's rule order.
+CHEMICAL_COMPATIBILITY_RULES = (
+    "chemical_compatibility_rules.csv",
+    "chemical_compatibility_rules.csv",
+)
+CHEMICAL_COMPATIBILITY_HEADER = (
+    "chemical1type",
+    "chemical1ingredient",
+    "chemical2type",
+    "chemical2ingredient",
+    "condition",
+    "severity",
+    "mechanism",
+    "mitigation",
+)
+CHEMICAL_COMPATIBILITY_SOURCE_COLUMNS = (
+    "chemical1Type",
+    "chemical1Ingredient",
+    "chemical2Type",
+    "chemical2Ingredient",
+    "condition",
+    "severity",
+    "mechanism",
+    "mitigation",
+)
+CHEMICAL_COMPATIBILITY_ROWS = 50
+
 #: The equivalent-length defaults behind `hydraulics.crane_k_factors`, which are **Java
 #: rather than data** like the Fürst constants: the 23 values live in the
 #: `STANDARD_LD_VALUES` map and the class does no file I/O.
@@ -1101,6 +1133,60 @@ def build_co2_tax_schedule(source: Path) -> tuple[tuple[str, ...], list[dict[str
     return CO2_TAX_SCHEDULE_HEADER, rows
 
 
+def build_chemical_compatibility_rules(
+    source: Path,
+) -> tuple[tuple[str, ...], list[dict[str, str]]]:
+    """`data/chemistry/chemical_compatibility_rules.csv`: the 50 interaction rules.
+
+    The source carries a `#` comment line and no commas inside a field. Every
+    field is trimmed and must be non-empty; severity must be one of the four enum
+    names. A threshold spec on a supported environment rule must carry a non-empty
+    body after its key, because the class's checkThreshold throws on an empty body.
+    """
+    raw_lines = source.read_text(encoding="utf-8").splitlines()
+    lines = [line for line in raw_lines if line.strip() and not line.lstrip().startswith("#")]
+    reader = csv.DictReader(lines)
+    if tuple(reader.fieldnames or ()) != CHEMICAL_COMPATIBILITY_SOURCE_COLUMNS:
+        raise ValueError(f"{source.name}: header is {reader.fieldnames}, not the expected columns")
+    rows: list[dict[str, str]] = []
+    for raw in reader:
+        compiled = {
+            alias: (raw.get(source_name) or "").strip()
+            for alias, source_name in zip(
+                CHEMICAL_COMPATIBILITY_HEADER, CHEMICAL_COMPATIBILITY_SOURCE_COLUMNS, strict=True
+            )
+        }
+        for alias, value in compiled.items():
+            if not value:
+                raise ValueError(f"{source.name}: a row has an empty {alias}")
+        if compiled["severity"] not in ("HIGH", "MEDIUM", "LOW", "INFO"):
+            raise ValueError(
+                f"{source.name}: row has severity {compiled['severity']!r}, not one of the four"
+            )
+        keys = {
+            "water_high_temperature": "T",
+            "water_high_calcium": "Ca",
+            "water_high_iron": "Fe",
+            "water_high_carbonate": "HCO3",
+        }
+        tag = compiled["chemical2type"]
+        spec = compiled["chemical2ingredient"]
+        threshold_key = keys.get(tag)
+        if threshold_key is not None:
+            if not spec.startswith(threshold_key) or len(spec) <= len(threshold_key):
+                raise ValueError(
+                    f"{source.name}: environment spec {spec!r} has no body after {threshold_key}"
+                )
+        elif tag == "material_carbon_steel" and spec.startswith("T") and len(spec) <= 1:
+            raise ValueError(f"{source.name}: material spec {spec!r} has no body after T")
+        rows.append(compiled)
+    if len(rows) != CHEMICAL_COMPATIBILITY_ROWS:
+        raise ValueError(
+            f"{source.name}: expected {CHEMICAL_COMPATIBILITY_ROWS} rows, got {len(rows)}"
+        )
+    return CHEMICAL_COMPATIBILITY_HEADER, rows
+
+
 def build_fittings(source: Path) -> tuple[tuple[str, ...], list[dict[str, str]]]:
     """`data/fittings/crane_k_factors.csv`, one row per `STANDARD_LD_VALUES` entry.
 
@@ -1844,6 +1930,9 @@ def main(argv: list[str] | None = None) -> int:
         # The power-generation lookup tables, in the units their classes read.
         gas_turbine_catalog = build_gas_turbine_catalog(SOURCES / GAS_TURBINE_CATALOG[0])
         co2_tax_schedule = build_co2_tax_schedule(SOURCES / CO2_TAX_SCHEDULE[0])
+        chemical_compatibility_rules = build_chemical_compatibility_rules(
+            SOURCES / CHEMICAL_COMPATIBILITY_RULES[0]
+        )
     except ValueError as error:
         print(f"gen_databank: {error}", file=sys.stderr)
         return 1
@@ -1915,6 +2004,11 @@ def main(argv: list[str] | None = None) -> int:
         (
             POWERGENERATION_DIR / CO2_TAX_SCHEDULE[1],
             *co2_tax_schedule,
+            render,
+        ),
+        (
+            CHEMISTRY_DIR / CHEMICAL_COMPATIBILITY_RULES[1],
+            *chemical_compatibility_rules,
             render,
         ),
     ]

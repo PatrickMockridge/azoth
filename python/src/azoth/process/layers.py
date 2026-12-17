@@ -5315,6 +5315,11 @@ NO_INTERIOR: dict[str, str] = {
         "the year lookup, interpolation and clamp are the output itself; the capture's yearly "
         "grid is the case evidence"
     ),
+    "process.chemical_compatibility_assessor": (
+        "the verdict, issues, matrix labels and stability flags are rule matches over the "
+        "compiled table and the caller's chemicals; the capture's rule and state grids are "
+        "the case evidence"
+    ),
 }
 
 

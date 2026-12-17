@@ -438,6 +438,7 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<crate::transport_gen::PyBowTieResult>()?;
     m.add_class::<crate::transport_gen::PyBubbleTransferZoneReleaseResult>()?;
     m.add_class::<crate::transport_gen::PyCheckValveLeakReliefResult>()?;
+    m.add_class::<crate::transport_gen::PyChemicalCompatibilityAssessorResult>()?;
     m.add_class::<crate::transport_gen::PyCo2CaptureTemplateResult>()?;
     m.add_class::<crate::transport_gen::PyCo2TaxScheduleResult>()?;
     m.add_class::<crate::transport_gen::PyComponentSelectiveReleaseResult>()?;
@@ -632,6 +633,10 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<crate::record_outputs_gen::PyCcePoint>()?;
     m.add_class::<crate::record_outputs_gen::PyCharacterizationComponent>()?;
     m.add_class::<crate::record_outputs_gen::PyChemicalWarningRow>()?;
+    m.add_class::<crate::record_outputs_gen::PyCompatibilityIssueRow>()?;
+    m.add_class::<crate::record_outputs_gen::PyCompatibilityMatrixRow>()?;
+    m.add_class::<crate::record_outputs_gen::PyCompatibilityStabilityRow>()?;
+    m.add_class::<crate::record_outputs_gen::PyCompatibilityStandardRow>()?;
     m.add_class::<crate::record_outputs_gen::PyComponentSelectiveReleaseStation>()?;
     m.add_class::<crate::record_outputs_gen::PyConsequenceOutcomeResult>()?;
     m.add_class::<crate::record_outputs_gen::PyCostBomRow>()?;
@@ -1898,6 +1903,10 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     )?)?;
     m.add_function(wrap_pyfunction!(
         crate::wrappers_gen::check_valve_leak_relief,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::chemical_compatibility_assessor,
         m
     )?)?;
     m.add_function(wrap_pyfunction!(crate::process::co2_capture_template, m)?)?;

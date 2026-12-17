@@ -46,6 +46,7 @@ pub mod blowdown_pressure_profile;
 pub mod bow_tie;
 pub mod bubble_transfer_zone_release;
 pub mod check_valve_leak_relief;
+pub mod chemical_compatibility_assessor;
 pub mod co2_capture_template;
 pub mod co2_tax_schedule;
 pub mod component_selective_release;
@@ -229,6 +230,11 @@ pub use bubble_transfer_zone_release::{
     BubbleTransferZoneReleaseResult, bubble_transfer_zone_release,
 };
 pub use check_valve_leak_relief::{CheckValveLeakReliefResult, check_valve_leak_relief};
+pub use chemical_compatibility_assessor::{
+    ChemicalCompatibilityAssessorResult, CompatibilityChemical, CompatibilityIssueRow,
+    CompatibilityMatrixRow, CompatibilitySeverity, CompatibilityStabilityRow,
+    CompatibilityStandardRow, CompatibilityVerdict, MatrixLabel, chemical_compatibility_assessor,
+};
 pub use co2_capture_template::{Co2CaptureTemplateResult, co2_capture_template};
 pub use co2_tax_schedule::{Co2TaxScheduleResult, co2_tax_schedule};
 pub use component_selective_release::{

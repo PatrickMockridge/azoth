@@ -380,6 +380,68 @@ class ChemicalWarningRow:
 
 
 @dataclass(frozen=True, slots=True, eq=False)
+class CompatibilityIssueRow:
+    """`getIssues()`, in insertion order: thermal issues, pairwise issues, then environment issues."""
+
+    #: the category label, carrying the rule condition for interaction issues.
+    category: str
+
+    #: the issue's severity.
+    severity: str
+
+    #: the primary chemical's name.
+    chemical1: str
+
+    #: the secondary chemical's name, empty for a thermal or environment issue.
+    chemical2: str
+
+    #: the rule's mechanism, or the formatted thermal-stability message.
+    mechanism: str
+
+    #: the rule's mitigation, or the thermal-stability recommendation.
+    mitigation: str
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class CompatibilityMatrixRow:
+    """`getInteractionMatrix()`, flattened in outer-key then inner-key insertion order."""
+
+    #: the row chemical's name.
+    chemical: str
+
+    #: the column chemical's name.
+    other: str
+
+    #: the cell's label: `SELF`, `OK`, or the worst severity seen for the pair.
+    label: str
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class CompatibilityStabilityRow:
+    """`getThermalStability()`, one row per name in map order."""
+
+    #: the chemical's name.
+    chemical: str
+
+    #: whether the operating temperature is inside the chemical's inclusive range.
+    stable: bool
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class CompatibilityStandardRow:
+    """`getStandardsApplied()`, the two constant references in order."""
+
+    #: the standard code.
+    code: str
+
+    #: the issuing organisation.
+    organisation: str
+
+    #: the standard's scope.
+    topic: str
+
+
+@dataclass(frozen=True, slots=True, eq=False)
 class ComponentSelectiveReleaseStation:
     """the base stations, with the opening's relaxed phase velocities solved. Empty on failure."""
 

@@ -4624,6 +4624,17 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
         "tests_active": 4,
         "tests_skipped": 0,
     },
+    'process.chemical_compatibility_assessor': {
+        "calc_id": 'process.chemical_compatibility_assessor',
+        "name": 'Production-chemical compatibility assessor',
+        "spec": {'path': 'specs/models/process/chemical_compatibility_assessor.toml', 'sha256': '5b5d707ce35ab05af8abfe31ac813f107a01324c44c5fab8e01fa7bec05d255e'},
+        "code": [{'path': 'python/src/azoth/process/reference/chemical_compatibility_assessor.py', 'sha256': 'b7d60a3dbd97a19f23e8abc7f3681a2a677e6cbc721515b185e0860852550e40'}, {'path': 'crates/azoth-process/src/models/chemical_compatibility_assessor.rs', 'sha256': 'cb647a629ebad14f5d602c36521c76eb36c77802b62796adc53c6e70e6c9d38c'}],
+        "source": 'NeqSim master `ChemicalCompatibilityAssessor`',
+        "verification": 'partially_verified',
+        "validation_cases": 0,
+        "tests_active": 8,
+        "tests_skipped": 0,
+    },
     'process.co2_capture_template': {
         "calc_id": 'process.co2_capture_template',
         "name": 'CO2 capture template screening',

@@ -29,6 +29,7 @@ The calculations above are equations; these are *procedures*. A model's spec fix
 | [`process.bow_tie`](./bow_tie.md) | `closed_form_bow_tie` | NeqSim process/safety/risk/bowtie/BowTieModel.java |
 | [`process.bubble_transfer_zone_release`](./bubble_transfer_zone_release.md) | `bubble_transfer_zone_fixed_point` | NeqSim process/safety/release/PredictiveBubbleTransferZoneReleaseModel.java |
 | [`process.check_valve_leak_relief`](./check_valve_leak_relief.md) | `check_valve_leak_nozzle` | NeqSim process/safety/overpressure/CheckValveLeakRelief.java |
+| [`process.chemical_compatibility_assessor`](./chemical_compatibility_assessor.md) | `direct composition` | NeqSim master `ChemicalCompatibilityAssessor` |
 | [`process.co2_capture_template`](./co2_capture_template.md) | `direct composition` | NeqSim process/design/template/CO2CaptureTemplate.java |
 | [`process.co2_tax_schedule`](./co2_tax_schedule.md) | `direct composition` | NeqSim process/equipment/powergeneration/gasturbine/CO2TaxSchedule.java |
 | [`process.component_selective_release`](./component_selective_release.md) | `component_selective_relaxation` | NeqSim process/safety/release/ComponentSelectiveFiniteRateReleaseModel.java |

@@ -334,6 +334,11 @@ pub fn data_files() -> Vec<PyDataFile> {
             text: azoth_process::powergeneration::embedded_co2_tax_csv().to_string(),
         },
         PyDataFile {
+            name: "chemical_compatibility_rules".to_string(),
+            path: azoth_process::chemistry::embedded_path().to_string(),
+            text: azoth_process::chemistry::embedded_csv().to_string(),
+        },
+        PyDataFile {
             name: "kij".to_string(),
             path: databank::KIJ_PATH.to_string(),
             text: databank::embedded_kij().to_string(),

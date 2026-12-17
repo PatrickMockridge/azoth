@@ -1030,6 +1030,195 @@ impl From<&azoth_eos::results::ChemicalWarningRow> for PyChemicalWarningRow {
     }
 }
 
+/// `getIssues()`, in insertion order: thermal issues, pairwise issues, then environment issues.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "CompatibilityIssueRow"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyCompatibilityIssueRow {
+    /// the category label, carrying the rule condition for interaction issues.
+    #[pyo3(get)]
+    pub category: String,
+    /// the issue's severity.
+    #[pyo3(get)]
+    pub severity: String,
+    /// the primary chemical's name.
+    #[pyo3(get)]
+    pub chemical1: String,
+    /// the secondary chemical's name, empty for a thermal or environment issue.
+    #[pyo3(get)]
+    pub chemical2: String,
+    /// the rule's mechanism, or the formatted thermal-stability message.
+    #[pyo3(get)]
+    pub mechanism: String,
+    /// the rule's mitigation, or the thermal-stability recommendation.
+    #[pyo3(get)]
+    pub mitigation: String,
+}
+
+#[pymethods]
+impl PyCompatibilityIssueRow {
+    fn __repr__(&self) -> String {
+        format!(
+            "CompatibilityIssueRow(category={}, severity={}, chemical1={}, chemical2={}, mechanism={}, mitigation={})",
+            self.category,
+            self.severity,
+            self.chemical1,
+            self.chemical2,
+            self.mechanism,
+            self.mitigation
+        )
+    }
+}
+
+impl From<&azoth_process::models::chemical_compatibility_assessor::CompatibilityIssueRow>
+    for PyCompatibilityIssueRow
+{
+    fn from(
+        row: &azoth_process::models::chemical_compatibility_assessor::CompatibilityIssueRow,
+    ) -> Self {
+        Self {
+            category: row.category.clone(),
+            severity: row.severity.as_str().to_string(),
+            chemical1: row.chemical1.clone(),
+            chemical2: row.chemical2.clone(),
+            mechanism: row.mechanism.clone(),
+            mitigation: row.mitigation.clone(),
+        }
+    }
+}
+
+/// `getInteractionMatrix()`, flattened in outer-key then inner-key insertion order.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "CompatibilityMatrixRow"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyCompatibilityMatrixRow {
+    /// the row chemical's name.
+    #[pyo3(get)]
+    pub chemical: String,
+    /// the column chemical's name.
+    #[pyo3(get)]
+    pub other: String,
+    /// the cell's label: `SELF`, `OK`, or the worst severity seen for the pair.
+    #[pyo3(get)]
+    pub label: String,
+}
+
+#[pymethods]
+impl PyCompatibilityMatrixRow {
+    fn __repr__(&self) -> String {
+        format!(
+            "CompatibilityMatrixRow(chemical={}, other={}, label={})",
+            self.chemical, self.other, self.label
+        )
+    }
+}
+
+impl From<&azoth_process::models::chemical_compatibility_assessor::CompatibilityMatrixRow>
+    for PyCompatibilityMatrixRow
+{
+    fn from(
+        row: &azoth_process::models::chemical_compatibility_assessor::CompatibilityMatrixRow,
+    ) -> Self {
+        Self {
+            chemical: row.chemical.clone(),
+            other: row.other.clone(),
+            label: row.label.as_str().to_string(),
+        }
+    }
+}
+
+/// `getThermalStability()`, one row per name in map order.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "CompatibilityStabilityRow"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyCompatibilityStabilityRow {
+    /// the chemical's name.
+    #[pyo3(get)]
+    pub chemical: String,
+    /// whether the operating temperature is inside the chemical's inclusive range.
+    #[pyo3(get)]
+    pub stable: bool,
+}
+
+#[pymethods]
+impl PyCompatibilityStabilityRow {
+    fn __repr__(&self) -> String {
+        format!(
+            "CompatibilityStabilityRow(chemical={}, stable={:?})",
+            self.chemical, self.stable
+        )
+    }
+}
+
+impl From<&azoth_process::models::chemical_compatibility_assessor::CompatibilityStabilityRow>
+    for PyCompatibilityStabilityRow
+{
+    fn from(
+        row: &azoth_process::models::chemical_compatibility_assessor::CompatibilityStabilityRow,
+    ) -> Self {
+        Self {
+            chemical: row.chemical.clone(),
+            stable: row.stable,
+        }
+    }
+}
+
+/// `getStandardsApplied()`, the two constant references in order.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "CompatibilityStandardRow"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyCompatibilityStandardRow {
+    /// the standard code.
+    #[pyo3(get)]
+    pub code: String,
+    /// the issuing organisation.
+    #[pyo3(get)]
+    pub organisation: String,
+    /// the standard's scope.
+    #[pyo3(get)]
+    pub topic: String,
+}
+
+#[pymethods]
+impl PyCompatibilityStandardRow {
+    fn __repr__(&self) -> String {
+        format!(
+            "CompatibilityStandardRow(code={}, organisation={}, topic={})",
+            self.code, self.organisation, self.topic
+        )
+    }
+}
+
+impl From<&azoth_process::models::chemical_compatibility_assessor::CompatibilityStandardRow>
+    for PyCompatibilityStandardRow
+{
+    fn from(
+        row: &azoth_process::models::chemical_compatibility_assessor::CompatibilityStandardRow,
+    ) -> Self {
+        Self {
+            code: row.code.clone(),
+            organisation: row.organisation.clone(),
+            topic: row.topic.clone(),
+        }
+    }
+}
+
 /// the base stations, with the opening's relaxed phase velocities solved. Empty on failure.
 #[pyclass(
     frozen,

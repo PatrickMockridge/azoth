@@ -5,7 +5,7 @@ Do not edit. A row is checked when every class it names is named by a spec.
 
 - open rows: 4
 - open classes: 57
-- remaining not-ported columns: 54
+- remaining not-ported columns: 46
 
 ## Tier 4 — batch 4.1 (762 loc)
 
@@ -119,14 +119,6 @@ No checkbox: these classes are plumbing, dead, or excluded.
 - [ ] neqsim/AdsorptionParameters.csv.eps `LangmuirAdsorption.loadParameters`
 - [ ] neqsim/AdsorptionParameters.csv.z0 `loadParameters`
 - [ ] neqsim/AdsorptionParameters.csv.beta `PotentialTheoryAdsorption.readDBParameters`
-- [ ] neqsim/chemical_compatibility_rules.csv.chemical1Type
-- [ ] neqsim/chemical_compatibility_rules.csv.chemical1Ingredient
-- [ ] neqsim/chemical_compatibility_rules.csv.chemical2Type
-- [ ] neqsim/chemical_compatibility_rules.csv.chemical2Ingredient
-- [ ] neqsim/chemical_compatibility_rules.csv.condition
-- [ ] neqsim/chemical_compatibility_rules.csv.severity
-- [ ] neqsim/chemical_compatibility_rules.csv.mechanism
-- [ ] neqsim/chemical_compatibility_rules.csv.mitigation
 - [ ] neqsim/MBWR32param.csv.ID
 - [ ] neqsim/UNIFACGroupParam.csv.ID
 - [ ] neqsim/UNIFACGroupParam.csv.Name

@@ -240,6 +240,21 @@ pub struct BrineAnalysis {
 
 /// One row of a `record_list` input, extracted from the mapping a caller passes.
 #[derive(Debug, Clone, Default, FromPyObject)]
+pub struct CompatibilityChemical {
+    #[pyo3(item)]
+    pub name: String,
+    #[pyo3(item)]
+    pub chemical_type: String,
+    #[pyo3(item)]
+    pub active_ingredient: String,
+    #[pyo3(item)]
+    pub min_temperature: f64,
+    #[pyo3(item)]
+    pub max_temperature: f64,
+}
+
+/// One row of a `record_list` input, extracted from the mapping a caller passes.
+#[derive(Debug, Clone, Default, FromPyObject)]
 pub struct CompressorCurvePoint {
     #[pyo3(item)]
     pub speed: f64,

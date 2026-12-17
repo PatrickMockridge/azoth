@@ -17,6 +17,7 @@
 //!   - specs/models/process/bow_tie.toml
 //!   - specs/models/process/bubble_transfer_zone_release.toml
 //!   - specs/models/process/check_valve_leak_relief.toml
+//!   - specs/models/process/chemical_compatibility_assessor.toml
 //!   - specs/models/process/co2_capture_template.toml
 //!   - specs/models/process/co2_tax_schedule.toml
 //!   - specs/models/process/component_selective_release.toml

@@ -434,6 +434,7 @@
   - [Bow-tie risk](./process/bow_tie.md)
   - [Predictive bubble transfer-zone orifice release](./process/bubble_transfer_zone_release.md)
   - [Check valve leak relief](./process/check_valve_leak_relief.md)
+  - [Production-chemical compatibility assessor](./process/chemical_compatibility_assessor.md)
   - [CO2 capture template screening](./process/co2_capture_template.md)
   - [Norwegian CO2 tax plus EU ETS cost by calendar year](./process/co2_tax_schedule.md)
   - [Component-selective drift-flux orifice release](./process/component_selective_release.md)

@@ -13,6 +13,7 @@ pub(crate) mod amine_treating;
 pub mod capture_template;
 pub mod channel;
 pub mod check;
+pub mod chemistry;
 pub mod column;
 pub mod compressor_chart;
 pub mod costing;
@@ -68,10 +69,10 @@ pub use models::{
     BarrierRegisterValidationResult, BasketTestRegressionResult, BleveResult,
     BlockedOutletOverpressureResult, BlockedOutletReliefResult, BlowdownPressureProfileResult,
     BowTieResult, BubbleTransferZoneReleaseResult, CheckValveLeakReliefResult,
-    Co2CaptureTemplateResult, Co2TaxScheduleResult, ComponentSelectiveReleaseResult,
-    ComponentSplitterResult, CompressorResult, ConsequenceAnalysisResult,
-    ControlValveFailureReliefResult, CoolerResult, CostBomRow, CostEstimationQuery,
-    CostEstimationResult, CostEstimationResultRow, DelugeNozzleLayoutResult,
+    ChemicalCompatibilityAssessorResult, Co2CaptureTemplateResult, Co2TaxScheduleResult,
+    ComponentSelectiveReleaseResult, ComponentSplitterResult, CompressorResult,
+    ConsequenceAnalysisResult, ControlValveFailureReliefResult, CoolerResult, CostBomRow,
+    CostEstimationQuery, CostEstimationResult, CostEstimationResultRow, DelugeNozzleLayoutResult,
     DepressurizationAcceptancePoint, DepressurizationAcceptanceResult, DepressurizationPoint,
     DepressurizationResult, DistillationColumnResult, DriftFluxReleaseResult,
     DynamicPsvSizingResult, EjectorResult, EquipmentCostEstimateResult, EscalationGraphResult,
@@ -108,17 +109,18 @@ pub use models::{
     alarp_audit, anti_surge_recycle, api14c_safe_chart, api537_flare_flame_model,
     barrier_register_validation, basket_test_regression, bleve, blocked_outlet_relief,
     blowdown_pressure_profile, bow_tie, bubble_transfer_zone_release, check_valve_leak_relief,
-    co2_capture_template, co2_tax_schedule, component_selective_release, component_splitter,
-    compressor, consequence_analysis, control_valve_failure_relief, cooler, cost_estimation,
-    deluge_nozzle_layout, depressurization, depressurization_acceptance, distillation_column,
-    drift_flux_release, dynamic_psv_sizing, ejector, equipment_cost_estimate, escalation_graph,
-    esd_response_time, event_tree, expander, fault_tree, filter, finite_rate_release,
-    fire_case_relief, fire_monitor_coverage, fire_water_coverage_assessment, fire_water_demand,
-    flare, flow_induced_pulsation_screening, fmea_worksheet, gas_blowby, gas_dispersion,
-    gas_scrubber, gas_turbine_best_fit, gas_turbine_catalog, gaussian_plume, gibbs_reactor,
-    hazardous_area, hazop_consequence_population, hazop_template, heat_exchanger, heater,
-    heavy_gas_dispersion, hem_release, ideal_gas_fanno_release, ideal_gas_release, inherent_safety,
-    jet_fire, leak_blowdown, legacy_screening_release, lopa, mah_bow_tie_skeleton, manifold,
+    chemical_compatibility_assessor, co2_capture_template, co2_tax_schedule,
+    component_selective_release, component_splitter, compressor, consequence_analysis,
+    control_valve_failure_relief, cooler, cost_estimation, deluge_nozzle_layout, depressurization,
+    depressurization_acceptance, distillation_column, drift_flux_release, dynamic_psv_sizing,
+    ejector, equipment_cost_estimate, escalation_graph, esd_response_time, event_tree, expander,
+    fault_tree, filter, finite_rate_release, fire_case_relief, fire_monitor_coverage,
+    fire_water_coverage_assessment, fire_water_demand, flare, flow_induced_pulsation_screening,
+    fmea_worksheet, gas_blowby, gas_dispersion, gas_scrubber, gas_turbine_best_fit,
+    gas_turbine_catalog, gaussian_plume, gibbs_reactor, hazardous_area,
+    hazop_consequence_population, hazop_template, heat_exchanger, heater, heavy_gas_dispersion,
+    hem_release, ideal_gas_fanno_release, ideal_gas_release, inherent_safety, jet_fire,
+    leak_blowdown, legacy_screening_release, lopa, mah_bow_tie_skeleton, manifold,
     map_turbo_expander_compressor, mass_balance_leak_detection, mdmt, mercury_removal_bed, mixer,
     nog070_sil_determination, norsok_p002_compliance, open_drain_review, overpressure_acceptance,
     overpressure_protection_study, packed_column, pfp_demand, pipe, pipe_fire_rupture,

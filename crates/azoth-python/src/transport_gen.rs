@@ -18,10 +18,11 @@ use crate::record_outputs_gen::{
     PyAsphalteneEnvelopeRow, PyAsphalteneFitPredictionRow, PyBenchmarkAgreementRow,
     PyBenchmarkCurveRow, PyBenchmarkMethodRow, PyBlackOilResultRow, PyBrineMixingPointRow,
     PyBubbleTransferZoneReleaseStation, PyCcePoint, PyCharacterizationComponent,
-    PyChemicalWarningRow, PyComponentSelectiveReleaseStation, PyConsequenceOutcomeResult,
-    PyCostBomRow, PyCostEstimationResultRow, PyCpaWaterBoundaryRow, PyCvdPoint, PyCvdStage,
-    PyDepositionSegmentRow, PyDepressurizationPoint, PyDisciplineCostLine, PyDlePoint,
-    PyDriftFluxReleaseStation, PyEnvelopePoint, PyEnvelopeQuery, PyEnvelopeSummary,
+    PyChemicalWarningRow, PyCompatibilityIssueRow, PyCompatibilityMatrixRow,
+    PyCompatibilityStabilityRow, PyCompatibilityStandardRow, PyComponentSelectiveReleaseStation,
+    PyConsequenceOutcomeResult, PyCostBomRow, PyCostEstimationResultRow, PyCpaWaterBoundaryRow,
+    PyCvdPoint, PyCvdStage, PyDepositionSegmentRow, PyDepressurizationPoint, PyDisciplineCostLine,
+    PyDlePoint, PyDriftFluxReleaseStation, PyEnvelopePoint, PyEnvelopeQuery, PyEnvelopeSummary,
     PyEquilibriumSoundSpeedSample, PyEquipmentCostResultRow, PyEquipmentMtoRow,
     PyEquipmentQualityFlag, PyEscalationItemResult, PyEsdContribution, PyEventTreeOutcome,
     PyFetkovichState, PyFiniteRateReleaseStation, PyFittedParameterRow, PyFlowlineScaleSegment,
@@ -27045,6 +27046,67 @@ impl From<&azoth_process::models::check_valve_leak_relief::CheckValveLeakReliefR
             compressibility: r.compressibility,
             specific_heat_ratio: r.specific_heat_ratio,
             assumptions: r.assumptions.clone(),
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `process.chemical_compatibility_assessor`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "ChemicalCompatibilityAssessorResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyChemicalCompatibilityAssessorResult {
+    /// `getVerdict()`: high is incompatible, medium or low is caution, otherwise compatible.
+    #[pyo3(get)]
+    pub verdict: String,
+    /// `getHighestSeverity()`, the worst severity observed.
+    #[pyo3(get)]
+    pub highest_severity: String,
+    /// `getIssues()`, in insertion order: thermal issues, pairwise issues, then environment issues.
+    #[pyo3(get)]
+    pub issues: Vec<PyCompatibilityIssueRow>,
+    /// `getInteractionMatrix()`, flattened in outer-key then inner-key insertion order.
+    #[pyo3(get)]
+    pub interaction_matrix: Vec<PyCompatibilityMatrixRow>,
+    /// `getThermalStability()`, one row per name in map order.
+    #[pyo3(get)]
+    pub thermal_stability: Vec<PyCompatibilityStabilityRow>,
+    /// `getStandardsApplied()`, the two constant references in order.
+    #[pyo3(get)]
+    pub standards_applied: Vec<PyCompatibilityStandardRow>,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyChemicalCompatibilityAssessorResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "ChemicalCompatibilityAssessorResult(verdict={:?}, highest_severity={:?}, issues={:?}, interaction_matrix={:?}, thermal_stability={:?}, standards_applied={:?}, {} warning(s))",
+            self.verdict,
+            self.highest_severity,
+            self.issues,
+            self.interaction_matrix,
+            self.thermal_stability,
+            self.standards_applied,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_process::models::chemical_compatibility_assessor::ChemicalCompatibilityAssessorResult> for PyChemicalCompatibilityAssessorResult {
+    fn from(r: &azoth_process::models::chemical_compatibility_assessor::ChemicalCompatibilityAssessorResult) -> Self {
+        Self {
+            verdict: r.verdict.as_str().to_string(),
+            highest_severity: r.highest_severity.as_str().to_string(),
+            issues: r.issues.iter().map(PyCompatibilityIssueRow::from).collect(),
+            interaction_matrix: r.interaction_matrix.iter().map(PyCompatibilityMatrixRow::from).collect(),
+            thermal_stability: r.thermal_stability.iter().map(PyCompatibilityStabilityRow::from).collect(),
+            standards_applied: r.standards_applied.iter().map(PyCompatibilityStandardRow::from).collect(),
             warnings: transport(&r.warnings),
         }
     }

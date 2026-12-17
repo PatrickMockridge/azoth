@@ -1,0 +1,267 @@
+model = "process.chemical_compatibility_assessor"
+
+[[cases]]
+id = "thermal_exceeded"
+tolerance = 1.0e-12
+source = "`eval_thermal_exceeded`: a chemical whose range ends at 59.5 C at 60 C adds the first HIGH issue with the class's formatted message."
+[cases.inputs]
+chemicals = [
+  { name = "CI", chemical_type = "corrosion_inhibitor", active_ingredient = "imidazoline", min_temperature = 252.64999999999998, max_temperature = 332.65 },
+]
+temperature = 333.15
+calcium = 0.0
+iron = 0.0
+bicarbonate = 0.0
+material = "carbon_steel"
+[cases.expected]
+verdict = "incompatible"
+highest_severity = "high"
+issues = [
+  { category = "Thermal stability exceeded", severity = "high", chemical1 = "CI", chemical2 = "", mechanism = "Chemical CI has stability range [-20.5, 59.5] C; operating temperature is 60.0 C", mitigation = "Switch to a chemistry rated for the operating temperature" },
+]
+interaction_matrix = [
+  { chemical = "CI", other = "CI", label = "self" },
+]
+thermal_stability = [
+  { chemical = "CI", stable = false },
+]
+standards_applied = [
+  { code = "NACE MR0175 / ISO 15156", organisation = "AMPP/NACE / ISO", topic = "Materials for use in H2S-containing environments in oil and gas production" },
+  { code = "NORSOK M-001", organisation = "Standards Norway", topic = "Materials selection" },
+]
+
+[[cases]]
+id = "pair_high"
+tolerance = 1.0e-12
+source = "`eval_pair_high`: imidazoline corrosion inhibitor with phosphonate scale inhibitor selects the co-injection HIGH rule and updates both matrix cells."
+[cases.inputs]
+chemicals = [
+  { name = "CI", chemical_type = "corrosion_inhibitor", active_ingredient = "imidazoline", min_temperature = 273.15, max_temperature = 423.15 },
+  { name = "SI", chemical_type = "scale_inhibitor", active_ingredient = "phosphonate", min_temperature = 273.15, max_temperature = 448.15 },
+]
+temperature = 333.15
+calcium = 0.0
+iron = 0.0
+bicarbonate = 0.0
+material = "carbon_steel"
+[cases.expected]
+verdict = "incompatible"
+highest_severity = "high"
+issues = [
+  { category = "Chemical-chemical interaction (co_injection)", severity = "high", chemical1 = "CI", chemical2 = "SI", mechanism = "Cationic CI reacts with anionic SI forming insoluble salts; loss of both treatments and possible plugging", mitigation = "Inject at separate points or use compatible non-ionic SI; bench test before deployment" },
+]
+interaction_matrix = [
+  { chemical = "CI", other = "CI", label = "self" },
+  { chemical = "CI", other = "SI", label = "high" },
+  { chemical = "SI", other = "CI", label = "high" },
+  { chemical = "SI", other = "SI", label = "self" },
+]
+thermal_stability = [
+  { chemical = "CI", stable = true },
+  { chemical = "SI", stable = true },
+]
+standards_applied = [
+  { code = "NACE MR0175 / ISO 15156", organisation = "AMPP/NACE / ISO", topic = "Materials for use in H2S-containing environments in oil and gas production" },
+  { code = "NORSOK M-001", organisation = "Standards Norway", topic = "Materials selection" },
+]
+
+[[cases]]
+id = "pair_reverse_input"
+tolerance = 1.0e-12
+source = "`eval_pair_reverse_input`: the same pair in the opposite chemical order flips the issue's chemical1 and chemical2 and keeps the symmetric matrix."
+[cases.inputs]
+chemicals = [
+  { name = "SI", chemical_type = "scale_inhibitor", active_ingredient = "phosphonate", min_temperature = 273.15, max_temperature = 448.15 },
+  { name = "CI", chemical_type = "corrosion_inhibitor", active_ingredient = "imidazoline", min_temperature = 273.15, max_temperature = 423.15 },
+]
+temperature = 333.15
+calcium = 0.0
+iron = 0.0
+bicarbonate = 0.0
+material = "carbon_steel"
+[cases.expected]
+verdict = "incompatible"
+highest_severity = "high"
+issues = [
+  { category = "Chemical-chemical interaction (co_injection)", severity = "high", chemical1 = "SI", chemical2 = "CI", mechanism = "Cationic CI reacts with anionic SI forming insoluble salts; loss of both treatments and possible plugging", mitigation = "Inject at separate points or use compatible non-ionic SI; bench test before deployment" },
+]
+interaction_matrix = [
+  { chemical = "SI", other = "SI", label = "self" },
+  { chemical = "SI", other = "CI", label = "high" },
+  { chemical = "CI", other = "SI", label = "high" },
+  { chemical = "CI", other = "CI", label = "self" },
+]
+thermal_stability = [
+  { chemical = "SI", stable = true },
+  { chemical = "CI", stable = true },
+]
+standards_applied = [
+  { code = "NACE MR0175 / ISO 15156", organisation = "AMPP/NACE / ISO", topic = "Materials for use in H2S-containing environments in oil and gas production" },
+  { code = "NORSOK M-001", organisation = "Standards Norway", topic = "Materials selection" },
+]
+
+[[cases]]
+id = "order_and_environment"
+tolerance = 1.0e-12
+source = "`eval_order`: thermal issues first, then pairwise issues in chemical and rule order, then the calcium environment issue; the matrix keeps each pair's worst severity."
+[cases.inputs]
+chemicals = [
+  { name = "A", chemical_type = "corrosion_inhibitor", active_ingredient = "imidazoline", min_temperature = 273.15, max_temperature = 323.15 },
+  { name = "B", chemical_type = "scale_inhibitor", active_ingredient = "phosphonate", min_temperature = 273.15, max_temperature = 473.15 },
+  { name = "C", chemical_type = "demulsifier", active_ingredient = "nonionic", min_temperature = 273.15, max_temperature = 313.15 },
+]
+temperature = 333.15
+calcium = 2.5
+iron = 0.0
+bicarbonate = 0.0
+material = "carbon_steel"
+[cases.expected]
+verdict = "incompatible"
+highest_severity = "high"
+issues = [
+  { category = "Thermal stability exceeded", severity = "high", chemical1 = "A", chemical2 = "", mechanism = "Chemical A has stability range [0.0, 50.0] C; operating temperature is 60.0 C", mitigation = "Switch to a chemistry rated for the operating temperature" },
+  { category = "Thermal stability exceeded", severity = "high", chemical1 = "C", chemical2 = "", mechanism = "Chemical C has stability range [0.0, 40.0] C; operating temperature is 60.0 C", mitigation = "Switch to a chemistry rated for the operating temperature" },
+  { category = "Chemical-chemical interaction (co_injection)", severity = "high", chemical1 = "A", chemical2 = "B", mechanism = "Cationic CI reacts with anionic SI forming insoluble salts; loss of both treatments and possible plugging", mitigation = "Inject at separate points or use compatible non-ionic SI; bench test before deployment" },
+  { category = "Chemical-chemical interaction (co_injection)", severity = "medium", chemical1 = "A", chemical2 = "C", mechanism = "Strong cationic CI can disrupt demulsifier action and stabilise emulsions", mitigation = "Bench test compatibility; consider lower CI dose" },
+  { category = "Chemical-chemical interaction (produced_water)", severity = "low", chemical1 = "B", chemical2 = "C", mechanism = "Some SIs stabilise water-in-oil emulsions and antagonise demulsifiers", mitigation = "Confirm with bottle test" },
+  { category = "Chemical-environment interaction (produced_water)", severity = "medium", chemical1 = "B", chemical2 = "", mechanism = "Phosphonate forms Ca-phosphonate precipitate above critical Ca concentration", mitigation = "Switch to polyacrylate or polymaleate SI" },
+]
+interaction_matrix = [
+  { chemical = "A", other = "A", label = "self" },
+  { chemical = "A", other = "B", label = "high" },
+  { chemical = "A", other = "C", label = "medium" },
+  { chemical = "B", other = "A", label = "high" },
+  { chemical = "B", other = "B", label = "self" },
+  { chemical = "B", other = "C", label = "low" },
+  { chemical = "C", other = "A", label = "medium" },
+  { chemical = "C", other = "B", label = "low" },
+  { chemical = "C", other = "C", label = "self" },
+]
+thermal_stability = [
+  { chemical = "A", stable = false },
+  { chemical = "B", stable = true },
+  { chemical = "C", stable = false },
+]
+standards_applied = [
+  { code = "NACE MR0175 / ISO 15156", organisation = "AMPP/NACE / ISO", topic = "Materials for use in H2S-containing environments in oil and gas production" },
+  { code = "NORSOK M-001", organisation = "Standards Norway", topic = "Materials selection" },
+]
+
+[[cases]]
+id = "info_only"
+tolerance = 1.0e-12
+source = "`eval_info`: acid at carbonate above 200 mg/L triggers only an INFO environment rule, so the verdict stays compatible."
+[cases.inputs]
+chemicals = [
+  { name = "HCL", chemical_type = "acid", active_ingredient = "HCl", min_temperature = 273.15, max_temperature = 473.15 },
+]
+temperature = 333.15
+calcium = 0.0
+iron = 0.0
+bicarbonate = 0.201
+material = "carbon_steel"
+[cases.expected]
+verdict = "compatible"
+highest_severity = "info"
+issues = [
+  { category = "Chemical-environment interaction (produced_water)", severity = "info", chemical1 = "HCL", chemical2 = "", mechanism = "Acid will react with carbonate forming CO2; expected reaction during stimulation", mitigation = "Design acid volume for stoichiometry; monitor effluent pH" },
+]
+interaction_matrix = [
+  { chemical = "HCL", other = "HCL", label = "self" },
+]
+thermal_stability = [
+  { chemical = "HCL", stable = true },
+]
+standards_applied = [
+  { code = "NACE MR0175 / ISO 15156", organisation = "AMPP/NACE / ISO", topic = "Materials for use in H2S-containing environments in oil and gas production" },
+  { code = "NORSOK M-001", organisation = "Standards Norway", topic = "Materials selection" },
+]
+
+[[cases]]
+id = "material_carbon_steel"
+tolerance = 1.0e-12
+source = "`eval_material_carbon_steel`: acid at 70 C on a material containing `carbon` triggers the carbon-steel HIGH rule."
+[cases.inputs]
+chemicals = [
+  { name = "HCL", chemical_type = "acid", active_ingredient = "HCl", min_temperature = 273.15, max_temperature = 473.15 },
+]
+temperature = 343.15
+calcium = 0.0
+iron = 0.0
+bicarbonate = 0.0
+material = "Carbon Steel"
+[cases.expected]
+verdict = "incompatible"
+highest_severity = "high"
+issues = [
+  { category = "Chemical-environment interaction (operating)", severity = "high", chemical1 = "HCL", chemical2 = "", mechanism = "HCl above 5wt% causes severe corrosion of carbon steel above 60 C without inhibitor", mitigation = "Always co-inject acid corrosion inhibitor (propargyl alcohol-based)" },
+]
+interaction_matrix = [
+  { chemical = "HCL", other = "HCL", label = "self" },
+]
+thermal_stability = [
+  { chemical = "HCL", stable = true },
+]
+standards_applied = [
+  { code = "NACE MR0175 / ISO 15156", organisation = "AMPP/NACE / ISO", topic = "Materials for use in H2S-containing environments in oil and gas production" },
+  { code = "NORSOK M-001", organisation = "Standards Norway", topic = "Materials selection" },
+]
+
+[[cases]]
+id = "material_316l"
+tolerance = 1.0e-12
+source = "`eval_material_316L`: the same state on 316L matches no supported material rule."
+[cases.inputs]
+chemicals = [
+  { name = "HCL", chemical_type = "acid", active_ingredient = "HCl", min_temperature = 273.15, max_temperature = 473.15 },
+]
+temperature = 343.15
+calcium = 0.0
+iron = 0.0
+bicarbonate = 0.0
+material = "316L"
+[cases.expected]
+verdict = "compatible"
+highest_severity = "info"
+interaction_matrix = [
+  { chemical = "HCL", other = "HCL", label = "self" },
+]
+thermal_stability = [
+  { chemical = "HCL", stable = true },
+]
+standards_applied = [
+  { code = "NACE MR0175 / ISO 15156", organisation = "AMPP/NACE / ISO", topic = "Materials for use in H2S-containing environments in oil and gas production" },
+  { code = "NORSOK M-001", organisation = "Standards Norway", topic = "Materials selection" },
+]
+
+[[cases]]
+id = "duplicate_names"
+tolerance = 1.0e-12
+source = "`eval_duplicate_names`: two chemicals sharing a name collapse to one matrix row and one stability entry; the second stability value and the pair's HIGH label survive."
+[cases.inputs]
+chemicals = [
+  { name = "DUP", chemical_type = "corrosion_inhibitor", active_ingredient = "imidazoline", min_temperature = 273.15, max_temperature = 323.15 },
+  { name = "DUP", chemical_type = "scale_inhibitor", active_ingredient = "phosphonate", min_temperature = 273.15, max_temperature = 448.15 },
+]
+temperature = 333.15
+calcium = 0.0
+iron = 0.0
+bicarbonate = 0.0
+material = "carbon_steel"
+[cases.expected]
+verdict = "incompatible"
+highest_severity = "high"
+issues = [
+  { category = "Thermal stability exceeded", severity = "high", chemical1 = "DUP", chemical2 = "", mechanism = "Chemical DUP has stability range [0.0, 50.0] C; operating temperature is 60.0 C", mitigation = "Switch to a chemistry rated for the operating temperature" },
+  { category = "Chemical-chemical interaction (co_injection)", severity = "high", chemical1 = "DUP", chemical2 = "DUP", mechanism = "Cationic CI reacts with anionic SI forming insoluble salts; loss of both treatments and possible plugging", mitigation = "Inject at separate points or use compatible non-ionic SI; bench test before deployment" },
+]
+interaction_matrix = [
+  { chemical = "DUP", other = "DUP", label = "high" },
+]
+thermal_stability = [
+  { chemical = "DUP", stable = true },
+]
+standards_applied = [
+  { code = "NACE MR0175 / ISO 15156", organisation = "AMPP/NACE / ISO", topic = "Materials for use in H2S-containing environments in oil and gas production" },
+  { code = "NORSOK M-001", organisation = "Standards Norway", topic = "Materials selection" },
+]

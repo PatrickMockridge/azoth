@@ -36,6 +36,10 @@ from azoth.core.record_outputs_gen import (
     CcePoint,
     CharacterizationComponent,
     ChemicalWarningRow,
+    CompatibilityIssueRow,
+    CompatibilityMatrixRow,
+    CompatibilityStabilityRow,
+    CompatibilityStandardRow,
     ComponentSelectiveReleaseStation,
     ConsequenceOutcomeResult,
     CostBomRow,
@@ -172,6 +176,8 @@ from azoth.core.result_base import (
     BenchmarkConsensus,
     BenchmarkMethod,
     BlowbyVerdict,
+    CompatibilitySeverity,
+    CompatibilityVerdict,
     ConvergenceReason,
     CooldownVerdict,
     CorrosionSeverity,
@@ -10825,6 +10831,34 @@ class CheckValveLeakReliefResult(_HasWarnings):
 
     #: the class's assumption strings in order, with its warning strings appended.
     assumptions: tuple[str, ...]
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class ChemicalCompatibilityAssessorResult(_HasWarnings):
+    """Result of ``process.chemical_compatibility_assessor``."""
+
+    CALC_ID: ClassVar[str] = "process.chemical_compatibility_assessor"
+
+    #: `getVerdict()`: high is incompatible, medium or low is caution, otherwise compatible.
+    verdict: CompatibilityVerdict
+
+    #: `getHighestSeverity()`, the worst severity observed.
+    highest_severity: CompatibilitySeverity
+
+    #: `getIssues()`, in insertion order: thermal issues, pairwise issues, then environment issues.
+    issues: tuple[CompatibilityIssueRow, ...]
+
+    #: `getInteractionMatrix()`, flattened in outer-key then inner-key insertion order.
+    interaction_matrix: tuple[CompatibilityMatrixRow, ...]
+
+    #: `getThermalStability()`, one row per name in map order.
+    thermal_stability: tuple[CompatibilityStabilityRow, ...]
+
+    #: `getStandardsApplied()`, the two constant references in order.
+    standards_applied: tuple[CompatibilityStandardRow, ...]
 
     #: Caveats.
     warnings: tuple[Warning, ...]

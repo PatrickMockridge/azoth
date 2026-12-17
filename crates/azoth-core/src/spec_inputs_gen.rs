@@ -420,6 +420,7 @@
 //!   - specs/models/process/bow_tie.toml
 //!   - specs/models/process/bubble_transfer_zone_release.toml
 //!   - specs/models/process/check_valve_leak_relief.toml
+//!   - specs/models/process/chemical_compatibility_assessor.toml
 //!   - specs/models/process/co2_capture_template.toml
 //!   - specs/models/process/co2_tax_schedule.toml
 //!   - specs/models/process/component_selective_release.toml
@@ -5395,6 +5396,26 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
         "process.check_valve_leak_relief",
         "discharge_coefficient",
         "dimensionless",
+    ),
+    (
+        "process.chemical_compatibility_assessor",
+        "temperature",
+        "thermodynamic_temperature",
+    ),
+    (
+        "process.chemical_compatibility_assessor",
+        "calcium",
+        "mass_density",
+    ),
+    (
+        "process.chemical_compatibility_assessor",
+        "iron",
+        "mass_density",
+    ),
+    (
+        "process.chemical_compatibility_assessor",
+        "bicarbonate",
+        "mass_density",
     ),
     ("process.co2_capture_template", "feed_z", "dimensionless"),
     ("process.co2_capture_template", "gas_flow_rate", "mass_rate"),

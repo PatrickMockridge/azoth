@@ -525,6 +525,7 @@ Five sections, and the difference between them is the point:
 - [`process.bow_tie`](./process/bow_tie.md) — Bow-tie risk
 - [`process.bubble_transfer_zone_release`](./process/bubble_transfer_zone_release.md) — Predictive bubble transfer-zone orifice release
 - [`process.check_valve_leak_relief`](./process/check_valve_leak_relief.md) — Check valve leak relief
+- [`process.chemical_compatibility_assessor`](./process/chemical_compatibility_assessor.md) — Production-chemical compatibility assessor
 - [`process.co2_capture_template`](./process/co2_capture_template.md) — CO2 capture template screening
 - [`process.co2_tax_schedule`](./process/co2_tax_schedule.md) — Norwegian CO2 tax plus EU ETS cost by calendar year
 - [`process.component_selective_release`](./process/component_selective_release.md) — Component-selective drift-flux orifice release
