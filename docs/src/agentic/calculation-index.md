@@ -512,6 +512,7 @@ Every registered calculation and model, grouped by namespace, with what it is fo
 | [`process.pipe`](../process/pipe.md) | Pipe | `partially_verified` | `azoth-flow-induced-vibration-screening`, `azoth-pressure-drop-screening` |
 | [`process.pipe_fire_rupture`](../process/pipe_fire_rupture.md) | Pipe fire rupture | `partially_verified` | — |
 | [`process.pipe_fire_rupture_material`](../process/pipe_fire_rupture_material.md) | Pipe fire-rupture material | `partially_verified` | — |
+| [`process.pipe_specification`](../process/pipe_specification.md) | Pipe inside diameter and wall thickness from a nominal size and schedule | `partially_verified` | — |
 | [`process.pipeline_pressure_protection`](../process/pipeline_pressure_protection.md) | Pipeline pressure protection | `partially_verified` | `azoth-relief-load-screening` |
 | [`process.piping_fiv_gas`](../process/piping_fiv_gas.md) | Gas-line flow-induced vibration screening | `partially_verified` | `azoth-acoustic-induced-vibration-screening`, `azoth-flow-induced-vibration-screening` |
 | [`process.piping_fiv_liquid`](../process/piping_fiv_liquid.md) | Liquid-line flow-induced vibration screening | `partially_verified` | `azoth-acoustic-induced-vibration-screening`, `azoth-flow-induced-vibration-screening` |

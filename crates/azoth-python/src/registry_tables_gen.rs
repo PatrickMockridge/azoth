@@ -507,6 +507,7 @@ pub fn result_fields(calc_id: &str) -> Vec<String> {
         "process.pipe" => azoth_process::models::pipe::PipeResult::FIELDS.to_vec(),
         "process.pipe_fire_rupture" => azoth_process::models::pipe_fire_rupture::PipeFireRuptureResult::FIELDS.to_vec(),
         "process.pipe_fire_rupture_material" => azoth_process::models::pipe_fire_rupture_material::PipeFireRuptureMaterialResult::FIELDS.to_vec(),
+        "process.pipe_specification" => azoth_process::models::pipe_specification::PipeSpecificationResult::FIELDS.to_vec(),
         "process.pipeline_pressure_protection" => azoth_process::models::pipeline_pressure_protection::PipelinePressureProtectionResult::FIELDS.to_vec(),
         "process.piping_fiv_gas" => azoth_process::models::piping_fiv_gas::PipingFivGasResult::FIELDS.to_vec(),
         "process.piping_fiv_liquid" => azoth_process::models::piping_fiv_liquid::PipingFivLiquidResult::FIELDS.to_vec(),

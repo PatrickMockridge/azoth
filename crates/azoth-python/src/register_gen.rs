@@ -506,6 +506,7 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<crate::transport_gen::PyPipeResult>()?;
     m.add_class::<crate::transport_gen::PyPipeFireRuptureResult>()?;
     m.add_class::<crate::transport_gen::PyPipeFireRuptureMaterialResult>()?;
+    m.add_class::<crate::transport_gen::PyPipeSpecificationResult>()?;
     m.add_class::<crate::transport_gen::PyPipelinePressureProtectionResult>()?;
     m.add_class::<crate::transport_gen::PyPipingFivGasResult>()?;
     m.add_class::<crate::transport_gen::PyPipingFivLiquidResult>()?;
@@ -2049,6 +2050,10 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::pipe_fire_rupture, m)?)?;
     m.add_function(wrap_pyfunction!(
         crate::process::pipe_fire_rupture_material,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::pipe_specification,
         m
     )?)?;
     m.add_function(wrap_pyfunction!(

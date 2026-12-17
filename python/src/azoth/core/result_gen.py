@@ -14340,6 +14340,22 @@ class PipeFireRuptureMaterialResult(_HasWarnings):
 
 
 @dataclass(frozen=True, slots=True, eq=False)
+class PipeSpecificationResult(_HasWarnings):
+    """Result of ``process.pipe_specification``."""
+
+    CALC_ID: ClassVar[str] = "process.pipe_specification"
+
+    #: `getDiameter()`, `OD/1000 - 2 * thickness` in metres.
+    inside_diameter: Q
+
+    #: `getThickness()`, the selected schedule cell in millimetres divided by 1000.
+    wall_thickness: Q
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
 class PipelinePressureProtectionResult(_HasWarnings):
     """Result of ``process.pipeline_pressure_protection``."""
 

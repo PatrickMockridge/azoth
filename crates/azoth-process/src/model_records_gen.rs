@@ -95,6 +95,7 @@ use crate::models::pfp_demand::PfpDemandResult;
 use crate::models::pipe::PipeResult;
 use crate::models::pipe_fire_rupture::PipeFireRuptureResult;
 use crate::models::pipe_fire_rupture_material::PipeFireRuptureMaterialResult;
+use crate::models::pipe_specification::PipeSpecificationResult;
 use crate::models::pipeline_pressure_protection::PipelinePressureProtectionResult;
 use crate::models::piping_fiv_gas::PipingFivGasResult;
 use crate::models::piping_fiv_liquid::PipingFivLiquidResult;
@@ -2102,6 +2103,15 @@ impl CalcResult for PipeFireRuptureMaterialResult {
         "strain_rate",
         "warnings",
     ];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+impl CalcResult for PipeSpecificationResult {
+    const CALC_ID: &'static str = "process.pipe_specification";
+    const FIELDS: &'static [&'static str] = &["inside_diameter", "wall_thickness", "warnings"];
 
     fn warnings(&self) -> &[Warning] {
         &self.warnings

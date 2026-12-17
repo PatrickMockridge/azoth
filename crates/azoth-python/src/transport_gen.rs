@@ -35754,6 +35754,55 @@ impl From<&azoth_process::models::pipe_fire_rupture_material::PipeFireRuptureMat
         }
     }
 }
+/// Result of `process.pipe_specification`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "PipeSpecificationResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyPipeSpecificationResult {
+    /// `getDiameter()`, `OD/1000 - 2 * thickness` in metres.
+    #[pyo3(get)]
+    pub inside_diameter: PyQty,
+    /// `getThickness()`, the selected schedule cell in millimetres divided by 1000.
+    #[pyo3(get)]
+    pub wall_thickness: PyQty,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyPipeSpecificationResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "PipeSpecificationResult(inside_diameter={:?}, wall_thickness={:?}, {} warning(s))",
+            self.inside_diameter,
+            self.wall_thickness,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_process::models::pipe_specification::PipeSpecificationResult>
+    for PyPipeSpecificationResult
+{
+    fn from(r: &azoth_process::models::pipe_specification::PipeSpecificationResult) -> Self {
+        Self {
+            inside_diameter: PyQty {
+                magnitude_si: r.inside_diameter.value,
+                unit: "m".to_string(),
+            },
+            wall_thickness: PyQty {
+                magnitude_si: r.wall_thickness.value,
+                unit: "m".to_string(),
+            },
+            warnings: transport(&r.warnings),
+        }
+    }
+}
 /// Result of `process.pipeline_pressure_protection`, transported.
 #[pyclass(
     frozen,

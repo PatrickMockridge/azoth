@@ -13492,6 +13492,25 @@ pub fn pipe_fire_rupture(
     .map_err(|e| to_pyerr(py, e))
 }
 
+/// Pipe inside diameter and wall thickness from a nominal size and schedule.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (nominal_diameter, schedule))]
+#[pyo3(text_signature = "(nominal_diameter, schedule)")]
+pub fn pipe_specification(
+    py: Python<'_>,
+    nominal_diameter: f64,
+    schedule: &str,
+) -> PyResult<crate::transport_gen::PyPipeSpecificationResult> {
+    azoth_process::models::pipe_specification::pipe_specification(
+        meters(nominal_diameter),
+        schedule,
+    )
+    .map(|r| crate::transport_gen::PyPipeSpecificationResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
 /// Pipeline pressure protection.
 ///
 /// All arguments are SI magnitudes. See the module documentation for why.

@@ -5298,6 +5298,11 @@ NO_INTERIOR: dict[str, str] = {
         "and printed in the capture; a dumper would repeat that layer rather than name a new "
         "one beneath the record. The capture's blocks are the case evidence"
     ),
+    "process.pipe_specification": (
+        "the table lookup and the two arithmetic operations are the outputs themselves: the "
+        "wall thickness is the selected table cell and the inside diameter is OD minus twice "
+        "it. The capture's table grid is the case evidence"
+    ),
 }
 
 

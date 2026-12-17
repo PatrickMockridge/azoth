@@ -5,7 +5,7 @@ Do not edit. A row is checked when every class it names is named by a spec.
 
 - open rows: 4
 - open classes: 57
-- remaining not-ported columns: 85
+- remaining not-ported columns: 68
 
 ## Tier 4 — batch 4.1 (762 loc)
 
@@ -142,23 +142,6 @@ No checkbox: these classes are plumbing, dead, or excluded.
 - [ ] neqsim/chemical_compatibility_rules.csv.mechanism
 - [ ] neqsim/chemical_compatibility_rules.csv.mitigation
 - [ ] neqsim/MBWR32param.csv.ID
-- [ ] neqsim/PIPEDATA.csv.ID
-- [ ] neqsim/PIPEDATA.csv.Size
-- [ ] neqsim/PIPEDATA.csv.OD
-- [ ] neqsim/PIPEDATA.csv.ED202
-- [ ] neqsim/PIPEDATA.csv.LD201
-- [ ] neqsim/PIPEDATA.csv.ES301
-- [ ] neqsim/PIPEDATA.csv.BD20A
-- [ ] neqsim/PIPEDATA.csv.BT75A
-- [ ] neqsim/PIPEDATA.csv.DD20A
-- [ ] neqsim/PIPEDATA.csv.FD201
-- [ ] neqsim/PIPEDATA.csv.FD20X
-- [ ] neqsim/PIPEDATA.csv.FD772
-- [ ] neqsim/PIPEDATA.csv.GC20A
-- [ ] neqsim/PIPEDATA.csv.GD20X
-- [ ] neqsim/PIPEDATA.csv.GD22A
-- [ ] neqsim/PIPEDATA.csv.TS31A
-- [ ] neqsim/PIPEDATA.csv.BC21A
 - [ ] neqsim/UNIFACGroupParam.csv.ID
 - [ ] neqsim/UNIFACGroupParam.csv.Name
 - [ ] neqsim/UNIFACGroupParam.csv.Reference

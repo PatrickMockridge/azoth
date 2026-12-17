@@ -53,22 +53,22 @@ done with it and a reason; the other six are vendored whole, four of them becaus
 they are not tabular at all. `tools/check_manifest.py` prints the tally:
 
 ```
-check_manifest: OK (44 vendored file(s), 1782 column(s), 1717 carried of which 1602 read, 0 not-vendored entr(ies))
-  115  carried, nothing reads it yet
-  1172  carried with no unit NeqSim states (neqsim-internal)
-   85  not-ported
-   26  not-a-value
-   19  empty-upstream
+check_manifest: OK (44 vendored file(s), 1782 column(s), 1715 carried of which 1617 read, 0 not-vendored entr(ies))
+   98  carried, nothing reads it yet
+  1155  carried with no unit NeqSim states (neqsim-internal)
+   68  not-ported
+   27  not-a-value
+   20  empty-upstream
     1  superseded-by
     2  unreachable-upstream
    15  uncalled-upstream
    26  unread-upstream
 ```
 
-**The porting backlog is "carried, nothing reads it yet" — 115 columns — and it is
+**The porting backlog is "carried, nothing reads it yet" — 98 columns — and it is
 the number that matters.** NeqSim is the target, not a reference: each carried column is a
 physical property whose model NeqSim implements and azoth has not ported, and the
-`not-ported` reason names the class that would close it — **85 columns carry it**, carried
+`not-ported` reason names the class that would close it — **68 columns carry it**, carried
 and dropped together, with a handful `unreachable-upstream`, fifteen `uncalled-upstream`, twenty-six
 `unread-upstream` and the rest `not-a-value` or `empty-upstream` — `PhaseHydrate`,
 `CPAMixingRuleHandler`, `SolidFlash1`, `PhasePCSAFTa`, `ParachorSurfaceTension` and the rest.

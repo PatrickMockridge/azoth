@@ -319,6 +319,11 @@ pub fn data_files() -> Vec<PyDataFile> {
             text: azoth_eos::adsorption_parameters::embedded_csv().to_string(),
         },
         PyDataFile {
+            name: "pipe_specifications".to_string(),
+            path: azoth_process::pipe_specifications::embedded_path().to_string(),
+            text: azoth_process::pipe_specifications::embedded_csv().to_string(),
+        },
+        PyDataFile {
             name: "kij".to_string(),
             path: databank::KIJ_PATH.to_string(),
             text: databank::embedded_kij().to_string(),

@@ -45,6 +45,7 @@ import argparse
 import csv
 import gzip
 import io
+import itertools
 import math
 import re
 import sys
@@ -78,6 +79,7 @@ TUBE_MATERIALS_HEADER = (
 )
 CHARACTERIZATION_DIR = ROOT / "data" / "characterization"
 ADSORPTION_DIR = ROOT / "data" / "adsorption"
+PIPES_DIR = ROOT / "data" / "pipes"
 
 #: The adsorption parameter table behind the four isotherm calculations. The vendored
 #: copy is NeqSim's `src/main/resources/data/AdsorptionParameters.csv`; the classes read
@@ -118,6 +120,46 @@ ADSORPTION_COLUMNS = (
     ("K_sips", "k_sips"),
     ("n_sips", "n_sips"),
 )
+
+#: The nominal-pipe-schedule table behind `process.pipe_specification`. The source is
+#: NeqSim's `PIPEDATA.csv`; `Size` is nominal inches, `OD` and the schedule columns are
+#: millimetres, and blank cells are genuine gaps. `ID` is the row number and `TS31A` is
+#: empty on every row, so both are dropped rather than compiled.
+PIPE_SPECIFICATIONS = ("PIPEDATA.csv", "pipe_specifications.csv")
+PIPE_SPECIFICATIONS_HEADER = (
+    "size",
+    "od",
+    "ed202",
+    "ld201",
+    "es301",
+    "bd20a",
+    "bt75a",
+    "dd20a",
+    "fd201",
+    "fd20x",
+    "fd772",
+    "gc20a",
+    "gd20x",
+    "gd22a",
+    "bc21a",
+)
+#: Source column -> compiled alias for the populated wall-thickness columns.
+PIPE_SCHEDULES = (
+    ("ED202", "ed202"),
+    ("LD201", "ld201"),
+    ("ES301", "es301"),
+    ("BD20A", "bd20a"),
+    ("BT75A", "bt75a"),
+    ("DD20A", "dd20a"),
+    ("FD201", "fd201"),
+    ("FD20X", "fd20x"),
+    ("FD772", "fd772"),
+    ("GC20A", "gc20a"),
+    ("GD20X", "gd20x"),
+    ("GD22A", "gd22a"),
+    ("BC21A", "bc21a"),
+)
+PIPE_SPECIFICATIONS_ROWS = 23
 
 #: The equivalent-length defaults behind `hydraulics.crane_k_factors`, which are **Java
 #: rather than data** like the Fürst constants: the 23 values live in the
@@ -879,6 +921,66 @@ def build_adsorption(source: Path) -> tuple[tuple[str, ...], list[dict[str, str]
     return ADSORPTION_HEADER, rows
 
 
+def build_pipe_specifications(source: Path) -> tuple[tuple[str, ...], list[dict[str, str]]]:
+    """`data/pipes/pipe_specifications.csv`: PIPEDATA with the blank column removed.
+
+    The source has 23 nominal sizes from 0.5 to 40 in; `ID` is its row number and
+    `TS31A` is blank on every row. The remaining cells are kept verbatim, blank ones
+    included, because the model refuses a blank schedule cell rather than filling it.
+    """
+    with source.open(newline="", encoding="utf-8") as handle:
+        source_rows = list(csv.DictReader(handle))
+    if len(source_rows) != PIPE_SPECIFICATIONS_ROWS:
+        raise ValueError(
+            f"{source.name}: expected {PIPE_SPECIFICATIONS_ROWS} rows, got {len(source_rows)}"
+        )
+    if any((row.get("TS31A") or "").strip() for row in source_rows):
+        raise ValueError(
+            f"{source.name}: TS31A is no longer empty; its manifest disposition is empty-upstream"
+        )
+    rows: list[dict[str, str]] = []
+    sizes: list[float] = []
+    for row in source_rows:
+        compiled = {
+            "size": (row.get("Size") or "").strip(),
+            "od": (row.get("OD") or "").strip(),
+        }
+        for upstream, alias in PIPE_SCHEDULES:
+            compiled[alias] = (row.get(upstream) or "").strip()
+        try:
+            size = float(compiled["size"])
+            od = float(compiled["od"])
+        except ValueError as error:
+            raise ValueError(f"{source.name}: row has a non-numeric size or OD: {row}") from error
+        if not math.isfinite(size) or size <= 0.0:
+            raise ValueError(f"{source.name}: size {compiled['size']!r} is not positive")
+        if not math.isfinite(od) or od <= 0.0:
+            raise ValueError(f"{source.name}: OD {compiled['od']!r} is not positive")
+        for alias in PIPE_SPECIFICATIONS_HEADER:
+            if alias in ("size", "od") or not compiled[alias]:
+                continue
+            try:
+                value = float(compiled[alias])
+            except ValueError as error:
+                raise ValueError(
+                    f"{source.name}: size {compiled['size']} has non-numeric {alias} = "
+                    f"{compiled[alias]!r}"
+                ) from error
+            if not math.isfinite(value) or value <= 0.0:
+                raise ValueError(
+                    f"{source.name}: size {compiled['size']} has {alias} = {compiled[alias]!r}, "
+                    "which is not positive"
+                )
+        sizes.append(size)
+        rows.append(compiled)
+    if len(set(sizes)) != len(sizes):
+        raise ValueError(f"{source.name}: duplicate nominal sizes")
+    ordered = sorted(sizes)
+    if any(b - a <= 1.0e-6 for a, b in itertools.pairwise(ordered)):
+        raise ValueError(f"{source.name}: nominal sizes are not spaced above the lookup tolerance")
+    return PIPE_SPECIFICATIONS_HEADER, rows
+
+
 def build_fittings(source: Path) -> tuple[tuple[str, ...], list[dict[str, str]]]:
     """`data/fittings/crane_k_factors.csv`, one row per `STANDARD_LD_VALUES` entry.
 
@@ -1617,6 +1719,8 @@ def main(argv: list[str] | None = None) -> int:
         # The isotherm parameter rows, whose completeness the four classes' fallbacks
         # assume; an empty cell is refused here rather than sent to the DRA estimate.
         adsorption = build_adsorption(SOURCES / ADSORPTION[0])
+        # The nominal pipe sizes and schedule wall thicknesses, with blank cells kept.
+        pipe_specifications = build_pipe_specifications(SOURCES / PIPE_SPECIFICATIONS[0])
     except ValueError as error:
         print(f"gen_databank: {error}", file=sys.stderr)
         return 1
@@ -1679,6 +1783,7 @@ def main(argv: list[str] | None = None) -> int:
         ),
         (FITTINGS_DIR / FITTINGS_SOURCE[2], *fittings, render_fittings),
         (ADSORPTION_DIR / ADSORPTION[1], *adsorption, render),
+        (PIPES_DIR / PIPE_SPECIFICATIONS[1], *pipe_specifications, render),
     ]
 
     def read_output(path: Path) -> str:
@@ -1706,7 +1811,8 @@ def main(argv: list[str] | None = None) -> int:
             f"{len(reactor[1])} Gibbs reactor species, "
             f"{len(coeffs[1])} coefficient row(s), "
             f"{len(build_tube_materials(SOURCES / TUBE_MATERIALS[0])[1])} material "
-            f"row(s) and {len(adsorption[1])} adsorption row(s) up to date"
+            f"row(s), {len(adsorption[1])} adsorption row(s) and "
+            f"{len(pipe_specifications[1])} pipe specification row(s) up to date"
         )
         return 0
 

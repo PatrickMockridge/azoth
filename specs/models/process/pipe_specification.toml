@@ -1,0 +1,58 @@
+id = "process.pipe_specification"
+name = "Pipe inside diameter and wall thickness from a nominal size and schedule"
+kind = "direct"
+assumptions = [
+    "**the table is NeqSim's `PIPEDATA`, compiled to `data/pipes/pipe_specifications.csv`**: 23 nominal sizes from 0.5 to 40 in, OD and 13 schedule wall thicknesses in mm; `ID` is dropped and `TS31A` is empty on every row.",
+    "**the row is selected by nominal size and the column by schedule**: the schedule is trimmed and matched ASCII case-insensitively; a blank, unknown or key column is refused, and `TS31A` is refused as having no values.",
+    "**the size match has a `1e-9` relative tolerance in inches** because the input crosses the inch/metre unit boundary; no nearest-size rounding is done, and table sizes are at least 0.25 in apart.",
+    "**a blank schedule cell is refused**: size 5.0 has none, 26-40 in have none, and individual schedules stop at their last tabulated size; no size threshold is assumed.",
+    "**thickness is `cell_mm/1000` and `inside_diameter = OD_mm/1000 - 2*thickness`**, the class's operation order; a non-finite or non-positive thickness, or an OD not greater than twice it, is refused.",
+    "**the outputs are the two getters**: `getDiameter()` is the inside diameter and `getThickness()` the wall thickness; the class exposes no outer-diameter getter.",
+]
+references = [
+    "ASME B36.10M / B36.19M nominal pipe sizes and schedules, as tabulated by NeqSim's `PIPEDATA.csv`.",
+    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `process/equipment/pipeline/PipeBeggsAndBrills.java` is the port source.",
+    "`validation/neqsim/captures/pipe_specification_probe.tsv` - all 23 sizes by all 14 source schedules, the refused blank cells, and the input-validation refusals.",
+]
+[source]
+standard = "NeqSim process/equipment/pipeline/PipeBeggsAndBrills.java"
+edition = "Its `setPipeSpecification(double, String)` over the bundled `PIPEDATA.csv` table, through the `getDiameter()` and `getThickness()` getters."
+
+[source.neqsim]
+class = "PipeBeggsAndBrills"
+members = [
+    "PipeBeggsAndBrills.setPipeSpecification",
+    "PipeBeggsAndBrills.getDiameter",
+    "PipeBeggsAndBrills.getThickness",
+]
+commit = "d9957c3fe5cad6a209326be03cb62c761425e4e7"
+
+[inputs]
+[inputs.nominal_diameter]
+unit = "in"
+description = "the nominal pipe size in inches, finite and positive; the table carries sizes from 0.5 to 40 in.\n"
+[inputs.schedule]
+type = "string"
+description = "the schedule column name, trimmed and matched ASCII case-insensitively against the 13 populated schedules; blank or unknown is refused.\n"
+[outputs]
+[outputs.inside_diameter]
+unit = "m"
+description = "`getDiameter()`, `OD/1000 - 2 * thickness` in metres.\n"
+[outputs.wall_thickness]
+unit = "m"
+description = "`getThickness()`, the selected schedule cell in millimetres divided by 1000.\n"
+[[valid_range]]
+quantity = "nominal_diameter"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "the class refuses a non-positive or non-finite nominal diameter"
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim PipeBeggsAndBrills.setPipeSpecification"
+
+[implementations]
+python = "azoth.process.pipe_specification"
+rust = "azoth_process::pipe_specification"

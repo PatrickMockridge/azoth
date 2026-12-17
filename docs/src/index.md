@@ -593,6 +593,7 @@ Five sections, and the difference between them is the point:
 - [`process.pipe`](./process/pipe.md) — Pipe
 - [`process.pipe_fire_rupture`](./process/pipe_fire_rupture.md) — Pipe fire rupture
 - [`process.pipe_fire_rupture_material`](./process/pipe_fire_rupture_material.md) — Pipe fire-rupture material
+- [`process.pipe_specification`](./process/pipe_specification.md) — Pipe inside diameter and wall thickness from a nominal size and schedule
 - [`process.pipeline_pressure_protection`](./process/pipeline_pressure_protection.md) — Pipeline pressure protection
 - [`process.piping_fiv_gas`](./process/piping_fiv_gas.md) — Gas-line flow-induced vibration screening
 - [`process.piping_fiv_liquid`](./process/piping_fiv_liquid.md) — Liquid-line flow-induced vibration screening
