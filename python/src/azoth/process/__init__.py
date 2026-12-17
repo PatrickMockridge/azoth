@@ -36,6 +36,7 @@ from azoth.core.result import (
     BubbleTransferZoneReleaseResult,
     CheckValveLeakReliefResult,
     Co2CaptureTemplateResult,
+    Co2TaxScheduleResult,
     ComponentSelectiveReleaseResult,
     ComponentSplitterResult,
     CompressorResult,
@@ -68,6 +69,8 @@ from azoth.core.result import (
     GasBlowbyResult,
     GasDispersionResult,
     GasScrubberResult,
+    GasTurbineBestFitResult,
+    GasTurbineCatalogResult,
     GaussianPlumeResult,
     GibbsReactorResult,
     HazardousAreaResult,
@@ -205,6 +208,7 @@ __all__ = [
     "catalogue",
     "check_valve_leak_relief",
     "co2_capture_template_plan",
+    "co2_tax_schedule",
     "component_selective_release",
     "component_splitter",
     "compressor",
@@ -238,6 +242,8 @@ __all__ = [
     "gas_blowby",
     "gas_dispersion",
     "gas_scrubber",
+    "gas_turbine_best_fit",
+    "gas_turbine_catalog",
     "gaussian_plume",
     "gibbs_reactor",
     "hazardous_area",
@@ -461,6 +467,9 @@ _BLOWDOWN_PRESSURE_PROFILE = "process.blowdown_pressure_profile"
 _PIPE_FIRE_RUPTURE = "process.pipe_fire_rupture"
 _PIPE_FIRE_RUPTURE_MATERIAL = "process.pipe_fire_rupture_material"
 _PIPE_SPECIFICATION = "process.pipe_specification"
+_GAS_TURBINE_CATALOG = "process.gas_turbine_catalog"
+_GAS_TURBINE_BEST_FIT = "process.gas_turbine_best_fit"
+_CO2_TAX_SCHEDULE = "process.co2_tax_schedule"
 _VESSEL_RUPTURE = "process.vessel_rupture"
 _SEMENOV_SELF_HEATING = "process.semenov_self_heating"
 _SELF_HEATING_INDUCTION = "process.self_heating_induction"
@@ -6173,6 +6182,55 @@ def pipe_specification(
     return resolve(_PIPE_SPECIFICATION)(  # type: ignore[no-any-return]
         nominal_diameter=nominal_diameter,
         schedule=schedule,
+    )
+
+
+def gas_turbine_catalog(model: str) -> GasTurbineCatalogResult:
+    """One gas-turbine catalog entry selected by model name.
+
+    The lookup normalises the name by trimming, lowercasing and replacing spaces and
+    hyphens with underscores, then returns the ``GasTurbineSpec`` getters.
+
+    Raises:
+        InvalidInputError: for a blank or unknown model name.
+
+    See :func:`azoth.process.reference.gas_turbine_catalog`.
+    """
+    return resolve(_GAS_TURBINE_CATALOG)(  # type: ignore[no-any-return]
+        model=model,
+    )
+
+
+def gas_turbine_best_fit(
+    demand: Q,
+    redundancy_factor: float,
+    return_largest_if_none_fits: bool,
+) -> GasTurbineBestFitResult:
+    """The smallest catalog unit whose rated power covers a demand.
+
+    Raises:
+        InvalidInputError: when no entry covers the target and the fallback flag is
+            false - the class's ``null`` return.
+
+    See :func:`azoth.process.reference.gas_turbine_best_fit`.
+    """
+    return resolve(_GAS_TURBINE_BEST_FIT)(  # type: ignore[no-any-return]
+        demand=demand,
+        redundancy_factor=redundancy_factor,
+        return_largest_if_none_fits=return_largest_if_none_fits,
+    )
+
+
+def co2_tax_schedule(year: float) -> Co2TaxScheduleResult:
+    """The Norwegian CO2 tax plus EU ETS cost for a calendar year, NOK per tonne.
+
+    Raises:
+        InvalidInputError: for a non-finite, non-integral or out-of-range year.
+
+    See :func:`azoth.process.reference.co2_tax_schedule`.
+    """
+    return resolve(_CO2_TAX_SCHEDULE)(  # type: ignore[no-any-return]
+        year=year,
     )
 
 

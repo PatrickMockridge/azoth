@@ -1,0 +1,84 @@
+id = "process.gas_turbine_best_fit"
+name = "Smallest gas turbine catalog unit covering a power demand"
+kind = "direct"
+assumptions = [
+    "**the catalog is `data/powergeneration/gas_turbine_catalog.csv`**: entries sort by ascending rated power with equal-power entries in catalog order, so the 22.4 MW pair selects LM2500.",
+    "**the target is `demand * redundancy_factor`**: the first entry with rated power at least the target wins; the class's `null` becomes a refusal when the fallback flag is false.",
+    "**a non-positive demand or redundancy produces no base fit**: with `return_largest_if_none_fits` true the largest entry is returned, as the class does; NaN and infinity behave the same way.",
+    "**`heat_rate` and NOx ppm are dimensionless magnitudes**, the unit vocabulary having no named unit for them; `rated_power` and `exhaust_temperature` use the class's conversions.",
+]
+references = [
+    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `process/equipment/powergeneration/gasturbine/GasTurbineCatalog.java` and `GasTurbineSpec.java` are the port sources.",
+    "`validation/neqsim/captures/powergeneration_probe.tsv` - every best-fit boundary, the non-positive and non-finite cases, and both fallback flag values.",
+]
+[source]
+standard = "NeqSim process/equipment/powergeneration/gasturbine/GasTurbineCatalog.java"
+edition = "Its `findBestFit(double, double)` and `findBestFit(double, double, boolean)` over the bundled `gas_turbine_catalog.csv` table."
+[source.neqsim]
+class = "GasTurbineCatalog"
+members = [
+    "GasTurbineCatalog.findBestFit",
+    "GasTurbineSpec.getModel",
+    "GasTurbineSpec.getType",
+    "GasTurbineSpec.getRatedPowerW",
+    "GasTurbineSpec.getRatedPowerMW",
+    "GasTurbineSpec.getHeatRateKJPerKWh",
+    "GasTurbineSpec.getIsoEfficiency",
+    "GasTurbineSpec.getExhaustFlowKgPerS",
+    "GasTurbineSpec.getExhaustTemperatureK",
+    "GasTurbineSpec.getNoxPpmDLE",
+    "GasTurbineSpec.getMassTonnes",
+    "GasTurbineSpec.getDescription",
+]
+commit = "d9957c3fe5cad6a209326be03cb62c761425e4e7"
+[inputs]
+[inputs.demand]
+unit = "W"
+description = "the power demand; a non-positive or non-finite value produces no base fit.\n"
+[inputs.redundancy_factor]
+unit = "dimensionless"
+description = "the multiplier on demand, for example `1.0` for one unit or `2.0` for N+1; a non-positive value produces no base fit.\n"
+[inputs.return_largest_if_none_fits]
+type = "boolean"
+description = "the class's three-argument fallback: when true, return the largest catalog entry if no unit covers the target.\n"
+[outputs]
+[outputs.model]
+type = "string"
+description = "`getModel()`, the selected model name.\n"
+[outputs.turbine_type]
+type = "string"
+description = "`getType().name()`, `AERODERIVATIVE` or `INDUSTRIAL`.\n"
+[outputs.rated_power]
+unit = "W"
+description = "`getRatedPowerW()`, MW times `1e6`.\n"
+[outputs.rated_power_mw]
+unit = "MW"
+description = "`getRatedPowerMW()`, the rated power divided by `1e6`.\n"
+[outputs.heat_rate_kj_per_kwh]
+unit = "dimensionless"
+description = "`getHeatRateKJPerKWh()`, the source magnitude in kJ/kWh.\n"
+[outputs.iso_efficiency]
+unit = "dimensionless"
+description = "`getIsoEfficiency()`, `3600 / heat_rate`, or zero for a non-positive heat rate.\n"
+[outputs.exhaust_flow]
+unit = "kg/s"
+description = "`getExhaustFlowKgPerS()`.\n"
+[outputs.exhaust_temperature]
+unit = "K"
+description = "`getExhaustTemperatureK()`, source degrees Celsius plus `273.15`.\n"
+[outputs.nox_ppm_dle]
+unit = "dimensionless"
+description = "`getNoxPpmDLE()`, the source magnitude in ppm.\n"
+[outputs.mass]
+unit = "t"
+description = "`getMassTonnes()`, the package dry mass.\n"
+[outputs.description]
+type = "string"
+description = "`getDescription()`, the catalog's short text.\n"
+[provenance.inputs]
+default = "caller"
+[provenance.outputs]
+default = "NeqSim GasTurbineCatalog.findBestFit"
+[implementations]
+python = "azoth.process.gas_turbine_best_fit"
+rust = "azoth_process::gas_turbine_best_fit"

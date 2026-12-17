@@ -1,0 +1,46 @@
+model = "process.co2_tax_schedule"
+
+[[cases]]
+id = "first_year"
+tolerance = 1.0e-12
+source = "`validation/neqsim/captures/powergeneration_probe.tsv`, `tax__2020`: the first tabulated year."
+[cases.inputs]
+year = 2020.0
+[cases.expected]
+total_nok_per_tonne = 714.0
+
+[[cases]]
+id = "exact_2030"
+tolerance = 1.0e-12
+source = "`validation/neqsim/captures/powergeneration_probe.tsv`, `tax__2030`: an exact tabulated year."
+[cases.inputs]
+year = 2030.0
+[cases.expected]
+total_nok_per_tonne = 3150.0
+
+[[cases]]
+id = "interpolated_2031"
+tolerance = 1.0e-12
+source = "`validation/neqsim/captures/powergeneration_probe.tsv`, `tax__2031`: linear interpolation between 2030 and 2035."
+[cases.inputs]
+year = 2031.0
+[cases.expected]
+total_nok_per_tonne = 3220.0
+
+[[cases]]
+id = "held_below"
+tolerance = 1.0e-12
+source = "`validation/neqsim/captures/powergeneration_probe.tsv`, `tax__2018`: a year below the table holds the first value."
+[cases.inputs]
+year = 2018.0
+[cases.expected]
+total_nok_per_tonne = 714.0
+
+[[cases]]
+id = "held_above"
+tolerance = 1.0e-12
+source = "`validation/neqsim/captures/powergeneration_probe.tsv`, `tax__2042`: a year above the table holds the last value."
+[cases.inputs]
+year = 2042.0
+[cases.expected]
+total_nok_per_tonne = 3850.0

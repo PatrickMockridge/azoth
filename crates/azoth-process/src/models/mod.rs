@@ -47,6 +47,7 @@ pub mod bow_tie;
 pub mod bubble_transfer_zone_release;
 pub mod check_valve_leak_relief;
 pub mod co2_capture_template;
+pub mod co2_tax_schedule;
 pub mod component_selective_release;
 pub mod component_splitter;
 pub mod compressor;
@@ -83,6 +84,8 @@ pub mod fmea_worksheet;
 pub mod gas_blowby;
 pub mod gas_dispersion;
 pub mod gas_scrubber;
+pub mod gas_turbine_best_fit;
+pub mod gas_turbine_catalog;
 pub mod gaussian_plume;
 pub mod gibbs_reactor;
 pub mod hazardous_area;
@@ -227,6 +230,7 @@ pub use bubble_transfer_zone_release::{
 };
 pub use check_valve_leak_relief::{CheckValveLeakReliefResult, check_valve_leak_relief};
 pub use co2_capture_template::{Co2CaptureTemplateResult, co2_capture_template};
+pub use co2_tax_schedule::{Co2TaxScheduleResult, co2_tax_schedule};
 pub use component_selective_release::{
     ComponentSelectiveReleaseResult, component_selective_release,
 };
@@ -282,6 +286,8 @@ pub use fmea_worksheet::{FmeaEntry, FmeaRankedEntry, FmeaWorksheetResult, fmea_w
 pub use gas_blowby::{BlowbyVerdict, GasBlowbyResult, gas_blowby};
 pub use gas_dispersion::{GasDispersionResult, gas_dispersion};
 pub use gas_scrubber::{GasScrubberResult, gas_scrubber};
+pub use gas_turbine_best_fit::{GasTurbineBestFitResult, gas_turbine_best_fit};
+pub use gas_turbine_catalog::{GasTurbineCatalogResult, gas_turbine_catalog};
 pub use gaussian_plume::{GaussianPlumeResult, gaussian_plume};
 pub use gibbs_reactor::{GibbsReactorResult, gibbs_reactor};
 pub use hazardous_area::{HazardousAreaResult, hazardous_area};

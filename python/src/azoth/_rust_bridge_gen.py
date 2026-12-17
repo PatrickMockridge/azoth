@@ -131,6 +131,7 @@ from azoth.core.result import (
     Co2PhaseResult,
     Co2SrkDensityResult,
     Co2SulfuricAcidKijResult,
+    Co2TaxScheduleResult,
     Co2ViscosityResult,
     Co2WaterDiffusivityResult,
     ColebrookResult,
@@ -263,6 +264,8 @@ from azoth.core.result import (
     GasMaterialBalanceResult,
     GasResultRow,
     GasScrubberResult,
+    GasTurbineBestFitResult,
+    GasTurbineCatalogResult,
     GaussianPlumeResult,
     GeFlashResult,
     GeneralizedMaterialBalanceResult,
@@ -915,6 +918,7 @@ __all__ = [
     "co2_phase",
     "co2_srk_density",
     "co2_sulfuric_acid_kij",
+    "co2_tax_schedule",
     "co2_viscosity",
     "co2_water_diffusivity",
     "combine_reservoir_fluids",
@@ -1010,6 +1014,8 @@ __all__ = [
     "gas_dispersion",
     "gas_material_balance",
     "gas_scrubber",
+    "gas_turbine_best_fit",
+    "gas_turbine_catalog",
     "gaussian_plume",
     "ge_flash",
     "ge_nrtl_flash",
@@ -10484,6 +10490,17 @@ def co2_capture_template(amine_type: str | None=None, feed_components: list[str]
     )
 
 
+def co2_tax_schedule(year: float) -> Co2TaxScheduleResult:
+    """``process.co2_tax_schedule``, computed in Rust."""
+    result = _core.co2_tax_schedule(
+        year,
+    )
+    return Co2TaxScheduleResult(
+        total_nok_per_tonne=result.total_nok_per_tonne,
+        warnings=_warnings(result.warnings),
+    )
+
+
 def component_selective_release(components: list[str], upstream_z: list[float], upstream_t: Q, upstream_p: Q, diameter: Q, discharge_coefficient: float, back_pressure: Q, surface_tension: Q, component_relaxation_times: list[Q], residence_time: Q, parameter_provenance: str) -> ComponentSelectiveReleaseResult:
     """``process.component_selective_release``, computed in Rust."""
     spec = _models_gen.model("process.component_selective_release")
@@ -11685,6 +11702,51 @@ def gas_scrubber(components: list[str], feed_n: Q, feed_z: list[float], feed_p: 
         surge_volume=None if result.surge_volume is None else from_si(result.surge_volume.magnitude_si, result.surge_volume.unit),
         surge_time=None if result.surge_time is None else from_si(result.surge_time.magnitude_si, result.surge_time.unit),
         liquid_retention_time=None if result.liquid_retention_time is None else from_si(result.liquid_retention_time.magnitude_si, result.liquid_retention_time.unit),
+        warnings=_warnings(result.warnings),
+    )
+
+
+def gas_turbine_best_fit(demand: Q, redundancy_factor: float, return_largest_if_none_fits: bool) -> GasTurbineBestFitResult:
+    """``process.gas_turbine_best_fit``, computed in Rust."""
+    spec = _models_gen.model("process.gas_turbine_best_fit")
+    result = _core.gas_turbine_best_fit(
+        input_to_si(spec, "demand", demand),
+        redundancy_factor,
+        return_largest_if_none_fits,
+    )
+    return GasTurbineBestFitResult(
+        model=result.model,
+        turbine_type=result.turbine_type,
+        rated_power=from_si(result.rated_power.magnitude_si, result.rated_power.unit),
+        rated_power_mw=from_si(result.rated_power_mw.magnitude_si, result.rated_power_mw.unit),
+        heat_rate_kj_per_kwh=result.heat_rate_kj_per_kwh,
+        iso_efficiency=result.iso_efficiency,
+        exhaust_flow=from_si(result.exhaust_flow.magnitude_si, result.exhaust_flow.unit),
+        exhaust_temperature=from_si(result.exhaust_temperature.magnitude_si, result.exhaust_temperature.unit),
+        nox_ppm_dle=result.nox_ppm_dle,
+        mass=from_si(result.mass.magnitude_si, result.mass.unit),
+        description=result.description,
+        warnings=_warnings(result.warnings),
+    )
+
+
+def gas_turbine_catalog(model: str) -> GasTurbineCatalogResult:
+    """``process.gas_turbine_catalog``, computed in Rust."""
+    result = _core.gas_turbine_catalog(
+        model,
+    )
+    return GasTurbineCatalogResult(
+        model=result.model,
+        turbine_type=result.turbine_type,
+        rated_power=from_si(result.rated_power.magnitude_si, result.rated_power.unit),
+        rated_power_mw=from_si(result.rated_power_mw.magnitude_si, result.rated_power_mw.unit),
+        heat_rate_kj_per_kwh=result.heat_rate_kj_per_kwh,
+        iso_efficiency=result.iso_efficiency,
+        exhaust_flow=from_si(result.exhaust_flow.magnitude_si, result.exhaust_flow.unit),
+        exhaust_temperature=from_si(result.exhaust_temperature.magnitude_si, result.exhaust_temperature.unit),
+        nox_ppm_dle=result.nox_ppm_dle,
+        mass=from_si(result.mass.magnitude_si, result.mass.unit),
+        description=result.description,
         warnings=_warnings(result.warnings),
     )
 

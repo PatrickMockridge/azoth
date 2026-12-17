@@ -421,6 +421,7 @@
 //!   - specs/models/process/bubble_transfer_zone_release.toml
 //!   - specs/models/process/check_valve_leak_relief.toml
 //!   - specs/models/process/co2_capture_template.toml
+//!   - specs/models/process/co2_tax_schedule.toml
 //!   - specs/models/process/component_selective_release.toml
 //!   - specs/models/process/component_splitter.toml
 //!   - specs/models/process/compressor.toml
@@ -453,6 +454,8 @@
 //!   - specs/models/process/gas_blowby.toml
 //!   - specs/models/process/gas_dispersion.toml
 //!   - specs/models/process/gas_scrubber.toml
+//!   - specs/models/process/gas_turbine_best_fit.toml
+//!   - specs/models/process/gas_turbine_catalog.toml
 //!   - specs/models/process/gaussian_plume.toml
 //!   - specs/models/process/gibbs_reactor.toml
 //!   - specs/models/process/hazardous_area.toml
@@ -5415,6 +5418,7 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
         "lean_loading",
         "dimensionless",
     ),
+    ("process.co2_tax_schedule", "year", "dimensionless"),
     (
         "process.component_selective_release",
         "upstream_z",
@@ -6295,6 +6299,12 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
     ("process.gas_scrubber", "allowable_stress", "pressure"),
     ("process.gas_scrubber", "joint_efficiency", "dimensionless"),
     ("process.gas_scrubber", "corrosion_allowance", "length"),
+    ("process.gas_turbine_best_fit", "demand", "power"),
+    (
+        "process.gas_turbine_best_fit",
+        "redundancy_factor",
+        "dimensionless",
+    ),
     ("process.gaussian_plume", "emission_rate", "mass_rate"),
     ("process.gaussian_plume", "effective_stack_height", "length"),
     ("process.gaussian_plume", "wind_speed", "velocity"),
