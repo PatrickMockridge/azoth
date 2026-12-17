@@ -50,11 +50,7 @@ pub struct GasTurbineCatalogResult {
 
 /// The class's name normalisation: trim, lowercase, spaces and hyphens to underscores.
 pub(crate) fn normalize_model(model: &str) -> String {
-    model
-        .trim()
-        .to_lowercase()
-        .replace(' ', "_")
-        .replace('-', "_")
+    model.trim().to_lowercase().replace([' ', '-'], "_")
 }
 
 /// The row whose normalised model matches, preserving catalog order.

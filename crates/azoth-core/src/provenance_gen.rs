@@ -6832,7 +6832,7 @@ pub static ALL_PROVENANCE: &[ProvenanceStatic] = &[
         python_path: "python/src/azoth/process/reference/gas_turbine_catalog.py",
         python_sha256: "b0c89bf00a864b08ea1aa858e854e082341d37442fb61321b43add0647cf2ebe",
         rust_path: "crates/azoth-process/src/models/gas_turbine_catalog.rs",
-        rust_sha256: "721b4d3551423a8ee9c230f5cf713203f8217547c1f5a0e81fad08c20f508a08",
+        rust_sha256: "96b929ff18d11ead48b2449955833800e7e46bb89898f8cd31a47b9c8be0cba5",
         source: "NeqSim process/equipment/powergeneration/gasturbine/GasTurbineCatalog.java",
         verification: VerificationStatus::PartiallyVerified,
         validation_cases: 0,
