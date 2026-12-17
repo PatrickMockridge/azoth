@@ -18541,6 +18541,37 @@ class Iso6976Result(_HasWarnings):
 
 
 @dataclass(frozen=True, slots=True, eq=False)
+class Iso69762016Result(_HasWarnings):
+    """Result of ``standards.iso6976_2016``."""
+
+    CALC_ID: ClassVar[str] = "standards.iso6976_2016"
+
+    #: the mixture's molar mass, `sum z_i M_i`.
+    molar_mass: Q
+
+    #: the mixture's compression factor at the volumetric reference temperature, `1 - (sum z_i sqrt(b_i))**2`.
+    compression_factor: float
+
+    #: the mixture's density relative to dry air at the volumetric reference temperature: `sum z_i M_i / M_air * Z_air / Z`.
+    relative_density: float
+
+    #: the density of an ideal gas of this molar mass at the reference pressure and volumetric reference temperature, `P M / (R T)`.
+    density_ideal: Q
+
+    #: the ideal density divided by the mixture compression factor, the standard's real-gas density.
+    density_real: Q
+
+    #: the mixture's superior (gross) molar calorific value, `sum z_i Hsup_i`, at the energy reference temperature.
+    superior_calorific_value: Q
+
+    #: the mixture's inferior (net) molar calorific value, `sum z_i Hinf_i`, at the energy reference temperature.
+    inferior_calorific_value: Q
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
 class BoilingHeatTransferResult(_HasWarnings):
     """Result of ``thermal.boiling_heat_transfer``."""
 

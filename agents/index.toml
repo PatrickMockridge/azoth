@@ -7622,6 +7622,19 @@ lead = "azoth-lead-process"
 skills = []
 
 [[id]]
+id = "standards.iso6976_2016"
+name = "Calorific values and density of a natural gas (ISO 6976:2016)"
+kind = "model"
+namespace = "standards"
+summary = "The 2016 revision of ISO 6976's calorific values, density and relative density from composition."
+summary_source = "spec"
+verification = "partially_verified"
+source_standard = "ISO 6976"
+group = "process"
+lead = "azoth-lead-process"
+skills = []
+
+[[id]]
 id = "thermal.boiling_heat_transfer"
 name = "Flow boiling heat transfer, Chen and Gungor-Winterton"
 kind = "calc"

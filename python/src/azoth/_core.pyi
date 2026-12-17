@@ -9573,6 +9573,17 @@ class Iso6976Result:
     warnings: list[Warning]
 
 @final
+class Iso69762016Result:
+    molar_mass: Qty
+    compression_factor: float
+    relative_density: float
+    density_ideal: Qty
+    density_real: Qty
+    superior_calorific_value: Qty
+    inferior_calorific_value: Qty
+    warnings: list[Warning]
+
+@final
 class BoilingHeatTransferResult:
     chen_htc: Qty
     gungor_winterton_htc: Qty
@@ -15416,6 +15427,12 @@ def iso6976(
     volumetric_reference_temperature: float,
     energy_reference_temperature: float,
 ) -> Iso6976Result: ...
+def iso6976_2016(
+    components: list[str],
+    z: list[float],
+    volumetric_reference_temperature: float,
+    energy_reference_temperature: float,
+) -> Iso69762016Result: ...
 def boiling_heat_transfer(
     mass_flux: float,
     tube_inner_diameter: float,

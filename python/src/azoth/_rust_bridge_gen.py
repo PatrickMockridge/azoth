@@ -342,6 +342,7 @@ from azoth.core.result import (
     InherentSafetyResult,
     InterfacePropertiesResult,
     IonicAqueousPhaseEquilibriumResult,
+    Iso69762016Result,
     Iso6976Result,
     JetFireResult,
     KatzFiroozabadiBipResult,
@@ -1073,6 +1074,7 @@ __all__ = [
     "interface_properties",
     "ionic_aqueous_phase_equilibrium",
     "iso6976",
+    "iso6976_2016",
     "jet_fire",
     "katz_firoozabadi_bip",
     "kent_eisenberg_phase",
@@ -15947,6 +15949,27 @@ def iso6976(components: list[str], z: list[float], volumetric_reference_temperat
         _si(spec, "energy_reference_temperature", energy_reference_temperature),
     )
     return Iso6976Result(
+        molar_mass=from_si(result.molar_mass.magnitude_si, result.molar_mass.unit),
+        compression_factor=result.compression_factor,
+        relative_density=result.relative_density,
+        density_ideal=from_si(result.density_ideal.magnitude_si, result.density_ideal.unit),
+        density_real=from_si(result.density_real.magnitude_si, result.density_real.unit),
+        superior_calorific_value=from_si(result.superior_calorific_value.magnitude_si, result.superior_calorific_value.unit),
+        inferior_calorific_value=from_si(result.inferior_calorific_value.magnitude_si, result.inferior_calorific_value.unit),
+        warnings=_warnings(result.warnings),
+    )
+
+
+def iso6976_2016(components: list[str], z: list[float], volumetric_reference_temperature: float | Q, energy_reference_temperature: float | Q) -> Iso69762016Result:
+    """``standards.iso6976_2016``, computed in Rust."""
+    spec = _models_gen.model("standards.iso6976_2016")
+    result = _core.iso6976_2016(
+        list(components),
+        list(z),
+        _si(spec, "volumetric_reference_temperature", volumetric_reference_temperature),
+        _si(spec, "energy_reference_temperature", energy_reference_temperature),
+    )
+    return Iso69762016Result(
         molar_mass=from_si(result.molar_mass.magnitude_si, result.molar_mass.unit),
         compression_factor=result.compression_factor,
         relative_density=result.relative_density,

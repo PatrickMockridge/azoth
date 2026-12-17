@@ -22,26 +22,18 @@
 //! it from the molar calorific value and the density, and the composition is then visible
 //! rather than hidden behind a string argument.
 //!
-//! # The two constants, and why they are not today's
-//!
-//! `R` is `8.314510` J/(mol*K) and the reference pressure `1.01325` bar, both as the class
-//! declares them. The current CODATA molar gas constant is `8.314462618`, and the
-//! difference is in the eighth digit - small, but the port reproduces the class rather than
-//! improving it, and a reader comparing this against NeqSim's output should not have to
-//! wonder which constant moved.
+//! The 2016 revision lives in `iso6976_2016`; this module holds the shared sums and the
+//! 1995 revision's constants.
 
 use azoth_core::units::{
     ThermodynamicTemperature, joules_per_mole, kilograms_per_cubic_meter, kilograms_per_mole,
 };
-use azoth_core::{AzothError, Result, apply_checks};
+use azoth_core::{AzothError, ModelSpec, Result, Warning, apply_checks};
 use uom::si::f64::Ratio;
 
 use crate::iso6976_constants::{Iso6976Row, row};
 use crate::model_gen;
 use crate::results::Iso6976Result;
-
-/// The class's own molar gas constant, J/(mol*K). Not today's CODATA value - see the module.
-const R: f64 = 8.314510;
 
 /// The standard's reference pressure, Pa: 1.01325 bar.
 const REFERENCE_PRESSURE: f64 = 101_325.0;
@@ -52,54 +44,66 @@ const MOLAR_MASS_AIR: f64 = 0.028_965_46;
 /// 273.15 K, so the standard's degrees Celsius are reachable from a kelvin temperature.
 const KELVIN_AT_ZERO_CELSIUS: f64 = 273.15;
 
-/// Air's own compression factor at the volumetric reference temperature, from the class's
-/// field initialisers: `Zair0`, `Zair15` and `Zair20`.
-fn air_compression_factor(celsius_value: f64) -> Result<f64> {
-    // The same tolerance the table's own selectors use, and for the same reason: the caller
-    // states kelvin, so 288.7 K is 15.550000000000011 C and an exact match would refuse it.
-    const TOLERANCE: f64 = 1.0e-9;
-    match celsius_value {
-        other if (other - 0.0).abs() < TOLERANCE => Ok(0.999_41),
-        other if (other - 15.0).abs() < TOLERANCE || (other - 15.55).abs() < TOLERANCE => {
-            Ok(0.999_58)
-        }
-        other if (other - 20.0).abs() < TOLERANCE => Ok(0.999_63),
-        other => Err(AzothError::invalid_input(
-            "volumetric_reference_temperature",
-            format!(
-                "the standard's air compression factor is tabulated at 0, 15 and 20 C, and \
-                 {other} C is not one of them (15.55 C is the 60 F reference and reads the \
-                 15 C value)"
-            ),
-        )),
+/// How close a stated reference temperature has to be to one the class accepts.
+const TEMPERATURE_TOLERANCE: f64 = 1.0e-9;
+
+/// The revision-specific constants and row source of the ISO 6976 calculation.
+pub(crate) struct Revision {
+    pub(crate) gas_constant: f64,
+    pub(crate) air_compression_factors: &'static [(f64, f64)],
+    pub(crate) row: fn(&str) -> Result<Iso6976Row>,
+}
+
+/// The 1995 revision, as `Standard_ISO6976` declares it.
+pub(crate) const REVISION_1995: Revision = Revision {
+    gas_constant: 8.314510,
+    air_compression_factors: &[
+        (0.0, 0.999_41),
+        (15.0, 0.999_58),
+        (15.55, 0.999_58),
+        (20.0, 0.999_63),
+    ],
+    row,
+};
+
+impl Revision {
+    fn air_compression_factor(&self, celsius_value: f64) -> Result<f64> {
+        self.air_compression_factors
+            .iter()
+            .find(|(temperature, _)| (celsius_value - temperature).abs() < TEMPERATURE_TOLERANCE)
+            .map(|(_, factor)| *factor)
+            .ok_or_else(|| {
+                AzothError::invalid_input(
+                    "volumetric_reference_temperature",
+                    format!(
+                        "the standard's air compression factor is tabulated at 0, 15, 15.55 \
+                         and 20 C, and {celsius_value} C is not one of them"
+                    ),
+                )
+            })
     }
 }
 
-/// The calorific values and density of a natural gas, from its composition.
-///
-/// # Errors
-/// * [`AzothError::InvalidInput`] if the composition and the component list disagree in
-///   length, if a component has no row in the standard's table, or if a reference
-///   temperature is outside the standard's set - which the class silently corrects and
-///   this refuses.
-///
-/// # Example
-/// ```
-/// use azoth_core::units::kelvins;
-/// use azoth_standards::iso6976;
-///
-/// let r = iso6976(&["methane".to_string()], &[1.0], kelvins(288.15), kelvins(298.15))?;
-/// // The table's methane row, summed over one component.
-/// assert!((r.molar_mass.value - 0.016043).abs() < 1e-12);
-/// # Ok::<(), azoth_core::AzothError>(())
-/// ```
-pub fn iso6976(
+/// The sums the standard fills, before they are wrapped in a result's units.
+pub(crate) struct Sums {
+    pub(crate) molar_mass: f64,
+    pub(crate) compression_factor: f64,
+    pub(crate) relative_density: f64,
+    pub(crate) density_ideal: f64,
+    pub(crate) density_real: f64,
+    pub(crate) superior_calorific_value: f64,
+    pub(crate) inferior_calorific_value: f64,
+}
+
+/// The common composition sums of the 1995 and 2016 revisions.
+pub(crate) fn compute(
     components: &[String],
     z: &[f64],
     volumetric_reference_temperature: ThermodynamicTemperature,
     energy_reference_temperature: ThermodynamicTemperature,
-) -> Result<Iso6976Result> {
-    let spec = &model_gen::ISO6976_SPEC;
+    revision: &Revision,
+    spec: &ModelSpec,
+) -> Result<(Sums, Vec<Warning>)> {
     let mut warnings = Vec::new();
 
     // **The two reference temperatures cross into Celsius here and are never Celsius
@@ -149,7 +153,7 @@ pub fn iso6976(
     // The rows, in the composition's order, and the sums the class fills.
     let rows: Vec<Iso6976Row> = components
         .iter()
-        .map(|name| row(name))
+        .map(|name| (revision.row)(name))
         .collect::<Result<_>>()?;
 
     let mut molar_mass = 0.0;
@@ -168,10 +172,11 @@ pub fn iso6976(
     // The class's own arithmetic, in its own order: `Zmix = 1 - (sum z sqrt(b))^2`, then the
     // real-state relative density, then the two densities from the ideal-gas law.
     let compression_factor = 1.0 - summation * summation;
-    let z_air = air_compression_factor(vol_c)?;
+    let z_air = revision.air_compression_factor(vol_c)?;
     let relative_density = relative_ideal * z_air / compression_factor;
     let reference_temperature = vol_c + KELVIN_AT_ZERO_CELSIUS;
-    let density_ideal = REFERENCE_PRESSURE * molar_mass / (R * reference_temperature);
+    let density_ideal =
+        REFERENCE_PRESSURE * molar_mass / (revision.gas_constant * reference_temperature);
     let density_real = density_ideal / compression_factor;
 
     apply_checks(
@@ -183,14 +188,61 @@ pub fn iso6976(
         &mut warnings,
     )?;
 
+    Ok((
+        Sums {
+            molar_mass,
+            compression_factor,
+            relative_density,
+            density_ideal,
+            density_real,
+            superior_calorific_value: superior,
+            inferior_calorific_value: inferior,
+        },
+        warnings,
+    ))
+}
+
+/// The calorific values and density of a natural gas, from its composition.
+///
+/// # Errors
+/// * [`AzothError::InvalidInput`] if the composition and the component list disagree in
+///   length, if a component has no row in the standard's table, or if a reference
+///   temperature is outside the standard's set - which the class silently corrects and
+///   this refuses.
+///
+/// # Example
+/// ```
+/// use azoth_core::units::kelvins;
+/// use azoth_standards::iso6976;
+///
+/// let r = iso6976(&["methane".to_string()], &[1.0], kelvins(288.15), kelvins(298.15))?;
+/// // The table's methane row, summed over one component.
+/// assert!((r.molar_mass.value - 0.016043).abs() < 1e-12);
+/// # Ok::<(), azoth_core::AzothError>(())
+/// ```
+pub fn iso6976(
+    components: &[String],
+    z: &[f64],
+    volumetric_reference_temperature: ThermodynamicTemperature,
+    energy_reference_temperature: ThermodynamicTemperature,
+) -> Result<Iso6976Result> {
+    let (sums, warnings) = compute(
+        components,
+        z,
+        volumetric_reference_temperature,
+        energy_reference_temperature,
+        &REVISION_1995,
+        &model_gen::ISO6976_SPEC,
+    )?;
+
     Ok(Iso6976Result {
-        molar_mass: kilograms_per_mole(molar_mass),
-        compression_factor: Ratio::new::<uom::si::ratio::ratio>(compression_factor),
-        relative_density: Ratio::new::<uom::si::ratio::ratio>(relative_density),
-        density_ideal: kilograms_per_cubic_meter(density_ideal),
-        density_real: kilograms_per_cubic_meter(density_real),
-        superior_calorific_value: joules_per_mole(superior),
-        inferior_calorific_value: joules_per_mole(inferior),
+        molar_mass: kilograms_per_mole(sums.molar_mass),
+        compression_factor: Ratio::new::<uom::si::ratio::ratio>(sums.compression_factor),
+        relative_density: Ratio::new::<uom::si::ratio::ratio>(sums.relative_density),
+        density_ideal: kilograms_per_cubic_meter(sums.density_ideal),
+        density_real: kilograms_per_cubic_meter(sums.density_real),
+        superior_calorific_value: joules_per_mole(sums.superior_calorific_value),
+        inferior_calorific_value: joules_per_mole(sums.inferior_calorific_value),
         warnings,
     })
 }

@@ -14,3 +14,4 @@ The calculations above are equations; these are *procedures*. A model's spec fix
 | Model | Scheme | Source |
 |---|---|---|
 | [`standards.iso6976`](./iso6976.md) | `direct composition` | ISO 6976 |
+| [`standards.iso6976_2016`](./iso6976_2016.md) | `direct composition` | ISO 6976 |

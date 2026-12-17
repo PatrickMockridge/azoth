@@ -16735,6 +16735,31 @@ pub fn iso6976(
     .map_err(|e| to_pyerr(py, e))
 }
 
+/// Calorific values and density of a natural gas (ISO 6976:2016).
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (components, z, volumetric_reference_temperature, energy_reference_temperature))]
+#[pyo3(
+    text_signature = "(components, z, volumetric_reference_temperature, energy_reference_temperature)"
+)]
+pub fn iso6976_2016(
+    py: Python<'_>,
+    components: Vec<String>,
+    z: Vec<f64>,
+    volumetric_reference_temperature: f64,
+    energy_reference_temperature: f64,
+) -> PyResult<crate::transport_gen::PyIso69762016Result> {
+    azoth_standards::iso6976_2016::iso6976_2016(
+        &components,
+        &z,
+        kelvins(volumetric_reference_temperature),
+        kelvins(energy_reference_temperature),
+    )
+    .map(|r| crate::transport_gen::PyIso69762016Result::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
 /// Flow boiling heat transfer, Chen and Gungor-Winterton.
 ///
 /// All arguments are SI magnitudes. See the module documentation for why.

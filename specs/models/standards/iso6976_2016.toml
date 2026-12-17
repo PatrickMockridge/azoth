@@ -1,0 +1,87 @@
+id = "standards.iso6976_2016"
+name = "Calorific values and density of a natural gas (ISO 6976:2016)"
+kind = "direct"
+summary = "The 2016 revision of ISO 6976's calorific values, density and relative density from composition."
+assumptions = [
+    "**the tabulated constants come from `data/standards/iso6976_2016.csv`**, compiled from NeqSim's `ISO6976constants2016.csv` by `tools/gen_databank.py`. The table is the 2016 revision, not the older `ISO6976constants.csv` read by `standards.iso6976`.",
+    "**the table's units are NeqSim's**: `MolarMass` is g/mol and the calorific columns are kJ/mol; the compiled table and the outputs are kg/mol and J/mol. `Z60F` and `srtb60F` are carried as explicit 60 F columns.",
+    "**the class's constants are its own**: `R = 8.3144621` J/(mol K), reference pressure 1.01325 bar, dry-air molar mass 0.02896546 kg/mol, and air compression factors 0.999419, 0.999595, 0.999601 and 0.999645 at 0, 15, 15.55 and 20 C.",
+    "**the 15.55 C (60 F) volumetric reference reads `srtb60F`**, and the energy reference at 15.55 C reads the table's `*60F` calorific columns; the mixture compression factor is `1 - (sum z_i sqrt(b_i))**2` from the selected summation column, never the table's `Z*` columns.",
+    "**reference temperatures are refused outside the sets the standard tabulates**, rather than rewritten: volumetric 0, 15, 15.55 and 20 C, and energy 0, 15, 15.55, 20 and 25 C. In particular 25 C is refused as a volumetric reference even though the class accepts it and falls back to 15 C.",
+    "**a component without a row is refused**, not replaced by the class's `inert`/`n-heptane`/`methanol` fallback. The table has 56 rows and 40 name components the databank carries; matching is by exact lowercased name, not semantic aliases.",
+    "**the Wobbe index is not an output**: it is a calorific value per unit volume, which this library's unit vocabulary cannot express; the result gives molar calorific values beside densities, as in the 1995 model.",
+]
+references = [
+    "ISO 6976:2016, \"Natural gas - Calculation of calorific values, density, relative density and Wobbe index from composition\".",
+    "NeqSim master, `standards/gasquality/Standard_ISO6976_2016.java` - the class this ports.",
+    "`validation/neqsim/captures/iso6976_2016_probe.tsv` - the class's own answers for the gases and reference conditions this model is held to.",
+]
+[source]
+standard = "ISO 6976"
+edition = "2016; ported through NeqSim's `Standard_ISO6976_2016`, which queries `ISO6976constants2016`"
+
+[source.neqsim]
+class = "Standard_ISO6976_2016"
+members = ["Standard_ISO6976_2016"]
+commit = "d9957c3fe5cad6a209326be03cb62c761425e4e7"
+
+[inputs]
+[inputs.components]
+type = "components"
+description = "the gas's substances, by name. Every one must have a row in the standard's 2016 table, which is narrower than the component databank."
+[inputs.z]
+type = "vector"
+unit = "dimensionless"
+length = "one per component"
+description = "the gas's composition, in the order the components are listed."
+[inputs.volumetric_reference_temperature]
+unit = "K"
+description = "the temperature the ideal and real densities and the relative density are formed at, **in kelvin**: the standard states it in Celsius and the offset is exact. The metering set is 273.15, 288.15, 288.7 (60 F) and 293.15 K; the 60 F value reads the table's 60 F summation column."
+[inputs.energy_reference_temperature]
+unit = "K"
+description = "the temperature the calorific values are stated at, in kelvin - the combustion reference, not the metering one. 273.15, 288.15, 293.15, 298.15 and 288.7 (60 F) K; the last uses the table's 60 F column."
+[outputs]
+[outputs.molar_mass]
+unit = "kg/mol"
+description = "the mixture's molar mass, `sum z_i M_i`."
+[outputs.compression_factor]
+unit = "dimensionless"
+description = "the mixture's compression factor at the volumetric reference temperature, `1 - (sum z_i sqrt(b_i))**2`."
+[outputs.relative_density]
+unit = "dimensionless"
+description = "the mixture's density relative to dry air at the volumetric reference temperature: `sum z_i M_i / M_air * Z_air / Z`."
+[outputs.density_ideal]
+unit = "kg/m**3"
+description = "the density of an ideal gas of this molar mass at the reference pressure and volumetric reference temperature, `P M / (R T)`."
+[outputs.density_real]
+unit = "kg/m**3"
+description = "the ideal density divided by the mixture compression factor, the standard's real-gas density."
+[outputs.superior_calorific_value]
+unit = "J/mol"
+description = "the mixture's superior (gross) molar calorific value, `sum z_i Hsup_i`, at the energy reference temperature."
+[outputs.inferior_calorific_value]
+unit = "J/mol"
+description = "the mixture's inferior (net) molar calorific value, `sum z_i Hinf_i`, at the energy reference temperature."
+[[valid_range]]
+quantity = "volumetric_reference_temperature"
+min = 273.15
+min_inclusive = true
+max = 293.15
+max_inclusive = true
+severity = "error"
+rationale = "the standard's metering temperatures, 0 to 20 C; 15.55 C is the 60 F reference and is inside this interval"
+[[valid_range]]
+quantity = "energy_reference_temperature"
+min = 273.15
+min_inclusive = true
+max = 298.15
+max_inclusive = true
+severity = "error"
+rationale = "the standard's combustion temperatures, 0 to 25 C"
+[provenance.inputs]
+default = "caller"
+[provenance.outputs]
+default = "NeqSim Standard_ISO6976_2016"
+[implementations]
+python = "azoth.standards.iso6976_2016"
+rust = "azoth_standards::iso6976_2016"

@@ -3,7 +3,7 @@ name = "Calorific values and density of a natural gas (ISO 6976)"
 kind = "direct"
 assumptions = [
     "**the standard's tabulated per-component constants come from `data/standards/iso6976.csv`**, compiled from NeqSim's `ISO6976constants.csv` by `tools/gen_databank.py`. The composition names its components and the table answers with their molar masses, summation factors and calorific values.",
-    "**the tables are the *original* revision, not the 2016 one.** `Standard_ISO6976` queries `ISO6976constants` and `Standard_ISO6976_2016` queries the revision; they disagree on the compression factors and the molar masses, and the class `Stream.LCV()` builds is the first of the two.",
+    "**the tables are the *original* revision, not the 2016 one.** `Standard_ISO6976` queries `ISO6976constants`; the 2016 table is read by the sibling `standards.iso6976_2016`. They disagree on compression factors and molar masses, and `Stream.LCV()` reads this one.",
     "**the energy and volume reference temperatures select the standard's rows, and are the caller's.** The calorific values are stated at the energy reference temperature and the densities at the volumetric one, so `Hsup` at 0 °C and at 25 °C are different numbers of the same quantity.",
     "**`R` is `8.314510` J/(mol*K) and the reference pressure `1.01325` bar**, both NeqSim's own rather than the current CODATA values: the port reproduces the standard as the class implements it.",
     "**the reference temperatures are refused outside the standard's set rather than corrected** (upstream #4222). `checkReferenceCondition` silently rewrites an unrecognised value to 15 or 25 C; this refuses, because a number quietly not the one asked for is worse.",

@@ -600,6 +600,7 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<crate::transport_gen::PyReactiveTpFlashResult>()?;
     m.add_class::<crate::transport_gen::PyReferencePotentialsResult>()?;
     m.add_class::<crate::transport_gen::PyIso6976Result>()?;
+    m.add_class::<crate::transport_gen::PyIso69762016Result>()?;
     m.add_class::<crate::transport_gen::PyBoilingHeatTransferResult>()?;
     m.add_class::<crate::transport_gen::PyConductionPlaneWallResult>()?;
     m.add_class::<crate::transport_gen::PyFoulingModelResult>()?;
@@ -2279,6 +2280,7 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(crate::reactions::reactive_tp_flash, m)?)?;
     m.add_function(wrap_pyfunction!(crate::reactions::reference_potentials, m)?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::iso6976, m)?)?;
+    m.add_function(wrap_pyfunction!(crate::wrappers_gen::iso6976_2016, m)?)?;
     m.add_function(wrap_pyfunction!(
         crate::wrappers_gen::boiling_heat_transfer,
         m

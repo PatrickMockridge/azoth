@@ -14,8 +14,8 @@ The Python twin of ``crates/azoth-standards/src/iso6976.rs`` over
 ``data/standards/iso6976.csv``, compiled from NeqSim's ``ISO6976constants.csv`` by
 ``tools/gen_databank.py``. **NeqSim ships two ISO 6976 tables** - the original and a 2016
 revision - and they disagree on the compression factors, the summation factors and the molar
-masses. The class ``Stream.LCV()`` builds queries the original, so that is the one compiled;
-``Standard_ISO6976_2016``'s table stays vendored and unread, and the manifest says so.
+masses. The class ``Stream.LCV()`` builds queries the original, so that is this module;
+``Standard_ISO6976_2016`` and its table are the sibling ``iso6976_2016`` module.
 
 # The two constants
 
@@ -65,6 +65,24 @@ TOLERANCE = 1.0e-9
 AIR_COMPRESSION_FACTOR = ((0.0, 0.99941), (15.0, 0.99958), (15.55, 0.99958), (20.0, 0.99963))
 
 
+@dataclass(frozen=True)
+class Iso6976Revision:
+    """The table and constants that distinguish one ISO 6976 revision from another."""
+
+    table_path: str
+    gas_constant: float
+    air_compression_factors: tuple[tuple[float, float], ...]
+    volumetric_60f: bool
+
+
+REVISION_1995 = Iso6976Revision(
+    table_path=ISO6976_CSV,
+    gas_constant=GAS_CONSTANT,
+    air_compression_factors=AIR_COMPRESSION_FACTOR,
+    volumetric_60f=False,
+)
+
+
 def iso6976(
     components: list[str],
     z: list[float],
@@ -98,7 +116,37 @@ def iso6976(
         >>> round(r.molar_mass.to("kg/mol").magnitude, 6)
         0.016043
     """
-    spec = _spec()
+    states, warnings = _evaluate(
+        components,
+        z,
+        volumetric_reference_temperature,
+        energy_reference_temperature,
+        REVISION_1995,
+        "standards.iso6976",
+    )
+
+    return Iso6976Result(
+        molar_mass=from_si(states.molar_mass, "kg/mol"),
+        compression_factor=states.compression_factor,
+        relative_density=states.relative_density,
+        density_ideal=from_si(states.density_ideal, "kg/m**3"),
+        density_real=from_si(states.density_real, "kg/m**3"),
+        superior_calorific_value=from_si(states.superior_calorific_value, "J/mol"),
+        inferior_calorific_value=from_si(states.inferior_calorific_value, "J/mol"),
+        warnings=warnings,
+    )
+
+
+def _evaluate(
+    components: list[str],
+    z: list[float],
+    volumetric_reference_temperature: Q,
+    energy_reference_temperature: Q,
+    revision: Iso6976Revision,
+    spec_id: str,
+) -> tuple[Iso6976States, tuple[Any, ...]]:
+    """The checks the spec declares, then the revision's sums."""
+    spec = _spec(spec_id)
     checks = checks_for(spec)
 
     vol = input_to_si(spec, "volumetric_reference_temperature", volumetric_reference_temperature)
@@ -113,18 +161,7 @@ def iso6976(
         warnings,
     )
 
-    states = _route(components, z, vol, energy)
-
-    return Iso6976Result(
-        molar_mass=from_si(states.molar_mass, "kg/mol"),
-        compression_factor=states.compression_factor,
-        relative_density=states.relative_density,
-        density_ideal=from_si(states.density_ideal, "kg/m**3"),
-        density_real=from_si(states.density_real, "kg/m**3"),
-        superior_calorific_value=from_si(states.superior_calorific_value, "J/mol"),
-        inferior_calorific_value=from_si(states.inferior_calorific_value, "J/mol"),
-        warnings=tuple(warnings),
-    )
+    return _route(components, z, vol, energy, revision), tuple(warnings)
 
 
 @dataclass(frozen=True, slots=True)
@@ -141,7 +178,11 @@ class Iso6976States:
 
 
 def _route(
-    components: list[str], z: list[float], volumetric_k: float, energy_k: float
+    components: list[str],
+    z: list[float],
+    volumetric_k: float,
+    energy_k: float,
+    revision: Iso6976Revision = REVISION_1995,
 ) -> Iso6976States:
     """The standard's arithmetic, in SI, in the order it computes it.
 
@@ -163,7 +204,7 @@ def _route(
 
     vol_c = volumetric_k - KELVIN_AT_ZERO_CELSIUS
     energy_c = energy_k - KELVIN_AT_ZERO_CELSIUS
-    rows = [_row(name) for name in components]
+    rows = [_row(name, revision) for name in components]
 
     molar_mass = 0.0
     summation = 0.0
@@ -172,15 +213,21 @@ def _route(
     inferior = 0.0
     for row, fraction in zip(rows, z, strict=True):
         molar_mass += fraction * float(row["molar_mass_kg_per_mol"])
-        summation += fraction * _column(row, "summation_factor", vol_c, "volumetric")
+        summation += fraction * _column(row, "summation_factor", vol_c, "volumetric", revision)
         relative_ideal += fraction * float(row["molar_mass_kg_per_mol"]) / MOLAR_MASS_AIR
-        superior += fraction * _column(row, "superior_calorific_value", energy_c, "energy")
-        inferior += fraction * _column(row, "inferior_calorific_value", energy_c, "energy")
+        superior += fraction * _column(
+            row, "superior_calorific_value", energy_c, "energy", revision
+        )
+        inferior += fraction * _column(
+            row, "inferior_calorific_value", energy_c, "energy", revision
+        )
 
     compression_factor = 1.0 - summation * summation
-    relative_density = relative_ideal * _air_factor(vol_c) / compression_factor
+    relative_density = relative_ideal * _air_factor(vol_c, revision) / compression_factor
     reference_temperature = vol_c + KELVIN_AT_ZERO_CELSIUS
-    density_ideal = REFERENCE_PRESSURE * molar_mass / (GAS_CONSTANT * reference_temperature)
+    density_ideal = (
+        REFERENCE_PRESSURE * molar_mass / (revision.gas_constant * reference_temperature)
+    )
     density_real = density_ideal / compression_factor
 
     return Iso6976States(
@@ -194,29 +241,34 @@ def _route(
     )
 
 
-def _air_factor(celsius: float) -> float:
+def _air_factor(celsius: float, revision: Iso6976Revision) -> float:
     """Air's compression factor at a volumetric reference temperature."""
-    for value, factor in AIR_COMPRESSION_FACTOR:
+    for value, factor in revision.air_compression_factors:
         if abs(celsius - value) < TOLERANCE:
             return factor
     raise InvalidInputError(
         "volumetric_reference_temperature",
-        f"the standard's air compression factor is tabulated at 0, 15 and 20 C, and {celsius} C "
-        f"is not one of them (15.55 C is the 60 F reference and reads the 15 C value)",
+        f"the standard's air compression factor is tabulated at 0, 15, 15.55 and 20 C, and "
+        f"{celsius} C is not one of them",
     )
 
 
-def _column(row: dict[str, str], prefix: str, celsius: float, kind: str) -> float:
-    """One tabulated value at a reference temperature.
-
-    The columns are named for the reference temperature they belong to, so the selection is a
-    name rather than an index: `summation_factor_15c` is the 15 C column, and the 60 F
-    reference reads the one its own column has - which for the volumetric quantities is the
-    15 C one, the table carrying no 60 F summation factor.
-    """
+def _column(
+    row: dict[str, str],
+    prefix: str,
+    celsius: float,
+    kind: str,
+    revision: Iso6976Revision,
+) -> float:
+    """One tabulated value at a reference temperature."""
     names: tuple[tuple[float, str], ...]
     if kind == "volumetric":
-        names = ((0.0, "0c"), (15.0, "15c"), (15.55, "15c"), (20.0, "20c"))
+        names = (
+            (0.0, "0c"),
+            (15.0, "15c"),
+            (15.55, "60f" if revision.volumetric_60f else "15c"),
+            (20.0, "20c"),
+        )
     else:
         names = ((0.0, "0c"), (15.0, "15c"), (15.55, "60f"), (20.0, "20c"), (25.0, "25c"))
     # The compiled header spells the calorific values with their unit in the name and the
@@ -232,28 +284,29 @@ def _column(row: dict[str, str], prefix: str, celsius: float, kind: str) -> floa
     )
 
 
-def _row(name: str) -> dict[str, str]:
+def _row(name: str, revision: Iso6976Revision) -> dict[str, str]:
     """One component's row from the standard's compiled table."""
     wanted = name.strip().lower()
-    for row in _table():
+    for row in _table(revision):
         if row["name"] == wanted:
             return row
+    label = "ISO 6976:2016" if revision.volumetric_60f else "ISO 6976"
     raise InvalidInputError(
         "components",
-        f"{name} has no row in ISO 6976's table. The standard defines 56 substances and this "
+        f"{name} has no row in {label}'s table. The standard defines 56 substances and this "
         f"library compiles the 40 the component databank also carries; a gas naming one of "
         f"the others has no calorific value here.",
     )
 
 
-def _table() -> list[dict[str, str]]:
+def _table(revision: Iso6976Revision) -> list[dict[str, str]]:
     """The compiled table, parsed once per call as the Rust side does."""
-    text = find(ISO6976_CSV).read_text(encoding="utf-8")
+    text = find(revision.table_path).read_text(encoding="utf-8")
     return list(csv.DictReader(text.splitlines()))
 
 
-def _spec() -> dict[str, object]:
+def _spec(calc_id: str = "standards.iso6976") -> dict[str, object]:
     """The generated spec, imported here so the module has no import-time cycle."""
     from azoth._models_gen import model
 
-    return model("standards.iso6976")
+    return model(calc_id)
