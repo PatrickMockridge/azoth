@@ -5516,6 +5516,19 @@ lead = "azoth-lead-process"
 skills = ["azoth-relief-load-screening"]
 
 [[id]]
+id = "process.chemical_compatibility_assessor"
+name = "Production-chemical compatibility assessor"
+kind = "model"
+namespace = "process"
+summary = "Production-chemical compatibility assessor"
+summary_source = "name"
+verification = "partially_verified"
+source_standard = "NeqSim master `ChemicalCompatibilityAssessor`"
+group = "process"
+lead = "azoth-lead-process"
+skills = []
+
+[[id]]
 id = "process.co2_capture_template"
 name = "CO2 capture template screening"
 kind = "model"

@@ -1,0 +1,271 @@
+label	kind	index	status	value	chemical1type	chemical1ingredient	chemical2type	chemical2ingredient	condition	severity	mechanism	mitigation	verdict	highest_severity	category	chemical1	chemical2	chemical	other	matrix_label	stable	extra
+default_rule_count	rules_count	-1	ok	50																		
+rule_00	rule	0	ok	false	CORROSION_INHIBITOR	imidazoline	SCALE_INHIBITOR	phosphonate	co_injection	HIGH	Cationic CI reacts with anionic SI forming insoluble salts; loss of both treatments and possible plugging	Inject at separate points or use compatible non-ionic SI; bench test before deployment										
+rule_01	rule	1	ok	false	CORROSION_INHIBITOR	quaternary	SCALE_INHIBITOR	polymaleate	co_injection	HIGH	Cationic quaternary precipitates anionic polymer SI	Use separate injection points or anionic CI										
+rule_02	rule	2	ok	false	CORROSION_INHIBITOR	imidazoline	DEMULSIFIER	nonionic	co_injection	MEDIUM	Strong cationic CI can disrupt demulsifier action and stabilise emulsions	Bench test compatibility; consider lower CI dose										
+rule_03	rule	3	ok	false	CORROSION_INHIBITOR	*	ACID	*	co_injection	MEDIUM	Most film-forming CIs require pH > 3 to remain in solution; degrade in strong acid	Use acid-resistant CI (acid corrosion inhibitor) during stimulation										
+rule_04	rule	4	ok	false	SCALE_INHIBITOR	phosphonate	ACID	HCl	co_injection	HIGH	Phosphonate hydrolyses in concentrated HCl above 60 C; loss of inhibition	Squeeze SI before acid stimulation; use acid-stable polymeric SI										
+rule_05	rule	5	ok	true	SCALE_INHIBITOR	phosphonate	water_high_calcium	Ca>2000mgL	produced_water	MEDIUM	Phosphonate forms Ca-phosphonate precipitate above critical Ca concentration	Switch to polyacrylate or polymaleate SI										
+rule_06	rule	6	ok	true	SCALE_INHIBITOR	*	water_high_iron	Fe>10mgL	produced_water	MEDIUM	Iron interferes with phosphonate and polymer SI; can form Fe-SI complexes	Add iron control (chelant or reducing agent) upstream of SI										
+rule_07	rule	7	ok	true	H2S_SCAVENGER	MEA-triazine	water_high_temperature	T>80C	produced_water	HIGH	Triazine decomposes above 80 C releasing amines and reducing scavenging capacity	Use iron-based scavenger or inject downstream of cooling										
+rule_08	rule	8	ok	false	H2S_SCAVENGER	MEA-triazine	SCALE_INHIBITOR	phosphonate	co_injection	LOW	High pH triazine raises local pH causing CaCO3 precipitation	Inject scavenger and SI at separate points										
+rule_09	rule	9	ok	true	H2S_SCAVENGER	MEA-triazine	water_high_calcium	Ca>500mgL	produced_water	MEDIUM	Spent triazine forms dithiazine which can deposit; high Ca aggravates	Monitor for dithiazine deposits; reduce overdose										
+rule_10	rule	10	ok	false	OXYGEN_SCAVENGER	bisulphite	BIOCIDE	oxidiser	co_injection	HIGH	Oxidising biocide consumed by reducing scavenger; both treatments lost	Use non-oxidising biocide (glutaraldehyde) or separate injection										
+rule_11	rule	11	ok	false	BIOCIDE	glutaraldehyde	H2S_SCAVENGER	MEA-triazine	co_injection	MEDIUM	Glutaraldehyde reacts with primary amines in triazine	Stagger injection in time										
+rule_12	rule	12	ok	false	DEMULSIFIER	*	SCALE_INHIBITOR	*	produced_water	LOW	Some SIs stabilise water-in-oil emulsions and antagonise demulsifiers	Confirm with bottle test										
+rule_13	rule	13	ok	false	WAX_INHIBITOR	*	ASPHALTENE_INHIBITOR	*	co_injection	LOW	Solvent carrier may dissolve antagonistic to other	Confirm solvent compatibility										
+rule_14	rule	14	ok	false	THERMODYNAMIC_HHI	MEG	SCALE_INHIBITOR	phosphonate	produced_water_high_calcium	MEDIUM	High MEG concentration reduces water activity and accelerates Ca-phosphonate precipitation	Use polymeric SI in MEG service										
+rule_15	rule	15	ok	false	THERMODYNAMIC_HHI	methanol	CORROSION_INHIBITOR	imidazoline	co_injection	LOW	Methanol can wash off CI film; may need higher dose	Increase CI dose by 25-50% or use stronger filming agent										
+rule_16	rule	16	ok	true	ACID	HCl	water_high_carbonate	HCO3>200mgL	produced_water	INFO	Acid will react with carbonate forming CO2; expected reaction during stimulation	Design acid volume for stoichiometry; monitor effluent pH										
+rule_17	rule	17	ok	true	ACID	HCl	material_carbon_steel	T>60C	operating	HIGH	HCl above 5wt% causes severe corrosion of carbon steel above 60 C without inhibitor	Always co-inject acid corrosion inhibitor (propargyl alcohol-based)										
+rule_18	rule	18	ok	true	ACID	HF	material_carbon_steel	*	operating	HIGH	HF causes severe corrosion and forms iron fluoride scale	Use mud acid only with proper inhibitor; consider CRA tubulars										
+rule_19	rule	19	ok	false	CHELANT	EDTA	SCALE_INHIBITOR	phosphonate	co_injection	LOW	EDTA can sequester Ca and reduce phosphonate-Ca synergy	Use sub-stoichiometric chelant										
+rule_20	rule	20	ok	true	PH_ADJUSTER	caustic	water_high_calcium	Ca>200mgL	produced_water	HIGH	Caustic raises pH causing CaCO3 and Mg(OH)2 scale	Avoid caustic in calcium-rich water; use buffer instead										
+rule_21	rule	21	ok	false	PH_ADJUSTER	acid	SCALE_INHIBITOR	phosphonate	co_injection	LOW	Low pH protonates phosphonate reducing Ca complexation efficiency	Maintain pH 4-6 for phosphonate										
+rule_22	rule	22	ok	false	ANTIFOAM	silicone	DEMULSIFIER	nonionic	co_injection	MEDIUM	Silicone antifoam can stabilise oil-in-water emulsions and foul demulsifier	Use polyglycol antifoam or minimise dose										
+rule_23	rule	23	ok	false	DRAG_REDUCER	polymer	DEMULSIFIER	*	co_injection	LOW	Drag reducer can interfere with separator performance	Inject downstream of separation										
+rule_24	rule	24	ok	false	HYDRATE_INHIBITOR_LDHI	KHI	THERMODYNAMIC_HHI	methanol	co_injection	LOW	Methanol can salt out KHI polymer at high concentration	Limit MeOH below 10 wt% in KHI service										
+rule_25	rule	25	ok	false	HYDRATE_INHIBITOR_LDHI	AA	DEMULSIFIER	nonionic	co_injection	MEDIUM	AA chemistry stabilises emulsions; antagonises demulsifier	Increase demulsifier dose; bottle test										
+rule_26	rule	26	ok	true	CORROSION_INHIBITOR	*	material_carbon_steel	T>150C	operating	MEDIUM	Most film-forming CIs degrade above 150 C losing protection	Use high temperature CI (phosphate ester) or CRA upgrade										
+rule_27	rule	27	ok	true	SCALE_INHIBITOR	*	material_carbon_steel	T>175C	operating	MEDIUM	Phosphonate SI thermally degrades above 175 C	Use polymeric SI or alternative chemistry										
+rule_28	rule	28	ok	false	H2S_SCAVENGER	iron-based	SCALE_INHIBITOR	phosphonate	co_injection	MEDIUM	Iron from scavenger interferes with phosphonate SI	Stagger injection or use chelant pretreatment										
+rule_29	rule	29	ok	true	OXYGEN_SCAVENGER	bisulphite	water_high_temperature	T>80C	produced_water	LOW	Bisulphite catalysed decomposition above 80 C	Use catalysed bisulphite for higher temperature										
+rule_30	rule	30	ok	false	BIOCIDE	THPS	H2S_SCAVENGER	MEA-triazine	co_injection	LOW	THPS can react with amines reducing biocide and scavenger	Stagger or use glutaraldehyde										
+rule_31	rule	31	ok	true	CORROSION_INHIBITOR	*	water_high_h2s	pH2S>0.0034bar	sour_service	HIGH	[NACE MR0175 / ISO 15156] Sour service threshold pH2S>0.0034 bar requires SSC-resistant CRA or qualified inhibitor	Verify material per ISO 15156-2/3; ensure CI qualified for sour service										
+rule_32	rule	32	ok	true	CORROSION_INHIBITOR	*	material_carbon_steel	velocity>5mps	operating	HIGH	[NORSOK M-506] CO2 corrosion model assumes flow-induced film removal above 5 m/s in carbon steel	Apply Tulsa flow correction; consider CRA or duplex										
+rule_33	rule	33	ok	true	SCALE_INHIBITOR	phosphonate	water_high_chloride	Cl>50000mgL	produced_water	LOW	[NACE TM0374] High ionic strength reduces phosphonate effectiveness via ion shielding	Increase dose by 30-50% or use sulphonated polymer										
+rule_34	rule	34	ok	true	CORROSION_INHIBITOR	quaternary	material_316L	velocity>3mps	operating	LOW	[NORSOK M-001] Quaternary CI may not be required for 316L below 60 C but film aids erosion-corrosion	Confirm with field exposure coupons per NACE SP0775										
+rule_35	rule	35	ok	true	H2S_SCAVENGER	MEA-triazine	material_carbon_steel	T<60C	operating	LOW	[GPSA Engineering Data Book Sec 22] Triazine derivatives mildly corrosive at low T; coupon-monitor per NACE SP0775	Use SS316 contactor or batch dose										
+rule_36	rule	36	ok	true	OXYGEN_SCAVENGER	bisulphite	material_carbon_steel	O2<10ppb	operating	INFO	[NACE TM0169] Below 10 ppb O2 the corrosion contribution is negligible; scavenger overdose is wasteful	Tune scavenger dose to maintain 5-10 ppb residual O2										
+rule_37	rule	37	ok	true	BIOCIDE	glutaraldehyde	water_high_h2s	pH2S>0.01bar	produced_water	LOW	[NACE TM0212] Glutaraldehyde efficacy reduced by H2S consumption; SRB control needs alternation	Alternate with THPS or quaternary biocide										
+rule_38	rule	38	ok	true	CORROSION_INHIBITOR	phosphate_ester	material_316L	T>200C	operating	MEDIUM	[NACE MR0175] Phosphate ester thermally stable to ~200 C but pitting risk on 316L in chloride above 200 C	Switch to duplex 2205/2507 or batch CI										
+rule_39	rule	39	ok	true	SCALE_INHIBITOR	*	water_high_barium	Ba>50mgL	produced_water	HIGH	[NACE TM0374] BaSO4 scale extremely insoluble; standard SIs need 2-5x normal dose	Use phosphino-polymer at MIC; squeeze treatment recommended										
+rule_40	rule	40	ok	true	CHELANT	EDTA	material_carbon_steel	T>80C	operating	MEDIUM	[NACE TM0193] EDTA above 80 C complexes Fe and accelerates carbon-steel general corrosion	Use HEDTA or CRA for hot service										
+rule_41	rule	41	ok	true	ACID	HCl	material_316L	T>60C	operating	HIGH	[NACE MR0175] HCl above 5 wt% causes pitting and crevice corrosion of 316L above 60 C	Use Hastelloy C-276 or batch acid with corrosion inhibitor										
+rule_42	rule	42	ok	true	ACID	acetic	material_carbon_steel	*	operating	MEDIUM	[NACE SP0775] Organic acids form Fe-acetate complexes accelerating top-of-line corrosion	Verify CI compatibility with organic acids; use acid-CI										
+rule_43	rule	43	ok	true	CORROSION_INHIBITOR	*	water_low_water_cut	wc<5pct	operating	LOW	[NORSOK M-506] Below 5% water cut continuous CI inefficient (poor water wetting)	Use batch CI or dispersant package; monitor with FSM probe										
+rule_44	rule	44	ok	false	WAX_INHIBITOR	EVA	operating_low_temperature	T<10C	operating	MEDIUM	[ASTM D97 / D5853] EVA effectiveness drops sharply below cloud point; pour-point depression limited	Use poly-acrylate or olefin-ester WPPD; or consider thermal management										
+rule_45	rule	45	ok	false	ASPHALTENE_INHIBITOR	*	gas_lift_high_co2	CO2>5mol	operating	MEDIUM	[Yen-Mullins / NACE TM0102] CO2 destabilises asphaltenes by reducing solvent power	Increase dispersant dose 50-100% or treat upstream of CO2 injection										
+rule_46	rule	46	ok	true	BIOCIDE	THPS	water_high_iron	Fe>10mgL	produced_water	LOW	[NACE TM0194] THPS chelates Fe3+ producing scale-inhibition synergy but consumes biocide	Tune dose with on-site SRB MPN testing										
+rule_47	rule	47	ok	false	PH_ADJUSTER	caustic	SCALE_INHIBITOR	*	produced_water_high_calcium	HIGH	[NACE TM0374] Caustic raises pH above 9 nucleating CaCO3; SI overwhelmed	Switch to amine buffer or stage neutralisation										
+rule_48	rule	48	ok	false	CORROSION_INHIBITOR	imidazoline	DRAG_REDUCER	polymer	co_injection	MEDIUM	[NACE SP0775] Cationic CI can collapse anionic DRA polymer at injection point	Inject DRA downstream of CI or use compatible non-ionic DRA										
+rule_49	rule	49	ok	true	OXYGEN_SCAVENGER	catalysed_bisulphite	material_carbon_steel	T>120C	operating	MEDIUM	[NACE TM0169] Catalysed bisulphite decomposes above 120 C releasing SO2 (corrosive)	Use erythorbate or vacuum deaeration										
+rule_pair_00	rule_pair	0	ok	forward=true;reverse=true	CORROSION_INHIBITOR	imidazoline	SCALE_INHIBITOR	phosphonate	co_injection	HIGH	Cationic CI reacts with anionic SI forming insoluble salts; loss of both treatments and possible plugging	Inject at separate points or use compatible non-ionic SI; bench test before deployment										
+rule_pair_01	rule_pair	1	ok	forward=true;reverse=true	CORROSION_INHIBITOR	quaternary	SCALE_INHIBITOR	polymaleate	co_injection	HIGH	Cationic quaternary precipitates anionic polymer SI	Use separate injection points or anionic CI										
+rule_pair_02	rule_pair	2	ok	forward=true;reverse=true	CORROSION_INHIBITOR	imidazoline	DEMULSIFIER	nonionic	co_injection	MEDIUM	Strong cationic CI can disrupt demulsifier action and stabilise emulsions	Bench test compatibility; consider lower CI dose										
+rule_pair_03	rule_pair	3	ok	forward=true;reverse=true	CORROSION_INHIBITOR	anyIngredient	ACID	anyIngredient	co_injection	MEDIUM	Most film-forming CIs require pH > 3 to remain in solution; degrade in strong acid	Use acid-resistant CI (acid corrosion inhibitor) during stimulation										
+rule_pair_04	rule_pair	4	ok	forward=true;reverse=true	SCALE_INHIBITOR	phosphonate	ACID	HCl	co_injection	HIGH	Phosphonate hydrolyses in concentrated HCl above 60 C; loss of inhibition	Squeeze SI before acid stimulation; use acid-stable polymeric SI										
+rule_env_05	rule_env	5	ok	unary=true;env=true	SCALE_INHIBITOR	phosphonate	water_high_calcium	Ca>2000mgL	produced_water	MEDIUM	Phosphonate forms Ca-phosphonate precipitate above critical Ca concentration	Switch to polyacrylate or polymaleate SI										T=100.0;Ca=2001.0;Fe=1000.0;HCO3=10000.0;material=carbon_steel
+rule_env_06	rule_env	6	ok	unary=true;env=true	SCALE_INHIBITOR	*	water_high_iron	Fe>10mgL	produced_water	MEDIUM	Iron interferes with phosphonate and polymer SI; can form Fe-SI complexes	Add iron control (chelant or reducing agent) upstream of SI										T=100.0;Ca=10000.0;Fe=11.0;HCO3=10000.0;material=carbon_steel
+rule_env_07	rule_env	7	ok	unary=true;env=true	H2S_SCAVENGER	MEA-triazine	water_high_temperature	T>80C	produced_water	HIGH	Triazine decomposes above 80 C releasing amines and reducing scavenging capacity	Use iron-based scavenger or inject downstream of cooling										T=81.0;Ca=10000.0;Fe=1000.0;HCO3=10000.0;material=carbon_steel
+rule_pair_08	rule_pair	8	ok	forward=true;reverse=true	H2S_SCAVENGER	MEA-triazine	SCALE_INHIBITOR	phosphonate	co_injection	LOW	High pH triazine raises local pH causing CaCO3 precipitation	Inject scavenger and SI at separate points										
+rule_env_09	rule_env	9	ok	unary=true;env=true	H2S_SCAVENGER	MEA-triazine	water_high_calcium	Ca>500mgL	produced_water	MEDIUM	Spent triazine forms dithiazine which can deposit; high Ca aggravates	Monitor for dithiazine deposits; reduce overdose										T=100.0;Ca=501.0;Fe=1000.0;HCO3=10000.0;material=carbon_steel
+rule_pair_10	rule_pair	10	ok	forward=true;reverse=true	OXYGEN_SCAVENGER	bisulphite	BIOCIDE	oxidiser	co_injection	HIGH	Oxidising biocide consumed by reducing scavenger; both treatments lost	Use non-oxidising biocide (glutaraldehyde) or separate injection										
+rule_pair_11	rule_pair	11	ok	forward=true;reverse=true	BIOCIDE	glutaraldehyde	H2S_SCAVENGER	MEA-triazine	co_injection	MEDIUM	Glutaraldehyde reacts with primary amines in triazine	Stagger injection in time										
+rule_pair_12	rule_pair	12	ok	forward=true;reverse=true	DEMULSIFIER	anyIngredient	SCALE_INHIBITOR	anyIngredient	produced_water	LOW	Some SIs stabilise water-in-oil emulsions and antagonise demulsifiers	Confirm with bottle test										
+rule_pair_13	rule_pair	13	ok	forward=true;reverse=true	WAX_INHIBITOR	anyIngredient	ASPHALTENE_INHIBITOR	anyIngredient	co_injection	LOW	Solvent carrier may dissolve antagonistic to other	Confirm solvent compatibility										
+rule_pair_14	rule_pair	14	ok	forward=true;reverse=true	HYDRATE_INHIBITOR_THERMODYNAMIC	MEG	SCALE_INHIBITOR	phosphonate	produced_water_high_calcium	MEDIUM	High MEG concentration reduces water activity and accelerates Ca-phosphonate precipitation	Use polymeric SI in MEG service										
+rule_pair_15	rule_pair	15	ok	forward=true;reverse=true	HYDRATE_INHIBITOR_THERMODYNAMIC	methanol	CORROSION_INHIBITOR	imidazoline	co_injection	LOW	Methanol can wash off CI film; may need higher dose	Increase CI dose by 25-50% or use stronger filming agent										
+rule_env_16	rule_env	16	ok	unary=true;env=true	ACID	HCl	water_high_carbonate	HCO3>200mgL	produced_water	INFO	Acid will react with carbonate forming CO2; expected reaction during stimulation	Design acid volume for stoichiometry; monitor effluent pH										T=100.0;Ca=10000.0;Fe=1000.0;HCO3=201.0;material=carbon_steel
+rule_env_17	rule_env	17	ok	unary=true;env=true	ACID	HCl	material_carbon_steel	T>60C	operating	HIGH	HCl above 5wt% causes severe corrosion of carbon steel above 60 C without inhibitor	Always co-inject acid corrosion inhibitor (propargyl alcohol-based)										T=61.0;Ca=10000.0;Fe=1000.0;HCO3=10000.0;material=carbon_steel
+rule_env_18	rule_env	18	ok	unary=true;env=true	ACID	HF	material_carbon_steel	*	operating	HIGH	HF causes severe corrosion and forms iron fluoride scale	Use mud acid only with proper inhibitor; consider CRA tubulars										T=100.0;Ca=10000.0;Fe=1000.0;HCO3=10000.0;material=carbon_steel
+rule_pair_19	rule_pair	19	ok	forward=true;reverse=true	CHELANT	EDTA	SCALE_INHIBITOR	phosphonate	co_injection	LOW	EDTA can sequester Ca and reduce phosphonate-Ca synergy	Use sub-stoichiometric chelant										
+rule_env_20	rule_env	20	ok	unary=true;env=true	PH_ADJUSTER	caustic	water_high_calcium	Ca>200mgL	produced_water	HIGH	Caustic raises pH causing CaCO3 and Mg(OH)2 scale	Avoid caustic in calcium-rich water; use buffer instead										T=100.0;Ca=201.0;Fe=1000.0;HCO3=10000.0;material=carbon_steel
+rule_pair_21	rule_pair	21	ok	forward=true;reverse=true	PH_ADJUSTER	acid	SCALE_INHIBITOR	phosphonate	co_injection	LOW	Low pH protonates phosphonate reducing Ca complexation efficiency	Maintain pH 4-6 for phosphonate										
+rule_pair_22	rule_pair	22	ok	forward=true;reverse=true	ANTIFOAM	silicone	DEMULSIFIER	nonionic	co_injection	MEDIUM	Silicone antifoam can stabilise oil-in-water emulsions and foul demulsifier	Use polyglycol antifoam or minimise dose										
+rule_pair_23	rule_pair	23	ok	forward=true;reverse=true	DRAG_REDUCER	polymer	DEMULSIFIER	anyIngredient	co_injection	LOW	Drag reducer can interfere with separator performance	Inject downstream of separation										
+rule_pair_24	rule_pair	24	ok	forward=true;reverse=true	HYDRATE_INHIBITOR_LDHI	KHI	HYDRATE_INHIBITOR_THERMODYNAMIC	methanol	co_injection	LOW	Methanol can salt out KHI polymer at high concentration	Limit MeOH below 10 wt% in KHI service										
+rule_pair_25	rule_pair	25	ok	forward=true;reverse=true	HYDRATE_INHIBITOR_LDHI	AA	DEMULSIFIER	nonionic	co_injection	MEDIUM	AA chemistry stabilises emulsions; antagonises demulsifier	Increase demulsifier dose; bottle test										
+rule_env_26	rule_env	26	ok	unary=true;env=true	CORROSION_INHIBITOR	*	material_carbon_steel	T>150C	operating	MEDIUM	Most film-forming CIs degrade above 150 C losing protection	Use high temperature CI (phosphate ester) or CRA upgrade										T=151.0;Ca=10000.0;Fe=1000.0;HCO3=10000.0;material=carbon_steel
+rule_env_27	rule_env	27	ok	unary=true;env=true	SCALE_INHIBITOR	*	material_carbon_steel	T>175C	operating	MEDIUM	Phosphonate SI thermally degrades above 175 C	Use polymeric SI or alternative chemistry										T=176.0;Ca=10000.0;Fe=1000.0;HCO3=10000.0;material=carbon_steel
+rule_pair_28	rule_pair	28	ok	forward=true;reverse=true	H2S_SCAVENGER	iron-based	SCALE_INHIBITOR	phosphonate	co_injection	MEDIUM	Iron from scavenger interferes with phosphonate SI	Stagger injection or use chelant pretreatment										
+rule_env_29	rule_env	29	ok	unary=true;env=true	OXYGEN_SCAVENGER	bisulphite	water_high_temperature	T>80C	produced_water	LOW	Bisulphite catalysed decomposition above 80 C	Use catalysed bisulphite for higher temperature										T=81.0;Ca=10000.0;Fe=1000.0;HCO3=10000.0;material=carbon_steel
+rule_pair_30	rule_pair	30	ok	forward=true;reverse=true	BIOCIDE	THPS	H2S_SCAVENGER	MEA-triazine	co_injection	LOW	THPS can react with amines reducing biocide and scavenger	Stagger or use glutaraldehyde										
+rule_env_31	rule_env	31	ok	unary=true;env=false	CORROSION_INHIBITOR	*	water_high_h2s	pH2S>0.0034bar	sour_service	HIGH	[NACE MR0175 / ISO 15156] Sour service threshold pH2S>0.0034 bar requires SSC-resistant CRA or qualified inhibitor	Verify material per ISO 15156-2/3; ensure CI qualified for sour service										T=100.0;Ca=10000.0;Fe=1000.0;HCO3=10000.0;material=316L
+rule_env_32	rule_env	32	ok	unary=true;env=false	CORROSION_INHIBITOR	*	material_carbon_steel	velocity>5mps	operating	HIGH	[NORSOK M-506] CO2 corrosion model assumes flow-induced film removal above 5 m/s in carbon steel	Apply Tulsa flow correction; consider CRA or duplex										T=100.0;Ca=10000.0;Fe=1000.0;HCO3=10000.0;material=carbon_steel
+rule_env_33	rule_env	33	ok	unary=true;env=false	SCALE_INHIBITOR	phosphonate	water_high_chloride	Cl>50000mgL	produced_water	LOW	[NACE TM0374] High ionic strength reduces phosphonate effectiveness via ion shielding	Increase dose by 30-50% or use sulphonated polymer										T=100.0;Ca=10000.0;Fe=1000.0;HCO3=10000.0;material=316L
+rule_env_34	rule_env	34	ok	unary=true;env=false	CORROSION_INHIBITOR	quaternary	material_316L	velocity>3mps	operating	LOW	[NORSOK M-001] Quaternary CI may not be required for 316L below 60 C but film aids erosion-corrosion	Confirm with field exposure coupons per NACE SP0775										T=100.0;Ca=10000.0;Fe=1000.0;HCO3=10000.0;material=316L
+rule_env_35	rule_env	35	ok	unary=true;env=true	H2S_SCAVENGER	MEA-triazine	material_carbon_steel	T<60C	operating	LOW	[GPSA Engineering Data Book Sec 22] Triazine derivatives mildly corrosive at low T; coupon-monitor per NACE SP0775	Use SS316 contactor or batch dose										T=59.0;Ca=10000.0;Fe=1000.0;HCO3=10000.0;material=carbon_steel
+rule_env_36	rule_env	36	ok	unary=true;env=false	OXYGEN_SCAVENGER	bisulphite	material_carbon_steel	O2<10ppb	operating	INFO	[NACE TM0169] Below 10 ppb O2 the corrosion contribution is negligible; scavenger overdose is wasteful	Tune scavenger dose to maintain 5-10 ppb residual O2										T=100.0;Ca=10000.0;Fe=1000.0;HCO3=10000.0;material=carbon_steel
+rule_env_37	rule_env	37	ok	unary=true;env=false	BIOCIDE	glutaraldehyde	water_high_h2s	pH2S>0.01bar	produced_water	LOW	[NACE TM0212] Glutaraldehyde efficacy reduced by H2S consumption; SRB control needs alternation	Alternate with THPS or quaternary biocide										T=100.0;Ca=10000.0;Fe=1000.0;HCO3=10000.0;material=316L
+rule_env_38	rule_env	38	ok	unary=true;env=false	CORROSION_INHIBITOR	phosphate_ester	material_316L	T>200C	operating	MEDIUM	[NACE MR0175] Phosphate ester thermally stable to ~200 C but pitting risk on 316L in chloride above 200 C	Switch to duplex 2205/2507 or batch CI										T=100.0;Ca=10000.0;Fe=1000.0;HCO3=10000.0;material=316L
+rule_env_39	rule_env	39	ok	unary=true;env=false	SCALE_INHIBITOR	*	water_high_barium	Ba>50mgL	produced_water	HIGH	[NACE TM0374] BaSO4 scale extremely insoluble; standard SIs need 2-5x normal dose	Use phosphino-polymer at MIC; squeeze treatment recommended										T=100.0;Ca=10000.0;Fe=1000.0;HCO3=10000.0;material=316L
+rule_env_40	rule_env	40	ok	unary=true;env=true	CHELANT	EDTA	material_carbon_steel	T>80C	operating	MEDIUM	[NACE TM0193] EDTA above 80 C complexes Fe and accelerates carbon-steel general corrosion	Use HEDTA or CRA for hot service										T=81.0;Ca=10000.0;Fe=1000.0;HCO3=10000.0;material=carbon_steel
+rule_env_41	rule_env	41	ok	unary=true;env=false	ACID	HCl	material_316L	T>60C	operating	HIGH	[NACE MR0175] HCl above 5 wt% causes pitting and crevice corrosion of 316L above 60 C	Use Hastelloy C-276 or batch acid with corrosion inhibitor										T=100.0;Ca=10000.0;Fe=1000.0;HCO3=10000.0;material=316L
+rule_env_42	rule_env	42	ok	unary=true;env=true	ACID	acetic	material_carbon_steel	*	operating	MEDIUM	[NACE SP0775] Organic acids form Fe-acetate complexes accelerating top-of-line corrosion	Verify CI compatibility with organic acids; use acid-CI										T=100.0;Ca=10000.0;Fe=1000.0;HCO3=10000.0;material=carbon_steel
+rule_env_43	rule_env	43	ok	unary=true;env=false	CORROSION_INHIBITOR	*	water_low_water_cut	wc<5pct	operating	LOW	[NORSOK M-506] Below 5% water cut continuous CI inefficient (poor water wetting)	Use batch CI or dispersant package; monitor with FSM probe										T=100.0;Ca=10000.0;Fe=1000.0;HCO3=10000.0;material=316L
+rule_pair_44	rule_pair	44	unconstructible		WAX_INHIBITOR	EVA	operating_low_temperature	T<10C	operating	MEDIUM	[ASTM D97 / D5853] EVA effectiveness drops sharply below cloud point; pour-point depression limited	Use poly-acrylate or olefin-ester WPPD; or consider thermal management										operand type is not a ChemicalType
+rule_pair_45	rule_pair	45	unconstructible		ASPHALTENE_INHIBITOR	*	gas_lift_high_co2	CO2>5mol	operating	MEDIUM	[Yen-Mullins / NACE TM0102] CO2 destabilises asphaltenes by reducing solvent power	Increase dispersant dose 50-100% or treat upstream of CO2 injection										operand type is not a ChemicalType
+rule_env_46	rule_env	46	ok	unary=true;env=true	BIOCIDE	THPS	water_high_iron	Fe>10mgL	produced_water	LOW	[NACE TM0194] THPS chelates Fe3+ producing scale-inhibition synergy but consumes biocide	Tune dose with on-site SRB MPN testing										T=100.0;Ca=10000.0;Fe=11.0;HCO3=10000.0;material=carbon_steel
+rule_pair_47	rule_pair	47	ok	forward=true;reverse=true	PH_ADJUSTER	caustic	SCALE_INHIBITOR	anyIngredient	produced_water_high_calcium	HIGH	[NACE TM0374] Caustic raises pH above 9 nucleating CaCO3; SI overwhelmed	Switch to amine buffer or stage neutralisation										
+rule_pair_48	rule_pair	48	ok	forward=true;reverse=true	CORROSION_INHIBITOR	imidazoline	DRAG_REDUCER	polymer	co_injection	MEDIUM	[NACE SP0775] Cationic CI can collapse anionic DRA polymer at injection point	Inject DRA downstream of CI or use compatible non-ionic DRA										
+rule_env_49	rule_env	49	ok	unary=true;env=true	OXYGEN_SCAVENGER	catalysed_bisulphite	material_carbon_steel	T>120C	operating	MEDIUM	[NACE TM0169] Catalysed bisulphite decomposes above 120 C releasing SO2 (corrosive)	Use erythorbate or vacuum deaeration										T=121.0;Ca=10000.0;Fe=1000.0;HCO3=10000.0;material=carbon_steel
+custom_lowercase_spec	custom_match	-1	ok	forward=true;reverse=true	CORROSION_INHIBITOR	imidazoline	SCALE_INHIBITOR	phosphonate	x	HIGH	custom mechanism	custom mitigation										
+custom_uppercase_spec	custom_match	-1	ok	forward=true;reverse=true	CORROSION_INHIBITOR	imidazoline	SCALE_INHIBITOR	phosphonate	x	HIGH	custom mechanism	custom mitigation										
+custom_alias_thermodynamic_hhi	custom_match	-1	ok	forward=true;reverse=true	HYDRATE_INHIBITOR_THERMODYNAMIC	MEG	SCALE_INHIBITOR	phosphonate	x	LOW	custom mechanism	custom mitigation										
+custom_alias_enum_name	custom_match	-1	ok	forward=true;reverse=true	HYDRATE_INHIBITOR_THERMODYNAMIC	MEG	SCALE_INHIBITOR	phosphonate	x	LOW	custom mechanism	custom mitigation										
+custom_wildcard_type_and_ingredient	custom_match	-1	ok	forward=true;reverse=true	OTHER	anything	SCALE_INHIBITOR	polymaleate	x	INFO	custom mechanism	custom mitigation										
+custom_null_ingredient_spec	custom_match	-1	ok	forward=true;reverse=true	CORROSION_INHIBITOR	imidazoline	SCALE_INHIBITOR	phosphonate	x	LOW	custom mechanism	custom mitigation										
+custom_empty_ingredient_spec	custom_match	-1	ok	forward=true;reverse=true	CORROSION_INHIBITOR	imidazoline	SCALE_INHIBITOR	phosphonate	x	LOW	custom mechanism	custom mitigation										
+custom_null_active_ingredient	custom_match	-1	ok	forward=false;reverse=false	CORROSION_INHIBITOR	<null>	SCALE_INHIBITOR	phosphonate	x	LOW	custom mechanism	custom mitigation										
+custom_empty_active_ingredient	custom_match	-1	ok	forward=false;reverse=false	CORROSION_INHIBITOR		SCALE_INHIBITOR	phosphonate	x	LOW	custom mechanism	custom mitigation										
+custom_wildcard_ingredient_with_null_active	custom_match	-1	ok	forward=true;reverse=true	CORROSION_INHIBITOR	<null>	SCALE_INHIBITOR	phosphonate	x	LOW	custom mechanism	custom mitigation										
+custom_unary_operand1_matches	match	-1	ok	true																		
+custom_unary_operand2_only_no_match	match	-1	ok	false																		
+classify_water_high_temperature	classify	-1	ok	true																		
+classify_water_low_water_cut	classify	-1	ok	true																		
+classify_produced_water_high_calcium	classify	-1	ok	false																		
+classify_operating_low_temperature	classify	-1	ok	false																		
+classify_gas_lift_high_co2	classify	-1	ok	false																		
+classify_material_carbon_steel	classify	-1	ok	true																		
+classify_material_316L	classify	-1	ok	true																		
+classify_uppercase_water_prefix	classify	-1	ok	false																		
+ca_1999_999	envmatch	-1	ok	false			water_high_calcium	Ca>2000mgL														T=60.0;Ca=1999.999;Fe=0.0;HCO3=0.0;material=carbon_steel
+ca_2000_equal	envmatch	-1	ok	false			water_high_calcium	Ca>2000mgL														T=60.0;Ca=2000.0;Fe=0.0;HCO3=0.0;material=carbon_steel
+ca_2000_001	envmatch	-1	ok	true			water_high_calcium	Ca>2000mgL														T=60.0;Ca=2000.001;Fe=0.0;HCO3=0.0;material=carbon_steel
+temp_79_999	envmatch	-1	ok	false			water_high_temperature	T>80C														T=79.999;Ca=0.0;Fe=0.0;HCO3=0.0;material=carbon_steel
+temp_80_equal	envmatch	-1	ok	false			water_high_temperature	T>80C														T=80.0;Ca=0.0;Fe=0.0;HCO3=0.0;material=carbon_steel
+temp_80_001	envmatch	-1	ok	true			water_high_temperature	T>80C														T=80.001;Ca=0.0;Fe=0.0;HCO3=0.0;material=carbon_steel
+fe_10_equal	envmatch	-1	ok	false			water_high_iron	Fe>10mgL														T=60.0;Ca=0.0;Fe=10.0;HCO3=0.0;material=carbon_steel
+fe_10_001	envmatch	-1	ok	true			water_high_iron	Fe>10mgL														T=60.0;Ca=0.0;Fe=10.001;HCO3=0.0;material=carbon_steel
+hco3_200_equal	envmatch	-1	ok	false			water_high_carbonate	HCO3>200mgL														T=60.0;Ca=0.0;Fe=0.0;HCO3=200.0;material=carbon_steel
+hco3_200_001	envmatch	-1	ok	true			water_high_carbonate	HCO3>200mgL														T=60.0;Ca=0.0;Fe=0.0;HCO3=200.001;material=carbon_steel
+material_cs_t60_equal	envmatch	-1	ok	false			material_carbon_steel	T>60C														T=60.0;Ca=0.0;Fe=0.0;HCO3=0.0;material=carbon_steel
+material_cs_t60_001	envmatch	-1	ok	true			material_carbon_steel	T>60C														T=60.001;Ca=0.0;Fe=0.0;HCO3=0.0;material=carbon_steel
+material_carbon_word	envmatch	-1	ok	true			material_carbon_steel	T>60C														T=70.0;Ca=0.0;Fe=0.0;HCO3=0.0;material=CARBON steel
+material_carbon_only	envmatch	-1	ok	true			material_carbon_steel	T>60C														T=70.0;Ca=0.0;Fe=0.0;HCO3=0.0;material=Carbon
+material_cs_316L	envmatch	-1	ok	false			material_carbon_steel	T>60C														T=70.0;Ca=0.0;Fe=0.0;HCO3=0.0;material=316L
+material_cs_empty	envmatch	-1	ok	false			material_carbon_steel	T>60C														T=70.0;Ca=0.0;Fe=0.0;HCO3=0.0;material=
+material_cs_null	envmatch	-1	ok	false			material_carbon_steel	T>60C														T=70.0;Ca=0.0;Fe=0.0;HCO3=0.0;material=<null>
+material_cs_lt_59_999	envmatch	-1	ok	true			material_carbon_steel	T<60C														T=59.999;Ca=0.0;Fe=0.0;HCO3=0.0;material=carbon_steel
+material_cs_lt_60_equal	envmatch	-1	ok	false			material_carbon_steel	T<60C														T=60.0;Ca=0.0;Fe=0.0;HCO3=0.0;material=carbon_steel
+material_cs_lt_60_001	envmatch	-1	ok	false			material_carbon_steel	T<60C														T=60.001;Ca=0.0;Fe=0.0;HCO3=0.0;material=carbon_steel
+material_cs_star_20	envmatch	-1	ok	true			material_carbon_steel	*														T=20.0;Ca=0.0;Fe=0.0;HCO3=0.0;material=carbon_steel
+material_cs_star_200	envmatch	-1	ok	true			material_carbon_steel	*														T=200.0;Ca=0.0;Fe=0.0;HCO3=0.0;material=carbon_steel
+material_cs_star_316L	envmatch	-1	ok	false			material_carbon_steel	*														T=200.0;Ca=0.0;Fe=0.0;HCO3=0.0;material=316L
+material_cs_empty_spec	envmatch	-1	ok	true			material_carbon_steel															T=200.0;Ca=0.0;Fe=0.0;HCO3=0.0;material=carbon_steel
+material_velocity_unsupported	envmatch	-1	ok	false			material_carbon_steel	velocity>5mps														T=150.0;Ca=0.0;Fe=0.0;HCO3=0.0;material=carbon_steel
+material_o2_unsupported	envmatch	-1	ok	false			material_carbon_steel	O2<10ppb														T=150.0;Ca=0.0;Fe=0.0;HCO3=0.0;material=carbon_steel
+material_wc_unsupported	envmatch	-1	ok	false			material_carbon_steel	wc<5pct														T=150.0;Ca=0.0;Fe=0.0;HCO3=0.0;material=carbon_steel
+material_316L_never	envmatch	-1	ok	false			material_316L	T>60C														T=100.0;Ca=0.0;Fe=0.0;HCO3=0.0;material=316L
+water_h2s_unsupported	envmatch	-1	ok	false			water_high_h2s	pH2S>0.01bar														T=100.0;Ca=10000.0;Fe=1000.0;HCO3=1000.0;material=carbon_steel
+water_chloride_unsupported	envmatch	-1	ok	false			water_high_chloride	Cl>50000mgL														T=100.0;Ca=10000.0;Fe=1000.0;HCO3=1000.0;material=carbon_steel
+water_barium_unsupported	envmatch	-1	ok	false			water_high_barium	Ba>50mgL														T=100.0;Ca=10000.0;Fe=1000.0;HCO3=1000.0;material=carbon_steel
+water_low_water_cut_unsupported	envmatch	-1	ok	false			water_low_water_cut	wc<5pct														T=100.0;Ca=10000.0;Fe=1000.0;HCO3=1000.0;material=carbon_steel
+water_uppercase_tag_not_env	envmatch	-1	ok	false			Water_high_calcium	Ca>1mgL														T=100.0;Ca=10000.0;Fe=1000.0;HCO3=1000.0;material=carbon_steel
+threshold_default_operator_equal	envmatch	-1	ok	false			water_high_calcium	Ca2000														T=60.0;Ca=2000.0;Fe=0.0;HCO3=0.0;material=carbon_steel
+threshold_default_operator_above	envmatch	-1	ok	true			water_high_calcium	Ca2000														T=60.0;Ca=2000.001;Fe=0.0;HCO3=0.0;material=carbon_steel
+threshold_empty_body_refused	envmatch	-1	refused	java.lang.StringIndexOutOfBoundsException			water_high_calcium	Ca														T=60.0;Ca=99999.0;Fe=0.0;HCO3=0.0;material=carbon_steel
+threshold_letters	envmatch	-1	ok	false			water_high_calcium	Ca>abc														T=60.0;Ca=99999.0;Fe=0.0;HCO3=0.0;material=carbon_steel
+threshold_less_negative_minus_6	envmatch	-1	ok	true			water_high_calcium	Ca<-5														T=60.0;Ca=-6.0;Fe=0.0;HCO3=0.0;material=carbon_steel
+threshold_less_negative_minus_5	envmatch	-1	ok	false			water_high_calcium	Ca<-5														T=60.0;Ca=-5.0;Fe=0.0;HCO3=0.0;material=carbon_steel
+threshold_decimal_equal	envmatch	-1	ok	false			water_high_calcium	Ca>2000.5mgL														T=60.0;Ca=2000.5;Fe=0.0;HCO3=0.0;material=carbon_steel
+threshold_decimal_above	envmatch	-1	ok	true			water_high_calcium	Ca>2000.5mgL														T=60.0;Ca=2000.5001;Fe=0.0;HCO3=0.0;material=carbon_steel
+threshold_less_below	envmatch	-1	ok	true			water_high_calcium	Ca<2000														T=60.0;Ca=1999.9;Fe=0.0;HCO3=0.0;material=carbon_steel
+threshold_less_equal	envmatch	-1	ok	false			water_high_calcium	Ca<2000														T=60.0;Ca=2000.0;Fe=0.0;HCO3=0.0;material=carbon_steel
+eval_empty	state	-1	ok	issues=0;matrix=0;stability=0;evaluated=true									COMPATIBLE	INFO								
+eval_single_stable	state	-1	ok	issues=0;matrix=1;stability=1;evaluated=true									COMPATIBLE	INFO								
+eval_single_stable	matrix	0	ok															SI	SI	SELF		
+eval_single_stable	stability	0	ok															SI			true	
+eval_thermal_exceeded	state	-1	ok	issues=1;matrix=1;stability=1;evaluated=true									INCOMPATIBLE	HIGH								
+eval_thermal_exceeded	issue	0	ok							HIGH	Chemical CI has stability range [-20.5, 59.5] C; operating temperature is 60.0 C	Switch to a chemistry rated for the operating temperature			Thermal stability exceeded	CI						
+eval_thermal_exceeded	matrix	0	ok															CI	CI	SELF		
+eval_thermal_exceeded	stability	0	ok															CI			false	
+eval_thermal_inclusive_min	state	-1	ok	issues=0;matrix=1;stability=1;evaluated=true									COMPATIBLE	INFO								
+eval_thermal_inclusive_min	matrix	0	ok															SI	SI	SELF		
+eval_thermal_inclusive_min	stability	0	ok															SI			true	
+eval_thermal_inclusive_max	state	-1	ok	issues=0;matrix=1;stability=1;evaluated=true									COMPATIBLE	INFO								
+eval_thermal_inclusive_max	matrix	0	ok															SI	SI	SELF		
+eval_thermal_inclusive_max	stability	0	ok															SI			true	
+eval_pair_high	state	-1	ok	issues=1;matrix=4;stability=2;evaluated=true									INCOMPATIBLE	HIGH								
+eval_pair_high	issue	0	ok							HIGH	Cationic CI reacts with anionic SI forming insoluble salts; loss of both treatments and possible plugging	Inject at separate points or use compatible non-ionic SI; bench test before deployment			Chemical-chemical interaction (co_injection)	CI	SI					
+eval_pair_high	matrix	0	ok															CI	CI	SELF		
+eval_pair_high	matrix	1	ok															CI	SI	HIGH		
+eval_pair_high	matrix	2	ok															SI	CI	HIGH		
+eval_pair_high	matrix	3	ok															SI	SI	SELF		
+eval_pair_high	stability	0	ok															CI			true	
+eval_pair_high	stability	1	ok															SI			true	
+eval_pair_reverse_input	state	-1	ok	issues=1;matrix=4;stability=2;evaluated=true									INCOMPATIBLE	HIGH								
+eval_pair_reverse_input	issue	0	ok							HIGH	Cationic CI reacts with anionic SI forming insoluble salts; loss of both treatments and possible plugging	Inject at separate points or use compatible non-ionic SI; bench test before deployment			Chemical-chemical interaction (co_injection)	SI	CI					
+eval_pair_reverse_input	matrix	0	ok															SI	SI	SELF		
+eval_pair_reverse_input	matrix	1	ok															SI	CI	HIGH		
+eval_pair_reverse_input	matrix	2	ok															CI	SI	HIGH		
+eval_pair_reverse_input	matrix	3	ok															CI	CI	SELF		
+eval_pair_reverse_input	stability	0	ok															SI			true	
+eval_pair_reverse_input	stability	1	ok															CI			true	
+eval_multi_rules_same_pair	state	-1	ok	issues=1;matrix=4;stability=2;evaluated=true									INCOMPATIBLE	HIGH								
+eval_multi_rules_same_pair	issue	0	ok							HIGH	[NACE TM0374] Caustic raises pH above 9 nucleating CaCO3; SI overwhelmed	Switch to amine buffer or stage neutralisation			Chemical-chemical interaction (produced_water_high_calcium)	CAUSTIC	SI					
+eval_multi_rules_same_pair	matrix	0	ok															CAUSTIC	CAUSTIC	SELF		
+eval_multi_rules_same_pair	matrix	1	ok															CAUSTIC	SI	HIGH		
+eval_multi_rules_same_pair	matrix	2	ok															SI	CAUSTIC	HIGH		
+eval_multi_rules_same_pair	matrix	3	ok															SI	SI	SELF		
+eval_multi_rules_same_pair	stability	0	ok															CAUSTIC			true	
+eval_multi_rules_same_pair	stability	1	ok															SI			true	
+eval_medium	state	-1	ok	issues=1;matrix=4;stability=2;evaluated=true									CAUTION	MEDIUM								
+eval_medium	issue	0	ok							MEDIUM	Strong cationic CI can disrupt demulsifier action and stabilise emulsions	Bench test compatibility; consider lower CI dose			Chemical-chemical interaction (co_injection)	CI	DEM					
+eval_medium	matrix	0	ok															CI	CI	SELF		
+eval_medium	matrix	1	ok															CI	DEM	MEDIUM		
+eval_medium	matrix	2	ok															DEM	CI	MEDIUM		
+eval_medium	matrix	3	ok															DEM	DEM	SELF		
+eval_medium	stability	0	ok															CI			true	
+eval_medium	stability	1	ok															DEM			true	
+eval_low	state	-1	ok	issues=1;matrix=4;stability=2;evaluated=true									CAUTION	LOW								
+eval_low	issue	0	ok							LOW	High pH triazine raises local pH causing CaCO3 precipitation	Inject scavenger and SI at separate points			Chemical-chemical interaction (co_injection)	H2S	SI					
+eval_low	matrix	0	ok															H2S	H2S	SELF		
+eval_low	matrix	1	ok															H2S	SI	LOW		
+eval_low	matrix	2	ok															SI	H2S	LOW		
+eval_low	matrix	3	ok															SI	SI	SELF		
+eval_low	stability	0	ok															H2S			true	
+eval_low	stability	1	ok															SI			true	
+eval_info	state	-1	ok	issues=1;matrix=1;stability=1;evaluated=true									COMPATIBLE	INFO								
+eval_info	issue	0	ok							INFO	Acid will react with carbonate forming CO2; expected reaction during stimulation	Design acid volume for stoichiometry; monitor effluent pH			Chemical-environment interaction (produced_water)	HCL						
+eval_info	matrix	0	ok															HCL	HCL	SELF		
+eval_info	stability	0	ok															HCL			true	
+eval_material_carbon_steel	state	-1	ok	issues=1;matrix=1;stability=1;evaluated=true									INCOMPATIBLE	HIGH								
+eval_material_carbon_steel	issue	0	ok							HIGH	HCl above 5wt% causes severe corrosion of carbon steel above 60 C without inhibitor	Always co-inject acid corrosion inhibitor (propargyl alcohol-based)			Chemical-environment interaction (operating)	HCL						
+eval_material_carbon_steel	matrix	0	ok															HCL	HCL	SELF		
+eval_material_carbon_steel	stability	0	ok															HCL			true	
+eval_material_316L	state	-1	ok	issues=0;matrix=1;stability=1;evaluated=true									COMPATIBLE	INFO								
+eval_material_316L	matrix	0	ok															HCL	HCL	SELF		
+eval_material_316L	stability	0	ok															HCL			true	
+eval_order	state	-1	ok	issues=6;matrix=9;stability=3;evaluated=true									INCOMPATIBLE	HIGH								
+eval_order	issue	0	ok							HIGH	Chemical A has stability range [0.0, 50.0] C; operating temperature is 60.0 C	Switch to a chemistry rated for the operating temperature			Thermal stability exceeded	A						
+eval_order	issue	1	ok							HIGH	Chemical C has stability range [0.0, 40.0] C; operating temperature is 60.0 C	Switch to a chemistry rated for the operating temperature			Thermal stability exceeded	C						
+eval_order	issue	2	ok							HIGH	Cationic CI reacts with anionic SI forming insoluble salts; loss of both treatments and possible plugging	Inject at separate points or use compatible non-ionic SI; bench test before deployment			Chemical-chemical interaction (co_injection)	A	B					
+eval_order	issue	3	ok							MEDIUM	Strong cationic CI can disrupt demulsifier action and stabilise emulsions	Bench test compatibility; consider lower CI dose			Chemical-chemical interaction (co_injection)	A	C					
+eval_order	issue	4	ok							LOW	Some SIs stabilise water-in-oil emulsions and antagonise demulsifiers	Confirm with bottle test			Chemical-chemical interaction (produced_water)	B	C					
+eval_order	issue	5	ok							MEDIUM	Phosphonate forms Ca-phosphonate precipitate above critical Ca concentration	Switch to polyacrylate or polymaleate SI			Chemical-environment interaction (produced_water)	B						
+eval_order	matrix	0	ok															A	A	SELF		
+eval_order	matrix	1	ok															A	B	HIGH		
+eval_order	matrix	2	ok															A	C	MEDIUM		
+eval_order	matrix	3	ok															B	A	HIGH		
+eval_order	matrix	4	ok															B	B	SELF		
+eval_order	matrix	5	ok															B	C	LOW		
+eval_order	matrix	6	ok															C	A	MEDIUM		
+eval_order	matrix	7	ok															C	B	LOW		
+eval_order	matrix	8	ok															C	C	SELF		
+eval_order	stability	0	ok															A			false	
+eval_order	stability	1	ok															B			true	
+eval_order	stability	2	ok															C			false	
+eval_duplicate_names	state	-1	ok	issues=2;matrix=1;stability=1;evaluated=true									INCOMPATIBLE	HIGH								
+eval_duplicate_names	issue	0	ok							HIGH	Chemical DUP has stability range [0.0, 50.0] C; operating temperature is 60.0 C	Switch to a chemistry rated for the operating temperature			Thermal stability exceeded	DUP						
+eval_duplicate_names	issue	1	ok							HIGH	Cationic CI reacts with anionic SI forming insoluble salts; loss of both treatments and possible plugging	Inject at separate points or use compatible non-ionic SI; bench test before deployment			Chemical-chemical interaction (co_injection)	DUP	DUP					
+eval_duplicate_names	matrix	0	ok															DUP	DUP	HIGH		
+eval_duplicate_names	stability	0	ok															DUP			true	
+eval_unmatched_operand_type	state	-1	ok	issues=0;matrix=1;stability=1;evaluated=true									COMPATIBLE	INFO								
+eval_unmatched_operand_type	matrix	0	ok															EVA	EVA	SELF		
+eval_unmatched_operand_type	stability	0	ok															EVA			true	
+eval_custom_rule_order	state	-1	ok	issues=4;matrix=4;stability=2;evaluated=true									INCOMPATIBLE	HIGH								
+eval_custom_rule_order	issue	0	ok							LOW	custom mechanism	custom mitigation			Chemical-chemical interaction (custom_low)	CI	SI					
+eval_custom_rule_order	issue	1	ok							HIGH	custom mechanism	custom mitigation			Chemical-chemical interaction (custom_high)	CI	SI					
+eval_custom_rule_order	issue	2	ok							MEDIUM	custom mechanism	custom mitigation			Chemical-chemical interaction (custom_medium)	CI	SI					
+eval_custom_rule_order	issue	3	ok							LOW	custom mechanism	custom mitigation			Chemical-chemical interaction (custom_low_two)	CI	SI					
+eval_custom_rule_order	matrix	0	ok															CI	CI	SELF		
+eval_custom_rule_order	matrix	1	ok															CI	SI	HIGH		
+eval_custom_rule_order	matrix	2	ok															SI	CI	HIGH		
+eval_custom_rule_order	matrix	3	ok															SI	SI	SELF		
+eval_custom_rule_order	stability	0	ok															CI			true	
+eval_custom_rule_order	stability	1	ok															SI			true	
+standards_count	standards_count	-1	ok	2																		
+standard_0	standard	0	ok												Materials for use in H2S-containing environments in oil and gas production			NACE MR0175 / ISO 15156	AMPP/NACE / ISO			
+standard_1	standard	1	ok												Materials selection			NORSOK M-001	Standards Norway			

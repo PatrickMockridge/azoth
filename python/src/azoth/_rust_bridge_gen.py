@@ -115,6 +115,7 @@ from azoth.core.result import (
     CharacterizeToCommonSlateResult,
     CharacterizeToReferenceResult,
     CheckValveLeakReliefResult,
+    ChemicalCompatibilityAssessorResult,
     ChemicalEquilibriumResult,
     ChemicalWarningRow,
     ChokedFlowAreaResult,
@@ -136,6 +137,12 @@ from azoth.core.result import (
     Co2WaterDiffusivityResult,
     ColebrookResult,
     CombineReservoirFluidsResult,
+    CompatibilityIssueRow,
+    CompatibilityMatrixRow,
+    CompatibilitySeverity,
+    CompatibilityStabilityRow,
+    CompatibilityStandardRow,
+    CompatibilityVerdict,
     ComponentSelectiveReleaseResult,
     ComponentSelectiveReleaseStation,
     ComponentSolubilityInCo2PpmResult,
@@ -903,6 +910,7 @@ __all__ = [
     "characterize_to_common_slate",
     "characterize_to_reference",
     "check_valve_leak_relief",
+    "chemical_compatibility_assessor",
     "chemical_equilibrium",
     "choked_flow_area",
     "chueh_prausnitz_bip",
@@ -10459,6 +10467,28 @@ def check_valve_leak_relief(components: list[str], mole_fractions: list[float], 
         compressibility=result.compressibility,
         specific_heat_ratio=result.specific_heat_ratio,
         assumptions=tuple(result.assumptions),
+        warnings=_warnings(result.warnings),
+    )
+
+
+def chemical_compatibility_assessor(chemicals: list[dict[str, object]], temperature: Q, calcium: Q, iron: Q, bicarbonate: Q, material: str) -> ChemicalCompatibilityAssessorResult:
+    """``process.chemical_compatibility_assessor``, computed in Rust."""
+    spec = _models_gen.model("process.chemical_compatibility_assessor")
+    result = _core.chemical_compatibility_assessor(
+        input_records_to_si(spec, "chemicals", chemicals),
+        input_to_si(spec, "temperature", temperature),
+        input_to_si(spec, "calcium", calcium),
+        input_to_si(spec, "iron", iron),
+        input_to_si(spec, "bicarbonate", bicarbonate),
+        material,
+    )
+    return ChemicalCompatibilityAssessorResult(
+        verdict=CompatibilityVerdict(result.verdict),
+        highest_severity=CompatibilitySeverity(result.highest_severity),
+        issues=tuple(CompatibilityIssueRow(category=c.category, severity=c.severity, chemical1=c.chemical1, chemical2=c.chemical2, mechanism=c.mechanism, mitigation=c.mitigation) for c in result.issues),
+        interaction_matrix=tuple(CompatibilityMatrixRow(chemical=c.chemical, other=c.other, label=c.label) for c in result.interaction_matrix),
+        thermal_stability=tuple(CompatibilityStabilityRow(chemical=c.chemical, stable=c.stable) for c in result.thermal_stability),
+        standards_applied=tuple(CompatibilityStandardRow(code=c.code, organisation=c.organisation, topic=c.topic) for c in result.standards_applied),
         warnings=_warnings(result.warnings),
     )
 

@@ -32,6 +32,8 @@ from azoth.core.result_base import BeggsBrillRegime as BeggsBrillRegime
 from azoth.core.result_base import BenchmarkConsensus as BenchmarkConsensus
 from azoth.core.result_base import BenchmarkMethod as BenchmarkMethod
 from azoth.core.result_base import BlowbyVerdict as BlowbyVerdict
+from azoth.core.result_base import CompatibilitySeverity as CompatibilitySeverity
+from azoth.core.result_base import CompatibilityVerdict as CompatibilityVerdict
 from azoth.core.result_base import ConvergenceReason as ConvergenceReason
 from azoth.core.result_base import CooldownVerdict as CooldownVerdict
 from azoth.core.result_base import CorrosionSeverity as CorrosionSeverity
@@ -49,6 +51,7 @@ from azoth.core.result_base import HenryStatus as HenryStatus
 from azoth.core.result_base import HydrateRiskLevel as HydrateRiskLevel
 from azoth.core.result_base import HydrateStructure as HydrateStructure
 from azoth.core.result_base import KentEisenbergAmineType as KentEisenbergAmineType
+from azoth.core.result_base import MatrixLabel as MatrixLabel
 from azoth.core.result_base import MultiflashSeedPath as MultiflashSeedPath
 from azoth.core.result_base import NaphthenateRisk as NaphthenateRisk
 from azoth.core.result_base import OpenDrainSeverity as OpenDrainSeverity

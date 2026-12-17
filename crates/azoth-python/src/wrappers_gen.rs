@@ -10908,6 +10908,47 @@ pub fn check_valve_leak_relief(
     .map_err(|e| to_pyerr(py, e))
 }
 
+/// Production-chemical compatibility assessor.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (chemicals, temperature, calcium, iron, bicarbonate, material))]
+#[pyo3(text_signature = "(chemicals, temperature, calcium, iron, bicarbonate, material)")]
+pub fn chemical_compatibility_assessor(
+    py: Python<'_>,
+    chemicals: Vec<crate::records_gen::CompatibilityChemical>,
+    temperature: f64,
+    calcium: f64,
+    iron: f64,
+    bicarbonate: f64,
+    material: &str,
+) -> PyResult<crate::transport_gen::PyChemicalCompatibilityAssessorResult> {
+    let chemicals_records: Vec<
+        azoth_process::models::chemical_compatibility_assessor::CompatibilityChemical,
+    > = chemicals
+        .into_iter()
+        .map(
+            |row| azoth_process::models::chemical_compatibility_assessor::CompatibilityChemical {
+                name: row.name,
+                chemical_type: row.chemical_type,
+                active_ingredient: row.active_ingredient,
+                min_temperature: kelvins(row.min_temperature),
+                max_temperature: kelvins(row.max_temperature),
+            },
+        )
+        .collect();
+    azoth_process::models::chemical_compatibility_assessor::chemical_compatibility_assessor(
+        &chemicals_records,
+        kelvins(temperature),
+        kilograms_per_cubic_meter(calcium),
+        kilograms_per_cubic_meter(iron),
+        kilograms_per_cubic_meter(bicarbonate),
+        material,
+    )
+    .map(|r| crate::transport_gen::PyChemicalCompatibilityAssessorResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
 /// Norwegian CO2 tax plus EU ETS cost by calendar year.
 ///
 /// All arguments are SI magnitudes. See the module documentation for why.

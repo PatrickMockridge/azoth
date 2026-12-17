@@ -1,0 +1,182 @@
+id = "process.chemical_compatibility_assessor"
+name = "Production-chemical compatibility assessor"
+kind = "direct"
+assumptions = [
+    "**the default table is `data/chemistry/chemical_compatibility_rules.csv`**, 50 rows in file order. `setRules`, `loadFromResource` and the Gson report are not inputs; the compiled table is validated for empty fields, severities and threshold bodies.",
+    "**rules match on functional type and active-ingredient family only**: `*` is a wildcard, `THERMODYNAMIC_HHI` maps to `HYDRATE_INHIBITOR_THERMODYNAMIC`, comparisons ignore case, and matching is symmetric.",
+    "**a unary match tests operand 1 only**; environment rules use it before `environmentMatches`. An environment rule's second operand type starts with `water_` or `material_`, case-sensitively.",
+    "**`operating_low_temperature`, `gas_lift_high_co2` and `produced_water_high_calcium` are chemical operands** no enum type matches; unsupported `water_*` and `material_*` tags never match.",
+    "**five environment tags are supported**: `water_high_temperature` (`T`), `water_high_calcium` (`Ca`), `water_high_iron` (`Fe`), `water_high_carbonate` (`HCO3`) and `material_carbon_steel`; the last needs the lowercased material to contain `carbon`.",
+    "**a material spec is unconditional when empty or `*`**, or a `T` threshold; `velocity`, `O2` and `wc` specs are false. An unsupported tag is false.",
+    "**a threshold spec is key, operator and leading number**: the operator defaults to `>` and drops the first body character when `>` or `<`; `<` is strict less-than, else strict greater-than.",
+    "**the number is the leading digits, `.` and `-` until another character**; an unparseable number is false. An empty body after the key throws in Java and is unreachable because the compiled table has a body.",
+    "**only `name`, `chemical_type`, `active_ingredient`, `min_temperature` and `max_temperature` are read**; active weight, dose, pH, ionic nature, solvent, density, notes, capacities, factory defaults and `pressureBara` never enter `evaluate`.",
+    "**temperatures convert from kelvin to Celsius** (`K - 273.15`) for stability and `T` thresholds; ions convert from kg/m**3 to mg/L by 1000. Stability is inclusive at both ends.",
+    "**an unstable chemical adds a HIGH thermal issue first**, in input order, with the class's mechanism text formatted from the Celsius bounds and operating temperature by Java `Double.toString`.",
+    "**the matrix is initialised over every pair**, `SELF` diagonal and `OK` elsewhere; a duplicate name replaces the earlier row in place, and stability keeps one entry per name.",
+    "**pairwise issues follow `(i < j)` chemical order and rule order**; environment issues follow chemical order and rule order after all pairwise issues.",
+    "**a matrix cell keeps the worst severity by `HIGH < MEDIUM < LOW < INFO`**, strict so a tie keeps the earlier label; updates are symmetric and severity labels replace `OK` and `SELF`.",
+    "**highest severity starts at `INFO` and moves only to a strictly worse severity**; `HIGH` gives `incompatible`, `MEDIUM` or `LOW` gives `caution`, otherwise `compatible`.",
+    "**map outputs flatten in insertion order**: matrix rows by outer then inner key with `self`/`ok`/`high`/`medium`/`low`/`info`, stability by map order. The two standards are constant; `toMap`, `toJson` and `isEvaluated` are not modelled.",
+]
+references = [
+    "NeqSim master, `process/chemistry/ChemicalCompatibilityAssessor.java`, `ChemicalInteractionRule.java` and `ProductionChemical.java`, Apache-2.0, commit d9957c3fe5cad6a209326be03cb62c761425e4e7.",
+    "`validation/neqsim/captures/chemical_compatibility_probe.tsv` - all 50 rules, every operand and environment match, threshold boundaries, the unsupported tags, the thermal-stability message, duplicate names, issue and matrix ordering, verdicts and the constant standards.",
+]
+[source]
+standard = "NeqSim master `ChemicalCompatibilityAssessor`"
+edition = "`evaluate`, `addIssue`, `updateMatrix`, `setMatrixCell`, `isWorse`, `rank`, the getters; `ChemicalInteractionRule`'s loaders, matchers, `environmentMatches` and threshold helpers; `ProductionChemical.isStableAt`. The Gson report and custom rules are not modelled."
+
+[source.neqsim]
+class = "ChemicalCompatibilityAssessor"
+members = [
+    "ChemicalCompatibilityAssessor.evaluate",
+    "ChemicalCompatibilityAssessor.addIssue",
+    "ChemicalCompatibilityAssessor.updateMatrix",
+    "ChemicalCompatibilityAssessor.setMatrixCell",
+    "ChemicalCompatibilityAssessor.isWorse",
+    "ChemicalCompatibilityAssessor.rank",
+    "ChemicalCompatibilityAssessor.getVerdict",
+    "ChemicalCompatibilityAssessor.getHighestSeverity",
+    "ChemicalCompatibilityAssessor.getIssues",
+    "ChemicalCompatibilityAssessor.getInteractionMatrix",
+    "ChemicalCompatibilityAssessor.getThermalStability",
+    "ChemicalCompatibilityAssessor.getStandardsApplied",
+    "ChemicalInteractionRule.loadDefaultRules",
+    "ChemicalInteractionRule.matches",
+    "ChemicalInteractionRule.isEnvironmentRule",
+    "ChemicalInteractionRule.environmentMatches",
+    "ChemicalInteractionRule.materialThresholdMatches",
+    "ChemicalInteractionRule.checkThreshold",
+    "ChemicalInteractionRule.matchOperand",
+    "ProductionChemical.isStableAt",
+]
+commit = "d9957c3fe5cad6a209326be03cb62c761425e4e7"
+
+[inputs]
+[inputs.chemicals]
+type = "record_list"
+row_type = "CompatibilityChemical"
+description = "The production chemicals under assessment, in caller order.\n"
+[inputs.chemicals.fields.name]
+type = "string"
+description = "the chemical's name, used as the matrix and stability key and in issues.\n"
+[inputs.chemicals.fields.chemical_type]
+type = "enum"
+values = [
+    "scale_inhibitor",
+    "corrosion_inhibitor",
+    "hydrate_inhibitor_thermodynamic",
+    "hydrate_inhibitor_ldhi",
+    "demulsifier",
+    "wax_inhibitor",
+    "asphaltene_inhibitor",
+    "biocide",
+    "oxygen_scavenger",
+    "h2s_scavenger",
+    "antifoam",
+    "drag_reducer",
+    "ph_adjuster",
+    "acid",
+    "chelant",
+    "other",
+]
+description = "the functional type, matched against a rule's type token.\n"
+[inputs.chemicals.fields.active_ingredient]
+type = "string"
+description = "the active ingredient family, matched case-insensitively against a rule's ingredient token.\n"
+[inputs.chemicals.fields.min_temperature]
+unit = "K"
+description = "the lower stability limit; convert to Celsius for `isStableAt`.\n"
+[inputs.chemicals.fields.max_temperature]
+unit = "K"
+description = "the upper stability limit; convert to Celsius for `isStableAt`.\n"
+[inputs.temperature]
+unit = "K"
+description = "the operating temperature; convert to Celsius for stability and the `T` thresholds.\n"
+[inputs.calcium]
+unit = "kg/m**3"
+description = "produced-water calcium, converted to mg/L for the `Ca` thresholds.\n"
+[inputs.iron]
+unit = "kg/m**3"
+description = "produced-water iron, converted to mg/L for the `Fe` thresholds.\n"
+[inputs.bicarbonate]
+unit = "kg/m**3"
+description = "produced-water bicarbonate, converted to mg/L for the `HCO3` thresholds.\n"
+[inputs.material]
+type = "string"
+description = "the equipment material identifier; `material_carbon_steel` rules need it to contain `carbon` case-insensitively.\n"
+[outputs]
+[outputs.verdict]
+type = "enum"
+values = ["compatible", "caution", "incompatible"]
+description = "`getVerdict()`: high is incompatible, medium or low is caution, otherwise compatible.\n"
+[outputs.highest_severity]
+type = "enum"
+values = ["high", "medium", "low", "info"]
+description = "`getHighestSeverity()`, the worst severity observed.\n"
+[outputs.issues]
+type = "record_list"
+description = "`getIssues()`, in insertion order: thermal issues, pairwise issues, then environment issues.\n"
+[outputs.issues.fields.category]
+type = "string"
+description = "the category label, carrying the rule condition for interaction issues.\n"
+[outputs.issues.fields.severity]
+type = "enum"
+values = ["high", "medium", "low", "info"]
+description = "the issue's severity.\n"
+[outputs.issues.fields.chemical1]
+type = "string"
+description = "the primary chemical's name.\n"
+[outputs.issues.fields.chemical2]
+type = "string"
+description = "the secondary chemical's name, empty for a thermal or environment issue.\n"
+[outputs.issues.fields.mechanism]
+type = "string"
+description = "the rule's mechanism, or the formatted thermal-stability message.\n"
+[outputs.issues.fields.mitigation]
+type = "string"
+description = "the rule's mitigation, or the thermal-stability recommendation.\n"
+[outputs.interaction_matrix]
+type = "record_list"
+description = "`getInteractionMatrix()`, flattened in outer-key then inner-key insertion order.\n"
+[outputs.interaction_matrix.fields.chemical]
+type = "string"
+description = "the row chemical's name.\n"
+[outputs.interaction_matrix.fields.other]
+type = "string"
+description = "the column chemical's name.\n"
+[outputs.interaction_matrix.fields.label]
+type = "enum"
+values = ["self", "ok", "high", "medium", "low", "info"]
+description = "the cell's label: `SELF`, `OK`, or the worst severity seen for the pair.\n"
+[outputs.thermal_stability]
+type = "record_list"
+description = "`getThermalStability()`, one row per name in map order.\n"
+[outputs.thermal_stability.fields.chemical]
+type = "string"
+description = "the chemical's name.\n"
+[outputs.thermal_stability.fields.stable]
+type = "boolean"
+description = "whether the operating temperature is inside the chemical's inclusive range.\n"
+[outputs.standards_applied]
+type = "record_list"
+description = "`getStandardsApplied()`, the two constant references in order.\n"
+[outputs.standards_applied.fields.code]
+type = "string"
+description = "the standard code.\n"
+[outputs.standards_applied.fields.organisation]
+type = "string"
+description = "the issuing organisation.\n"
+[outputs.standards_applied.fields.topic]
+type = "string"
+description = "the standard's scope.\n"
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim ChemicalCompatibilityAssessor.evaluate"
+
+[implementations]
+python = "azoth.process.chemical_compatibility_assessor"
+rust = "azoth_process::chemical_compatibility_assessor"

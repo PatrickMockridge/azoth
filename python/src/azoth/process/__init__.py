@@ -35,6 +35,7 @@ from azoth.core.result import (
     BowTieResult,
     BubbleTransferZoneReleaseResult,
     CheckValveLeakReliefResult,
+    ChemicalCompatibilityAssessorResult,
     Co2CaptureTemplateResult,
     Co2TaxScheduleResult,
     ComponentSelectiveReleaseResult,
@@ -207,6 +208,7 @@ __all__ = [
     "bubble_transfer_zone_release",
     "catalogue",
     "check_valve_leak_relief",
+    "chemical_compatibility_assessor",
     "co2_capture_template_plan",
     "co2_tax_schedule",
     "component_selective_release",
@@ -467,6 +469,7 @@ _BLOWDOWN_PRESSURE_PROFILE = "process.blowdown_pressure_profile"
 _PIPE_FIRE_RUPTURE = "process.pipe_fire_rupture"
 _PIPE_FIRE_RUPTURE_MATERIAL = "process.pipe_fire_rupture_material"
 _PIPE_SPECIFICATION = "process.pipe_specification"
+_CHEMICAL_COMPATIBILITY_ASSESSOR = "process.chemical_compatibility_assessor"
 _GAS_TURBINE_CATALOG = "process.gas_turbine_catalog"
 _GAS_TURBINE_BEST_FIT = "process.gas_turbine_best_fit"
 _CO2_TAX_SCHEDULE = "process.co2_tax_schedule"
@@ -6231,6 +6234,31 @@ def co2_tax_schedule(year: float) -> Co2TaxScheduleResult:
     """
     return resolve(_CO2_TAX_SCHEDULE)(  # type: ignore[no-any-return]
         year=year,
+    )
+
+
+def chemical_compatibility_assessor(
+    chemicals: list[dict[str, object]],
+    temperature: Q,
+    calcium: Q,
+    iron: Q,
+    bicarbonate: Q,
+    material: str,
+) -> ChemicalCompatibilityAssessorResult:
+    """Compatibility of a set of production chemicals.
+
+    The class's rules, threshold matching, thermal stability, pairwise matrix and
+    environment checks over the bundled rules table.
+
+    See :func:`azoth.process.reference.chemical_compatibility_assessor`.
+    """
+    return resolve(_CHEMICAL_COMPATIBILITY_ASSESSOR)(  # type: ignore[no-any-return]
+        chemicals=chemicals,
+        temperature=temperature,
+        calcium=calcium,
+        iron=iron,
+        bicarbonate=bicarbonate,
+        material=material,
     )
 
 

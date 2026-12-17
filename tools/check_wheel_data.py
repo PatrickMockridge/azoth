@@ -89,6 +89,7 @@ REQUIRED_IN_WHEEL: tuple[str, ...] = (
     "data/adsorption/",
     "data/pipes/",
     "data/powergeneration/",
+    "data/chemistry/",
     "data/packing/",
     "data/reactions/",
     "data/reactors/",

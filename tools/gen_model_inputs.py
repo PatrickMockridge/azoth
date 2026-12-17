@@ -533,6 +533,9 @@ NON_UNIT_MODELS = {
     "process.pipe_fire_rupture_material": "the material curve lookup, not a unit",
     "process.pipe_specification": "the pipe schedule lookup, not a unit",
     "process.gas_turbine_catalog": "the gas turbine catalog lookup, not a unit",
+    "process.chemical_compatibility_assessor": (
+        "the production-chemical compatibility assessment, not a unit"
+    ),
     "process.gas_turbine_best_fit": "the gas turbine catalog selection, not a unit",
     "process.co2_tax_schedule": "the CO2 tax schedule lookup, not a unit",
     "process.vessel_rupture": "the vessel stress margin over a history, not a unit",
