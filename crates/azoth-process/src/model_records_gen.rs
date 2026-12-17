@@ -28,6 +28,7 @@ use crate::models::bow_tie::BowTieResult;
 use crate::models::bubble_transfer_zone_release::BubbleTransferZoneReleaseResult;
 use crate::models::check_valve_leak_relief::CheckValveLeakReliefResult;
 use crate::models::co2_capture_template::Co2CaptureTemplateResult;
+use crate::models::co2_tax_schedule::Co2TaxScheduleResult;
 use crate::models::component_selective_release::ComponentSelectiveReleaseResult;
 use crate::models::component_splitter::ComponentSplitterResult;
 use crate::models::compressor::CompressorResult;
@@ -60,6 +61,8 @@ use crate::models::fmea_worksheet::FmeaWorksheetResult;
 use crate::models::gas_blowby::GasBlowbyResult;
 use crate::models::gas_dispersion::GasDispersionResult;
 use crate::models::gas_scrubber::GasScrubberResult;
+use crate::models::gas_turbine_best_fit::GasTurbineBestFitResult;
+use crate::models::gas_turbine_catalog::GasTurbineCatalogResult;
 use crate::models::gaussian_plume::GaussianPlumeResult;
 use crate::models::gibbs_reactor::GibbsReactorResult;
 use crate::models::hazardous_area::HazardousAreaResult;
@@ -461,6 +464,15 @@ impl CalcResult for Co2CaptureTemplateResult {
         "specific_reboiler_duty",
         "warnings",
     ];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+impl CalcResult for Co2TaxScheduleResult {
+    const CALC_ID: &'static str = "process.co2_tax_schedule";
+    const FIELDS: &'static [&'static str] = &["total_nok_per_tonne", "warnings"];
 
     fn warnings(&self) -> &[Warning] {
         &self.warnings
@@ -1284,6 +1296,50 @@ impl CalcResult for GasScrubberResult {
         "surge_volume",
         "surge_time",
         "liquid_retention_time",
+        "warnings",
+    ];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+impl CalcResult for GasTurbineBestFitResult {
+    const CALC_ID: &'static str = "process.gas_turbine_best_fit";
+    const FIELDS: &'static [&'static str] = &[
+        "model",
+        "turbine_type",
+        "rated_power",
+        "rated_power_mw",
+        "heat_rate_kj_per_kwh",
+        "iso_efficiency",
+        "exhaust_flow",
+        "exhaust_temperature",
+        "nox_ppm_dle",
+        "mass",
+        "description",
+        "warnings",
+    ];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+impl CalcResult for GasTurbineCatalogResult {
+    const CALC_ID: &'static str = "process.gas_turbine_catalog";
+    const FIELDS: &'static [&'static str] = &[
+        "model",
+        "turbine_type",
+        "rated_power",
+        "rated_power_mw",
+        "heat_rate_kj_per_kwh",
+        "iso_efficiency",
+        "exhaust_flow",
+        "exhaust_temperature",
+        "nox_ppm_dle",
+        "mass",
+        "description",
         "warnings",
     ];
 

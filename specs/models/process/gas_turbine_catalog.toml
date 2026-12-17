@@ -1,0 +1,78 @@
+id = "process.gas_turbine_catalog"
+name = "Gas turbine catalog entry by model name"
+kind = "direct"
+assumptions = [
+    "**the table is NeqSim's `gas_turbine_catalog.csv`, compiled to `data/powergeneration/gas_turbine_catalog.csv`**: 17 rows; values keep source units MW, kJ/kWh, kg/s, degC, ppm and t.",
+    "**the model name is trimmed, lowercased and spaces/hyphens become underscores before matching**: a blank or unknown name is refused, and equal-power entries keep catalog order.",
+    "**the derived getters are the class's arithmetic**: `rated_power = MW * 1e6`, `rated_power_mw = rated_power / 1e6`, `exhaust_temperature = C + 273.15`, and `iso_efficiency = 3600 / heat_rate` or zero for a non-positive heat rate.",
+    "**`heat_rate` and NOx ppm are carried as dimensionless magnitudes** because the unit vocabulary has no named unit for them; the field descriptions state their physical units.",
+]
+references = [
+    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `process/equipment/powergeneration/gasturbine/GasTurbineCatalog.java` and `GasTurbineSpec.java` are the port sources.",
+    "`validation/neqsim/captures/powergeneration_probe.tsv` - every catalog row and getter, the normalised lookups and the refusals.",
+]
+[source]
+standard = "NeqSim process/equipment/powergeneration/gasturbine/GasTurbineCatalog.java"
+edition = "Its `get(String)` and the `GasTurbineSpec` getters over the bundled `gas_turbine_catalog.csv` table."
+[source.neqsim]
+class = "GasTurbineCatalog"
+members = [
+    "GasTurbineCatalog.get",
+    "GasTurbineSpec.getModel",
+    "GasTurbineSpec.getType",
+    "GasTurbineSpec.getRatedPowerW",
+    "GasTurbineSpec.getRatedPowerMW",
+    "GasTurbineSpec.getHeatRateKJPerKWh",
+    "GasTurbineSpec.getIsoEfficiency",
+    "GasTurbineSpec.getExhaustFlowKgPerS",
+    "GasTurbineSpec.getExhaustTemperatureK",
+    "GasTurbineSpec.getNoxPpmDLE",
+    "GasTurbineSpec.getMassTonnes",
+    "GasTurbineSpec.getDescription",
+]
+commit = "d9957c3fe5cad6a209326be03cb62c761425e4e7"
+[inputs]
+[inputs.model]
+type = "string"
+description = "the catalog model name, matched after trimming, lowercasing and replacing spaces and hyphens with underscores; blank or unknown is refused.\n"
+[outputs]
+[outputs.model]
+type = "string"
+description = "`getModel()`, the catalog model name.\n"
+[outputs.turbine_type]
+type = "string"
+description = "`getType().name()`, `AERODERIVATIVE` or `INDUSTRIAL`.\n"
+[outputs.rated_power]
+unit = "W"
+description = "`getRatedPowerW()`, MW times `1e6`.\n"
+[outputs.rated_power_mw]
+unit = "MW"
+description = "`getRatedPowerMW()`, the rated power divided by `1e6`.\n"
+[outputs.heat_rate_kj_per_kwh]
+unit = "dimensionless"
+description = "`getHeatRateKJPerKWh()`, the source magnitude in kJ/kWh.\n"
+[outputs.iso_efficiency]
+unit = "dimensionless"
+description = "`getIsoEfficiency()`, `3600 / heat_rate`, or zero for a non-positive heat rate.\n"
+[outputs.exhaust_flow]
+unit = "kg/s"
+description = "`getExhaustFlowKgPerS()`.\n"
+[outputs.exhaust_temperature]
+unit = "K"
+description = "`getExhaustTemperatureK()`, source degrees Celsius plus `273.15`.\n"
+[outputs.nox_ppm_dle]
+unit = "dimensionless"
+description = "`getNoxPpmDLE()`, the source magnitude in ppm.\n"
+[outputs.mass]
+unit = "t"
+description = "`getMassTonnes()`, the package dry mass.\n"
+[outputs.description]
+type = "string"
+description = "`getDescription()`, the catalog's short text.\n"
+[provenance.inputs]
+default = "caller"
+[provenance.outputs]
+default = "NeqSim GasTurbineCatalog.get"
+[implementations]
+python = "azoth.process.gas_turbine_catalog"
+rust = "azoth_process::gas_turbine_catalog"

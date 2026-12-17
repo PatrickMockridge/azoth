@@ -526,6 +526,7 @@ Five sections, and the difference between them is the point:
 - [`process.bubble_transfer_zone_release`](./process/bubble_transfer_zone_release.md) — Predictive bubble transfer-zone orifice release
 - [`process.check_valve_leak_relief`](./process/check_valve_leak_relief.md) — Check valve leak relief
 - [`process.co2_capture_template`](./process/co2_capture_template.md) — CO2 capture template screening
+- [`process.co2_tax_schedule`](./process/co2_tax_schedule.md) — Norwegian CO2 tax plus EU ETS cost by calendar year
 - [`process.component_selective_release`](./process/component_selective_release.md) — Component-selective drift-flux orifice release
 - [`process.component_splitter`](./process/component_splitter.md) — Component splitter
 - [`process.compressor`](./process/compressor.md) — Compressor
@@ -558,6 +559,8 @@ Five sections, and the difference between them is the point:
 - [`process.gas_blowby`](./process/gas_blowby.md) — Gas blowby through a restriction
 - [`process.gas_dispersion`](./process/gas_dispersion.md) — Gas dispersion screening
 - [`process.gas_scrubber`](./process/gas_scrubber.md) — Gas scrubber
+- [`process.gas_turbine_best_fit`](./process/gas_turbine_best_fit.md) — Smallest gas turbine catalog unit covering a power demand
+- [`process.gas_turbine_catalog`](./process/gas_turbine_catalog.md) — Gas turbine catalog entry by model name
 - [`process.gaussian_plume`](./process/gaussian_plume.md) — Gaussian plume dispersion
 - [`process.gibbs_reactor`](./process/gibbs_reactor.md) — Gibbs reactor
 - [`process.hazardous_area`](./process/hazardous_area.md) — Hazardous-area classification

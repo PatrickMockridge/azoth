@@ -439,6 +439,7 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<crate::transport_gen::PyBubbleTransferZoneReleaseResult>()?;
     m.add_class::<crate::transport_gen::PyCheckValveLeakReliefResult>()?;
     m.add_class::<crate::transport_gen::PyCo2CaptureTemplateResult>()?;
+    m.add_class::<crate::transport_gen::PyCo2TaxScheduleResult>()?;
     m.add_class::<crate::transport_gen::PyComponentSelectiveReleaseResult>()?;
     m.add_class::<crate::transport_gen::PyComponentSplitterResult>()?;
     m.add_class::<crate::transport_gen::PyCompressorResult>()?;
@@ -471,6 +472,8 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<crate::transport_gen::PyGasBlowbyResult>()?;
     m.add_class::<crate::transport_gen::PyGasDispersionResult>()?;
     m.add_class::<crate::transport_gen::PyGasScrubberResult>()?;
+    m.add_class::<crate::transport_gen::PyGasTurbineBestFitResult>()?;
+    m.add_class::<crate::transport_gen::PyGasTurbineCatalogResult>()?;
     m.add_class::<crate::transport_gen::PyGaussianPlumeResult>()?;
     m.add_class::<crate::transport_gen::PyGibbsReactorResult>()?;
     m.add_class::<crate::transport_gen::PyHazardousAreaResult>()?;
@@ -1898,6 +1901,7 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
         m
     )?)?;
     m.add_function(wrap_pyfunction!(crate::process::co2_capture_template, m)?)?;
+    m.add_function(wrap_pyfunction!(crate::wrappers_gen::co2_tax_schedule, m)?)?;
     m.add_function(wrap_pyfunction!(
         crate::wrappers_gen::component_selective_release,
         m
@@ -1972,6 +1976,14 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::gas_blowby, m)?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::gas_dispersion, m)?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::gas_scrubber, m)?)?;
+    m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::gas_turbine_best_fit,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::gas_turbine_catalog,
+        m
+    )?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::gaussian_plume, m)?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::gibbs_reactor, m)?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::hazardous_area, m)?)?;

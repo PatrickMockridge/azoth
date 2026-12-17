@@ -30,6 +30,7 @@ The calculations above are equations; these are *procedures*. A model's spec fix
 | [`process.bubble_transfer_zone_release`](./bubble_transfer_zone_release.md) | `bubble_transfer_zone_fixed_point` | NeqSim process/safety/release/PredictiveBubbleTransferZoneReleaseModel.java |
 | [`process.check_valve_leak_relief`](./check_valve_leak_relief.md) | `check_valve_leak_nozzle` | NeqSim process/safety/overpressure/CheckValveLeakRelief.java |
 | [`process.co2_capture_template`](./co2_capture_template.md) | `direct composition` | NeqSim process/design/template/CO2CaptureTemplate.java |
+| [`process.co2_tax_schedule`](./co2_tax_schedule.md) | `direct composition` | NeqSim process/equipment/powergeneration/gasturbine/CO2TaxSchedule.java |
 | [`process.component_selective_release`](./component_selective_release.md) | `component_selective_relaxation` | NeqSim process/safety/release/ComponentSelectiveFiniteRateReleaseModel.java |
 | [`process.component_splitter`](./component_splitter.md) | `direct composition` | NeqSim process/equipment/splitter/ComponentSplitter.java |
 | [`process.compressor`](./compressor.md) | `direct composition` | NeqSim process/equipment/compressor/Compressor.java |
@@ -62,6 +63,8 @@ The calculations above are equations; these are *procedures*. A model's spec fix
 | [`process.gas_blowby`](./gas_blowby.md) | `isentropic_nozzle_blowby` | NeqSim process/safety/blowby/GasBlowbyAnalyzer.java |
 | [`process.gas_dispersion`](./gas_dispersion.md) | `pasquill_gifford_or_britter_mcquaid_screening` | NeqSim process/safety/dispersion/GasDispersionAnalyzer.java |
 | [`process.gas_scrubber`](./gas_scrubber.md) | `direct composition` | NeqSim process/equipment/separator/GasScrubber.java |
+| [`process.gas_turbine_best_fit`](./gas_turbine_best_fit.md) | `direct composition` | NeqSim process/equipment/powergeneration/gasturbine/GasTurbineCatalog.java |
+| [`process.gas_turbine_catalog`](./gas_turbine_catalog.md) | `direct composition` | NeqSim process/equipment/powergeneration/gasturbine/GasTurbineCatalog.java |
 | [`process.gaussian_plume`](./gaussian_plume.md) | `briggs_pasquill_gifford_two_image_gaussian` | NeqSim process/safety/dispersion/GaussianPlume.java |
 | [`process.gibbs_reactor`](./gibbs_reactor.md) | `direct composition` | NeqSim process/equipment/reactor/GibbsReactor.java |
 | [`process.hazardous_area`](./hazardous_area.md) | `iec_60079_10_1_jet_axial_decay` | NeqSim process/safety/dispersion/HazardousAreaCalculator.java |

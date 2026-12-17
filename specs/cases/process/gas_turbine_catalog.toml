@@ -1,0 +1,77 @@
+model = "process.gas_turbine_catalog"
+
+[[cases]]
+id = "lm2500_exact"
+tolerance = 1.0e-12
+source = "`validation/neqsim/captures/powergeneration_probe.tsv`, `get__lm2500`: the 22.4 MW aero-derivative entry."
+[cases.inputs]
+model = "LM2500"
+[cases.expected]
+model = "LM2500"
+turbine_type = "AERODERIVATIVE"
+rated_power = 22400000.0
+rated_power_mw = 22.4
+heat_rate_kj_per_kwh = 9700.0
+iso_efficiency = 0.3711340206185567
+exhaust_flow = 70.5
+exhaust_temperature = 818.15
+nox_ppm_dle = 25.0
+mass = 4.6
+description = "Aeroderivative 22 MW single-shaft"
+
+[[cases]]
+id = "lm2500plus_spaces"
+tolerance = 1.0e-12
+source = "`validation/neqsim/captures/powergeneration_probe.tsv`, `get_spaces`: spaces in the lookup name match the underscore key."
+[cases.inputs]
+model = "LM2500PLUS G4"
+[cases.expected]
+model = "LM2500PLUS_G4"
+turbine_type = "AERODERIVATIVE"
+rated_power = 32000000.0
+rated_power_mw = 32.0
+heat_rate_kj_per_kwh = 9085.0
+iso_efficiency = 0.39625756741882223
+exhaust_flow = 88.4
+exhaust_temperature = 783.15
+nox_ppm_dle = 25.0
+mass = 5.2
+description = "Aeroderivative 32 MW high efficiency"
+
+[[cases]]
+id = "lm2500_lowercase"
+tolerance = 1.0e-12
+source = "`validation/neqsim/captures/powergeneration_probe.tsv`, `get_lowercase`: the model name is matched case-insensitively."
+[cases.inputs]
+model = "lm2500"
+[cases.expected]
+model = "LM2500"
+turbine_type = "AERODERIVATIVE"
+rated_power = 22400000.0
+rated_power_mw = 22.4
+heat_rate_kj_per_kwh = 9700.0
+iso_efficiency = 0.3711340206185567
+exhaust_flow = 70.5
+exhaust_temperature = 818.15
+nox_ppm_dle = 25.0
+mass = 4.6
+description = "Aeroderivative 22 MW single-shaft"
+
+[[cases]]
+id = "lm9000"
+tolerance = 1.0e-12
+source = "`validation/neqsim/captures/powergeneration_probe.tsv`, `get__lm9000`: the largest catalog entry."
+[cases.inputs]
+model = "LM9000"
+[cases.expected]
+model = "LM9000"
+turbine_type = "AERODERIVATIVE"
+rated_power = 75000000.0
+rated_power_mw = 75.0
+heat_rate_kj_per_kwh = 8200.0
+iso_efficiency = 0.43902439024390244
+exhaust_flow = 217.0
+exhaust_temperature = 748.15
+nox_ppm_dle = 25.0
+mass = 18.0
+description = "Aeroderivative 75 MW high efficiency"

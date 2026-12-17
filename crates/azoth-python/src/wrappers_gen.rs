@@ -10908,6 +10908,21 @@ pub fn check_valve_leak_relief(
     .map_err(|e| to_pyerr(py, e))
 }
 
+/// Norwegian CO2 tax plus EU ETS cost by calendar year.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (year))]
+#[pyo3(text_signature = "(year)")]
+pub fn co2_tax_schedule(
+    py: Python<'_>,
+    year: f64,
+) -> PyResult<crate::transport_gen::PyCo2TaxScheduleResult> {
+    azoth_process::models::co2_tax_schedule::co2_tax_schedule(year)
+        .map(|r| crate::transport_gen::PyCo2TaxScheduleResult::from(&r))
+        .map_err(|e| to_pyerr(py, e))
+}
+
 /// Component-selective drift-flux orifice release.
 ///
 /// All arguments are SI magnitudes. See the module documentation for why.
@@ -12229,6 +12244,42 @@ pub fn gas_scrubber(
     )
     .map(|r| crate::transport_gen::PyGasScrubberResult::from(&r))
     .map_err(|e| to_pyerr(py, e))
+}
+
+/// Smallest gas turbine catalog unit covering a power demand.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (demand, redundancy_factor, return_largest_if_none_fits))]
+#[pyo3(text_signature = "(demand, redundancy_factor, return_largest_if_none_fits)")]
+pub fn gas_turbine_best_fit(
+    py: Python<'_>,
+    demand: f64,
+    redundancy_factor: f64,
+    return_largest_if_none_fits: bool,
+) -> PyResult<crate::transport_gen::PyGasTurbineBestFitResult> {
+    azoth_process::models::gas_turbine_best_fit::gas_turbine_best_fit(
+        watts(demand),
+        redundancy_factor,
+        return_largest_if_none_fits,
+    )
+    .map(|r| crate::transport_gen::PyGasTurbineBestFitResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
+/// Gas turbine catalog entry by model name.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (model))]
+#[pyo3(text_signature = "(model)")]
+pub fn gas_turbine_catalog(
+    py: Python<'_>,
+    model: &str,
+) -> PyResult<crate::transport_gen::PyGasTurbineCatalogResult> {
+    azoth_process::models::gas_turbine_catalog::gas_turbine_catalog(model)
+        .map(|r| crate::transport_gen::PyGasTurbineCatalogResult::from(&r))
+        .map_err(|e| to_pyerr(py, e))
 }
 
 /// Gaussian plume dispersion.

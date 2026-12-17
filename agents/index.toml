@@ -5529,6 +5529,19 @@ lead = "azoth-lead-process"
 skills = []
 
 [[id]]
+id = "process.co2_tax_schedule"
+name = "Norwegian CO2 tax plus EU ETS cost by calendar year"
+kind = "model"
+namespace = "process"
+summary = "Norwegian CO2 tax plus EU ETS cost by calendar year"
+summary_source = "name"
+verification = "partially_verified"
+source_standard = "NeqSim process/equipment/powergeneration/gasturbine/CO2TaxSchedule.java"
+group = "process"
+lead = "azoth-lead-process"
+skills = []
+
+[[id]]
 id = "process.component_selective_release"
 name = "Component-selective drift-flux orifice release"
 kind = "model"
@@ -5940,6 +5953,32 @@ summary = "Gas scrubber"
 summary_source = "name"
 verification = "partially_verified"
 source_standard = "NeqSim process/equipment/separator/GasScrubber.java"
+group = "process"
+lead = "azoth-lead-process"
+skills = []
+
+[[id]]
+id = "process.gas_turbine_best_fit"
+name = "Smallest gas turbine catalog unit covering a power demand"
+kind = "model"
+namespace = "process"
+summary = "Smallest gas turbine catalog unit covering a power demand"
+summary_source = "name"
+verification = "partially_verified"
+source_standard = "NeqSim process/equipment/powergeneration/gasturbine/GasTurbineCatalog.java"
+group = "process"
+lead = "azoth-lead-process"
+skills = []
+
+[[id]]
+id = "process.gas_turbine_catalog"
+name = "Gas turbine catalog entry by model name"
+kind = "model"
+namespace = "process"
+summary = "Gas turbine catalog entry by model name"
+summary_source = "name"
+verification = "partially_verified"
+source_standard = "NeqSim process/equipment/powergeneration/gasturbine/GasTurbineCatalog.java"
 group = "process"
 lead = "azoth-lead-process"
 skills = []

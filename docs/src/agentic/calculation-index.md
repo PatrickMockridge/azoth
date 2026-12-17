@@ -445,6 +445,7 @@ Every registered calculation and model, grouped by namespace, with what it is fo
 | [`process.bubble_transfer_zone_release`](../process/bubble_transfer_zone_release.md) | Predictive bubble transfer-zone orifice release | `partially_verified` | — |
 | [`process.check_valve_leak_relief`](../process/check_valve_leak_relief.md) | Check valve leak relief | `partially_verified` | `azoth-relief-load-screening` |
 | [`process.co2_capture_template`](../process/co2_capture_template.md) | The amine solvent table, CO2 applicability test, circulation estimate, specific reboiler duty and amine-loss estimate of NeqSim's CO2CaptureTemplate. | `partially_verified` | — |
+| [`process.co2_tax_schedule`](../process/co2_tax_schedule.md) | Norwegian CO2 tax plus EU ETS cost by calendar year | `partially_verified` | — |
 | [`process.component_selective_release`](../process/component_selective_release.md) | Component-selective drift-flux orifice release | `partially_verified` | — |
 | [`process.component_splitter`](../process/component_splitter.md) | Component splitter | `partially_verified` | — |
 | [`process.compressor`](../process/compressor.md) | Compressor | `partially_verified` | — |
@@ -477,6 +478,8 @@ Every registered calculation and model, grouped by namespace, with what it is fo
 | [`process.gas_blowby`](../process/gas_blowby.md) | Gas blowby through a restriction | `partially_verified` | `azoth-vacuum-collapse-screening` |
 | [`process.gas_dispersion`](../process/gas_dispersion.md) | Gas dispersion screening | `partially_verified` | `azoth-gas-dispersion-distance-screening` |
 | [`process.gas_scrubber`](../process/gas_scrubber.md) | Gas scrubber | `partially_verified` | — |
+| [`process.gas_turbine_best_fit`](../process/gas_turbine_best_fit.md) | Smallest gas turbine catalog unit covering a power demand | `partially_verified` | — |
+| [`process.gas_turbine_catalog`](../process/gas_turbine_catalog.md) | Gas turbine catalog entry by model name | `partially_verified` | — |
 | [`process.gaussian_plume`](../process/gaussian_plume.md) | Gaussian plume dispersion | `partially_verified` | `azoth-gas-dispersion-distance-screening` |
 | [`process.gibbs_reactor`](../process/gibbs_reactor.md) | Gibbs reactor | `partially_verified` | — |
 | [`process.hazardous_area`](../process/hazardous_area.md) | Hazardous-area classification | `partially_verified` | — |

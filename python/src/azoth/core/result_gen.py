@@ -10868,6 +10868,19 @@ class Co2CaptureTemplateResult(_HasWarnings):
 
 
 @dataclass(frozen=True, slots=True, eq=False)
+class Co2TaxScheduleResult(_HasWarnings):
+    """Result of ``process.co2_tax_schedule``."""
+
+    CALC_ID: ClassVar[str] = "process.co2_tax_schedule"
+
+    #: `getTotalNOKPerTonne(year)`, the total CO2 cost magnitude in NOK per tonne.
+    total_nok_per_tonne: float
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
 class ComponentSelectiveReleaseResult(_HasWarnings):
     """Result of ``process.component_selective_release``."""
 
@@ -12631,6 +12644,92 @@ class GasScrubberResult(_HasWarnings):
 
     #: the volume at NLL over the same flow, again as though m3/hr.
     liquid_retention_time: Q | None
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class GasTurbineBestFitResult(_HasWarnings):
+    """Result of ``process.gas_turbine_best_fit``."""
+
+    CALC_ID: ClassVar[str] = "process.gas_turbine_best_fit"
+
+    #: `getModel()`, the selected model name.
+    model: str
+
+    #: `getType().name()`, `AERODERIVATIVE` or `INDUSTRIAL`.
+    turbine_type: str
+
+    #: `getRatedPowerW()`, MW times `1e6`.
+    rated_power: Q
+
+    #: `getRatedPowerMW()`, the rated power divided by `1e6`.
+    rated_power_mw: Q
+
+    #: `getHeatRateKJPerKWh()`, the source magnitude in kJ/kWh.
+    heat_rate_kj_per_kwh: float
+
+    #: `getIsoEfficiency()`, `3600 / heat_rate`, or zero for a non-positive heat rate.
+    iso_efficiency: float
+
+    #: `getExhaustFlowKgPerS()`.
+    exhaust_flow: Q
+
+    #: `getExhaustTemperatureK()`, source degrees Celsius plus `273.15`.
+    exhaust_temperature: Q
+
+    #: `getNoxPpmDLE()`, the source magnitude in ppm.
+    nox_ppm_dle: float
+
+    #: `getMassTonnes()`, the package dry mass.
+    mass: Q
+
+    #: `getDescription()`, the catalog's short text.
+    description: str
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class GasTurbineCatalogResult(_HasWarnings):
+    """Result of ``process.gas_turbine_catalog``."""
+
+    CALC_ID: ClassVar[str] = "process.gas_turbine_catalog"
+
+    #: `getModel()`, the catalog model name.
+    model: str
+
+    #: `getType().name()`, `AERODERIVATIVE` or `INDUSTRIAL`.
+    turbine_type: str
+
+    #: `getRatedPowerW()`, MW times `1e6`.
+    rated_power: Q
+
+    #: `getRatedPowerMW()`, the rated power divided by `1e6`.
+    rated_power_mw: Q
+
+    #: `getHeatRateKJPerKWh()`, the source magnitude in kJ/kWh.
+    heat_rate_kj_per_kwh: float
+
+    #: `getIsoEfficiency()`, `3600 / heat_rate`, or zero for a non-positive heat rate.
+    iso_efficiency: float
+
+    #: `getExhaustFlowKgPerS()`.
+    exhaust_flow: Q
+
+    #: `getExhaustTemperatureK()`, source degrees Celsius plus `273.15`.
+    exhaust_temperature: Q
+
+    #: `getNoxPpmDLE()`, the source magnitude in ppm.
+    nox_ppm_dle: float
+
+    #: `getMassTonnes()`, the package dry mass.
+    mass: Q
+
+    #: `getDescription()`, the catalog's short text.
+    description: str
 
     #: Caveats.
     warnings: tuple[Warning, ...]

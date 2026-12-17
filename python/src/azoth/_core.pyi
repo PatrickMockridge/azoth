@@ -6908,6 +6908,11 @@ class Co2CaptureTemplateResult:
     warnings: list[Warning]
 
 @final
+class Co2TaxScheduleResult:
+    total_nok_per_tonne: float
+    warnings: list[Warning]
+
+@final
 class ComponentSelectiveReleaseResult:
     status: str
     mass_flow_rate: Qty | None
@@ -7516,6 +7521,36 @@ class GasScrubberResult:
     surge_volume: Qty | None
     surge_time: Qty | None
     liquid_retention_time: Qty | None
+    warnings: list[Warning]
+
+@final
+class GasTurbineBestFitResult:
+    model: str
+    turbine_type: str
+    rated_power: Qty
+    rated_power_mw: Qty
+    heat_rate_kj_per_kwh: float
+    iso_efficiency: float
+    exhaust_flow: Qty
+    exhaust_temperature: Qty
+    nox_ppm_dle: float
+    mass: Qty
+    description: str
+    warnings: list[Warning]
+
+@final
+class GasTurbineCatalogResult:
+    model: str
+    turbine_type: str
+    rated_power: Qty
+    rated_power_mw: Qty
+    heat_rate_kj_per_kwh: float
+    iso_efficiency: float
+    exhaust_flow: Qty
+    exhaust_temperature: Qty
+    nox_ppm_dle: float
+    mass: Qty
+    description: str
     warnings: list[Warning]
 
 @final
@@ -13218,6 +13253,7 @@ def co2_capture_template(
     rich_loading: float | None = None,
     lean_loading: float | None = None,
 ) -> Co2CaptureTemplateResult: ...
+def co2_tax_schedule(year: float) -> Co2TaxScheduleResult: ...
 def component_selective_release(
     components: list[str],
     upstream_z: list[float],
@@ -13674,6 +13710,12 @@ def gas_scrubber(
     joint_efficiency: float | None = None,
     corrosion_allowance: float | None = None,
 ) -> GasScrubberResult: ...
+def gas_turbine_best_fit(
+    demand: float,
+    redundancy_factor: float,
+    return_largest_if_none_fits: bool,
+) -> GasTurbineBestFitResult: ...
+def gas_turbine_catalog(model: str) -> GasTurbineCatalogResult: ...
 def gaussian_plume(
     emission_rate: float,
     effective_stack_height: float,

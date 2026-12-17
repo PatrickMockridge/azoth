@@ -160,6 +160,34 @@ PIPE_SCHEDULES = (
     ("BC21A", "bc21a"),
 )
 PIPE_SPECIFICATIONS_ROWS = 23
+POWERGENERATION_DIR = ROOT / "data" / "powergeneration"
+
+#: The gas-turbine catalog behind `process.gas_turbine_catalog` and
+#: `process.gas_turbine_best_fit`. Values are kept verbatim in the source's units:
+#: MW, kJ/kWh, kg/s, degrees Celsius, ppm and tonnes.
+GAS_TURBINE_CATALOG = (
+    "powergeneration/gas_turbine_catalog.csv",
+    "gas_turbine_catalog.csv",
+)
+GAS_TURBINE_CATALOG_HEADER = (
+    "model",
+    "type",
+    "rated_power_mw",
+    "heat_rate_kj_per_kwh",
+    "exhaust_flow_kg_s",
+    "exhaust_t_c",
+    "nox_ppm_dle",
+    "mass_tonnes",
+    "description",
+)
+GAS_TURBINE_CATALOG_ROWS = 17
+
+#: The Norwegian CO2 tax schedule behind `process.co2_tax_schedule`. Only `year` and
+#: `total_NOK_per_tonne` are read by `CO2TaxSchedule`; the two components sum to the
+#: total on every row and are dropped as unread upstream, along with the free-text note.
+CO2_TAX_SCHEDULE = ("powergeneration/co2_tax_norway.csv", "co2_tax_norway.csv")
+CO2_TAX_SCHEDULE_HEADER = ("year", "total_nok_per_tonne")
+CO2_TAX_SCHEDULE_ROWS = 13
 
 #: The equivalent-length defaults behind `hydraulics.crane_k_factors`, which are **Java
 #: rather than data** like the Fürst constants: the 23 values live in the
@@ -981,6 +1009,98 @@ def build_pipe_specifications(source: Path) -> tuple[tuple[str, ...], list[dict[
     return PIPE_SPECIFICATIONS_HEADER, rows
 
 
+def build_gas_turbine_catalog(source: Path) -> tuple[tuple[str, ...], list[dict[str, str]]]:
+    """`data/powergeneration/gas_turbine_catalog.csv`: the catalog rows with all fields.
+
+    Values stay in the units the class reads: MW, kJ/kWh, kg/s, degrees Celsius, ppm and
+    tonnes. The model converts power to watts and exhaust temperature to kelvin.
+    """
+    with source.open(newline="", encoding="utf-8") as handle:
+        source_rows = list(csv.DictReader(handle))
+    if len(source_rows) != GAS_TURBINE_CATALOG_ROWS:
+        raise ValueError(
+            f"{source.name}: expected {GAS_TURBINE_CATALOG_ROWS} rows, got {len(source_rows)}"
+        )
+    rows: list[dict[str, str]] = []
+    models: list[str] = []
+    for row in source_rows:
+        compiled = {
+            "model": (row.get("model") or "").strip(),
+            "type": (row.get("type") or "").strip(),
+            "rated_power_mw": (row.get("rated_power_MW") or "").strip(),
+            "heat_rate_kj_per_kwh": (row.get("heat_rate_kJ_per_kWh") or "").strip(),
+            "exhaust_flow_kg_s": (row.get("exhaust_flow_kg_s") or "").strip(),
+            "exhaust_t_c": (row.get("exhaust_T_C") or "").strip(),
+            "nox_ppm_dle": (row.get("nox_ppm_DLE") or "").strip(),
+            "mass_tonnes": (row.get("mass_tonnes") or "").strip(),
+            "description": (row.get("description") or "").strip(),
+        }
+        if not compiled["model"]:
+            raise ValueError(f"{source.name}: a row has no model name")
+        if compiled["type"] not in ("AERODERIVATIVE", "INDUSTRIAL"):
+            raise ValueError(
+                f"{source.name}: model {compiled['model']} has type {compiled['type']!r}"
+            )
+        for alias in GAS_TURBINE_CATALOG_HEADER:
+            if alias in ("model", "type", "description"):
+                continue
+            try:
+                value = float(compiled[alias])
+            except ValueError as error:
+                raise ValueError(
+                    f"{source.name}: model {compiled['model']} has non-numeric {alias} = "
+                    f"{compiled[alias]!r}"
+                ) from error
+            if not math.isfinite(value) or value <= 0.0:
+                raise ValueError(
+                    f"{source.name}: model {compiled['model']} has {alias} = "
+                    f"{compiled[alias]!r}, which is not positive"
+                )
+        models.append(compiled["model"])
+        rows.append(compiled)
+    if len(set(models)) != len(models):
+        raise ValueError(f"{source.name}: duplicate model names")
+    return GAS_TURBINE_CATALOG_HEADER, rows
+
+
+def build_co2_tax_schedule(source: Path) -> tuple[tuple[str, ...], list[dict[str, str]]]:
+    """`data/powergeneration/co2_tax_norway.csv`: the year and total cost columns.
+
+    The class reads only `year` and `total_NOK_per_tonne`. The source components sum to
+    the total on every row, and no reader in NeqSim queries either component or the
+    source note, so those columns are dispositioned `unread-upstream` in the manifest.
+    """
+    with source.open(newline="", encoding="utf-8") as handle:
+        source_rows = list(csv.DictReader(handle))
+    if len(source_rows) != CO2_TAX_SCHEDULE_ROWS:
+        raise ValueError(
+            f"{source.name}: expected {CO2_TAX_SCHEDULE_ROWS} rows, got {len(source_rows)}"
+        )
+    rows: list[dict[str, str]] = []
+    years: list[int] = []
+    for row in source_rows:
+        year_text = (row.get("year") or "").strip()
+        total_text = (row.get("total_NOK_per_tonne") or "").strip()
+        co2_text = (row.get("co2_tax_NOK_per_tonne") or "").strip()
+        ets_text = (row.get("eu_ets_NOK_per_tonne") or "").strip()
+        try:
+            year = int(year_text)
+            total = float(total_text)
+            co2 = float(co2_text)
+            ets = float(ets_text)
+        except ValueError as error:
+            raise ValueError(f"{source.name}: row has a non-numeric field: {row}") from error
+        if not math.isclose(co2 + ets, total, rel_tol=0.0, abs_tol=1.0e-9):
+            raise ValueError(
+                f"{source.name}: year {year} components {co2} + {ets} do not sum to {total}"
+            )
+        years.append(year)
+        rows.append({"year": year_text, "total_nok_per_tonne": total_text})
+    if len(set(years)) != len(years):
+        raise ValueError(f"{source.name}: duplicate years")
+    return CO2_TAX_SCHEDULE_HEADER, rows
+
+
 def build_fittings(source: Path) -> tuple[tuple[str, ...], list[dict[str, str]]]:
     """`data/fittings/crane_k_factors.csv`, one row per `STANDARD_LD_VALUES` entry.
 
@@ -1721,6 +1841,9 @@ def main(argv: list[str] | None = None) -> int:
         adsorption = build_adsorption(SOURCES / ADSORPTION[0])
         # The nominal pipe sizes and schedule wall thicknesses, with blank cells kept.
         pipe_specifications = build_pipe_specifications(SOURCES / PIPE_SPECIFICATIONS[0])
+        # The power-generation lookup tables, in the units their classes read.
+        gas_turbine_catalog = build_gas_turbine_catalog(SOURCES / GAS_TURBINE_CATALOG[0])
+        co2_tax_schedule = build_co2_tax_schedule(SOURCES / CO2_TAX_SCHEDULE[0])
     except ValueError as error:
         print(f"gen_databank: {error}", file=sys.stderr)
         return 1
@@ -1784,6 +1907,16 @@ def main(argv: list[str] | None = None) -> int:
         (FITTINGS_DIR / FITTINGS_SOURCE[2], *fittings, render_fittings),
         (ADSORPTION_DIR / ADSORPTION[1], *adsorption, render),
         (PIPES_DIR / PIPE_SPECIFICATIONS[1], *pipe_specifications, render),
+        (
+            POWERGENERATION_DIR / GAS_TURBINE_CATALOG[1],
+            *gas_turbine_catalog,
+            render,
+        ),
+        (
+            POWERGENERATION_DIR / CO2_TAX_SCHEDULE[1],
+            *co2_tax_schedule,
+            render,
+        ),
     ]
 
     def read_output(path: Path) -> str:

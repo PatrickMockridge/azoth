@@ -5303,6 +5303,18 @@ NO_INTERIOR: dict[str, str] = {
         "wall thickness is the selected table cell and the inside diameter is OD minus twice "
         "it. The capture's table grid is the case evidence"
     ),
+    "process.gas_turbine_catalog": (
+        "the catalog row and its getter arithmetic are the outputs themselves: every field is "
+        "the selected row or a derived getter. The capture's catalog grid is the case evidence"
+    ),
+    "process.gas_turbine_best_fit": (
+        "the selected catalog row and its getter arithmetic are the outputs themselves; the "
+        "capture's boundary grid is the case evidence"
+    ),
+    "process.co2_tax_schedule": (
+        "the year lookup, interpolation and clamp are the output itself; the capture's yearly "
+        "grid is the case evidence"
+    ),
 }
 
 

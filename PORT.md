@@ -5,7 +5,7 @@ Do not edit. A row is checked when every class it names is named by a spec.
 
 - open rows: 4
 - open classes: 57
-- remaining not-ported columns: 68
+- remaining not-ported columns: 54
 
 ## Tier 4 — batch 4.1 (762 loc)
 
@@ -116,20 +116,6 @@ No checkbox: these classes are plumbing, dead, or excluded.
 - [ ] neqsim/COMP_EXT.csv.associationenergy_PCSAFT `PhasePCSAFTa`
 - [ ] neqsim/COMP_EXT.csv.associationenergy_SAFTVRMie `PhaseSAFTVRMie`
 - [ ] neqsim/COMP_EXT.csv.associationvolume_SAFTVRMie `PhaseSAFTVRMie`
-- [ ] neqsim/powergeneration/co2_tax_norway.csv.year
-- [ ] neqsim/powergeneration/co2_tax_norway.csv.co2_tax_NOK_per_tonne
-- [ ] neqsim/powergeneration/co2_tax_norway.csv.eu_ets_NOK_per_tonne
-- [ ] neqsim/powergeneration/co2_tax_norway.csv.total_NOK_per_tonne
-- [ ] neqsim/powergeneration/co2_tax_norway.csv.source_note
-- [ ] neqsim/powergeneration/gas_turbine_catalog.csv.model
-- [ ] neqsim/powergeneration/gas_turbine_catalog.csv.type
-- [ ] neqsim/powergeneration/gas_turbine_catalog.csv.rated_power_MW
-- [ ] neqsim/powergeneration/gas_turbine_catalog.csv.heat_rate_kJ_per_kWh
-- [ ] neqsim/powergeneration/gas_turbine_catalog.csv.exhaust_flow_kg_s
-- [ ] neqsim/powergeneration/gas_turbine_catalog.csv.exhaust_T_C
-- [ ] neqsim/powergeneration/gas_turbine_catalog.csv.nox_ppm_DLE
-- [ ] neqsim/powergeneration/gas_turbine_catalog.csv.mass_tonnes
-- [ ] neqsim/powergeneration/gas_turbine_catalog.csv.description
 - [ ] neqsim/AdsorptionParameters.csv.eps `LangmuirAdsorption.loadParameters`
 - [ ] neqsim/AdsorptionParameters.csv.z0 `loadParameters`
 - [ ] neqsim/AdsorptionParameters.csv.beta `PotentialTheoryAdsorption.readDBParameters`

@@ -324,6 +324,16 @@ pub fn data_files() -> Vec<PyDataFile> {
             text: azoth_process::pipe_specifications::embedded_csv().to_string(),
         },
         PyDataFile {
+            name: "gas_turbine_catalog".to_string(),
+            path: azoth_process::powergeneration::embedded_gas_turbine_path().to_string(),
+            text: azoth_process::powergeneration::embedded_gas_turbine_csv().to_string(),
+        },
+        PyDataFile {
+            name: "co2_tax_norway".to_string(),
+            path: azoth_process::powergeneration::embedded_co2_tax_path().to_string(),
+            text: azoth_process::powergeneration::embedded_co2_tax_csv().to_string(),
+        },
+        PyDataFile {
             name: "kij".to_string(),
             path: databank::KIJ_PATH.to_string(),
             text: databank::embedded_kij().to_string(),

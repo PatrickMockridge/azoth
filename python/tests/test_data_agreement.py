@@ -224,6 +224,8 @@ def test_the_two_sides_agree_on_which_files_exist() -> None:
         "data/heat_exchanger/tube_materials.csv",
         "data/adsorption/adsorption_parameters.csv",
         "data/pipes/pipe_specifications.csv",
+        "data/powergeneration/gas_turbine_catalog.csv",
+        "data/powergeneration/co2_tax_norway.csv",
     } | {f"data/fluids/{name}.csv" for name in available_fluids()}
     assert rust_paths == expected, (
         f"the extension embeds {sorted(rust_paths)} but this build of the Python side "
@@ -241,6 +243,8 @@ def test_the_two_sides_agree_on_which_files_exist() -> None:
         "data/heat_exchanger/tube_materials.csv",
         "data/adsorption/adsorption_parameters.csv",
         "data/pipes/pipe_specifications.csv",
+        "data/powergeneration/gas_turbine_catalog.csv",
+        "data/powergeneration/co2_tax_norway.csv",
     ],
 )
 def test_a_named_file_is_byte_identical_on_both_sides(path: str) -> None:

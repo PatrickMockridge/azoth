@@ -18,6 +18,7 @@
 //!   - specs/models/process/bubble_transfer_zone_release.toml
 //!   - specs/models/process/check_valve_leak_relief.toml
 //!   - specs/models/process/co2_capture_template.toml
+//!   - specs/models/process/co2_tax_schedule.toml
 //!   - specs/models/process/component_selective_release.toml
 //!   - specs/models/process/component_splitter.toml
 //!   - specs/models/process/compressor.toml
@@ -50,6 +51,8 @@
 //!   - specs/models/process/gas_blowby.toml
 //!   - specs/models/process/gas_dispersion.toml
 //!   - specs/models/process/gas_scrubber.toml
+//!   - specs/models/process/gas_turbine_best_fit.toml
+//!   - specs/models/process/gas_turbine_catalog.toml
 //!   - specs/models/process/gaussian_plume.toml
 //!   - specs/models/process/gibbs_reactor.toml
 //!   - specs/models/process/hazardous_area.toml

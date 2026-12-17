@@ -27139,6 +27139,44 @@ impl From<&azoth_process::models::co2_capture_template::Co2CaptureTemplateResult
         }
     }
 }
+/// Result of `process.co2_tax_schedule`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "Co2TaxScheduleResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyCo2TaxScheduleResult {
+    /// `getTotalNOKPerTonne(year)`, the total CO2 cost magnitude in NOK per tonne.
+    #[pyo3(get)]
+    pub total_nok_per_tonne: f64,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyCo2TaxScheduleResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "Co2TaxScheduleResult(total_nok_per_tonne={:?}, {} warning(s))",
+            self.total_nok_per_tonne,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_process::models::co2_tax_schedule::Co2TaxScheduleResult>
+    for PyCo2TaxScheduleResult
+{
+    fn from(r: &azoth_process::models::co2_tax_schedule::Co2TaxScheduleResult) -> Self {
+        Self {
+            total_nok_per_tonne: r.total_nok_per_tonne,
+            warnings: transport(&r.warnings),
+        }
+    }
+}
 /// Result of `process.component_selective_release`, transported.
 #[pyclass(
     frozen,
@@ -31537,6 +31575,212 @@ impl From<&azoth_process::models::gas_scrubber::GasScrubberResult> for PyGasScru
                 magnitude_si: v.value,
                 unit: "s".to_string(),
             }),
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `process.gas_turbine_best_fit`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "GasTurbineBestFitResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyGasTurbineBestFitResult {
+    /// `getModel()`, the selected model name.
+    #[pyo3(get)]
+    pub model: String,
+    /// `getType().name()`, `AERODERIVATIVE` or `INDUSTRIAL`.
+    #[pyo3(get)]
+    pub turbine_type: String,
+    /// `getRatedPowerW()`, MW times `1e6`.
+    #[pyo3(get)]
+    pub rated_power: PyQty,
+    /// `getRatedPowerMW()`, the rated power divided by `1e6`.
+    #[pyo3(get)]
+    pub rated_power_mw: PyQty,
+    /// `getHeatRateKJPerKWh()`, the source magnitude in kJ/kWh.
+    #[pyo3(get)]
+    pub heat_rate_kj_per_kwh: f64,
+    /// `getIsoEfficiency()`, `3600 / heat_rate`, or zero for a non-positive heat rate.
+    #[pyo3(get)]
+    pub iso_efficiency: f64,
+    /// `getExhaustFlowKgPerS()`.
+    #[pyo3(get)]
+    pub exhaust_flow: PyQty,
+    /// `getExhaustTemperatureK()`, source degrees Celsius plus `273.15`.
+    #[pyo3(get)]
+    pub exhaust_temperature: PyQty,
+    /// `getNoxPpmDLE()`, the source magnitude in ppm.
+    #[pyo3(get)]
+    pub nox_ppm_dle: f64,
+    /// `getMassTonnes()`, the package dry mass.
+    #[pyo3(get)]
+    pub mass: PyQty,
+    /// `getDescription()`, the catalog's short text.
+    #[pyo3(get)]
+    pub description: String,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyGasTurbineBestFitResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "GasTurbineBestFitResult(model={:?}, turbine_type={:?}, rated_power={:?}, rated_power_mw={:?}, heat_rate_kj_per_kwh={:?}, iso_efficiency={:?}, exhaust_flow={:?}, exhaust_temperature={:?}, nox_ppm_dle={:?}, mass={:?}, description={:?}, {} warning(s))",
+            self.model,
+            self.turbine_type,
+            self.rated_power,
+            self.rated_power_mw,
+            self.heat_rate_kj_per_kwh,
+            self.iso_efficiency,
+            self.exhaust_flow,
+            self.exhaust_temperature,
+            self.nox_ppm_dle,
+            self.mass,
+            self.description,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_process::models::gas_turbine_best_fit::GasTurbineBestFitResult>
+    for PyGasTurbineBestFitResult
+{
+    fn from(r: &azoth_process::models::gas_turbine_best_fit::GasTurbineBestFitResult) -> Self {
+        Self {
+            model: r.model.clone(),
+            turbine_type: r.turbine_type.clone(),
+            rated_power: PyQty {
+                magnitude_si: r.rated_power.value,
+                unit: "W".to_string(),
+            },
+            rated_power_mw: PyQty {
+                magnitude_si: r.rated_power_mw.value,
+                unit: "MW".to_string(),
+            },
+            heat_rate_kj_per_kwh: r.heat_rate_kj_per_kwh,
+            iso_efficiency: r.iso_efficiency,
+            exhaust_flow: PyQty {
+                magnitude_si: r.exhaust_flow.value,
+                unit: "kg/s".to_string(),
+            },
+            exhaust_temperature: PyQty {
+                magnitude_si: r.exhaust_temperature.value,
+                unit: "K".to_string(),
+            },
+            nox_ppm_dle: r.nox_ppm_dle,
+            mass: PyQty {
+                magnitude_si: r.mass.value,
+                unit: "t".to_string(),
+            },
+            description: r.description.clone(),
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `process.gas_turbine_catalog`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "GasTurbineCatalogResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyGasTurbineCatalogResult {
+    /// `getModel()`, the catalog model name.
+    #[pyo3(get)]
+    pub model: String,
+    /// `getType().name()`, `AERODERIVATIVE` or `INDUSTRIAL`.
+    #[pyo3(get)]
+    pub turbine_type: String,
+    /// `getRatedPowerW()`, MW times `1e6`.
+    #[pyo3(get)]
+    pub rated_power: PyQty,
+    /// `getRatedPowerMW()`, the rated power divided by `1e6`.
+    #[pyo3(get)]
+    pub rated_power_mw: PyQty,
+    /// `getHeatRateKJPerKWh()`, the source magnitude in kJ/kWh.
+    #[pyo3(get)]
+    pub heat_rate_kj_per_kwh: f64,
+    /// `getIsoEfficiency()`, `3600 / heat_rate`, or zero for a non-positive heat rate.
+    #[pyo3(get)]
+    pub iso_efficiency: f64,
+    /// `getExhaustFlowKgPerS()`.
+    #[pyo3(get)]
+    pub exhaust_flow: PyQty,
+    /// `getExhaustTemperatureK()`, source degrees Celsius plus `273.15`.
+    #[pyo3(get)]
+    pub exhaust_temperature: PyQty,
+    /// `getNoxPpmDLE()`, the source magnitude in ppm.
+    #[pyo3(get)]
+    pub nox_ppm_dle: f64,
+    /// `getMassTonnes()`, the package dry mass.
+    #[pyo3(get)]
+    pub mass: PyQty,
+    /// `getDescription()`, the catalog's short text.
+    #[pyo3(get)]
+    pub description: String,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyGasTurbineCatalogResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "GasTurbineCatalogResult(model={:?}, turbine_type={:?}, rated_power={:?}, rated_power_mw={:?}, heat_rate_kj_per_kwh={:?}, iso_efficiency={:?}, exhaust_flow={:?}, exhaust_temperature={:?}, nox_ppm_dle={:?}, mass={:?}, description={:?}, {} warning(s))",
+            self.model,
+            self.turbine_type,
+            self.rated_power,
+            self.rated_power_mw,
+            self.heat_rate_kj_per_kwh,
+            self.iso_efficiency,
+            self.exhaust_flow,
+            self.exhaust_temperature,
+            self.nox_ppm_dle,
+            self.mass,
+            self.description,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_process::models::gas_turbine_catalog::GasTurbineCatalogResult>
+    for PyGasTurbineCatalogResult
+{
+    fn from(r: &azoth_process::models::gas_turbine_catalog::GasTurbineCatalogResult) -> Self {
+        Self {
+            model: r.model.clone(),
+            turbine_type: r.turbine_type.clone(),
+            rated_power: PyQty {
+                magnitude_si: r.rated_power.value,
+                unit: "W".to_string(),
+            },
+            rated_power_mw: PyQty {
+                magnitude_si: r.rated_power_mw.value,
+                unit: "MW".to_string(),
+            },
+            heat_rate_kj_per_kwh: r.heat_rate_kj_per_kwh,
+            iso_efficiency: r.iso_efficiency,
+            exhaust_flow: PyQty {
+                magnitude_si: r.exhaust_flow.value,
+                unit: "kg/s".to_string(),
+            },
+            exhaust_temperature: PyQty {
+                magnitude_si: r.exhaust_temperature.value,
+                unit: "K".to_string(),
+            },
+            nox_ppm_dle: r.nox_ppm_dle,
+            mass: PyQty {
+                magnitude_si: r.mass.value,
+                unit: "t".to_string(),
+            },
+            description: r.description.clone(),
             warnings: transport(&r.warnings),
         }
     }

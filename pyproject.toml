@@ -116,6 +116,7 @@ include = [
   "data/heat_exchanger/*.csv",
   "data/adsorption/*.csv",
   "data/pipes/*.csv",
+  "data/powergeneration/*.csv",
   "data/reactors/*.csv",
   "data/reactions/*.csv",
   "data/standards/*.csv",
