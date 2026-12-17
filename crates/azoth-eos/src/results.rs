@@ -5537,6 +5537,24 @@ impl CalcResult for HeatOfVaporizationResult {
     }
 }
 
+/// Result of `eos.pure_component_heat_of_vaporization`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct PureComponentHeatOfVaporizationResult {
+    /// The pure-component heat of vaporisation.
+    pub hov: MolarEnergy,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for PureComponentHeatOfVaporizationResult {
+    const CALC_ID: &'static str = "eos.pure_component_heat_of_vaporization";
+    const FIELDS: &'static [&'static str] = &["hov", "warnings"];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
 /// Result of `eos.liquid_heat_capacity`.
 #[derive(Debug, Clone, PartialEq)]
 pub struct LiquidHeatCapacityResult {

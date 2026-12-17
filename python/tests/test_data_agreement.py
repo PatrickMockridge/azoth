@@ -655,3 +655,13 @@ def test_a_card_added_ion_agrees_and_both_refuse_it() -> None:
     # And neither side builds a cubic over it.
     with pytest.raises(InvalidInputError):
         components.from_names(["na-plus"], card=card)
+
+
+def test_the_extended_component_table_bytes_are_identical_on_both_sides() -> None:
+    """The compressed extended component table is the same bytes in Rust and on disk."""
+    import gzip
+
+    embedded = bytes(extension().extended_components_gzip())
+    on_disk = find("data/components/components_extended.csv.gz").read_bytes()
+    assert hashlib.sha256(embedded).hexdigest() == hashlib.sha256(on_disk).hexdigest()
+    assert gzip.decompress(embedded) == gzip.decompress(on_disk)

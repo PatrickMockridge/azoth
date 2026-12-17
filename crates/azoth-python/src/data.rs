@@ -386,6 +386,23 @@ pub fn component_rows() -> Vec<PyComponentRow> {
     databank::all_entries().into_iter().map(row_of).collect()
 }
 
+/// Switch the Rust databank between the standard and extended component tables.
+///
+/// # Errors
+/// An `InvalidInputError` when the embedded extended table cannot be loaded.
+#[pyfunction]
+pub fn use_extended_component_database(py: Python<'_>, extended: bool) -> PyResult<()> {
+    databank::use_extended_component_database(extended)
+        .map_err(|error| crate::errors::to_pyerr(py, error))
+}
+
+/// The compressed bytes of the embedded extended component table, for the Python byte check.
+#[pyfunction]
+#[must_use]
+pub fn extended_components_gzip() -> Vec<u8> {
+    databank::embedded_components_extended().to_vec()
+}
+
 /// One entry in the table's own row shape.
 ///
 /// One definition, used by the table and by an overlay's rows as well: the two are

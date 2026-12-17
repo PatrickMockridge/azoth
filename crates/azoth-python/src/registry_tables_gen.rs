@@ -289,6 +289,7 @@ pub fn result_fields(calc_id: &str) -> Vec<String> {
         "eos.pt_phase_envelope" => azoth_eos::results::PtPhaseEnvelopeResult::FIELDS.to_vec(),
         "eos.pt_phase_envelope_grid" => azoth_eos::results::PtPhaseEnvelopeGridResult::FIELDS.to_vec(),
         "eos.pu_flash" => azoth_eos::results::PuFlashResult::FIELDS.to_vec(),
+        "eos.pure_component_heat_of_vaporization" => azoth_eos::results::PureComponentHeatOfVaporizationResult::FIELDS.to_vec(),
         "eos.pure_saturation" => azoth_eos::results::PureSaturationResult::FIELDS.to_vec(),
         "eos.pv_flash" => azoth_eos::results::PvFlashResult::FIELDS.to_vec(),
         "eos.pv_reflux_flash" => azoth_eos::results::PvRefluxFlashResult::FIELDS.to_vec(),

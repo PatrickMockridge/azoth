@@ -13,8 +13,11 @@
 //! reads a file and produces one.
 
 use crate::Alpha;
+use flate2::read::GzDecoder;
 use std::collections::HashMap;
+use std::io::Read;
 use std::sync::OnceLock;
+use std::sync::atomic::{AtomicBool, Ordering};
 
 use azoth_core::units::{kelvins, pascals};
 use azoth_core::{AzothError, Result};
@@ -31,6 +34,11 @@ use crate::molar_enthalpy_entropy::IdealGasModel;
 
 /// The compiled component table, generated from NeqSim's `COMP.csv`.
 const COMPONENTS_CSV: &str = include_str!("../../../data/components/components.csv");
+
+/// The compiled extended component table, generated from NeqSim's `COMP_EXT.csv` after
+/// its standard-component synchronisation, gzip-compressed.
+const COMPONENTS_EXTENDED_GZ: &[u8] =
+    include_bytes!("../../../data/components/components_extended.csv.gz");
 
 /// The compiled interaction table, generated from NeqSim's `INTER.csv`.
 const KIJ_CSV: &str = include_str!("../../../data/components/kij.csv");
@@ -99,6 +107,9 @@ pub(crate) const PITZER_PHREEQC_CSV: &str =
 /// whole databank exists: two copies of a path can disagree.
 pub const COMPONENTS_PATH: &str = "data/components/components.csv";
 
+/// Repo-relative path of the compiled extended component table.
+pub const COMPONENTS_EXTENDED_PATH: &str = "data/components/components_extended.csv.gz";
+
 /// Repo-relative path of the interaction table.
 pub const KIJ_PATH: &str = "data/components/kij.csv";
 
@@ -125,6 +136,12 @@ pub const MBWR32_PATH: &str = "data/components/mbwr32.csv";
 #[must_use]
 pub fn embedded_components() -> &'static str {
     COMPONENTS_CSV
+}
+
+/// The exact compressed bytes this build embedded for the extended component table.
+#[must_use]
+pub fn embedded_components_extended() -> &'static [u8] {
+    COMPONENTS_EXTENDED_GZ
 }
 
 /// The exact bytes this build embedded for the interaction table.
@@ -422,6 +439,10 @@ pub struct Entry {
     /// substance and not only the solids - the wax probe's capture prints methane at
     /// `941.0` J/mol, which is its own.
     pub heat_of_fusion: f64,
+    /// The four heat-of-vaporisation correlation coefficients, in NeqSim's internal
+    /// scale: read by `eos.pure_component_heat_of_vaporization` through
+    /// `Component.getPureComponentHeatOfVaporization`.
+    pub heat_of_vaporization_coefs: [f64; 4],
     /// The solid's heat capacity, `[c1, c2, c3, c4]` of `Cp = (c1 + c2 T + c3 T**2 + c4 T**3)/1000`
     /// in J/(mol K): NeqSim's `CPsolid1`-`4`.
     ///
@@ -1371,6 +1392,68 @@ fn tables() -> &'static Tables {
     })
 }
 
+/// Whether component lookups use the extended table, NeqSim's
+/// `NeqSimDataBase.useExtendedComponentDatabase` flag.
+static EXTENDED_COMPONENT_DATABASE: AtomicBool = AtomicBool::new(false);
+
+/// Switches component lookups between the standard `COMP.csv` table and the extended
+/// `COMP_EXT.csv` table after its standard-component synchronisation.
+///
+/// The extended table is decompressed and parsed before the flag is changed, so an
+/// unusable table is a refused switch, as NeqSim's `tableIsUsable` makes it.
+///
+/// # Errors
+/// * [`AzothError::InvalidInput`] if the embedded extended table cannot be decompressed
+///   or parsed.
+pub fn use_extended_component_database(extended: bool) -> Result<()> {
+    if extended {
+        let table = extended_components()?;
+        if table.is_empty() {
+            return Err(AzothError::InvalidInput {
+                field: "databank".to_string(),
+                reason: "the embedded extended component table is empty; the mode was not changed"
+                    .to_string(),
+            });
+        }
+    }
+    EXTENDED_COMPONENT_DATABASE.store(extended, Ordering::SeqCst);
+    Ok(())
+}
+
+/// Whether component lookups are currently using the extended table.
+#[must_use]
+pub fn extended_component_database() -> bool {
+    EXTENDED_COMPONENT_DATABASE.load(Ordering::SeqCst)
+}
+
+/// The extended component table, decompressed and parsed once.
+fn extended_components() -> Result<&'static HashMap<String, Entry>> {
+    static TABLE: OnceLock<std::result::Result<HashMap<String, Entry>, String>> = OnceLock::new();
+    let cached = TABLE.get_or_init(|| {
+        let mut text = String::new();
+        GzDecoder::new(COMPONENTS_EXTENDED_GZ)
+            .read_to_string(&mut text)
+            .map_err(|error| error.to_string())?;
+        parse_components_text(&text, true).map_err(|error| error.to_string())
+    });
+    match cached {
+        Ok(table) => Ok(table),
+        Err(reason) => Err(AzothError::InvalidInput {
+            field: "databank".to_string(),
+            reason: format!("the embedded extended component table could not be loaded: {reason}"),
+        }),
+    }
+}
+
+/// The active component table: standard or extended according to the mode.
+fn components_table() -> &'static HashMap<String, Entry> {
+    if extended_component_database() {
+        extended_components().expect("the extended table is validated when its mode is set")
+    } else {
+        &tables().0
+    }
+}
+
 /// The column index of `name` in a header row, or a named failure.
 fn column(header: &csv::StringRecord, name: &str) -> Result<usize> {
     header
@@ -1550,9 +1633,13 @@ fn parse_umr_cpa(
 }
 
 fn parse_components() -> Result<HashMap<String, Entry>> {
+    parse_components_text(COMPONENTS_CSV, false)
+}
+
+fn parse_components_text(text: &str, first_wins: bool) -> Result<HashMap<String, Entry>> {
     let mut reader = csv::ReaderBuilder::new()
         .has_headers(true)
-        .from_reader(COMPONENTS_CSV.as_bytes());
+        .from_reader(text.as_bytes());
     let header = reader.headers().map_err(csv_failure)?.clone();
     let mut index = HashMap::new();
     for name in [
@@ -1634,6 +1721,10 @@ fn parse_components() -> Result<HashMap<String, Entry>> {
         "parachor",
         "parachor_cpa",
         "heatoffusion",
+        "heatofvaporizationcoefs1",
+        "heatofvaporizationcoefs2",
+        "heatofvaporizationcoefs3",
+        "heatofvaporizationcoefs4",
         "triplepointtemperature",
         "meltingpointtemperature",
         "cpsolid1",
@@ -1700,6 +1791,9 @@ fn parse_components() -> Result<HashMap<String, Entry>> {
             .trim()
             .to_lowercase();
         if name.is_empty() {
+            continue;
+        }
+        if first_wins && out.contains_key(&name) {
             continue;
         }
         let row = offset + 2; // one for the header, one to count from one
@@ -1872,6 +1966,14 @@ fn parse_components() -> Result<HashMap<String, Entry>> {
                     .and_then(|value| value.trim().parse::<f64>().ok())
                     .is_some_and(|value| value == 1.0),
                 heat_of_fusion: number(&record, index["heatoffusion"], "heatoffusion", row)?,
+                heat_of_vaporization_coefs: {
+                    let mut fitted = [0.0; 4];
+                    for (k, slot) in fitted.iter_mut().enumerate() {
+                        let column = format!("heatofvaporizationcoefs{}", k + 1);
+                        *slot = number(&record, index[column.as_str()], &column, row)?;
+                    }
+                    fitted
+                },
                 parachor: number(&record, index["parachor"], "parachor", row)?,
                 parachor_cpa: number(&record, index["parachor_cpa"], "parachor_cpa", row)?,
                 cp_solid: {
@@ -2225,7 +2327,7 @@ fn selector(record: &csv::StringRecord, index: usize, column: &str, row: usize) 
 ///   the substance, or if the overlay adds one without every parameter a cubic reads.
 pub fn entry(name: &str, overlay: Option<&Overlay>) -> Result<Entry> {
     let key = name.trim().to_lowercase();
-    let base = tables().0.get(&key).cloned();
+    let base = components_table().get(&key).cloned();
     let over = overlay.and_then(|o| o.component(&key));
 
     match (base, over) {
@@ -2349,6 +2451,7 @@ pub fn entry(name: &str, overlay: Option<&Overlay>) -> Result<Entry> {
                 parachor: over.parachor.unwrap_or_default(),
                 parachor_cpa: over.parachor.unwrap_or_default(),
                 heat_of_fusion: over.heat_of_fusion.unwrap_or_default(),
+                heat_of_vaporization_coefs: [0.0; 4],
                 triple_point_temperature: over.triple_point_temperature.unwrap_or_default(),
                 // A card states no melting point, so a substance that exists only as a
                 // card's carries the zero - and `eos.water_dew_point_temperature` refuses
@@ -2466,6 +2569,7 @@ pub fn entry(name: &str, overlay: Option<&Overlay>) -> Result<Entry> {
             parachor: over.parachor.unwrap_or(base.parachor),
             parachor_cpa: over.parachor.unwrap_or(base.parachor_cpa),
             heat_of_fusion: over.heat_of_fusion.unwrap_or(base.heat_of_fusion),
+            heat_of_vaporization_coefs: base.heat_of_vaporization_coefs,
             triple_point_temperature: over
                 .triple_point_temperature
                 .unwrap_or(base.triple_point_temperature),
@@ -3092,7 +3196,7 @@ fn field_of<'a>(
 /// Every substance name available, sorted: the table plus whatever an overlay adds.
 #[must_use]
 pub fn names(overlay: Option<&Overlay>) -> Vec<String> {
-    let mut out: Vec<String> = tables().0.keys().cloned().collect();
+    let mut out: Vec<String> = components_table().keys().cloned().collect();
     if let Some(overlay) = overlay {
         out.extend(overlay.components.keys().cloned());
     }
@@ -3108,7 +3212,7 @@ pub fn names(overlay: Option<&Overlay>) -> Vec<String> {
 /// agreeing on how the file happens to be laid out.
 #[must_use]
 pub fn all_entries() -> Vec<&'static Entry> {
-    let mut out: Vec<&Entry> = tables().0.values().collect();
+    let mut out: Vec<&Entry> = components_table().values().collect();
     out.sort_by(|left, right| left.name.cmp(&right.name));
     out
 }

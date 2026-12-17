@@ -148,6 +148,7 @@
 //!   - specs/models/eos/pt_phase_envelope.toml
 //!   - specs/models/eos/pt_phase_envelope_grid.toml
 //!   - specs/models/eos/pu_flash.toml
+//!   - specs/models/eos/pure_component_heat_of_vaporization.toml
 //!   - specs/models/eos/pure_saturation.toml
 //!   - specs/models/eos/pv_flash.toml
 //!   - specs/models/eos/pv_reflux_flash.toml
@@ -42605,6 +42606,127 @@ pub static PU_FLASH_SPEC: ModelSpec = ModelSpec {
     cases: PU_FLASH_CASES,
 };
 
+static PURE_COMPONENT_HEAT_OF_VAPORIZATION_CHECKS: &[SpecCheck] = &[
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "T",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "an absolute temperature; zero and below are not states",
+        },
+    },
+    SpecCheck {
+        on_input: false,
+        check: RangeCheck {
+            quantity: "t_over_tc",
+            min: None,
+            min_inclusive: true,
+            max: Some(1.0),
+            max_inclusive: false,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "the class returns NaN at and above the critical temperature; a state with no latent heat is refused",
+        },
+    },
+];
+
+static PURE_COMPONENT_HEAT_OF_VAPORIZATION_CASES: &[TestCase] = &[
+    TestCase {
+        id: "nc16_at_300_k",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-09,
+        numbers: &[("T", 300.0)],
+        flags: &[],
+        lists: &[("components", &["nC16"])],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("hov", 44924.1453294548)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "mdea_at_300_k",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-09,
+        numbers: &[("T", 300.0)],
+        flags: &[],
+        lists: &[("components", &["MDEA"])],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("hov", 44308.06714966)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "h2s_at_300_k",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-09,
+        numbers: &[("T", 300.0)],
+        flags: &[],
+        lists: &[("components", &["H2S"])],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("hov", 31165.6682956191)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "acetone_at_300_k",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-09,
+        numbers: &[("T", 300.0)],
+        flags: &[],
+        lists: &[("components", &["acetone"])],
+        strings: &[],
+        vectors: &[],
+        matrices: &[],
+        expected: &[("hov", 40405.3515434958)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+];
+
+/// Registry entry for `eos.pure_component_heat_of_vaporization`.
+pub static PURE_COMPONENT_HEAT_OF_VAPORIZATION_SPEC: ModelSpec = ModelSpec {
+    id: "eos.pure_component_heat_of_vaporization",
+    kind: "direct",
+    algorithm: None,
+    checks: PURE_COMPONENT_HEAT_OF_VAPORIZATION_CHECKS,
+    cases: PURE_COMPONENT_HEAT_OF_VAPORIZATION_CASES,
+};
+
 static PURE_SATURATION_CHECKS: &[SpecCheck] = &[
     SpecCheck {
         on_input: true,
@@ -57554,6 +57676,7 @@ static ALL_MODELS: &[&ModelSpec] = &[
     &PT_PHASE_ENVELOPE_SPEC,
     &PT_PHASE_ENVELOPE_GRID_SPEC,
     &PU_FLASH_SPEC,
+    &PURE_COMPONENT_HEAT_OF_VAPORIZATION_SPEC,
     &PURE_SATURATION_SPEC,
     &PV_FLASH_SPEC,
     &PV_REFLUX_FLASH_SPEC,

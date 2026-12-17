@@ -329,6 +329,8 @@ INTROSPECTION: tuple[tuple[str, str], ...] = (
     ("fittings_rows()", "list[FittingRow]"),
     ("fluid_rows(name: str)", "list[FluidRow]"),
     ("component_rows()", "list[ComponentRow]"),
+    ("use_extended_component_database(extended: bool)", "None"),
+    ("extended_components_gzip()", "bytes"),
     ("kij_rows()", "list[KijRow]"),
     (
         # A mapping per substance rather than a tuple: the record outgrew a tuple when the

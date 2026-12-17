@@ -52,6 +52,7 @@ number is the porting backlog. `tools/check_manifest.py` prints the tally.
 from __future__ import annotations
 
 import csv
+import gzip
 import io
 import re
 import tomllib
@@ -418,7 +419,12 @@ def _body(path: Path) -> io.StringIO:
     and left in place it becomes part of the first column's name, so the manifest and the
     file would disagree about a column neither has got wrong.
     """
-    lines = path.read_text(encoding="utf-8-sig").splitlines(keepends=True)
+    if path.suffix == ".gz":
+        with gzip.open(path, "rt", encoding="utf-8-sig", newline="") as handle:
+            text = handle.read()
+    else:
+        text = path.read_text(encoding="utf-8-sig")
+    lines = text.splitlines(keepends=True)
     start = 0
     for index, line in enumerate(lines):
         if line.strip() and not line.lstrip().startswith("#"):

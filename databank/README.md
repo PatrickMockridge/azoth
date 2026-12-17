@@ -37,33 +37,39 @@ slice, not a transcription: byte-identical to the release named in the manifest,
 is what lets `tools/gen_databank.py --check` reproduce the shipped files without a
 NeqSim checkout. Refreshing them is what a checkout is for.
 
+`databank/sources/neqsim/COMP_EXT.csv` is vendored whole and compiled to
+`data/components/components_extended.csv.gz` after NeqSim's
+`useExtendedComponentDatabase` synchronisation with `COMP.csv`. It is selected only when
+`azoth.eos.use_extended_component_database(True)` is called, and the compressed table is
+decompressed lazily by each language.
+
 NeqSim is Apache-2.0; the attribution is in [`NOTICE`](../NOTICE).
 
 ## `manifest.toml` is the record of what was taken
 
 Every resource file NeqSim ships is declared once, and every column of every one of
-them whose columns are enumerated — 38 files, 1,780 columns — is listed with what was
+them whose columns are enumerated — 38 files, 1,782 columns — is listed with what was
 done with it and a reason; the other six are vendored whole, four of them because
 they are not tabular at all. `tools/check_manifest.py` prints the tally:
 
 ```
-check_manifest: OK (44 vendored file(s), 1780 column(s), 1732 carried of which 1446 read, 0 not-vendored entr(ies))
-  286  carried, nothing reads it yet
-  1298  carried with no unit NeqSim states (neqsim-internal)
-  263  not-ported
-   21  not-a-value
-   10  empty-upstream
+check_manifest: OK (44 vendored file(s), 1782 column(s), 1718 carried of which 1581 read, 0 not-vendored entr(ies))
+  137  carried, nothing reads it yet
+  1193  carried with no unit NeqSim states (neqsim-internal)
+  107  not-ported
+   25  not-a-value
+   19  empty-upstream
     1  superseded-by
-    1  unreachable-upstream
-   14  uncalled-upstream
-   21  unread-upstream
+    2  unreachable-upstream
+   15  uncalled-upstream
+   26  unread-upstream
 ```
 
-**The porting backlog is "carried, nothing reads it yet" — 286 columns — and it is
+**The porting backlog is "carried, nothing reads it yet" — 137 columns — and it is
 the number that matters.** NeqSim is the target, not a reference: each carried column is a
 physical property whose model NeqSim implements and azoth has not ported, and the
-`not-ported` reason names the class that would close it — **263 columns carry it**, carried
-and dropped together, with a handful `unreachable-upstream`, fourteen `uncalled-upstream`, twenty-one
+`not-ported` reason names the class that would close it — **107 columns carry it**, carried
+and dropped together, with a handful `unreachable-upstream`, fifteen `uncalled-upstream`, twenty-six
 `unread-upstream` and the rest `not-a-value` or `empty-upstream` — `PhaseHydrate`,
 `CPAMixingRuleHandler`, `SolidFlash1`, `PhasePCSAFTa`, `ParachorSurfaceTension` and the rest.
 The check refuses a `not-ported` reason with no NeqSim name in it, so the list cannot drift

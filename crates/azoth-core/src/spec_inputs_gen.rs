@@ -270,6 +270,7 @@
 //!   - specs/models/eos/pt_phase_envelope.toml
 //!   - specs/models/eos/pt_phase_envelope_grid.toml
 //!   - specs/models/eos/pu_flash.toml
+//!   - specs/models/eos/pure_component_heat_of_vaporization.toml
 //!   - specs/models/eos/pure_saturation.toml
 //!   - specs/models/eos/pv_flash.toml
 //!   - specs/models/eos/pv_reflux_flash.toml
@@ -3854,6 +3855,11 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
     ("eos.pu_flash", "P", "pressure"),
     ("eos.pu_flash", "U", "molar_energy"),
     ("eos.pu_flash", "z", "dimensionless"),
+    (
+        "eos.pure_component_heat_of_vaporization",
+        "T",
+        "thermodynamic_temperature",
+    ),
     ("eos.pure_saturation", "T", "thermodynamic_temperature"),
     ("eos.pv_flash", "P", "pressure"),
     ("eos.pv_flash", "V", "molar_volume"),

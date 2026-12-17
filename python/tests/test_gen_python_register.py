@@ -35,7 +35,11 @@ LIB = REPO_ROOT / "crates" / "azoth-python" / "src" / "lib.rs"
 #: genuinely underivable: the exchange is a file format's adapter, not a calculation with a
 #: spec id, so there is no registry for a generator to emit them from. A tenth would need the
 #: same sentence.
-KNOWN_HAND_WRITTEN = {"add_class": 13, "add_function": 48}
+#:
+#: Two more carry the extended component database: the process-wide database switch and the
+#: compressed-table bytes the data-agreement byte check reads. Neither is a calculation with
+#: a spec id, so neither can be generated.
+KNOWN_HAND_WRITTEN = {"add_class": 13, "add_function": 51}
 
 
 def _tools_module(name: str) -> ModuleType:
