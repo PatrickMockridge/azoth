@@ -122,6 +122,7 @@ pub mod pfp_demand;
 pub mod pipe;
 pub mod pipe_fire_rupture;
 pub mod pipe_fire_rupture_material;
+pub mod pipe_specification;
 pub mod pipeline_pressure_protection;
 pub mod piping_fiv_gas;
 pub mod piping_fiv_liquid;
@@ -346,6 +347,7 @@ pub use pipe_fire_rupture::{
 pub use pipe_fire_rupture_material::{
     PipeFireRuptureMaterialPoint, PipeFireRuptureMaterialResult, pipe_fire_rupture_material,
 };
+pub use pipe_specification::{PipeSpecificationResult, pipe_specification};
 pub use pipeline_pressure_protection::{
     PipelinePressureProtectionResult, pipeline_pressure_protection,
 };

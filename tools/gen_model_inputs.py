@@ -531,6 +531,7 @@ NON_UNIT_MODELS = {
     "process.blowdown_pressure_profile": "the profile lookup over scalars and rows, not a unit",
     "process.pipe_fire_rupture": "the strain-rate rupture march over scalars and rows, not a unit",
     "process.pipe_fire_rupture_material": "the material curve lookup, not a unit",
+    "process.pipe_specification": "the pipe schedule lookup, not a unit",
     "process.vessel_rupture": "the vessel stress margin over a history, not a unit",
     "process.leak_blowdown": "a vessel blowdown is a calculation over a fluid, not a unit",
     "process.separator_capacity_assessment": "a capacity report over a vessel, not a unit",

@@ -85,6 +85,7 @@
 //!   - specs/models/process/pipe.toml
 //!   - specs/models/process/pipe_fire_rupture.toml
 //!   - specs/models/process/pipe_fire_rupture_material.toml
+//!   - specs/models/process/pipe_specification.toml
 //!   - specs/models/process/pipeline_pressure_protection.toml
 //!   - specs/models/process/piping_fiv_gas.toml
 //!   - specs/models/process/piping_fiv_liquid.toml

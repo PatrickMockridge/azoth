@@ -5372,6 +5372,17 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
         "tests_active": 18,
         "tests_skipped": 0,
     },
+    'process.pipe_specification': {
+        "calc_id": 'process.pipe_specification',
+        "name": 'Pipe inside diameter and wall thickness from a nominal size and schedule',
+        "spec": {'path': 'specs/models/process/pipe_specification.toml', 'sha256': '996aca57df096b2ee42288fb74f5342725a589ccb15a430ee55230c07eb5f177'},
+        "code": [{'path': 'python/src/azoth/process/reference/pipe_specification.py', 'sha256': '1cb145b2a8ab298db76655b8113a7252e8bbb0bbe642adcab44beb5979a82ee9'}, {'path': 'crates/azoth-process/src/models/pipe_specification.rs', 'sha256': '7e82473263a66172a409b8edbbf64b22426b0850396fca16de4e393bc2b35471'}],
+        "source": 'NeqSim process/equipment/pipeline/PipeBeggsAndBrills.java',
+        "verification": 'partially_verified',
+        "validation_cases": 0,
+        "tests_active": 10,
+        "tests_skipped": 0,
+    },
     'process.pipeline_pressure_protection': {
         "calc_id": 'process.pipeline_pressure_protection',
         "name": 'Pipeline pressure protection',

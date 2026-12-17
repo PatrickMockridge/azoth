@@ -468,6 +468,7 @@ from azoth.core.result import (
     PipelineCooldownResult,
     PipelinePressureProtectionResult,
     PipeResult,
+    PipeSpecificationResult,
     PipingFivGasResult,
     PipingFivLiquidResult,
     PitzerHydrateFormationPressureResult,
@@ -1163,6 +1164,7 @@ __all__ = [
     "pipe_beggs_and_brills",
     "pipe_fire_rupture",
     "pipe_fire_rupture_material",
+    "pipe_specification",
     "pipeline_cooldown",
     "pipeline_pressure_protection",
     "piping_fiv_gas",
@@ -12925,6 +12927,20 @@ def pipe_fire_rupture_material(material_name: str, evaluation_temperature: Q, ev
         rupture_strain_limit=result.rupture_strain_limit,
         temperature_correction_factor=result.temperature_correction_factor,
         strain_rate=from_si(result.strain_rate.magnitude_si, result.strain_rate.unit),
+        warnings=_warnings(result.warnings),
+    )
+
+
+def pipe_specification(nominal_diameter: Q, schedule: str) -> PipeSpecificationResult:
+    """``process.pipe_specification``, computed in Rust."""
+    spec = _models_gen.model("process.pipe_specification")
+    result = _core.pipe_specification(
+        input_to_si(spec, "nominal_diameter", nominal_diameter),
+        schedule,
+    )
+    return PipeSpecificationResult(
+        inside_diameter=from_si(result.inside_diameter.magnitude_si, result.inside_diameter.unit),
+        wall_thickness=from_si(result.wall_thickness.magnitude_si, result.wall_thickness.unit),
         warnings=_warnings(result.warnings),
     )
 

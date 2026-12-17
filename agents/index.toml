@@ -6400,6 +6400,19 @@ lead = "azoth-lead-process"
 skills = []
 
 [[id]]
+id = "process.pipe_specification"
+name = "Pipe inside diameter and wall thickness from a nominal size and schedule"
+kind = "model"
+namespace = "process"
+summary = "Pipe inside diameter and wall thickness from a nominal size and schedule"
+summary_source = "name"
+verification = "partially_verified"
+source_standard = "NeqSim process/equipment/pipeline/PipeBeggsAndBrills.java"
+group = "process"
+lead = "azoth-lead-process"
+skills = []
+
+[[id]]
 id = "process.pipeline_pressure_protection"
 name = "Pipeline pressure protection"
 kind = "model"

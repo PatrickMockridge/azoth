@@ -97,6 +97,7 @@ The calculations above are equations; these are *procedures*. A model's spec fix
 | [`process.pipe`](./pipe.md) | `direct composition` | NeqSim process/equipment/pipeline/AdiabaticPipe.java |
 | [`process.pipe_fire_rupture`](./pipe_fire_rupture.md) | `strain_rate_pipe_fire_rupture` | NeqSim process/safety/rupture/PipeFireRuptureStudy.java |
 | [`process.pipe_fire_rupture_material`](./pipe_fire_rupture_material.md) | `sellars_tegart_pipe_material_curves` | NeqSim process/safety/rupture/PipeFireRuptureMaterial.java |
+| [`process.pipe_specification`](./pipe_specification.md) | `direct composition` | NeqSim process/equipment/pipeline/PipeBeggsAndBrills.java |
 | [`process.pipeline_pressure_protection`](./pipeline_pressure_protection.md) | `closed_form_pipeline_pressure_protection` | NeqSim process/safety/overpressure/PipelinePressureProtectionCalculator.java |
 | [`process.piping_fiv_gas`](./piping_fiv_gas.md) | `aviff_gas_likelihood_of_failure` | NeqSim process/safety/vibration/PipingFivScreening.java |
 | [`process.piping_fiv_liquid`](./piping_fiv_liquid.md) | `aviff_liquid_likelihood_of_failure` | NeqSim process/safety/vibration/PipingFivScreening.java |

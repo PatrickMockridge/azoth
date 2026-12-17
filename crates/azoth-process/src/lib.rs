@@ -30,6 +30,7 @@ pub mod model_records_gen;
 pub mod models;
 pub mod order;
 pub mod palette_gen;
+pub mod pipe_specifications;
 pub mod pump_chart;
 pub mod reactor;
 pub mod recycle;
@@ -85,8 +86,8 @@ pub use models::{
     MixerResult, Nog070SilDeterminationResult, NorsokP002ComplianceResult,
     OverpressureAcceptanceResult, OverpressureProtectionStudyResult, PackedColumnResult,
     PfpDemandResult, PipeFireRuptureMaterialResult, PipeFireRuptureResult, PipeResult,
-    PipelinePressureProtectionResult, PipingFivGasResult, PipingFivLiquidResult,
-    PlugFlowReactorResult, PoolFireResult, PorousMediaSelfHeatingResult,
+    PipeSpecificationResult, PipelinePressureProtectionResult, PipingFivGasResult,
+    PipingFivLiquidResult, PlugFlowReactorResult, PoolFireResult, PorousMediaSelfHeatingResult,
     PrescribedSlipReleaseResult, ProbitResult, ProcessCostEstimateResult, PsvFireSizingResult,
     PsvSizingResult, PsvValveResult, PumpDeadheadResult, PumpResult, RanzMarshallReleaseResult,
     RateBasedPackedColumnResult, RealGasFannoReleaseResult, ReliefDisposalNetworkResult,
@@ -119,10 +120,10 @@ pub use models::{
     mass_balance_leak_detection, mdmt, mercury_removal_bed, mixer, nog070_sil_determination,
     norsok_p002_compliance, open_drain_review, overpressure_acceptance,
     overpressure_protection_study, packed_column, pfp_demand, pipe, pipe_fire_rupture,
-    pipe_fire_rupture_material, pipeline_pressure_protection, piping_fiv_gas, piping_fiv_liquid,
-    plug_flow_reactor, pool_fire, porous_media_self_heating, prescribed_slip_release, probit,
-    process_cost_estimate, psv_fire_sizing, psv_sizing, psv_valve, pump, pump_deadhead,
-    ranz_marshall_release, rate_based_packed_column, real_gas_fanno_release,
+    pipe_fire_rupture_material, pipe_specification, pipeline_pressure_protection, piping_fiv_gas,
+    piping_fiv_liquid, plug_flow_reactor, pool_fire, porous_media_self_heating,
+    prescribed_slip_release, probit, process_cost_estimate, psv_fire_sizing, psv_sizing, psv_valve,
+    pump, pump_deadhead, ranz_marshall_release, rate_based_packed_column, real_gas_fanno_release,
     relief_disposal_network, risk_matrix, runaway_reaction, s001_clause10_review,
     s001_secondary_pressure_protection, safety_envelope, safety_instrumented_function,
     safety_system_performance, self_heating_induction, semenov_self_heating, separator,

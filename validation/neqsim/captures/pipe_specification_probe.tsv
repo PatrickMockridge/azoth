@@ -1,0 +1,339 @@
+label	nominal_diameter_in	schedule	status	inside_diameter_m	wall_thickness_m	error_type	message
+size_0_5__ed202	0.5	ED202	ok	0.01576	0.00277		
+size_0_5__ld201	0.5	LD201	ok	0.01384	0.00373		
+size_0_5__es301	0.5	ES301	ok	0.01576	0.00277		
+size_0_5__bd20a	0.5	BD20A	ok	0.01576	0.00277		
+size_0_5__bt75a	0.5	BT75A	ok	0.01576	0.00277		
+size_0_5__dd20a	0.5	DD20A	ok	0.01576	0.00277		
+size_0_5__fd201	0.5	FD201	ok	0.01576	0.00277		
+size_0_5__fd20x	0.5	FD20X	ok	0.01576	0.00277		
+size_0_5__fd772	0.5	FD772	refused			java.lang.IllegalArgumentException	Pipe specification is not available: FD772 at nominal diameter 0.5 inch
+size_0_5__gc20a	0.5	GC20A	ok	0.006359999999999999	0.00747		
+size_0_5__gd20x	0.5	GD20X	ok	0.01384	0.00373		
+size_0_5__gd22a	0.5	GD22A	ok	0.011739999999999999	0.00478		
+size_0_5__ts31a	0.5	TS31A	refused			java.lang.IllegalArgumentException	Pipe specification is not available: TS31A at nominal diameter 0.5 inch
+size_0_5__bc21a	0.5	BC21A	ok	0.011739999999999999	0.00478		
+size_0_75__ed202	0.75	ED202	ok	0.02096	0.00287		
+size_0_75__ld201	0.75	LD201	ok	0.018879999999999997	0.00391		
+size_0_75__es301	0.75	ES301	ok	0.02096	0.00287		
+size_0_75__bd20a	0.75	BD20A	ok	0.02096	0.00287		
+size_0_75__bt75a	0.75	BT75A	ok	0.02096	0.00287		
+size_0_75__dd20a	0.75	DD20A	ok	0.02096	0.00287		
+size_0_75__fd201	0.75	FD201	ok	0.02096	0.00287		
+size_0_75__fd20x	0.75	FD20X	ok	0.02096	0.00287		
+size_0_75__fd772	0.75	FD772	refused			java.lang.IllegalArgumentException	Pipe specification is not available: FD772 at nominal diameter 0.75 inch
+size_0_75__gc20a	0.75	GC20A	ok	0.011059999999999997	0.00782		
+size_0_75__gd20x	0.75	GD20X	ok	0.018879999999999997	0.00391		
+size_0_75__gd22a	0.75	GD22A	ok	0.015579999999999998	0.00556		
+size_0_75__ts31a	0.75	TS31A	refused			java.lang.IllegalArgumentException	Pipe specification is not available: TS31A at nominal diameter 0.75 inch
+size_0_75__bc21a	0.75	BC21A	ok	0.015579999999999998	0.00556		
+size_1_0__ed202	1.0	ED202	ok	0.02664	0.0033799999999999998		
+size_1_0__ld201	1.0	LD201	ok	0.0207	0.00635		
+size_1_0__es301	1.0	ES301	ok	0.02664	0.0033799999999999998		
+size_1_0__bd20a	1.0	BD20A	ok	0.02786	0.00277		
+size_1_0__bt75a	1.0	BT75A	ok	0.02664	0.0033799999999999998		
+size_1_0__dd20a	1.0	DD20A	ok	0.02664	0.0033799999999999998		
+size_1_0__fd201	1.0	FD201	ok	0.02664	0.0033799999999999998		
+size_1_0__fd20x	1.0	FD20X	ok	0.02664	0.0033799999999999998		
+size_1_0__fd772	1.0	FD772	refused			java.lang.IllegalArgumentException	Pipe specification is not available: FD772 at nominal diameter 1.0 inch
+size_1_0__gc20a	1.0	GC20A	ok	0.015220000000000001	0.009089999999999999		
+size_1_0__gd20x	1.0	GD20X	ok	0.0243	0.00455		
+size_1_0__gd22a	1.0	GD22A	ok	0.0207	0.00635		
+size_1_0__ts31a	1.0	TS31A	refused			java.lang.IllegalArgumentException	Pipe specification is not available: TS31A at nominal diameter 1.0 inch
+size_1_0__bc21a	1.0	BC21A	ok	0.0207	0.00635		
+size_1_5__ed202	1.5	ED202	ok	0.04094	0.00368		
+size_1_5__ld201	1.5	LD201	ok	0.034019999999999995	0.00714		
+size_1_5__es301	1.5	ES301	ok	0.04094	0.00368		
+size_1_5__bd20a	1.5	BD20A	ok	0.04275999999999999	0.00277		
+size_1_5__bt75a	1.5	BT75A	ok	0.04275999999999999	0.00277		
+size_1_5__dd20a	1.5	DD20A	ok	0.04094	0.00368		
+size_1_5__fd201	1.5	FD201	ok	0.04094	0.00368		
+size_1_5__fd20x	1.5	FD20X	ok	0.04094	0.00368		
+size_1_5__fd772	1.5	FD772	refused			java.lang.IllegalArgumentException	Pipe specification is not available: FD772 at nominal diameter 1.5 inch
+size_1_5__gc20a	1.5	GC20A	ok	0.027999999999999994	0.010150000000000001		
+size_1_5__gd20x	1.5	GD20X	ok	0.034019999999999995	0.00714		
+size_1_5__gd22a	1.5	GD22A	ok	0.034019999999999995	0.00714		
+size_1_5__ts31a	1.5	TS31A	refused			java.lang.IllegalArgumentException	Pipe specification is not available: TS31A at nominal diameter 1.5 inch
+size_1_5__bc21a	1.5	BC21A	ok	0.03813999999999999	0.00508		
+size_2_0__ed202	2.0	ED202	ok	0.05248	0.00391		
+size_2_0__ld201	2.0	LD201	ok	0.04282	0.00874		
+size_2_0__es301	2.0	ES301	ok	0.05476	0.00277		
+size_2_0__bd20a	2.0	BD20A	ok	0.05476	0.00277		
+size_2_0__bt75a	2.0	BT75A	ok	0.05476	0.00277		
+size_2_0__dd20a	2.0	DD20A	ok	0.05248	0.00391		
+size_2_0__fd201	2.0	FD201	ok	0.05248	0.00391		
+size_2_0__fd20x	2.0	FD20X	ok	0.05248	0.00391		
+size_2_0__fd772	2.0	FD772	refused			java.lang.IllegalArgumentException	Pipe specification is not available: FD772 at nominal diameter 2.0 inch
+size_2_0__gc20a	2.0	GC20A	ok	0.0353	0.0125		
+size_2_0__gd20x	2.0	GD20X	ok	0.04282	0.00874		
+size_2_0__gd22a	2.0	GD22A	ok	0.04282	0.00874		
+size_2_0__ts31a	2.0	TS31A	refused			java.lang.IllegalArgumentException	Pipe specification is not available: TS31A at nominal diameter 2.0 inch
+size_2_0__bc21a	2.0	BC21A	ok	0.04922	0.00554		
+size_3_0__ed202	3.0	ED202	ok	0.07792	0.00549		
+size_3_0__ld201	3.0	LD201	ok	0.05842000000000001	0.01524		
+size_3_0__es301	3.0	ES301	ok	0.07792	0.00549		
+size_3_0__bd20a	3.0	BD20A	ok	0.08280000000000001	0.0030499999999999998		
+size_3_0__bt75a	3.0	BT75A	ok	0.08280000000000001	0.0030499999999999998		
+size_3_0__dd20a	3.0	DD20A	ok	0.07792	0.00549		
+size_3_0__fd201	3.0	FD201	ok	0.07792	0.00549		
+size_3_0__fd20x	3.0	FD20X	ok	0.07792	0.00549		
+size_3_0__fd772	3.0	FD772	refused			java.lang.IllegalArgumentException	Pipe specification is not available: FD772 at nominal diameter 3.0 inch
+size_3_0__gc20a	3.0	GC20A	ok	0.056900000000000006	0.016		
+size_3_0__gd20x	3.0	GD20X	ok	0.06664	0.011130000000000001		
+size_3_0__gd22a	3.0	GD22A	ok	0.06664	0.011130000000000001		
+size_3_0__ts31a	3.0	TS31A	refused			java.lang.IllegalArgumentException	Pipe specification is not available: TS31A at nominal diameter 3.0 inch
+size_3_0__bc21a	3.0	BC21A	ok	0.07792	0.00549		
+size_4_0__ed202	4.0	ED202	ok	0.10226	0.006019999999999999		
+size_4_0__ld201	4.0	LD201	ok	0.08005999999999999	0.01712		
+size_4_0__es301	4.0	ES301	ok	0.10226	0.006019999999999999		
+size_4_0__bd20a	4.0	BD20A	ok	0.1082	0.0030499999999999998		
+size_4_0__bt75a	4.0	BT75A	ok	0.10226	0.006019999999999999		
+size_4_0__dd20a	4.0	DD20A	ok	0.10226	0.006019999999999999		
+size_4_0__fd201	4.0	FD201	ok	0.09718	0.00856		
+size_4_0__fd20x	4.0	FD20X	ok	0.09718	0.00856		
+size_4_0__fd772	4.0	FD772	refused			java.lang.IllegalArgumentException	Pipe specification is not available: FD772 at nominal diameter 4.0 inch
+size_4_0__gc20a	4.0	GC20A	ok	0.0743	0.02		
+size_4_0__gd20x	4.0	GD20X	ok	0.08732	0.01349		
+size_4_0__gd22a	4.0	GD22A	ok	0.08732	0.01349		
+size_4_0__ts31a	4.0	TS31A	refused			java.lang.IllegalArgumentException	Pipe specification is not available: TS31A at nominal diameter 4.0 inch
+size_4_0__bc21a	4.0	BC21A	ok	0.10226	0.006019999999999999		
+size_5_0__ed202	5.0	ED202	refused			java.lang.IllegalArgumentException	Pipe specification is not available: ED202 at nominal diameter 5.0 inch
+size_5_0__ld201	5.0	LD201	refused			java.lang.IllegalArgumentException	Pipe specification is not available: LD201 at nominal diameter 5.0 inch
+size_5_0__es301	5.0	ES301	refused			java.lang.IllegalArgumentException	Pipe specification is not available: ES301 at nominal diameter 5.0 inch
+size_5_0__bd20a	5.0	BD20A	refused			java.lang.IllegalArgumentException	Pipe specification is not available: BD20A at nominal diameter 5.0 inch
+size_5_0__bt75a	5.0	BT75A	refused			java.lang.IllegalArgumentException	Pipe specification is not available: BT75A at nominal diameter 5.0 inch
+size_5_0__dd20a	5.0	DD20A	refused			java.lang.IllegalArgumentException	Pipe specification is not available: DD20A at nominal diameter 5.0 inch
+size_5_0__fd201	5.0	FD201	refused			java.lang.IllegalArgumentException	Pipe specification is not available: FD201 at nominal diameter 5.0 inch
+size_5_0__fd20x	5.0	FD20X	refused			java.lang.IllegalArgumentException	Pipe specification is not available: FD20X at nominal diameter 5.0 inch
+size_5_0__fd772	5.0	FD772	refused			java.lang.IllegalArgumentException	Pipe specification is not available: FD772 at nominal diameter 5.0 inch
+size_5_0__gc20a	5.0	GC20A	refused			java.lang.IllegalArgumentException	Pipe specification is not available: GC20A at nominal diameter 5.0 inch
+size_5_0__gd20x	5.0	GD20X	refused			java.lang.IllegalArgumentException	Pipe specification is not available: GD20X at nominal diameter 5.0 inch
+size_5_0__gd22a	5.0	GD22A	refused			java.lang.IllegalArgumentException	Pipe specification is not available: GD22A at nominal diameter 5.0 inch
+size_5_0__ts31a	5.0	TS31A	refused			java.lang.IllegalArgumentException	Pipe specification is not available: TS31A at nominal diameter 5.0 inch
+size_5_0__bc21a	5.0	BC21A	refused			java.lang.IllegalArgumentException	Pipe specification is not available: BC21A at nominal diameter 5.0 inch
+size_6_0__ed202	6.0	ED202	ok	0.15408	0.00711		
+size_6_0__ld201	6.0	LD201	ok	0.1183	0.025		
+size_6_0__es301	6.0	ES301	ok	0.14636	0.01097		
+size_6_0__bd20a	6.0	BD20A	ok	0.1615	0.0034		
+size_6_0__bt75a	6.0	BT75A	ok	0.15408	0.00711		
+size_6_0__dd20a	6.0	DD20A	ok	0.15408	0.00711		
+size_6_0__fd201	6.0	FD201	ok	0.14636	0.01097		
+size_6_0__fd20x	6.0	FD20X	ok	0.14636	0.01097		
+size_6_0__fd772	6.0	FD772	refused			java.lang.IllegalArgumentException	Pipe specification is not available: FD772 at nominal diameter 6.0 inch
+size_6_0__gc20a	6.0	GC20A	ok	0.10830000000000001	0.03		
+size_6_0__gd20x	6.0	GD20X	ok	0.12440000000000001	0.02195		
+size_6_0__gd22a	6.0	GD22A	ok	0.13178	0.018260000000000002		
+size_6_0__ts31a	6.0	TS31A	refused			java.lang.IllegalArgumentException	Pipe specification is not available: TS31A at nominal diameter 6.0 inch
+size_6_0__bc21a	6.0	BC21A	ok	0.15408	0.00711		
+size_8_0__ed202	8.0	ED202	ok	0.19848	0.01031		
+size_8_0__ld201	8.0	LD201	ok	0.1551	0.032		
+size_8_0__es301	8.0	ES301	ok	0.19848	0.01031		
+size_8_0__bd20a	8.0	BD20A	ok	0.21158	0.00376		
+size_8_0__bt75a	8.0	BT75A	ok	0.2064	0.00635		
+size_8_0__dd20a	8.0	DD20A	ok	0.20273999999999998	0.00818		
+size_8_0__fd201	8.0	FD201	ok	0.19369999999999998	0.0127		
+size_8_0__fd20x	8.0	FD20X	ok	0.18891999999999998	0.01509		
+size_8_0__fd772	8.0	FD772	refused			java.lang.IllegalArgumentException	Pipe specification is not available: FD772 at nominal diameter 8.0 inch
+size_8_0__gc20a	8.0	GC20A	ok	0.1471	0.036		
+size_8_0__gd20x	8.0	GD20X	ok	0.16909999999999997	0.025		
+size_8_0__gd22a	8.0	GD22A	ok	0.17307999999999998	0.023010000000000003		
+size_8_0__ts31a	8.0	TS31A	refused			java.lang.IllegalArgumentException	Pipe specification is not available: TS31A at nominal diameter 8.0 inch
+size_8_0__bc21a	8.0	BC21A	ok	0.20273999999999998	0.00818		
+size_10_0__ed202	10.0	ED202	ok	0.2477	0.0127		
+size_10_0__ld201	10.0	LD201	ok	0.2091	0.032		
+size_10_0__es301	10.0	ES301	ok	0.2477	0.0127		
+size_10_0__bd20a	10.0	BD20A	ok	0.26472	0.00419		
+size_10_0__bt75a	10.0	BT75A	ok	0.2575	0.0078		
+size_10_0__dd20a	10.0	DD20A	ok	0.25456	0.009269999999999999		
+size_10_0__fd201	10.0	FD201	ok	0.24292000000000002	0.01509		
+size_10_0__fd20x	10.0	FD20X	ok	0.23658	0.018260000000000002		
+size_10_0__fd772	10.0	FD772	refused			java.lang.IllegalArgumentException	Pipe specification is not available: FD772 at nominal diameter 10.0 inch
+size_10_0__gc20a	10.0	GC20A	ok	0.1831	0.045		
+size_10_0__gd20x	10.0	GD20X	ok	0.2091	0.032		
+size_10_0__gd22a	10.0	GD22A	ok	0.21594000000000002	0.028579999999999998		
+size_10_0__ts31a	10.0	TS31A	refused			java.lang.IllegalArgumentException	Pipe specification is not available: TS31A at nominal diameter 10.0 inch
+size_10_0__bc21a	10.0	BC21A	ok	0.25456	0.009269999999999999		
+size_12_0__ed202	12.0	ED202	ok	0.2985	0.0127		
+size_12_0__ld201	12.0	LD201	ok	0.24389999999999995	0.04		
+size_12_0__es301	12.0	ES301	ok	0.29535999999999996	0.01427		
+size_12_0__bd20a	12.0	BD20A	ok	0.3112	0.00635		
+size_12_0__bt75a	12.0	BT75A	ok	0.30713999999999997	0.00838		
+size_12_0__dd20a	12.0	DD20A	ok	0.30483999999999994	0.009529999999999999		
+size_12_0__fd201	12.0	FD201	ok	0.28894	0.01748		
+size_12_0__fd20x	12.0	FD20X	ok	0.28101999999999994	0.02144		
+size_12_0__fd772	12.0	FD772	ok	0.28894	0.01748		
+size_12_0__gc20a	12.0	GC20A	ok	0.22389999999999996	0.05		
+size_12_0__gd20x	12.0	GD20X	ok	0.25189999999999996	0.036		
+size_12_0__gd22a	12.0	GD22A	ok	0.25725999999999993	0.03332		
+size_12_0__ts31a	12.0	TS31A	refused			java.lang.IllegalArgumentException	Pipe specification is not available: TS31A at nominal diameter 12.0 inch
+size_12_0__bc21a	12.0	BC21A	ok	0.30328	0.01031		
+size_14_0__ed202	14.0	ED202	ok	0.32542000000000004	0.01509		
+size_14_0__ld201	14.0	LD201	ok	0.26560000000000006	0.045		
+size_14_0__es301	14.0	ES301	ok	0.32542000000000004	0.01509		
+size_14_0__bd20a	14.0	BD20A	ok	0.34290000000000004	0.00635		
+size_14_0__bt75a	14.0	BT75A	ok	0.33654	0.009529999999999999		
+size_14_0__dd20a	14.0	DD20A	ok	0.33334	0.011130000000000001		
+size_14_0__fd201	14.0	FD201	ok	0.3175	0.01905		
+size_14_0__fd20x	14.0	FD20X	ok	0.3175	0.01905		
+size_14_0__fd772	14.0	FD772	refused			java.lang.IllegalArgumentException	Pipe specification is not available: FD772 at nominal diameter 14.0 inch
+size_14_0__gc20a	14.0	GC20A	refused			java.lang.IllegalArgumentException	Pipe specification is not available: GC20A at nominal diameter 14.0 inch
+size_14_0__gd20x	14.0	GD20X	ok	0.2756	0.04		
+size_14_0__gd22a	14.0	GD22A	refused			java.lang.IllegalArgumentException	Pipe specification is not available: GD22A at nominal diameter 14.0 inch
+size_14_0__ts31a	14.0	TS31A	refused			java.lang.IllegalArgumentException	Pipe specification is not available: TS31A at nominal diameter 14.0 inch
+size_14_0__bc21a	14.0	BC21A	ok	0.33334	0.011130000000000001		
+size_16_0__ed202	16.0	ED202	ok	0.37307999999999997	0.01666		
+size_16_0__ld201	16.0	LD201	ok	0.3064	0.05		
+size_16_0__es301	16.0	ES301	ok	0.37307999999999997	0.01666		
+size_16_0__bd20a	16.0	BD20A	ok	0.3937	0.00635		
+size_16_0__bt75a	16.0	BT75A	ok	0.381	0.0127		
+size_16_0__dd20a	16.0	DD20A	ok	0.381	0.0127		
+size_16_0__fd201	16.0	FD201	ok	0.35402	0.02619		
+size_16_0__fd20x	16.0	FD20X	refused			java.lang.IllegalArgumentException	Pipe specification is not available: FD20X at nominal diameter 16.0 inch
+size_16_0__fd772	16.0	FD772	refused			java.lang.IllegalArgumentException	Pipe specification is not available: FD772 at nominal diameter 16.0 inch
+size_16_0__gc20a	16.0	GC20A	refused			java.lang.IllegalArgumentException	Pipe specification is not available: GC20A at nominal diameter 16.0 inch
+size_16_0__gd20x	16.0	GD20X	refused			java.lang.IllegalArgumentException	Pipe specification is not available: GD20X at nominal diameter 16.0 inch
+size_16_0__gd22a	16.0	GD22A	refused			java.lang.IllegalArgumentException	Pipe specification is not available: GD22A at nominal diameter 16.0 inch
+size_16_0__ts31a	16.0	TS31A	refused			java.lang.IllegalArgumentException	Pipe specification is not available: TS31A at nominal diameter 16.0 inch
+size_16_0__bc21a	16.0	BC21A	ok	0.381	0.0127		
+size_18_0__ed202	18.0	ED202	ok	0.4191	0.01905		
+size_18_0__ld201	18.0	LD201	refused			java.lang.IllegalArgumentException	Pipe specification is not available: LD201 at nominal diameter 18.0 inch
+size_18_0__es301	18.0	ES301	ok	0.4191	0.01905		
+size_18_0__bd20a	18.0	BD20A	ok	0.44136	0.00792		
+size_18_0__bt75a	18.0	BT75A	ok	0.4318	0.0127		
+size_18_0__dd20a	18.0	DD20A	ok	0.42866	0.01427		
+size_18_0__fd201	18.0	FD201	ok	0.39848	0.02936		
+size_18_0__fd20x	18.0	FD20X	refused			java.lang.IllegalArgumentException	Pipe specification is not available: FD20X at nominal diameter 18.0 inch
+size_18_0__fd772	18.0	FD772	refused			java.lang.IllegalArgumentException	Pipe specification is not available: FD772 at nominal diameter 18.0 inch
+size_18_0__gc20a	18.0	GC20A	refused			java.lang.IllegalArgumentException	Pipe specification is not available: GC20A at nominal diameter 18.0 inch
+size_18_0__gd20x	18.0	GD20X	refused			java.lang.IllegalArgumentException	Pipe specification is not available: GD20X at nominal diameter 18.0 inch
+size_18_0__gd22a	18.0	GD22A	refused			java.lang.IllegalArgumentException	Pipe specification is not available: GD22A at nominal diameter 18.0 inch
+size_18_0__ts31a	18.0	TS31A	refused			java.lang.IllegalArgumentException	Pipe specification is not available: TS31A at nominal diameter 18.0 inch
+size_18_0__bc21a	18.0	BC21A	ok	0.42866	0.01427		
+size_20_0__ed202	20.0	ED202	ok	0.46676	0.02062		
+size_20_0__ld201	20.0	LD201	refused			java.lang.IllegalArgumentException	Pipe specification is not available: LD201 at nominal diameter 20.0 inch
+size_20_0__es301	20.0	ES301	ok	0.46676	0.02062		
+size_20_0__bd20a	20.0	BD20A	ok	0.48894	0.009529999999999999		
+size_20_0__bt75a	20.0	BT75A	ok	0.48260000000000003	0.0127		
+size_20_0__dd20a	20.0	DD20A	ok	0.47782	0.01509		
+size_20_0__fd201	20.0	FD201	ok	0.44292	0.03254		
+size_20_0__fd20x	20.0	FD20X	refused			java.lang.IllegalArgumentException	Pipe specification is not available: FD20X at nominal diameter 20.0 inch
+size_20_0__fd772	20.0	FD772	refused			java.lang.IllegalArgumentException	Pipe specification is not available: FD772 at nominal diameter 20.0 inch
+size_20_0__gc20a	20.0	GC20A	refused			java.lang.IllegalArgumentException	Pipe specification is not available: GC20A at nominal diameter 20.0 inch
+size_20_0__gd20x	20.0	GD20X	refused			java.lang.IllegalArgumentException	Pipe specification is not available: GD20X at nominal diameter 20.0 inch
+size_20_0__gd22a	20.0	GD22A	refused			java.lang.IllegalArgumentException	Pipe specification is not available: GD22A at nominal diameter 20.0 inch
+size_20_0__ts31a	20.0	TS31A	refused			java.lang.IllegalArgumentException	Pipe specification is not available: TS31A at nominal diameter 20.0 inch
+size_20_0__bc21a	20.0	BC21A	ok	0.47782	0.01509		
+size_24_0__ed202	24.0	ED202	ok	0.56038	0.02461		
+size_24_0__ld201	24.0	LD201	refused			java.lang.IllegalArgumentException	Pipe specification is not available: LD201 at nominal diameter 24.0 inch
+size_24_0__es301	24.0	ES301	ok	0.56038	0.02461		
+size_24_0__bd20a	24.0	BD20A	ok	0.5905400000000001	0.009529999999999999		
+size_24_0__bt75a	24.0	BT75A	ok	0.58106	0.01427		
+size_24_0__dd20a	24.0	DD20A	ok	0.57464	0.01748		
+size_24_0__fd201	24.0	FD201	ok	0.5318200000000001	0.03889		
+size_24_0__fd20x	24.0	FD20X	refused			java.lang.IllegalArgumentException	Pipe specification is not available: FD20X at nominal diameter 24.0 inch
+size_24_0__fd772	24.0	FD772	refused			java.lang.IllegalArgumentException	Pipe specification is not available: FD772 at nominal diameter 24.0 inch
+size_24_0__gc20a	24.0	GC20A	refused			java.lang.IllegalArgumentException	Pipe specification is not available: GC20A at nominal diameter 24.0 inch
+size_24_0__gd20x	24.0	GD20X	refused			java.lang.IllegalArgumentException	Pipe specification is not available: GD20X at nominal diameter 24.0 inch
+size_24_0__gd22a	24.0	GD22A	refused			java.lang.IllegalArgumentException	Pipe specification is not available: GD22A at nominal diameter 24.0 inch
+size_24_0__ts31a	24.0	TS31A	refused			java.lang.IllegalArgumentException	Pipe specification is not available: TS31A at nominal diameter 24.0 inch
+size_24_0__bc21a	24.0	BC21A	ok	0.57464	0.01748		
+size_26_0__ed202	26.0	ED202	refused			java.lang.IllegalArgumentException	Pipe specification is not available: ED202 at nominal diameter 26.0 inch
+size_26_0__ld201	26.0	LD201	refused			java.lang.IllegalArgumentException	Pipe specification is not available: LD201 at nominal diameter 26.0 inch
+size_26_0__es301	26.0	ES301	refused			java.lang.IllegalArgumentException	Pipe specification is not available: ES301 at nominal diameter 26.0 inch
+size_26_0__bd20a	26.0	BD20A	refused			java.lang.IllegalArgumentException	Pipe specification is not available: BD20A at nominal diameter 26.0 inch
+size_26_0__bt75a	26.0	BT75A	refused			java.lang.IllegalArgumentException	Pipe specification is not available: BT75A at nominal diameter 26.0 inch
+size_26_0__dd20a	26.0	DD20A	refused			java.lang.IllegalArgumentException	Pipe specification is not available: DD20A at nominal diameter 26.0 inch
+size_26_0__fd201	26.0	FD201	refused			java.lang.IllegalArgumentException	Pipe specification is not available: FD201 at nominal diameter 26.0 inch
+size_26_0__fd20x	26.0	FD20X	refused			java.lang.IllegalArgumentException	Pipe specification is not available: FD20X at nominal diameter 26.0 inch
+size_26_0__fd772	26.0	FD772	refused			java.lang.IllegalArgumentException	Pipe specification is not available: FD772 at nominal diameter 26.0 inch
+size_26_0__gc20a	26.0	GC20A	refused			java.lang.IllegalArgumentException	Pipe specification is not available: GC20A at nominal diameter 26.0 inch
+size_26_0__gd20x	26.0	GD20X	refused			java.lang.IllegalArgumentException	Pipe specification is not available: GD20X at nominal diameter 26.0 inch
+size_26_0__gd22a	26.0	GD22A	refused			java.lang.IllegalArgumentException	Pipe specification is not available: GD22A at nominal diameter 26.0 inch
+size_26_0__ts31a	26.0	TS31A	refused			java.lang.IllegalArgumentException	Pipe specification is not available: TS31A at nominal diameter 26.0 inch
+size_26_0__bc21a	26.0	BC21A	refused			java.lang.IllegalArgumentException	Pipe specification is not available: BC21A at nominal diameter 26.0 inch
+size_28_0__ed202	28.0	ED202	refused			java.lang.IllegalArgumentException	Pipe specification is not available: ED202 at nominal diameter 28.0 inch
+size_28_0__ld201	28.0	LD201	refused			java.lang.IllegalArgumentException	Pipe specification is not available: LD201 at nominal diameter 28.0 inch
+size_28_0__es301	28.0	ES301	refused			java.lang.IllegalArgumentException	Pipe specification is not available: ES301 at nominal diameter 28.0 inch
+size_28_0__bd20a	28.0	BD20A	refused			java.lang.IllegalArgumentException	Pipe specification is not available: BD20A at nominal diameter 28.0 inch
+size_28_0__bt75a	28.0	BT75A	refused			java.lang.IllegalArgumentException	Pipe specification is not available: BT75A at nominal diameter 28.0 inch
+size_28_0__dd20a	28.0	DD20A	refused			java.lang.IllegalArgumentException	Pipe specification is not available: DD20A at nominal diameter 28.0 inch
+size_28_0__fd201	28.0	FD201	refused			java.lang.IllegalArgumentException	Pipe specification is not available: FD201 at nominal diameter 28.0 inch
+size_28_0__fd20x	28.0	FD20X	refused			java.lang.IllegalArgumentException	Pipe specification is not available: FD20X at nominal diameter 28.0 inch
+size_28_0__fd772	28.0	FD772	refused			java.lang.IllegalArgumentException	Pipe specification is not available: FD772 at nominal diameter 28.0 inch
+size_28_0__gc20a	28.0	GC20A	refused			java.lang.IllegalArgumentException	Pipe specification is not available: GC20A at nominal diameter 28.0 inch
+size_28_0__gd20x	28.0	GD20X	refused			java.lang.IllegalArgumentException	Pipe specification is not available: GD20X at nominal diameter 28.0 inch
+size_28_0__gd22a	28.0	GD22A	refused			java.lang.IllegalArgumentException	Pipe specification is not available: GD22A at nominal diameter 28.0 inch
+size_28_0__ts31a	28.0	TS31A	refused			java.lang.IllegalArgumentException	Pipe specification is not available: TS31A at nominal diameter 28.0 inch
+size_28_0__bc21a	28.0	BC21A	refused			java.lang.IllegalArgumentException	Pipe specification is not available: BC21A at nominal diameter 28.0 inch
+size_30_0__ed202	30.0	ED202	refused			java.lang.IllegalArgumentException	Pipe specification is not available: ED202 at nominal diameter 30.0 inch
+size_30_0__ld201	30.0	LD201	refused			java.lang.IllegalArgumentException	Pipe specification is not available: LD201 at nominal diameter 30.0 inch
+size_30_0__es301	30.0	ES301	refused			java.lang.IllegalArgumentException	Pipe specification is not available: ES301 at nominal diameter 30.0 inch
+size_30_0__bd20a	30.0	BD20A	refused			java.lang.IllegalArgumentException	Pipe specification is not available: BD20A at nominal diameter 30.0 inch
+size_30_0__bt75a	30.0	BT75A	refused			java.lang.IllegalArgumentException	Pipe specification is not available: BT75A at nominal diameter 30.0 inch
+size_30_0__dd20a	30.0	DD20A	refused			java.lang.IllegalArgumentException	Pipe specification is not available: DD20A at nominal diameter 30.0 inch
+size_30_0__fd201	30.0	FD201	refused			java.lang.IllegalArgumentException	Pipe specification is not available: FD201 at nominal diameter 30.0 inch
+size_30_0__fd20x	30.0	FD20X	refused			java.lang.IllegalArgumentException	Pipe specification is not available: FD20X at nominal diameter 30.0 inch
+size_30_0__fd772	30.0	FD772	refused			java.lang.IllegalArgumentException	Pipe specification is not available: FD772 at nominal diameter 30.0 inch
+size_30_0__gc20a	30.0	GC20A	refused			java.lang.IllegalArgumentException	Pipe specification is not available: GC20A at nominal diameter 30.0 inch
+size_30_0__gd20x	30.0	GD20X	refused			java.lang.IllegalArgumentException	Pipe specification is not available: GD20X at nominal diameter 30.0 inch
+size_30_0__gd22a	30.0	GD22A	refused			java.lang.IllegalArgumentException	Pipe specification is not available: GD22A at nominal diameter 30.0 inch
+size_30_0__ts31a	30.0	TS31A	refused			java.lang.IllegalArgumentException	Pipe specification is not available: TS31A at nominal diameter 30.0 inch
+size_30_0__bc21a	30.0	BC21A	refused			java.lang.IllegalArgumentException	Pipe specification is not available: BC21A at nominal diameter 30.0 inch
+size_32_0__ed202	32.0	ED202	refused			java.lang.IllegalArgumentException	Pipe specification is not available: ED202 at nominal diameter 32.0 inch
+size_32_0__ld201	32.0	LD201	refused			java.lang.IllegalArgumentException	Pipe specification is not available: LD201 at nominal diameter 32.0 inch
+size_32_0__es301	32.0	ES301	refused			java.lang.IllegalArgumentException	Pipe specification is not available: ES301 at nominal diameter 32.0 inch
+size_32_0__bd20a	32.0	BD20A	refused			java.lang.IllegalArgumentException	Pipe specification is not available: BD20A at nominal diameter 32.0 inch
+size_32_0__bt75a	32.0	BT75A	refused			java.lang.IllegalArgumentException	Pipe specification is not available: BT75A at nominal diameter 32.0 inch
+size_32_0__dd20a	32.0	DD20A	refused			java.lang.IllegalArgumentException	Pipe specification is not available: DD20A at nominal diameter 32.0 inch
+size_32_0__fd201	32.0	FD201	refused			java.lang.IllegalArgumentException	Pipe specification is not available: FD201 at nominal diameter 32.0 inch
+size_32_0__fd20x	32.0	FD20X	refused			java.lang.IllegalArgumentException	Pipe specification is not available: FD20X at nominal diameter 32.0 inch
+size_32_0__fd772	32.0	FD772	refused			java.lang.IllegalArgumentException	Pipe specification is not available: FD772 at nominal diameter 32.0 inch
+size_32_0__gc20a	32.0	GC20A	refused			java.lang.IllegalArgumentException	Pipe specification is not available: GC20A at nominal diameter 32.0 inch
+size_32_0__gd20x	32.0	GD20X	refused			java.lang.IllegalArgumentException	Pipe specification is not available: GD20X at nominal diameter 32.0 inch
+size_32_0__gd22a	32.0	GD22A	refused			java.lang.IllegalArgumentException	Pipe specification is not available: GD22A at nominal diameter 32.0 inch
+size_32_0__ts31a	32.0	TS31A	refused			java.lang.IllegalArgumentException	Pipe specification is not available: TS31A at nominal diameter 32.0 inch
+size_32_0__bc21a	32.0	BC21A	refused			java.lang.IllegalArgumentException	Pipe specification is not available: BC21A at nominal diameter 32.0 inch
+size_36_0__ed202	36.0	ED202	refused			java.lang.IllegalArgumentException	Pipe specification is not available: ED202 at nominal diameter 36.0 inch
+size_36_0__ld201	36.0	LD201	refused			java.lang.IllegalArgumentException	Pipe specification is not available: LD201 at nominal diameter 36.0 inch
+size_36_0__es301	36.0	ES301	refused			java.lang.IllegalArgumentException	Pipe specification is not available: ES301 at nominal diameter 36.0 inch
+size_36_0__bd20a	36.0	BD20A	refused			java.lang.IllegalArgumentException	Pipe specification is not available: BD20A at nominal diameter 36.0 inch
+size_36_0__bt75a	36.0	BT75A	refused			java.lang.IllegalArgumentException	Pipe specification is not available: BT75A at nominal diameter 36.0 inch
+size_36_0__dd20a	36.0	DD20A	refused			java.lang.IllegalArgumentException	Pipe specification is not available: DD20A at nominal diameter 36.0 inch
+size_36_0__fd201	36.0	FD201	refused			java.lang.IllegalArgumentException	Pipe specification is not available: FD201 at nominal diameter 36.0 inch
+size_36_0__fd20x	36.0	FD20X	refused			java.lang.IllegalArgumentException	Pipe specification is not available: FD20X at nominal diameter 36.0 inch
+size_36_0__fd772	36.0	FD772	refused			java.lang.IllegalArgumentException	Pipe specification is not available: FD772 at nominal diameter 36.0 inch
+size_36_0__gc20a	36.0	GC20A	refused			java.lang.IllegalArgumentException	Pipe specification is not available: GC20A at nominal diameter 36.0 inch
+size_36_0__gd20x	36.0	GD20X	refused			java.lang.IllegalArgumentException	Pipe specification is not available: GD20X at nominal diameter 36.0 inch
+size_36_0__gd22a	36.0	GD22A	refused			java.lang.IllegalArgumentException	Pipe specification is not available: GD22A at nominal diameter 36.0 inch
+size_36_0__ts31a	36.0	TS31A	refused			java.lang.IllegalArgumentException	Pipe specification is not available: TS31A at nominal diameter 36.0 inch
+size_36_0__bc21a	36.0	BC21A	refused			java.lang.IllegalArgumentException	Pipe specification is not available: BC21A at nominal diameter 36.0 inch
+size_40_0__ed202	40.0	ED202	refused			java.lang.IllegalArgumentException	Pipe specification is not available: ED202 at nominal diameter 40.0 inch
+size_40_0__ld201	40.0	LD201	refused			java.lang.IllegalArgumentException	Pipe specification is not available: LD201 at nominal diameter 40.0 inch
+size_40_0__es301	40.0	ES301	refused			java.lang.IllegalArgumentException	Pipe specification is not available: ES301 at nominal diameter 40.0 inch
+size_40_0__bd20a	40.0	BD20A	refused			java.lang.IllegalArgumentException	Pipe specification is not available: BD20A at nominal diameter 40.0 inch
+size_40_0__bt75a	40.0	BT75A	refused			java.lang.IllegalArgumentException	Pipe specification is not available: BT75A at nominal diameter 40.0 inch
+size_40_0__dd20a	40.0	DD20A	refused			java.lang.IllegalArgumentException	Pipe specification is not available: DD20A at nominal diameter 40.0 inch
+size_40_0__fd201	40.0	FD201	refused			java.lang.IllegalArgumentException	Pipe specification is not available: FD201 at nominal diameter 40.0 inch
+size_40_0__fd20x	40.0	FD20X	refused			java.lang.IllegalArgumentException	Pipe specification is not available: FD20X at nominal diameter 40.0 inch
+size_40_0__fd772	40.0	FD772	refused			java.lang.IllegalArgumentException	Pipe specification is not available: FD772 at nominal diameter 40.0 inch
+size_40_0__gc20a	40.0	GC20A	refused			java.lang.IllegalArgumentException	Pipe specification is not available: GC20A at nominal diameter 40.0 inch
+size_40_0__gd20x	40.0	GD20X	refused			java.lang.IllegalArgumentException	Pipe specification is not available: GD20X at nominal diameter 40.0 inch
+size_40_0__gd22a	40.0	GD22A	refused			java.lang.IllegalArgumentException	Pipe specification is not available: GD22A at nominal diameter 40.0 inch
+size_40_0__ts31a	40.0	TS31A	refused			java.lang.IllegalArgumentException	Pipe specification is not available: TS31A at nominal diameter 40.0 inch
+size_40_0__bc21a	40.0	BC21A	refused			java.lang.IllegalArgumentException	Pipe specification is not available: BC21A at nominal diameter 40.0 inch
+lowercase_schedule	8.0	ld201	ok	0.1551	0.032		
+trimmed_schedule	8.0	  LD201  	ok	0.1551	0.032		
+zero_diameter	0.0	LD201	refused			java.lang.IllegalArgumentException	Nominal pipe diameter must be finite and positive: 0.0
+negative_diameter	-1.0	LD201	refused			java.lang.IllegalArgumentException	Nominal pipe diameter must be finite and positive: -1.0
+nan_diameter	NaN	LD201	refused			java.lang.IllegalArgumentException	Nominal pipe diameter must be finite and positive: NaN
+positive_infinite_diameter	Infinity	LD201	refused			java.lang.IllegalArgumentException	Nominal pipe diameter must be finite and positive: Infinity
+negative_infinite_diameter	-Infinity	LD201	refused			java.lang.IllegalArgumentException	Nominal pipe diameter must be finite and positive: -Infinity
+blank_schedule	8.0		refused			java.lang.IllegalArgumentException	Pipe specification must be provided for nominal diameter 8.0
+whitespace_schedule	8.0	   	refused			java.lang.IllegalArgumentException	Pipe specification must be provided for nominal diameter 8.0
+unknown_schedule	8.0	XYZ	refused			java.lang.IllegalArgumentException	Unknown pipe specification XYZ at nominal diameter 8.0 inch
+id_schedule	8.0	ID	refused			java.lang.IllegalArgumentException	Unknown pipe specification ID at nominal diameter 8.0 inch
+size_schedule	8.0	Size	refused			java.lang.IllegalArgumentException	Unknown pipe specification Size at nominal diameter 8.0 inch
+od_schedule	8.0	OD	refused			java.lang.IllegalArgumentException	Unknown pipe specification OD at nominal diameter 8.0 inch
+empty_size_5	5.0	LD201	refused			java.lang.IllegalArgumentException	Pipe specification is not available: LD201 at nominal diameter 5.0 inch
+empty_size_26	26.0	LD201	refused			java.lang.IllegalArgumentException	Pipe specification is not available: LD201 at nominal diameter 26.0 inch
+near_miss_size	6.0000001	LD201	refused			java.lang.IllegalArgumentException	No pipe data for LD201 at nominal diameter 6.0000001 inch

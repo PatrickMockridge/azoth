@@ -502,6 +502,7 @@
   - [Pipe](./process/pipe.md)
   - [Pipe fire rupture](./process/pipe_fire_rupture.md)
   - [Pipe fire-rupture material](./process/pipe_fire_rupture_material.md)
+  - [Pipe inside diameter and wall thickness from a nominal size and schedule](./process/pipe_specification.md)
   - [Pipeline pressure protection](./process/pipeline_pressure_protection.md)
   - [Gas-line flow-induced vibration screening](./process/piping_fiv_gas.md)
   - [Liquid-line flow-induced vibration screening](./process/piping_fiv_liquid.md)

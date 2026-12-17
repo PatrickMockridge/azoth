@@ -104,6 +104,7 @@ from azoth.core.result import (
     PipeFireRuptureResult,
     PipelinePressureProtectionResult,
     PipeResult,
+    PipeSpecificationResult,
     PipingFivGasResult,
     PipingFivLiquidResult,
     PlugFlowReactorResult,
@@ -273,6 +274,7 @@ __all__ = [
     "pipe",
     "pipe_fire_rupture",
     "pipe_fire_rupture_material",
+    "pipe_specification",
     "pipeline_pressure_protection",
     "piping_fiv_gas",
     "piping_fiv_liquid",
@@ -458,6 +460,7 @@ _CHECK_VALVE_LEAK_RELIEF = "process.check_valve_leak_relief"
 _BLOWDOWN_PRESSURE_PROFILE = "process.blowdown_pressure_profile"
 _PIPE_FIRE_RUPTURE = "process.pipe_fire_rupture"
 _PIPE_FIRE_RUPTURE_MATERIAL = "process.pipe_fire_rupture_material"
+_PIPE_SPECIFICATION = "process.pipe_specification"
 _VESSEL_RUPTURE = "process.vessel_rupture"
 _SEMENOV_SELF_HEATING = "process.semenov_self_heating"
 _SELF_HEATING_INDUCTION = "process.self_heating_induction"
@@ -6148,6 +6151,28 @@ def blowdown_pressure_profile(
         time=time,
         interpolation_mode=interpolation_mode,
         gauge_offset=gauge_offset,
+    )
+
+
+def pipe_specification(
+    nominal_diameter: Q,
+    schedule: str,
+) -> PipeSpecificationResult:
+    """The inside diameter and wall thickness for a nominal pipe size and schedule.
+
+    The ``PIPEDATA`` lookup by nominal size and schedule column, with the class's
+    validation and arithmetic: ``inside_diameter = OD - 2 * wall_thickness``.
+
+    Raises:
+        InvalidInputError: for a non-positive or non-finite diameter, a blank or unknown
+            schedule, a size absent from the table, a blank schedule cell, or dimensions
+            that do not leave a positive inside diameter.
+
+    See :func:`azoth.process.reference.pipe_specification`.
+    """
+    return resolve(_PIPE_SPECIFICATION)(  # type: ignore[no-any-return]
+        nominal_diameter=nominal_diameter,
+        schedule=schedule,
     )
 
 

@@ -8110,6 +8110,12 @@ class PipeFireRuptureMaterialResult:
     warnings: list[Warning]
 
 @final
+class PipeSpecificationResult:
+    inside_diameter: Qty
+    wall_thickness: Qty
+    warnings: list[Warning]
+
+@final
 class PipelinePressureProtectionResult:
     max_incidental_pressure: Qty
     design_margin: Qty
@@ -14178,6 +14184,7 @@ def pipe_fire_rupture_material(
     correction_strain_rate: float | None = None,
     correction_limit_temperature: float | None = None,
 ) -> PipeFireRuptureMaterialResult: ...
+def pipe_specification(nominal_diameter: float, schedule: str) -> PipeSpecificationResult: ...
 def pipeline_pressure_protection(
     max_source_pressure: float,
     design_pressure: float,

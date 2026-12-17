@@ -1,0 +1,111 @@
+model = "process.pipe_specification"
+
+[[cases]]
+id = "half_inch_ld201"
+tolerance = 1.0e-12
+source = "`validation/neqsim/captures/pipe_specification_probe.tsv`, `size_0_5__ld201`: 0.5 in nominal, LD201 3.73 mm wall on a 21.3 mm OD."
+[cases.inputs]
+nominal_diameter = 0.5
+schedule = "LD201"
+[cases.expected]
+inside_diameter = 0.01384
+wall_thickness = 0.00373
+
+[[cases]]
+id = "two_inch_ld201"
+tolerance = 1.0e-12
+source = "`validation/neqsim/captures/pipe_specification_probe.tsv`, `size_2_0__ld201`: 2.0 in nominal, LD201 8.74 mm wall on a 60.3 mm OD."
+[cases.inputs]
+nominal_diameter = 2.0
+schedule = "LD201"
+[cases.expected]
+inside_diameter = 0.04282
+wall_thickness = 0.00874
+
+[[cases]]
+id = "six_inch_ed202"
+tolerance = 1.0e-12
+source = "`validation/neqsim/captures/pipe_specification_probe.tsv`, `size_6_0__ed202`: 6.0 in nominal, ED202 7.11 mm wall on a 168.3 mm OD."
+[cases.inputs]
+nominal_diameter = 6.0
+schedule = "ED202"
+[cases.expected]
+inside_diameter = 0.15408
+wall_thickness = 0.00711
+
+[[cases]]
+id = "eight_inch_ld201"
+tolerance = 1.0e-12
+source = "`validation/neqsim/captures/pipe_specification_probe.tsv`, `size_8_0__ld201`: 8.0 in nominal, LD201 32 mm wall on a 219.1 mm OD."
+[cases.inputs]
+nominal_diameter = 8.0
+schedule = "LD201"
+[cases.expected]
+inside_diameter = 0.1551
+wall_thickness = 0.032
+
+[[cases]]
+id = "eight_inch_lowercase_schedule"
+tolerance = 1.0e-12
+source = "`validation/neqsim/captures/pipe_specification_probe.tsv`, `lowercase_schedule`: the pinned class matches the schedule label ASCII case-insensitively."
+[cases.inputs]
+nominal_diameter = 8.0
+schedule = "ld201"
+[cases.expected]
+inside_diameter = 0.1551
+wall_thickness = 0.032
+
+[[cases]]
+id = "eight_inch_trimmed_schedule"
+tolerance = 1.0e-12
+source = "`validation/neqsim/captures/pipe_specification_probe.tsv`, `trimmed_schedule`: surrounding whitespace is trimmed before the column match."
+[cases.inputs]
+nominal_diameter = 8.0
+schedule = "  LD201  "
+[cases.expected]
+inside_diameter = 0.1551
+wall_thickness = 0.032
+
+[[cases]]
+id = "ten_inch_fd201"
+tolerance = 1.0e-12
+source = "`validation/neqsim/captures/pipe_specification_probe.tsv`, `size_10_0__fd201`: 10.0 in nominal, FD201 15.09 mm wall on a 273.1 mm OD."
+[cases.inputs]
+nominal_diameter = 10.0
+schedule = "FD201"
+[cases.expected]
+inside_diameter = 0.24292000000000002
+wall_thickness = 0.01509
+
+[[cases]]
+id = "twelve_inch_fd772"
+tolerance = 1.0e-12
+source = "`validation/neqsim/captures/pipe_specification_probe.tsv`, `size_12_0__fd772`: FD772 is populated only at 12.0 in (17.48 mm on a 323.9 mm OD)."
+[cases.inputs]
+nominal_diameter = 12.0
+schedule = "FD772"
+[cases.expected]
+inside_diameter = 0.28894
+wall_thickness = 0.01748
+
+[[cases]]
+id = "sixteen_inch_bc21a"
+tolerance = 1.0e-12
+source = "`validation/neqsim/captures/pipe_specification_probe.tsv`, `size_16_0__bc21a`: 16.0 in nominal, BC21A 12.7 mm wall on a 406.4 mm OD."
+[cases.inputs]
+nominal_diameter = 16.0
+schedule = "BC21A"
+[cases.expected]
+inside_diameter = 0.381
+wall_thickness = 0.0127
+
+[[cases]]
+id = "twenty_inch_bd20a"
+tolerance = 1.0e-12
+source = "`validation/neqsim/captures/pipe_specification_probe.tsv`, `size_20_0__bd20a`: 20.0 in nominal, BD20A 9.53 mm wall on a 508 mm OD."
+[cases.inputs]
+nominal_diameter = 20.0
+schedule = "BD20A"
+[cases.expected]
+inside_diameter = 0.48894
+wall_thickness = 0.009529999999999999
