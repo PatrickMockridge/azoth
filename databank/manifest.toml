@@ -1242,10 +1242,13 @@ as = "kijsrk"
 unit = "neqsim-internal"
 [[upstreams.files.columns]]
 name = "KIJTSRK"
-disposition = "vendored"
+disposition = "used"
 as = "kijtsrk"
 unit = "neqsim-internal"
-reason = "not-ported: temperature-dependent SRK parameters; NeqSim's `thermo/mixingrule/`"
+reason = """\
+    used: read by `eos.classic_t_phase` for the SRK cubic, as
+    `EosMixingRuleHandler$ClassicSRKT`'s temperature coefficient
+    (`setMixingRule(8)` and `setMixingRule(12)`). Nine of the 1,302 rows are non-zero."""
 [[upstreams.files.columns]]
 name = "KIJTType"
 disposition = "dropped"
@@ -1257,10 +1260,13 @@ as = "kij_pr"
 unit = "dimensionless"
 [[upstreams.files.columns]]
 name = "KIJTPR"
-disposition = "vendored"
+disposition = "used"
 as = "kijtpr"
 unit = "neqsim-internal"
-reason = "not-ported: temperature-dependent `kij`; NeqSim's `thermo/mixingrule/`"
+reason = """\
+    used: read by `eos.classic_t_phase` for the PR cubic, as
+    `EosMixingRuleHandler$ClassicSRKT`'s temperature coefficient
+    (`setMixingRule(8)` and `setMixingRule(12)`). Eleven of the 1,302 rows are non-zero."""
 [[upstreams.files.columns]]
 name = "KIJPCSAFT"
 disposition = "used"
@@ -1375,56 +1381,61 @@ as = "hvgjit"
 unit = "neqsim-internal"
 [[upstreams.files.columns]]
 name = "GIJVISCT"
-disposition = "dropped"
-reason = "not-ported: the temperature-dependent Grunberg-Nissan parameter; NeqSim's `thermo/mixingrule/PhysicalPropertyMixingRule`"
+disposition = "used"
+as = "gijvisct"
+unit = "1/K"
+reason = """\
+    used: read by `eos.aqueous_viscosity` as `PhysicalPropertyMixingRule`'s `GijDecay`,
+    applying `Gij(T) = Gij * exp(-GijDecay * (T - 298.15))`. Methanol/water is
+    `0.01174859` and water/MEG `0.00871077`; every other pair is zero."""
 [[upstreams.files.columns]]
 name = "HVTYPE_SRK"
 disposition = "dropped"
-reason = "not-ported: the SRK Huron-Vidal parameter set; NeqSim's `thermo/mixingrule/EosMixingRuleHandler`"
+reason = "empty-upstream: zero non-empty cells across all 1,302 rows of `INTER.csv`"
 [[upstreams.files.columns]]
 name = "HVALPHA_SRK"
 disposition = "dropped"
-reason = "not-ported: the SRK Huron-Vidal parameter set; NeqSim's `thermo/mixingrule/EosMixingRuleHandler`"
+reason = "empty-upstream: zero non-empty cells across all 1,302 rows of `INTER.csv`"
 [[upstreams.files.columns]]
 name = "HVGIJ_SRK"
 disposition = "dropped"
-reason = "not-ported: the SRK Huron-Vidal parameter set; NeqSim's `thermo/mixingrule/EosMixingRuleHandler`"
+reason = "empty-upstream: zero non-empty cells across all 1,302 rows of `INTER.csv`"
 [[upstreams.files.columns]]
 name = "HVGJI_SRK"
 disposition = "dropped"
-reason = "not-ported: the SRK Huron-Vidal parameter set; NeqSim's `thermo/mixingrule/EosMixingRuleHandler`"
+reason = "empty-upstream: zero non-empty cells across all 1,302 rows of `INTER.csv`"
 [[upstreams.files.columns]]
 name = "HVGIJT_SRK"
 disposition = "dropped"
-reason = "not-ported: the SRK Huron-Vidal parameter set; NeqSim's `thermo/mixingrule/EosMixingRuleHandler`"
+reason = "empty-upstream: zero non-empty cells across all 1,302 rows of `INTER.csv`"
 [[upstreams.files.columns]]
 name = "HVGJIT_SRK"
 disposition = "dropped"
-reason = "not-ported: the SRK Huron-Vidal parameter set; NeqSim's `thermo/mixingrule/EosMixingRuleHandler`"
+reason = "empty-upstream: zero non-empty cells across all 1,302 rows of `INTER.csv`"
 [[upstreams.files.columns]]
 name = "HVTYPE_PR"
 disposition = "dropped"
-reason = "not-ported: the PR Huron-Vidal parameter set; NeqSim's `thermo/mixingrule/EosMixingRuleHandler`"
+reason = "unread-upstream: one non-empty cell (water/MEG) in `INTER.csv`, and no class in the pinned jar names the column"
 [[upstreams.files.columns]]
 name = "HVALPHA_PR"
 disposition = "dropped"
-reason = "not-ported: the PR Huron-Vidal parameter set; NeqSim's `thermo/mixingrule/EosMixingRuleHandler`"
+reason = "unread-upstream: one non-empty cell (water/MEG) in `INTER.csv`, and no class in the pinned jar names the column"
 [[upstreams.files.columns]]
 name = "HVGIJ_PR"
 disposition = "dropped"
-reason = "not-ported: the PR Huron-Vidal parameter set; NeqSim's `thermo/mixingrule/EosMixingRuleHandler`"
+reason = "unread-upstream: one non-empty cell (water/MEG) in `INTER.csv`, and no class in the pinned jar names the column"
 [[upstreams.files.columns]]
 name = "HVGJI_PR"
 disposition = "dropped"
-reason = "not-ported: the PR Huron-Vidal parameter set; NeqSim's `thermo/mixingrule/EosMixingRuleHandler`"
+reason = "unread-upstream: one non-empty cell (water/MEG) in `INTER.csv`, and no class in the pinned jar names the column"
 [[upstreams.files.columns]]
 name = "HVGIJT_PR"
 disposition = "dropped"
-reason = "not-ported: the PR Huron-Vidal parameter set; NeqSim's `thermo/mixingrule/EosMixingRuleHandler`"
+reason = "unread-upstream: one non-empty cell (water/MEG) in `INTER.csv`, and no class in the pinned jar names the column"
 [[upstreams.files.columns]]
 name = "HVGJIT_PR"
 disposition = "dropped"
-reason = "not-ported: the PR Huron-Vidal parameter set; NeqSim's `thermo/mixingrule/EosMixingRuleHandler`"
+reason = "unread-upstream: one non-empty cell (water/MEG) in `INTER.csv`, and no class in the pinned jar names the column"
 
 [[upstreams.files.columns]]
 name = "WSGIJT"
@@ -1445,22 +1456,29 @@ as = "cpakij_srk"
 unit = "neqsim-internal"
 [[upstreams.files.columns]]
 name = "cpakijT_SRK"
-disposition = "vendored"
+disposition = "used"
 as = "cpakijt_srk"
 unit = "neqsim-internal"
-reason = "not-ported: CPA association; NeqSim's `CPAMixingRuleHandler` and `PhaseCPAInterface`"
+reason = """\
+    used: read by the ported CPA mixing paths through `databank::cpa_kij_t` and
+    `eos.furst_electrolyte_phase`; NeqSim's `EosMixingRuleHandler` adds it as
+    `kij(T) = kij + cpakijT_SRK * T`."""
 [[upstreams.files.columns]]
 name = "cpakijx_SRK"
-disposition = "vendored"
+disposition = "used"
 as = "cpakijx_srk"
 unit = "neqsim-internal"
-reason = "not-ported: CPA association; NeqSim's `CPAMixingRuleHandler` and `PhaseCPAInterface`"
+reason = """\
+    used: read by the ported CPA mixing paths through `databank::cpa_kij_x` and
+    `eos.electrolyte_cpa_statoil_phase`, the `i -> j` directional interaction."""
 [[upstreams.files.columns]]
 name = "cpakjix_SRK"
-disposition = "vendored"
+disposition = "used"
 as = "cpakjix_srk"
 unit = "neqsim-internal"
-reason = "not-ported: CPA association; NeqSim's `CPAMixingRuleHandler` and `PhaseCPAInterface`"
+reason = """\
+    used: read by the ported CPA mixing paths through `databank::cpa_kij_ji` and
+    `eos.electrolyte_cpa_statoil_phase`, the `j -> i` directional interaction."""
 [[upstreams.files.columns]]
 name = "cpakijxT_SRK"
 disposition = "dropped"

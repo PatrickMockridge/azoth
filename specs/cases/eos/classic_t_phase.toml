@@ -1,0 +1,153 @@
+model = "eos.classic_t_phase"
+[[cases]]
+id = "pr_relative_water_methane_gas"
+tolerance = 1e-09
+source = "`SystemPrEos` with `setMixingRule(8)`, water/methane 0.1/0.9 at 350 K and 50 bar, forced gas, from `validation/neqsim/captures/classic_t_mixing_probe.tsv`."
+[cases.inputs]
+components = ["water", "methane"]
+T = 350.0
+P = 5000000.0
+x = [0.1, 0.9]
+cubic = "pr"
+form = "relative_temperature"
+compressed_phase = "vapour"
+[cases.expected]
+z_factor = 0.9264548440556443
+ln_phi = [-0.2755535129722012, -0.055572903125978075]
+h_res = -587.299105274697
+s_res = -1.0330366024839448
+cp_res = 2.019910480858543
+molar_volume = 0.0005392081581783446
+[[cases]]
+id = "pr_inverse_water_methane_gas"
+tolerance = 1e-09
+source = "The same fluid with `setMixingRule(12)` (`ClassicSRKT(1)`), from the same capture."
+[cases.inputs]
+components = ["water", "methane"]
+T = 350.0
+P = 5000000.0
+x = [0.1, 0.9]
+cubic = "pr"
+form = "inverse_temperature"
+compressed_phase = "vapour"
+[cases.expected]
+z_factor = 0.9438695930705553
+ln_phi = [-0.11849106295264003, -0.05394656476845051]
+h_res = -680.6650190953487
+s_res = -1.4425552508312096
+cp_res = 3.6172450198780304
+molar_volume = 0.0005493437571249288
+[[cases]]
+id = "srk_relative_water_megpvtsim19_liquid"
+tolerance = 1e-09
+source = "`SystemSrkEos` with `setMixingRule(8)`, water/MEGPVTsim19 0.5/0.5 at 300 K and 1 bar, forced liquid, from the same capture."
+[cases.inputs]
+components = ["water", "MEGPVTsim19"]
+T = 300.0
+P = 100000.0
+x = [0.5, 0.5]
+cubic = "srk"
+form = "relative_temperature"
+compressed_phase = "liquid"
+[cases.expected]
+z_factor = 0.0017479903675543102
+ln_phi = [-3.7649435836264296, -8.80850602880762]
+h_res = -45880.2110163484
+s_res = -100.66330158674005
+cp_res = 18.0212681874973
+molar_volume = 4.360079898658615e-05
+[[cases]]
+id = "srk_inverse_water_megpvtsim19_liquid"
+tolerance = 1e-09
+source = "The same fluid with `setMixingRule(12)`, from the same capture."
+[cases.inputs]
+components = ["water", "MEGPVTsim19"]
+T = 300.0
+P = 100000.0
+x = [0.5, 0.5]
+cubic = "srk"
+form = "inverse_temperature"
+compressed_phase = "liquid"
+[cases.expected]
+z_factor = 0.0017533788084021648
+ln_phi = [-3.234008911973209, -8.607374270515237]
+h_res = -54955.67731536122
+s_res = -133.9582252100153
+cp_res = 63.52055938300237
+molar_volume = 4.373520494820889e-05
+[[cases]]
+id = "pr_relative_methane_ethane_gas"
+tolerance = 1e-09
+source = "A zero-slope pair, methane/ethane 0.7/0.3 at 300 K and 50 bar, forced gas, `SystemPrEos` with `setMixingRule(8)`, from the same capture."
+[cases.inputs]
+components = ["methane", "ethane"]
+T = 300.0
+P = 5000000.0
+x = [0.7, 0.3]
+cubic = "pr"
+form = "relative_temperature"
+compressed_phase = "vapour"
+[cases.expected]
+z_factor = 0.8249812980709063
+ln_phi = [-0.09229114545297139, -0.37876335652612647]
+h_res = -1484.4340555320598
+s_res = -3.466203584904598
+cp_res = 10.56470514967209
+molar_volume = 0.00041155654416116127
+[[cases]]
+id = "pr_inverse_methane_ethane_gas"
+tolerance = 1e-09
+source = "The same zero-slope fluid with `setMixingRule(12)`, from the same capture."
+[cases.inputs]
+components = ["methane", "ethane"]
+T = 300.0
+P = 5000000.0
+x = [0.7, 0.3]
+cubic = "pr"
+form = "inverse_temperature"
+compressed_phase = "vapour"
+[cases.expected]
+z_factor = 0.8249812980709063
+ln_phi = [-0.09229114545297139, -0.37876335652612647]
+h_res = -1484.4340555320598
+s_res = -3.466203584904598
+cp_res = 10.56470514967209
+molar_volume = 0.00041155654416116127
+[[cases]]
+id = "srk_relative_methane_ethane_gas"
+tolerance = 1e-09
+source = "The same zero-slope fluid with `SystemSrkEos` and `setMixingRule(8)`, from the same capture."
+[cases.inputs]
+components = ["methane", "ethane"]
+T = 300.0
+P = 5000000.0
+x = [0.7, 0.3]
+cubic = "srk"
+form = "relative_temperature"
+compressed_phase = "vapour"
+[cases.expected]
+z_factor = 0.8504633625570723
+ln_phi = [-0.06825685247792732, -0.3413624349816345]
+h_res = -1407.171951054274
+s_res = -3.441836352680247
+cp_res = 10.712009427782228
+molar_volume = 0.0004242687237251603
+[[cases]]
+id = "srk_inverse_methane_ethane_gas"
+tolerance = 1e-09
+source = "The same zero-slope fluid with `SystemSrkEos` and `setMixingRule(12)`, from the same capture."
+[cases.inputs]
+components = ["methane", "ethane"]
+T = 300.0
+P = 5000000.0
+x = [0.7, 0.3]
+cubic = "srk"
+form = "inverse_temperature"
+compressed_phase = "vapour"
+[cases.expected]
+z_factor = 0.8504633625570723
+ln_phi = [-0.06825685247792732, -0.3413624349816345]
+h_res = -1407.171951054274
+s_res = -3.441836352680247
+cp_res = 10.712009427782228
+molar_volume = 0.0004242687237251603

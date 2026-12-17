@@ -5405,6 +5405,79 @@ impl From<&azoth_eos::results::ChungViscosityResult> for PyChungViscosityResult 
         }
     }
 }
+/// Result of `eos.classic_t_phase`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "ClassicTPhaseResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyClassicTPhaseResult {
+    /// the compressibility factor at the chosen root
+    #[pyo3(get)]
+    pub z_factor: f64,
+    /// the fugacity coefficients, as logarithms, at the chosen root
+    #[pyo3(get)]
+    pub ln_phi: Vec<f64>,
+    /// the residual enthalpy, real minus ideal gas at the same temperature, pressure and composition
+    #[pyo3(get)]
+    pub h_res: PyQty,
+    /// the residual entropy, real minus ideal gas at the same temperature, pressure and composition
+    #[pyo3(get)]
+    pub s_res: PyQty,
+    /// the residual isobaric heat capacity
+    #[pyo3(get)]
+    pub cp_res: PyQty,
+    /// the phase's molar volume, `Z R T / P`
+    #[pyo3(get)]
+    pub molar_volume: PyQty,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyClassicTPhaseResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "ClassicTPhaseResult(z_factor={:?}, ln_phi={:?}, h_res={:?}, s_res={:?}, cp_res={:?}, molar_volume={:?}, {} warning(s))",
+            self.z_factor,
+            self.ln_phi,
+            self.h_res,
+            self.s_res,
+            self.cp_res,
+            self.molar_volume,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::ClassicTPhaseResult> for PyClassicTPhaseResult {
+    fn from(r: &azoth_eos::results::ClassicTPhaseResult) -> Self {
+        Self {
+            z_factor: r.z_factor,
+            ln_phi: r.ln_phi.clone(),
+            h_res: PyQty {
+                magnitude_si: r.h_res.value,
+                unit: "J/mol".to_string(),
+            },
+            s_res: PyQty {
+                magnitude_si: r.s_res.value,
+                unit: "J/(mol*K)".to_string(),
+            },
+            cp_res: PyQty {
+                magnitude_si: r.cp_res.value,
+                unit: "J/(mol*K)".to_string(),
+            },
+            molar_volume: PyQty {
+                magnitude_si: r.molar_volume.value,
+                unit: "m**3/mol".to_string(),
+            },
+            warnings: transport(&r.warnings),
+        }
+    }
+}
 /// Result of `eos.closed_loop_deposition_solver`, transported.
 #[pyclass(
     frozen,

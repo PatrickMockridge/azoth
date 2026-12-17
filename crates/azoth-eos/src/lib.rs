@@ -104,6 +104,7 @@ pub mod chueh_prausnitz_bip;
 pub mod chung_conductivity;
 pub mod chung_dense_conductivity;
 pub mod chung_viscosity;
+pub mod classic_t_phase;
 pub mod closed_loop_deposition_solver;
 pub mod co2_brine_phase_equilibrium;
 pub mod co2_conductivity;
@@ -541,6 +542,7 @@ pub use chueh_prausnitz_bip::chueh_prausnitz_bip;
 pub use chung_conductivity::chung_conductivity;
 pub use chung_dense_conductivity::chung_dense_conductivity;
 pub use chung_viscosity::chung_viscosity;
+pub use classic_t_phase::classic_t_phase;
 pub use closed_loop_deposition_solver::closed_loop_deposition_solver;
 pub use co2_brine_phase_equilibrium::co2_brine_phase_equilibrium;
 pub use co2_conductivity::co2_conductivity;
@@ -751,12 +753,12 @@ pub use results::{
     CalcIonicCompositionResult, CalciumSulfatePhaseBoundaryQualificationResult,
     CdftSurfaceTensionResult, ChapmanEnskogDiffusivityResult, ChemicalWarningRow,
     ChuehPrausnitzBipResult, ChungConductivityResult, ChungDenseConductivityResult,
-    ChungViscosityResult, ClosedLoopDepositionSolverResult, Co2BrinePhaseEquilibriumResult,
-    Co2ConductivityResult, Co2NitricAcidKijFromDensityResult, Co2NitricAcidKijResult,
-    Co2PhaseResult, Co2SrkDensityResult, Co2SulfuricAcidKijResult, Co2ViscosityResult,
-    Co2WaterDiffusivityResult, ComponentSolubilityInCo2PpmResult, CooldownVerdict,
-    CoolingWaterTransportResult, CorrespondingStatesDiffusivityResult, CorrosionSeverity,
-    CostaldMolarVolumeResult, CpaWaterBoundaryRow, CpaWaterCaloricAlphaResult,
+    ChungViscosityResult, ClassicTPhaseResult, ClosedLoopDepositionSolverResult,
+    Co2BrinePhaseEquilibriumResult, Co2ConductivityResult, Co2NitricAcidKijFromDensityResult,
+    Co2NitricAcidKijResult, Co2PhaseResult, Co2SrkDensityResult, Co2SulfuricAcidKijResult,
+    Co2ViscosityResult, Co2WaterDiffusivityResult, ComponentSolubilityInCo2PpmResult,
+    CooldownVerdict, CoolingWaterTransportResult, CorrespondingStatesDiffusivityResult,
+    CorrosionSeverity, CostaldMolarVolumeResult, CpaWaterBoundaryRow, CpaWaterCaloricAlphaResult,
     CpaWaterPhaseBoundaryResult, CriticalPointResult, CspPhaseResult,
     CubicComponentConstantsResult, DeBoerAsphalteneScreeningResult, DeBoerBoundariesResult,
     DeBoerRisk, DeWaardMilliamsCorrosionResult, DepositionSegmentRow, DesmukhMatherPhaseResult,

@@ -8,7 +8,7 @@
 
 **NeqSim physicalproperties/methods/liquidphysicalproperties/viscosity/Viscosity.java**
 
-`calcViscosity` and `calcPureComponentViscosity`, ported verbatim; the `Gij` matrix is read as the zero the class leaves it at.
+`calcViscosity` and `calcPureComponentViscosity`, ported verbatim; `GIJVISC` and its `GIJVISCT` temperature decay are read from `PhysicalPropertyMixingRule`.
 
 
 ## What this model is
@@ -40,8 +40,9 @@ A **direct** model: a computation over vectors, with no iteration and therefore 
 
 - **this is what NeqSim gives an aqueous phase.** `getPhysicalProperties()` dispatches on the phase type: `AQUEOUS` takes `WaterPhysicalProperties`, whose viscosity model is the liquid `Viscosity` (the `polynom` one). A gas or a hydrocarbon liquid takes the PFCT form `eos.viscosity` ports.
 - each component's viscosity is a pure correlation chosen by its `LIQVISCMODEL`: `1` is `L1 T^L2`, `2` is `exp(L1 + L2/T)`, `3` is `exp(L1 + L2/T + L3 T + L4 T^2)`, `4` is `10^(L1 (1/T - 1/L2))`. **Zero names none** - NeqSim's default branch, `0.7` cP; above `Tc`, `0.5` cP.
-- **Grunberg-Nissan with the table's interaction**: `mu = exp(sum_i w_i ln mu_i + sum_i sum_{j != i} w_i w_j G_ij)` over **mass** fractions. `initMixingRules` reads `GIJVISC` per pair since upstream PR #4003; an absent pair is zero.
+- **Grunberg-Nissan with the table's interaction**: `mu = exp(sum_i w_i ln mu_i + sum_i sum_{j != i} w_i w_j G_ij(T))` over **mass** fractions. `initMixingRules` reads `GIJVISC` and `GIJVISCT`; an absent pair is zero.
 
+- **the interaction decays from 298.15 K**: `getViscosityGij(i, j, T)` returns `G_ij * exp(-GIJVISCT * (T - 298.15))` when the decay is non-zero, and `G_ij` otherwise.
 - the pressure correction is NeqSim's own: `(corr + 1)/2` multiplying each pure viscosity, with `corr = (1 + D (P/Pc/2.118)^A) / (1 + C omega P/Pc)` and `A`, `C`, `D` functions of `T/Tc`. It is `1.0002` at 1 bar and `1.0010` at 5 bar for water at 300 K.
 - **a phase carrying an ion is refused.** NeqSim answers an NaCl brine through its separate `Water` salt-water branch. The corrected rows would give a plausible pure-component number here, but from a different correlation.
 - the fluid is resolved against the databank with the keycard's overrides applied, as `eos.viscosity` is.

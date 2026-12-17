@@ -2375,6 +2375,37 @@ pub fn chung_viscosity(
     .map_err(|e| to_pyerr(py, e))
 }
 
+/// Classic temperature-dependent mixing-rule phase state.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (components, T, P, x, cubic, form, compressed_phase))]
+#[pyo3(text_signature = "(components, T, P, x, cubic, form, compressed_phase)")]
+#[allow(non_snake_case)] // symbols from the published equation
+#[allow(clippy::too_many_arguments)] // The signature is the spec's declared inputs.
+pub fn classic_t_phase(
+    py: Python<'_>,
+    components: Vec<String>,
+    T: f64,
+    P: f64,
+    x: Vec<f64>,
+    cubic: &str,
+    form: &str,
+    compressed_phase: &str,
+) -> PyResult<crate::transport_gen::PyClassicTPhaseResult> {
+    azoth_eos::classic_t_phase::classic_t_phase(
+        &components,
+        kelvins(T),
+        pascals(P),
+        &x,
+        cubic,
+        form,
+        compressed_phase,
+    )
+    .map(|r| crate::transport_gen::PyClassicTPhaseResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
 /// Closed-loop deposition and flow solver over a Beggs-and-Brills line.
 ///
 /// All arguments are SI magnitudes. See the module documentation for why.

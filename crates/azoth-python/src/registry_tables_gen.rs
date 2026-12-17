@@ -99,6 +99,7 @@ pub fn result_fields(calc_id: &str) -> Vec<String> {
         "eos.chung_conductivity" => azoth_eos::results::ChungConductivityResult::FIELDS.to_vec(),
         "eos.chung_dense_conductivity" => azoth_eos::results::ChungDenseConductivityResult::FIELDS.to_vec(),
         "eos.chung_viscosity" => azoth_eos::results::ChungViscosityResult::FIELDS.to_vec(),
+        "eos.classic_t_phase" => azoth_eos::results::ClassicTPhaseResult::FIELDS.to_vec(),
         "eos.closed_loop_deposition_solver" => azoth_eos::results::ClosedLoopDepositionSolverResult::FIELDS.to_vec(),
         "eos.co2_brine_phase_equilibrium" => azoth_eos::results::Co2BrinePhaseEquilibriumResult::FIELDS.to_vec(),
         "eos.co2_conductivity" => azoth_eos::results::Co2ConductivityResult::FIELDS.to_vec(),

@@ -122,6 +122,7 @@ from azoth.core.result import (
     ChungConductivityResult,
     ChungDenseConductivityResult,
     ChungViscosityResult,
+    ClassicTPhaseResult,
     ClosedLoopDepositionSolverResult,
     Co2BrinePhaseEquilibriumResult,
     Co2ConductivityResult,
@@ -871,6 +872,7 @@ _BNS_PHASE = "eos.bns_phase"
 _SRK_PENELOUX_PHASE = "eos.srk_peneloux_phase"
 _TST_PHASE = "eos.tst_phase"
 _PSRK_PHASE = "eos.psrk_phase"
+_CLASSIC_T_PHASE = "eos.classic_t_phase"
 _SRK_PHASE = "eos.srk_phase"
 _PR78_PHASE = "eos.pr78_phase"
 _PR_DELFT1998_PHASE = "eos.pr_delft1998_phase"
@@ -8742,6 +8744,33 @@ def srk_phase(
     """
     return resolve(_SRK_PHASE)(  # type: ignore[no-any-return]
         components=components, T=T, P=P, x=x, compressed_phase=compressed_phase
+    )
+
+
+def classic_t_phase(
+    components: list[str],
+    T: Q,
+    P: Q,
+    x: list[float],
+    cubic: str,
+    form: str,
+    compressed_phase: str,
+) -> ClassicTPhaseResult:
+    """One classic temperature-dependent mixing-rule phase's state.
+
+    ``cubic`` is ``"srk"`` or ``"pr"``; ``form`` is ``"relative_temperature"``
+    (``setMixingRule(8)``) or ``"inverse_temperature"`` (``setMixingRule(12)``).
+
+    See :func:`azoth.eos.reference.classic_t_phase`.
+    """
+    return resolve(_CLASSIC_T_PHASE)(  # type: ignore[no-any-return]
+        components=components,
+        T=T,
+        P=P,
+        x=x,
+        cubic=cubic,
+        form=form,
+        compressed_phase=compressed_phase,
     )
 
 

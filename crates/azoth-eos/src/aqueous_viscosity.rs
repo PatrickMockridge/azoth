@@ -131,9 +131,11 @@ pub fn aqueous_viscosity(
         weighted += weight * pure_viscosity(component, t.value, p.value).ln();
     }
 
-    // **The interaction term**: `sum_i sum_{j != i} w_i w_j G_ij`, over the pairs the table
-    // carries. A mixture built from constants has no names, and the class's matrix would be
-    // zeros for it - so no names means no interactions, which is the same answer.
+    // **The interaction term**: `sum_i sum_{j != i} w_i w_j G_ij(T)`, over the pairs the
+    // table carries. A mixture built from constants has no names, and the class's matrix
+    // would be zeros for it - so no names means no interactions, which is the same answer.
+    // `PhysicalPropertyMixingRule.getViscosityGij(i, j, T)` decays each pair from 298.15 K
+    // by `GIJVISCT` when the pair carries a non-zero decay.
     let mut interaction = 0.0;
     if let Some(names) = mixture.names() {
         for (i, first) in names.iter().enumerate() {
@@ -141,8 +143,14 @@ pub fn aqueous_viscosity(
                 if i == j {
                     continue;
                 }
-                interaction +=
-                    weights[i] * weights[j] * crate::databank::viscosity_gij(first, second);
+                let gij = crate::databank::viscosity_gij(first, second);
+                let decay = crate::databank::viscosity_gij_decay(first, second);
+                let decayed = if decay == 0.0 {
+                    gij
+                } else {
+                    gij * (-decay * (t.value - 298.15)).exp()
+                };
+                interaction += weights[i] * weights[j] * decayed;
             }
         }
     }

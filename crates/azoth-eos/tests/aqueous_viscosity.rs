@@ -101,3 +101,34 @@ fn the_viscosity_interaction_comes_from_the_pair_table() {
     );
     assert_eq!(databank::viscosity_gij("water", "methanol"), 1.60204833);
 }
+
+/// `GIJVISCT` is the interaction's decay from the 298.15 K reference, captured in
+/// `validation/neqsim/captures/viscosity_mixing_probe.tsv`; at 300 K the water/methanol
+/// interaction is `1.5676036648760903` rather than `1.60204833`.
+#[test]
+fn the_viscosity_interaction_decays_with_temperature() {
+    assert_eq!(
+        databank::viscosity_gij_decay("water", "methanol"),
+        0.01174859
+    );
+    assert_eq!(
+        databank::viscosity_gij_decay("methanol", "water"),
+        0.01174859
+    );
+    assert_eq!(databank::viscosity_gij_decay("water", "MEG"), 0.00871077);
+    assert_eq!(databank::viscosity_gij_decay("MEG", "water"), 0.00871077);
+    assert_eq!(databank::viscosity_gij_decay("water", "TEG"), 0.0);
+    assert_eq!(databank::viscosity_gij_decay("water", "ethane"), 0.0);
+
+    let (mixture, _) = databank::mixture_of(&["water", "methanol"], Cubic::Pr, None)
+        .expect("the mixture resolves");
+    let result = aqueous_viscosity(&mixture, kelvins(300.0), pascals(5.0e5), &[0.5, 0.5])
+        .expect("the model computes");
+    let w_w = 0.359_889_725_712_687_5_f64;
+    let w_m = 1.0 - w_w;
+    let pure_w = 0.855_104_482_823_157_7_f64;
+    let pure_m = 0.530_572_089_453_038_9_f64;
+    let g = 1.567_603_664_876_090_3_f64;
+    let expected = (w_w * pure_w.ln() + w_m * pure_m.ln() + 2.0 * w_w * w_m * g).exp() * 1.0e-3;
+    assert!((result.viscosity.value - expected).abs() < 1.0e-15);
+}

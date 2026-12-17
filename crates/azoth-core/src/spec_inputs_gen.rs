@@ -80,6 +80,7 @@
 //!   - specs/calcs/eos/chung_conductivity.toml
 //!   - specs/models/eos/chung_dense_conductivity.toml
 //!   - specs/calcs/eos/chung_viscosity.toml
+//!   - specs/models/eos/classic_t_phase.toml
 //!   - specs/models/eos/closed_loop_deposition_solver.toml
 //!   - specs/models/eos/co2_brine_phase_equilibrium.toml
 //!   - specs/calcs/eos/co2_conductivity.toml
@@ -1806,6 +1807,9 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
     ("eos.chung_viscosity", "kappa", "dimensionless"),
     ("eos.chung_viscosity", "T", "thermodynamic_temperature"),
     ("eos.chung_viscosity", "V", "molar_volume"),
+    ("eos.classic_t_phase", "T", "thermodynamic_temperature"),
+    ("eos.classic_t_phase", "P", "pressure"),
+    ("eos.classic_t_phase", "x", "dimensionless"),
     ("eos.closed_loop_deposition_solver", "inlet_n", "molar_flow"),
     (
         "eos.closed_loop_deposition_solver",

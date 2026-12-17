@@ -185,6 +185,7 @@ The calculations above are equations; these are *procedures*. A model's spec fix
 | [`eos.capillary_dew_point`](./capillary_dew_point.md) | `capillary_dew_point_newton` | NeqSim master `CapillaryDewPointFlash` |
 | [`eos.cdft_surface_tension`](./cdft_surface_tension.md) | `cdft_tanh_variational` | NeqSim master `CDFTSurfaceTension` |
 | [`eos.chung_dense_conductivity`](./chung_dense_conductivity.md) | `direct composition` | NeqSim master `ChungDenseConductivityMethod` |
+| [`eos.classic_t_phase`](./classic_t_phase.md) | `direct composition` | NeqSim master `EosMixingRuleHandler$ClassicSRKT` |
 | [`eos.closed_loop_deposition_solver`](./closed_loop_deposition_solver.md) | `direct composition` | NeqSim master `ClosedLoopDepositionSolver` |
 | [`eos.co2_brine_phase_equilibrium`](./co2_brine_phase_equilibrium.md) | `normalized_tangent_plane_with_ion_confined_split` | NeqSim master `CO2BrinePhaseEquilibrium` |
 | [`eos.co2_phase`](./co2_phase.md) | `newton_density_solve` | Span, R.; Wagner, W. (1996) |

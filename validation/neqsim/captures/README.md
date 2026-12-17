@@ -4561,3 +4561,30 @@ cd validation/neqsim
 ../../tools/gated.sh /tmp/jdk21/bin/java -cp .:neqsim-588eeac.jar PHsolidFlashProbe \
   > captures/ph_solid_flash_probe.tsv
 ```
+
+**`ClassicTMixingProbe` records the classic-T interaction rule.** It builds `SystemSrkEos`
+and `SystemPrEos` with `setMixingRule(8)` and `setMixingRule(12)` and prints the
+`ClassicSRKT` interaction parameter and its temperature derivatives at 250, 300 and 400 K
+for every non-zero `KIJTSRK`/`KIJTPR` pair, a zero-slope control, forward and reverse
+order, the diagonal, and phase states (`Z`, molar volume, residual enthalpy, entropy and
+heat capacity, fugacity coefficients) for both cubics and both forms.
+
+```bash
+cd validation/neqsim
+../../tools/gated.sh javac -proc:none -cp neqsim-d9957c3.jar ClassicTMixingProbe.java
+../../tools/gated.sh java -cp .:neqsim-d9957c3.jar ClassicTMixingProbe \
+  > captures/classic_t_mixing_probe.tsv
+```
+
+**`ViscosityMixingProbe` records the viscosity mixing rule's temperature decay.** It
+prints `PhysicalPropertyMixingRule.getViscosityGij(i, j)` and the 3-argument
+`getViscosityGij(i, j, T)` at 250, 298.15, 300, 350 and 400 K for the water/methanol,
+water/MEG and water/TEG pairs in both component orders, showing the `GIJVISCT` decay
+from the 298.15 K reference and the zero-decay control.
+
+```bash
+cd validation/neqsim
+../../tools/gated.sh javac -proc:none -cp neqsim-d9957c3.jar ViscosityMixingProbe.java
+../../tools/gated.sh java -cp .:neqsim-d9957c3.jar ViscosityMixingProbe \
+  > captures/viscosity_mixing_probe.tsv
+```
