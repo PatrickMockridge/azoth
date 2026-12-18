@@ -847,7 +847,7 @@ class EnvelopePoint:
     #: the point's pressure.
     pressure: Q
 
-    #: the point's limit temperature; absent when the arm's flash failed.
+    #: the point's limit temperature; absent when the arm's flash failed or the hydrate equilibrium is below 273.15 K.
     temperature: Q | None
 
     #: the point's margin.

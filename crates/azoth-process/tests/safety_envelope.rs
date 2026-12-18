@@ -76,6 +76,19 @@ fn the_hydrate_state_runs_four_arms() {
         283.75975614855724,
         "hydrate",
     );
+    assert!(
+        point(&result, EnvelopeKind::Hydrate, 0)
+            .temperature
+            .is_none()
+    );
+    assert_eq!(
+        result
+            .warnings
+            .iter()
+            .filter(|warning| warning.field.as_deref() == Some("hydrate"))
+            .count(),
+        0
+    );
     assert!(point(&result, EnvelopeKind::Wax, 2).temperature.is_none());
     close(
         point(&result, EnvelopeKind::Co2Freezing, 4)

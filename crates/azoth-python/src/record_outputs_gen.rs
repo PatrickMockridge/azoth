@@ -2235,7 +2235,7 @@ pub struct PyEnvelopePoint {
     /// the point's pressure.
     #[pyo3(get)]
     pub pressure: PyQty,
-    /// the point's limit temperature; absent when the arm's flash failed.
+    /// the point's limit temperature; absent when the arm's flash failed or the hydrate equilibrium is below 273.15 K.
     #[pyo3(get)]
     pub temperature: Option<PyQty>,
     /// the point's margin.

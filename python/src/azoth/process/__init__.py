@@ -209,6 +209,7 @@ __all__ = [
     "catalogue",
     "check_valve_leak_relief",
     "chemical_compatibility_assessor",
+    "co2_capture_template",
     "co2_capture_template_plan",
     "co2_tax_schedule",
     "component_selective_release",

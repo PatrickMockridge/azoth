@@ -147,7 +147,23 @@ fn negative_flow_and_zero_concentration_are_the_class_branches() {
         ..circulation_inputs()
     }
     .run();
-    assert!(zero.is_err(), "zero concentration is refused");
+    let error = zero.expect_err("zero concentration is refused");
+    assert!(matches!(&error, azoth_core::AzothError::OutOfRange { .. }));
+    assert_eq!(error.field(), Some("amine_mass_fraction"));
+
+    for value in [f64::NAN, f64::INFINITY] {
+        let error = Inputs {
+            amine_mass_fraction: Some(value),
+            ..circulation_inputs()
+        }
+        .run()
+        .expect_err("non-finite concentration is refused");
+        assert!(matches!(
+            &error,
+            azoth_core::AzothError::InvalidInput { .. }
+        ));
+        assert_eq!(error.field(), Some("amine_mass_fraction"));
+    }
 }
 
 #[test]
