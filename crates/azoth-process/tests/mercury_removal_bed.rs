@@ -7,7 +7,9 @@
 
 use std::collections::BTreeMap;
 
-use azoth_core::units::{Pressure, kelvins, pascals};
+use azoth_core::units::{
+    Length, MolarEnergy, Pressure, Time, hours, joules_per_mole, kelvins, meters, pascals, seconds,
+};
 use azoth_process::executor::{Parameters, dispatch};
 use azoth_process::palette_gen::PALETTE;
 use azoth_process::{MercuryRemovalBedResult, Stream, load_palette_text, mercury_removal_bed};
@@ -64,6 +66,20 @@ fn bed(
         max_pressure,
         None,
         None,
+        None,
+        None,
+        None,
+        None,
+        None,
+        None,
+        None,
+        None,
+        None,
+        None,
+        None,
+        None,
+        None,
+        None,
     )
     .expect("the captured reference state resolves")
 }
@@ -74,14 +90,24 @@ fn the_reference_bed_matches_the_capture() {
     close(result.outlet_n, 756.121829009741, 1e-12, "outlet_n");
     close(result.outlet_p.value, 5_978_987.93413403, 1e-12, "outlet_p");
     close(result.outlet_t.value, 303.15, 1e-12, "outlet_t");
-    close(result.efficiency, 0.9973160368969963, 1e-12, "efficiency");
+    close(
+        result.efficiency.expect("steady path"),
+        0.9973160368969963,
+        1e-12,
+        "efficiency",
+    );
     close(
         result.removal_efficiency.expect("mercury present"),
         0.9973160368969963,
         1e-12,
         "removal_efficiency",
     );
-    close(result.ntu, 5.920460806985192, 1e-12, "ntu");
+    close(
+        result.ntu.expect("steady path"),
+        5.920460806985192,
+        1e-12,
+        "ntu",
+    );
     close(
         result.removed_moles,
         7.617095211285443e-7,
@@ -119,7 +145,7 @@ fn the_reference_bed_matches_the_capture() {
         "velocity",
     );
     close(
-        result.residence_time.value,
+        result.residence_time.expect("steady path").value,
         10.026356612161873,
         1e-12,
         "residence",
@@ -190,14 +216,24 @@ fn the_density_is_the_translated_one() {
 #[test]
 fn a_degraded_bed_removes_less() {
     let result = bed(Some(0.001), None, None, None, None, None);
-    close(result.efficiency, 0.005902969414959269, 1e-12, "efficiency");
+    close(
+        result.efficiency.expect("steady path"),
+        0.005902969414959269,
+        1e-12,
+        "efficiency",
+    );
     close(
         result.removal_efficiency.expect("mercury present"),
         0.005902969414959158,
         1e-12,
         "removal_efficiency",
     );
-    close(result.ntu, 0.005920460806985192, 1e-12, "ntu");
+    close(
+        result.ntu.expect("steady path"),
+        0.005920460806985192,
+        1e-12,
+        "ntu",
+    );
     close(
         result.removed_moles,
         4.508448515773196e-9,
@@ -216,7 +252,12 @@ fn a_degraded_bed_removes_less() {
 #[test]
 fn the_setter_clamps_are_the_classes() {
     let result = bed(Some(-0.2), Some(2.0), Some(0.0), None, None, None);
-    close(result.efficiency, 0.0, 0.0, "efficiency");
+    close(
+        result.efficiency.expect("steady path"),
+        0.0,
+        0.0,
+        "efficiency",
+    );
     close(
         result.removal_efficiency.expect("mercury present"),
         0.0,
@@ -267,6 +308,20 @@ fn a_fluid_without_mercury_has_no_efficiency_or_lifetime() {
         None,
         None,
         None,
+        None,
+        None,
+        None,
+        None,
+        None,
+        None,
+        None,
+        None,
+        None,
+        None,
+        None,
+        None,
+        None,
+        None,
     )
     .expect("a mercury-free gas is a valid feed");
     assert!(result.removal_efficiency.is_none());
@@ -286,7 +341,12 @@ fn the_drop_can_be_switched_off() {
     let result = bed(None, None, None, Some(false), None, None);
     close(result.pressure_drop.value, 0.0, 0.0, "pressure_drop");
     close(result.outlet_p.value, 6_000_000.0, 1e-15, "outlet_p");
-    close(result.efficiency, 0.9973160368969963, 1e-12, "efficiency");
+    close(
+        result.efficiency.expect("steady path"),
+        0.9973160368969963,
+        1e-12,
+        "efficiency",
+    );
 }
 
 #[test]
@@ -328,6 +388,20 @@ fn a_two_phase_inlet_reads_the_least_dense_phase() {
         None,
         None,
         None,
+        None,
+        None,
+        None,
+        None,
+        None,
+        None,
+        None,
+        None,
+        None,
+        None,
+        None,
+        None,
+        None,
+        None,
     )
     .expect("the two-phase state resolves");
     close(
@@ -348,7 +422,12 @@ fn a_two_phase_inlet_reads_the_least_dense_phase() {
         1e-10,
         "viscosity",
     );
-    close(result.efficiency, 0.5834955072268374, 1e-12, "efficiency");
+    close(
+        result.efficiency.expect("steady path"),
+        0.5834955072268374,
+        1e-12,
+        "efficiency",
+    );
     close(
         result.removal_efficiency.expect("mercury present"),
         0.5834955072268373,
@@ -560,6 +639,20 @@ fn a_design_input_without_the_flag_is_refused() {
         None,
         None,
         None,
+        None,
+        None,
+        None,
+        None,
+        None,
+        None,
+        None,
+        None,
+        None,
+        None,
+        None,
+        None,
+        None,
+        None,
     )
     .expect_err("a design input without the flag is refused");
     assert!(error.to_string().contains("mechanical_design"));
@@ -575,6 +668,20 @@ fn a_non_positive_geometry_is_refused() {
         pascals(6_000_000.0),
         kelvins(303.15),
         Some(azoth_core::units::meters(0.0)),
+        None,
+        None,
+        None,
+        None,
+        None,
+        None,
+        None,
+        None,
+        None,
+        None,
+        None,
+        None,
+        None,
+        None,
         None,
         None,
         None,
@@ -631,7 +738,7 @@ fn the_unit_op_and_the_model_are_one_arithmetic() {
         .expect("the unit op publishes its result");
     close(
         result["efficiency"].as_f64().expect("a number"),
-        model.efficiency,
+        model.efficiency.expect("steady path"),
         1e-15,
         "efficiency",
     );
@@ -643,4 +750,669 @@ fn the_unit_op_and_the_model_are_one_arithmetic() {
         1e-15,
         "pressure_drop",
     );
+}
+
+/// The trailing fourteen optional inputs, so each test states only what it changes.
+#[derive(Clone, Copy, Default)]
+struct Extras<'a> {
+    bed_diameter: Option<Length>,
+    time_step: Option<Time>,
+    number_of_cells: Option<f64>,
+    preload_fraction: Option<f64>,
+    cell_loading: Option<&'a [f64]>,
+    cell_mercury_concentration: Option<&'a [f64]>,
+    elapsed_time_hours: Option<Time>,
+    breakthrough_occurred: Option<bool>,
+    breakthrough_time_hours: Option<Time>,
+    contaminant: Option<&'a str>,
+    contaminant_saturation_mole_fraction: Option<f64>,
+    pore_radius: Option<Length>,
+    pore_type: Option<&'a str>,
+    dubinin_energy: Option<MolarEnergy>,
+    dubinin_affinity: Option<f64>,
+}
+
+fn call(
+    names: &[String],
+    z: &[f64],
+    n: f64,
+    p: f64,
+    t: f64,
+    extras: &Extras<'_>,
+) -> azoth_core::Result<MercuryRemovalBedResult> {
+    mercury_removal_bed(
+        names,
+        "srk",
+        n,
+        z,
+        pascals(p),
+        kelvins(t),
+        extras.bed_diameter,
+        None,
+        None,
+        None,
+        None,
+        None,
+        None,
+        None,
+        None,
+        None,
+        None,
+        None,
+        None,
+        None,
+        None,
+        None,
+        None,
+        None,
+        extras.time_step,
+        extras.number_of_cells,
+        extras.preload_fraction,
+        extras.cell_loading,
+        extras.cell_mercury_concentration,
+        extras.elapsed_time_hours,
+        extras.breakthrough_occurred,
+        extras.breakthrough_time_hours,
+        extras.contaminant,
+        extras.contaminant_saturation_mole_fraction,
+        extras.pore_radius,
+        extras.pore_type,
+        extras.dubinin_energy,
+        extras.dubinin_affinity,
+    )
+}
+
+const FLUID_B_NAMES: [&str; 8] = [
+    "methane", "ethane", "propane", "n-butane", "nitrogen", "CO2", "methanol", "mercury",
+];
+const FLUID_B_200_N: f64 = 1419.997946049477;
+const FLUID_B_200_Z: [f64; 8] = [
+    0.831554301005849,
+    0.09250787456177538,
+    0.04371251215556419,
+    0.013723695676746896,
+    0.006099420300776399,
+    0.012198840601552798,
+    2.0335468096207237e-4,
+    1.016773404810362e-9,
+];
+const FLUID_B_CONDENSING_N: f64 = 1415.772824719442;
+const FLUID_B_CONDENSING_Z: [f64; 8] = [
+    0.8276645126008515,
+    0.09207514748982579,
+    0.043508036725961624,
+    0.013659499902336792,
+    0.0060708888454830195,
+    0.012141777690966039,
+    0.00488013572788024,
+    1.0166949433083833e-9,
+];
+const FLUID_B_APPLY_N: f64 = 1418.8012695986401;
+const FLUID_B_APPLY_Z: [f64; 8] = [
+    0.830454952119451,
+    0.09238557535803182,
+    0.04365472242192713,
+    0.013705552388279448,
+    0.006091356617013088,
+    0.012182713234026176,
+    0.0015251268445200523,
+    1.0167512296800349e-9,
+];
+
+fn fluid_a(extras: &Extras<'_>) -> MercuryRemovalBedResult {
+    call(&NAMES.map(String::from), &Z, N, 6_000_000.0, 303.15, extras)
+        .expect("the captured reference state resolves")
+}
+
+fn fluid_b(names: &[String], z: &[f64], n: f64, extras: &Extras<'_>) -> MercuryRemovalBedResult {
+    let mut extras = *extras;
+    // The contaminant capture's bed is 2.0 m in diameter (the class test's `runBed`).
+    extras.bed_diameter = Some(meters(2.0));
+    call(names, z, n, 11_500_000.0, 288.15, &extras).expect("the contaminant state resolves")
+}
+
+#[test]
+fn a_fresh_five_cell_step_matches_the_capture() {
+    let extras = Extras {
+        time_step: Some(seconds(60.0)),
+        number_of_cells: Some(5.0),
+        ..Extras::default()
+    };
+    let result = fluid_a(&extras);
+    close(result.outlet_n, 756.1218290076914, 1e-12, "outlet_n");
+    close(result.outlet_p.value, 5_978_987.93413403, 1e-12, "outlet_p");
+    close(
+        result.removal_efficiency.expect("mercury present"),
+        0.9999995390039423,
+        1e-12,
+        "removal_efficiency",
+    );
+    assert!(result.efficiency.is_none());
+    assert!(result.ntu.is_none());
+    assert!(result.residence_time.is_none());
+    close(
+        result.pressure_drop.value,
+        21_012.06586597024,
+        1e-12,
+        "pressure_drop",
+    );
+    close(
+        result.average_loading,
+        1.9665753377911357e-9,
+        1e-12,
+        "average_loading",
+    );
+    close(
+        result.bed_utilisation,
+        1.9665753377911356e-8,
+        1e-12,
+        "bed_utilisation",
+    );
+    assert_eq!(result.cell_loading.len(), 5);
+    assert_eq!(result.cell_mercury_concentration.len(), 5);
+    close(
+        result.cell_loading[0],
+        9.315697426109706e-9,
+        1e-12,
+        "cell_loading[0]",
+    );
+    close(
+        result.cell_mercury_concentration[0],
+        2.9360031311773696e-8,
+        1e-12,
+        "cell_concentration[0]",
+    );
+    close(result.elapsed_time_hours.value, 60.0, 1e-12, "elapsed");
+    assert!(!result.breakthrough_occurred);
+    assert!(result.breakthrough_time_hours.is_none());
+}
+
+#[test]
+fn a_carried_second_step_matches_the_capture() {
+    let loading = [
+        9.315697426109706e-9,
+        4.90001306139554e-10,
+        2.575441124534275e-11,
+        1.3525709866793186e-12,
+        7.097447439659524e-14,
+    ];
+    let concentration = [
+        2.9360031311773696e-8,
+        1.5867038184322162e-9,
+        8.575020976635717e-11,
+        4.634197236071905e-12,
+        2.5044584820813846e-13,
+    ];
+    let extras = Extras {
+        time_step: Some(seconds(60.0)),
+        number_of_cells: Some(5.0),
+        cell_loading: Some(&loading),
+        cell_mercury_concentration: Some(&concentration),
+        elapsed_time_hours: Some(seconds(60.0)),
+        breakthrough_occurred: Some(false),
+        ..Extras::default()
+    };
+    let result = fluid_a(&extras);
+    close(
+        result.average_loading,
+        3.936912654857158e-9,
+        1e-12,
+        "average_loading",
+    );
+    close(
+        result.cell_loading[0],
+        1.8634972732366403e-8,
+        1e-12,
+        "cell_loading[0]",
+    );
+    close(
+        result.cell_mercury_concentration[0],
+        2.9360069572753503e-8,
+        1e-12,
+        "cell_concentration[0]",
+    );
+    close(result.elapsed_time_hours.value, 120.0, 1e-12, "elapsed");
+    close(result.outlet_n, 756.1218290076914, 1e-12, "outlet_n");
+}
+
+#[test]
+fn a_preloaded_bed_removes_less() {
+    let extras = Extras {
+        time_step: Some(seconds(60.0)),
+        number_of_cells: Some(5.0),
+        preload_fraction: Some(0.5),
+        ..Extras::default()
+    };
+    let result = fluid_a(&extras);
+    close(
+        result.average_loading,
+        0.05000000187217779,
+        1e-12,
+        "average_loading",
+    );
+    close(
+        result.bed_utilisation,
+        0.5000000187217779,
+        1e-12,
+        "bed_utilisation",
+    );
+    close(
+        result.removal_efficiency.expect("mercury present"),
+        0.9760365743555416,
+        1e-12,
+        "removal_efficiency",
+    );
+    close(result.outlet_n, 756.1218290259934, 1e-12, "outlet_n");
+    assert!(result.breakthrough_occurred);
+    close(
+        result.breakthrough_time_hours.expect("breakthrough").value,
+        0.0,
+        0.0,
+        "breakthrough_time",
+    );
+}
+
+#[test]
+fn breakthrough_is_timed_before_the_step() {
+    let loading = [0.1; 5];
+    let concentration = [
+        2.334597388557853e-8,
+        1.002268033483972e-9,
+        4.302665305044939e-11,
+        1.847100257270043e-12,
+        7.929455012332487e-14,
+    ];
+    let extras = Extras {
+        time_step: Some(seconds(60.0)),
+        number_of_cells: Some(5.0),
+        cell_loading: Some(&loading),
+        cell_mercury_concentration: Some(&concentration),
+        elapsed_time_hours: Some(hours(10.0)),
+        breakthrough_occurred: Some(false),
+        ..Extras::default()
+    };
+    let result = fluid_a(&extras);
+    assert!(result.breakthrough_occurred);
+    close(
+        result.breakthrough_time_hours.expect("breakthrough").value,
+        10.0 * 3600.0,
+        1e-12,
+        "breakthrough_time",
+    );
+    close(
+        result.elapsed_time_hours.value,
+        (10.0 + 60.0 / 3600.0) * 3600.0,
+        1e-12,
+        "elapsed",
+    );
+    close(
+        result.removal_efficiency.expect("mercury present"),
+        0.0,
+        0.0,
+        "removal_efficiency",
+    );
+    close(result.outlet_n, N, 1e-15, "outlet_n");
+    close(
+        result.cell_mercury_concentration[0],
+        543.2711279484977e-9,
+        1e-12,
+        "cell_concentration[0]",
+    );
+}
+
+#[test]
+fn a_fluid_without_mercury_passes_through_the_transient() {
+    let names: Vec<String> = NAMES[..4].iter().map(|name| (*name).to_string()).collect();
+    let z = [
+        0.8585858585858586,
+        0.07070707070707072,
+        0.030303030303030304,
+        0.0404040404040404,
+    ];
+    let extras = Extras {
+        time_step: Some(seconds(60.0)),
+        number_of_cells: Some(5.0),
+        ..Extras::default()
+    };
+    let result = call(&names, &z, 756.1218373485694, 6_000_000.0, 303.15, &extras)
+        .expect("a mercury-free feed is valid");
+    assert!(result.removal_efficiency.is_none());
+    assert!(result.bed_lifetime.is_none());
+    close(result.pressure_drop.value, 0.0, 0.0, "pressure_drop");
+    close(result.outlet_p.value, 6_000_000.0, 1e-15, "outlet_p");
+    close(result.elapsed_time_hours.value, 60.0, 1e-12, "elapsed");
+    assert_eq!(result.cell_loading, vec![0.0; 5]);
+    assert_eq!(result.cell_mercury_concentration, vec![0.0; 5]);
+}
+
+#[test]
+fn the_default_grid_is_fifty_cells() {
+    let extras = Extras {
+        time_step: Some(seconds(60.0)),
+        ..Extras::default()
+    };
+    let result = fluid_a(&extras);
+    assert_eq!(result.cell_loading.len(), 50);
+    close(
+        result.average_loading,
+        1.916_550_879_673_405e-9,
+        1e-12,
+        "average_loading",
+    );
+    close(
+        result.removal_efficiency.expect("mercury present"),
+        0.9978550845055001,
+        1e-12,
+        "removal_efficiency",
+    );
+    close(result.outlet_n, 756.1218290093293, 1e-12, "outlet_n");
+}
+
+#[test]
+fn a_mesoporous_screen_uses_the_kelvin_branch() {
+    let extras = Extras {
+        contaminant: Some("methanol"),
+        contaminant_saturation_mole_fraction: Some(0.005180121759312923),
+        pore_radius: Some(meters(6.0e-9)),
+        pore_type: Some("cylindrical"),
+        dubinin_energy: Some(joules_per_mole(8000.0)),
+        dubinin_affinity: Some(1.0),
+        ..Extras::default()
+    };
+    let result = fluid_b(
+        &FLUID_B_NAMES.map(String::from),
+        &FLUID_B_200_Z,
+        FLUID_B_200_N,
+        &extras,
+    );
+    close(result.outlet_n, 1419.9979446059856, 1e-9, "outlet_n");
+    close(
+        result.outlet_p.value,
+        11_490_031.808462337,
+        1e-9,
+        "outlet_p",
+    );
+    close(
+        result.removal_efficiency.expect("mercury present"),
+        0.9997749508747763,
+        1e-9,
+        "removal_efficiency",
+    );
+    close(
+        result.pressure_drop.value,
+        9968.19153766276,
+        1e-9,
+        "pressure_drop",
+    );
+    assert_eq!(result.contaminant_component.as_deref(), Some("methanol"));
+    close(
+        result.contaminant_mole_fraction.expect("screen ran"),
+        2.0335468116879148e-4,
+        1e-9,
+        "contaminant_mole_fraction",
+    );
+    close(
+        result.contaminant_relative_saturation.expect("screen ran"),
+        0.03925673770181107,
+        1e-9,
+        "relative_saturation",
+    );
+    close(
+        result.contaminant_kelvin_onset.expect("screen ran"),
+        0.8882757719332964,
+        1e-9,
+        "kelvin_onset",
+    );
+    close(
+        result
+            .contaminant_max_allowable_mole_fraction
+            .expect("screen ran"),
+        0.004601376654462152,
+        1e-9,
+        "max_allowable",
+    );
+    close(
+        result
+            .contaminant_pore_filling_fraction
+            .expect("screen ran"),
+        0.0,
+        0.0,
+        "filling",
+    );
+    assert_eq!(result.contaminant_mechanism.as_deref(), Some("kelvin"));
+    assert_eq!(result.contaminant_condensation_expected, Some(false));
+    close(
+        result.contaminant_max_allowable_ppm.expect("screen ran"),
+        4601.376654462152,
+        1e-9,
+        "ppm",
+    );
+    close(
+        result.contaminant_applied_degradation.expect("screen ran"),
+        1.0,
+        1e-9,
+        "applied_degradation",
+    );
+}
+
+#[test]
+fn a_one_nanometre_pore_uses_dubinin_filling() {
+    let extras = Extras {
+        contaminant: Some("methanol"),
+        contaminant_saturation_mole_fraction: Some(0.005180121759312923),
+        pore_radius: Some(meters(1.0e-9)),
+        pore_type: Some("cylindrical"),
+        dubinin_energy: Some(joules_per_mole(8000.0)),
+        dubinin_affinity: Some(1.0),
+        ..Extras::default()
+    };
+    let result = fluid_b(
+        &FLUID_B_NAMES.map(String::from),
+        &FLUID_B_200_Z,
+        FLUID_B_200_N,
+        &extras,
+    );
+    assert_eq!(
+        result.contaminant_mechanism.as_deref(),
+        Some("micropore-filling")
+    );
+    close(
+        result
+            .contaminant_pore_filling_fraction
+            .expect("screen ran"),
+        0.3905832319704638,
+        1e-9,
+        "filling",
+    );
+    close(
+        result
+            .contaminant_max_allowable_mole_fraction
+            .expect("screen ran"),
+        1.6008257017482502e-5,
+        1e-9,
+        "max_allowable",
+    );
+    assert_eq!(result.contaminant_condensation_expected, Some(true));
+    close(
+        result.contaminant_applied_degradation.expect("screen ran"),
+        0.6094167680295362,
+        1e-9,
+        "applied_degradation",
+    );
+}
+
+#[test]
+fn a_condensing_feed_fills_the_pore() {
+    let extras = Extras {
+        contaminant: Some("methanol"),
+        contaminant_saturation_mole_fraction: Some(0.005180121759312923),
+        pore_radius: Some(meters(6.0e-9)),
+        pore_type: Some("cylindrical"),
+        dubinin_energy: Some(joules_per_mole(8000.0)),
+        dubinin_affinity: Some(1.0),
+        ..Extras::default()
+    };
+    let result = fluid_b(
+        &FLUID_B_NAMES.map(String::from),
+        &FLUID_B_CONDENSING_Z,
+        FLUID_B_CONDENSING_N,
+        &extras,
+    );
+    close(
+        result.contaminant_mole_fraction.expect("screen ran"),
+        0.004880135732840849,
+        1e-9,
+        "mole_fraction",
+    );
+    close(
+        result.contaminant_relative_saturation.expect("screen ran"),
+        0.9420890009133949,
+        1e-9,
+        "relative_saturation",
+    );
+    close(
+        result
+            .contaminant_pore_filling_fraction
+            .expect("screen ran"),
+        1.0,
+        0.0,
+        "filling",
+    );
+    assert_eq!(result.contaminant_condensation_expected, Some(true));
+    close(
+        result.contaminant_applied_degradation.expect("screen ran"),
+        0.0,
+        0.0,
+        "applied_degradation",
+    );
+}
+
+#[test]
+fn the_applied_degradation_is_one_minus_the_filling() {
+    let extras = Extras {
+        contaminant: Some("methanol"),
+        contaminant_saturation_mole_fraction: Some(0.005180121759312923),
+        pore_radius: Some(meters(1.0e-9)),
+        pore_type: Some("cylindrical"),
+        dubinin_energy: Some(joules_per_mole(8000.0)),
+        dubinin_affinity: Some(1.0),
+        ..Extras::default()
+    };
+    let result = fluid_b(
+        &FLUID_B_NAMES.map(String::from),
+        &FLUID_B_APPLY_Z,
+        FLUID_B_APPLY_N,
+        &extras,
+    );
+    close(
+        result
+            .contaminant_pore_filling_fraction
+            .expect("screen ran"),
+        0.8745099411887327,
+        1e-9,
+        "filling",
+    );
+    close(
+        result.contaminant_applied_degradation.expect("screen ran"),
+        0.1254900588112673,
+        1e-9,
+        "applied_degradation",
+    );
+    close(
+        result.contaminant_mole_fraction.expect("screen ran"),
+        0.0015251268460703884,
+        1e-9,
+        "mole_fraction",
+    );
+    close(result.outlet_n, 1418.801268156387, 1e-9, "outlet_n");
+    close(
+        result.removal_efficiency.expect("mercury present"),
+        0.9997816901401444,
+        1e-9,
+        "removal_efficiency",
+    );
+}
+
+#[test]
+fn the_transient_and_screen_refusals() {
+    let cells_only = Extras {
+        number_of_cells: Some(5.0),
+        ..Extras::default()
+    };
+    let error = call(
+        &NAMES.map(String::from),
+        &Z,
+        N,
+        6_000_000.0,
+        303.15,
+        &cells_only,
+    )
+    .expect_err("a transient input without a step is refused");
+    assert!(error.to_string().contains("time_step"));
+
+    let pore_only = Extras {
+        pore_radius: Some(meters(6.0e-9)),
+        ..Extras::default()
+    };
+    let error = call(
+        &NAMES.map(String::from),
+        &Z,
+        N,
+        6_000_000.0,
+        303.15,
+        &pore_only,
+    )
+    .expect_err("a pore input without a contaminant is refused");
+    assert!(error.to_string().contains("contaminant"));
+
+    let no_saturation = Extras {
+        contaminant: Some("methanol"),
+        ..Extras::default()
+    };
+    let error = call(
+        &NAMES.map(String::from),
+        &Z,
+        N,
+        6_000_000.0,
+        303.15,
+        &no_saturation,
+    )
+    .expect_err("a screen without a saturation fraction is refused");
+    assert!(error.to_string().contains("saturation"));
+
+    let short = [0.0; 4];
+    let mismatch = Extras {
+        time_step: Some(seconds(60.0)),
+        number_of_cells: Some(5.0),
+        cell_loading: Some(&short),
+        cell_mercury_concentration: Some(&short),
+        ..Extras::default()
+    };
+    let error = call(
+        &NAMES.map(String::from),
+        &Z,
+        N,
+        6_000_000.0,
+        303.15,
+        &mismatch,
+    )
+    .expect_err("a carried vector of the wrong length is refused");
+    assert!(error.to_string().contains("number_of_cells"));
+
+    let huge = Extras {
+        time_step: Some(seconds(1.0e9)),
+        number_of_cells: Some(2.0),
+        ..Extras::default()
+    };
+    let error = call(&NAMES.map(String::from), &Z, N, 6_000_000.0, 303.15, &huge)
+        .expect_err("the sub-step ceiling is refused");
+    assert!(error.to_string().contains("safety ceiling"));
+
+    let one_cell = Extras {
+        time_step: Some(seconds(60.0)),
+        number_of_cells: Some(1.0),
+        ..Extras::default()
+    };
+    let result = fluid_a(&one_cell);
+    assert_eq!(result.cell_loading.len(), 2);
 }

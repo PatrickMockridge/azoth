@@ -37,6 +37,8 @@ const DEFAULT_LEAN_LOADING: f64 = 0.01;
 const DEFAULT_APPROACH: f64 = 0.70;
 /// Class default temperature margin, K.
 const DEFAULT_TEMPERATURE_MARGIN_K: f64 = 6.0;
+/// Class default amine component name.
+const DEFAULT_AMINE_TYPE: &str = "MDEA";
 
 /// Result of `process.simple_amine_absorber`.
 #[derive(Debug, Clone, PartialEq, Serialize)]
@@ -100,6 +102,14 @@ pub struct SimpleAmineAbsorberResult {
     /// Caveats.
     #[serde(serialize_with = "wire_warnings")]
     pub warnings: Vec<Warning>,
+}
+
+fn acid_gas_moles(components: &[String], n: f64, z: &[f64]) -> f64 {
+    ["CO2", "H2S"]
+        .iter()
+        .filter_map(|name| find_component(components, name))
+        .map(|index| n * z[index])
+        .sum()
 }
 
 fn require_group<T>(
@@ -227,6 +237,7 @@ pub fn simple_amine_absorber(
     gas_feed_temperature: Option<ThermodynamicTemperature>,
     amine_inlet_temperature: Option<ThermodynamicTemperature>,
     design_gas_flow: Option<VolumeRate>,
+    amine_type: Option<&str>,
 ) -> Result<SimpleAmineAbsorberResult> {
     let spec = &model_gen::SIMPLE_AMINE_ABSORBER_SPEC;
     let mut warnings = Vec::new();
@@ -355,8 +366,9 @@ pub fn simple_amine_absorber(
     let temperature_margin = amine_temperature_margin
         .map(|value| value.value)
         .unwrap_or(DEFAULT_TEMPERATURE_MARGIN_K);
+    let amine_type = amine_type.unwrap_or(DEFAULT_AMINE_TYPE);
 
-    let rich_loading = match equilibrium_loading {
+    let mut rich_loading = match equilibrium_loading {
         Some(equilibrium) => lean_loading + (equilibrium - lean_loading) * approach,
         None => 0.0,
     };
@@ -375,18 +387,6 @@ pub fn simple_amine_absorber(
         ],
         "calcRequiredCirculationRate",
     )?;
-    let circulation_rate_m3h = match circulation {
-        Some([acid_flow, density, molar_mass]) => {
-            let net = rich_loading - lean_loading;
-            if net <= 0.0 || density <= 0.0 || molar_mass <= 0.0 {
-                0.0
-            } else {
-                let amine_mol_per_m3 = density * (concentration / 100.0) / molar_mass;
-                (acid_flow * 3600.0) / (amine_mol_per_m3 * net)
-            }
-        }
-        None => 0.0,
-    };
 
     let packing = require_pair(
         [("htu", htu.map(|value| value.value)), ("ntu", ntu)],
@@ -508,6 +508,58 @@ pub fn simple_amine_absorber(
     } else if let Some(lean) = &lean_amine {
         rich_amine = flash_fields(lean, lean.z.clone(), lean.n)?;
     }
+
+    let mut auto_circulation = 0.0;
+    if sour_gas.is_some()
+        && let (Some(lean), Some((rich_n, rich_z, _, _, _))) = (&lean_amine, &rich_amine)
+        && let Some(amine_index) = find_component(&lean.components, amine_type)
+    {
+        let amine_moles = *rich_n * rich_z[amine_index];
+        if amine_moles.is_finite() && amine_moles > 0.0 {
+            let acid = acid_gas_moles(&lean.components, *rich_n, rich_z);
+            let auto_loading = acid / amine_moles;
+            if equilibrium_loading.is_none() {
+                rich_loading = auto_loading;
+            }
+            let pickup = acid - acid_gas_moles(&lean.components, lean.n, &lean.z);
+            if pickup > 0.0
+                && let Some(lean_flash) =
+                    flash_outlet(&lean.components, &lean.z, lean.n, lean.p, lean.t)?
+            {
+                let has_gas = lean_flash
+                    .vapour_fraction
+                    .is_some_and(|fraction| fraction > 0.0);
+                if !has_gas {
+                    let density = lean_flash.corrected_density()?;
+                    let molar_mass = azoth_eos::databank::entry(amine_type, None)?
+                        .molar_mass
+                        .ok_or_else(|| {
+                            AzothError::property_unavailable(
+                                amine_type,
+                                "molar_mass",
+                                "the named amine component carries no molar mass",
+                            )
+                        })?;
+                    let net = auto_loading - lean_loading;
+                    if density.is_finite() && density > 0.0 && net > 0.0 && molar_mass > 0.0 {
+                        let amine_mol_per_m3 = density * (concentration / 100.0) / molar_mass;
+                        auto_circulation = (pickup * 3600.0) / (amine_mol_per_m3 * net);
+                    }
+                }
+            }
+        }
+    }
+    let circulation_rate_m3h = if let Some([acid_flow, density, molar_mass]) = circulation {
+        let net = rich_loading - lean_loading;
+        if net <= 0.0 || density <= 0.0 || molar_mass <= 0.0 {
+            0.0
+        } else {
+            let amine_mol_per_m3 = density * (concentration / 100.0) / molar_mass;
+            (acid_flow * 3600.0) / (amine_mol_per_m3 * net)
+        }
+    } else {
+        auto_circulation
+    };
 
     Ok(SimpleAmineAbsorberResult {
         sweet_gas_n: sweet_gas.as_ref().map(|value| value.0),

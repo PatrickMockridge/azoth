@@ -918,7 +918,9 @@ pub use vu_flash::vu_flash;
 pub use water_conductivity::water_conductivity;
 pub use water_dew_point_line::water_dew_point_line;
 pub use water_dew_point_multiphase::water_dew_point_multiphase;
-pub use water_dew_point_temperature::water_dew_point_temperature;
+pub use water_dew_point_temperature::{
+    water_dew_point_temperature, water_dew_point_temperature_for_mixture,
+};
 pub use water_phase::water_phase;
 pub use wax_appearance_temperature::wax_appearance_temperature;
 pub use wax_fraction_curve::wax_fraction_curve;

@@ -87,12 +87,14 @@ from azoth.core.result import (
     JetFireResult,
     LeakBlowdownResult,
     LegacyScreeningReleaseResult,
+    LngHeatExchangerResult,
     LopaResult,
     MahBowTieSkeletonResult,
     ManifoldResult,
     MapTurboExpanderResult,
     MassBalanceLeakDetectionResult,
     MdmtResult,
+    MercuryProcessAnalysisResult,
     MercuryRemovalBedResult,
     MixerResult,
     MultiVesselBlowdownStudyResult,
@@ -262,6 +264,7 @@ __all__ = [
     "jet_fire",
     "leak_blowdown",
     "legacy_screening_release",
+    "lng_heat_exchanger",
     "load_flowsheet",
     "lopa",
     "mah_bow_tie_skeleton",
@@ -269,6 +272,7 @@ __all__ = [
     "map_turbo_expander_compressor",
     "mass_balance_leak_detection",
     "mdmt",
+    "mercury_process_analysis",
     "mercury_removal_bed",
     "mixer",
     "multi_vessel_blowdown_study",
@@ -397,6 +401,8 @@ _PIPING_FIV_LIQUID = "process.piping_fiv_liquid"
 _VACUUM_COLLAPSE = "process.vacuum_collapse"
 _VCE = "process.vce"
 _FILTER = "process.filter"
+_LNG_HEAT_EXCHANGER = "process.lng_heat_exchanger"
+_MERCURY_PROCESS_ANALYSIS = "process.mercury_process_analysis"
 _MERCURY_REMOVAL_BED = "process.mercury_removal_bed"
 _FIRE_CASE_RELIEF = "process.fire_case_relief"
 _FLARE = "process.flare"
@@ -1578,19 +1584,37 @@ def mercury_removal_bed(
     max_operation_pressure: Q | None = None,
     material_grade: str | None = None,
     design_standard_code: str | None = None,
+    time_step: Q | None = None,
+    number_of_cells: float | None = None,
+    preload_fraction: float | None = None,
+    cell_loading: list[float] | None = None,
+    cell_mercury_concentration: list[Q] | None = None,
+    elapsed_time_hours: Q | None = None,
+    breakthrough_occurred: bool | None = None,
+    breakthrough_time_hours: Q | None = None,
+    contaminant: str | None = None,
+    contaminant_saturation_mole_fraction: float | None = None,
+    pore_radius: Q | None = None,
+    pore_type: str | None = None,
+    dubinin_energy: Q | None = None,
+    dubinin_affinity: float | None = None,
 ) -> MercuryRemovalBedResult:
-    """The steady mercury guard bed: the Ergun drop, the NTU removal and the lifetime.
+    """The mercury guard bed: the steady run, or one transient step, plus the screen.
 
     The fluid is built on the stated ``eos``, because the class reads the inlet stream's
     system and a palette stream carries none. ``TPflash``'s ``orderByDensity`` leaves the
     least dense phase first, and the density is the Peneloux-translated one; the removal
     reads the system-total mercury moles.
 
-    ``mechanical_design`` runs ``MercuryRemovalMechanicalDesign.calcDesign`` and publishes
-    the vessel and the four-row bill of materials. The removal efficiency and the lifetime
-    are absent where the class returns ``-1`` (no mercury).
+    ``time_step`` selects ``runTransient``; the grid, elapsed clock and breakthrough state
+    are carried through ``cell_loading``, ``cell_mercury_concentration``,
+    ``elapsed_time_hours`` and ``breakthrough_occurred``, and ``preload_fraction`` is
+    ``preloadBed``. ``efficiency``, ``ntu`` and ``residence_time`` are absent on a transient
+    step. ``contaminant`` runs the condensable-contaminant screen on the outlet; its applied
+    degradation is reported and not re-applied.
 
-    The transient grid is not part of this id.
+    ``mechanical_design`` runs ``MercuryRemovalMechanicalDesign.calcDesign`` and publishes
+    the vessel and the four-row bill of materials.
 
     See :func:`azoth.process.reference.mercury_removal_bed`.
     """
@@ -1619,6 +1643,118 @@ def mercury_removal_bed(
         max_operation_pressure=max_operation_pressure,
         material_grade=material_grade,
         design_standard_code=design_standard_code,
+        time_step=time_step,
+        number_of_cells=number_of_cells,
+        preload_fraction=preload_fraction,
+        cell_loading=cell_loading,
+        cell_mercury_concentration=cell_mercury_concentration,
+        elapsed_time_hours=elapsed_time_hours,
+        breakthrough_occurred=breakthrough_occurred,
+        breakthrough_time_hours=breakthrough_time_hours,
+        contaminant=contaminant,
+        contaminant_saturation_mole_fraction=contaminant_saturation_mole_fraction,
+        pore_radius=pore_radius,
+        pore_type=pore_type,
+        dubinin_energy=dubinin_energy,
+        dubinin_affinity=dubinin_affinity,
+    )
+
+
+def lng_heat_exchanger(
+    components: list[str],
+    eos: str,
+    stream_z: list[list[float]],
+    streams: list[dict[str, object]],
+    number_of_zones: Q | None = None,
+    temperature_approach: Q | None = None,
+    reference_temperature: Q | None = None,
+    adaptive_refinement: bool | None = None,
+    max_adaptive_zones: Q | None = None,
+    adaptive_threshold_factor: Q | None = None,
+    reuse_zone_flash_state: bool | None = None,
+    flow_maldistribution_factor: Q | None = None,
+    max_allowable_thermal_gradient: Q | None = None,
+    core_length: Q | None = None,
+    core_width: Q | None = None,
+    core_height: Q | None = None,
+    core_thermal_mass: Q | None = None,
+    exchanger_type: str | None = None,
+    size_core: bool | None = None,
+    cooldown_target_t: Q | None = None,
+    cooldown_ambient_t: Q | None = None,
+    cooldown_steps: Q | None = None,
+    cooldown_hours: Q | None = None,
+    mercury_ppb: Q | None = None,
+) -> LngHeatExchangerResult:
+    """The brazed aluminium LNG exchanger's run: zone pass, sizing and screens.
+
+    The port takes the inlet stream rows, not a ``ProcessSystem``: the outlet
+    temperatures it does not solve are pinned rows, and the zone pass flashes each
+    stream's own mixture. ``sizeCore``, the cool-down transient and the mercury
+    screen are the class's own methods.
+
+    See :func:`azoth.process.reference.lng_heat_exchanger`.
+    """
+    return resolve(_LNG_HEAT_EXCHANGER)(  # type: ignore[no-any-return]
+        components=components,
+        eos=eos,
+        stream_z=stream_z,
+        streams=streams,
+        number_of_zones=number_of_zones,
+        temperature_approach=temperature_approach,
+        reference_temperature=reference_temperature,
+        adaptive_refinement=adaptive_refinement,
+        max_adaptive_zones=max_adaptive_zones,
+        adaptive_threshold_factor=adaptive_threshold_factor,
+        reuse_zone_flash_state=reuse_zone_flash_state,
+        flow_maldistribution_factor=flow_maldistribution_factor,
+        max_allowable_thermal_gradient=max_allowable_thermal_gradient,
+        core_length=core_length,
+        core_width=core_width,
+        core_height=core_height,
+        core_thermal_mass=core_thermal_mass,
+        exchanger_type=exchanger_type,
+        size_core=size_core,
+        cooldown_target_t=cooldown_target_t,
+        cooldown_ambient_t=cooldown_ambient_t,
+        cooldown_steps=cooldown_steps,
+        cooldown_hours=cooldown_hours,
+        mercury_ppb=mercury_ppb,
+    )
+
+
+def mercury_process_analysis(
+    components: list[str],
+    eos: str,
+    stream_labels: list[str],
+    stream_n: list[Q],
+    stream_z: list[list[float]],
+    stream_p: list[Q],
+    stream_t: list[Q],
+    stream_mass_flow: list[Q],
+    units: list[dict[str, object]],
+    edges: list[dict[str, object]],
+) -> MercuryProcessAnalysisResult:
+    """Mercury through one recorded process: its rows and its balances.
+
+    The port takes the recorded process rows - the streams' states, the units and
+    the unit graph - not a ``ProcessSystem``. The per-stream distribution is
+    ``eos.mercury_phase_equilibrium``; a separator's free-mercury accumulation is
+    the caller's recorded value.
+
+    See :func:`azoth.process.reference.mercury_process_analysis`.
+    """
+    return resolve(_MERCURY_PROCESS_ANALYSIS)(  # type: ignore[no-any-return]
+        components=components,
+        eos=eos,
+        stream_labels=stream_labels,
+        stream_n=stream_n,
+        stream_z=stream_z,
+        stream_p=stream_p,
+        stream_t=stream_t,
+        stream_mass_flow=stream_mass_flow,
+        units=units,
+        edges=edges,
     )
 
 
@@ -6435,6 +6571,7 @@ def simple_amine_absorber(
     gas_feed_temperature: Q | None = None,
     amine_inlet_temperature: Q | None = None,
     design_gas_flow: Q | None = None,
+    amine_type: str | None = None,
 ) -> SimpleAmineAbsorberResult:
     """Run the simple amine absorber and its design screens.
 
@@ -6471,6 +6608,7 @@ def simple_amine_absorber(
         gas_feed_temperature=gas_feed_temperature,
         amine_inlet_temperature=amine_inlet_temperature,
         design_gas_flow=design_gas_flow,
+        amine_type=amine_type,
     )
 
 
@@ -6525,6 +6663,9 @@ def simple_teg_absorber(
     water_in_dry_gas: float | None = None,
     hydrocarbon_liquid_routing: str | None = None,
     hydrocarbon_liquid_check: bool | None = None,
+    internal_diameter: Q | None = None,
+    target_dew_point: Q | None = None,
+    quality_margin: Q | None = None,
 ) -> SimpleTegAbsorberResult:
     """Run the three-phase TEG contactor.
 
@@ -6547,4 +6688,7 @@ def simple_teg_absorber(
         water_in_dry_gas=water_in_dry_gas,
         hydrocarbon_liquid_routing=hydrocarbon_liquid_routing,
         hydrocarbon_liquid_check=hydrocarbon_liquid_check,
+        internal_diameter=internal_diameter,
+        target_dew_point=target_dew_point,
+        quality_margin=quality_margin,
     )

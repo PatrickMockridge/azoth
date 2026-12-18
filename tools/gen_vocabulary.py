@@ -75,6 +75,8 @@ UOM_TYPES: dict[tuple[int, ...], str | None] = {
     (0, 0, -1, 0, 0, 0, 0): "Frequency",
     (-1, 0, 0, 0, 0, 0, 0): None,  # reciprocal length: no uom quantity
     (-2, 1, -2, 0, 0, 0, 0): None,  # pressure gradient: no uom quantity
+    (-1, 0, 0, 0, 1, 0, 0): None,  # temperature gradient: no uom quantity
+    (2, 1, -2, 0, -1, 0, 0): "HeatCapacity",
     (1, 0, 0, 0, 0, 0, 0): "Length",
     (0, 0, 0, 0, 0, 1, 0): "AmountOfSubstance",
     (2, 1, -2, 0, 0, 0, 0): "Energy",
@@ -192,6 +194,8 @@ LEAN_DIMENSIONS: dict[str, str] = {
     "Pa": "Dimension.Pressure",
     "Pa/K": "Dimension.Pressure / Dimension.Temperature",
     "K/Pa": "Dimension.Temperature / Dimension.Pressure",
+    "K/m": "Dimension.Temperature / Dimension.Length",
+    "J/K": "Dimension.Energy / Dimension.Temperature",
     "Pa*s": "Dimension.Pressure * Dimension.Time",
     "K": "Dimension.Temperature",
     "W": "Dimension.Power",

@@ -274,7 +274,7 @@ def test_the_palette_comes_back_as_a_form_per_entry() -> None:
     entries = process.forms()
     assert len(entries) == 33
     assert sum(1 for entry in entries if entry["model"]) == 32
-    assert sum(1 for entry in entries if entry["runnable"]) == 31
+    assert sum(1 for entry in entries if entry["runnable"]) == 32
 
     pump = next(entry for entry in entries if entry["id"] == "unit_ops.pump")
     pressure = next(p for p in pump["parameters"] if p["name"] == "outlet_pressure")
@@ -632,14 +632,9 @@ def test_co2_capture_template_plan_returns_declared_toml_and_preflight() -> None
     assert document["instances"][6]["parameters"]["isentropic_efficiency"] == 1.0
 
     assert plan.preflight.valid is True
-    assert plan.preflight.runnable is False
+    assert plan.preflight.runnable is True
     assert plan.preflight.diagnostics == ()
-    assert len(plan.preflight.unimplemented) == 1
-    unit = plan.preflight.unimplemented[0]
-    assert unit.instance == "co2_absorber"
-    assert unit.unit == "unit_ops.simple_teg_absorber"
-    assert unit.neqsim_class == "SimpleTEGAbsorber"
-    assert "SimpleTEGAbsorber" in unit.reason
+    assert plan.preflight.unimplemented == ()
 
     palette = str(REPO_ROOT / "specs" / "unit_ops")
     assert process.validate(plan.to_toml(), palette) == []

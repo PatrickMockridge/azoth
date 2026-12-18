@@ -575,6 +575,8 @@ NON_UNIT_MODELS = {
     "process.process_cost_estimate": (
         "a process cost roll-up over per-unit summary rows, not a unit"
     ),
+    "process.lng_heat_exchanger": ("the exchanger's whole run, not a single unit"),
+    "process.mercury_process_analysis": ("the process-wide mercury rows and balances, not a unit"),
     "process.topsides_facility_cost": (
         "a topsides facility stack over process summary rows, not a unit"
     ),

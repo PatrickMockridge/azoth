@@ -87,6 +87,8 @@ holds the declaration and the two languages to each other.
 
 - **supported phase patterns are gas+aqueous and one aqueous.** A gas-free feed is checked by the vapour trial and the second-liquid screen; any other phase pattern is refused. No solid, hydrate or wax phase is formed for this slate.
 
+- **the other four selectors are refused on measured upstream evidence.** At NeqSim 3.32.0 their `runTPflash` neutral log-fugacity residuals are 7.0e-3 (MEA), 5.1 (H2S), 3.1 (PZ) and DEA raises; PR #5951 couples only eight-species MDEA.
+
 - **pH, CO2 partial pressure and enthalpy are properties of the returned state.** pH is the aqueous activity branch, CO2 partial pressure is x_CO2(phase 0) times pressure, and molar enthalpy is the phase-mole weighted eos.molar_enthalpy_entropy value.
 
 

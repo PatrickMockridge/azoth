@@ -5320,6 +5320,22 @@ NO_INTERIOR: dict[str, str] = {
         "compiled table and the caller's chemicals; the capture's rule and state grids are "
         "the case evidence"
     ),
+    "process.mercury_process_analysis": (
+        "the walk's every number is on the model's own record - the stream, phase and unit "
+        "rows together with the feed, product, retained and free balances and the maximum "
+        "saturation - and the per-stream distribution beneath it is "
+        "``eos.mercury_phase_equilibrium``'s, tested there. A dumper would compare numbers "
+        "the seven captured scenarios' cases already compare, with no layer between the edge "
+        "rows and the report"
+    ),
+    "process.lng_heat_exchanger": (
+        "the run path's every number is on the model's own record - the stream, zone and "
+        "transient rows, the outlet temperatures, and the UA, MITA, exergy and gradient "
+        "vectors - and the outlet solve behind them is the parent's, cited in the spec and "
+        "exercised by the capture's own scenarios. A dumper would compare numbers the "
+        "fourteen cases already compare, and the one intermediate the record does not carry, "
+        "the bisection's trial temperatures, is the solve's own iterate rather than a state"
+    ),
 }
 
 

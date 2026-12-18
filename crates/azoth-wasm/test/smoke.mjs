@@ -35,7 +35,7 @@ check("33 palette entries", catalogue.unit_ops.length === 33, `${catalogue.unit_
 const withModel = catalogue.unit_ops.filter((entry) => entry.model !== null).length;
 const runnable = catalogue.unit_ops.filter((entry) => entry.runnable).length;
 check("32 with a model", withModel === 32, `${withModel}`);
-check("31 runnable", runnable === 31, `${runnable}`);
+check("32 runnable", runnable === 32, `${runnable}`);
 const withTools = JSON.parse(azoth.palette_json(true));
 check("20 tools", withTools.tools.length === 20, `${withTools.tools.length}`);
 check("164 calculations", catalogue.calcs.length === 164, `${catalogue.calcs.length}`);

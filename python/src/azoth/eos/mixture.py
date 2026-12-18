@@ -85,6 +85,10 @@ class Component:
     #: cannot stand for both; the RK form has no translation and carries zero.
     volume_shift_srk: float = 0.0
     molar_mass: Q | None = None
+    #: The critical volume in ``m**3/mol``, or ``None`` where the table carries none. Read by
+    #: the mercury bed's contaminant screen, whose modified Rackett liquid volume is a
+    #: function of it.
+    critical_volume: Q | None = None
     alpha_params: tuple[float, ...] = ()
     association: AssociationParameters | None = None
     #: The fitted CPA cubic parameters, independent of whether the component associates.

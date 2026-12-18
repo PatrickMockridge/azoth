@@ -473,12 +473,14 @@
 //!   - specs/models/process/jet_fire.toml
 //!   - specs/models/process/leak_blowdown.toml
 //!   - specs/models/process/legacy_screening_release.toml
+//!   - specs/models/process/lng_heat_exchanger.toml
 //!   - specs/models/process/lopa.toml
 //!   - specs/models/process/mah_bow_tie_skeleton.toml
 //!   - specs/models/process/manifold.toml
 //!   - specs/models/process/map_turbo_expander_compressor.toml
 //!   - specs/models/process/mass_balance_leak_detection.toml
 //!   - specs/models/process/mdmt.toml
+//!   - specs/models/process/mercury_process_analysis.toml
 //!   - specs/models/process/mercury_removal_bed.toml
 //!   - specs/models/process/mixer.toml
 //!   - specs/models/process/multi_vessel_blowdown_study.toml
@@ -6753,6 +6755,67 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
         "back_pressure",
         "pressure",
     ),
+    ("process.lng_heat_exchanger", "stream_z", "dimensionless"),
+    (
+        "process.lng_heat_exchanger",
+        "number_of_zones",
+        "dimensionless",
+    ),
+    (
+        "process.lng_heat_exchanger",
+        "temperature_approach",
+        "thermodynamic_temperature",
+    ),
+    (
+        "process.lng_heat_exchanger",
+        "reference_temperature",
+        "thermodynamic_temperature",
+    ),
+    (
+        "process.lng_heat_exchanger",
+        "max_adaptive_zones",
+        "dimensionless",
+    ),
+    (
+        "process.lng_heat_exchanger",
+        "adaptive_threshold_factor",
+        "dimensionless",
+    ),
+    (
+        "process.lng_heat_exchanger",
+        "flow_maldistribution_factor",
+        "dimensionless",
+    ),
+    (
+        "process.lng_heat_exchanger",
+        "max_allowable_thermal_gradient",
+        "temperature_gradient",
+    ),
+    ("process.lng_heat_exchanger", "core_length", "length"),
+    ("process.lng_heat_exchanger", "core_width", "length"),
+    ("process.lng_heat_exchanger", "core_height", "length"),
+    (
+        "process.lng_heat_exchanger",
+        "core_thermal_mass",
+        "heat_capacity",
+    ),
+    (
+        "process.lng_heat_exchanger",
+        "cooldown_target_t",
+        "thermodynamic_temperature",
+    ),
+    (
+        "process.lng_heat_exchanger",
+        "cooldown_ambient_t",
+        "thermodynamic_temperature",
+    ),
+    (
+        "process.lng_heat_exchanger",
+        "cooldown_steps",
+        "dimensionless",
+    ),
+    ("process.lng_heat_exchanger", "cooldown_hours", "time"),
+    ("process.lng_heat_exchanger", "mercury_ppb", "dimensionless"),
     (
         "process.lopa",
         "initiating_event_frequency_per_year",
@@ -6930,6 +6993,23 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
         "thermodynamic_temperature",
     ),
     ("process.mdmt", "stress_ratio", "dimensionless"),
+    ("process.mercury_process_analysis", "stream_n", "molar_flow"),
+    (
+        "process.mercury_process_analysis",
+        "stream_z",
+        "dimensionless",
+    ),
+    ("process.mercury_process_analysis", "stream_p", "pressure"),
+    (
+        "process.mercury_process_analysis",
+        "stream_t",
+        "thermodynamic_temperature",
+    ),
+    (
+        "process.mercury_process_analysis",
+        "stream_mass_flow",
+        "mass_rate",
+    ),
     ("process.mercury_removal_bed", "inlet_n", "molar_flow"),
     ("process.mercury_removal_bed", "inlet_z", "dimensionless"),
     ("process.mercury_removal_bed", "inlet_p", "pressure"),
@@ -6990,6 +7070,49 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
         "process.mercury_removal_bed",
         "max_operation_pressure",
         "pressure",
+    ),
+    ("process.mercury_removal_bed", "time_step", "time"),
+    (
+        "process.mercury_removal_bed",
+        "number_of_cells",
+        "dimensionless",
+    ),
+    (
+        "process.mercury_removal_bed",
+        "preload_fraction",
+        "dimensionless",
+    ),
+    (
+        "process.mercury_removal_bed",
+        "cell_loading",
+        "dimensionless",
+    ),
+    (
+        "process.mercury_removal_bed",
+        "cell_mercury_concentration",
+        "mass_density",
+    ),
+    ("process.mercury_removal_bed", "elapsed_time_hours", "time"),
+    (
+        "process.mercury_removal_bed",
+        "breakthrough_time_hours",
+        "time",
+    ),
+    (
+        "process.mercury_removal_bed",
+        "contaminant_saturation_mole_fraction",
+        "dimensionless",
+    ),
+    ("process.mercury_removal_bed", "pore_radius", "length"),
+    (
+        "process.mercury_removal_bed",
+        "dubinin_energy",
+        "molar_energy",
+    ),
+    (
+        "process.mercury_removal_bed",
+        "dubinin_affinity",
+        "dimensionless",
     ),
     ("process.mixer", "feed_n", "molar_flow"),
     ("process.mixer", "feed_z", "dimensionless"),
@@ -8736,6 +8859,17 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
         "process.simple_teg_absorber",
         "water_in_dry_gas",
         "dimensionless",
+    ),
+    ("process.simple_teg_absorber", "internal_diameter", "length"),
+    (
+        "process.simple_teg_absorber",
+        "target_dew_point",
+        "thermodynamic_temperature",
+    ),
+    (
+        "process.simple_teg_absorber",
+        "quality_margin",
+        "thermodynamic_temperature",
     ),
     ("process.splitter", "feed_n", "molar_flow"),
     ("process.splitter", "feed_z", "dimensionless"),

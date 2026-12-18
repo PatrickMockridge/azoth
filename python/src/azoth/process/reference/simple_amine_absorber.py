@@ -37,6 +37,49 @@ DEFAULT_MAX_PACKING_HEIGHT_M = 5.5
 DEFAULT_LEAN_LOADING = 0.01
 DEFAULT_APPROACH = 0.70
 DEFAULT_TEMPERATURE_MARGIN_K = 6.0
+DEFAULT_AMINE_TYPE = "MDEA"
+
+
+def _acid_gas_moles(components: list[str], n: float, z: list[float]) -> float:
+    total = 0.0
+    for name in ("CO2", "H2S"):
+        index = find_component(components, name)
+        if index is not None:
+            total += n * z[index]
+    return total
+
+
+def _lean_gas_and_density(
+    components: list[str], z: list[float], temperature: float, pressure: float
+) -> tuple[bool, float | None]:
+    from azoth.core.result import Phase
+    from azoth.eos import components as databank
+    from azoth.eos.reference._mixture_state import phase_state, reduced_parameters
+    from azoth.eos.reference.pr_molar_volume import MOLAR_GAS_CONSTANT
+    from azoth.eos.reference.pt_flash import pt_flash
+
+    mixture, _ = databank.mixture_of(list(components), eos="pr")
+    flash = pt_flash(
+        mixture,
+        from_si(temperature, "K"),
+        from_si(pressure, "Pa"),
+        list(z),
+    )
+    if flash.phase is not Phase.ALL_LIQUID:
+        return True, None
+    reduced = reduced_parameters(mixture, temperature, pressure)
+    kij = mixture.effective_kij(reduced.t_kelvin)
+    root = phase_state(reduced, kij, list(z), liquid=True).z
+    volume = root * MOLAR_GAS_CONSTANT * temperature / pressure - mixture.volume_shift(z)
+    if not volume > 0.0 or not math.isfinite(volume):
+        raise InvalidInputError("density", f"the corrected lean molar volume is {volume}")
+    molar_mass = 0.0
+    for name, fraction in zip(components, z, strict=True):
+        mass = databank.entry(name).molar_mass
+        if mass is None:
+            raise InvalidInputError("molar_mass", f"{name} carries no molar mass")
+        molar_mass += fraction * float(mass.to("kg/mol").magnitude)
+    return False, molar_mass / volume
 
 
 def _spec() -> dict[str, Any]:
@@ -100,6 +143,7 @@ def simple_amine_absorber(
     gas_feed_temperature: Q | None = None,
     amine_inlet_temperature: Q | None = None,
     design_gas_flow: Q | None = None,
+    amine_type: str | None = None,
 ) -> SimpleAmineAbsorberResult:
     """Run the simple amine absorber and its design screen.
 
@@ -221,6 +265,7 @@ def simple_amine_absorber(
             "calcPackingHeight divides by the maximum packing height per section",
         )
     temperature_margin = DEFAULT_TEMPERATURE_MARGIN_K if margin_in is None else margin_in
+    amine_type_name = DEFAULT_AMINE_TYPE if amine_type is None else amine_type
 
     rich_loading = (
         0.0 if equilibrium_in is None else lean_loading + (equilibrium_in - lean_loading) * approach
@@ -355,6 +400,49 @@ def simple_amine_absorber(
         rich_amine = flash_outlet(
             lean_amine.components, lean_amine.z, lean_amine.n, lean_amine.p, lean_amine.t
         )
+
+    auto_circulation = 0.0
+    if sour_gas is not None and lean_amine is not None and rich_amine is not None:
+        amine_index = find_component(lean_amine.components, amine_type_name)
+        if amine_index is not None:
+            amine_moles = rich_amine.n * rich_amine.z[amine_index]
+            if math.isfinite(amine_moles) and amine_moles > 0.0:
+                acid = _acid_gas_moles(lean_amine.components, rich_amine.n, rich_amine.z)
+                auto_loading = acid / amine_moles
+                if equilibrium_in is None:
+                    rich_loading = auto_loading
+                pickup = acid - _acid_gas_moles(lean_amine.components, lean_amine.n, lean_amine.z)
+                if pickup > 0.0:
+                    has_gas, lean_density = _lean_gas_and_density(
+                        lean_amine.components,
+                        lean_amine.z,
+                        lean_amine.t,
+                        lean_amine.p,
+                    )
+                    if not has_gas and lean_density is not None and lean_density > 0.0:
+                        from azoth.eos import components as databank
+
+                        amine = databank.entry(amine_type_name).molar_mass
+                        if amine is None:
+                            raise InvalidInputError(
+                                "molar_mass",
+                                f"{amine_type_name} carries no molar mass",
+                            )
+                        molar_mass = float(amine.to("kg/mol").magnitude)
+                        net = auto_loading - lean_loading
+                        if net > 0.0 and molar_mass > 0.0:
+                            amine_mol_per_m3 = lean_density * (concentration / 100.0) / molar_mass
+                            auto_circulation = (pickup * 3600.0) / (amine_mol_per_m3 * net)
+    if circulation is not None:
+        acid_flow, density, molar_mass = circulation
+        net = rich_loading - lean_loading
+        circulation_rate_m3h = (
+            0.0
+            if net <= 0.0 or density <= 0.0 or molar_mass <= 0.0
+            else (acid_flow * 3600.0) / (density * (concentration / 100.0) / molar_mass * net)
+        )
+    else:
+        circulation_rate_m3h = auto_circulation
 
     return SimpleAmineAbsorberResult(
         sweet_gas_n=None if sweet_gas is None else from_si(sweet_gas.n, "mol/s"),

@@ -6,6 +6,7 @@ assumptions = [
     "**the class removes a stated fraction, not a target.** `run` subtracts `CO2_moles*co2RemovalEfficiency` and `H2S_moles*h2sRemovalEfficiency` from the sour gas clone; `targetCO2MolFraction` and `targetH2SPpmv` are never read.\n",
     "**component moles are total-system inventory.** `getPhase(0).getComponent(name).getNumberOfmoles()` is `totalNumberOfMoles*z`; the port uses the stream's `n*z` on the single-phase feeds the class states.\n",
     "**rich-amine pickup is the same removed amount.** It is added only to an amine clone that already carries that component; otherwise the class logs a warning and leaves the clone unchanged, which the port publishes as a field-less out-of-valid-range warning in CO2-then-H2S order.\n",
+    "**a two-feed run computes overall rich loading and design circulation.** Rich loading is overall CO2+H2S over the named amine inventory; circulation uses the lean density and amine molar mass when the lean feed has no gas and pickup is positive.\n",
     "**absence is the class's null-stream state.** A stream is present when its four record fields and component list are all stated; partial groups are refused. `run` with no sour gas returns before touching outlets, so a lean clone alone stays as stated.\n",
     "**outlets are whole flashed systems, not phases.** Both outlets are cloned systems set after TPflash; a zero-total outlet is reported absent rather than with an undefined composition. Flash failures are errors here where the class catches and logs them.\n",
     "**the screening calls apply in the documented order from fresh defaults**: rich loading, circulation, packing, demister, temperature margin, then `validateDesign`. Guards return 0 and leave the default in one fresh call; cross-call stale state is not exposed.\n",
@@ -30,6 +31,8 @@ members = [
     "SimpleAmineAbsorber.setSourGasInStream",
     "SimpleAmineAbsorber.setLeanAmineInStream",
     "SimpleAmineAbsorber.setAmineConcentrationWtPct",
+    "SimpleAmineAbsorber.setAmineType",
+    "SimpleAmineAbsorber.getAmineType",
     "SimpleAmineAbsorber.setCO2RemovalEfficiency",
     "SimpleAmineAbsorber.setH2SRemovalEfficiency",
     "SimpleAmineAbsorber.setFoamingDesignMargin",
@@ -56,7 +59,7 @@ members = [
     "SimpleAmineAbsorber.getCalculatedDemisterKFactor",
     "SimpleAmineAbsorber.getMaxDemisterKFactor",
 ]
-commit = "d9957c3fe5cad6a209326be03cb62c761425e4e7"
+commit = "1c7032b2a4e9c9494b2bd131f116dc0f424300c7"
 
 [inputs]
 [inputs.sour_gas_components]
@@ -184,6 +187,10 @@ description = "the lean amine inlet temperature for `checkAmineTemperatureMargin
 unit = "m**3/s"
 optional = true
 description = "the design gas flow passed to `getEffectiveGasCapacityWithFoamingMargin`; when stated the effective capacity is published.\n"
+[inputs.amine_type]
+type = "string"
+optional = true
+description = "the amine component name used by the two-feed run's overall loading and design circulation; absent is the class default `MDEA`.\n"
 
 [outputs]
 [outputs.sweet_gas_n]
@@ -232,10 +239,10 @@ optional = true
 description = "the rich amine outlet's molar enthalpy from the PR TP flash.\n"
 [outputs.rich_amine_loading]
 unit = "dimensionless"
-description = "`calcRichAmineLoading`'s stored result, `lean + (equilibrium_loading - lean)*approach`; 0 when no equilibrium loading is stated.\n"
+description = "the rich-amine acid-gas loading: the explicit `calcRichAmineLoading` design estimate when `equilibrium_loading` is stated, otherwise the two-feed run's overall CO2+H2S per mole of the named amine; 0 without either.\n"
 [outputs.required_circulation_rate]
 unit = "m**3/h"
-description = "`calcRequiredCirculationRate`'s stored result; 0 when the circulation triple is absent or its guard fires (nonpositive net loading, density or molar mass).\n"
+description = "the design circulation: `calcRequiredCirculationRate` with the explicit triple when stated, otherwise the two-feed run's lean-density design estimate; 0 when no pickup or the guard fires (nonpositive net loading, density or molar mass).\n"
 [outputs.required_packing_height]
 unit = "m"
 description = "`calcPackingHeight`'s `htu*ntu`; 0 when the packaging pair is absent.\n"

@@ -51,8 +51,8 @@ fn template_prints_canonical_toml_and_reports_preflight_on_stderr() {
     let absorber = instances[0]["parameters"].as_table().expect("parameters");
     assert_eq!(absorber["number_of_stages"].as_integer(), Some(20));
     assert!(
-        stderr.contains("plan is not runnable") && stderr.contains("SimpleTEGAbsorber"),
-        "{stderr}"
+        !stderr.contains("plan is not runnable"),
+        "the contactor is runnable now: {stderr}"
     );
 }
 
@@ -77,16 +77,11 @@ fn template_json_carries_the_toml_and_preflight() {
     let parsed: toml::Value = toml::from_str(toml).expect("the embedded TOML parses");
     assert_eq!(parsed["inputs"][0]["P"].as_float(), Some(150000.0));
     assert_eq!(document["preflight"]["valid"].as_bool(), Some(true));
-    assert_eq!(document["preflight"]["runnable"].as_bool(), Some(false));
+    assert_eq!(document["preflight"]["runnable"].as_bool(), Some(true));
     let unimplemented = document["preflight"]["unimplemented"]
         .as_array()
         .expect("unimplemented");
-    assert_eq!(unimplemented.len(), 1);
-    assert_eq!(unimplemented[0]["instance"].as_str(), Some("co2_absorber"));
-    assert_eq!(
-        unimplemented[0]["neqsim_class"].as_str(),
-        Some("SimpleTEGAbsorber")
-    );
+    assert!(unimplemented.is_empty());
 }
 
 #[test]

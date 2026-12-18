@@ -2597,10 +2597,10 @@ pub fn topsides_facility_cost(
 /// `process.simple_amine_absorber` - NeqSim's SimpleAmineAbsorber.
 #[pyfunction]
 #[pyo3(
-    signature = (sour_gas_components, lean_amine_components, sour_gas_n = None, sour_gas_z = None, sour_gas_p = None, sour_gas_t = None, lean_amine_n = None, lean_amine_z = None, lean_amine_p = None, lean_amine_t = None, amine_concentration_wt_pct = None, co2_removal_efficiency = None, h2s_removal_efficiency = None, foaming_design_margin = None, max_packing_height_per_section = None, lean_amine_loading = None, approach_to_equilibrium = None, amine_temperature_margin = None, equilibrium_loading = None, acid_gas_mol_flow = None, amine_solution_density = None, amine_molar_mass = None, htu = None, ntu = None, gas_velocity = None, gas_density = None, liquid_density = None, gas_feed_temperature = None, amine_inlet_temperature = None, design_gas_flow = None)
+    signature = (sour_gas_components, lean_amine_components, sour_gas_n = None, sour_gas_z = None, sour_gas_p = None, sour_gas_t = None, lean_amine_n = None, lean_amine_z = None, lean_amine_p = None, lean_amine_t = None, amine_concentration_wt_pct = None, co2_removal_efficiency = None, h2s_removal_efficiency = None, foaming_design_margin = None, max_packing_height_per_section = None, lean_amine_loading = None, approach_to_equilibrium = None, amine_temperature_margin = None, equilibrium_loading = None, acid_gas_mol_flow = None, amine_solution_density = None, amine_molar_mass = None, htu = None, ntu = None, gas_velocity = None, gas_density = None, liquid_density = None, gas_feed_temperature = None, amine_inlet_temperature = None, design_gas_flow = None, amine_type = None)
 )]
 #[pyo3(
-    text_signature = "(sour_gas_components, lean_amine_components, sour_gas_n=None, sour_gas_z=None, sour_gas_p=None, sour_gas_t=None, lean_amine_n=None, lean_amine_z=None, lean_amine_p=None, lean_amine_t=None, amine_concentration_wt_pct=None, co2_removal_efficiency=None, h2s_removal_efficiency=None, foaming_design_margin=None, max_packing_height_per_section=None, lean_amine_loading=None, approach_to_equilibrium=None, amine_temperature_margin=None, equilibrium_loading=None, acid_gas_mol_flow=None, amine_solution_density=None, amine_molar_mass=None, htu=None, ntu=None, gas_velocity=None, gas_density=None, liquid_density=None, gas_feed_temperature=None, amine_inlet_temperature=None, design_gas_flow=None)"
+    text_signature = "(sour_gas_components, lean_amine_components, sour_gas_n=None, sour_gas_z=None, sour_gas_p=None, sour_gas_t=None, lean_amine_n=None, lean_amine_z=None, lean_amine_p=None, lean_amine_t=None, amine_concentration_wt_pct=None, co2_removal_efficiency=None, h2s_removal_efficiency=None, foaming_design_margin=None, max_packing_height_per_section=None, lean_amine_loading=None, approach_to_equilibrium=None, amine_temperature_margin=None, equilibrium_loading=None, acid_gas_mol_flow=None, amine_solution_density=None, amine_molar_mass=None, htu=None, ntu=None, gas_velocity=None, gas_density=None, liquid_density=None, gas_feed_temperature=None, amine_inlet_temperature=None, design_gas_flow=None, amine_type=None)"
 )]
 #[allow(clippy::too_many_arguments)]
 pub fn simple_amine_absorber(
@@ -2635,6 +2635,7 @@ pub fn simple_amine_absorber(
     gas_feed_temperature: Option<f64>,
     amine_inlet_temperature: Option<f64>,
     design_gas_flow: Option<f64>,
+    amine_type: Option<&str>,
 ) -> PyResult<crate::transport_gen::PySimpleAmineAbsorberResult> {
     azoth_process::simple_amine_absorber(
         &sour_gas_components,
@@ -2667,6 +2668,7 @@ pub fn simple_amine_absorber(
         gas_feed_temperature.map(kelvins),
         amine_inlet_temperature.map(kelvins),
         design_gas_flow.map(cubic_meters_per_second),
+        amine_type,
     )
     .map(|r| crate::transport_gen::PySimpleAmineAbsorberResult::from(&r))
     .map_err(|e| to_pyerr(py, e))

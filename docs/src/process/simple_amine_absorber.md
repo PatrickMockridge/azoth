@@ -49,6 +49,7 @@ A **direct** model: a computation over vectors, with no iteration and therefore 
 | `gas_feed_temperature` | K | *Optional.* the gas feed temperature for `checkAmineTemperatureMargin`; stated with the amine inlet temperature, both or neither. |
 | `amine_inlet_temperature` | K | *Optional.* the lean amine inlet temperature for `checkAmineTemperatureMargin`. |
 | `design_gas_flow` | m**3/s | *Optional.* the design gas flow passed to `getEffectiveGasCapacityWithFoamingMargin`; when stated the effective capacity is published. |
+| `amine_type` | - | *Optional.* the amine component name used by the two-feed run's overall loading and design circulation; absent is the class default `MDEA`. |
 
 
 ## Outputs
@@ -65,8 +66,8 @@ A **direct** model: a computation over vectors, with no iteration and therefore 
 | `rich_amine_p` | Pa | *Optional.* the rich amine outlet's pressure, the lean amine pressure. |
 | `rich_amine_t` | K | *Optional.* the rich amine outlet's temperature, the lean amine temperature. |
 | `rich_amine_h` | J/mol | *Optional.* the rich amine outlet's molar enthalpy from the PR TP flash. |
-| `rich_amine_loading` | dimensionless | `calcRichAmineLoading`'s stored result, `lean + (equilibrium_loading - lean)*approach`; 0 when no equilibrium loading is stated. |
-| `required_circulation_rate` | m**3/h | `calcRequiredCirculationRate`'s stored result; 0 when the circulation triple is absent or its guard fires (nonpositive net loading, density or molar mass). |
+| `rich_amine_loading` | dimensionless | the rich-amine acid-gas loading: the explicit `calcRichAmineLoading` design estimate when `equilibrium_loading` is stated, otherwise the two-feed run's overall CO2+H2S per mole of the named amine; 0 without either. |
+| `required_circulation_rate` | m**3/h | the design circulation: `calcRequiredCirculationRate` with the explicit triple when stated, otherwise the two-feed run's lean-density design estimate; 0 when no pickup or the guard fires (nonpositive net loading, density or molar mass). |
 | `required_packing_height` | m | `calcPackingHeight`'s `htu*ntu`; 0 when the packaging pair is absent. |
 | `number_of_packing_sections` | dimensionless | `ceil(required_packing_height/max_packing_height_per_section)` clamped at 1; default 1. |
 | `calculated_demister_k_factor` | m/s | `calcDemisterKFactor`'s `v*sqrt(rho_g/(rho_l-rho_g))`; 0 when the triple is absent or the liquid is no denser than the gas. |
@@ -98,6 +99,8 @@ A **direct** model: a computation over vectors, with no iteration and therefore 
 - **component moles are total-system inventory.** `getPhase(0).getComponent(name).getNumberOfmoles()` is `totalNumberOfMoles*z`; the port uses the stream's `n*z` on the single-phase feeds the class states.
 
 - **rich-amine pickup is the same removed amount.** It is added only to an amine clone that already carries that component; otherwise the class logs a warning and leaves the clone unchanged, which the port publishes as a field-less out-of-valid-range warning in CO2-then-H2S order.
+
+- **a two-feed run computes overall rich loading and design circulation.** Rich loading is overall CO2+H2S over the named amine inventory; circulation uses the lean density and amine molar mass when the lean feed has no gas and pickup is positive.
 
 - **absence is the class's null-stream state.** A stream is present when its four record fields and component list are all stated; partial groups are refused. `run` with no sour gas returns before touching outlets, so a lean clone alone stays as stated.
 

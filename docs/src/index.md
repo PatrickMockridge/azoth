@@ -578,12 +578,14 @@ Five sections, and the difference between them is the point:
 - [`process.jet_fire`](./process/jet_fire.md) — Jet fire radiation
 - [`process.leak_blowdown`](./process/leak_blowdown.md) — Vessel leak blowdown
 - [`process.legacy_screening_release`](./process/legacy_screening_release.md) — Legacy orifice screening release
+- [`process.lng_heat_exchanger`](./process/lng_heat_exchanger.md) — LNG heat exchanger
 - [`process.lopa`](./process/lopa.md) — Layer of protection analysis
 - [`process.mah_bow_tie_skeleton`](./process/mah_bow_tie_skeleton.md) — MAH bow-tie skeleton
 - [`process.manifold`](./process/manifold.md) — Manifold
 - [`process.map_turbo_expander_compressor`](./process/map_turbo_expander_compressor.md) — Map turbo-expander compressor
 - [`process.mass_balance_leak_detection`](./process/mass_balance_leak_detection.md) — Mass-balance leak sensitivity
 - [`process.mdmt`](./process/mdmt.md) — Minimum design metal temperature
+- [`process.mercury_process_analysis`](./process/mercury_process_analysis.md) — Mercury through a process
 - [`process.mercury_removal_bed`](./process/mercury_removal_bed.md) — Mercury removal bed
 - [`process.mixer`](./process/mixer.md) — Mixer
 - [`process.multi_vessel_blowdown_study`](./process/multi_vessel_blowdown_study.md) — Multi-vessel blowdown study

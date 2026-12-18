@@ -1,0 +1,712 @@
+model = "process.lng_heat_exchanger"
+
+[[cases]]
+id = "basic"
+tolerance = 1e-3
+source = "`testBasicLNGHeatExchanger`: the SRK hot gas at 30 C and 50 bara, 100000 kg/hr, against the cold refrigerant at -33 C and 3 bara, 150000 kg/hr, ten zones. The two-unknown solve meets the 5 K approach at the warm end."
+
+[cases.inputs]
+components = ["nitrogen", "CO2", "methane", "ethane", "propane"]
+eos = "srk"
+stream_z = [
+  [0.02, 0.0, 0.9, 0.05, 0.03],
+  [0.0, 0.0, 0.4, 0.3, 0.3],
+]
+streams = [
+  { inlet_t = 303.15, inlet_p = 5000000.0, mass_flow = 27.777777777777775, pressure_drop = 0.0, fin_enabled = false },
+  { inlet_t = 240.14999999999998, inlet_p = 300000.0, mass_flow = 41.666666666666664, pressure_drop = 0.0, fin_enabled = false },
+]
+number_of_zones = 10.0
+temperature_approach = 5.0
+reference_temperature = 288.15
+adaptive_refinement = false
+max_adaptive_zones = 100.0
+adaptive_threshold_factor = 2.0
+reuse_zone_flash_state = true
+flow_maldistribution_factor = 1.0
+max_allowable_thermal_gradient = 5.0
+core_length = 0.0
+core_width = 0.0
+core_height = 0.0
+core_thermal_mass = 0.0
+exchanger_type = "BAHX"
+size_core = false
+
+[cases.expected]
+duty = 4233191.501139542
+pinch = 5.0000009999999975
+specified_approach = 5.0
+ua = 840414.9612817435
+mita = 5.0000009999999975
+total_exergy_destruction = 289210.34288497816
+second_law_efficiency = 0.7921595981508848
+has_freeze_out_risk = false
+thermal_stress_warning = false
+core_length = 0.0
+core_weight = 0.0
+core_volume = 0.0
+core_layers = 10.0
+core_thermal_mass = 0.0
+mercury_risk_present = false
+solver_status = "CONVERGED"
+
+[[cases]]
+id = "dp_exergy"
+tolerance = 1e-3
+source = "`testPressureDropAndExergy`: the same streams with 2.0 and 0.5 bar zone drops and a 15 C dead state."
+
+[cases.inputs]
+components = ["nitrogen", "CO2", "methane", "ethane", "propane"]
+eos = "srk"
+stream_z = [
+  [0.02, 0.0, 0.9, 0.05, 0.03],
+  [0.0, 0.0, 0.4, 0.3, 0.3],
+]
+streams = [
+  { inlet_t = 303.15, inlet_p = 5000000.0, mass_flow = 27.777777777777775, pressure_drop = 200000.0, fin_enabled = false },
+  { inlet_t = 240.14999999999998, inlet_p = 300000.0, mass_flow = 41.666666666666664, pressure_drop = 50000.0, fin_enabled = false },
+]
+number_of_zones = 10.0
+temperature_approach = 5.0
+reference_temperature = 288.15
+adaptive_refinement = false
+max_adaptive_zones = 100.0
+adaptive_threshold_factor = 2.0
+reuse_zone_flash_state = true
+flow_maldistribution_factor = 1.0
+max_allowable_thermal_gradient = 5.0
+core_length = 0.0
+core_width = 0.0
+core_height = 0.0
+core_thermal_mass = 0.0
+exchanger_type = "BAHX"
+size_core = false
+
+[cases.expected]
+duty = 4233191.501139542
+pinch = 5.0000009999999975
+specified_approach = 5.0
+ua = 840414.9612817435
+mita = 5.0000009999999975
+total_exergy_destruction = 977207.2128870671
+second_law_efficiency = 0.11164158979516778
+has_freeze_out_risk = false
+thermal_stress_warning = false
+core_length = 0.0
+core_weight = 0.0
+core_volume = 0.0
+core_layers = 10.0
+core_thermal_mass = 0.0
+mercury_risk_present = false
+solver_status = "CONVERGED"
+
+[[cases]]
+id = "adaptive"
+tolerance = 1e-3
+source = "`testAdaptiveZoneRefinement`: the same streams with adaptive refinement at 1.5 and 50 maximum zones."
+
+[cases.inputs]
+components = ["nitrogen", "CO2", "methane", "ethane", "propane"]
+eos = "srk"
+stream_z = [
+  [0.02, 0.0, 0.9, 0.05, 0.03],
+  [0.0, 0.0, 0.4, 0.3, 0.3],
+]
+streams = [
+  { inlet_t = 303.15, inlet_p = 5000000.0, mass_flow = 27.777777777777775, pressure_drop = 0.0, fin_enabled = false },
+  { inlet_t = 240.14999999999998, inlet_p = 300000.0, mass_flow = 41.666666666666664, pressure_drop = 0.0, fin_enabled = false },
+]
+number_of_zones = 10.0
+temperature_approach = 5.0
+reference_temperature = 288.15
+adaptive_refinement = true
+max_adaptive_zones = 50.0
+adaptive_threshold_factor = 1.5
+reuse_zone_flash_state = true
+flow_maldistribution_factor = 1.0
+max_allowable_thermal_gradient = 5.0
+core_length = 0.0
+core_width = 0.0
+core_height = 0.0
+core_thermal_mass = 0.0
+exchanger_type = "BAHX"
+size_core = false
+
+[cases.expected]
+duty = 4233191.501139542
+pinch = 5.0000009999999975
+specified_approach = 5.0
+ua = 840414.9612817435
+mita = 5.0000009999999975
+total_exergy_destruction = 289210.34288497816
+second_law_efficiency = 0.7921595981508848
+has_freeze_out_risk = false
+thermal_stress_warning = false
+core_length = 0.0
+core_weight = 0.0
+core_volume = 0.0
+core_layers = 10.0
+core_thermal_mass = 0.0
+mercury_risk_present = false
+solver_status = "CONVERGED"
+
+[[cases]]
+id = "fin_dp"
+tolerance = 1e-3
+source = "`testFinGeometryAndCorrelations`: default offset-strip fins on both streams, a 6 x 1.2 x 1.2 m core and the Manglik-Bergles j/f with the Lockhart-Martinelli multiplier."
+
+[cases.inputs]
+components = ["nitrogen", "CO2", "methane", "ethane", "propane"]
+eos = "srk"
+stream_z = [
+  [0.02, 0.0, 0.9, 0.05, 0.03],
+  [0.0, 0.0, 0.4, 0.3, 0.3],
+]
+streams = [
+  { inlet_t = 303.15, inlet_p = 5000000.0, mass_flow = 27.777777777777775, pressure_drop = 0.0, fin_enabled = true, fin_height = 0.006, fin_thickness = 0.0003, fin_pitch = 0.0016, strip_length = 0.003, plate_thickness = 0.0016, fin_conductivity = 170.0, fin_type = "offset-strip" },
+  { inlet_t = 240.14999999999998, inlet_p = 300000.0, mass_flow = 41.666666666666664, pressure_drop = 0.0, fin_enabled = true, fin_height = 0.006, fin_thickness = 0.0003, fin_pitch = 0.0016, strip_length = 0.003, plate_thickness = 0.0016, fin_conductivity = 170.0, fin_type = "offset-strip" },
+]
+number_of_zones = 10.0
+temperature_approach = 5.0
+reference_temperature = 288.15
+adaptive_refinement = false
+max_adaptive_zones = 100.0
+adaptive_threshold_factor = 2.0
+reuse_zone_flash_state = true
+flow_maldistribution_factor = 1.0
+max_allowable_thermal_gradient = 5.0
+core_length = 6.0
+core_width = 1.2
+core_height = 1.2
+core_thermal_mass = 0.0
+exchanger_type = "BAHX"
+size_core = false
+
+[cases.expected]
+duty = 4233191.501139542
+pinch = 5.0000009999999975
+specified_approach = 5.0
+ua = 840414.9612817435
+mita = 5.0000009999999975
+total_exergy_destruction = 289210.34288497816
+second_law_efficiency = 0.7921595981508848
+has_freeze_out_risk = false
+thermal_stress_warning = true
+core_length = 6.0
+core_weight = 0.0
+core_volume = 8.639999999999999
+core_layers = 10.0
+core_thermal_mass = 0.0
+mercury_risk_present = false
+solver_status = "CONVERGED"
+
+[[cases]]
+id = "cooldown"
+tolerance = 1e-3
+source = "`testCooldownTransient`: a 4500 kJ/K core cooled from 20 C toward -150 C over 24 hours in 100 steps."
+
+[cases.inputs]
+components = ["nitrogen", "CO2", "methane", "ethane", "propane"]
+eos = "srk"
+stream_z = [
+  [0.02, 0.0, 0.9, 0.05, 0.03],
+  [0.0, 0.0, 0.4, 0.3, 0.3],
+]
+streams = [
+  { inlet_t = 303.15, inlet_p = 5000000.0, mass_flow = 27.777777777777775, pressure_drop = 0.0, fin_enabled = false },
+  { inlet_t = 240.14999999999998, inlet_p = 300000.0, mass_flow = 41.666666666666664, pressure_drop = 0.0, fin_enabled = false },
+]
+number_of_zones = 10.0
+temperature_approach = 5.0
+reference_temperature = 288.15
+adaptive_refinement = false
+max_adaptive_zones = 100.0
+adaptive_threshold_factor = 2.0
+reuse_zone_flash_state = true
+flow_maldistribution_factor = 1.0
+max_allowable_thermal_gradient = 5.0
+core_length = 0.0
+core_width = 0.0
+core_height = 0.0
+core_thermal_mass = 4500000.0
+exchanger_type = "BAHX"
+size_core = false
+cooldown_target_t = 123.14999999999998
+cooldown_ambient_t = 293.15
+cooldown_steps = 100.0
+cooldown_hours = 24.0
+
+[cases.expected]
+duty = 4233191.501139542
+pinch = 5.0000009999999975
+specified_approach = 5.0
+ua = 840414.9612817435
+mita = 5.0000009999999975
+total_exergy_destruction = 289210.34288497816
+second_law_efficiency = 0.7921595981508848
+has_freeze_out_risk = false
+thermal_stress_warning = false
+core_length = 0.0
+core_weight = 0.0
+core_volume = 0.0
+core_layers = 10.0
+core_thermal_mass = 4500000.0
+mercury_risk_present = false
+solver_status = "CONVERGED"
+
+[[cases]]
+id = "core_sizing"
+tolerance = 1e-3
+source = "`testCoreSizing`: one fin geometry, then `sizeCore` from the zone UA."
+
+[cases.inputs]
+components = ["nitrogen", "CO2", "methane", "ethane", "propane"]
+eos = "srk"
+stream_z = [
+  [0.02, 0.0, 0.9, 0.05, 0.03],
+  [0.0, 0.0, 0.4, 0.3, 0.3],
+]
+streams = [
+  { inlet_t = 303.15, inlet_p = 5000000.0, mass_flow = 27.777777777777775, pressure_drop = 0.0, fin_enabled = true, fin_height = 0.006, fin_thickness = 0.0003, fin_pitch = 0.0016, strip_length = 0.003, plate_thickness = 0.0016, fin_conductivity = 170.0, fin_type = "offset-strip" },
+  { inlet_t = 240.14999999999998, inlet_p = 300000.0, mass_flow = 41.666666666666664, pressure_drop = 0.0, fin_enabled = false },
+]
+number_of_zones = 10.0
+temperature_approach = 5.0
+reference_temperature = 288.15
+adaptive_refinement = false
+max_adaptive_zones = 100.0
+adaptive_threshold_factor = 2.0
+reuse_zone_flash_state = true
+flow_maldistribution_factor = 1.0
+max_allowable_thermal_gradient = 5.0
+core_length = 0.0
+core_width = 0.0
+core_height = 0.0
+core_thermal_mass = 0.0
+exchanger_type = "BAHX"
+size_core = true
+
+[cases.expected]
+duty = 4233191.501139542
+pinch = 5.0000009999999975
+specified_approach = 5.0
+ua = 840414.9612817435
+mita = 5.0000009999999975
+total_exergy_destruction = 289210.34288497816
+second_law_efficiency = 0.7921595981508848
+has_freeze_out_risk = false
+thermal_stress_warning = false
+core_length = 3.976577816955732
+core_weight = 1430.5724512260924
+core_volume = 1.7467307096777684
+core_layers = 87.0
+core_thermal_mass = 1287515.2061034832
+mercury_risk_present = false
+solver_status = "CONVERGED"
+
+[[cases]]
+id = "freeze_out"
+tolerance = 1e-3
+source = "`testFreezeOutDetection`: the CO2-bearing hot gas against the -80 C deep refrigerant; zone temperatures reach below -56.6 C."
+
+[cases.inputs]
+components = ["nitrogen", "CO2", "methane", "ethane", "propane"]
+eos = "srk"
+stream_z = [
+  [0.02, 0.08, 0.85, 0.05, 0.0],
+  [0.0, 0.0, 0.4, 0.3, 0.3],
+]
+streams = [
+  { inlet_t = 303.15, inlet_p = 5000000.0, mass_flow = 27.777777777777782, pressure_drop = 0.0, fin_enabled = false },
+  { inlet_t = 193.14999999999998, inlet_p = 300000.0, mass_flow = 55.55555555555556, pressure_drop = 0.0, fin_enabled = false },
+]
+number_of_zones = 10.0
+temperature_approach = 5.0
+reference_temperature = 288.15
+adaptive_refinement = false
+max_adaptive_zones = 100.0
+adaptive_threshold_factor = 2.0
+reuse_zone_flash_state = true
+flow_maldistribution_factor = 1.0
+max_allowable_thermal_gradient = 5.0
+core_length = 0.0
+core_width = 0.0
+core_height = 0.0
+core_thermal_mass = 0.0
+exchanger_type = "BAHX"
+size_core = false
+
+[cases.expected]
+duty = 12300174.379934104
+pinch = 5.0000010499999945
+specified_approach = 5.0
+ua = 445355.59260629164
+mita = 5.0000010499999945
+total_exergy_destruction = 13433386.052940398
+second_law_efficiency = 0.6932331526415431
+has_freeze_out_risk = true
+thermal_stress_warning = false
+core_length = 0.0
+core_weight = 0.0
+core_volume = 0.0
+core_layers = 10.0
+core_thermal_mass = 0.0
+mercury_risk_present = false
+solver_status = "CONVERGED"
+
+[[cases]]
+id = "maldistribution"
+tolerance = 1e-3
+source = "`testFlowMaldistribution`: the same streams at a 0.90 maldistribution factor; every zone MITA and UA is scaled."
+
+[cases.inputs]
+components = ["nitrogen", "CO2", "methane", "ethane", "propane"]
+eos = "srk"
+stream_z = [
+  [0.02, 0.0, 0.9, 0.05, 0.03],
+  [0.0, 0.0, 0.4, 0.3, 0.3],
+]
+streams = [
+  { inlet_t = 303.15, inlet_p = 5000000.0, mass_flow = 27.777777777777775, pressure_drop = 0.0, fin_enabled = false },
+  { inlet_t = 240.14999999999998, inlet_p = 300000.0, mass_flow = 41.666666666666664, pressure_drop = 0.0, fin_enabled = false },
+]
+number_of_zones = 10.0
+temperature_approach = 5.0
+reference_temperature = 288.15
+adaptive_refinement = false
+max_adaptive_zones = 100.0
+adaptive_threshold_factor = 2.0
+reuse_zone_flash_state = true
+flow_maldistribution_factor = 0.9
+max_allowable_thermal_gradient = 5.0
+core_length = 0.0
+core_width = 0.0
+core_height = 0.0
+core_thermal_mass = 0.0
+exchanger_type = "BAHX"
+size_core = false
+
+[cases.expected]
+duty = 4233191.501139542
+pinch = 5.0000009999999975
+specified_approach = 5.0
+ua = 840414.9612817435
+mita = 4.500000899999998
+total_exergy_destruction = 289210.34288497816
+second_law_efficiency = 0.7921595981508848
+has_freeze_out_risk = false
+thermal_stress_warning = false
+core_length = 0.0
+core_weight = 0.0
+core_volume = 0.0
+core_layers = 10.0
+core_thermal_mass = 0.0
+mercury_risk_present = false
+solver_status = "CONVERGED"
+
+[[cases]]
+id = "thermal_stress"
+tolerance = 1e-3
+source = "`testThermalStressAssessment`: a 6 m core and a 0.1 K/m limit, so the gradient warning fires."
+
+[cases.inputs]
+components = ["nitrogen", "CO2", "methane", "ethane", "propane"]
+eos = "srk"
+stream_z = [
+  [0.02, 0.0, 0.9, 0.05, 0.03],
+  [0.0, 0.0, 0.4, 0.3, 0.3],
+]
+streams = [
+  { inlet_t = 303.15, inlet_p = 5000000.0, mass_flow = 27.777777777777775, pressure_drop = 0.0, fin_enabled = false },
+  { inlet_t = 240.14999999999998, inlet_p = 300000.0, mass_flow = 41.666666666666664, pressure_drop = 0.0, fin_enabled = false },
+]
+number_of_zones = 10.0
+temperature_approach = 5.0
+reference_temperature = 288.15
+adaptive_refinement = false
+max_adaptive_zones = 100.0
+adaptive_threshold_factor = 2.0
+reuse_zone_flash_state = true
+flow_maldistribution_factor = 1.0
+max_allowable_thermal_gradient = 0.1
+core_length = 6.0
+core_width = 0.0
+core_height = 0.0
+core_thermal_mass = 0.0
+exchanger_type = "BAHX"
+size_core = false
+
+[cases.expected]
+duty = 4233191.501139542
+pinch = 5.0000009999999975
+specified_approach = 5.0
+ua = 840414.9612817435
+mita = 5.0000009999999975
+total_exergy_destruction = 289210.34288497816
+second_law_efficiency = 0.7921595981508848
+has_freeze_out_risk = false
+thermal_stress_warning = true
+core_length = 6.0
+core_weight = 0.0
+core_volume = 0.0
+core_layers = 10.0
+core_thermal_mass = 0.0
+mercury_risk_present = false
+solver_status = "CONVERGED"
+
+[[cases]]
+id = "mercury_5ppb"
+tolerance = 1e-3
+source = "`testMercuryRiskAssessment`: 5 ppb at a BAHX, below the 10 ppb limit."
+
+[cases.inputs]
+components = ["nitrogen", "CO2", "methane", "ethane", "propane"]
+eos = "srk"
+stream_z = [
+  [0.02, 0.0, 0.9, 0.05, 0.03],
+  [0.0, 0.0, 0.4, 0.3, 0.3],
+]
+streams = [
+  { inlet_t = 303.15, inlet_p = 5000000.0, mass_flow = 27.777777777777775, pressure_drop = 0.0, fin_enabled = false },
+  { inlet_t = 240.14999999999998, inlet_p = 300000.0, mass_flow = 41.666666666666664, pressure_drop = 0.0, fin_enabled = false },
+]
+number_of_zones = 5.0
+temperature_approach = 5.0
+reference_temperature = 288.15
+adaptive_refinement = false
+max_adaptive_zones = 100.0
+adaptive_threshold_factor = 2.0
+reuse_zone_flash_state = true
+flow_maldistribution_factor = 1.0
+max_allowable_thermal_gradient = 5.0
+core_length = 0.0
+core_width = 0.0
+core_height = 0.0
+core_thermal_mass = 0.0
+exchanger_type = "BAHX"
+size_core = false
+mercury_ppb = 5.0
+
+[cases.expected]
+duty = 4233191.501139542
+pinch = 5.0000009999999975
+specified_approach = 5.0
+ua = 840414.9612817435
+mita = 5.0000009999999975
+total_exergy_destruction = 289210.342884978
+second_law_efficiency = 0.7921595981508848
+has_freeze_out_risk = false
+thermal_stress_warning = false
+core_length = 0.0
+core_weight = 0.0
+core_volume = 0.0
+core_layers = 10.0
+core_thermal_mass = 0.0
+mercury_risk_present = false
+solver_status = "CONVERGED"
+
+[[cases]]
+id = "mercury_15ppb"
+tolerance = 1e-3
+source = "`testMercuryRiskAssessment`: 15 ppb at a BAHX, over the limit, with the class's CRITICAL message."
+
+[cases.inputs]
+components = ["nitrogen", "CO2", "methane", "ethane", "propane"]
+eos = "srk"
+stream_z = [
+  [0.02, 0.0, 0.9, 0.05, 0.03],
+  [0.0, 0.0, 0.4, 0.3, 0.3],
+]
+streams = [
+  { inlet_t = 303.15, inlet_p = 5000000.0, mass_flow = 27.777777777777775, pressure_drop = 0.0, fin_enabled = false },
+  { inlet_t = 240.14999999999998, inlet_p = 300000.0, mass_flow = 41.666666666666664, pressure_drop = 0.0, fin_enabled = false },
+]
+number_of_zones = 5.0
+temperature_approach = 5.0
+reference_temperature = 288.15
+adaptive_refinement = false
+max_adaptive_zones = 100.0
+adaptive_threshold_factor = 2.0
+reuse_zone_flash_state = true
+flow_maldistribution_factor = 1.0
+max_allowable_thermal_gradient = 5.0
+core_length = 0.0
+core_width = 0.0
+core_height = 0.0
+core_thermal_mass = 0.0
+exchanger_type = "BAHX"
+size_core = false
+mercury_ppb = 15.0
+
+[cases.expected]
+duty = 4233191.501139542
+pinch = 5.0000009999999975
+specified_approach = 5.0
+ua = 840414.9612817435
+mita = 5.0000009999999975
+total_exergy_destruction = 289210.342884978
+second_law_efficiency = 0.7921595981508848
+has_freeze_out_risk = false
+thermal_stress_warning = false
+core_length = 0.0
+core_weight = 0.0
+core_volume = 0.0
+core_layers = 10.0
+core_thermal_mass = 0.0
+mercury_risk_present = true
+solver_status = "CONVERGED"
+
+[[cases]]
+id = "all_features"
+tolerance = 1e-3
+source = "`testAllFeaturesCombined`: fifteen zones, both drops, adaptive refinement, fins, a 6 m core, 0.95 maldistribution, `sizeCore`, the cool-down and 0.5 ppb mercury."
+
+[cases.inputs]
+components = ["nitrogen", "CO2", "methane", "ethane", "propane"]
+eos = "srk"
+stream_z = [
+  [0.02, 0.0, 0.9, 0.05, 0.03],
+  [0.0, 0.0, 0.4, 0.3, 0.3],
+]
+streams = [
+  { inlet_t = 303.15, inlet_p = 5000000.0, mass_flow = 27.777777777777775, pressure_drop = 150000.0, fin_enabled = true, fin_height = 0.006, fin_thickness = 0.0003, fin_pitch = 0.0016, strip_length = 0.003, plate_thickness = 0.0016, fin_conductivity = 170.0, fin_type = "offset-strip" },
+  { inlet_t = 240.14999999999998, inlet_p = 300000.0, mass_flow = 41.666666666666664, pressure_drop = 30000.0, fin_enabled = true, fin_height = 0.006, fin_thickness = 0.0003, fin_pitch = 0.0016, strip_length = 0.003, plate_thickness = 0.0016, fin_conductivity = 170.0, fin_type = "offset-strip" },
+]
+number_of_zones = 15.0
+temperature_approach = 5.0
+reference_temperature = 288.15
+adaptive_refinement = true
+max_adaptive_zones = 60.0
+adaptive_threshold_factor = 2.0
+reuse_zone_flash_state = true
+flow_maldistribution_factor = 0.95
+max_allowable_thermal_gradient = 5.0
+core_length = 6.0
+core_width = 1.2
+core_height = 1.2
+core_thermal_mass = 0.0
+exchanger_type = "BAHX"
+size_core = true
+cooldown_target_t = 113.14999999999998
+cooldown_ambient_t = 293.15
+cooldown_steps = 50.0
+cooldown_hours = 48.0
+mercury_ppb = 0.5
+
+[cases.expected]
+duty = 4233191.501139542
+pinch = 5.0000009999999975
+specified_approach = 5.0
+ua = 840414.9612817435
+mita = 4.750000949999998
+total_exergy_destruction = 635595.0956453594
+second_law_efficiency = 0.20892767183598374
+has_freeze_out_risk = false
+thermal_stress_warning = true
+core_length = 3.8825585884693727
+core_weight = 1331.4824763993915
+core_volume = 1.6257417294253873
+core_layers = 85.0
+core_thermal_mass = 1198334.2287594522
+mercury_risk_present = false
+solver_status = "CONVERGED"
+
+[[cases]]
+id = "pinned_outlets"
+tolerance = 1e-7
+source = "The basic case's solved outlets pinned, so only the zone pass runs; the 1e-8 case."
+
+[cases.inputs]
+components = ["nitrogen", "CO2", "methane", "ethane", "propane"]
+eos = "srk"
+stream_z = [
+  [0.02, 0.0, 0.9, 0.05, 0.03],
+  [0.0, 0.0, 0.4, 0.3, 0.3],
+]
+streams = [
+  { inlet_t = 303.15, inlet_p = 5000000.0, mass_flow = 27.777777777777775, pressure_drop = 0.0, outlet_t = 245.2242311915321, fin_enabled = false },
+  { inlet_t = 240.14999999999998, inlet_p = 300000.0, mass_flow = 41.666666666666664, pressure_drop = 0.0, outlet_t = 298.149999, fin_enabled = false },
+]
+number_of_zones = 10.0
+temperature_approach = 5.0
+reference_temperature = 288.15
+adaptive_refinement = false
+max_adaptive_zones = 100.0
+adaptive_threshold_factor = 2.0
+reuse_zone_flash_state = true
+flow_maldistribution_factor = 1.0
+max_allowable_thermal_gradient = 5.0
+core_length = 0.0
+core_width = 0.0
+core_height = 0.0
+core_thermal_mass = 0.0
+exchanger_type = "BAHX"
+size_core = false
+
+[cases.expected]
+duty = 4233191.501139542
+pinch = 5.0000009999999975
+specified_approach = 5.0
+ua = 840414.9612817435
+mita = 5.0000009999999975
+total_exergy_destruction = 289210.34288497816
+second_law_efficiency = 0.7921595981508848
+has_freeze_out_risk = false
+thermal_stress_warning = false
+core_length = 0.0
+core_weight = 0.0
+core_volume = 0.0
+core_layers = 10.0
+core_thermal_mass = 0.0
+mercury_risk_present = false
+solver_status = "CONVERGED"
+
+[[cases]]
+id = "one_unknown"
+tolerance = 1e-3
+source = "The basic case with the hot outlet pinned and the cold outlet solved by the one-unknown Newton pass."
+
+[cases.inputs]
+components = ["nitrogen", "CO2", "methane", "ethane", "propane"]
+eos = "srk"
+stream_z = [
+  [0.02, 0.0, 0.9, 0.05, 0.03],
+  [0.0, 0.0, 0.4, 0.3, 0.3],
+]
+streams = [
+  { inlet_t = 303.15, inlet_p = 5000000.0, mass_flow = 27.777777777777775, pressure_drop = 0.0, outlet_t = 245.2242311915321, fin_enabled = false },
+  { inlet_t = 240.14999999999998, inlet_p = 300000.0, mass_flow = 41.666666666666664, pressure_drop = 0.0, fin_enabled = false },
+]
+number_of_zones = 10.0
+temperature_approach = 5.0
+reference_temperature = 288.15
+adaptive_refinement = false
+max_adaptive_zones = 100.0
+adaptive_threshold_factor = 2.0
+reuse_zone_flash_state = true
+flow_maldistribution_factor = 1.0
+max_allowable_thermal_gradient = 5.0
+core_length = 0.0
+core_width = 0.0
+core_height = 0.0
+core_thermal_mass = 0.0
+exchanger_type = "BAHX"
+size_core = false
+
+[cases.expected]
+duty = 4233191.501139542
+pinch = 5.000001000000001
+specified_approach = 5.0
+ua = 840414.9612817462
+mita = 5.0000009999999975
+total_exergy_destruction = 289210.34288497816
+second_law_efficiency = 0.7921595981508848
+has_freeze_out_risk = false
+thermal_stress_warning = false
+core_length = 0.0
+core_weight = 0.0
+core_volume = 0.0
+core_layers = 10.0
+core_thermal_mass = 0.0
+mercury_risk_present = false
+solver_status = "CONVERGED"

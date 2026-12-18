@@ -56,6 +56,7 @@ def test_the_reference_bed_matches_the_capture(backend: str) -> None:
     assert result.superficial_velocity.to("m/s").magnitude == pytest.approx(
         0.15957940275725038, rel=1e-10
     )
+    assert result.residence_time is not None
     assert result.residence_time.to("s").magnitude == pytest.approx(10.026356612161873, rel=1e-10)
     assert result.rate_constant.to("1/s").magnitude == pytest.approx(0.5904897497665035, rel=1e-10)
     assert result.bed_volume.to("m**3").magnitude == pytest.approx(7.0685834705770345, rel=1e-10)
@@ -247,3 +248,23 @@ def test_the_refusals_are_the_classes(backend: str) -> None:
             )
         with pytest.raises(InvalidInputError):
             mercury_removal_bed(NAMES, "nonsense", Q(N, "mol/s"), Z, Q(6.0e6, "Pa"), Q(303.15, "K"))
+        with pytest.raises(InvalidInputError):
+            mercury_removal_bed(
+                NAMES,
+                "srk",
+                Q(N, "mol/s"),
+                Z,
+                Q(6.0e6, "Pa"),
+                Q(303.15, "K"),
+                contaminant="methanol",
+            )
+        with pytest.raises(InvalidInputError):
+            mercury_removal_bed(
+                NAMES,
+                "srk",
+                Q(N, "mol/s"),
+                Z,
+                Q(6.0e6, "Pa"),
+                Q(303.15, "K"),
+                pore_radius=Q(6.0e-9, "m"),
+            )

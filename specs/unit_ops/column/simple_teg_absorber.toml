@@ -6,6 +6,17 @@ standard = "NeqSim process/equipment/absorber/SimpleTEGAbsorber.java"
 required = true
 unit = "dimensionless"
 description = "the stage count `SimpleAbsorber.setNumberOfStages` stores; the class default is 5 and the CO2 capture template sets 20 or its `absorberStages` parameter"
+[parameters.fluid_package]
+description = "the fluid package, `classic_srk` or `statoil_cpa`; absent is `classic_srk`, the CO2 capture template's classic-mixing contactor"
+[parameters.stage_efficiency]
+unit = "dimensionless"
+description = "the stage efficiency; absent is the class's 0.25"
+[parameters.water_in_dry_gas]
+unit = "dimensionless"
+description = "the dry-gas water mole fraction target; absent leaves the inlet-water formula"
+[parameters.internal_diameter]
+unit = "m"
+description = "the contactor internal diameter; absent is the class's 1.0 m"
 [[ports]]
 name = "gas_in"
 direction = "in"
