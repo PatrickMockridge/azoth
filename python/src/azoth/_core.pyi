@@ -3866,6 +3866,16 @@ class ChungViscosityResult:
     warnings: list[Warning]
 
 @final
+class ClassicTPhaseResult:
+    z_factor: float
+    ln_phi: list[float]
+    h_res: Qty
+    s_res: Qty
+    cp_res: Qty
+    molar_volume: Qty
+    warnings: list[Warning]
+
+@final
 class ClosedLoopDepositionSolverResult:
     iterations_taken: int
     converged: bool
@@ -10558,6 +10568,15 @@ def chung_viscosity(
     T: float,
     V: float,
 ) -> ChungViscosityResult: ...
+def classic_t_phase(
+    components: list[str],
+    T: float,
+    P: float,
+    x: list[float],
+    cubic: str,
+    form: str,
+    compressed_phase: str,
+) -> ClassicTPhaseResult: ...
 def closed_loop_deposition_solver(
     components: list[str],
     inlet_n: float,

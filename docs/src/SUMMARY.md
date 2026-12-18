@@ -212,6 +212,7 @@
   - [Capillary dew point](./eos/capillary_dew_point.md)
   - [Surface tension from the classical density functional theory](./eos/cdft_surface_tension.md)
   - [Dense-fluid thermal conductivity from the Chung correlation](./eos/chung_dense_conductivity.md)
+  - [Classic temperature-dependent mixing-rule phase state](./eos/classic_t_phase.md)
   - [Closed-loop deposition and flow solver over a Beggs-and-Brills line](./eos/closed_loop_deposition_solver.md)
   - [Constrained CO2/brine phase selection](./eos/co2_brine_phase_equilibrium.md)
   - [CO2 reference phase state](./eos/co2_phase.md)

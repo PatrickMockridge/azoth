@@ -1096,6 +1096,19 @@ lead = "azoth-lead-core"
 skills = []
 
 [[id]]
+id = "eos.classic_t_phase"
+name = "Classic temperature-dependent mixing-rule phase state"
+kind = "model"
+namespace = "eos"
+summary = "Classic temperature-dependent mixing-rule phase state"
+summary_source = "name"
+verification = "partially_verified"
+source_standard = "NeqSim master `EosMixingRuleHandler$ClassicSRKT`"
+group = "core"
+lead = "azoth-lead-core"
+skills = []
+
+[[id]]
 id = "eos.closed_loop_deposition_solver"
 name = "Closed-loop deposition and flow solver over a Beggs-and-Brills line"
 kind = "model"

@@ -123,6 +123,7 @@ from azoth.core.result import (
     ChungConductivityResult,
     ChungDenseConductivityResult,
     ChungViscosityResult,
+    ClassicTPhaseResult,
     ClosedLoopDepositionSolverResult,
     Co2BrinePhaseEquilibriumResult,
     Co2CaptureTemplateResult,
@@ -917,6 +918,7 @@ __all__ = [
     "chung_conductivity",
     "chung_dense_conductivity",
     "chung_viscosity",
+    "classic_t_phase",
     "closed_loop_deposition_solver",
     "co2_brine_phase_equilibrium",
     "co2_capture_template",
@@ -3165,6 +3167,29 @@ def chung_viscosity(omega: float, Tc: Q, Vc: Q, M: Q, dipole: float, kappa: floa
     )
     return ChungViscosityResult(
         mu=from_si(result.mu.magnitude_si, result.mu.unit),
+        warnings=_warnings(result.warnings),
+    )
+
+
+def classic_t_phase(components: list[str], T: Q, P: Q, x: list[float], cubic: str, form: str, compressed_phase: str) -> ClassicTPhaseResult:
+    """``eos.classic_t_phase``, computed in Rust."""
+    spec = _models_gen.model("eos.classic_t_phase")
+    result = _core.classic_t_phase(
+        list(components),
+        input_to_si(spec, "T", T),
+        input_to_si(spec, "P", P),
+        list(x),
+        cubic,
+        form,
+        compressed_phase,
+    )
+    return ClassicTPhaseResult(
+        z_factor=result.z_factor,
+        ln_phi=tuple(result.ln_phi),
+        h_res=from_si(result.h_res.magnitude_si, result.h_res.unit),
+        s_res=from_si(result.s_res.magnitude_si, result.s_res.unit),
+        cp_res=from_si(result.cp_res.magnitude_si, result.cp_res.unit),
+        molar_volume=from_si(result.molar_volume.magnitude_si, result.molar_volume.unit),
         warnings=_warnings(result.warnings),
     )
 

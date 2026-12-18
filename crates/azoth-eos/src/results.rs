@@ -3836,6 +3836,7 @@ macro_rules! selector_phase_result {
 }
 
 selector_phase_result!(SrkPhaseResult, "eos.srk_phase");
+selector_phase_result!(ClassicTPhaseResult, "eos.classic_t_phase");
 selector_phase_result!(Pr78PhaseResult, "eos.pr78_phase");
 selector_phase_result!(GergWaterPhaseResult, "eos.gerg_water_phase");
 selector_phase_result!(PrDelft1998PhaseResult, "eos.pr_delft1998_phase");

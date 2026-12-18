@@ -5,7 +5,7 @@ Do not edit. A row is checked when every class it names is named by a spec.
 
 - open rows: 4
 - open classes: 57
-- remaining not-ported columns: 46
+- remaining not-ported columns: 28
 
 ## Tier 4 — batch 4.1 (762 loc)
 
@@ -93,24 +93,6 @@ No checkbox: these classes are plumbing, dead, or excluded.
 - [ ] neqsim/COMP.csv.associationenergy_SAFTVRMie `PhaseSAFTVRMie`
 - [ ] neqsim/COMP.csv.associationvolume_SAFTVRMie `PhaseSAFTVRMie`
 - [ ] neqsim/COMP.csv.UMRCPA_assocScheme `ComponentUMRCPA`
-- [ ] neqsim/INTER.csv.KIJTSRK `thermo/mixingrule/`
-- [ ] neqsim/INTER.csv.KIJTPR `kij`
-- [ ] neqsim/INTER.csv.GIJVISCT `thermo/mixingrule/PhysicalPropertyMixingRule`
-- [ ] neqsim/INTER.csv.HVTYPE_SRK `thermo/mixingrule/EosMixingRuleHandler`
-- [ ] neqsim/INTER.csv.HVALPHA_SRK `thermo/mixingrule/EosMixingRuleHandler`
-- [ ] neqsim/INTER.csv.HVGIJ_SRK `thermo/mixingrule/EosMixingRuleHandler`
-- [ ] neqsim/INTER.csv.HVGJI_SRK `thermo/mixingrule/EosMixingRuleHandler`
-- [ ] neqsim/INTER.csv.HVGIJT_SRK `thermo/mixingrule/EosMixingRuleHandler`
-- [ ] neqsim/INTER.csv.HVGJIT_SRK `thermo/mixingrule/EosMixingRuleHandler`
-- [ ] neqsim/INTER.csv.HVTYPE_PR `thermo/mixingrule/EosMixingRuleHandler`
-- [ ] neqsim/INTER.csv.HVALPHA_PR `thermo/mixingrule/EosMixingRuleHandler`
-- [ ] neqsim/INTER.csv.HVGIJ_PR `thermo/mixingrule/EosMixingRuleHandler`
-- [ ] neqsim/INTER.csv.HVGJI_PR `thermo/mixingrule/EosMixingRuleHandler`
-- [ ] neqsim/INTER.csv.HVGIJT_PR `thermo/mixingrule/EosMixingRuleHandler`
-- [ ] neqsim/INTER.csv.HVGJIT_PR `thermo/mixingrule/EosMixingRuleHandler`
-- [ ] neqsim/INTER.csv.cpakijT_SRK `CPAMixingRuleHandler`
-- [ ] neqsim/INTER.csv.cpakijx_SRK `CPAMixingRuleHandler`
-- [ ] neqsim/INTER.csv.cpakjix_SRK `CPAMixingRuleHandler`
 - [ ] neqsim/COMP_EXT.csv.STDDENS `SystemThermo.getFlowRate`
 - [ ] neqsim/COMP_EXT.csv.associationboundingvolume_PCSAFT `PhasePCSAFTa`
 - [ ] neqsim/COMP_EXT.csv.associationenergy_PCSAFT `PhasePCSAFTa`

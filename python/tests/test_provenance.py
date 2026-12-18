@@ -240,8 +240,8 @@ def test_the_block_exists_for_every_registered_id() -> None:
     # 591-593: the solid Helmholtz phase, solid density and PH solid flash; 594: the
     # databank-backed pure-component heat of vaporization; 595: the ISO 6976:2016 revision;
     # 596: the pipe schedule lookup; 599: the power-generation tables; 600: the
-    # production-chemical compatibility assessor.
-    assert len(registered) == 600
+    # production-chemical compatibility assessor; 601: the classic-T phase state.
+    assert len(registered) == 601
 
 
 def test_the_rust_table_carries_exactly_the_same_ids() -> None:

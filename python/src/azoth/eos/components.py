@@ -1269,6 +1269,52 @@ def viscosity_gij(first: str, second: str) -> float:
 
 
 @cache
+def _viscosity_gij_decay() -> dict[tuple[str, str], float]:
+    """The viscosity interaction's temperature decay, ``GIJVISCT``, symmetric.
+
+    ``PhysicalPropertyMixingRule.getViscosityGij(i, j, T)`` returns
+    ``Gij * exp(-GijDecay * (T - 298.15))`` when the decay is non-zero, and ``Gij`` alone
+    otherwise. Methanol/water and water/MEG are the two non-zero pairs.
+    """
+    pairs: dict[tuple[str, str], float] = {}
+    for row in _rows(find(KIJ_CSV).read_text(encoding="utf-8")):
+        value = _absent_is_zero(row["gijvisct"])
+        a, b = row["component_a"], row["component_b"]
+        pairs[(a, b)] = value
+        pairs[(b, a)] = value
+    return pairs
+
+
+def viscosity_gij_decay(first: str, second: str) -> float:
+    """The viscosity interaction's temperature decay for a pair, zero if absent."""
+    return _viscosity_gij_decay().get((first.strip().lower(), second.strip().lower()), 0.0)
+
+
+@cache
+def _classic_kij_t() -> dict[tuple[str, str], tuple[float, float]]:
+    """``KIJTSRK`` and ``KIJTPR``, the classic-T interaction slopes, keyed by ordered pair.
+
+    ``(srk, pr)`` as in :func:`_kij`: PR reads ``KIJTPR`` and every other cubic reads
+    ``KIJTSRK``. ``ClassicSRKT`` uses the same pair in both directions.
+    """
+    pairs: dict[tuple[str, str], tuple[float, float]] = {}
+    for row in _rows(find(KIJ_CSV).read_text(encoding="utf-8")):
+        a, b = row["component_a"], row["component_b"]
+        columns = (_absent_is_zero(row["kijtsrk"]), _absent_is_zero(row["kijtpr"]))
+        pairs[(a, b)] = columns
+        pairs[(b, a)] = columns
+    return pairs
+
+
+def classic_kij_t_for(first: str, second: str, cubic: str) -> float:
+    """The classic-T slope for a pair and cubic, either order round, zero if absent."""
+    pair = _classic_kij_t().get((first.strip().lower(), second.strip().lower()))
+    if pair is None:
+        return 0.0
+    return pair[1] if cubic == "pr" else pair[0]
+
+
+@cache
 def _desmukh_mather() -> dict[tuple[str, str], tuple[float, float]]:
     """The Desmukh-Mather pair columns, keyed by the ordered pair.
 

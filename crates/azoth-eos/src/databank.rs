@@ -1238,10 +1238,21 @@ struct Interaction {
     /// NeqSim's `KIJSRK`, the column its Soave-Redlich-Kwong phase and every other cubic
     /// reads. See [`Self::kij_pr`] for why the two are not interchangeable.
     kij_srk: f64,
+    /// NeqSim's `KIJTSRK`, the temperature coefficient for the SRK family read by
+    /// `EosMixingRuleHandler$ClassicSRKT`. The classic-T rule chooses one of two forms:
+    /// `setMixingRule(8)` adds `kij_t * (T / 273.15 - 1)` and `setMixingRule(12)` adds
+    /// `kij_t / T`.
+    kij_t_srk: f64,
+    /// NeqSim's `KIJTPR`, the same temperature coefficient for the Peng-Robinson family.
+    kij_t_pr: f64,
     /// NeqSim's `GIJVISC`, the liquid viscosity's Grunberg-Nissan interaction, symmetric and
     /// zero where the pair has none. `PhysicalPropertyMixingRule.initMixingRules` loads it
     /// since upstream PR #4003; before that its loop never ran and every pair was zero.
     gij_visc: f64,
+    /// NeqSim's `GIJVISCT`, the viscosity interaction's temperature decay, symmetric and
+    /// zero where the pair has none. `PhysicalPropertyMixingRule.getViscosityGij(i, j, T)`
+    /// multiplies `GIJVISC` by `exp(-GIJVISCT * (T - 298.15))` when this is non-zero.
+    gij_visc_t: f64,
     /// NeqSim's `cpakij_SRK`, the interaction parameter its **CPA** mixing rule reads for
     /// the Soave family.
     ///
@@ -2119,7 +2130,10 @@ fn parse_kij() -> Result<HashMap<(String, String), Interaction>> {
         "component_b",
         "kij_pr",
         "kijsrk",
+        "kijtsrk",
+        "kijtpr",
         "gijvisc",
+        "gijvisct",
         "nrtlalpha",
         "nrtlgij",
         "nrtlgji",
@@ -2196,7 +2210,10 @@ fn parse_kij() -> Result<HashMap<(String, String), Interaction>> {
         let ws_dji_t = optional_number(&record, index["wsgjit"], "wsgjit", row)?;
         let kij_ws = optional_number(&record, index["kijwsunifac"], "kijwsunifac", row)?;
         let kij_srk = optional_number(&record, index["kijsrk"], "kijsrk", row)?;
+        let kij_t_srk = optional_number(&record, index["kijtsrk"], "kijtsrk", row)?;
+        let kij_t_pr = optional_number(&record, index["kijtpr"], "kijtpr", row)?;
         let gij_visc = optional_number(&record, index["gijvisc"], "gijvisc", row)?;
+        let gij_visc_t = optional_number(&record, index["gijvisct"], "gijvisct", row)?;
         let cpa_kij_srk = optional_number(&record, index["cpakij_srk"], "cpakij_srk", row)?;
         let cpa_kij_t_srk = optional_number(&record, index["cpakijt_srk"], "cpakijt_srk", row)?;
         let cpa_kij_x_srk = optional_number(&record, index["cpakijx_srk"], "cpakijx_srk", row)?;
@@ -2236,7 +2253,10 @@ fn parse_kij() -> Result<HashMap<(String, String), Interaction>> {
             Interaction {
                 kij_pr: value,
                 kij_srk,
+                kij_t_srk,
+                kij_t_pr,
                 gij_visc,
+                gij_visc_t,
                 cpa_kij_srk,
                 cpa_kij_t_srk,
                 cpa_kij_x_srk,
@@ -2269,7 +2289,10 @@ fn parse_kij() -> Result<HashMap<(String, String), Interaction>> {
             Interaction {
                 kij_pr: value,
                 kij_srk,
+                kij_t_srk,
+                kij_t_pr,
                 gij_visc,
+                gij_visc_t,
                 cpa_kij_srk,
                 cpa_kij_t_srk,
                 cpa_kij_x_srk: cpa_kij_ji_srk,
@@ -2701,6 +2724,31 @@ pub fn kij(first: &str, second: &str, cubic: Cubic, overlay: Option<&Overlay>) -
         })
 }
 
+/// The temperature coefficients of the classic-T interaction rule for a list of names,
+/// flattened row-major.
+///
+/// `KIJTSRK` for SRK and every other cubic save PR, `KIJTPR` for PR, matching
+/// [`kij`]'s column selection. NeqSim's `EosMixingRuleHandler$ClassicSRKT` reads the
+/// matrix into `intparamT`; absent pairs are zero.
+#[must_use]
+pub fn classic_kij_t(names: &[&str], cubic: Cubic) -> Vec<f64> {
+    let n = names.len();
+    let mut out = vec![0.0; n * n];
+    for i in 0..n {
+        for j in 0..n {
+            let key = (
+                names[i].trim().to_lowercase(),
+                names[j].trim().to_lowercase(),
+            );
+            out[i * n + j] = tables().1.get(&key).map_or(0.0, |interaction| match cubic {
+                Cubic::Pr => interaction.kij_t_pr,
+                _ => interaction.kij_t_srk,
+            });
+        }
+    }
+    out
+}
+
 /// The liquid-viscosity interaction `Gij` for a pair, symmetric and zero where absent.
 ///
 /// `PhysicalPropertyMixingRule.initMixingRules`, after upstream PR #4003: the class looks a
@@ -2715,6 +2763,22 @@ pub fn viscosity_gij(first: &str, second: &str) -> f64 {
         .get(&key(first, second))
         .or_else(|| table.get(&key(second, first)))
         .map_or(0.0, |interaction| interaction.gij_visc)
+}
+
+/// The temperature decay of the liquid-viscosity interaction `Gij`, symmetric and zero
+/// where absent.
+///
+/// `PhysicalPropertyMixingRule.initMixingRules` reads `GIJVISCT` into `GijDecay`;
+/// `getViscosityGij(i, j, T)` returns `Gij * exp(-GijDecay * (T - 298.15))` when it is
+/// non-zero and `Gij` alone otherwise.
+#[must_use]
+pub fn viscosity_gij_decay(first: &str, second: &str) -> f64 {
+    let key = |a: &str, b: &str| (a.trim().to_lowercase(), b.trim().to_lowercase());
+    let table = &tables().1;
+    table
+        .get(&key(first, second))
+        .or_else(|| table.get(&key(second, first)))
+        .map_or(0.0, |interaction| interaction.gij_visc_t)
 }
 
 /// A component's normal liquid density in g/cm**3, from the table's `liqdens` column or the

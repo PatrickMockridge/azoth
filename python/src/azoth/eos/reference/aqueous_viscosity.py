@@ -136,15 +136,17 @@ def aqueous_viscosity(mixture: Mixture, T: Q, P: Q, z: list[float]) -> AqueousVi
         weighted += weight * math.log(_pure_viscosity(component, t, p))
 
     # **The interaction term**, over the pairs the table carries. A mixture built from
-    # constants has no names, and the class's matrix would be zeros for it.
+    # constants has no names, and the class's matrix would be zeros for it. The class
+    # decays each pair from the 298.15 K reference by `GIJVISCT` when it is non-zero.
     interaction = 0.0
     if mixture.names is not None:
         for i, first in enumerate(mixture.names):
             for j, second in enumerate(mixture.names):
                 if i != j:
-                    interaction += (
-                        fractions[i] * fractions[j] * _components.viscosity_gij(first, second)
-                    )
+                    gij = _components.viscosity_gij(first, second)
+                    decay = _components.viscosity_gij_decay(first, second)
+                    decayed = gij if decay == 0.0 else gij * math.exp(-decay * (t - 298.15))
+                    interaction += fractions[i] * fractions[j] * decayed
 
     return AqueousViscosityResult(
         viscosity=from_si(math.exp(weighted + interaction) * 1.0e-3, "Pa*s"),

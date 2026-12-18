@@ -296,6 +296,7 @@ Five sections, and the difference between them is the point:
 - [`eos.capillary_dew_point`](./eos/capillary_dew_point.md) — Capillary dew point
 - [`eos.cdft_surface_tension`](./eos/cdft_surface_tension.md) — Surface tension from the classical density functional theory
 - [`eos.chung_dense_conductivity`](./eos/chung_dense_conductivity.md) — Dense-fluid thermal conductivity from the Chung correlation
+- [`eos.classic_t_phase`](./eos/classic_t_phase.md) — Classic temperature-dependent mixing-rule phase state
 - [`eos.closed_loop_deposition_solver`](./eos/closed_loop_deposition_solver.md) — Closed-loop deposition and flow solver over a Beggs-and-Brills line
 - [`eos.co2_brine_phase_equilibrium`](./eos/co2_brine_phase_equilibrium.md) — Constrained CO2/brine phase selection
 - [`eos.co2_phase`](./eos/co2_phase.md) — CO2 reference phase state

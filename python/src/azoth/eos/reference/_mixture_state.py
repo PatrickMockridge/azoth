@@ -253,6 +253,8 @@ class ReducedParameters(NamedTuple):
     kij_directional: Any = None
     #: The CPA temperature coefficient matrix, when the mixture carries one.
     kij_t: Any = ()
+    #: How ``kij_t`` enters: ``"linear"``, ``"relative"`` or ``"inverse"``.
+    kij_t_form: str = "linear"
     #: The Huron-Vidal rule's fitted matrices, or `None` for every mixture that does not
     #: name that rule. Present is what makes :func:`mixture_parameters` mix by the
     #: co-volume-weighted NRTL.
@@ -717,6 +719,7 @@ def reduced_parameters(mixture: Mixture, temperature: float, pressure: float) ->
         ),
         kij_directional=mixture.kij_directional,
         kij_t=mixture.kij_t,
+        kij_t_form=mixture.kij_t_form,
         huron_vidal=mixture.huron_vidal,
         furst=mixture.furst,
         volume_translation=mixture.volume_translation,
@@ -1049,10 +1052,32 @@ def asymmetric_kij_terms(reduced: ReducedParameters, x: list[float]) -> list[flo
 def t_d_kij_matrix(
     reduced: ReducedParameters, temperature: float
 ) -> tuple[tuple[float, ...], ...] | None:
-    """``T d kij/dT`` for the linear CPA rule, or ``None`` when the rule is constant."""
+    """``T d kij/dT`` for the mixture's temperature rule, or ``None`` when constant.
+
+    ``"linear"`` is the CPA rule's ``slope * T``; ``"relative"`` is NeqSim's
+    ``ClassicSRKT()`` form ``slope * (T / 273.15 - 1)``; ``"inverse"`` is
+    ``ClassicSRKT(1)``'s ``slope / T``.
+    """
     if not reduced.kij_t:
         return None
+    if reduced.kij_t_form == "relative":
+        return tuple(tuple(slope * temperature / 273.15 for slope in row) for row in reduced.kij_t)
+    if reduced.kij_t_form == "inverse":
+        return tuple(tuple(-slope / temperature for slope in row) for row in reduced.kij_t)
     return tuple(tuple(slope * temperature for slope in row) for row in reduced.kij_t)
+
+
+def t2_d2_kij_matrix(
+    reduced: ReducedParameters, temperature: float
+) -> tuple[tuple[float, ...], ...] | None:
+    """``T**2 d2kij/dT2``, zero for the linear and relative forms.
+
+    The inverse form ``kij = k0 + kij_t / T`` has ``T**2 d2kij/dT2 = 2 kij_t / T`` and
+    ``T dkij/dT = -kij_t / T``, so the sum the phase state reads is ``kij_t / T``.
+    """
+    if not reduced.kij_t or reduced.kij_t_form != "inverse":
+        return None
+    return tuple(tuple(2.0 * slope / temperature for slope in row) for row in reduced.kij_t)
 
 
 def phase_state(
@@ -1654,13 +1679,15 @@ def phase_state_at(
     weighted_psi = 0.0
     weighted_psi_t = 0.0
     t_dkij = t_d_kij_matrix(reduced, reduced.t_kelvin)
+    t2_d2kij = t2_d2_kij_matrix(reduced, reduced.t_kelvin)
     for i in range(n):
         for j in range(n):
             one_minus_kij = 1.0 - kij[i][j]
             weight = x[i] * x[j] * one_minus_kij * math.sqrt(a[i] * a[j])
             if t_dkij is not None and abs(one_minus_kij) > 1.0e-30:
                 q = t_dkij[i][j] / one_minus_kij
-                t_d_q = t_dkij[i][j] / one_minus_kij + q * q
+                t2 = 0.0 if t2_d2kij is None else t2_d2kij[i][j]
+                t_d_q = (t2 + t_dkij[i][j]) / one_minus_kij + q * q
             else:
                 q = 0.0
                 t_d_q = 0.0

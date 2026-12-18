@@ -2301,6 +2301,34 @@ class ChungViscosityResult(_HasWarnings):
 
 
 @dataclass(frozen=True, slots=True, eq=False)
+class ClassicTPhaseResult(_HasWarnings):
+    """Result of ``eos.classic_t_phase``."""
+
+    CALC_ID: ClassVar[str] = "eos.classic_t_phase"
+
+    #: the compressibility factor at the chosen root
+    z_factor: float
+
+    #: the fugacity coefficients, as logarithms, at the chosen root
+    ln_phi: tuple[float, ...]
+
+    #: the residual enthalpy, real minus ideal gas at the same temperature, pressure and composition
+    h_res: Q
+
+    #: the residual entropy, real minus ideal gas at the same temperature, pressure and composition
+    s_res: Q
+
+    #: the residual isobaric heat capacity
+    cp_res: Q
+
+    #: the phase's molar volume, `Z R T / P`
+    molar_volume: Q
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
 class ClosedLoopDepositionSolverResult(_HasWarnings):
     """Result of ``eos.closed_loop_deposition_solver``."""
 

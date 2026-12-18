@@ -491,8 +491,8 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.aqueous_viscosity': {
         "calc_id": 'eos.aqueous_viscosity',
         "name": 'Liquid viscosity of an aqueous phase',
-        "spec": {'path': 'specs/models/eos/aqueous_viscosity.toml', 'sha256': '662fd889ada761d20d9d6b7f9ab48878c5ec6667c3d042b779d7dee5c7105eda'},
-        "code": [{'path': 'python/src/azoth/eos/reference/aqueous_viscosity.py', 'sha256': '53504e1b8cf6eaeb41ac35d604673685af8d73202030e4da6535c5afaec30835'}, {'path': 'crates/azoth-eos/src/aqueous_viscosity.rs', 'sha256': '044ee1f6039c6ab7870118c607a0f0477e2e06fefb61a60d59b37ee5096b1298'}],
+        "spec": {'path': 'specs/models/eos/aqueous_viscosity.toml', 'sha256': '22c138f030b3f8edde932f0a1102adaf1d6ce7eb460b879fbb1407efce16c429'},
+        "code": [{'path': 'python/src/azoth/eos/reference/aqueous_viscosity.py', 'sha256': '0cb5d98920aefc1bfda37f307946b0a8a0b66e497d191c957b5b6e6d1294b5a2'}, {'path': 'crates/azoth-eos/src/aqueous_viscosity.rs', 'sha256': '9c02dec0553a2325749c6beb37a406c8e169ace65975fef0d49ef3d35d3c80c2'}],
         "source": 'NeqSim physicalproperties/methods/liquidphysicalproperties/viscosity/Viscosity.java',
         "verification": 'partially_verified',
         "validation_cases": 0,
@@ -882,6 +882,17 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
         "verification": 'verified',
         "validation_cases": 1,
         "tests_active": 4,
+        "tests_skipped": 0,
+    },
+    'eos.classic_t_phase': {
+        "calc_id": 'eos.classic_t_phase',
+        "name": 'Classic temperature-dependent mixing-rule phase state',
+        "spec": {'path': 'specs/models/eos/classic_t_phase.toml', 'sha256': 'c37730ab65299a318d772e84174e4b045fdf8fd5fe3720617afa384d02370ed7'},
+        "code": [{'path': 'python/src/azoth/eos/reference/classic_t_phase.py', 'sha256': 'ad3be55b03d5428ec7b000534f058273dd08bbf86c78376f6e645863864fb274'}, {'path': 'crates/azoth-eos/src/classic_t_phase.rs', 'sha256': '887ce85292c74a5a8cc633cb7e72ca88b420e0533b33ba6b2a9cac711c7e4515'}],
+        "source": 'NeqSim master `EosMixingRuleHandler$ClassicSRKT`',
+        "verification": 'partially_verified',
+        "validation_cases": 0,
+        "tests_active": 8,
         "tests_skipped": 0,
     },
     'eos.closed_loop_deposition_solver': {

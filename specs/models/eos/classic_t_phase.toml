@@ -1,0 +1,100 @@
+id = "eos.classic_t_phase"
+name = "Classic temperature-dependent mixing-rule phase state"
+kind = "direct"
+assumptions = [
+    "**this is `EosMixingRuleHandler$ClassicSRKT` at one root of a plain cubic**, with no flash and no stability test; `compressed_phase` chooses the root by ordering. `srk` is `SystemSrkEos`'s Soave SRK and `pr` is `SystemPrEos`'s plain Peng-Robinson.",
+    "**the interaction is `kij + kij_t * (T / 273.15 - 1)` for `relative_temperature`** (`setMixingRule(8)`, `ClassicSRKT()`) and `kij + kij_t / T` for `inverse_temperature` (`setMixingRule(12)`, `ClassicSRKT(1)`), with T in kelvin.",
+    "**`KIJSRK` and `KIJTSRK` serve SRK; `KIJPR` and `KIJTPR` serve PR.** An absent pair is zero, the diagonal is zero, and the table is symmetric. `KIJTType` is not read by `ClassicSRKT` and is not an input.",
+    "**the rule uses the symmetric `intparam` matrix**, not the composition-weighted directional `intparamij`/`intparamji`; `ClassicSRKT2` and `ClassicSRKT2x` are the CPA rules and are not this model.",
+    "**the caloric outputs carry the interaction's temperature derivatives**: `kijdT` is `kij_t / 273.15` for the relative form and `-kij_t / T**2` for the inverse, and `kijdTdT` is zero for the relative form and `2 * kij_t / T**3` for the inverse.",
+    "**the fluid is resolved against the databank** with the keycard's overrides applied; `x` is the phase's composition, checked rather than renormalised. No TBP characterisation, solid or hydrate phase slot is part of this calculation.",
+]
+references = [
+    "NeqSim master, `thermo/mixingrule/EosMixingRuleHandler.java` (`ClassicSRKT`, `ClassicSRKT.getkij`, `getkijdT`, `getkijdTdT`) and the `SystemSrkEos`/`SystemPrEos` phase classes, Apache-2.0, commit d9957c3fe5cad6a209326be03cb62c761425e4e7.",
+    "`validation/neqsim/captures/classic_t_mixing_probe.tsv` - the effective `kij` and both derivatives at 250, 300 and 400 K for every non-zero `KIJTSRK`/`KIJTPR` pair, the zero-slope control, both component orders, and phase states for both cubics and both forms.",
+]
+[source]
+standard = "NeqSim master `EosMixingRuleHandler$ClassicSRKT`"
+edition = "`ClassicSRKT.getkij`, `getkijdT` and `getkijdTdT` over the classic `intparam` and `intparamT` matrices, with `SystemSrkEos` or `SystemPrEos` and `setMixingRule(8)`/`setMixingRule(12)`."
+
+[source.neqsim]
+class = "EosMixingRuleHandler"
+members = [
+    "EosMixingRuleHandler.ClassicSRKT.getkij",
+    "EosMixingRuleHandler.ClassicSRKT.getkijdT",
+    "EosMixingRuleHandler.ClassicSRKT.getkijdTdT",
+    "SystemSrkEos",
+    "SystemPrEos",
+]
+commit = "d9957c3fe5cad6a209326be03cb62c761425e4e7"
+
+[inputs]
+[inputs.components]
+type = "components"
+length = "one entry per component"
+description = "the fluid's substances, by name, resolved against the component databank. An ion is refused: a cubic over an ion's filler critical constants is not a state."
+[inputs.T]
+unit = "K"
+description = "absolute temperature"
+[inputs.P]
+unit = "Pa"
+description = "absolute pressure"
+[inputs.x]
+type = "vector"
+unit = "dimensionless"
+length = "one per component"
+description = "the phase's mole fractions, checked rather than renormalised."
+[inputs.cubic]
+type = "enum"
+values = ["srk", "pr"]
+description = "the cubic: `srk` is `SystemSrkEos` (Soave SRK), `pr` is `SystemPrEos` (plain Peng-Robinson)."
+[inputs.form]
+type = "enum"
+values = ["relative_temperature", "inverse_temperature"]
+description = "the classic-T form: `relative_temperature` is `setMixingRule(8)`/`ClassicSRKT()`; `inverse_temperature` is `setMixingRule(12)`/`ClassicSRKT(1)`."
+[inputs.compressed_phase]
+type = "enum"
+values = ["liquid", "vapour"]
+description = "which root describes the phase wanted: the largest admissible root for the vapour, the smallest for the liquid."
+[outputs]
+[outputs.z_factor]
+unit = "dimensionless"
+description = "the compressibility factor at the chosen root"
+[outputs.ln_phi]
+type = "vector"
+unit = "dimensionless"
+length = "one per component"
+description = "the fugacity coefficients, as logarithms, at the chosen root"
+[outputs.h_res]
+unit = "J/mol"
+description = "the residual enthalpy, real minus ideal gas at the same temperature, pressure and composition"
+[outputs.s_res]
+unit = "J/(mol*K)"
+description = "the residual entropy, real minus ideal gas at the same temperature, pressure and composition"
+[outputs.cp_res]
+unit = "J/(mol*K)"
+description = "the residual isobaric heat capacity"
+[outputs.molar_volume]
+unit = "m**3/mol"
+description = "the phase's molar volume, `Z R T / P`"
+[[valid_range]]
+quantity = "T"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute temperature; zero and below are not states"
+[[valid_range]]
+quantity = "P"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute pressure; zero and below are not states"
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim EosMixingRuleHandler.ClassicSRKT"
+
+[implementations]
+python = "azoth.eos.classic_t_phase"
+rust = "azoth_eos::classic_t_phase"

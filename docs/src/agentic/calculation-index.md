@@ -94,6 +94,7 @@ Every registered calculation and model, grouped by namespace, with what it is fo
 | [`eos.chung_conductivity`](../eos/chung_conductivity.md) | Gas thermal conductivity from the Chung correlation. Use it for gas heat-transfer and insulation screening when composition and properties are known. | `verified` | — |
 | [`eos.chung_dense_conductivity`](../eos/chung_dense_conductivity.md) | Dense-fluid thermal conductivity from the Chung correlation | `partially_verified` | — |
 | [`eos.chung_viscosity`](../eos/chung_viscosity.md) | Gas viscosity from the Chung correlation. Use it for gas pressure-drop and heat-transfer screening when no measured viscosity is available. | `verified` | — |
+| [`eos.classic_t_phase`](../eos/classic_t_phase.md) | Classic temperature-dependent mixing-rule phase state | `partially_verified` | — |
 | [`eos.closed_loop_deposition_solver`](../eos/closed_loop_deposition_solver.md) | Closed-loop deposition and flow solver over a Beggs-and-Brills line | `partially_verified` | — |
 | [`eos.co2_brine_phase_equilibrium`](../eos/co2_brine_phase_equilibrium.md) | Constrained CO2/brine phase selection | `partially_verified` | — |
 | [`eos.co2_conductivity`](../eos/co2_conductivity.md) | Pure-CO2 thermal conductivity from the class's 15-coefficient polynomial in temperature and mass density. Use it for pure CO2. | `partially_verified` | — |

@@ -98,6 +98,7 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<crate::transport_gen::PyChungConductivityResult>()?;
     m.add_class::<crate::transport_gen::PyChungDenseConductivityResult>()?;
     m.add_class::<crate::transport_gen::PyChungViscosityResult>()?;
+    m.add_class::<crate::transport_gen::PyClassicTPhaseResult>()?;
     m.add_class::<crate::transport_gen::PyClosedLoopDepositionSolverResult>()?;
     m.add_class::<crate::transport_gen::PyCo2BrinePhaseEquilibriumResult>()?;
     m.add_class::<crate::transport_gen::PyCo2ConductivityResult>()?;
@@ -1013,6 +1014,7 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
         m
     )?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::chung_viscosity, m)?)?;
+    m.add_function(wrap_pyfunction!(crate::wrappers_gen::classic_t_phase, m)?)?;
     m.add_function(wrap_pyfunction!(
         crate::wrappers_gen::closed_loop_deposition_solver,
         m

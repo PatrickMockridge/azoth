@@ -235,6 +235,11 @@ class Mixture:
     #: against a constant of ``-0.27686``, so the pair's parameter crosses zero inside the
     #: range a brine is computed at. See :meth:`effective_kij`.
     kij_t: tuple[tuple[float, ...], ...] = field(default=())
+    #: How :attr:`kij_t` enters the interaction: ``"linear"`` adds ``kij_t * T`` (the CPA
+    #: rule's `kij + cpakijT_SRK * T`), ``"relative"`` adds ``kij_t * (T / 273.15 - 1)``
+    #: and ``"inverse"`` adds ``kij_t / T``. The last two are NeqSim's two
+    #: ``ClassicSRKT`` forms (`setMixingRule(8)` and `setMixingRule(12)`).
+    kij_t_form: str = field(default="linear")
     #: The ordered forward/reverse CPA interaction matrices (`cpakijx_SRK` and
     #: `cpakjix_SRK`) when they differ; ``None`` for every symmetric or constant rule.
     kij_directional: tuple[tuple[tuple[float, ...], ...], tuple[tuple[float, ...], ...]] | None = (
@@ -395,8 +400,16 @@ class Mixture:
         base = self.kij_directional[0] if self.kij_directional is not None else self.kij
         if not self.kij_t:
             return base
+
+        def scale(slope: float) -> float:
+            if self.kij_t_form == "relative":
+                return slope * (t_kelvin / 273.15 - 1.0)
+            if self.kij_t_form == "inverse":
+                return slope / t_kelvin
+            return slope * t_kelvin
+
         return tuple(
-            tuple(value + slope * t_kelvin for value, slope in zip(row, row_t, strict=True))
+            tuple(value + scale(slope) for value, slope in zip(row, row_t, strict=True))
             for row, row_t in zip(base, self.kij_t, strict=True)
         )
 
