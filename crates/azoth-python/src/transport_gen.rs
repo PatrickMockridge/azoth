@@ -34878,13 +34878,13 @@ pub struct PyMercuryRemovalBedResult {
     /// the NTU efficiency `(1 - bypass)(1 - exp(-NTU))`, with `NTU = kEff tau degradation`. **Absent on a transient step**, which does not compute it.
     #[pyo3(get)]
     pub efficiency: Option<f64>,
-    /// the class's `getRemovalEfficiency`: the removed fraction of the inlet's total mercury, capped at 0.9999. **Absent** where the class returns `-1` (no mercury, no index or no inlet mercury).
+    /// the class's `getRemovalEfficiency`: the removed fraction of the inlet's total mercury. **Absent** where the class returns `-1` (no mercury, no index or no inlet mercury).
     #[pyo3(get)]
     pub removal_efficiency: Option<f64>,
     /// the number of transfer units the efficiency exponent used. **Absent on a transient step.**
     #[pyo3(get)]
     pub ntu: Option<f64>,
-    /// the mercury moles removed: `min(efficiency * inletMercury, 0.9999 * inletMercury)`.
+    /// the mercury moles removed: `(1 - bypass) * -expm1(-NTU) * inletMercury`.
     #[pyo3(get)]
     pub removed_moles: PyQty,
     /// the Ergun drop, or zero when `calculate_pressure_drop` is false.
@@ -41172,10 +41172,10 @@ pub struct PySimpleAmineAbsorberResult {
     /// the rich amine outlet's molar enthalpy from the PR TP flash.
     #[pyo3(get)]
     pub rich_amine_h: Option<PyQty>,
-    /// `calcRichAmineLoading`'s stored result, `lean + (equilibrium_loading - lean)*approach`; 0 when no equilibrium loading is stated.
+    /// the rich-amine acid-gas loading: the explicit `calcRichAmineLoading` design estimate when `equilibrium_loading` is stated, otherwise the two-feed run's overall CO2+H2S per mole of the named amine; 0 without either.
     #[pyo3(get)]
     pub rich_amine_loading: f64,
-    /// `calcRequiredCirculationRate`'s stored result; 0 when the circulation triple is absent or its guard fires (nonpositive net loading, density or molar mass).
+    /// the design circulation: `calcRequiredCirculationRate` with the explicit triple when stated, otherwise the two-feed run's lean-density design estimate; 0 when no pickup or the guard fires (nonpositive net loading, density or molar mass).
     #[pyo3(get)]
     pub required_circulation_rate: PyQty,
     /// `calcPackingHeight`'s `htu*ntu`; 0 when the packaging pair is absent.

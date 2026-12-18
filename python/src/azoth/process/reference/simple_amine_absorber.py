@@ -76,6 +76,8 @@ def _lean_gas_and_density(
     molar_mass = 0.0
     for name, fraction in zip(components, z, strict=True):
         mass = databank.entry(name).molar_mass
+        if mass is None:
+            raise InvalidInputError("molar_mass", f"{name} carries no molar mass")
         molar_mass += fraction * float(mass.to("kg/mol").magnitude)
     return False, molar_mass / volume
 
@@ -411,21 +413,25 @@ def simple_amine_absorber(
                     rich_loading = auto_loading
                 pickup = acid - _acid_gas_moles(lean_amine.components, lean_amine.n, lean_amine.z)
                 if pickup > 0.0:
-                    has_gas, density = _lean_gas_and_density(
+                    has_gas, lean_density = _lean_gas_and_density(
                         lean_amine.components,
                         lean_amine.z,
                         lean_amine.t,
                         lean_amine.p,
                     )
-                    if not has_gas and density is not None and density > 0.0:
+                    if not has_gas and lean_density is not None and lean_density > 0.0:
                         from azoth.eos import components as databank
 
-                        molar_mass = float(
-                            databank.entry(amine_type_name).molar_mass.to("kg/mol").magnitude
-                        )
+                        amine = databank.entry(amine_type_name).molar_mass
+                        if amine is None:
+                            raise InvalidInputError(
+                                "molar_mass",
+                                f"{amine_type_name} carries no molar mass",
+                            )
+                        molar_mass = float(amine.to("kg/mol").magnitude)
                         net = auto_loading - lean_loading
                         if net > 0.0 and molar_mass > 0.0:
-                            amine_mol_per_m3 = density * (concentration / 100.0) / molar_mass
+                            amine_mol_per_m3 = lean_density * (concentration / 100.0) / molar_mass
                             auto_circulation = (pickup * 3600.0) / (amine_mol_per_m3 * net)
     if circulation is not None:
         acid_flow, density, molar_mass = circulation

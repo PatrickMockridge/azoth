@@ -527,7 +527,7 @@ def _cpa_volume_correction(component: Any, temperature: float) -> float:
         * float(component.Tc.to("K").magnitude)
         / float(component.Pc.to("Pa").magnitude)
     )
-    return constant + association.volume_correction * 1.0e-5 * (temperature - 288.15)
+    return float(constant + association.volume_correction * 1.0e-5 * (temperature - 288.15))
 
 
 def _corrected_density_and_volume(state: MaterialState, phase_index: int) -> tuple[float, float]:

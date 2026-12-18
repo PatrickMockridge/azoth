@@ -61,13 +61,13 @@ const refused = decodeEnvelope(brokenJson);
 const safety = decodeSafetyEnvelope(safetyJson);
 
 describe("the catalogue", () => {
-  it("is the palette, with a model for all but one and a kernel for all but two", () => {
+  it("is the palette, with a model for all but one and a kernel for all but one", () => {
     // Thirty-two of the thirty-three carry a model; only `simple_absorber` has none.
-    // `simple_absorber` and `simple_teg_absorber` remain the two non-runnable entries,
-    // refused on measured evidence rather than for want of a port.
+    // `simple_absorber` is the one non-runnable entry, refused on measured evidence;
+    // `simple_teg_absorber` now runs in the unit-op executor.
     expect(catalogue.unit_ops).toHaveLength(33);
     expect(catalogue.unit_ops.filter((entry) => entry.model !== null)).toHaveLength(32);
-    expect(catalogue.unit_ops.filter((entry) => entry.runnable)).toHaveLength(31);
+    expect(catalogue.unit_ops.filter((entry) => entry.runnable)).toHaveLength(32);
     expect(catalogue.unit_ops.filter((entry) => entry.model === null).map((e) => e.id)).toEqual([
       "unit_ops.simple_absorber",
     ]);
@@ -181,7 +181,7 @@ describe("the catalogue", () => {
       "process.toxic_library",
       "process.vce",
     ]);
-    expect(native.filter((entry) => entry.form !== undefined)).toHaveLength(31);
+    expect(native.filter((entry) => entry.form !== undefined)).toHaveLength(32);
     expect(safetyCalcs.find((entry) => entry.id === "process.bow_tie")?.form).toBeUndefined();
     for (const entry of native) {
       expect(entry.purpose.trim(), `${entry.id} has no purpose`).not.toBe("");
