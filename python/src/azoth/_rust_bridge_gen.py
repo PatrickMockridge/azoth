@@ -656,6 +656,7 @@ from azoth.core.result import (
     SilVerificationResult,
     SimpleAmineAbsorberResult,
     SimpleAmineRegeneratorResult,
+    SimpleTegAbsorberResult,
     SipsAdsorptionResult,
     SolidDensityResult,
     SolidFugacityResult,
@@ -1320,6 +1321,7 @@ __all__ = [
     "silica_scale_saturation",
     "simple_amine_absorber",
     "simple_amine_regenerator",
+    "simple_teg_absorber",
     "sips_adsorption",
     "solid_density",
     "solid_fugacity",
@@ -14417,7 +14419,7 @@ def sil_verification(pfd_average: float, claimed_sil: float, architecture: str, 
     )
 
 
-def simple_amine_absorber(sour_gas_components: list[str] | None=None, sour_gas_n: Q | None=None, sour_gas_z: list[float] | None=None, sour_gas_p: Q | None=None, sour_gas_t: Q | None=None, lean_amine_components: list[str] | None=None, lean_amine_n: Q | None=None, lean_amine_z: list[float] | None=None, lean_amine_p: Q | None=None, lean_amine_t: Q | None=None, amine_concentration_wt_pct: float | None=None, co2_removal_efficiency: float | None=None, h2s_removal_efficiency: float | None=None, foaming_design_margin: float | None=None, max_packing_height_per_section: Q | None=None, lean_amine_loading: float | None=None, approach_to_equilibrium: float | None=None, amine_temperature_margin: Q | None=None, equilibrium_loading: float | None=None, acid_gas_mol_flow: Q | None=None, amine_solution_density: Q | None=None, amine_molar_mass: Q | None=None, htu: Q | None=None, ntu: float | None=None, gas_velocity: Q | None=None, gas_density: Q | None=None, liquid_density: Q | None=None, gas_feed_temperature: Q | None=None, amine_inlet_temperature: Q | None=None, design_gas_flow: Q | None=None) -> SimpleAmineAbsorberResult:
+def simple_amine_absorber(sour_gas_components: list[str] | None=None, sour_gas_n: Q | None=None, sour_gas_z: list[float] | None=None, sour_gas_p: Q | None=None, sour_gas_t: Q | None=None, lean_amine_components: list[str] | None=None, lean_amine_n: Q | None=None, lean_amine_z: list[float] | None=None, lean_amine_p: Q | None=None, lean_amine_t: Q | None=None, amine_concentration_wt_pct: float | None=None, co2_removal_efficiency: float | None=None, h2s_removal_efficiency: float | None=None, foaming_design_margin: float | None=None, max_packing_height_per_section: Q | None=None, lean_amine_loading: float | None=None, approach_to_equilibrium: float | None=None, amine_temperature_margin: Q | None=None, equilibrium_loading: float | None=None, acid_gas_mol_flow: Q | None=None, amine_solution_density: Q | None=None, amine_molar_mass: Q | None=None, htu: Q | None=None, ntu: float | None=None, gas_velocity: Q | None=None, gas_density: Q | None=None, liquid_density: Q | None=None, gas_feed_temperature: Q | None=None, amine_inlet_temperature: Q | None=None, design_gas_flow: Q | None=None, amine_type: str | None=None) -> SimpleAmineAbsorberResult:
     """``process.simple_amine_absorber``, computed in Rust."""
     spec = _models_gen.model("process.simple_amine_absorber")
     result = _core.simple_amine_absorber(
@@ -14451,6 +14453,7 @@ def simple_amine_absorber(sour_gas_components: list[str] | None=None, sour_gas_n
         None if gas_feed_temperature is None else input_to_si(spec, "gas_feed_temperature", gas_feed_temperature),
         None if amine_inlet_temperature is None else input_to_si(spec, "amine_inlet_temperature", amine_inlet_temperature),
         None if design_gas_flow is None else input_to_si(spec, "design_gas_flow", design_gas_flow),
+        amine_type,
     )
     return SimpleAmineAbsorberResult(
         sweet_gas_n=None if result.sweet_gas_n is None else from_si(result.sweet_gas_n.magnitude_si, result.sweet_gas_n.unit),
@@ -14515,6 +14518,69 @@ def simple_amine_regenerator(rich_amine_components: list[str], rich_amine_n: Q, 
         stripping_duty=from_si(result.stripping_duty.magnitude_si, result.stripping_duty.unit),
         reboiler_duty=from_si(result.reboiler_duty.magnitude_si, result.reboiler_duty.unit),
         specific_reboiler_duty=from_si(result.specific_reboiler_duty.magnitude_si, result.specific_reboiler_duty.unit),
+        warnings=_warnings(result.warnings),
+    )
+
+
+def simple_teg_absorber(fluid_package: str, gas_in_components: list[str], gas_in_n: Q, gas_in_z: list[float], gas_in_p: Q, gas_in_t: Q, solvent_in_components: list[str], solvent_in_n: Q, solvent_in_z: list[float], solvent_in_p: Q, solvent_in_t: Q, number_of_stages: float | None=None, stage_efficiency: float | None=None, water_in_dry_gas: float | None=None, hydrocarbon_liquid_routing: str | None=None, hydrocarbon_liquid_check: bool | None=None, internal_diameter: Q | None=None, target_dew_point: Q | None=None, quality_margin: Q | None=None) -> SimpleTegAbsorberResult:
+    """``process.simple_teg_absorber``, computed in Rust."""
+    spec = _models_gen.model("process.simple_teg_absorber")
+    result = _core.simple_teg_absorber(
+        list(gas_in_components),
+        list(solvent_in_components),
+        fluid_package,
+        input_to_si(spec, "gas_in_n", gas_in_n),
+        list(gas_in_z),
+        input_to_si(spec, "gas_in_p", gas_in_p),
+        input_to_si(spec, "gas_in_t", gas_in_t),
+        input_to_si(spec, "solvent_in_n", solvent_in_n),
+        list(solvent_in_z),
+        input_to_si(spec, "solvent_in_p", solvent_in_p),
+        input_to_si(spec, "solvent_in_t", solvent_in_t),
+        None if number_of_stages is None else number_of_stages,
+        None if stage_efficiency is None else stage_efficiency,
+        None if water_in_dry_gas is None else water_in_dry_gas,
+        hydrocarbon_liquid_routing,
+        hydrocarbon_liquid_check,
+        None if internal_diameter is None else input_to_si(spec, "internal_diameter", internal_diameter),
+        None if target_dew_point is None else input_to_si(spec, "target_dew_point", target_dew_point),
+        None if quality_margin is None else input_to_si(spec, "quality_margin", quality_margin),
+    )
+    return SimpleTegAbsorberResult(
+        gas_out_n=from_si(result.gas_out_n.magnitude_si, result.gas_out_n.unit),
+        gas_out_z=tuple(result.gas_out_z),
+        gas_out_p=from_si(result.gas_out_p.magnitude_si, result.gas_out_p.unit),
+        gas_out_t=from_si(result.gas_out_t.magnitude_si, result.gas_out_t.unit),
+        gas_out_h=from_si(result.gas_out_h.magnitude_si, result.gas_out_h.unit),
+        gas_out_phase_count=result.gas_out_phase_count,
+        solvent_out_n=from_si(result.solvent_out_n.magnitude_si, result.solvent_out_n.unit),
+        solvent_out_z=tuple(result.solvent_out_z),
+        solvent_out_p=from_si(result.solvent_out_p.magnitude_si, result.solvent_out_p.unit),
+        solvent_out_t=from_si(result.solvent_out_t.magnitude_si, result.solvent_out_t.unit),
+        solvent_out_h=from_si(result.solvent_out_h.magnitude_si, result.solvent_out_h.unit),
+        solvent_out_phase_count=result.solvent_out_phase_count,
+        hydrocarbon_liquid_n=None if result.hydrocarbon_liquid_n is None else from_si(result.hydrocarbon_liquid_n.magnitude_si, result.hydrocarbon_liquid_n.unit),
+        hydrocarbon_liquid_z=None if result.hydrocarbon_liquid_z is None else tuple(result.hydrocarbon_liquid_z),
+        hydrocarbon_liquid_p=None if result.hydrocarbon_liquid_p is None else from_si(result.hydrocarbon_liquid_p.magnitude_si, result.hydrocarbon_liquid_p.unit),
+        hydrocarbon_liquid_t=None if result.hydrocarbon_liquid_t is None else from_si(result.hydrocarbon_liquid_t.magnitude_si, result.hydrocarbon_liquid_t.unit),
+        hydrocarbon_liquid_h=None if result.hydrocarbon_liquid_h is None else from_si(result.hydrocarbon_liquid_h.magnitude_si, result.hydrocarbon_liquid_h.unit),
+        kwater=result.kwater,
+        absorption_factor=result.absorption_factor,
+        absorption_efficiency=result.absorption_efficiency,
+        number_of_theoretical_stages=result.number_of_theoretical_stages,
+        ntu=result.ntu,
+        equilibrium_liquid_teg_weight_fraction=result.equilibrium_liquid_teg_weight_fraction,
+        equilibrium_liquid_glycol_rich=result.equilibrium_liquid_glycol_rich,
+        has_hydrocarbon_liquid=result.has_hydrocarbon_liquid,
+        hydrocarbon_liquid_mole_fraction=result.hydrocarbon_liquid_mole_fraction,
+        lean_teg_equilibrium_water_dew_point=None if result.lean_teg_equilibrium_water_dew_point is None else from_si(result.lean_teg_equilibrium_water_dew_point.magnitude_si, result.lean_teg_equilibrium_water_dew_point.unit),
+        gas_load_factor=from_si(result.gas_load_factor.magnitude_si, result.gas_load_factor.unit),
+        fs_factor=result.fs_factor,
+        max_allowable_fs_factor=result.max_allowable_fs_factor,
+        fs_factor_utilization=result.fs_factor_utilization,
+        fs_factor_within_design_limit=result.fs_factor_within_design_limit,
+        minimum_diameter_for_fs_limit=from_si(result.minimum_diameter_for_fs_limit.magnitude_si, result.minimum_diameter_for_fs_limit.unit),
+        adequate_teg_quality_margin=result.adequate_teg_quality_margin,
         warnings=_warnings(result.warnings),
     )
 

@@ -177,8 +177,20 @@ fn the_two_fluids_the_class_walks_are_the_two_this_refuses() {
 #[test]
 fn the_cpa_teg_dew_point_matches_the_bracketed_refinement() {
     let names: Vec<String> = [
-        "nitrogen", "CO2", "methane", "ethane", "propane", "i-butane", "n-butane",
-        "i-pentane", "n-pentane", "n-hexane", "n-heptane", "n-octane", "water", "TEG",
+        "nitrogen",
+        "CO2",
+        "methane",
+        "ethane",
+        "propane",
+        "i-butane",
+        "n-butane",
+        "i-pentane",
+        "n-pentane",
+        "n-hexane",
+        "n-heptane",
+        "n-octane",
+        "water",
+        "TEG",
     ]
     .into_iter()
     .map(str::to_string)

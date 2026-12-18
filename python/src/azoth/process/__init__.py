@@ -6571,6 +6571,7 @@ def simple_amine_absorber(
     gas_feed_temperature: Q | None = None,
     amine_inlet_temperature: Q | None = None,
     design_gas_flow: Q | None = None,
+    amine_type: str | None = None,
 ) -> SimpleAmineAbsorberResult:
     """Run the simple amine absorber and its design screens.
 
@@ -6607,6 +6608,7 @@ def simple_amine_absorber(
         gas_feed_temperature=gas_feed_temperature,
         amine_inlet_temperature=amine_inlet_temperature,
         design_gas_flow=design_gas_flow,
+        amine_type=amine_type,
     )
 
 
@@ -6661,6 +6663,9 @@ def simple_teg_absorber(
     water_in_dry_gas: float | None = None,
     hydrocarbon_liquid_routing: str | None = None,
     hydrocarbon_liquid_check: bool | None = None,
+    internal_diameter: Q | None = None,
+    target_dew_point: Q | None = None,
+    quality_margin: Q | None = None,
 ) -> SimpleTegAbsorberResult:
     """Run the three-phase TEG contactor.
 
@@ -6683,4 +6688,7 @@ def simple_teg_absorber(
         water_in_dry_gas=water_in_dry_gas,
         hydrocarbon_liquid_routing=hydrocarbon_liquid_routing,
         hydrocarbon_liquid_check=hydrocarbon_liquid_check,
+        internal_diameter=internal_diameter,
+        target_dew_point=target_dew_point,
+        quality_margin=quality_margin,
     )

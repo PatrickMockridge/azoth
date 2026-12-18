@@ -18,7 +18,7 @@ use azoth_core::{AzothError, Result, Warning, WarningCode};
 
 use crate::kernels::mercury_removal_bed::{
     ARRHENIUS_GAS_CONSTANT, BedFeed, BedOutcome, BedSettings, MERCURY_MOLAR_MASS_G,
-    MG_PER_KG_PER_FRACTION, REMOVAL_CAP, REMOVAL_FLOOR, check_settings, ergun_drop, mercury_index,
+    MG_PER_KG_PER_FRACTION, REMOVAL_FLOOR, check_settings, ergun_drop, mercury_index,
     prepare_inlet,
 };
 
@@ -311,7 +311,7 @@ pub fn mercury_removal_bed_transient(
         } else {
             0.0
         };
-        let requested = (fraction * inlet_mercury).min(REMOVAL_CAP * inlet_mercury);
+        let requested = fraction * inlet_mercury;
         let removed = if requested > REMOVAL_FLOOR {
             requested
         } else {

@@ -879,11 +879,11 @@ fn a_fresh_five_cell_step_matches_the_capture() {
         ..Extras::default()
     };
     let result = fluid_a(&extras);
-    close(result.outlet_n, 756.1218290077675, 1e-12, "outlet_n");
+    close(result.outlet_n, 756.1218290076914, 1e-12, "outlet_n");
     close(result.outlet_p.value, 5_978_987.93413403, 1e-12, "outlet_p");
     close(
         result.removal_efficiency.expect("mercury present"),
-        0.9999,
+        0.9999995390039423,
         1e-12,
         "removal_efficiency",
     );
@@ -972,7 +972,7 @@ fn a_carried_second_step_matches_the_capture() {
         "cell_concentration[0]",
     );
     close(result.elapsed_time_hours.value, 120.0, 1e-12, "elapsed");
-    close(result.outlet_n, 756.1218290077675, 1e-12, "outlet_n");
+    close(result.outlet_n, 756.1218290076914, 1e-12, "outlet_n");
 }
 
 #[test]

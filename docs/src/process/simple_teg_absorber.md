@@ -8,7 +8,7 @@
 
 **NeqSim process/equipment/absorber/SimpleTEGAbsorber.java**
 
-Its fields, `addGasInStream`/`addSolventInStream`, `run`, `mixStream`, `guessTemperature`, `calcMixStreamEnthalpy`, `calcEa`, `calcY0`, `calcNumberOfTheoreticalStages`, `calcNTU`, `classifyPhases`, `extractLogicalPhase`, `combineAndFlash`, `HydrocarbonLiquidRouting`, and the phase-specific hydraulic and dew-point diagnostics of PR #6005.
+Its fields, inlets, `run`, mixing/enthalpy helpers, Kremser and NTU calculations, phase classification/extraction, recombination, `HydrocarbonLiquidRouting`, and the PR #6005 hydraulic and dew-point diagnostics.
 
 
 ## What this model is
@@ -117,9 +117,9 @@ A **direct** model: a computation over vectors, with no iteration and therefore 
 
 - **`molar_enthalpy_entropy`'s `cp` warns for associating mixtures.** The association contribution to cp is not differentiated; cp carries only the ideal-gas and cubic departure terms.
 
-- **the contactor diagnostics read the active outlet phases.** The gas velocity, Fs factor, utilization and minimum diameter use the active gas phase and its corrected physical density; the gas load factor uses the TEG-richest non-gas phase of the rich outlet. The former phase-0 shortcuts are not carried.
+- **the contactor diagnostics read the active outlet phases.** Gas velocity, Fs, utilization and minimum diameter use the active outlet gas phase and its corrected density; gas load factor uses the TEG-richest non-gas phase.
 
-- **the lean-TEG inspection limit is the equilibrium gas at the saved Kremser water fraction.** The dry-gas ratios and contactor pressure are preserved, water is set to the pre-transfer `y0`, and the water dew-point flash runs on that fixed composition; no solvent, a failed walk or an MEG-controlled limit is absent rather than a temperature.
+- **the lean-TEG limit uses the saved pre-transfer water fraction `y0`.** The dew-point flash holds dry-gas ratios and pressure and sets water to `y0`; missing solvent, failed walk or MEG control is absent.
 
 
 ## Cases

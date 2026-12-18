@@ -68,9 +68,9 @@ A **direct** model: a computation over vectors, with no iteration and therefore 
 | `outlet_p` | Pa | `inlet_p` less the applied Ergun drop; the class leaves the pressure unchanged when the drop would reach zero. |
 | `outlet_t` | K | the inlet temperature, at which the outlet is flashed. |
 | `efficiency` | dimensionless | *Optional.* the NTU efficiency `(1 - bypass)(1 - exp(-NTU))`, with `NTU = kEff tau degradation`. **Absent on a transient step**, which does not compute it. |
-| `removal_efficiency` | dimensionless | *Optional.* the class's `getRemovalEfficiency`: the removed fraction of the inlet's total mercury, capped at 0.9999. **Absent** where the class returns `-1` (no mercury, no index or no inlet mercury). |
+| `removal_efficiency` | dimensionless | *Optional.* the class's `getRemovalEfficiency`: the removed fraction of the inlet's total mercury. **Absent** where the class returns `-1` (no mercury, no index or no inlet mercury). |
 | `ntu` | dimensionless | *Optional.* the number of transfer units the efficiency exponent used. **Absent on a transient step.** |
-| `removed_moles` | mol/s | the mercury moles removed: `min(efficiency * inletMercury, 0.9999 * inletMercury)`. |
+| `removed_moles` | mol/s | the mercury moles removed: `(1 - bypass) * -expm1(-NTU) * inletMercury`. |
 | `pressure_drop` | Pa | the Ergun drop, or zero when `calculate_pressure_drop` is false. |
 | `gas_density` | kg/m**3 | the phase-0 mass density with the Peneloux translation, which the Ergun inertial term reads. |
 | `gas_density_mol` | mol/m**3 | the phase-0 molar density with the Peneloux translation, which the superficial velocity divides by. |
@@ -144,7 +144,7 @@ A **direct** model: a computation over vectors, with no iteration and therefore 
 - **The class runs on the inlet stream's EOS, and a palette stream carries none.** This id therefore takes `eos` and builds its own mixture; the probe's cases are `srk`, as the class test's `SystemSrkEos` is.
 - **Phase 0 is the least dense phase.** `TPflash` ends with `SystemThermo.orderByDensity()`, which sorts by ascending mass density, so the port picks the phase with the smallest corrected mass density rather than the flash's stored order.
 - **The density is the Peneloux-translated one.** `kg/m3` is `M/(ZRT/P - sum_i x_i c_i)`; `mol/m3` divides by `M`. The class's `R` is `8.3144621`, so the port scales the databank's exact-`R` shift by that ratio. The captured reference is `2681.2823032667816` mol/m3 against `P/(ZRT)`'s `2674.35`.
-- **The mercury removed is the system-total mercury moles.** The phase component getter returns the total, not the phase amount: the two-phase capture prints `3.763738830743476e-7` where `x_Hg * beta0 * n` is `1.647e-8`. The removal cap and the efficiency getter use that total.
+- **The mercury removed is the system-total mercury moles.** The phase component getter returns the total, not the phase amount: the two-phase capture prints `3.763738830743476e-7` where `x_Hg * beta0 * n` is `1.647e-8`. The efficiency and lifetime getters use that total.
 - **The lifetime mixes a phase-0 mole fraction with the total molar rate**, as `estimateBedLifetime` does: `x_Hg(phase0) * totalMoles * 200.59e3` mg/s. That inconsistency is the class's and is reproduced.
 - **The `-1` sentinels are absent outputs.** `getRemovalEfficiency`, `estimateBedLifetime` and `getBreakthroughTimeHours` return `-1`; this id returns `null` for the first two and for the breakthrough time.
 - **The transient is a stateless step with carried state.** `time_step` selects it; the grid, elapsed and breakthrough state are inputs, and absent state is a zero grid. `preload_fraction` is `preloadBed`; `resetBed` is an omitted state. A carried vector must match `number_of_cells`.

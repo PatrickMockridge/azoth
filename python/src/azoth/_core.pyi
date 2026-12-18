@@ -9101,6 +9101,14 @@ class SimpleTegAbsorberResult:
     equilibrium_liquid_glycol_rich: bool
     has_hydrocarbon_liquid: bool
     hydrocarbon_liquid_mole_fraction: float
+    lean_teg_equilibrium_water_dew_point: Qty | None
+    gas_load_factor: Qty
+    fs_factor: float
+    max_allowable_fs_factor: float
+    fs_factor_utilization: float
+    fs_factor_within_design_limit: bool
+    minimum_diameter_for_fs_limit: Qty
+    adequate_teg_quality_margin: bool | None
     warnings: list[Warning]
 
 @final
@@ -15050,6 +15058,7 @@ def simple_amine_absorber(
     gas_feed_temperature: float | None = None,
     amine_inlet_temperature: float | None = None,
     design_gas_flow: float | None = None,
+    amine_type: str | None = None,
 ) -> SimpleAmineAbsorberResult: ...
 def simple_amine_regenerator(
     rich_amine_components: list[str],
@@ -15082,6 +15091,9 @@ def simple_teg_absorber(
     water_in_dry_gas: float | None = None,
     hydrocarbon_liquid_routing: str | None = None,
     hydrocarbon_liquid_check: bool | None = None,
+    internal_diameter: float | None = None,
+    target_dew_point: float | None = None,
+    quality_margin: float | None = None,
 ) -> SimpleTegAbsorberResult: ...
 def splitter(
     components: list[str],

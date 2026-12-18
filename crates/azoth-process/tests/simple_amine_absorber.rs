@@ -45,6 +45,7 @@ struct Inputs {
     gas_feed_temperature: Option<ThermodynamicTemperature>,
     amine_inlet_temperature: Option<ThermodynamicTemperature>,
     design_gas_flow: Option<VolumeRate>,
+    amine_type: Option<&'static str>,
 }
 
 impl Inputs {
@@ -80,6 +81,7 @@ impl Inputs {
             self.gas_feed_temperature,
             self.amine_inlet_temperature,
             self.design_gas_flow,
+            self.amine_type,
         )
     }
 }
@@ -125,6 +127,7 @@ fn full() -> Inputs {
         gas_feed_temperature: Some(kelvins(303.15)),
         amine_inlet_temperature: Some(kelvins(310.15)),
         design_gas_flow: Some(cubic_meters_per_second(100.0)),
+        amine_type: None,
     }
 }
 
@@ -595,4 +598,42 @@ fn packing_and_demister_guards() {
     .expect("margin resolves");
     assert!(!inadequate.amine_temperature_adequate);
     assert!(!inadequate.check_amine_temperature);
+}
+
+/// The two-feed run reports the overall rich loading and the design circulation, and a later
+/// configuration with no matching amine clears both (PR #6043).
+#[test]
+fn a_two_feed_run_computes_loading_and_circulation() {
+    let inputs = Inputs {
+        sour_gas_components: names(&["methane", "co2"]),
+        sour_gas_n: Some(1592.6392038332917),
+        sour_gas_z: Some(vec![0.95, 0.05]),
+        sour_gas_p: Some(pascals(6.0e6)),
+        sour_gas_t: Some(kelvins(313.15)),
+        lean_amine_components: names(&["co2", "water", "mdea"]),
+        lean_amine_n: Some(1350.681593177322),
+        lean_amine_z: Some(vec![0.0042, 0.87, 0.1258]),
+        lean_amine_p: Some(pascals(6.0e6)),
+        lean_amine_t: Some(kelvins(313.15)),
+        co2_removal_efficiency: Some(0.99),
+        lean_amine_loading: Some(0.033),
+        ..Inputs::default()
+    };
+    let result = inputs.clone().run().expect("the two-feed run resolves");
+    close(
+        result.rich_amine_loading,
+        0.4973553426064768,
+        1.0e-10,
+        "rich loading",
+    );
+    assert!(result.required_circulation_rate.value > 0.0);
+
+    let no_amine = Inputs {
+        amine_type: Some("DEA"),
+        ..inputs
+    }
+    .run()
+    .expect("the absent amine clears the design");
+    assert_eq!(no_amine.rich_amine_loading, 0.0);
+    assert_eq!(no_amine.required_circulation_rate.value, 0.0);
 }

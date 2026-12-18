@@ -514,8 +514,8 @@ fn solve_bracket_target(
     }
     let mut evaluations = 0;
     for iteration in 0..BRACKET_ITERATIONS {
-        let mut temperature = lower
-            - lower_residual * (upper - lower) / (upper_residual - lower_residual);
+        let mut temperature =
+            lower - lower_residual * (upper - lower) / (upper_residual - lower_residual);
         if iteration % 2 == 1
             || !temperature.is_finite()
             || temperature <= lower

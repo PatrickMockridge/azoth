@@ -294,10 +294,7 @@ def simple_teg_absorber(
     adequate_margin = (
         None
         if target_k is None or margin_k is None
-        else (
-            lean_dew_point is not None
-            and lean_dew_point <= target_k - margin_k
-        )
+        else (lean_dew_point is not None and lean_dew_point <= target_k - margin_k)
     )
 
     ntu = math.log((y_inlet - y_mean) / (y1 - y0))
@@ -538,15 +535,11 @@ def _corrected_density_and_volume(state: MaterialState, phase_index: int) -> tup
     mixture, _ = state.mixture()
     reduced = reduced_parameters(mixture, state.temperature, state.pressure)
     kij = mixture.effective_kij(state.temperature)
-    root = phase_state(
-        reduced, kij, list(phase.composition), liquid=phase.kind != GAS
-    ).z
+    root = phase_state(reduced, kij, list(phase.composition), liquid=phase.kind != GAS).z
     untranslated = root * CLASS_GAS_CONSTANT * state.temperature / state.pressure
     if state.package == "classic_srk":
         shift = sum(
-            fraction
-            * component.volume_shift_srk
-            * (CLASS_GAS_CONSTANT / MOLAR_GAS_CONSTANT)
+            fraction * component.volume_shift_srk * (CLASS_GAS_CONSTANT / MOLAR_GAS_CONSTANT)
             for fraction, component in zip(phase.composition, mixture.components, strict=True)
         )
     else:
@@ -586,9 +579,7 @@ def _compute_hydraulics(
     area = math.pi * internal_diameter * internal_diameter / 4.0
     fs_factor = capacity / area if area > 0.0 and math.isfinite(area) else 0.0
     utilization = fs_factor / MAX_ALLOWABLE_FS_FACTOR
-    minimum_diameter = math.sqrt(
-        4.0 * capacity / (math.pi * MAX_ALLOWABLE_FS_FACTOR)
-    )
+    minimum_diameter = math.sqrt(4.0 * capacity / (math.pi * MAX_ALLOWABLE_FS_FACTOR))
     liquid_phase = _richest_solvent_phase(components, solvent_out)
     gas_load_factor = 0.0
     if gas_phase is not None and liquid_phase is not None:

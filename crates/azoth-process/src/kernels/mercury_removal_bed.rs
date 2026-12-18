@@ -32,8 +32,6 @@ pub(crate) const ARRHENIUS_GAS_CONSTANT: f64 = 8.314;
 pub(crate) const MERCURY_MOLAR_MASS_G: f64 = 200.59;
 /// One mass-fraction unit in mg/kg.
 pub(crate) const MG_PER_KG_PER_FRACTION: f64 = 1.0e6;
-/// The removal is capped at this fraction of the inlet mercury.
-pub(crate) const REMOVAL_CAP: f64 = 0.9999;
 /// Below this the class does not call `addComponent` at all.
 pub(crate) const REMOVAL_FLOOR: f64 = 1.0e-20;
 /// `max(superficialVelocity * area, 1e-12)`.
@@ -240,7 +238,7 @@ pub struct BedOutcome {
     pub outlet_t: f64,
     /// The NTU efficiency; absent on a transient step.
     pub efficiency: Option<f64>,
-    /// The class's removal-efficiency getter, capped at 0.9999; absent where it returns -1.
+    /// The class's removal-efficiency getter; absent where it returns -1.
     pub removal_efficiency: Option<f64>,
     /// The number of transfer units; absent on a transient step.
     pub ntu: Option<f64>,
@@ -318,13 +316,13 @@ pub fn mercury_removal_bed(feed: &BedFeed<'_>, settings: &BedSettings) -> Result
             * (1.0 / feed.t.value - 1.0 / settings.reference_temperature_k))
             .exp();
     let ntu = rate_constant * residence_time * settings.degradation_factor;
-    let efficiency = (1.0 - settings.bypass_fraction) * (1.0 - (-ntu).exp());
+    let efficiency = (1.0 - settings.bypass_fraction) * -((-ntu).exp_m1());
 
     let mercury = mercury_index(feed.components);
     let inlet_mercury = mercury.map_or(0.0, |index| feed.z[index] * feed.n);
     let (removed, removal_efficiency, outlet_n, outlet_z) = match mercury {
         Some(index) if inlet_mercury > 0.0 => {
-            let requested = (efficiency * inlet_mercury).min(REMOVAL_CAP * inlet_mercury);
+            let requested = efficiency * inlet_mercury;
             let removed = if requested > REMOVAL_FLOOR {
                 requested
             } else {

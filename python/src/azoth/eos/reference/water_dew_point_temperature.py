@@ -185,9 +185,7 @@ def _solve_bracket_target(
     if lower_residual < 0.0 or upper_residual > 0.0:
         raise InvalidInputError("water dew point", "could not bracket the fugacity equilibrium")
     for iteration in range(_BRACKET_ITERATIONS):
-        temperature = lower - lower_residual * (upper - lower) / (
-            upper_residual - lower_residual
-        )
+        temperature = lower - lower_residual * (upper - lower) / (upper_residual - lower_residual)
         if (
             iteration % 2 == 1
             or not math.isfinite(temperature)

@@ -48,7 +48,6 @@ CLASS_GAS_CONSTANT = 8.3144621
 ARRHENIUS_GAS_CONSTANT = 8.314
 MERCURY_MOLAR_MASS_G = 200.59
 MG_PER_KG_PER_FRACTION = 1.0e6
-REMOVAL_CAP = 0.9999
 REMOVAL_FLOOR = 1.0e-20
 RESIDENCE_FLOOR = 1.0e-12
 
@@ -839,7 +838,7 @@ def mercury_removal_bed(
                     if inlet_concentration > 0.0
                     else 0.0
                 )
-                requested = min(fraction * inlet_mercury, REMOVAL_CAP * inlet_mercury)
+                requested = fraction * inlet_mercury
                 removed = requested if requested > REMOVAL_FLOOR else 0.0
                 outlet_n = n_si - removed
                 outlet_z = list(composition)
@@ -912,10 +911,10 @@ def mercury_removal_bed(
         elapsed_out = from_si(elapsed_after * 3600.0, "h")
     else:
         ntu = rate * residence * degradation
-        efficiency = (1.0 - bypass) * (1.0 - math.exp(-ntu))
+        efficiency = (1.0 - bypass) * -math.expm1(-ntu)
         inlet_mercury = 0.0 if mercury is None else composition[mercury] * n_si
         if mercury is not None and inlet_mercury > 0.0:
-            requested = min(efficiency * inlet_mercury, REMOVAL_CAP * inlet_mercury)
+            requested = efficiency * inlet_mercury
             removed = requested if requested > REMOVAL_FLOOR else 0.0
             outlet_n = n_si - removed if removed > 0.0 else n_si
             outlet_z = list(composition)

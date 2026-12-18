@@ -296,12 +296,7 @@ fn the_hydrocarbon_rich_solvent_capture_matches() {
         1.0e-6,
         "gas_load_factor",
     );
-    close(
-        result.fs_factor,
-        2.6045388683371130,
-        1.0e-6,
-        "fs_factor",
-    );
+    close(result.fs_factor, 2.6045388683371130, 1.0e-6, "fs_factor");
     close(result.max_allowable_fs_factor, 3.0, 1.0e-12, "max_fs");
     close(
         result.fs_factor_utilization,

@@ -499,26 +499,21 @@ fn cpa_volume_correction(component: &azoth_eos::Component, temperature: f64) -> 
     if association.racket_z.abs() < 1.0e-10 {
         return 0.0;
     }
-    let constant = 0.40768
-        * (0.29441 - association.racket_z)
-        * CLASS_GAS_CONSTANT
-        * component.tc.value
-        / component.pc.value;
+    let constant =
+        0.40768 * (0.29441 - association.racket_z) * CLASS_GAS_CONSTANT * component.tc.value
+            / component.pc.value;
     constant + association.volume_correction * 1.0e-5 * (temperature - 288.15)
 }
 
-fn corrected_density_and_volume(
-    state: &MaterialState,
-    phase_index: usize,
-) -> Result<(f64, f64)> {
+fn corrected_density_and_volume(state: &MaterialState, phase_index: usize) -> Result<(f64, f64)> {
     let phase = state.phases.get(phase_index).ok_or_else(|| {
         AzothError::invalid_input("phase", format!("phase {phase_index} does not exist"))
     })?;
     let (mixture, _) = state.mixture()?;
     let reduced = mixture.reduced_parameters(state.temperature, state.pressure)?;
     let phase_state = mixture.phase_state(&reduced, &phase.composition, phase.kind.root())?;
-    let untranslated = phase_state.z * CLASS_GAS_CONSTANT * state.temperature.value
-        / state.pressure.value;
+    let untranslated =
+        phase_state.z * CLASS_GAS_CONSTANT * state.temperature.value / state.pressure.value;
     let shift: f64 = match state.package {
         FluidPackage::ClassicSrk => phase
             .composition
@@ -550,13 +545,16 @@ fn corrected_density_and_volume(
         .iter()
         .zip(mixture.components())
         .map(|(fraction, component)| {
-            component.molar_mass.ok_or_else(|| {
-                AzothError::property_unavailable(
-                    "phase",
-                    "molar_mass",
-                    "a hydraulic density needs each component's molar mass",
-                )
-            }).map(|mass| fraction * mass)
+            component
+                .molar_mass
+                .ok_or_else(|| {
+                    AzothError::property_unavailable(
+                        "phase",
+                        "molar_mass",
+                        "a hydraulic density needs each component's molar mass",
+                    )
+                })
+                .map(|mass| fraction * mass)
         })
         .collect::<Result<Vec<f64>>>()?
         .into_iter()

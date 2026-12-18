@@ -14840,6 +14840,62 @@ pub fn simple_amine_regenerator(
     .map_err(|e| to_pyerr(py, e))
 }
 
+/// Simple TEG absorber.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (gas_in_components, solvent_in_components, fluid_package, gas_in_n, gas_in_z, gas_in_p, gas_in_t, solvent_in_n, solvent_in_z, solvent_in_p, solvent_in_t, number_of_stages, stage_efficiency, water_in_dry_gas, hydrocarbon_liquid_routing, hydrocarbon_liquid_check, internal_diameter, target_dew_point, quality_margin))]
+#[pyo3(
+    text_signature = "(gas_in_components, solvent_in_components, fluid_package, gas_in_n, gas_in_z, gas_in_p, gas_in_t, solvent_in_n, solvent_in_z, solvent_in_p, solvent_in_t, number_of_stages, stage_efficiency, water_in_dry_gas, hydrocarbon_liquid_routing, hydrocarbon_liquid_check, internal_diameter, target_dew_point, quality_margin)"
+)]
+#[allow(clippy::too_many_arguments)] // The signature is the spec's declared inputs.
+pub fn simple_teg_absorber(
+    py: Python<'_>,
+    gas_in_components: Vec<String>,
+    solvent_in_components: Vec<String>,
+    fluid_package: &str,
+    gas_in_n: f64,
+    gas_in_z: Vec<f64>,
+    gas_in_p: f64,
+    gas_in_t: f64,
+    solvent_in_n: f64,
+    solvent_in_z: Vec<f64>,
+    solvent_in_p: f64,
+    solvent_in_t: f64,
+    number_of_stages: Option<f64>,
+    stage_efficiency: Option<f64>,
+    water_in_dry_gas: Option<f64>,
+    hydrocarbon_liquid_routing: Option<&str>,
+    hydrocarbon_liquid_check: Option<bool>,
+    internal_diameter: Option<f64>,
+    target_dew_point: Option<f64>,
+    quality_margin: Option<f64>,
+) -> PyResult<crate::transport_gen::PySimpleTegAbsorberResult> {
+    azoth_process::models::simple_teg_absorber::simple_teg_absorber(
+        fluid_package,
+        &gas_in_components,
+        gas_in_n,
+        &gas_in_z,
+        pascals(gas_in_p),
+        kelvins(gas_in_t),
+        &solvent_in_components,
+        solvent_in_n,
+        &solvent_in_z,
+        pascals(solvent_in_p),
+        kelvins(solvent_in_t),
+        number_of_stages,
+        stage_efficiency,
+        water_in_dry_gas,
+        hydrocarbon_liquid_routing,
+        hydrocarbon_liquid_check,
+        internal_diameter,
+        target_dew_point.map(kelvins),
+        quality_margin.map(kelvins),
+    )
+    .map(|r| crate::transport_gen::PySimpleTegAbsorberResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
 /// Splitter.
 ///
 /// All arguments are SI magnitudes. See the module documentation for why.

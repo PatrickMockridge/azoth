@@ -9,6 +9,7 @@ assumptions = [
     "**a result is certified only on both equilibria.** Reaction log residual <= 2e-6, molecular phase log-fugacity residual <= 1e-8, net charge <= 1e-10 mol, element residual <= 1e-8 mol and gas ion fraction <= 1e-40 must all hold on the returned state.\n",
     "**the tangent-plane screen is derivative-free.** Normalised weight iteration tests both roots; on a two-phase state the trial matching the known gas is ignored, and a negative, unresolved, seed-disagreeing or tolerance-inside distance is refused.\n",
     "**supported phase patterns are gas+aqueous and one aqueous.** A gas-free feed is checked by the vapour trial and the second-liquid screen; any other phase pattern is refused. No solid, hydrate or wax phase is formed for this slate.\n",
+    "**the other four selectors are refused on measured upstream evidence.** At NeqSim 3.32.0 their `runTPflash` neutral log-fugacity residuals are 7.0e-3 (MEA), 5.1 (H2S), 3.1 (PZ) and DEA raises; PR #5951 couples only eight-species MDEA.\n",
     "**pH, CO2 partial pressure and enthalpy are properties of the returned state.** pH is the aqueous activity branch, CO2 partial pressure is x_CO2(phase 0) times pressure, and molar enthalpy is the phase-mole weighted eos.molar_enthalpy_entropy value.\n",
 ]
 references = [

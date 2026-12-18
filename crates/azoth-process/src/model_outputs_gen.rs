@@ -4791,7 +4791,7 @@ static ALL: &[ModelOutputs] = &[
                 unit: Some("dimensionless"),
                 dimension: Some("dimensionless"),
                 values: &[],
-                description: "the class's `getRemovalEfficiency`: the removed fraction of the inlet's total mercury, capped at 0.9999. **Absent** where the class returns `-1` (no mercury, no index or no inlet mercury).\n",
+                description: "the class's `getRemovalEfficiency`: the removed fraction of the inlet's total mercury. **Absent** where the class returns `-1` (no mercury, no index or no inlet mercury).\n",
                 optional: true,
             },
             ModelOutput {
@@ -4809,7 +4809,7 @@ static ALL: &[ModelOutputs] = &[
                 unit: Some("mol/s"),
                 dimension: Some("molar_flow"),
                 values: &[],
-                description: "the mercury moles removed: `min(efficiency * inletMercury, 0.9999 * inletMercury)`.\n",
+                description: "the mercury moles removed: `(1 - bypass) * -expm1(-NTU) * inletMercury`.\n",
                 optional: false,
             },
             ModelOutput {
