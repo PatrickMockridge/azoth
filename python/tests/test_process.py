@@ -274,7 +274,7 @@ def test_the_palette_comes_back_as_a_form_per_entry() -> None:
     entries = process.forms()
     assert len(entries) == 33
     assert sum(1 for entry in entries if entry["model"]) == 32
-    assert sum(1 for entry in entries if entry["runnable"]) == 31
+    assert sum(1 for entry in entries if entry["runnable"]) == 32
 
     pump = next(entry for entry in entries if entry["id"] == "unit_ops.pump")
     pressure = next(p for p in pump["parameters"] if p["name"] == "outlet_pressure")

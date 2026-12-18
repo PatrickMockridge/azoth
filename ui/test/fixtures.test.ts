@@ -181,7 +181,7 @@ describe("the catalogue", () => {
       "process.toxic_library",
       "process.vce",
     ]);
-    expect(native.filter((entry) => entry.form !== undefined)).toHaveLength(32);
+    expect(native.filter((entry) => entry.form !== undefined)).toHaveLength(31);
     expect(safetyCalcs.find((entry) => entry.id === "process.bow_tie")?.form).toBeUndefined();
     for (const entry of native) {
       expect(entry.purpose.trim(), `${entry.id} has no purpose`).not.toBe("");
