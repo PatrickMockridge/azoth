@@ -34406,15 +34406,15 @@ pub struct PyMercuryRemovalBedResult {
     /// the inlet temperature, at which the outlet is flashed.
     #[pyo3(get)]
     pub outlet_t: PyQty,
-    /// the NTU efficiency `(1 - bypass)(1 - exp(-NTU))`, with `NTU = kEff tau degradation`.
+    /// the NTU efficiency `(1 - bypass)(1 - exp(-NTU))`, with `NTU = kEff tau degradation`. **Absent on a transient step**, which does not compute it.
     #[pyo3(get)]
-    pub efficiency: f64,
+    pub efficiency: Option<f64>,
     /// the class's `getRemovalEfficiency`: the removed fraction of the inlet's total mercury, capped at 0.9999. **Absent** where the class returns `-1` (no mercury, no index or no inlet mercury).
     #[pyo3(get)]
     pub removal_efficiency: Option<f64>,
-    /// the number of transfer units the efficiency exponent used.
+    /// the number of transfer units the efficiency exponent used. **Absent on a transient step.**
     #[pyo3(get)]
-    pub ntu: f64,
+    pub ntu: Option<f64>,
     /// the mercury moles removed: `min(efficiency * inletMercury, 0.9999 * inletMercury)`.
     #[pyo3(get)]
     pub removed_moles: PyQty,
@@ -34433,9 +34433,9 @@ pub struct PyMercuryRemovalBedResult {
     /// `inlet_n / (rho_mol * A)`.
     #[pyo3(get)]
     pub superficial_velocity: PyQty,
-    /// `void * V / max(u * A, 1e-12)`.
+    /// `void * V / max(u * A, 1e-12)`. **Absent on a transient step**, which does not compute the steady residence time.
     #[pyo3(get)]
-    pub residence_time: PyQty,
+    pub residence_time: Option<PyQty>,
     /// the Arrhenius rate constant at the inlet temperature.
     #[pyo3(get)]
     pub rate_constant: PyQty,
@@ -34469,6 +34469,45 @@ pub struct PyMercuryRemovalBedResult {
     /// the transient elapsed time; zero in the steady path.
     #[pyo3(get)]
     pub elapsed_time_hours: PyQty,
+    /// the transient grid's loading as a sorbent mass fraction; empty in the steady path.
+    #[pyo3(get)]
+    pub cell_loading: Vec<f64>,
+    /// the transient grid's gas-phase mercury concentration; empty in the steady path.
+    #[pyo3(get)]
+    pub cell_mercury_concentration: Vec<PyQty>,
+    /// the screened contaminant's name; absent when no screen ran.
+    #[pyo3(get)]
+    pub contaminant_component: Option<String>,
+    /// the contaminant's mole fraction in the flashed outlet's least-dense phase.
+    #[pyo3(get)]
+    pub contaminant_mole_fraction: Option<f64>,
+    /// the bulk saturation mole fraction the screen was given.
+    #[pyo3(get)]
+    pub contaminant_saturation_mole_fraction: Option<f64>,
+    /// `contaminant_mole_fraction / contaminant_saturation_mole_fraction`.
+    #[pyo3(get)]
+    pub contaminant_relative_saturation: Option<f64>,
+    /// the Kelvin onset relative saturation; zero when the effective radius is not positive.
+    #[pyo3(get)]
+    pub contaminant_kelvin_onset: Option<f64>,
+    /// the Kelvin limit `onset * ySat`, or on the micropore branch `ySat * exp(-beta E / (R T) sqrt(-ln 0.05))`; 1.0 when the onset is outside `(0, 1)`.
+    #[pyo3(get)]
+    pub contaminant_max_allowable_mole_fraction: Option<f64>,
+    /// the pore volume fraction the contaminant fills: 1.0 at or above the Kelvin onset, the Dubinin filling below 2 nm.
+    #[pyo3(get)]
+    pub contaminant_pore_filling_fraction: Option<f64>,
+    /// `kelvin` or `micropore-filling`.
+    #[pyo3(get)]
+    pub contaminant_mechanism: Option<String>,
+    /// whether the filling crosses the class's 5 % blocking fraction.
+    #[pyo3(get)]
+    pub contaminant_condensation_expected: Option<bool>,
+    /// `contaminant_max_allowable_mole_fraction * 1e6`, the class's JSON ppmv.
+    #[pyo3(get)]
+    pub contaminant_max_allowable_ppm: Option<f64>,
+    /// `1 - contaminant_pore_filling_fraction`, the number `setDegradationFactor` receives; this id does not re-run itself with it.
+    #[pyo3(get)]
+    pub contaminant_applied_degradation: Option<f64>,
     /// the design pressure, `1.1 * max_operation_pressure`, in Pa.
     #[pyo3(get)]
     pub design_pressure: Option<PyQty>,
@@ -34529,7 +34568,7 @@ pub struct PyMercuryRemovalBedResult {
 impl PyMercuryRemovalBedResult {
     fn __repr__(&self) -> String {
         format!(
-            "MercuryRemovalBedResult(outlet_n={:?}, outlet_z={:?}, outlet_p={:?}, outlet_t={:?}, efficiency={:?}, removal_efficiency={:?}, ntu={:?}, removed_moles={:?}, pressure_drop={:?}, gas_density={:?}, gas_density_mol={:?}, viscosity={:?}, superficial_velocity={:?}, residence_time={:?}, rate_constant={:?}, bed_volume={:?}, sorbent_mass={:?}, inlet_mercury_moles={:?}, bed_lifetime={:?}, average_loading={:?}, bed_utilisation={:?}, mass_transfer_zone_length={:?}, breakthrough_occurred={:?}, breakthrough_time_hours={:?}, elapsed_time_hours={:?}, design_pressure={:?}, wall_thickness={:?}, outer_diameter={:?}, tantan_length={:?}, vessel_shell_weight={:?}, internals_weight={:?}, sorbent_charge_weight={:?}, nozzle_weight={:?}, piping_weight={:?}, structural_weight={:?}, electrical_weight={:?}, dry_weight={:?}, total_skid_weight={:?}, module_width={:?}, module_length={:?}, module_height={:?}, bill_of_materials={:?}, {} warning(s))",
+            "MercuryRemovalBedResult(outlet_n={:?}, outlet_z={:?}, outlet_p={:?}, outlet_t={:?}, efficiency={:?}, removal_efficiency={:?}, ntu={:?}, removed_moles={:?}, pressure_drop={:?}, gas_density={:?}, gas_density_mol={:?}, viscosity={:?}, superficial_velocity={:?}, residence_time={:?}, rate_constant={:?}, bed_volume={:?}, sorbent_mass={:?}, inlet_mercury_moles={:?}, bed_lifetime={:?}, average_loading={:?}, bed_utilisation={:?}, mass_transfer_zone_length={:?}, breakthrough_occurred={:?}, breakthrough_time_hours={:?}, elapsed_time_hours={:?}, cell_loading={:?}, cell_mercury_concentration={:?}, contaminant_component={:?}, contaminant_mole_fraction={:?}, contaminant_saturation_mole_fraction={:?}, contaminant_relative_saturation={:?}, contaminant_kelvin_onset={:?}, contaminant_max_allowable_mole_fraction={:?}, contaminant_pore_filling_fraction={:?}, contaminant_mechanism={:?}, contaminant_condensation_expected={:?}, contaminant_max_allowable_ppm={:?}, contaminant_applied_degradation={:?}, design_pressure={:?}, wall_thickness={:?}, outer_diameter={:?}, tantan_length={:?}, vessel_shell_weight={:?}, internals_weight={:?}, sorbent_charge_weight={:?}, nozzle_weight={:?}, piping_weight={:?}, structural_weight={:?}, electrical_weight={:?}, dry_weight={:?}, total_skid_weight={:?}, module_width={:?}, module_length={:?}, module_height={:?}, bill_of_materials={:?}, {} warning(s))",
             self.outlet_n,
             self.outlet_z,
             self.outlet_p,
@@ -34555,6 +34594,19 @@ impl PyMercuryRemovalBedResult {
             self.breakthrough_occurred,
             self.breakthrough_time_hours,
             self.elapsed_time_hours,
+            self.cell_loading,
+            self.cell_mercury_concentration,
+            self.contaminant_component,
+            self.contaminant_mole_fraction,
+            self.contaminant_saturation_mole_fraction,
+            self.contaminant_relative_saturation,
+            self.contaminant_kelvin_onset,
+            self.contaminant_max_allowable_mole_fraction,
+            self.contaminant_pore_filling_fraction,
+            self.contaminant_mechanism,
+            self.contaminant_condensation_expected,
+            self.contaminant_max_allowable_ppm,
+            self.contaminant_applied_degradation,
             self.design_pressure,
             self.wall_thickness,
             self.outer_diameter,
@@ -34622,10 +34674,10 @@ impl From<&azoth_process::models::mercury_removal_bed::MercuryRemovalBedResult>
                 magnitude_si: r.superficial_velocity.value,
                 unit: "m/s".to_string(),
             },
-            residence_time: PyQty {
-                magnitude_si: r.residence_time.value,
+            residence_time: r.residence_time.map(|v| PyQty {
+                magnitude_si: v.value,
                 unit: "s".to_string(),
-            },
+            }),
             rate_constant: PyQty {
                 magnitude_si: r.rate_constant,
                 unit: "1/s".to_string(),
@@ -34661,6 +34713,26 @@ impl From<&azoth_process::models::mercury_removal_bed::MercuryRemovalBedResult>
                 magnitude_si: r.elapsed_time_hours.value,
                 unit: "h".to_string(),
             },
+            cell_loading: r.cell_loading.clone(),
+            cell_mercury_concentration: r
+                .cell_mercury_concentration
+                .iter()
+                .map(|v| PyQty {
+                    magnitude_si: *v,
+                    unit: "kg/m**3".to_string(),
+                })
+                .collect(),
+            contaminant_component: r.contaminant_component.clone(),
+            contaminant_mole_fraction: r.contaminant_mole_fraction,
+            contaminant_saturation_mole_fraction: r.contaminant_saturation_mole_fraction,
+            contaminant_relative_saturation: r.contaminant_relative_saturation,
+            contaminant_kelvin_onset: r.contaminant_kelvin_onset,
+            contaminant_max_allowable_mole_fraction: r.contaminant_max_allowable_mole_fraction,
+            contaminant_pore_filling_fraction: r.contaminant_pore_filling_fraction,
+            contaminant_mechanism: r.contaminant_mechanism.clone(),
+            contaminant_condensation_expected: r.contaminant_condensation_expected,
+            contaminant_max_allowable_ppm: r.contaminant_max_allowable_ppm,
+            contaminant_applied_degradation: r.contaminant_applied_degradation,
             design_pressure: r.design_pressure.map(|v| PyQty {
                 magnitude_si: v.value,
                 unit: "Pa".to_string(),

@@ -227,8 +227,10 @@ SELF_ASSERTED_EXPECTATIONS: frozenset[str] = frozenset(
         "buffer_consistent",
         "has_measured",
         # The mercury bed's steady breakthrough flag: false in the steady path, and the
-        # model's own tests read it.
+        # model's own tests read it. Its contaminant screen's condensation flag is the same
+        # kind of boolean, read by the transient/contaminant cases in the model's tests.
         "breakthrough_occurred",
+        "contaminant_condensation_expected",
         # The asphaltene fitting's solved flag and the benchmark's pairwise agreement
         # flag; the models' own tests read the cases and assert them, and
         # `python/tests/models/test_model_cases.py` compares them on both backends.

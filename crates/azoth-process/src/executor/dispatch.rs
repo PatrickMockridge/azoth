@@ -453,7 +453,7 @@ pub(crate) fn mercury_removal_bed(inlets: &[Stream], p: &Parameters<'_>) -> Resu
         vapour_fraction,
     };
     let result =
-        crate::models::MercuryRemovalBedResult::of(&outcome, None, outcome.warnings.clone());
+        crate::models::MercuryRemovalBedResult::of(&outcome, None, None, outcome.warnings.clone());
     KernelOutcome::publishing(vec![outlet], &result)
 }
 
