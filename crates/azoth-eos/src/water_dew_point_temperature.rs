@@ -512,7 +512,6 @@ fn solve_bracket_target(
             tolerance: BRACKET_FUGACITY_TOLERANCE,
         });
     }
-    let mut evaluations = 0;
     for iteration in 0..BRACKET_ITERATIONS {
         let mut temperature =
             lower - lower_residual * (upper - lower) / (upper_residual - lower_residual);
@@ -523,13 +522,12 @@ fn solve_bracket_target(
         {
             temperature = 0.5 * (lower + upper);
         }
-        evaluations += 1;
         let value = log_dew_residual(mixture, p, feed, index, temperature)?;
         if value.abs() <= BRACKET_FUGACITY_TOLERANCE {
             return Ok(Walk {
                 temperature,
                 residual: value,
-                iterations: evaluations,
+                iterations: iteration + 1,
                 converged: true,
             });
         }
