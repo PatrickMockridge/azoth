@@ -292,22 +292,22 @@ fn the_hydrocarbon_rich_solvent_capture_matches() {
     );
     close(
         result.gas_load_factor,
-        0.080756508678626770,
+        0.080_756_508_678_626_77,
         1.0e-6,
         "gas_load_factor",
     );
-    close(result.fs_factor, 2.6045388683371130, 1.0e-6, "fs_factor");
+    close(result.fs_factor, 2.604_538_868_337_113, 1.0e-6, "fs_factor");
     close(result.max_allowable_fs_factor, 3.0, 1.0e-12, "max_fs");
     close(
         result.fs_factor_utilization,
-        0.86817962277903770,
+        0.868_179_622_779_037_7,
         1.0e-6,
         "fs_factor_utilization",
     );
     assert!(result.fs_factor_within_design_limit);
     close(
         result.minimum_diameter_for_fs_limit,
-        2.8884608660853540,
+        2.888_460_866_085_354,
         1.0e-6,
         "minimum_diameter_for_fs_limit",
     );
