@@ -4857,6 +4857,27 @@ static ALL: &[ModelInputs] = &[
                 optional: true,
                 dimension: None,
             },
+            ModelInput {
+                name: "internal_diameter",
+                kind: "quantity",
+                values: &[],
+                optional: true,
+                dimension: Some("length"),
+            },
+            ModelInput {
+                name: "target_dew_point",
+                kind: "quantity",
+                values: &[],
+                optional: true,
+                dimension: Some("thermodynamic_temperature"),
+            },
+            ModelInput {
+                name: "quality_margin",
+                kind: "quantity",
+                values: &[],
+                optional: true,
+                dimension: Some("thermodynamic_temperature"),
+            },
         ],
     },
     ModelInputs {

@@ -8737,6 +8737,17 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
         "water_in_dry_gas",
         "dimensionless",
     ),
+    ("process.simple_teg_absorber", "internal_diameter", "length"),
+    (
+        "process.simple_teg_absorber",
+        "target_dew_point",
+        "thermodynamic_temperature",
+    ),
+    (
+        "process.simple_teg_absorber",
+        "quality_margin",
+        "thermodynamic_temperature",
+    ),
     ("process.splitter", "feed_n", "molar_flow"),
     ("process.splitter", "feed_z", "dimensionless"),
     ("process.splitter", "feed_p", "pressure"),

@@ -15,8 +15,13 @@ from azoth.core.errors import InvalidInputError
 from azoth.core.range import apply_checks, checks_for
 from azoth.core.result import SimpleTegAbsorberResult
 from azoth.core.units import Q, from_si, input_to_si
-from azoth.core.warnings import Warning
+from azoth.core.warnings import Warning, WarningCode
+from azoth.eos.reference._mixture_state import phase_state, reduced_parameters
 from azoth.eos.reference.hydrate_inhibitor_wt import GAS
+from azoth.eos.reference.pr_molar_volume import MOLAR_GAS_CONSTANT
+from azoth.eos.reference.water_dew_point_temperature import (
+    water_dew_point_temperature_for_mixture,
+)
 from azoth.process.reference._material_state import (
     MaterialState,
     PhaseInventory,
@@ -31,6 +36,9 @@ COMPONENT_INVENTORY_RELATIVE_TOLERANCE = 1.0e-10
 GLYCOL_RICH_TEG_WEIGHT_FRACTION = 0.5
 DEFAULT_NUMBER_OF_STAGES = 5.0
 DEFAULT_STAGE_EFFICIENCY = 0.25
+DEFAULT_INTERNAL_DIAMETER = 1.0
+MAX_ALLOWABLE_FS_FACTOR = 3.0
+CLASS_GAS_CONSTANT = 8.3144621
 
 
 def simple_teg_absorber(
@@ -50,6 +58,9 @@ def simple_teg_absorber(
     water_in_dry_gas: float | None = None,
     hydrocarbon_liquid_routing: str | None = None,
     hydrocarbon_liquid_check: bool | None = None,
+    internal_diameter: Q | None = None,
+    target_dew_point: Q | None = None,
+    quality_margin: Q | None = None,
 ) -> SimpleTegAbsorberResult:
     spec = _models_gen.model(MODEL_ID)
     checks = checks_for(spec)
@@ -73,6 +84,26 @@ def simple_teg_absorber(
             "number_of_stages": number_of_stages,
         }.get,
         warnings,
+    )
+    if (target_dew_point is None) != (quality_margin is None):
+        raise InvalidInputError(
+            "target_dew_point",
+            "the quality-margin test needs both target_dew_point and quality_margin, or neither",
+        )
+    diameter = (
+        DEFAULT_INTERNAL_DIAMETER
+        if internal_diameter is None
+        else float(input_to_si(spec, "internal_diameter", internal_diameter))
+    )
+    target_k = (
+        None
+        if target_dew_point is None
+        else float(input_to_si(spec, "target_dew_point", target_dew_point))
+    )
+    margin_k = (
+        None
+        if quality_margin is None
+        else float(input_to_si(spec, "quality_margin", quality_margin))
     )
 
     if fluid_package not in ("classic_srk", "statoil_cpa"):
@@ -258,6 +289,16 @@ def simple_teg_absorber(
     gas = _summarize_outlet(gas_out)
     solvent = _summarize_outlet(solvent_out)
     hc_summary = None if hydrocarbon is None else _summarize_outlet(hydrocarbon)
+    hydraulics = _compute_hydraulics(components, gas_out, solvent_out, diameter)
+    lean_dew_point = _compute_lean_dew_point(mixed, gas_index, water, y0, warnings)
+    adequate_margin = (
+        None
+        if target_k is None or margin_k is None
+        else (
+            lean_dew_point is not None
+            and lean_dew_point <= target_k - margin_k
+        )
+    )
 
     ntu = math.log((y_inlet - y_mean) / (y1 - y0))
 
@@ -288,6 +329,16 @@ def simple_teg_absorber(
         equilibrium_liquid_glycol_rich=glycol_rich,
         has_hydrocarbon_liquid=hydrocarbon is not None,
         hydrocarbon_liquid_mole_fraction=hydrocarbon_mole_fraction,
+        lean_teg_equilibrium_water_dew_point=(
+            None if lean_dew_point is None else from_si(lean_dew_point, "K")
+        ),
+        gas_load_factor=hydraulics["gas_load_factor"],
+        fs_factor=hydraulics["fs_factor"],
+        max_allowable_fs_factor=MAX_ALLOWABLE_FS_FACTOR,
+        fs_factor_utilization=hydraulics["fs_factor_utilization"],
+        fs_factor_within_design_limit=hydraulics["fs_factor_within_design_limit"],
+        minimum_diameter_for_fs_limit=hydraulics["minimum_diameter_for_fs_limit"],
+        adequate_teg_quality_margin=adequate_margin,
         warnings=tuple(warnings),
     )
 
@@ -423,23 +474,14 @@ def _phase_polar_weight_fraction(
     return fraction
 
 
-def _classify_phases(
-    components: list[str], state: MaterialState
-) -> tuple[int, int, list[int], float]:
-    if len(state.phases) < 2:
-        raise InvalidInputError("flash", "the contactor flash produced fewer than two phases")
+def _richest_solvent_phase(components: list[str], state: MaterialState) -> int | None:
     mixture, _ = state.mixture()
     masses = _molar_masses(mixture)
-    gas = 0
-    for index, phase in enumerate(state.phases):
-        if phase.kind == GAS:
-            gas = index
-            break
     best_score = -math.inf
-    solvent = 1
+    selected: int | None = None
     teg = _find_component(components, "TEG")
     for index, phase in enumerate(state.phases):
-        if index == gas:
+        if phase.kind == GAS:
             continue
         if teg is not None:
             score = _weight_fraction(masses, phase.composition, teg)
@@ -447,7 +489,25 @@ def _classify_phases(
             score = _phase_polar_weight_fraction(components, masses, phase.composition)
         if score > best_score:
             best_score = score
-            solvent = index
+            selected = index
+    return selected
+
+
+def _classify_phases(
+    components: list[str], state: MaterialState
+) -> tuple[int, int, list[int], float]:
+    if len(state.phases) < 2:
+        raise InvalidInputError("flash", "the contactor flash produced fewer than two phases")
+    gas = 0
+    for index, phase in enumerate(state.phases):
+        if phase.kind == GAS:
+            gas = index
+            break
+    solvent = _richest_solvent_phase(components, state)
+    if solvent is None:
+        raise InvalidInputError(
+            "flash", "the contactor flash has no liquid solvent phase to classify"
+        )
     hydrocarbon: list[int] = []
     hydrocarbon_fraction = 0.0
     for index, phase in enumerate(state.phases):
@@ -455,6 +515,133 @@ def _classify_phases(
             hydrocarbon.append(index)
             hydrocarbon_fraction += phase.beta
     return gas, solvent, hydrocarbon, hydrocarbon_fraction
+
+
+def _cpa_volume_correction(component: Any, temperature: float) -> float:
+    association = getattr(component, "association", None)
+    if association is None:
+        return 0.0
+    if abs(association.racket_z) < 1.0e-10:
+        return 0.0
+    constant = (
+        0.40768
+        * (0.29441 - association.racket_z)
+        * CLASS_GAS_CONSTANT
+        * float(component.Tc.to("K").magnitude)
+        / float(component.Pc.to("Pa").magnitude)
+    )
+    return constant + association.volume_correction * 1.0e-5 * (temperature - 288.15)
+
+
+def _corrected_density_and_volume(state: MaterialState, phase_index: int) -> tuple[float, float]:
+    phase = state.phases[phase_index]
+    mixture, _ = state.mixture()
+    reduced = reduced_parameters(mixture, state.temperature, state.pressure)
+    kij = mixture.effective_kij(state.temperature)
+    root = phase_state(
+        reduced, kij, list(phase.composition), liquid=phase.kind != GAS
+    ).z
+    untranslated = root * CLASS_GAS_CONSTANT * state.temperature / state.pressure
+    if state.package == "classic_srk":
+        shift = sum(
+            fraction
+            * component.volume_shift_srk
+            * (CLASS_GAS_CONSTANT / MOLAR_GAS_CONSTANT)
+            for fraction, component in zip(phase.composition, mixture.components, strict=True)
+        )
+    else:
+        shift = sum(
+            fraction * _cpa_volume_correction(component, state.temperature)
+            for fraction, component in zip(phase.composition, mixture.components, strict=True)
+        )
+    molar_volume = untranslated - shift
+    if not molar_volume > 0.0 or not math.isfinite(molar_volume):
+        raise InvalidInputError(
+            "molar_volume", f"the corrected phase molar volume is {molar_volume}"
+        )
+    masses = _molar_masses(mixture)
+    mass = sum(
+        fraction * component_mass
+        for fraction, component_mass in zip(phase.composition, masses, strict=True)
+    )
+    return mass / molar_volume, molar_volume
+
+
+def _compute_hydraulics(
+    components: list[str],
+    gas_out: MaterialState,
+    solvent_out: MaterialState,
+    internal_diameter: float,
+) -> dict[str, Any]:
+    gas_phase = next(
+        (index for index, phase in enumerate(gas_out.phases) if phase.kind == GAS), None
+    )
+    if gas_phase is None:
+        capacity = 0.0
+        gas_density = 0.0
+    else:
+        gas_density, gas_molar_volume = _corrected_density_and_volume(gas_out, gas_phase)
+        volume_flow = gas_out.phase_moles(gas_phase) * gas_molar_volume
+        capacity = volume_flow * math.sqrt(gas_density)
+    area = math.pi * internal_diameter * internal_diameter / 4.0
+    fs_factor = capacity / area if area > 0.0 and math.isfinite(area) else 0.0
+    utilization = fs_factor / MAX_ALLOWABLE_FS_FACTOR
+    minimum_diameter = math.sqrt(
+        4.0 * capacity / (math.pi * MAX_ALLOWABLE_FS_FACTOR)
+    )
+    liquid_phase = _richest_solvent_phase(components, solvent_out)
+    gas_load_factor = 0.0
+    if gas_phase is not None and liquid_phase is not None:
+        liquid_density, _ = _corrected_density_and_volume(solvent_out, liquid_phase)
+        difference = liquid_density - gas_density
+        if difference > 0.0 and math.isfinite(difference):
+            gas_load_factor = fs_factor / math.sqrt(difference)
+    return {
+        "gas_load_factor": gas_load_factor,
+        "fs_factor": fs_factor,
+        "fs_factor_utilization": utilization,
+        "fs_factor_within_design_limit": fs_factor <= MAX_ALLOWABLE_FS_FACTOR,
+        "minimum_diameter_for_fs_limit": minimum_diameter,
+    }
+
+
+def _compute_lean_dew_point(
+    mixed: MaterialState,
+    gas_index: int,
+    water: int,
+    y0: float,
+    warnings: list[Warning],
+) -> float | None:
+    if not math.isfinite(y0) or y0 <= 0.0 or y0 >= 1.0:
+        return None
+    base = mixed.phase_composition(gas_index)
+    dry = 1.0 - base[water]
+    if not math.isfinite(dry) or dry <= 0.0:
+        warnings.append(
+            Warning(
+                code=WarningCode.SOLVER_NOT_CONVERGED,
+                message="the lean-TEG equilibrium dew point has no positive dry-gas fraction",
+                field=None,
+            )
+        )
+        return None
+    scale = (1.0 - y0) / dry
+    composition = [value * scale for value in base]
+    composition[water] = y0
+    mixture, _ = mixed.mixture()
+    try:
+        return water_dew_point_temperature_for_mixture(
+            mixture, mixed.components, composition, mixed.pressure
+        )
+    except Exception as error:
+        warnings.append(
+            Warning(
+                code=WarningCode.SOLVER_NOT_CONVERGED,
+                message=f"the lean-TEG equilibrium water dew point failed: {error}",
+                field=None,
+            )
+        )
+        return None
 
 
 def _active_phase_moles(state: MaterialState, component: int) -> float:

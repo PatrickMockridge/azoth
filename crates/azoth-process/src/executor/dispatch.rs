@@ -311,12 +311,6 @@ pub const UNRUNNABLE: &[(&str, &str)] = &[
          phase while the loading reads a stale phase 1; `process.simple_amine_absorber` and \
          `unit_ops.simple_teg_absorber` are the separate absorber ports",
     ),
-    (
-        "unit_ops.simple_teg_absorber",
-        "not implemented: `SimpleTEGAbsorber` is a three-phase TP/PH contactor with its own \
-         water K-value and hydrocarbon-liquid routing, a separate unit-op port; the CO2 capture \
-         template plan declares it and is not runnable",
-    ),
 ];
 
 /// The kernel a palette id names, or the reason it has none.
@@ -461,6 +455,63 @@ pub(crate) fn mercury_removal_bed(inlets: &[Stream], p: &Parameters<'_>) -> Resu
     let result =
         crate::models::MercuryRemovalBedResult::of(&outcome, None, outcome.warnings.clone());
     KernelOutcome::publishing(vec![outlet], &result)
+}
+
+pub(crate) fn simple_teg_absorber(inlets: &[Stream], p: &Parameters<'_>) -> Result<KernelOutcome> {
+    let gas = &inlets[0];
+    let solvent = &inlets[1];
+    let package = p
+        .optional_text("fluid_package")?
+        .unwrap_or_else(|| "classic_srk".to_string());
+    let result = crate::models::simple_teg_absorber(
+        &package,
+        &gas.components,
+        gas.n,
+        &gas.z,
+        gas.p,
+        gas.t,
+        &solvent.components,
+        solvent.n,
+        &solvent.z,
+        solvent.p,
+        solvent.t,
+        Some(p.number("number_of_stages")?),
+        p.optional_number("stage_efficiency")?,
+        p.optional_number("water_in_dry_gas")?,
+        None,
+        None,
+        p.optional_si("internal_diameter")?,
+        None,
+        None,
+    )?;
+    let mut components = Vec::new();
+    for name in gas.components.iter().chain(&solvent.components) {
+        if !components
+            .iter()
+            .any(|held: &String| held.trim().eq_ignore_ascii_case(name.trim()))
+        {
+            components.push(name.clone());
+        }
+    }
+    let gas_out = Stream {
+        components: components.clone(),
+        z: result.gas_out_z.clone(),
+        n: result.gas_out_n,
+        p: result.gas_out_p,
+        t: result.gas_out_t,
+        h: result.gas_out_h,
+        vapour_fraction: None,
+    };
+    let solvent_out = Stream {
+        components,
+        z: result.solvent_out_z.clone(),
+        n: result.solvent_out_n,
+        p: result.solvent_out_p,
+        t: result.solvent_out_t,
+        h: result.solvent_out_h,
+        vapour_fraction: None,
+    };
+    KernelOutcome::publishing(vec![gas_out, solvent_out], &result)
 }
 
 pub(crate) fn flare(inlets: &[Stream], _p: &Parameters<'_>) -> Result<KernelOutcome> {

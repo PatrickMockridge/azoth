@@ -368,20 +368,20 @@ fn every_palette_entry_has_a_form_and_every_form_a_palette_entry() {
 
 /// **The count of entries a form can render, three ways.**
 ///
-/// Thirty-three palette entries, thirty-two with a model, thirty-one with a kernel - **and two
-/// that are not runnable**. `unit_ops.simple_absorber` declares no parameter at all;
-/// `unit_ops.simple_teg_absorber` carries a model, declares its stage count and four ports,
-/// and still has no kernel.
+/// Thirty-three palette entries, thirty-two with a model, thirty-two with a kernel - **and one
+/// that is not runnable**. `unit_ops.simple_absorber` declares no parameter at all and carries
+/// no kernel; `unit_ops.simple_teg_absorber` carries a model, its stage count and four ports and
+/// runs in the unit-op executor.
 #[test]
-fn the_two_entries_that_do_not_run_declare_their_refusals() {
+fn the_one_entry_that_does_not_run_declares_its_refusal() {
     let palette = palette();
     let forms = forms(&palette);
     assert_eq!(forms.len(), 33);
     assert_eq!(forms.iter().filter(|f| f.model.is_some()).count(), 32);
-    assert_eq!(forms.iter().filter(|f| f.runnable).count(), 31);
+    assert_eq!(forms.iter().filter(|f| f.runnable).count(), 32);
 
     let refused: Vec<&FormSpec> = forms.iter().filter(|f| !f.runnable).collect();
-    assert_eq!(refused.len(), 2);
+    assert_eq!(refused.len(), 1);
     for form in &refused {
         assert!(
             form.refusal.is_some(),
@@ -404,9 +404,15 @@ fn the_two_entries_that_do_not_run_declare_their_refusals() {
     assert_eq!(absorber.ports.len(), 4);
     let teg = by_id("unit_ops.simple_teg_absorber");
     assert_eq!(teg.model, Some("process.simple_teg_absorber"));
-    assert!(!teg.runnable);
-    assert_eq!(teg.parameters.len(), 1);
-    assert_eq!(teg.parameters[0].kind, "quantity");
+    assert!(teg.runnable);
+    assert_eq!(teg.parameters.len(), 5);
+    assert_eq!(
+        teg.parameters
+            .iter()
+            .find(|parameter| parameter.name == "number_of_stages")
+            .map(|parameter| parameter.kind),
+        Some("quantity")
+    );
     assert_eq!(teg.ports.len(), 4);
 }
 
@@ -743,9 +749,10 @@ fn the_generated_input_table_is_the_models_own() {
     // degradation and bypass fractions, its replacement utilisation, its pressure-drop flag, its
     // mechanical-design flag and selection, its sorbent type, its maximum operating pressure and
     // its material grade and design code - 757 + 24 = 781.
-    // **And the TEG absorber's sixteen** - the package, both slates and their scalars, the
-    // optional controls and the routing/check pair - `781 + 16 = 797`.
-    assert_eq!(walked, 797, "the inputs this test walked");
+    // **And the TEG absorber's nineteen** - the package, both slates and their scalars, the
+    // optional controls and the routing/check pair, the contactor diameter and the two
+    // quality-margin inputs - `781 + 19 = 800`.
+    assert_eq!(walked, 800, "the inputs this test walked");
 }
 
 /// **The generated output table is the spec files' own, read a second time.**

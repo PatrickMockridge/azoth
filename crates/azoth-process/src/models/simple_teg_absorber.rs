@@ -7,14 +7,17 @@
 use azoth_core::units::{
     MolarEnergy, Pressure, ThermodynamicTemperature, joules_per_mole, kelvins,
 };
-use azoth_core::{AzothError, Result, Warning, apply_checks};
+use azoth_core::{AzothError, Result, Warning, WarningCode, apply_checks};
 use azoth_eos::hydrate_inhibitor_wt::{PhaseLabel, label};
 use azoth_eos::results::{PhFlashResult, PtFlashResult};
+use azoth_eos::water_dew_point_temperature_for_mixture;
 use azoth_eos::{
-    FluidPackage, IdealGasModel, Mixture, Phase, ReducedParameters, multiphase_ph_flash, ph_flash,
-    pt_flash, tp_multiflash,
+    FluidPackage, IdealGasModel, MOLAR_GAS_CONSTANT, Mixture, Phase, ReducedParameters,
+    multiphase_ph_flash, ph_flash, pt_flash, tp_multiflash,
 };
+use serde::Serialize;
 
+use crate::executor::json::{optional_scalar, scalar, warnings as wire_warnings};
 use crate::material_state::{MaterialState, PhaseInventory, PhaseKind, PhaseStatus};
 use crate::model_gen;
 
@@ -22,26 +25,38 @@ const COMPONENT_INVENTORY_RELATIVE_TOLERANCE: f64 = 1.0e-10;
 const GLYCOL_RICH_TEG_WEIGHT_FRACTION: f64 = 0.5;
 const DEFAULT_NUMBER_OF_STAGES: f64 = 5.0;
 const DEFAULT_STAGE_EFFICIENCY: f64 = 0.25;
+const DEFAULT_INTERNAL_DIAMETER: f64 = 1.0;
+const MAX_ALLOWABLE_FS_FACTOR: f64 = 3.0;
+const CLASS_GAS_CONSTANT: f64 = 8.3144621;
 
 /// Result of `process.simple_teg_absorber`.
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone, PartialEq, Serialize)]
 pub struct SimpleTegAbsorberResult {
     pub gas_out_n: f64,
     pub gas_out_z: Vec<f64>,
+    #[serde(serialize_with = "scalar")]
     pub gas_out_p: Pressure,
+    #[serde(serialize_with = "scalar")]
     pub gas_out_t: ThermodynamicTemperature,
+    #[serde(serialize_with = "scalar")]
     pub gas_out_h: MolarEnergy,
     pub gas_out_phase_count: f64,
     pub solvent_out_n: f64,
     pub solvent_out_z: Vec<f64>,
+    #[serde(serialize_with = "scalar")]
     pub solvent_out_p: Pressure,
+    #[serde(serialize_with = "scalar")]
     pub solvent_out_t: ThermodynamicTemperature,
+    #[serde(serialize_with = "scalar")]
     pub solvent_out_h: MolarEnergy,
     pub solvent_out_phase_count: f64,
     pub hydrocarbon_liquid_n: Option<f64>,
     pub hydrocarbon_liquid_z: Option<Vec<f64>>,
+    #[serde(serialize_with = "optional_scalar")]
     pub hydrocarbon_liquid_p: Option<Pressure>,
+    #[serde(serialize_with = "optional_scalar")]
     pub hydrocarbon_liquid_t: Option<ThermodynamicTemperature>,
+    #[serde(serialize_with = "optional_scalar")]
     pub hydrocarbon_liquid_h: Option<MolarEnergy>,
     pub kwater: f64,
     pub absorption_factor: f64,
@@ -52,6 +67,16 @@ pub struct SimpleTegAbsorberResult {
     pub equilibrium_liquid_glycol_rich: bool,
     pub has_hydrocarbon_liquid: bool,
     pub hydrocarbon_liquid_mole_fraction: f64,
+    #[serde(serialize_with = "optional_scalar")]
+    pub lean_teg_equilibrium_water_dew_point: Option<ThermodynamicTemperature>,
+    pub gas_load_factor: f64,
+    pub fs_factor: f64,
+    pub max_allowable_fs_factor: f64,
+    pub fs_factor_utilization: f64,
+    pub fs_factor_within_design_limit: bool,
+    pub minimum_diameter_for_fs_limit: f64,
+    pub adequate_teg_quality_margin: Option<bool>,
+    #[serde(serialize_with = "wire_warnings")]
     pub warnings: Vec<Warning>,
 }
 
@@ -83,6 +108,9 @@ pub fn simple_teg_absorber(
     water_in_dry_gas: Option<f64>,
     hydrocarbon_liquid_routing: Option<&str>,
     hydrocarbon_liquid_check: Option<bool>,
+    internal_diameter: Option<f64>,
+    target_dew_point: Option<ThermodynamicTemperature>,
+    quality_margin: Option<ThermodynamicTemperature>,
 ) -> Result<SimpleTegAbsorberResult> {
     let spec = &model_gen::SIMPLE_TEG_ABSORBER_SPEC;
     let mut warnings = Vec::new();
@@ -100,6 +128,12 @@ pub fn simple_teg_absorber(
         },
         &mut warnings,
     )?;
+    if target_dew_point.is_some() != quality_margin.is_some() {
+        return Err(AzothError::invalid_input(
+            "target_dew_point",
+            "the quality-margin test needs both target_dew_point and quality_margin, or neither",
+        ));
+    }
 
     let package = FluidPackage::parse(fluid_package)?;
     let routing = match hydrocarbon_liquid_routing.unwrap_or("gas_outlet") {
@@ -340,6 +374,20 @@ pub fn simple_teg_absorber(
         None => None,
     };
 
+    let hydraulics = compute_hydraulics(
+        &components,
+        &gas_out,
+        &solvent_out,
+        internal_diameter.unwrap_or(DEFAULT_INTERNAL_DIAMETER),
+    )?;
+    let lean_dew_point = compute_lean_dew_point(&mixed, gas_index, water, y0, &mut warnings)?;
+    let adequate_teg_quality_margin = match (target_dew_point, quality_margin) {
+        (Some(target), Some(margin)) => Some(
+            lean_dew_point.is_some_and(|dew_point| dew_point.value <= target.value - margin.value),
+        ),
+        _ => None,
+    };
+
     let ntu = ((y_inlet - y_mean) / (y1 - y0)).ln();
 
     Ok(SimpleTegAbsorberResult {
@@ -369,8 +417,212 @@ pub fn simple_teg_absorber(
         equilibrium_liquid_glycol_rich: glycol_rich,
         has_hydrocarbon_liquid: hydrocarbon.is_some(),
         hydrocarbon_liquid_mole_fraction: classification.hydrocarbon_mole_fraction,
+        lean_teg_equilibrium_water_dew_point: lean_dew_point,
+        gas_load_factor: hydraulics.gas_load_factor,
+        fs_factor: hydraulics.fs_factor,
+        max_allowable_fs_factor: MAX_ALLOWABLE_FS_FACTOR,
+        fs_factor_utilization: hydraulics.fs_factor_utilization,
+        fs_factor_within_design_limit: hydraulics.fs_factor_within_design_limit,
+        minimum_diameter_for_fs_limit: hydraulics.minimum_diameter_for_fs_limit,
+        adequate_teg_quality_margin,
         warnings,
     })
+}
+
+struct Hydraulics {
+    gas_load_factor: f64,
+    fs_factor: f64,
+    fs_factor_utilization: f64,
+    fs_factor_within_design_limit: bool,
+    minimum_diameter_for_fs_limit: f64,
+}
+
+fn compute_hydraulics(
+    components: &[String],
+    gas_out: &MaterialState,
+    solvent_out: &MaterialState,
+    internal_diameter: f64,
+) -> Result<Hydraulics> {
+    let gas_phase = gas_out
+        .phases
+        .iter()
+        .position(|phase| phase.kind == PhaseKind::Gas);
+    let (gas_capacity_term, gas_density) = match gas_phase {
+        Some(index) => {
+            let (density, molar_volume) = corrected_density_and_volume(gas_out, index)?;
+            let volume_flow = gas_out.phase_moles(index)? * molar_volume;
+            (volume_flow * density.sqrt(), density)
+        }
+        None => (0.0, 0.0),
+    };
+    let area = std::f64::consts::PI * internal_diameter * internal_diameter / 4.0;
+    let fs_factor = if area > 0.0 && area.is_finite() {
+        gas_capacity_term / area
+    } else {
+        0.0
+    };
+    let fs_factor_utilization = if MAX_ALLOWABLE_FS_FACTOR > 0.0 {
+        fs_factor / MAX_ALLOWABLE_FS_FACTOR
+    } else {
+        0.0
+    };
+    let minimum_diameter_for_fs_limit = if MAX_ALLOWABLE_FS_FACTOR > 0.0 {
+        (4.0 * gas_capacity_term / (std::f64::consts::PI * MAX_ALLOWABLE_FS_FACTOR)).sqrt()
+    } else {
+        0.0
+    };
+    let gas_load_factor = match richest_solvent_phase(components, solvent_out)? {
+        Some(index) if gas_phase.is_some() => {
+            let (liquid_density, _) = corrected_density_and_volume(solvent_out, index)?;
+            let difference = liquid_density - gas_density;
+            if difference > 0.0 && difference.is_finite() {
+                fs_factor / difference.sqrt()
+            } else {
+                0.0
+            }
+        }
+        _ => 0.0,
+    };
+    Ok(Hydraulics {
+        gas_load_factor,
+        fs_factor,
+        fs_factor_utilization,
+        fs_factor_within_design_limit: fs_factor <= MAX_ALLOWABLE_FS_FACTOR,
+        minimum_diameter_for_fs_limit,
+    })
+}
+
+fn cpa_volume_correction(component: &azoth_eos::Component, temperature: f64) -> f64 {
+    let Some(association) = &component.association else {
+        return 0.0;
+    };
+    if association.racket_z.abs() < 1.0e-10 {
+        return 0.0;
+    }
+    let constant = 0.40768
+        * (0.29441 - association.racket_z)
+        * CLASS_GAS_CONSTANT
+        * component.tc.value
+        / component.pc.value;
+    constant + association.volume_correction * 1.0e-5 * (temperature - 288.15)
+}
+
+fn corrected_density_and_volume(
+    state: &MaterialState,
+    phase_index: usize,
+) -> Result<(f64, f64)> {
+    let phase = state.phases.get(phase_index).ok_or_else(|| {
+        AzothError::invalid_input("phase", format!("phase {phase_index} does not exist"))
+    })?;
+    let (mixture, _) = state.mixture()?;
+    let reduced = mixture.reduced_parameters(state.temperature, state.pressure)?;
+    let phase_state = mixture.phase_state(&reduced, &phase.composition, phase.kind.root())?;
+    let untranslated = phase_state.z * CLASS_GAS_CONSTANT * state.temperature.value
+        / state.pressure.value;
+    let shift: f64 = match state.package {
+        FluidPackage::ClassicSrk => phase
+            .composition
+            .iter()
+            .zip(mixture.components())
+            .map(|(fraction, component)| {
+                fraction * component.volume_shift_srk * (CLASS_GAS_CONSTANT / MOLAR_GAS_CONSTANT)
+            })
+            .sum(),
+        FluidPackage::StatoilCpa => phase
+            .composition
+            .iter()
+            .zip(mixture.components())
+            .map(|(fraction, component)| {
+                fraction * cpa_volume_correction(component, state.temperature.value)
+            })
+            .sum(),
+    };
+    let molar_volume = untranslated - shift;
+    if !molar_volume.is_finite() || molar_volume <= 0.0 {
+        return Err(AzothError::out_of_range(
+            "molar_volume",
+            molar_volume,
+            "the corrected phase molar volume is not positive",
+        ));
+    }
+    let mass: f64 = phase
+        .composition
+        .iter()
+        .zip(mixture.components())
+        .map(|(fraction, component)| {
+            component.molar_mass.ok_or_else(|| {
+                AzothError::property_unavailable(
+                    "phase",
+                    "molar_mass",
+                    "a hydraulic density needs each component's molar mass",
+                )
+            }).map(|mass| fraction * mass)
+        })
+        .collect::<Result<Vec<f64>>>()?
+        .into_iter()
+        .sum();
+    Ok((mass / molar_volume, molar_volume))
+}
+
+fn richest_solvent_phase(components: &[String], state: &MaterialState) -> Result<Option<usize>> {
+    let (mixture, _) = state.mixture()?;
+    let masses = molar_masses(&mixture)?;
+    let mut best_score = f64::NEG_INFINITY;
+    let mut selected = None;
+    for (index, phase) in state.phases.iter().enumerate() {
+        if phase.kind == PhaseKind::Gas {
+            continue;
+        }
+        let score = match find_component(components, "TEG") {
+            Some(teg) => phase_weight_fraction(&masses, &phase.composition, teg)?,
+            None => phase_polar_weight_fraction(components, &masses, &phase.composition)?,
+        };
+        if score > best_score {
+            best_score = score;
+            selected = Some(index);
+        }
+    }
+    Ok(selected)
+}
+
+fn compute_lean_dew_point(
+    mixed: &MaterialState,
+    gas_index: usize,
+    water: usize,
+    y0: f64,
+    warnings: &mut Vec<Warning>,
+) -> Result<Option<ThermodynamicTemperature>> {
+    if !y0.is_finite() || y0 <= 0.0 || y0 >= 1.0 {
+        return Ok(None);
+    }
+    let base = mixed.phase_composition(gas_index)?;
+    let dry = 1.0 - base[water];
+    if !dry.is_finite() || dry <= 0.0 {
+        warnings.push(Warning::new(
+            WarningCode::SolverNotConverged,
+            "the lean-TEG equilibrium dew point has no positive dry-gas fraction",
+        ));
+        return Ok(None);
+    }
+    let scale = (1.0 - y0) / dry;
+    let mut composition: Vec<f64> = base.iter().map(|value| value * scale).collect();
+    composition[water] = y0;
+    let (mixture, _) = mixed.mixture()?;
+    match water_dew_point_temperature_for_mixture(
+        &mixture,
+        &mixed.components,
+        &composition,
+        mixed.pressure,
+    ) {
+        Ok(dew_point) => Ok(Some(dew_point.temperature)),
+        Err(error) => {
+            warnings.push(Warning::new(
+                WarningCode::SolverNotConverged,
+                format!("the lean-TEG equilibrium water dew point failed: {error}"),
+            ));
+            Ok(None)
+        }
+    }
 }
 
 fn validate_stream(
@@ -860,8 +1112,6 @@ fn classify_phases(components: &[String], state: &MaterialState) -> Result<Class
             "the contactor flash produced fewer than two phases",
         ));
     }
-    let (mixture, _) = state.mixture()?;
-    let masses = molar_masses(&mixture)?;
     let mut gas = 0usize;
     for (index, phase) in state.phases.iter().enumerate() {
         if phase.kind == PhaseKind::Gas {
@@ -869,21 +1119,12 @@ fn classify_phases(components: &[String], state: &MaterialState) -> Result<Class
             break;
         }
     }
-    let mut best_score = f64::NEG_INFINITY;
-    let mut solvent = 1usize;
-    for (index, phase) in state.phases.iter().enumerate() {
-        if index == gas {
-            continue;
-        }
-        let score = match find_component(components, "TEG") {
-            Some(teg) => phase_weight_fraction(&masses, &phase.composition, teg)?,
-            None => phase_polar_weight_fraction(components, &masses, &phase.composition)?,
-        };
-        if score > best_score {
-            best_score = score;
-            solvent = index;
-        }
-    }
+    let solvent = richest_solvent_phase(components, state)?.ok_or_else(|| {
+        AzothError::invalid_input(
+            "flash",
+            "the contactor flash has no liquid solvent phase to classify",
+        )
+    })?;
     let mut hydrocarbon = Vec::new();
     let mut hydrocarbon_mole_fraction = 0.0;
     for (index, phase) in state.phases.iter().enumerate() {

@@ -3120,6 +3120,14 @@ impl CalcResult for SimpleTegAbsorberResult {
         "equilibrium_liquid_glycol_rich",
         "has_hydrocarbon_liquid",
         "hydrocarbon_liquid_mole_fraction",
+        "lean_teg_equilibrium_water_dew_point",
+        "gas_load_factor",
+        "fs_factor",
+        "max_allowable_fs_factor",
+        "fs_factor_utilization",
+        "fs_factor_within_design_limit",
+        "minimum_diameter_for_fs_limit",
+        "adequate_teg_quality_margin",
         "warnings",
     ];
 

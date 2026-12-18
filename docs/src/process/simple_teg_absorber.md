@@ -8,7 +8,7 @@
 
 **NeqSim process/equipment/absorber/SimpleTEGAbsorber.java**
 
-Its fields, `addGasInStream`/`addSolventInStream`, `run`, `mixStream`, `guessTemperature`, `calcMixStreamEnthalpy`, `calcEa`, `calcY0`, `calcNumberOfTheoreticalStages`, `calcNTU`, `classifyPhases`, `extractLogicalPhase`, `combineAndFlash` and `HydrocarbonLiquidRouting`.
+Its fields, `addGasInStream`/`addSolventInStream`, `run`, `mixStream`, `guessTemperature`, `calcMixStreamEnthalpy`, `calcEa`, `calcY0`, `calcNumberOfTheoreticalStages`, `calcNTU`, `classifyPhases`, `extractLogicalPhase`, `combineAndFlash`, `HydrocarbonLiquidRouting`, and the phase-specific hydraulic and dew-point diagnostics of PR #6005.
 
 
 ## What this model is
@@ -35,6 +35,9 @@ A **direct** model: a computation over vectors, with no iteration and therefore 
 | `water_in_dry_gas` | dimensionless | *Optional.* the dry-gas water mole fraction target passed to `setWaterInDryGas`; present sets the target mode, absent leaves the inlet-water formula. |
 | `hydrocarbon_liquid_routing` | gas_outlet / rich_solvent_outlet | *Optional.* where a separate hydrocarbon liquid leaves; absent is the class default `GAS_OUTLET`. |
 | `hydrocarbon_liquid_check` | - | *Optional.* whether the contactor TP flash enables the multiphase stability check for a separate hydrocarbon liquid; absent is the class default true. |
+| `internal_diameter` | m | *Optional.* the contactor's internal diameter read by the hydraulic factors; absent is the mechanical design's default 1.0 m. |
+| `target_dew_point` | K | *Optional.* the treated-gas water dew point passed to `hasAdequateTEGQualityMargin`; both it and `quality_margin` or neither. |
+| `quality_margin` | K | *Optional.* the required margin passed to `hasAdequateTEGQualityMargin`; both it and `target_dew_point` or neither. |
 
 
 ## Outputs
@@ -67,6 +70,14 @@ A **direct** model: a computation over vectors, with no iteration and therefore 
 | `equilibrium_liquid_glycol_rich` | - | whether the K-value liquid is glycol-rich (TEG weight fraction >= 0.5, or true when no TEG is present). |
 | `has_hydrocarbon_liquid` | - | whether the equilibrium flash found a separate hydrocarbon liquid phase. |
 | `hydrocarbon_liquid_mole_fraction` | dimensionless | the feed mole fraction that formed a separate hydrocarbon liquid; zero when none formed. |
+| `lean_teg_equilibrium_water_dew_point` | K | *Optional.* the water dew point of the contactor gas at the saved pre-transfer equilibrium water fraction; absent when no solvent phase exists, the fixed-composition walk fails, or an MEG-controlled limit is found. |
+| `gas_load_factor` | m/s | the Souders-Brown gas load factor from the active gas phase and the TEG-richest non-gas phase of the rich outlet; 0 when either phase or the density contrast is absent. |
+| `fs_factor` | dimensionless | the Fs factor `Q_gas sqrt(rho_gas) / (pi D^2 / 4)` of the active gas phase, in Pa**0.5; 0 without gas or with a non-positive area. |
+| `max_allowable_fs_factor` | dimensionless | the class's constant maximum Fs factor, 3.0 Pa**0.5. |
+| `fs_factor_utilization` | dimensionless | `Fs / 3.0`, or 0 when the limit is not positive. |
+| `fs_factor_within_design_limit` | - | whether `Fs` is at or below the 3.0 Pa**0.5 limit. |
+| `minimum_diameter_for_fs_limit` | m | the minimum internal diameter `sqrt(4 Q_gas sqrt(rho_gas) / (pi Fs_max))`; 0 without gas or a positive limit. |
+| `adequate_teg_quality_margin` | - | *Optional.* `hasAdequateTEGQualityMargin(target, margin)`: the lean-TEG equilibrium dew point at least the margin below the target; false when the dew point is unavailable; absent unless both inputs are supplied. |
 
 | Bound | On violation | Why |
 |---|---|---|
@@ -105,6 +116,10 @@ A **direct** model: a computation over vectors, with no iteration and therefore 
 - **density and volume are the uncorrected molar-volume forms.** `SystemSrkCPAstatoil` enables CPA volume correction, which NeqSim's physical-property density applies; the captured phase density is `phase.getDensity()`, the uncorrected molar-volume density, and that is what this port matches.
 
 - **`molar_enthalpy_entropy`'s `cp` warns for associating mixtures.** The association contribution to cp is not differentiated; cp carries only the ideal-gas and cubic departure terms.
+
+- **the contactor diagnostics read the active outlet phases.** The gas velocity, Fs factor, utilization and minimum diameter use the active gas phase and its corrected physical density; the gas load factor uses the TEG-richest non-gas phase of the rich outlet. The former phase-0 shortcuts are not carried.
+
+- **the lean-TEG inspection limit is the equilibrium gas at the saved Kremser water fraction.** The dry-gas ratios and contactor pressure are preserved, water is set to the pre-transfer `y0`, and the water dew-point flash runs on that fixed composition; no solvent, a failed walk or an MEG-controlled limit is absent rather than a temperature.
 
 
 ## Cases

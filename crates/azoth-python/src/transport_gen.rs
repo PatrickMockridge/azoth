@@ -41022,6 +41022,30 @@ pub struct PySimpleTegAbsorberResult {
     /// the feed mole fraction that formed a separate hydrocarbon liquid; zero when none formed.
     #[pyo3(get)]
     pub hydrocarbon_liquid_mole_fraction: f64,
+    /// the water dew point of the contactor gas at the saved pre-transfer equilibrium water fraction; absent when no solvent phase exists, the fixed-composition walk fails, or an MEG-controlled limit is found.
+    #[pyo3(get)]
+    pub lean_teg_equilibrium_water_dew_point: Option<PyQty>,
+    /// the Souders-Brown gas load factor from the active gas phase and the TEG-richest non-gas phase of the rich outlet; 0 when either phase or the density contrast is absent.
+    #[pyo3(get)]
+    pub gas_load_factor: PyQty,
+    /// the Fs factor `Q_gas sqrt(rho_gas) / (pi D^2 / 4)` of the active gas phase, in Pa**0.5; 0 without gas or with a non-positive area.
+    #[pyo3(get)]
+    pub fs_factor: f64,
+    /// the class's constant maximum Fs factor, 3.0 Pa**0.5.
+    #[pyo3(get)]
+    pub max_allowable_fs_factor: f64,
+    /// `Fs / 3.0`, or 0 when the limit is not positive.
+    #[pyo3(get)]
+    pub fs_factor_utilization: f64,
+    /// whether `Fs` is at or below the 3.0 Pa**0.5 limit.
+    #[pyo3(get)]
+    pub fs_factor_within_design_limit: bool,
+    /// the minimum internal diameter `sqrt(4 Q_gas sqrt(rho_gas) / (pi Fs_max))`; 0 without gas or a positive limit.
+    #[pyo3(get)]
+    pub minimum_diameter_for_fs_limit: PyQty,
+    /// `hasAdequateTEGQualityMargin(target, margin)`: the lean-TEG equilibrium dew point at least the margin below the target; false when the dew point is unavailable; absent unless both inputs are supplied.
+    #[pyo3(get)]
+    pub adequate_teg_quality_margin: Option<bool>,
     /// Caveats, deduplicated.
     #[pyo3(get)]
     pub warnings: Vec<PyWarning>,
@@ -41031,7 +41055,7 @@ pub struct PySimpleTegAbsorberResult {
 impl PySimpleTegAbsorberResult {
     fn __repr__(&self) -> String {
         format!(
-            "SimpleTegAbsorberResult(gas_out_n={:?}, gas_out_z={:?}, gas_out_p={:?}, gas_out_t={:?}, gas_out_h={:?}, gas_out_phase_count={:?}, solvent_out_n={:?}, solvent_out_z={:?}, solvent_out_p={:?}, solvent_out_t={:?}, solvent_out_h={:?}, solvent_out_phase_count={:?}, hydrocarbon_liquid_n={:?}, hydrocarbon_liquid_z={:?}, hydrocarbon_liquid_p={:?}, hydrocarbon_liquid_t={:?}, hydrocarbon_liquid_h={:?}, kwater={:?}, absorption_factor={:?}, absorption_efficiency={:?}, number_of_theoretical_stages={:?}, ntu={:?}, equilibrium_liquid_teg_weight_fraction={:?}, equilibrium_liquid_glycol_rich={:?}, has_hydrocarbon_liquid={:?}, hydrocarbon_liquid_mole_fraction={:?}, {} warning(s))",
+            "SimpleTegAbsorberResult(gas_out_n={:?}, gas_out_z={:?}, gas_out_p={:?}, gas_out_t={:?}, gas_out_h={:?}, gas_out_phase_count={:?}, solvent_out_n={:?}, solvent_out_z={:?}, solvent_out_p={:?}, solvent_out_t={:?}, solvent_out_h={:?}, solvent_out_phase_count={:?}, hydrocarbon_liquid_n={:?}, hydrocarbon_liquid_z={:?}, hydrocarbon_liquid_p={:?}, hydrocarbon_liquid_t={:?}, hydrocarbon_liquid_h={:?}, kwater={:?}, absorption_factor={:?}, absorption_efficiency={:?}, number_of_theoretical_stages={:?}, ntu={:?}, equilibrium_liquid_teg_weight_fraction={:?}, equilibrium_liquid_glycol_rich={:?}, has_hydrocarbon_liquid={:?}, hydrocarbon_liquid_mole_fraction={:?}, lean_teg_equilibrium_water_dew_point={:?}, gas_load_factor={:?}, fs_factor={:?}, max_allowable_fs_factor={:?}, fs_factor_utilization={:?}, fs_factor_within_design_limit={:?}, minimum_diameter_for_fs_limit={:?}, adequate_teg_quality_margin={:?}, {} warning(s))",
             self.gas_out_n,
             self.gas_out_z,
             self.gas_out_p,
@@ -41058,6 +41082,14 @@ impl PySimpleTegAbsorberResult {
             self.equilibrium_liquid_glycol_rich,
             self.has_hydrocarbon_liquid,
             self.hydrocarbon_liquid_mole_fraction,
+            self.lean_teg_equilibrium_water_dew_point,
+            self.gas_load_factor,
+            self.fs_factor,
+            self.max_allowable_fs_factor,
+            self.fs_factor_utilization,
+            self.fs_factor_within_design_limit,
+            self.minimum_diameter_for_fs_limit,
+            self.adequate_teg_quality_margin,
             self.warnings.len()
         )
     }
@@ -41133,6 +41165,25 @@ impl From<&azoth_process::models::simple_teg_absorber::SimpleTegAbsorberResult>
             equilibrium_liquid_glycol_rich: r.equilibrium_liquid_glycol_rich,
             has_hydrocarbon_liquid: r.has_hydrocarbon_liquid,
             hydrocarbon_liquid_mole_fraction: r.hydrocarbon_liquid_mole_fraction,
+            lean_teg_equilibrium_water_dew_point: r.lean_teg_equilibrium_water_dew_point.map(|v| {
+                PyQty {
+                    magnitude_si: v.value,
+                    unit: "K".to_string(),
+                }
+            }),
+            gas_load_factor: PyQty {
+                magnitude_si: r.gas_load_factor,
+                unit: "m/s".to_string(),
+            },
+            fs_factor: r.fs_factor,
+            max_allowable_fs_factor: r.max_allowable_fs_factor,
+            fs_factor_utilization: r.fs_factor_utilization,
+            fs_factor_within_design_limit: r.fs_factor_within_design_limit,
+            minimum_diameter_for_fs_limit: PyQty {
+                magnitude_si: r.minimum_diameter_for_fs_limit,
+                unit: "m".to_string(),
+            },
+            adequate_teg_quality_margin: r.adequate_teg_quality_margin,
             warnings: transport(&r.warnings),
         }
     }

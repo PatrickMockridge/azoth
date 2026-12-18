@@ -16531,6 +16531,30 @@ class SimpleTegAbsorberResult(_HasWarnings):
     #: the feed mole fraction that formed a separate hydrocarbon liquid; zero when none formed.
     hydrocarbon_liquid_mole_fraction: float
 
+    #: the water dew point of the contactor gas at the saved pre-transfer equilibrium water fraction; absent when no solvent phase exists, the fixed-composition walk fails, or an MEG-controlled limit is found.
+    lean_teg_equilibrium_water_dew_point: Q | None
+
+    #: the Souders-Brown gas load factor from the active gas phase and the TEG-richest non-gas phase of the rich outlet; 0 when either phase or the density contrast is absent.
+    gas_load_factor: Q
+
+    #: the Fs factor `Q_gas sqrt(rho_gas) / (pi D^2 / 4)` of the active gas phase, in Pa**0.5; 0 without gas or with a non-positive area.
+    fs_factor: float
+
+    #: the class's constant maximum Fs factor, 3.0 Pa**0.5.
+    max_allowable_fs_factor: float
+
+    #: `Fs / 3.0`, or 0 when the limit is not positive.
+    fs_factor_utilization: float
+
+    #: whether `Fs` is at or below the 3.0 Pa**0.5 limit.
+    fs_factor_within_design_limit: bool
+
+    #: the minimum internal diameter `sqrt(4 Q_gas sqrt(rho_gas) / (pi Fs_max))`; 0 without gas or a positive limit.
+    minimum_diameter_for_fs_limit: Q
+
+    #: `hasAdequateTEGQualityMargin(target, margin)`: the lean-TEG equilibrium dew point at least the margin below the target; false when the dew point is unavailable; absent unless both inputs are supplied.
+    adequate_teg_quality_margin: bool | None
+
     #: Caveats.
     warnings: tuple[Warning, ...]
 

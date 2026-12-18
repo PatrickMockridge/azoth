@@ -344,18 +344,9 @@ fn assert_plan_matches_capture(basis: &Co2CaptureBasis, scenario: &str) {
     );
 
     assert!(plan.preflight.valid, "{scenario} plan validates");
-    assert!(!plan.preflight.runnable, "{scenario} plan is not runnable");
+    assert!(plan.preflight.runnable, "{scenario} plan is runnable");
     assert!(plan.preflight.diagnostics.is_empty());
-    assert_eq!(plan.preflight.unimplemented.len(), 1);
-    let unimplemented = &plan.preflight.unimplemented[0];
-    assert_eq!(unimplemented.instance, "co2_absorber");
-    assert_eq!(unimplemented.unit, "unit_ops.simple_teg_absorber");
-    assert_eq!(unimplemented.neqsim_class, "SimpleTEGAbsorber");
-    assert!(
-        unimplemented.reason.contains("SimpleTEGAbsorber"),
-        "{}",
-        unimplemented.reason
-    );
+    assert!(plan.preflight.unimplemented.is_empty());
 
     let toml = plan.to_toml().expect("the plan serialises");
     let reread = Flowsheet::from_toml(&toml).expect("the TOML reads");

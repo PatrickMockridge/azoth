@@ -14,8 +14,8 @@ use crate::executor::dispatch::{
     ejector, expander, filter, flare, gas_scrubber, gibbs_reactor, heat_exchanger, heater,
     manifold, map_turbo_expander_compressor, mercury_removal_bed, mixer, packed_column, pipe,
     plug_flow_reactor, pump, rate_based_packed_column, separator, shortcut_distillation_column,
-    splitter, stirred_tank_reactor, stripping_column, tank, three_phase_separator,
-    throttling_valve, turbo_expander_compressor,
+    simple_teg_absorber, splitter, stirred_tank_reactor, stripping_column, tank,
+    three_phase_separator, throttling_valve, turbo_expander_compressor,
 };
 
 /// **The table.** One entry per palette id that has a kernel.
@@ -53,6 +53,7 @@ pub const DISPATCH: &[(&str, Kernel)] = &[
         "unit_ops.shortcut_distillation_column",
         shortcut_distillation_column,
     ),
+    ("unit_ops.simple_teg_absorber", simple_teg_absorber),
     ("unit_ops.splitter", splitter),
     ("unit_ops.stirred_tank_reactor", stirred_tank_reactor),
     ("unit_ops.stripping_column", stripping_column),
