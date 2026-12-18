@@ -70,7 +70,7 @@ not an equation, and both implementations read it from here.
 - **CO2 is the class's closed form**: triple point 5.18 bar and 216.55 K, `216.55 (P/5.18)^0.1` below and `216.55 + 0.004 (P - 5.18)` above.
 - **MDMT is the isentropic `T (1.01325/P)^((gamma-1)/gamma)`**, with gamma 1.3 on a failed read and `designT - 50` on a failed flash.
 - **the phase arm is the supplied `phase_trace`; absent is no phase arm**, because the class's continuation is a different algorithm and its curve is evidence.
-- **a failed point is absent with a warning, not NaN**; the queries are the class's first-bracket interpolation, interpolated margin and raw margin-to-limit.
+- **a failed point is absent with a warning, and a hydrate equilibrium below 273.15 K has no point, absent without a warning; neither is NaN**; the queries are the class's first-bracket interpolation, interpolated margin and raw margin-to-limit.
 - **the phase envelope is always safe by construction**, and a point outside a curve is safe with no margin.
 - **the MDMT arm is up to `2.3e-1` relative below the class's on the captured range**; the isentropic form is the same and the EOS capacity ratio is the divergence.
 

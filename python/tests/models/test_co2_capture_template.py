@@ -8,7 +8,7 @@ import pytest
 
 from azoth import _models_gen, ureg
 from azoth._dispatch import available, resolve, use_backend
-from azoth.core.errors import AzothError
+from azoth.core.errors import AzothError, InvalidInputError, OutOfRangeError
 
 MODEL_ID = "process.co2_capture_template"
 SPEC = _models_gen.model(MODEL_ID)
@@ -112,8 +112,17 @@ def test_negative_flow_and_zero_concentration(backend: str) -> None:
         -101.86611881527125,
         "negative circulation",
     )
-    with pytest.raises(AzothError):
+    with pytest.raises(OutOfRangeError) as caught:
         _run(backend, **_circulation(amine_mass_fraction=0.0))
+    assert caught.value.field() == "amine_mass_fraction"
+
+
+@pytest.mark.parametrize("backend", sorted(available()))
+@pytest.mark.parametrize("value", [float("nan"), float("inf")])
+def test_non_finite_amine_mass_fraction_is_invalid_input(backend: str, value: float) -> None:
+    with pytest.raises(InvalidInputError) as caught:
+        _run(backend, **_circulation(amine_mass_fraction=value))
+    assert caught.value.field() == "amine_mass_fraction"
 
 
 @pytest.mark.parametrize("backend", sorted(available()))

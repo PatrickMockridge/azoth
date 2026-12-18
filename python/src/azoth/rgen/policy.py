@@ -39,6 +39,7 @@ DIAGNOSTIC_FIELDS: Final[frozenset[str]] = frozenset(
         "element_balance_residual",
         "element_residual",
         "final_error",
+        "max_charge_moles",
         "max_element_residual",
         "max_log_fugacity_residual",
         "max_material_balance_residual",
@@ -53,6 +54,7 @@ DIAGNOSTIC_FIELDS: Final[frozenset[str]] = frozenset(
         # `pvt.generalized_material_balance`'s observed-minus-fitted ledger.
         "residuals",
         "rms_residual",
+        "saturation_residual",
         "tm",
         "top_specification_residual",
         "vapor_closure",
