@@ -3549,7 +3549,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.srk_cpa_phase': {
         "calc_id": 'eos.srk_cpa_phase',
         "name": 'Soave-Redlich-Kwong CPA phase state',
-        "spec": {'path': 'specs/models/eos/srk_cpa_phase.toml', 'sha256': '9d1a14b8116cdd29d4d4ba1d901a532ff2bf73fb194e49a3e67d811dcb4ef02b'},
+        "spec": {'path': 'specs/models/eos/srk_cpa_phase.toml', 'sha256': '6085139e34b26ce633f9cd041ae6b73269182ae46031301078da6ae1070f632c'},
         "code": [{'path': 'python/src/azoth/eos/reference/srk_cpa_phase.py', 'sha256': '7a47c110b233d1b181fc2dc6ba70f4406fe56e0621ca7e6b41cfa1ce0d59d9b7'}, {'path': 'crates/azoth-eos/src/srk_cpa_phase.rs', 'sha256': 'aac6d9a6cdd732f4cf7adfce2a107bbcb29d67a52de0328919dacdf7e42d2996'}],
         "source": 'Kontogeorgis, G. M. et al. (1996)',
         "verification": 'verified',
@@ -4022,7 +4022,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.umr_cpa_phase': {
         "calc_id": 'eos.umr_cpa_phase',
         "name": 'UMR-CPA phase state',
-        "spec": {'path': 'specs/models/eos/umr_cpa_phase.toml', 'sha256': '2f99f44f93071d3f1f54c2e691a85f75a05c8acc3c2db50e460b2aca83de7ee9'},
+        "spec": {'path': 'specs/models/eos/umr_cpa_phase.toml', 'sha256': '236386eae80b9169118e7d69cb2338abb86a0ef7dcbefc470417bc2b1d6246ad'},
         "code": [{'path': 'python/src/azoth/eos/reference/umr_cpa_phase.py', 'sha256': '976c8ba6b3689bf59764c1a5d77ed080734e552e745711765c1f7a1793d28eb2'}, {'path': 'crates/azoth-eos/src/umr_cpa_phase.rs', 'sha256': '2e911e76d4a30fd10827e63d00ec6823f0c3d07e828153c863fa85d5fc452f16'}],
         "source": 'Voutsas, E. et al. (2004)',
         "verification": 'verified',
@@ -4033,7 +4033,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.umr_cpa_volcor_phase': {
         "calc_id": 'eos.umr_cpa_volcor_phase',
         "name": 'Volume-translated UMR-CPA phase state',
-        "spec": {'path': 'specs/models/eos/umr_cpa_volcor_phase.toml', 'sha256': '9128c87a12ad8e519f3271fe448f12887b765245c547425397764c4d029395cf'},
+        "spec": {'path': 'specs/models/eos/umr_cpa_volcor_phase.toml', 'sha256': '7feb66a87c23d422414fef70eaed75451fd8bea89dcf584a814bd80536542ac0'},
         "code": [{'path': 'python/src/azoth/eos/reference/umr_cpa_volcor_phase.py', 'sha256': '609b814500704a844b2fcb775303052f1609b5a5fce61aab2037a5fb6b23f3a5'}, {'path': 'crates/azoth-eos/src/umr_cpa_volcor_phase.rs', 'sha256': '38ec36fceb989b5eb263867431445d5d18a8c5d4275c6e7b3450fd44da42e940'}],
         "source": 'Voutsas, E. et al. (2004)',
         "verification": 'partially_verified',

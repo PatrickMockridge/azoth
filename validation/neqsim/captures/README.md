@@ -4647,3 +4647,17 @@ cd validation/neqsim
 ../../tools/gated.sh java -cp .:neqsim-d9957c3.jar SrkCpaSimplifiedProbe \
   > captures/srk_cpa_simplified_probe.tsv
 ```
+
+## CPA base classes
+
+**`CpaBaseClassesProbe` records the construction paths of the CPA models.** It prints
+the system, phase and component classes, the association mixing-rule class, site schemes
+and fractions, and the state for `SystemSrkCPA` and `SystemUMRCPAEoS`. It uses the
+CPA-pin jar.
+
+```bash
+cd validation/neqsim
+../../tools/gated.sh javac -proc:none -cp neqsim-d9957c3.jar CpaBaseClassesProbe.java
+../../tools/gated.sh java -cp .:neqsim-d9957c3.jar CpaBaseClassesProbe \
+  > captures/cpa_base_classes_probe.tsv
+```
