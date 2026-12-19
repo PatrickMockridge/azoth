@@ -3368,6 +3368,31 @@ class EosCgPropertiesResult(_HasWarnings):
 
 
 @dataclass(frozen=True, slots=True, eq=False)
+class EosCgVuFlashResult(_HasWarnings):
+    """Result of ``eos.eos_cg_vu_flash``."""
+
+    CALC_ID: ClassVar[str] = "eos.eos_cg_vu_flash"
+
+    #: which solver produced the answer
+    branch: str
+
+    #: the phase state at the answer
+    phase_type: str
+
+    #: the solved temperature
+    temperature: Q
+
+    #: the solved pressure
+    pressure: Q
+
+    #: the vapor fraction, one for a single gas phase and zero for a single liquid phase
+    gas_fraction: float
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
 class EquilibriumSoundSpeedResult(_HasWarnings):
     """Result of ``eos.equilibrium_sound_speed``."""
 
@@ -5317,6 +5342,28 @@ class MercuryPhaseEquilibriumResult(_HasWarnings):
 
 
 @dataclass(frozen=True, slots=True, eq=False)
+class MethaneBwr32PhaseResult(_HasWarnings):
+    """Result of ``eos.methane_bwr32_phase``."""
+
+    CALC_ID: ClassVar[str] = "eos.methane_bwr32_phase"
+
+    #: the compressibility factor `P/(rho R T)`
+    z_factor: float
+
+    #: the molar density in SI
+    molar_density: Q
+
+    #: the molar volume
+    molar_volume: Q
+
+    #: the pressure evaluated from the density in SI
+    pressure: Q
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
 class MethaneViscosityResult(_HasWarnings):
     """Result of ``eos.methane_viscosity``."""
 
@@ -5986,6 +6033,34 @@ class PhFlashSingleCompResult(_HasWarnings):
     iterations: int
 
     #: the general inversion's relative enthalpy residual; zero on the saturation branch.
+    residual: float
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class PhFlashVegaResult(_HasWarnings):
+    """Result of ``eos.ph_flash_vega``."""
+
+    CALC_ID: ClassVar[str] = "eos.ph_flash_vega"
+
+    #: the temperature that satisfies the enthalpy
+    temperature: Q
+
+    #: the Vega kernel compressibility factor at the answer
+    z_factor: float
+
+    #: the molar isobaric heat capacity at the answer
+    cp: Q
+
+    #: the molar enthalpy at the answer
+    h: Q
+
+    #: the wrapper's iteration counter
+    iterations: int
+
+    #: the relative enthalpy closure at the returned temperature
     residual: float
 
     #: Caveats.
@@ -6750,6 +6825,34 @@ class PsFlashSingleCompResult(_HasWarnings):
 
     #: the general inversion's residual; zero on the saturation branch.
     residual: float
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class PsFlashVegaResult(_HasWarnings):
+    """Result of ``eos.ps_flash_vega``."""
+
+    CALC_ID: ClassVar[str] = "eos.ps_flash_vega"
+
+    #: the temperature that satisfies the entropy
+    temperature: Q
+
+    #: the Vega kernel compressibility factor at the answer
+    z_factor: float
+
+    #: the molar isobaric heat capacity at the answer
+    cp: Q
+
+    #: the molar entropy at the answer
+    s: Q
+
+    #: the wrapper's iteration counter
+    iterations: int
+
+    #: the entropy closure `S_target - S` at the returned temperature
+    residual: Q
 
     #: Caveats.
     warnings: tuple[Warning, ...]
@@ -8060,6 +8163,64 @@ class SoundSpeedResult(_HasWarnings):
 
     #: what the flash found at the state, which says whether the two speeds above differ.
     phase: Phase
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class SpanWagnerEosPhaseResult(_HasWarnings):
+    """Result of ``eos.span_wagner_eos_phase``."""
+
+    CALC_ID: ClassVar[str] = "eos.span_wagner_eos_phase"
+
+    #: the compressibility factor at the selected root
+    z_factor: float
+
+    #: the molar density at the selected root
+    molar_density: Q
+
+    #: the molar volume `1/rho`
+    molar_volume: Q
+
+    #: the pressure at the selected root
+    pressure: Q
+
+    #: the published phase type after the phase rule and the density-based outside-range rule
+    phase_type: str
+
+    #: the molar enthalpy
+    enthalpy: Q
+
+    #: the molar entropy
+    entropy: Q
+
+    #: the molar internal energy
+    internal_energy: Q
+
+    #: the molar Gibbs energy
+    gibbs_energy: Q
+
+    #: the isobaric heat capacity
+    cp: Q
+
+    #: the isochoric heat capacity
+    cv: Q
+
+    #: the speed of sound
+    sound_speed: Q
+
+    #: the Joule-Thomson coefficient
+    jt: Q
+
+    #: `dP/dT` at constant molar density
+    dp_dt: Q
+
+    #: `dP/drho` at constant temperature
+    dp_dd: Q
+
+    #: the component's fugacity coefficient from the Span-Wagner residual Helmholtz energy
+    fugacity_coefficient: float
 
     #: Caveats.
     warnings: tuple[Warning, ...]
@@ -9486,6 +9647,67 @@ class Vdw1fMixBinaryResult(_HasWarnings):
 
     #: the mixture's repulsion parameter, the mole-fraction-weighted mean of the pure ones - linear and parameter-free, with no `l12` covolume correction.
     b_mix: float
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class VegaEosPhaseResult(_HasWarnings):
+    """Result of ``eos.vega_eos_phase``."""
+
+    CALC_ID: ClassVar[str] = "eos.vega_eos_phase"
+
+    #: the compressibility factor at the requested root
+    z_factor: float
+
+    #: the molar density at the requested root
+    molar_density: Q
+
+    #: the molar volume from the density
+    molar_volume: Q
+
+    #: the pressure evaluated from the Vega property vector
+    pressure: Q
+
+    #: the phase type the class publishes, which is the requested type
+    phase_type: str
+
+    #: the molar enthalpy
+    enthalpy: Q
+
+    #: the molar entropy
+    entropy: Q
+
+    #: the molar internal energy
+    internal_energy: Q
+
+    #: the molar Gibbs energy
+    gibbs_energy: Q
+
+    #: the isobaric heat capacity
+    cp: Q
+
+    #: the isochoric heat capacity
+    cv: Q
+
+    #: the speed of sound
+    sound_speed: Q
+
+    #: the Joule-Thomson coefficient
+    jt: Q
+
+    #: the isentropic exponent
+    kappa: float
+
+    #: `dP/dT` at constant molar density
+    dp_dt: Q
+
+    #: `dP/drho` at constant temperature
+    dp_dd: Q
+
+    #: the component fugacity coefficient from `ComponentVegaEos.fugcoef`
+    fugacity_coefficient: float
 
     #: Caveats.
     warnings: tuple[Warning, ...]

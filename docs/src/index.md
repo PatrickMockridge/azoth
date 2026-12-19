@@ -319,6 +319,7 @@ Five sections, and the difference between them is the point:
 - [`eos.eos_cg_eos_phase`](./eos/eos_cg_eos_phase.md) — EOS-CG phase state on the caller's root
 - [`eos.eos_cg_phase`](./eos/eos_cg_phase.md) — EOS-CG phase state
 - [`eos.eos_cg_properties`](./eos/eos_cg_properties.md) — EOS-CG property vector at a molar density
+- [`eos.eos_cg_vu_flash`](./eos/eos_cg_vu_flash.md) — Pure-component EOS-CG volume-internal-energy flash
 - [`eos.equilibrium_sound_speed`](./eos/equilibrium_sound_speed.md) — Homogeneous-equilibrium speed of sound
 - [`eos.filippov_conductivity`](./eos/filippov_conductivity.md) — Liquid thermal conductivity from the Filippov mixing rule
 - [`eos.flory_huggins_asphaltene`](./eos/flory_huggins_asphaltene.md) — Flory-Huggins asphaltene precipitation at a state
@@ -373,6 +374,7 @@ Five sections, and the difference between them is the point:
 - [`eos.mason_saxena_conductivity`](./eos/mason_saxena_conductivity.md) — Gas mixture conductivity by Mason-Saxena mixing over Chung pure-component conductivities
 - [`eos.mercury_fluid_converter`](./eos/mercury_fluid_converter.md) — A characterized fluid converted to UMR-PRU-MC
 - [`eos.mercury_phase_equilibrium`](./eos/mercury_phase_equilibrium.md) — Mercury phase equilibrium with a separate condensed mercury phase
+- [`eos.methane_bwr32_phase`](./eos/methane_bwr32_phase.md) — Methane BWR32 pressure-density state
 - [`eos.molar_enthalpy_entropy`](./eos/molar_enthalpy_entropy.md) — Molar enthalpy and entropy of a mixture
 - [`eos.multi_mineral_scale_equilibrium`](./eos/multi_mineral_scale_equilibrium.md) — Coupled multi-mineral scale equilibrium of a water analysis
 - [`eos.multiflash_stability_test`](./eos/multiflash_stability_test.md) — Multiflash seeding stability test
@@ -385,6 +387,7 @@ Five sections, and the difference between them is the point:
 - [`eos.pfct_mod86_viscosity`](./eos/pfct_mod86_viscosity.md) — Liquid viscosity from the Pedersen 1986 (PFCT Mod86) correlation
 - [`eos.ph_flash`](./eos/ph_flash.md) — Pressure-enthalpy flash
 - [`eos.ph_flash_single_comp`](./eos/ph_flash_single_comp.md) — Pressure-enthalpy state of a pure component
+- [`eos.ph_flash_vega`](./eos/ph_flash_vega.md) — Vega single-phase pressure-enthalpy flash
 - [`eos.ph_solid_flash`](./eos/ph_solid_flash.md) — PH flash with a solid check
 - [`eos.phase_transport`](./eos/phase_transport.md) — A phase's transport properties, by NeqSim's phase-type dispatch
 - [`eos.pipe_beggs_and_brills`](./eos/pipe_beggs_and_brills.md) — Segmented pipeline pressure and temperature profile by Beggs and Brill
@@ -403,6 +406,7 @@ Five sections, and the difference between them is the point:
 - [`eos.production_chemical_scale_scenario`](./eos/production_chemical_scale_scenario.md) — Treatment-aware mineral-scale scenario for a produced water
 - [`eos.ps_flash`](./eos/ps_flash.md) — Pressure-entropy flash
 - [`eos.ps_flash_single_comp`](./eos/ps_flash_single_comp.md) — Pressure-entropy state of a pure component
+- [`eos.ps_flash_vega`](./eos/ps_flash_vega.md) — Vega single-phase pressure-entropy flash
 - [`eos.psrk_phase`](./eos/psrk_phase.md) — SRK phase state with Mathias-Copeman alpha
 - [`eos.pt_flash`](./eos/pt_flash.md) — Pressure-temperature flash
 - [`eos.pt_phase_envelope`](./eos/pt_phase_envelope.md) — PT phase envelope
@@ -436,6 +440,7 @@ Five sections, and the difference between them is the point:
 - [`eos.solid_helmholtz_phase`](./eos/solid_helmholtz_phase.md) — Solid Helmholtz phase state
 - [`eos.soreide_whitson_phase`](./eos/soreide_whitson_phase.md) — Phase state of a Soreide-Whitson fluid
 - [`eos.sound_speed`](./eos/sound_speed.md) — Speed of sound of a mixture
+- [`eos.span_wagner_eos_phase`](./eos/span_wagner_eos_phase.md) — Span-Wagner CO2 phase state on the requested root
 - [`eos.srk_cpa_phase`](./eos/srk_cpa_phase.md) — Soave-Redlich-Kwong CPA phase state
 - [`eos.srk_matcop_phase`](./eos/srk_matcop_phase.md) — SRK Mathias-Copeman phase state
 - [`eos.srk_peneloux_phase`](./eos/srk_peneloux_phase.md) — SRK Peneloux phase state
@@ -471,6 +476,7 @@ Five sections, and the difference between them is the point:
 - [`eos.uniquac_activity_coefficients`](./eos/uniquac_activity_coefficients.md) — Activity coefficients from the UNIQUAC model
 - [`eos.valve_scale_drift`](./eos/valve_scale_drift.md) — Valve trim fouling from a deposit growth rate
 - [`eos.van_laar_acid_activity_coefficients`](./eos/van_laar_acid_activity_coefficients.md) — Activity coefficients from the Van Laar model for the water-nitric-sulfuric acid system
+- [`eos.vega_eos_phase`](./eos/vega_eos_phase.md) — Vega helium phase state on the requested root
 - [`eos.vh_flash`](./eos/vh_flash.md) — Volume-enthalpy flash
 - [`eos.vh_flash_qfunc`](./eos/vh_flash_qfunc.md) — NeqSim's coupled volume-enthalpy flash
 - [`eos.viscosity`](./eos/viscosity.md) — Liquid viscosity from the Pedersen (PFCT) heavy-oil correlation

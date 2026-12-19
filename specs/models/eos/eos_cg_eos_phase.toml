@@ -7,6 +7,8 @@ assumptions = [
     "the component names are the EOS-CG set (`methane`, `nitrogen`, `CO2`, `ethane`, ... `MDEA`), mapped to the model's fixed 28-component order; an unknown name is refused rather than lumped by molar mass as the class does.",
     "**the root is the caller's** and is `NeqSimEOSCG.getMolarDensity(PhaseType)`: a liquid request takes the reference-EOS liquid solver and falls back to `DensityEOSCG(2)`, and a vapour request is `DensityEOSCG(0)`. A failed root is a refusal, not a silent ideal-gas fallback.",
     "the property vector is `NeqSimEOSCG.propertiesEOSCG`'s, converted from kPa and mol-per-litre to SI; the string-keyed `getProperties` is misindexed upstream and is not the contract.",
+    "`SystemEOSCGEos` installs two phases, gas then liquid, disables volume correction and declares the composition, pressure and temperature fugacity derivatives unimplemented; `PhaseEOSCGEos` delegates its density and properties to `NeqSimEOSCG`.",
+    "`ComponentEOSCGEos` carries the GERG component's zero cubic parameters and volume shift, and `PhaseEOSCGEos` uses the GERG base initialisation; the phase-envelope numeric derivative switch in `SystemEOSCGEos` is outside this phase state.",
 ]
 references = [
     "Gernert, J.; Span, R. (2016). \"EOS-CG: A Helmholtz energy mixture model for humid gases and CCS mixtures.\" Journal of Chemical Thermodynamics 93, 274-293.",
@@ -23,6 +25,12 @@ members = [
     "NeqSimEOSCG.getMolarDensity",
     "NeqSimEOSCG.propertiesEOSCG",
     "NeqSimEOSCG.setPhase",
+    "PhaseEOSCGEos.init",
+    "PhaseEOSCGEos.getDensity_GERG2008",
+    "PhaseEOSCGEos.getProperties_GERG2008",
+    "ComponentEOSCGEos.getVolumeCorrection",
+    "SystemEOSCGEos.commonInitialization",
+    "SystemEOSCGEos.init",
 ]
 commit = "d9957c3fe5cad6a209326be03cb62c761425e4e7"
 

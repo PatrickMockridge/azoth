@@ -1,0 +1,86 @@
+id = "eos.methane_bwr32_phase"
+name = "Methane BWR32 pressure-density state"
+kind = "procedure"
+assumptions = [
+    "the fluid is pure methane; `methaneBWR32` is the 32-coefficient Benedict-Webb-Rubin form with `R = 0.08205616` L*bar/(mol*K), `gamma = 0.0096` and the class's fixed coefficient table.",
+    "the pressure is the class's `calcPressure` in bar plus its 0.01325 bar offset; the density is returned in mol/L by the same relation and converted to SI.",
+    "`molDens` starts at 0.04 mol/L for the gas flag and 1.0 mol/L for the liquid flag, then uses a secant update in density; the model preserves those guesses and stops on the class's `1e-10` bar residuals.",
+    "the class prints its secant residual to standard output and has no iteration ceiling; the model keeps the measured root and refuses a non-finite or non-positive density rather than printing.",
+    "the two flags are inputs of the class's solver, not a stability test; where they converge to the same root the model reports that root for both."
+]
+references = [
+    "NeqSim master, `thermo/util/referenceequations/methaneBWR32.java`, Apache-2.0, commit 1c7032b2a4e9c9494b2bd131f116dc0f424300c7.",
+]
+[source]
+standard = "Benedict-Webb-Rubin (1940) equation, methane parameter set"
+edition = "The 32-coefficient BWR pressure form for methane, with the class's secant density solver."
+
+[source.neqsim]
+class = "methaneBWR32"
+members = ["methaneBWR32.calcPressure", "methaneBWR32.molDens"]
+commit = "1c7032b2a4e9c9494b2bd131f116dc0f424300c7"
+
+[algorithm]
+scheme = "secant_density"
+initialisation = "root_flag"
+convergence = "absolute"
+tolerance = 1e-10
+max_iterations = 100
+[inputs]
+[inputs.T]
+unit = "K"
+description = "absolute temperature"
+[inputs.P]
+unit = "Pa"
+description = "absolute pressure"
+[inputs.root]
+type = "enum"
+values = ["gas", "liquid"]
+description = "the class's density initial guess flag"
+[outputs]
+[outputs.z_factor]
+unit = "dimensionless"
+description = "the compressibility factor `P/(rho R T)`"
+[outputs.molar_density]
+unit = "mol/m**3"
+description = "the molar density in SI"
+[outputs.molar_volume]
+unit = "m**3/mol"
+description = "the molar volume"
+[outputs.pressure]
+unit = "Pa"
+description = "the pressure evaluated from the density in SI"
+[[valid_range]]
+quantity = "T"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute temperature; zero and below are not states"
+[[valid_range]]
+quantity = "P"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute pressure; zero and below are not states"
+[provenance.inputs]
+default = "caller"
+[provenance.outputs]
+default = "NeqSim methaneBWR32"
+[implementations]
+python = "azoth.eos.methane_bwr32_phase"
+rust = "azoth_eos::methane_bwr32_phase"
+
+[provenance.algorithm.scheme]
+source = "NeqSim methaneBWR32.molDens"
+
+[provenance.algorithm.initialisation]
+source = "NeqSim methaneBWR32.molDens"
+
+[provenance.algorithm.convergence]
+source = "NeqSim methaneBWR32.molDens"
+
+[provenance.algorithm.tolerance]
+source = "NeqSim methaneBWR32.molDens"
+
+[provenance.algorithm.max_iterations]
+source = "NeqSim methaneBWR32.molDens"

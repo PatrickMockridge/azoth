@@ -1,0 +1,99 @@
+id = "eos.ph_flash_vega"
+name = "Vega single-phase pressure-enthalpy flash"
+kind = "procedure"
+assumptions = [
+    "**the model answers the wrapper's single-phase branch.** `PHflashVega.run` runs a `TPflash` and returns without solving when it reports more than one phase; the phase root is an input and a two-phase state is outside the contract.",
+    "the fluid is pure helium through `NeqSimVega`; the enthalpy and heat capacity are the Vega property vector's slots 7 and 10, in J/mol and J/(mol.K).",
+    "the procedure is `PHflashVega.solveQ`: a damped quasi-Newton in reciprocal temperature from `initial_temperature`, a relative residual `(H - H_target)/|H_target|`, a ten-kelvin step clamp and the `correctFactor` recovery.",
+    "the returned temperature is the step after the last evaluated state; the model evaluates the Vega surface once more at it for `z_factor`, `cp`, `h` and the residual, without counting that evaluation as an iteration.",
+    "a trial temperature the Vega density solver cannot evaluate is fatal; only the ten-kelvin clamp and the sign and NaN recoveries are recoveries.",
+    "`H = 0` is refused because the relative residual divides by it, and a 200-pass cap without the tolerance is refused rather than returning the last iterate.",
+    "`z_factor` is the Vega kernel's slot 1, not the phase's base-gas-constant-adjusted `Z`; `compressed_phase` fixes the gas or liquid density search for the whole inversion."
+]
+references = [
+    "Ortiz-Vega, D. O.; Hall, K. R.; Holste, J. C.; Arp, V. D.; Harvey, A. H.; Lemmon, E. W. (2013). \"A New Wide Range Equation of State for Helium.\" Journal of Physical and Chemical Reference Data 42(4), 043105.",
+    "NeqSim master, `thermodynamicoperations/flashops/PHflashVega.java` and `thermo/util/Vega/NeqSimVega.java`, Apache-2.0, commit 1c7032b2a4e9c9494b2bd131f116dc0f424300c7.",
+]
+[source]
+standard = "Ortiz-Vega et al. (2013)"
+edition = "The Vega helium surface at the single root the initial TPflash classified, inverted for temperature at fixed pressure."
+
+[source.neqsim]
+class = "PHflashVega"
+members = [
+    "PHflashVega.run",
+    "PHflashVega.solveQ",
+    "PHflashVega.calcdQdT",
+    "PHflashVega.calcdQdTT",
+]
+commit = "1c7032b2a4e9c9494b2bd131f116dc0f424300c7"
+
+[algorithm]
+scheme = "single_phase_ph_flash_reciprocal_newton"
+convergence = "relative"
+tolerance = 1e-08
+max_iterations = 200
+[inputs]
+[inputs.P]
+unit = "Pa"
+description = "absolute pressure, held fixed"
+[inputs.H]
+unit = "J/mol"
+description = "the target molar enthalpy from the Vega property vector"
+[inputs.compressed_phase]
+type = "enum"
+values = ["liquid", "vapour"]
+description = "the single-phase root the initial TPflash classified"
+[inputs.initial_temperature]
+unit = "K"
+description = "the temperature the wrapper starts from before its first property evaluation"
+[outputs]
+[outputs.temperature]
+unit = "K"
+description = "the temperature that satisfies the enthalpy"
+[outputs.z_factor]
+unit = "dimensionless"
+description = "the Vega kernel compressibility factor at the answer"
+[outputs.cp]
+unit = "J/(mol*K)"
+description = "the molar isobaric heat capacity at the answer"
+[outputs.h]
+unit = "J/mol"
+description = "the molar enthalpy at the answer"
+[outputs.iterations]
+unit = "dimensionless"
+description = "the wrapper's iteration counter"
+[outputs.residual]
+unit = "dimensionless"
+description = "the relative enthalpy closure at the returned temperature"
+[[valid_range]]
+quantity = "P"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute pressure; zero and below are not states"
+[[valid_range]]
+quantity = "initial_temperature"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute temperature; zero and below are not states"
+[provenance.inputs]
+default = "caller"
+[provenance.outputs]
+default = "NeqSim PHflashVega.run"
+[implementations]
+python = "azoth.eos.ph_flash_vega"
+rust = "azoth_eos::ph_flash_vega"
+
+[provenance.algorithm.scheme]
+source = "NeqSim PHflashVega.solveQ"
+
+[provenance.algorithm.convergence]
+source = "NeqSim PHflashVega.solveQ"
+
+[provenance.algorithm.tolerance]
+source = "NeqSim PHflashVega.solveQ"
+
+[provenance.algorithm.max_iterations]
+source = "NeqSim PHflashVega.solveQ"

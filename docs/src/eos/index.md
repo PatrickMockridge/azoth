@@ -208,6 +208,7 @@ The calculations above are equations; these are *procedures*. A model's spec fix
 | [`eos.eos_cg_eos_phase`](./eos_cg_eos_phase.md) | `bracketed_liquid_scan` | Gernert, J.; Span, R. (2016) |
 | [`eos.eos_cg_phase`](./eos_cg_phase.md) | `log_volume_newton` | Gernert, J.; Span, R. (2016) |
 | [`eos.eos_cg_properties`](./eos_cg_properties.md) | `direct composition` | Gernert, J.; Span, R. (2016) |
+| [`eos.eos_cg_vu_flash`](./eos_cg_vu_flash.md) | `single_phase_then_saturation_volume_energy` | Gernert, J.; Span, R. (2016) |
 | [`eos.equilibrium_sound_speed`](./equilibrium_sound_speed.md) | `fixed_entropy_pressure_stencil` | NeqSim thermo/util/EquilibriumSoundSpeed.java |
 | [`eos.filippov_conductivity`](./filippov_conductivity.md) | `direct composition` | NeqSim master `FilippovConductivityMethod` |
 | [`eos.flory_huggins_asphaltene`](./flory_huggins_asphaltene.md) | `direct composition` | NeqSim master `FloryHugginsAsphalteneModel` |
@@ -262,6 +263,7 @@ The calculations above are equations; these are *procedures*. A model's spec fix
 | [`eos.mason_saxena_conductivity`](./mason_saxena_conductivity.md) | `direct composition` | Mason, E. A.; Saxena, S. C. (1958); Chung et al. (1988) |
 | [`eos.mercury_fluid_converter`](./mercury_fluid_converter.md) | `direct composition` | NeqSim master `MercuryFluidConverter` |
 | [`eos.mercury_phase_equilibrium`](./mercury_phase_equilibrium.md) | `mercury_equal_fugacity_redistribution` | NeqSim master `MercuryPhaseEquilibrium` |
+| [`eos.methane_bwr32_phase`](./methane_bwr32_phase.md) | `secant_density` | Benedict-Webb-Rubin (1940) equation, methane parameter set |
 | [`eos.molar_enthalpy_entropy`](./molar_enthalpy_entropy.md) | `direct composition` | The composition of ideal-gas and residual contributions |
 | [`eos.multi_mineral_scale_equilibrium`](./multi_mineral_scale_equilibrium.md) | `greedy_coordinate_descent` | NeqSim master `MultiMineralScaleEquilibrium` |
 | [`eos.multiflash_stability_test`](./multiflash_stability_test.md) | `multiflash_stability_seeding` | NeqSim master `TPmultiflash.stabilityAnalysis` |
@@ -274,6 +276,7 @@ The calculations above are equations; these are *procedures*. A model's spec fix
 | [`eos.pfct_mod86_viscosity`](./pfct_mod86_viscosity.md) | `direct composition` | NeqSim master `PFCTViscosityMethodMod86` |
 | [`eos.ph_flash`](./ph_flash.md) | `ph_flash_inverse_temperature_newton` | Standard thermodynamics, as in Smith, Van Ness & Abbott; Michelsen & Mollerup |
 | [`eos.ph_flash_single_comp`](./ph_flash_single_comp.md) | `saturation_lever_rule_with_ph_inversion` | Standard thermodynamics, as in Michelsen & Mollerup |
+| [`eos.ph_flash_vega`](./ph_flash_vega.md) | `single_phase_ph_flash_reciprocal_newton` | Ortiz-Vega et al. (2013) |
 | [`eos.ph_solid_flash`](./ph_solid_flash.md) | `ph_solid_secant` | NeqSim master `PHsolidFlash` |
 | [`eos.phase_transport`](./phase_transport.md) | `direct composition` | NeqSim master `PhysicalProperties` and its per-phase subclasses |
 | [`eos.pipe_beggs_and_brills`](./pipe_beggs_and_brills.md) | `direct composition` | NeqSim master `PipeBeggsAndBrills` |
@@ -292,6 +295,7 @@ The calculations above are equations; these are *procedures*. A model's spec fix
 | [`eos.production_chemical_scale_scenario`](./production_chemical_scale_scenario.md) | `direct composition` | NeqSim master `ProductionChemicalScaleScenario` |
 | [`eos.ps_flash`](./ps_flash.md) | `ps_flash_temperature_newton` | Standard thermodynamics, as in Smith, Van Ness & Abbott; Michelsen & Mollerup |
 | [`eos.ps_flash_single_comp`](./ps_flash_single_comp.md) | `saturation_lever_rule_with_ps_inversion` | Standard thermodynamics, as in Michelsen & Mollerup |
+| [`eos.ps_flash_vega`](./ps_flash_vega.md) | `single_phase_ps_flash_damped_newton` | Ortiz-Vega et al. (2013) |
 | [`eos.psrk_phase`](./psrk_phase.md) | `direct composition` | NeqSim master `SystemPsrkEos` |
 | [`eos.pt_flash`](./pt_flash.md) | `successive_substitution_flash` | Rachford, H. H.; Rice, J. D. (1952); Michelsen, M. L. (1982) |
 | [`eos.pt_phase_envelope`](./pt_phase_envelope.md) | `phase_envelope_continuation` | Michelsen, M. L. (1980), with NeqSim `RobustPhaseEnvelope` for the fallback and `eos.critical_point` for the critical point |
@@ -325,6 +329,7 @@ The calculations above are equations; these are *procedures*. A model's spec fix
 | [`eos.solid_helmholtz_phase`](./solid_helmholtz_phase.md) | `direct composition` | NeqSim master `SystemSolidHelmholtzEos` |
 | [`eos.soreide_whitson_phase`](./soreide_whitson_phase.md) | `direct composition` | NeqSim master `SystemSoreideWhitson` |
 | [`eos.sound_speed`](./sound_speed.md) | `direct composition` | NeqSim thermo/phase/PhaseEos.java |
+| [`eos.span_wagner_eos_phase`](./span_wagner_eos_phase.md) | `newton_density_solve_phase_rule` | Span, R.; Wagner, W. (1996) |
 | [`eos.srk_cpa_phase`](./srk_cpa_phase.md) | `direct composition` | Kontogeorgis, G. M. et al. (1996) |
 | [`eos.srk_matcop_phase`](./srk_matcop_phase.md) | `direct composition` | NeqSim master `SystemSrkMathiasCopeman` |
 | [`eos.srk_peneloux_phase`](./srk_peneloux_phase.md) | `direct composition` | Peneloux, A.; Rauzy, E.; Freze, R. (1982) |
@@ -360,6 +365,7 @@ The calculations above are equations; these are *procedures*. A model's spec fix
 | [`eos.uniquac_activity_coefficients`](./uniquac_activity_coefficients.md) | `direct composition` | Abrams, D. S.; Prausnitz, J. M. (1975) |
 | [`eos.valve_scale_drift`](./valve_scale_drift.md) | `direct composition` | NeqSim master `ValveScaleDrift` |
 | [`eos.van_laar_acid_activity_coefficients`](./van_laar_acid_activity_coefficients.md) | `direct composition` | Taleb, D.; Ponche, J. L.; Mirabel, P. (1996) |
+| [`eos.vega_eos_phase`](./vega_eos_phase.md) | `vega_log_pressure_density_solve` | Ortiz-Vega et al. (2013) |
 | [`eos.vh_flash`](./vh_flash.md) | `vh_flash_newton_2x2` | Standard thermodynamics, as in Michelsen & Mollerup |
 | [`eos.vh_flash_qfunc`](./vh_flash_qfunc.md) | `vh_flash_qfunc_coupled_newton` | NeqSim master `thermodynamicoperations/flashops/VHflashQfunc` |
 | [`eos.viscosity`](./viscosity.md) | `direct composition` | NeqSim master `PFCTViscosityMethodHeavyOil` |

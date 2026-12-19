@@ -1,0 +1,101 @@
+id = "eos.eos_cg_vu_flash"
+name = "Pure-component EOS-CG volume-internal-energy flash"
+kind = "procedure"
+assumptions = [
+    "the fluid is one EOS-CG component, by name; the component's critical temperature, critical pressure and triple point come from the component databank and the EOS-CG model's own phase roots.",
+    "**the branch order is the dispatcher's.** `VUflashPureEOSCG.run` validates the positive volume and finite energy, tries `EOSCGSinglePhaseVUFlash`, then `EOSCGSaturationVUFlash`, and throws when neither answers.",
+    "the single-phase branch holds the molar density fixed at the target volume, solves the internal energy for temperature in `[50, 5000]` K by bracketed secant, and accepts only a state outside the saturation volume envelope.",
+    "the saturation branch scans 32 pressure intervals between the triple and critical pressures, solves the saturation temperature at each pressure by equality of the gas and liquid Gibbs energies, and fixes the vapor fraction from the target internal energy.",
+    "a candidate is physical only when the vapor fraction is in `[0, 1]` and the saturation pair has distinct gas and liquid density roots; a candidate with equal energies, non-finite properties or no root is skipped.",
+    "the acceptance tolerance is `1e-8` relative on volume and internal energy; a converged candidate that fails it is refused, not returned.",
+    "the saturation-line phase densities are the lowest and highest mechanically stable density roots at the saturation temperature and pressure; the temperature scan uses the component's triple temperature and critical temperature as its limits.",
+    "the source constructs its flash on a live `SystemEOSCGEos`; this model takes the molar volume, molar internal energy and starting temperature directly and does not carry a ProcessSystem."
+]
+references = [
+    "Gernert, J.; Span, R. (2016). \"EOS-CG: A Helmholtz energy mixture model for humid gases and CCS mixtures.\" Journal of Chemical Thermodynamics 93, 274-293.",
+    "NeqSim master, `thermodynamicoperations/flashops/VUflashPureEOSCG.java`, `EOSCGSinglePhaseVUFlash.java` and `EOSCGSaturationVUFlash.java`, Apache-2.0, commit 1c7032b2a4e9c9494b2bd131f116dc0f424300c7.",
+]
+[source]
+standard = "Gernert, J.; Span, R. (2016)"
+edition = "Pure-component EOS-CG volume and internal-energy flash, solving a fixed-density single phase or a two-phase saturation mixture."
+
+[source.neqsim]
+class = "VUflashPureEOSCG"
+members = [
+    "VUflashPureEOSCG.run",
+    "VUflashPureEOSCG.validateInput",
+    "EOSCGSinglePhaseVUFlash.solve",
+    "EOSCGSinglePhaseVUFlash.applyIfStable",
+    "EOSCGSaturationVUFlash.solve",
+    "EOSCGSaturationVUFlash.evaluate",
+    "EOSCGSaturationVUFlash.refineBracket",
+]
+commit = "1c7032b2a4e9c9494b2bd131f116dc0f424300c7"
+
+[algorithm]
+scheme = "single_phase_then_saturation_volume_energy"
+convergence = "relative"
+tolerance = 1e-08
+max_iterations = 80
+[inputs]
+[inputs.component]
+type = "string"
+description = "the single EOS-CG component name"
+[inputs.molar_volume]
+unit = "m**3/mol"
+description = "the specified molar volume"
+[inputs.molar_internal_energy]
+unit = "J/mol"
+description = "the specified molar internal energy"
+[inputs.initial_temperature]
+unit = "K"
+description = "the starting temperature used by the single-phase branch"
+[outputs]
+[outputs.branch]
+type = "enum"
+values = ["single_phase", "two_phase"]
+description = "which solver produced the answer"
+[outputs.phase_type]
+type = "enum"
+values = ["gas", "liquid", "two_phase"]
+description = "the phase state at the answer"
+[outputs.temperature]
+unit = "K"
+description = "the solved temperature"
+[outputs.pressure]
+unit = "Pa"
+description = "the solved pressure"
+[outputs.gas_fraction]
+unit = "dimensionless"
+description = "the vapor fraction, one for a single gas phase and zero for a single liquid phase"
+[[valid_range]]
+quantity = "molar_volume"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "a volume of zero or below is not a state"
+[[valid_range]]
+quantity = "initial_temperature"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute temperature; zero and below are not states"
+[provenance.inputs]
+default = "caller"
+[provenance.outputs]
+default = "NeqSim VUflashPureEOSCG.run"
+[implementations]
+python = "azoth.eos.eos_cg_vu_flash"
+rust = "azoth_eos::eos_cg_vu_flash"
+
+[provenance.algorithm.scheme]
+source = "NeqSim EOSCGSinglePhaseVUFlash.solve"
+
+[provenance.algorithm.convergence]
+source = "NeqSim EOSCGSinglePhaseVUFlash.solve"
+
+[provenance.algorithm.tolerance]
+source = "NeqSim EOSCGSinglePhaseVUFlash.solve"
+
+[provenance.algorithm.max_iterations]
+source = "NeqSim EOSCGSinglePhaseVUFlash.solve"

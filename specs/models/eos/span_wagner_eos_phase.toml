@@ -1,0 +1,152 @@
+id = "eos.span_wagner_eos_phase"
+name = "Span-Wagner CO2 phase state on the requested root"
+kind = "procedure"
+assumptions = [
+    "the fluid is pure carbon dioxide; the equation is `NeqSimSpanWagner`'s Span-Wagner Helmholtz formulation, with the equation's `R = 8.31451` J/(mol.K) and molar mass 0.0440098 kg/mol.",
+    "the requested phase is first corrected by the saturation pressure: below the critical temperature a pressure above saturation is liquid, a pressure below it is gas, and at or above the critical temperature the request is kept for the density guess.",
+    "the density solve starts from `delta = 3` when the corrected request is liquid and the state is subcritical or above the critical pressure; every other state starts from the ideal-gas density.",
+    "after the solve, the published type is the corrected type inside the vapour-liquid range; outside it the type is liquid when the density exceeds half the critical density and gas otherwise.",
+    "the system admits exactly one component named CO2 and disables volume correction; the component's cubic alpha, `dFdN` derivatives and volume shift are zero, and its fugacity coefficient is the phase value.",
+    "the cache in `PhaseSpanWagnerEos` is a performance path, not a state: only the calculated density, thermodynamic properties and published type are the model.",
+    "the state is the phase class's; `SystemSpanWagnerEos.commonInitialization` declares the composition, pressure and temperature derivatives of fugacity unimplemented.",
+]
+references = [
+    "Span, R.; Wagner, W. (1996). \"A New Equation of State for Carbon Dioxide Covering the Fluid Region from the Triple-Point Temperature to 1100 K at Pressures up to 800 MPa.\" Journal of Physical and Chemical Reference Data 25(6), 1509-1596.",
+    "NeqSim master, `thermo/phase/PhaseSpanWagnerEos.java`, `thermo/component/ComponentSpanWagnerEos.java`, `thermo/system/SystemSpanWagnerEos.java` and `thermo/util/spanwagner/NeqSimSpanWagner.java`, Apache-2.0, commit 1c7032b2a4e9c9494b2bd131f116dc0f424300c7.",
+]
+[source]
+standard = "Span, R.; Wagner, W. (1996)"
+edition = "The multiparameter Helmholtz equation for carbon dioxide at the phase root selected by the saturation ancillary, evaluated for the full property set."
+
+[source.neqsim]
+class = "PhaseSpanWagnerEos"
+members = [
+    "PhaseSpanWagnerEos.init",
+    "PhaseSpanWagnerEos.molarVolume",
+    "PhaseSpanWagnerEos.getZ",
+    "PhaseSpanWagnerEos.getEnthalpy",
+    "PhaseSpanWagnerEos.getEntropy",
+    "PhaseSpanWagnerEos.getInternalEnergy",
+    "PhaseSpanWagnerEos.getGibbsEnergy",
+    "PhaseSpanWagnerEos.getCp",
+    "PhaseSpanWagnerEos.getCv",
+    "PhaseSpanWagnerEos.getSoundSpeed",
+    "PhaseSpanWagnerEos.getJouleThomsonCoefficient",
+    "PhaseSpanWagnerEos.getdPdTVn",
+    "PhaseSpanWagnerEos.getdPdVTn",
+    "PhaseSpanWagnerEos.getDensity",
+    "ComponentSpanWagnerEos.getVolumeCorrection",
+    "ComponentSpanWagnerEos.calca",
+    "ComponentSpanWagnerEos.calcb",
+    "ComponentSpanWagnerEos.alpha",
+    "ComponentSpanWagnerEos.dFdN",
+    "ComponentSpanWagnerEos.fugcoef",
+    "SystemSpanWagnerEos.addComponent",
+    "SystemSpanWagnerEos.commonInitialization",
+    "NeqSimSpanWagner.getProperties",
+    "NeqSimSpanWagner.getPressureDerivatives",
+    "NeqSimSpanWagner.getSaturationPressure",
+]
+commit = "1c7032b2a4e9c9494b2bd131f116dc0f424300c7"
+
+[algorithm]
+scheme = "newton_density_solve_phase_rule"
+initialisation = "phase_rule"
+convergence = "absolute"
+tolerance = 1e-12
+max_iterations = 100
+[inputs]
+[inputs.T]
+unit = "K"
+description = "absolute temperature"
+[inputs.P]
+unit = "Pa"
+description = "absolute pressure"
+[inputs.compressed_phase]
+type = "enum"
+values = ["liquid", "vapour"]
+description = "the phase root requested by the caller, before the saturation rule corrects it"
+[outputs]
+[outputs.z_factor]
+unit = "dimensionless"
+description = "the compressibility factor at the selected root"
+[outputs.molar_density]
+unit = "mol/m**3"
+description = "the molar density at the selected root"
+[outputs.molar_volume]
+unit = "m**3/mol"
+description = "the molar volume `1/rho`"
+[outputs.pressure]
+unit = "Pa"
+description = "the pressure at the selected root"
+[outputs.phase_type]
+type = "enum"
+values = ["liquid", "gas"]
+description = "the published phase type after the phase rule and the density-based outside-range rule"
+[outputs.enthalpy]
+unit = "J/mol"
+description = "the molar enthalpy"
+[outputs.entropy]
+unit = "J/(mol*K)"
+description = "the molar entropy"
+[outputs.internal_energy]
+unit = "J/mol"
+description = "the molar internal energy"
+[outputs.gibbs_energy]
+unit = "J/mol"
+description = "the molar Gibbs energy"
+[outputs.cp]
+unit = "J/(mol*K)"
+description = "the isobaric heat capacity"
+[outputs.cv]
+unit = "J/(mol*K)"
+description = "the isochoric heat capacity"
+[outputs.sound_speed]
+unit = "m/s"
+description = "the speed of sound"
+[outputs.jt]
+unit = "K/Pa"
+description = "the Joule-Thomson coefficient"
+[outputs.dp_dt]
+unit = "Pa/K"
+description = "`dP/dT` at constant molar density"
+[outputs.dp_dd]
+unit = "J/mol"
+description = "`dP/drho` at constant temperature"
+[outputs.fugacity_coefficient]
+unit = "dimensionless"
+description = "the component's fugacity coefficient from the Span-Wagner residual Helmholtz energy"
+[[valid_range]]
+quantity = "T"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute temperature; zero and below are not states"
+[[valid_range]]
+quantity = "P"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute pressure; zero and below are not states"
+[provenance.inputs]
+default = "caller"
+[provenance.outputs]
+default = "NeqSim PhaseSpanWagnerEos"
+[implementations]
+python = "azoth.eos.span_wagner_eos_phase"
+rust = "azoth_eos::span_wagner_eos_phase"
+
+[provenance.algorithm.scheme]
+source = "NeqSim NeqSimSpanWagner.density"
+
+[provenance.algorithm.initialisation]
+source = "NeqSim NeqSimSpanWagner.density"
+
+[provenance.algorithm.convergence]
+source = "NeqSim NeqSimSpanWagner.density"
+
+[provenance.algorithm.tolerance]
+source = "NeqSim NeqSimSpanWagner.density"
+
+[provenance.algorithm.max_iterations]
+source = "NeqSim NeqSimSpanWagner.density"

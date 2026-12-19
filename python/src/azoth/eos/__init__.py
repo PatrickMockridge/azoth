@@ -160,6 +160,7 @@ from azoth.core.result import (
     EosCgEosPhaseResult,
     EosCgPhaseResult,
     EosCgPropertiesResult,
+    EosCgVuFlashResult,
     EquilibriumSoundSpeedResult,
     ErosionPredictionResult,
     FilippovConductivityResult,
@@ -249,6 +250,7 @@ from azoth.core.result import (
     MercuryFluidConverterResult,
     MercuryHydrocarbonBipResult,
     MercuryPhaseEquilibriumResult,
+    MethaneBwr32PhaseResult,
     MethaneViscosityResult,
     MineralH2sBufferResult,
     MineralMercuryBufferResult,
@@ -278,6 +280,7 @@ from azoth.core.result import (
     PhaseTransportResult,
     PhFlashResult,
     PhFlashSingleCompResult,
+    PhFlashVegaResult,
     PhSolidFlashResult,
     PipeBeggsAndBrillsResult,
     PipelineCooldownResult,
@@ -308,6 +311,7 @@ from azoth.core.result import (
     PrZFactorResult,
     PsFlashResult,
     PsFlashSingleCompResult,
+    PsFlashVegaResult,
     PsrkPhaseResult,
     PtFlashResult,
     PtPhaseEnvelopeGridResult,
@@ -358,6 +362,7 @@ from azoth.core.result import (
     SoreideWhitsonAlphaResult,
     SoreideWhitsonPhaseResult,
     SoundSpeedResult,
+    SpanWagnerEosPhaseResult,
     SrkAlphaAbResult,
     SrkCpaPhaseResult,
     SrkDepartureResult,
@@ -413,6 +418,7 @@ from azoth.core.result import (
     ValveScaleDriftResult,
     VanLaarAcidActivityCoefficientsResult,
     Vdw1fMixBinaryResult,
+    VegaEosPhaseResult,
     VhFlashQfuncResult,
     VhFlashResult,
     ViscosityResult,
@@ -544,6 +550,7 @@ __all__ = [
     "eos_cg_eos_phase",
     "eos_cg_phase",
     "eos_cg_properties",
+    "eos_cg_vu_flash",
     "equilibrium_sound_speed",
     "flory_huggins_asphaltene",
     "flory_huggins_asphaltene_onset",
@@ -616,6 +623,7 @@ __all__ = [
     "mason_saxena_conductivity",
     "mercury_fluid_converter",
     "mercury_phase_equilibrium",
+    "methane_bwr32_phase",
     "methane_viscosity",
     "mineral_h2s_buffer",
     "mineral_mercury_buffer",
@@ -642,6 +650,7 @@ __all__ = [
     "pfct_mod86_viscosity",
     "ph_flash",
     "ph_flash_single_comp",
+    "ph_flash_vega",
     "ph_solid_flash",
     "phase_transport",
     "pitzer_phase",
@@ -10140,4 +10149,96 @@ def mineral_mercury_buffer(
         activity_cinnabar=activity_cinnabar,
         activity_metacinnabar=activity_metacinnabar,
         activity_liquid_mercury=activity_liquid_mercury,
+    )
+
+
+_SPAN_WAGNER_EOS_PHASE = "eos.span_wagner_eos_phase"
+_VEGA_EOS_PHASE = "eos.vega_eos_phase"
+_METHANE_BWR32_PHASE = "eos.methane_bwr32_phase"
+_PH_FLASH_VEGA = "eos.ph_flash_vega"
+_PS_FLASH_VEGA = "eos.ps_flash_vega"
+_EOS_CG_VU_FLASH = "eos.eos_cg_vu_flash"
+
+
+def span_wagner_eos_phase(T: Q, P: Q, compressed_phase: str = "vapour") -> SpanWagnerEosPhaseResult:
+    """The Span-Wagner CO2 phase state on the phase rule.
+
+    See :func:`azoth.eos.reference.span_wagner_eos_phase`.
+    """
+    return resolve(_SPAN_WAGNER_EOS_PHASE)(  # type: ignore[no-any-return]
+        T=T, P=P, compressed_phase=compressed_phase
+    )
+
+
+def vega_eos_phase(T: Q, P: Q, compressed_phase: str = "vapour") -> VegaEosPhaseResult:
+    """The Vega helium phase state at the requested density root.
+
+    See :func:`azoth.eos.reference.vega_eos_phase`.
+    """
+    return resolve(_VEGA_EOS_PHASE)(  # type: ignore[no-any-return]
+        T=T, P=P, compressed_phase=compressed_phase
+    )
+
+
+def methane_bwr32_phase(T: Q, P: Q, root: str = "gas") -> MethaneBwr32PhaseResult:
+    """The methane BWR32 density and pressure at a temperature, pressure and root flag.
+
+    See :func:`azoth.eos.reference.methane_bwr32_phase`.
+    """
+    return resolve(_METHANE_BWR32_PHASE)(  # type: ignore[no-any-return]
+        T=T, P=P, root=root
+    )
+
+
+def ph_flash_vega(
+    P: Q,
+    H: Q,
+    compressed_phase: str,
+    initial_temperature: Q,
+) -> PhFlashVegaResult:
+    """The temperature that carries a target molar enthalpy for pure helium.
+
+    See :func:`azoth.eos.reference.ph_flash_vega`.
+    """
+    return resolve(_PH_FLASH_VEGA)(  # type: ignore[no-any-return]
+        P=P,
+        H=H,
+        compressed_phase=compressed_phase,
+        initial_temperature=initial_temperature,
+    )
+
+
+def ps_flash_vega(
+    P: Q,
+    S: Q,
+    compressed_phase: str,
+    initial_temperature: Q,
+) -> PsFlashVegaResult:
+    """The temperature that carries a target molar entropy for pure helium.
+
+    See :func:`azoth.eos.reference.ps_flash_vega`.
+    """
+    return resolve(_PS_FLASH_VEGA)(  # type: ignore[no-any-return]
+        P=P,
+        S=S,
+        compressed_phase=compressed_phase,
+        initial_temperature=initial_temperature,
+    )
+
+
+def eos_cg_vu_flash(
+    component: str,
+    molar_volume: Q,
+    molar_internal_energy: Q,
+    initial_temperature: Q,
+) -> EosCgVuFlashResult:
+    """The pure-component EOS-CG volume and internal-energy flash.
+
+    See :func:`azoth.eos.reference.eos_cg_vu_flash`.
+    """
+    return resolve(_EOS_CG_VU_FLASH)(  # type: ignore[no-any-return]
+        component=component,
+        molar_volume=molar_volume,
+        molar_internal_energy=molar_internal_energy,
+        initial_temperature=initial_temperature,
     )

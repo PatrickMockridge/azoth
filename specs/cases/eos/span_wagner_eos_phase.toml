@@ -1,0 +1,47 @@
+model = "eos.span_wagner_eos_phase"
+[[cases]]
+id = "co2_gas_300k_10bar"
+tolerance = 1e-08
+[cases.inputs]
+T = 300.0
+P = 1000000.0
+compressed_phase = "vapour"
+[cases.expected]
+z_factor = 0.9496427982449065
+molar_density = 422.164593078861
+molar_volume = 0.0023687443627305772
+pressure = 1000000.0
+phase_type = "gas"
+enthalpy = 21953.758221644435
+entropy = 100.75454630492895
+internal_energy = 19585.013858913862
+gibbs_energy = -8272.605669834247
+cp = 40.527617019347595
+cv = 30.02159842182409
+sound_speed = 262.4307965947642
+jt = 1.0801732896053558e-05
+dp_dt = 3743.442176824754
+fugacity_coefficient = 0.9517381280019678
+[[cases]]
+id = "co2_liquid_250k_50bar"
+tolerance = 1e-08
+[cases.inputs]
+T = 250.0
+P = 5000000.0
+compressed_phase = "liquid"
+[cases.expected]
+z_factor = 0.09997793313259373
+molar_density = 24059.64313903107
+molar_volume = 4.156337624051194e-05
+pressure = 5000000.0
+phase_type = "liquid"
+enthalpy = 6490.176722425047
+entropy = 34.92510496813968
+internal_energy = 6282.3598412224765
+gibbs_energy = -2241.099519609874
+cp = 90.93706422033247
+cv = 41.32144551120341
+sound_speed = 762.2054764733251
+jt = 1.5207726197603775e-08
+dp_dt = 1155293.774899913
+fugacity_coefficient = 0.32080891430351227

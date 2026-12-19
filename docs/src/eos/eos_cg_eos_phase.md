@@ -69,6 +69,8 @@ not an equation, and both implementations read it from here.
 - the component names are the EOS-CG set (`methane`, `nitrogen`, `CO2`, `ethane`, ... `MDEA`), mapped to the model's fixed 28-component order; an unknown name is refused rather than lumped by molar mass as the class does.
 - **the root is the caller's** and is `NeqSimEOSCG.getMolarDensity(PhaseType)`: a liquid request takes the reference-EOS liquid solver and falls back to `DensityEOSCG(2)`, and a vapour request is `DensityEOSCG(0)`. A failed root is a refusal, not a silent ideal-gas fallback.
 - the property vector is `NeqSimEOSCG.propertiesEOSCG`'s, converted from kPa and mol-per-litre to SI; the string-keyed `getProperties` is misindexed upstream and is not the contract.
+- `SystemEOSCGEos` installs two phases, gas then liquid, disables volume correction and declares the composition, pressure and temperature fugacity derivatives unimplemented; `PhaseEOSCGEos` delegates its density and properties to `NeqSimEOSCG`.
+- `ComponentEOSCGEos` carries the GERG component's zero cubic parameters and volume shift, and `PhaseEOSCGEos` uses the GERG base initialisation; the phase-envelope numeric derivative switch in `SystemEOSCGEos` is outside this phase state.
 
 ## Cases
 

@@ -1,0 +1,152 @@
+id = "eos.vega_eos_phase"
+name = "Vega helium phase state on the requested root"
+kind = "procedure"
+assumptions = [
+    "the fluid is pure helium; the equation is `NeqSimVega`'s Vega multiparameter Helmholtz formulation with `R = 8.314472` J/(mol.K), molar mass 0.004002602 kg/mol, Tc 5.1953 K and Dc 17.3837 mol/L.",
+    "the density root is `Vega.DensityVega` with flag 2 for a liquid request and flag 0 for a gas request; the liquid search restarts at 3, 2.5 and 2 critical densities when it fails, and returns the ideal-gas density on the third failure.",
+    "`NeqSimVega` raises when the solver reports failure or, for a liquid request below Tc, when the returned density is not denser than the critical density; the model refuses that state.",
+    "the published phase type is the requested phase: `PhaseVegaEos.init` sets the type to the requested type after the cubic base initialisation and again after every recalculation, including at supercritical conditions.",
+    "the component is the only component and must be named helium; volume correction is disabled and the component's cubic alpha, volume shift and `dFdN` family are zero.",
+    "`SystemVegaEos` installs KTA_mod viscosity and PFCT conductivity, a configuration recorded here rather than recalculated; the phase's fugacity coefficient from `ComponentVegaEos.fugcoef` is the Vega residual value.",
+    "the density and alpha caches are performance paths, not states; the state is the Vega property vector at the requested root."
+]
+references = [
+    "Ortiz-Vega, D. O.; Hall, K. R.; Holste, J. C.; Arp, V. D.; Harvey, A. H.; Lemmon, E. W. (2013). \"A New Wide Range Equation of State for Helium.\" Journal of Physical and Chemical Reference Data 42(4), 043105.",
+    "NeqSim master, `thermo/phase/PhaseVegaEos.java`, `thermo/component/ComponentVegaEos.java`, `thermo/system/SystemVegaEos.java`, `thermo/util/Vega/Vega.java` and `thermo/util/Vega/NeqSimVega.java`, Apache-2.0, commit 1c7032b2a4e9c9494b2bd131f116dc0f424300c7.",
+]
+[source]
+standard = "Ortiz-Vega et al. (2013)"
+edition = "The helium Vega multiparameter Helmholtz equation at the root selected by the density solver's gas or liquid flag."
+
+[source.neqsim]
+class = "PhaseVegaEos"
+members = [
+    "PhaseVegaEos.init",
+    "PhaseVegaEos.getZ",
+    "PhaseVegaEos.getEnthalpy",
+    "PhaseVegaEos.getEntropy",
+    "PhaseVegaEos.getInternalEnergy",
+    "PhaseVegaEos.getGibbsEnergy",
+    "PhaseVegaEos.getCp",
+    "PhaseVegaEos.getCv",
+    "PhaseVegaEos.getJouleThomsonCoefficient",
+    "PhaseVegaEos.getDensity",
+    "PhaseVegaEos.getdPdTVn",
+    "PhaseVegaEos.getdPdVTn",
+    "PhaseVegaEos.getdPdrho",
+    "ComponentVegaEos.getVolumeCorrection",
+    "SystemVegaEos.addComponent",
+    "SystemVegaEos.commonInitialization",
+    "NeqSimVega.getMolarDensity",
+    "NeqSimVega.getDensity",
+    "NeqSimVega.getPressure",
+    "NeqSimVega.propertiesVega",
+    "Vega.DensityVega",
+    "Vega.propertiesVega",
+]
+commit = "1c7032b2a4e9c9494b2bd131f116dc0f424300c7"
+
+[algorithm]
+scheme = "vega_log_pressure_density_solve"
+initialisation = "phase_flag"
+convergence = "absolute"
+tolerance = 1e-12
+max_iterations = 50
+[inputs]
+[inputs.T]
+unit = "K"
+description = "absolute temperature"
+[inputs.P]
+unit = "Pa"
+description = "absolute pressure"
+[inputs.compressed_phase]
+type = "enum"
+values = ["liquid", "vapour"]
+description = "the phase root requested by the caller and published by the phase class"
+[outputs]
+[outputs.z_factor]
+unit = "dimensionless"
+description = "the compressibility factor at the requested root"
+[outputs.molar_density]
+unit = "mol/m**3"
+description = "the molar density at the requested root"
+[outputs.molar_volume]
+unit = "m**3/mol"
+description = "the molar volume from the density"
+[outputs.pressure]
+unit = "Pa"
+description = "the pressure evaluated from the Vega property vector"
+[outputs.phase_type]
+type = "enum"
+values = ["liquid", "gas"]
+description = "the phase type the class publishes, which is the requested type"
+[outputs.enthalpy]
+unit = "J/mol"
+description = "the molar enthalpy"
+[outputs.entropy]
+unit = "J/(mol*K)"
+description = "the molar entropy"
+[outputs.internal_energy]
+unit = "J/mol"
+description = "the molar internal energy"
+[outputs.gibbs_energy]
+unit = "J/mol"
+description = "the molar Gibbs energy"
+[outputs.cp]
+unit = "J/(mol*K)"
+description = "the isobaric heat capacity"
+[outputs.cv]
+unit = "J/(mol*K)"
+description = "the isochoric heat capacity"
+[outputs.sound_speed]
+unit = "m/s"
+description = "the speed of sound"
+[outputs.jt]
+unit = "K/Pa"
+description = "the Joule-Thomson coefficient"
+[outputs.kappa]
+unit = "dimensionless"
+description = "the isentropic exponent"
+[outputs.dp_dt]
+unit = "Pa/K"
+description = "`dP/dT` at constant molar density"
+[outputs.dp_dd]
+unit = "J/mol"
+description = "`dP/drho` at constant temperature"
+[outputs.fugacity_coefficient]
+unit = "dimensionless"
+description = "the component fugacity coefficient from `ComponentVegaEos.fugcoef`"
+[[valid_range]]
+quantity = "T"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute temperature; zero and below are not states"
+[[valid_range]]
+quantity = "P"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute pressure; zero and below are not states"
+[provenance.inputs]
+default = "caller"
+[provenance.outputs]
+default = "NeqSim PhaseVegaEos"
+[implementations]
+python = "azoth.eos.vega_eos_phase"
+rust = "azoth_eos::vega_eos_phase"
+
+[provenance.algorithm.scheme]
+source = "NeqSim Vega.DensityVega"
+
+[provenance.algorithm.initialisation]
+source = "NeqSim Vega.DensityVega"
+
+[provenance.algorithm.convergence]
+source = "NeqSim Vega.DensityVega"
+
+[provenance.algorithm.tolerance]
+source = "NeqSim Vega.DensityVega"
+
+[provenance.algorithm.max_iterations]
+source = "NeqSim Vega.DensityVega"

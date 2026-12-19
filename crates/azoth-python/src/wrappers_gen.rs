@@ -3424,6 +3424,29 @@ pub fn eos_cg_properties(
     .map_err(|e| to_pyerr(py, e))
 }
 
+/// Pure-component EOS-CG volume-internal-energy flash.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (component, molar_volume, molar_internal_energy, initial_temperature))]
+#[pyo3(text_signature = "(component, molar_volume, molar_internal_energy, initial_temperature)")]
+pub fn eos_cg_vu_flash(
+    py: Python<'_>,
+    component: &str,
+    molar_volume: f64,
+    molar_internal_energy: f64,
+    initial_temperature: f64,
+) -> PyResult<crate::transport_gen::PyEosCgVuFlashResult> {
+    azoth_eos::eos_cg_vu_flash::eos_cg_vu_flash(
+        component,
+        cubic_meters_per_mole(molar_volume),
+        joules_per_mole(molar_internal_energy),
+        kelvins(initial_temperature),
+    )
+    .map(|r| crate::transport_gen::PyEosCgVuFlashResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
 /// Homogeneous-equilibrium speed of sound.
 ///
 /// All arguments are SI magnitudes. See the module documentation for why.
@@ -5355,6 +5378,24 @@ pub fn mercury_phase_equilibrium(
     .map_err(|e| to_pyerr(py, e))
 }
 
+/// Methane BWR32 pressure-density state.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (T, P, root))]
+#[pyo3(text_signature = "(T, P, root)")]
+#[allow(non_snake_case)] // symbols from the published equation
+pub fn methane_bwr32_phase(
+    py: Python<'_>,
+    T: f64,
+    P: f64,
+    root: &str,
+) -> PyResult<crate::transport_gen::PyMethaneBwr32PhaseResult> {
+    azoth_eos::methane_bwr32_phase::methane_bwr32_phase(kelvins(T), pascals(P), root)
+        .map(|r| crate::transport_gen::PyMethaneBwr32PhaseResult::from(&r))
+        .map_err(|e| to_pyerr(py, e))
+}
+
 /// Methane viscosity from the corrected LBC correlation.
 ///
 /// All arguments are SI magnitudes. See the module documentation for why.
@@ -6198,6 +6239,30 @@ pub fn ph_flash_single_comp(
     .map_err(|e| to_pyerr(py, e))
 }
 
+/// Vega single-phase pressure-enthalpy flash.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (P, H, compressed_phase, initial_temperature))]
+#[pyo3(text_signature = "(P, H, compressed_phase, initial_temperature)")]
+#[allow(non_snake_case)] // symbols from the published equation
+pub fn ph_flash_vega(
+    py: Python<'_>,
+    P: f64,
+    H: f64,
+    compressed_phase: &str,
+    initial_temperature: f64,
+) -> PyResult<crate::transport_gen::PyPhFlashVegaResult> {
+    azoth_eos::ph_flash_vega::ph_flash_vega(
+        pascals(P),
+        joules_per_mole(H),
+        compressed_phase,
+        kelvins(initial_temperature),
+    )
+    .map(|r| crate::transport_gen::PyPhFlashVegaResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
 /// PH flash with a solid check.
 ///
 /// All arguments are SI magnitudes. See the module documentation for why.
@@ -7028,6 +7093,30 @@ pub fn ps_flash_single_comp(
         joules_per_mole_kelvin(S),
     )
     .map(|r| crate::transport_gen::PyPsFlashSingleCompResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
+/// Vega single-phase pressure-entropy flash.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (P, S, compressed_phase, initial_temperature))]
+#[pyo3(text_signature = "(P, S, compressed_phase, initial_temperature)")]
+#[allow(non_snake_case)] // symbols from the published equation
+pub fn ps_flash_vega(
+    py: Python<'_>,
+    P: f64,
+    S: f64,
+    compressed_phase: &str,
+    initial_temperature: f64,
+) -> PyResult<crate::transport_gen::PyPsFlashVegaResult> {
+    azoth_eos::ps_flash_vega::ps_flash_vega(
+        pascals(P),
+        joules_per_mole_kelvin(S),
+        compressed_phase,
+        kelvins(initial_temperature),
+    )
+    .map(|r| crate::transport_gen::PyPsFlashVegaResult::from(&r))
     .map_err(|e| to_pyerr(py, e))
 }
 
@@ -8352,6 +8441,28 @@ pub fn sound_speed(
     azoth_eos::sound_speed::sound_speed(&components, kelvins(T), pascals(P), &z)
         .map(|r| crate::transport_gen::PySoundSpeedResult::from(&r))
         .map_err(|e| to_pyerr(py, e))
+}
+
+/// Span-Wagner CO2 phase state on the requested root.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (T, P, compressed_phase))]
+#[pyo3(text_signature = "(T, P, compressed_phase)")]
+#[allow(non_snake_case)] // symbols from the published equation
+pub fn span_wagner_eos_phase(
+    py: Python<'_>,
+    T: f64,
+    P: f64,
+    compressed_phase: &str,
+) -> PyResult<crate::transport_gen::PySpanWagnerEosPhaseResult> {
+    azoth_eos::span_wagner_eos_phase::span_wagner_eos_phase(
+        kelvins(T),
+        pascals(P),
+        compressed_phase,
+    )
+    .map(|r| crate::transport_gen::PySpanWagnerEosPhaseResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
 }
 
 /// Soave-Redlich-Kwong alpha function and reduced attraction parameters.
@@ -9697,6 +9808,24 @@ pub fn vdw1f_mix_binary(
 ) -> PyResult<crate::transport_gen::PyVdw1fMixBinaryResult> {
     azoth_eos::vdw1f_mix_binary::vdw1f_mix_binary(z1, a1, a2, b1, b2, k12)
         .map(|r| crate::transport_gen::PyVdw1fMixBinaryResult::from(&r))
+        .map_err(|e| to_pyerr(py, e))
+}
+
+/// Vega helium phase state on the requested root.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (T, P, compressed_phase))]
+#[pyo3(text_signature = "(T, P, compressed_phase)")]
+#[allow(non_snake_case)] // symbols from the published equation
+pub fn vega_eos_phase(
+    py: Python<'_>,
+    T: f64,
+    P: f64,
+    compressed_phase: &str,
+) -> PyResult<crate::transport_gen::PyVegaEosPhaseResult> {
+    azoth_eos::vega_eos_phase::vega_eos_phase(kelvins(T), pascals(P), compressed_phase)
+        .map(|r| crate::transport_gen::PyVegaEosPhaseResult::from(&r))
         .map_err(|e| to_pyerr(py, e))
 }
 

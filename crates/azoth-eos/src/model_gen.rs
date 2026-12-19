@@ -60,6 +60,7 @@
 //!   - specs/models/eos/eos_cg_eos_phase.toml
 //!   - specs/models/eos/eos_cg_phase.toml
 //!   - specs/models/eos/eos_cg_properties.toml
+//!   - specs/models/eos/eos_cg_vu_flash.toml
 //!   - specs/models/eos/equilibrium_sound_speed.toml
 //!   - specs/models/eos/filippov_conductivity.toml
 //!   - specs/models/eos/flory_huggins_asphaltene.toml
@@ -114,6 +115,7 @@
 //!   - specs/models/eos/mason_saxena_conductivity.toml
 //!   - specs/models/eos/mercury_fluid_converter.toml
 //!   - specs/models/eos/mercury_phase_equilibrium.toml
+//!   - specs/models/eos/methane_bwr32_phase.toml
 //!   - specs/models/eos/molar_enthalpy_entropy.toml
 //!   - specs/models/eos/multi_mineral_scale_equilibrium.toml
 //!   - specs/models/eos/multiflash_stability_test.toml
@@ -126,6 +128,7 @@
 //!   - specs/models/eos/pfct_mod86_viscosity.toml
 //!   - specs/models/eos/ph_flash.toml
 //!   - specs/models/eos/ph_flash_single_comp.toml
+//!   - specs/models/eos/ph_flash_vega.toml
 //!   - specs/models/eos/ph_solid_flash.toml
 //!   - specs/models/eos/phase_transport.toml
 //!   - specs/models/eos/pipe_beggs_and_brills.toml
@@ -144,6 +147,7 @@
 //!   - specs/models/eos/production_chemical_scale_scenario.toml
 //!   - specs/models/eos/ps_flash.toml
 //!   - specs/models/eos/ps_flash_single_comp.toml
+//!   - specs/models/eos/ps_flash_vega.toml
 //!   - specs/models/eos/psrk_phase.toml
 //!   - specs/models/eos/pt_flash.toml
 //!   - specs/models/eos/pt_phase_envelope.toml
@@ -177,6 +181,7 @@
 //!   - specs/models/eos/solid_helmholtz_phase.toml
 //!   - specs/models/eos/soreide_whitson_phase.toml
 //!   - specs/models/eos/sound_speed.toml
+//!   - specs/models/eos/span_wagner_eos_phase.toml
 //!   - specs/models/eos/srk_cpa_phase.toml
 //!   - specs/models/eos/srk_matcop_phase.toml
 //!   - specs/models/eos/srk_peneloux_phase.toml
@@ -212,6 +217,7 @@
 //!   - specs/models/eos/uniquac_activity_coefficients.toml
 //!   - specs/models/eos/valve_scale_drift.toml
 //!   - specs/models/eos/van_laar_acid_activity_coefficients.toml
+//!   - specs/models/eos/vega_eos_phase.toml
 //!   - specs/models/eos/vh_flash.toml
 //!   - specs/models/eos/vh_flash_qfunc.toml
 //!   - specs/models/eos/viscosity.toml
@@ -16572,6 +16578,144 @@ pub static EOS_CG_PROPERTIES_SPEC: ModelSpec = ModelSpec {
     cases: EOS_CG_PROPERTIES_CASES,
 };
 
+static EOS_CG_VU_FLASH_CHECKS: &[SpecCheck] = &[
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "molar_volume",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "a volume of zero or below is not a state",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "initial_temperature",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "an absolute temperature; zero and below are not states",
+        },
+    },
+];
+
+static EOS_CG_VU_FLASH_CASES: &[TestCase] = &[
+    TestCase {
+        id: "co2_single_phase_294k_125bar",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-06,
+        numbers: &[
+            ("molar_volume", 5.019797924224607e-05),
+            ("molar_internal_energy", -12292.079993712692),
+            ("initial_temperature", 294.25),
+        ],
+        flags: &[],
+        lists: &[],
+        strings: &[("component", "CO2")],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("temperature", 294.25),
+            ("pressure", 12540000.0),
+            ("gas_fraction", 0.0),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[("branch", "single_phase"), ("phase_type", "liquid")],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "co2_two_phase_52bar_025",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-06,
+        numbers: &[
+            ("molar_volume", 0.00010681909705708762),
+            ("molar_internal_energy", -10276.898138932569),
+            ("initial_temperature", 294.25),
+        ],
+        flags: &[],
+        lists: &[],
+        strings: &[("component", "CO2")],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("temperature", 289.0680739552755),
+            ("pressure", 5200000.0),
+            ("gas_fraction", 0.25),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[("branch", "two_phase"), ("phase_type", "two_phase")],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "co2_two_phase_10bar_050",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-06,
+        numbers: &[
+            ("molar_volume", 0.0008657488077863376),
+            ("molar_internal_energy", -11110.17477330522),
+            ("initial_temperature", 294.25),
+        ],
+        flags: &[],
+        lists: &[],
+        strings: &[("component", "CO2")],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("temperature", 233.02768917289004),
+            ("pressure", 1000000.0),
+            ("gas_fraction", 0.5),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[("branch", "two_phase"), ("phase_type", "two_phase")],
+        records: &[],
+        expected_records: &[],
+    },
+];
+
+static EOS_CG_VU_FLASH_ALGORITHM: ModelAlgorithm = ModelAlgorithm {
+    scheme: "single_phase_then_saturation_volume_energy",
+    convergence: "relative",
+    tolerance: 1e-08,
+    max_iterations: 80,
+    bracket: None,
+    initialisation: None,
+    initial_temperature: None,
+    inner: None,
+    fallback: None,
+};
+
+/// Registry entry for `eos.eos_cg_vu_flash`.
+pub static EOS_CG_VU_FLASH_SPEC: ModelSpec = ModelSpec {
+    id: "eos.eos_cg_vu_flash",
+    kind: "procedure",
+    algorithm: Some(&EOS_CG_VU_FLASH_ALGORITHM),
+    checks: EOS_CG_VU_FLASH_CHECKS,
+    cases: EOS_CG_VU_FLASH_CASES,
+};
+
 static EQUILIBRIUM_SOUND_SPEED_CHECKS: &[SpecCheck] = &[
     SpecCheck {
         on_input: true,
@@ -29933,6 +30077,111 @@ pub static MERCURY_PHASE_EQUILIBRIUM_SPEC: ModelSpec = ModelSpec {
     cases: MERCURY_PHASE_EQUILIBRIUM_CASES,
 };
 
+static METHANE_BWR32_PHASE_CHECKS: &[SpecCheck] = &[
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "T",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "an absolute temperature; zero and below are not states",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "P",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "an absolute pressure; zero and below are not states",
+        },
+    },
+];
+
+static METHANE_BWR32_PHASE_CASES: &[TestCase] = &[
+    TestCase {
+        id: "methane_298k_1bar",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-08,
+        numbers: &[("T", 298.0), ("P", 100000.0)],
+        flags: &[],
+        lists: &[],
+        strings: &[("root", "gas")],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("z_factor", 1.0630541740834059),
+            ("molar_density", 38.46955384108821),
+            ("molar_volume", 0.02599458273238223),
+            ("pressure", 100000.0),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "methane_150k_50bar",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-08,
+        numbers: &[("T", 150.0), ("P", 5000000.0)],
+        flags: &[],
+        lists: &[],
+        strings: &[("root", "liquid")],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("z_factor", 3.6857911164474886),
+            ("molar_density", 1102.1401838549157),
+            ("molar_volume", 0.0009073255967333813),
+            ("pressure", 5000000.0),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+];
+
+static METHANE_BWR32_PHASE_ALGORITHM: ModelAlgorithm = ModelAlgorithm {
+    scheme: "secant_density",
+    convergence: "absolute",
+    tolerance: 1e-10,
+    max_iterations: 100,
+    bracket: None,
+    initialisation: Some("root_flag"),
+    initial_temperature: None,
+    inner: None,
+    fallback: None,
+};
+
+/// Registry entry for `eos.methane_bwr32_phase`.
+pub static METHANE_BWR32_PHASE_SPEC: ModelSpec = ModelSpec {
+    id: "eos.methane_bwr32_phase",
+    kind: "procedure",
+    algorithm: Some(&METHANE_BWR32_PHASE_ALGORITHM),
+    checks: METHANE_BWR32_PHASE_CHECKS,
+    cases: METHANE_BWR32_PHASE_CASES,
+};
+
 static MOLAR_ENTHALPY_ENTROPY_CHECKS: &[SpecCheck] = &[
     SpecCheck {
         on_input: true,
@@ -35226,6 +35475,147 @@ pub static PH_FLASH_SINGLE_COMP_SPEC: ModelSpec = ModelSpec {
     algorithm: Some(&PH_FLASH_SINGLE_COMP_ALGORITHM),
     checks: PH_FLASH_SINGLE_COMP_CHECKS,
     cases: PH_FLASH_SINGLE_COMP_CASES,
+};
+
+static PH_FLASH_VEGA_CHECKS: &[SpecCheck] = &[
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "P",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "an absolute pressure; zero and below are not states",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "initial_temperature",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "an absolute temperature; zero and below are not states",
+        },
+    },
+];
+
+static PH_FLASH_VEGA_CASES: &[TestCase] = &[
+    TestCase {
+        id: "helium_ph_gas",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-06,
+        numbers: &[
+            ("P", 1000000.0),
+            ("H", 6279.632999018175),
+            ("initial_temperature", 298.0),
+        ],
+        flags: &[],
+        lists: &[],
+        strings: &[("compressed_phase", "vapour")],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("temperature", 300.5056822291902),
+            ("z_factor", 1.0047312129060095),
+            ("cp", 20.787598829195993),
+            ("h", 6279.632998910985),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "helium_ph_gas_plus100",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-06,
+        numbers: &[
+            ("P", 1000000.0),
+            ("H", 6379.632999018175),
+            ("initial_temperature", 298.0),
+        ],
+        flags: &[],
+        lists: &[],
+        strings: &[("compressed_phase", "vapour")],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("temperature", 305.31626694860756),
+            ("z_factor", 1.0046487985379933),
+            ("cp", 20.787390734066303),
+            ("h", 6379.632998713613),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "helium_ph_liquid_root",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-06,
+        numbers: &[
+            ("P", 100000.0),
+            ("H", 0.760002372094275),
+            ("initial_temperature", 4.0),
+        ],
+        flags: &[],
+        lists: &[],
+        strings: &[("compressed_phase", "liquid")],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("temperature", 4.259817385827897),
+            ("z_factor", 0.09142939502500169),
+            ("cp", 21.681575194352902),
+            ("h", 0.760002372088209),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+];
+
+static PH_FLASH_VEGA_ALGORITHM: ModelAlgorithm = ModelAlgorithm {
+    scheme: "single_phase_ph_flash_reciprocal_newton",
+    convergence: "relative",
+    tolerance: 1e-08,
+    max_iterations: 200,
+    bracket: None,
+    initialisation: None,
+    initial_temperature: None,
+    inner: None,
+    fallback: None,
+};
+
+/// Registry entry for `eos.ph_flash_vega`.
+pub static PH_FLASH_VEGA_SPEC: ModelSpec = ModelSpec {
+    id: "eos.ph_flash_vega",
+    kind: "procedure",
+    algorithm: Some(&PH_FLASH_VEGA_ALGORITHM),
+    checks: PH_FLASH_VEGA_CHECKS,
+    cases: PH_FLASH_VEGA_CASES,
 };
 
 static PH_SOLID_FLASH_CHECKS: &[SpecCheck] = &[
@@ -42158,6 +42548,119 @@ pub static PS_FLASH_SINGLE_COMP_SPEC: ModelSpec = ModelSpec {
     cases: PS_FLASH_SINGLE_COMP_CASES,
 };
 
+static PS_FLASH_VEGA_CHECKS: &[SpecCheck] = &[
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "P",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "an absolute pressure; zero and below are not states",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "initial_temperature",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "an absolute temperature; zero and below are not states",
+        },
+    },
+];
+
+static PS_FLASH_VEGA_CASES: &[TestCase] = &[
+    TestCase {
+        id: "helium_ps_gas",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-06,
+        numbers: &[
+            ("P", 2000000.0),
+            ("S", 92.82298639499102),
+            ("initial_temperature", 298.0),
+        ],
+        flags: &[],
+        lists: &[],
+        strings: &[("compressed_phase", "vapour")],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("temperature", 393.1350083297847),
+            ("z_factor", 1.006988094534192),
+            ("cp", 20.784022686995336),
+            ("s", 92.822986394991),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "helium_ps_liquid_root",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-06,
+        numbers: &[
+            ("P", 100000.0),
+            ("S", -1.989228703237513),
+            ("initial_temperature", 4.0),
+        ],
+        flags: &[],
+        lists: &[],
+        strings: &[("compressed_phase", "liquid")],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("temperature", 3.7576960117891347),
+            ("z_factor", 0.09563847624555899),
+            ("cp", 14.508469590913975),
+            ("s", -1.9892287032374965),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+];
+
+static PS_FLASH_VEGA_ALGORITHM: ModelAlgorithm = ModelAlgorithm {
+    scheme: "single_phase_ps_flash_damped_newton",
+    convergence: "absolute",
+    tolerance: 1e-08,
+    max_iterations: 200,
+    bracket: None,
+    initialisation: None,
+    initial_temperature: None,
+    inner: None,
+    fallback: None,
+};
+
+/// Registry entry for `eos.ps_flash_vega`.
+pub static PS_FLASH_VEGA_SPEC: ModelSpec = ModelSpec {
+    id: "eos.ps_flash_vega",
+    kind: "procedure",
+    algorithm: Some(&PS_FLASH_VEGA_ALGORITHM),
+    checks: PS_FLASH_VEGA_CHECKS,
+    cases: PS_FLASH_VEGA_CASES,
+};
+
 static PSRK_PHASE_CHECKS: &[SpecCheck] = &[
     SpecCheck {
         on_input: true,
@@ -49032,6 +49535,131 @@ pub static SOUND_SPEED_SPEC: ModelSpec = ModelSpec {
     cases: SOUND_SPEED_CASES,
 };
 
+static SPAN_WAGNER_EOS_PHASE_CHECKS: &[SpecCheck] = &[
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "T",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "an absolute temperature; zero and below are not states",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "P",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "an absolute pressure; zero and below are not states",
+        },
+    },
+];
+
+static SPAN_WAGNER_EOS_PHASE_CASES: &[TestCase] = &[
+    TestCase {
+        id: "co2_gas_300k_10bar",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-08,
+        numbers: &[("T", 300.0), ("P", 1000000.0)],
+        flags: &[],
+        lists: &[],
+        strings: &[("compressed_phase", "vapour")],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("z_factor", 0.9496427982449065),
+            ("molar_density", 422.164593078861),
+            ("molar_volume", 0.0023687443627305772),
+            ("pressure", 1000000.0),
+            ("enthalpy", 21953.758221644435),
+            ("entropy", 100.75454630492895),
+            ("internal_energy", 19585.013858913862),
+            ("gibbs_energy", -8272.605669834247),
+            ("cp", 40.527617019347595),
+            ("cv", 30.02159842182409),
+            ("sound_speed", 262.4307965947642),
+            ("jt", 1.0801732896053557e-05),
+            ("dp_dt", 3743.442176824754),
+            ("fugacity_coefficient", 0.9517381280019678),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[("phase_type", "gas")],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "co2_liquid_250k_50bar",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-08,
+        numbers: &[("T", 250.0), ("P", 5000000.0)],
+        flags: &[],
+        lists: &[],
+        strings: &[("compressed_phase", "liquid")],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("z_factor", 0.09997793313259373),
+            ("molar_density", 24059.64313903107),
+            ("molar_volume", 4.156337624051194e-05),
+            ("pressure", 5000000.0),
+            ("enthalpy", 6490.176722425047),
+            ("entropy", 34.92510496813968),
+            ("internal_energy", 6282.3598412224765),
+            ("gibbs_energy", -2241.099519609874),
+            ("cp", 90.93706422033247),
+            ("cv", 41.32144551120341),
+            ("sound_speed", 762.2054764733251),
+            ("jt", 1.5207726197603775e-08),
+            ("dp_dt", 1155293.774899913),
+            ("fugacity_coefficient", 0.32080891430351227),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[("phase_type", "liquid")],
+        records: &[],
+        expected_records: &[],
+    },
+];
+
+static SPAN_WAGNER_EOS_PHASE_ALGORITHM: ModelAlgorithm = ModelAlgorithm {
+    scheme: "newton_density_solve_phase_rule",
+    convergence: "absolute",
+    tolerance: 1e-12,
+    max_iterations: 100,
+    bracket: None,
+    initialisation: Some("phase_rule"),
+    initial_temperature: None,
+    inner: None,
+    fallback: None,
+};
+
+/// Registry entry for `eos.span_wagner_eos_phase`.
+pub static SPAN_WAGNER_EOS_PHASE_SPEC: ModelSpec = ModelSpec {
+    id: "eos.span_wagner_eos_phase",
+    kind: "procedure",
+    algorithm: Some(&SPAN_WAGNER_EOS_PHASE_ALGORITHM),
+    checks: SPAN_WAGNER_EOS_PHASE_CHECKS,
+    cases: SPAN_WAGNER_EOS_PHASE_CASES,
+};
+
 static SRK_CPA_PHASE_CHECKS: &[SpecCheck] = &[
     SpecCheck {
         on_input: true,
@@ -55071,6 +55699,131 @@ pub static VAN_LAAR_ACID_ACTIVITY_COEFFICIENTS_SPEC: ModelSpec = ModelSpec {
     cases: VAN_LAAR_ACID_ACTIVITY_COEFFICIENTS_CASES,
 };
 
+static VEGA_EOS_PHASE_CHECKS: &[SpecCheck] = &[
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "T",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "an absolute temperature; zero and below are not states",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "P",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "an absolute pressure; zero and below are not states",
+        },
+    },
+];
+
+static VEGA_EOS_PHASE_CASES: &[TestCase] = &[
+    TestCase {
+        id: "helium_gas_300k_10bar",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-06,
+        numbers: &[("T", 300.0), ("P", 1000000.0)],
+        flags: &[],
+        lists: &[],
+        strings: &[("compressed_phase", "vapour")],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("z_factor", 1.0047412236753177),
+            ("molar_density", 399.0160507800125),
+            ("molar_volume", 0.002506164847366817),
+            ("pressure", 1000000.0),
+            ("enthalpy", 6269.121073886851),
+            ("entropy", 92.96203485116708),
+            ("internal_energy", 3762.9562265200343),
+            ("gibbs_energy", -21619.48938146327),
+            ("cp", 20.78762143091442),
+            ("cv", 12.481471757039335),
+            ("sound_speed", 1023.5964763862002),
+            ("jt", -6.285046046366692e-07),
+            ("kappa", 1.6733636796189073),
+            ("fugacity_coefficient", 1.0047528123177742),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[("phase_type", "gas")],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "helium_liquid_4k_1bar",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-06,
+        numbers: &[("T", 4.0), ("P", 100000.0)],
+        flags: &[],
+        lists: &[],
+        strings: &[("compressed_phase", "liquid")],
+        vectors: &[],
+        matrices: &[],
+        expected: &[
+            ("z_factor", 0.09281297049835414),
+            ("molar_density", 32396.431741233053),
+            ("molar_volume", 3.086759702387948e-05),
+            ("pressure", 100000.0),
+            ("enthalpy", -4.197492425575655),
+            ("entropy", -1.0100371224862652),
+            ("internal_energy", -7.2842521279635815),
+            ("gibbs_energy", -0.1573439356305796),
+            ("cp", 17.025415439187636),
+            ("cv", 9.316837420242917),
+            ("sound_speed", 193.77332134754585),
+            ("jt", -7.02906072675299e-07),
+            ("kappa", 48.68862979659342),
+            ("fugacity_coefficient", 0.6552392239080783),
+        ],
+        expected_vectors: &[],
+        expected_strings: &[("phase_type", "liquid")],
+        records: &[],
+        expected_records: &[],
+    },
+];
+
+static VEGA_EOS_PHASE_ALGORITHM: ModelAlgorithm = ModelAlgorithm {
+    scheme: "vega_log_pressure_density_solve",
+    convergence: "absolute",
+    tolerance: 1e-12,
+    max_iterations: 50,
+    bracket: None,
+    initialisation: Some("phase_flag"),
+    initial_temperature: None,
+    inner: None,
+    fallback: None,
+};
+
+/// Registry entry for `eos.vega_eos_phase`.
+pub static VEGA_EOS_PHASE_SPEC: ModelSpec = ModelSpec {
+    id: "eos.vega_eos_phase",
+    kind: "procedure",
+    algorithm: Some(&VEGA_EOS_PHASE_ALGORITHM),
+    checks: VEGA_EOS_PHASE_CHECKS,
+    cases: VEGA_EOS_PHASE_CASES,
+};
+
 static VH_FLASH_CHECKS: &[SpecCheck] = &[SpecCheck {
     on_input: true,
     check: RangeCheck {
@@ -57866,6 +58619,7 @@ static ALL_MODELS: &[&ModelSpec] = &[
     &EOS_CG_EOS_PHASE_SPEC,
     &EOS_CG_PHASE_SPEC,
     &EOS_CG_PROPERTIES_SPEC,
+    &EOS_CG_VU_FLASH_SPEC,
     &EQUILIBRIUM_SOUND_SPEED_SPEC,
     &FILIPPOV_CONDUCTIVITY_SPEC,
     &FLORY_HUGGINS_ASPHALTENE_SPEC,
@@ -57920,6 +58674,7 @@ static ALL_MODELS: &[&ModelSpec] = &[
     &MASON_SAXENA_CONDUCTIVITY_SPEC,
     &MERCURY_FLUID_CONVERTER_SPEC,
     &MERCURY_PHASE_EQUILIBRIUM_SPEC,
+    &METHANE_BWR32_PHASE_SPEC,
     &MOLAR_ENTHALPY_ENTROPY_SPEC,
     &MULTI_MINERAL_SCALE_EQUILIBRIUM_SPEC,
     &MULTIFLASH_STABILITY_TEST_SPEC,
@@ -57932,6 +58687,7 @@ static ALL_MODELS: &[&ModelSpec] = &[
     &PFCT_MOD86_VISCOSITY_SPEC,
     &PH_FLASH_SPEC,
     &PH_FLASH_SINGLE_COMP_SPEC,
+    &PH_FLASH_VEGA_SPEC,
     &PH_SOLID_FLASH_SPEC,
     &PHASE_TRANSPORT_SPEC,
     &PIPE_BEGGS_AND_BRILLS_SPEC,
@@ -57950,6 +58706,7 @@ static ALL_MODELS: &[&ModelSpec] = &[
     &PRODUCTION_CHEMICAL_SCALE_SCENARIO_SPEC,
     &PS_FLASH_SPEC,
     &PS_FLASH_SINGLE_COMP_SPEC,
+    &PS_FLASH_VEGA_SPEC,
     &PSRK_PHASE_SPEC,
     &PT_FLASH_SPEC,
     &PT_PHASE_ENVELOPE_SPEC,
@@ -57983,6 +58740,7 @@ static ALL_MODELS: &[&ModelSpec] = &[
     &SOLID_HELMHOLTZ_PHASE_SPEC,
     &SOREIDE_WHITSON_PHASE_SPEC,
     &SOUND_SPEED_SPEC,
+    &SPAN_WAGNER_EOS_PHASE_SPEC,
     &SRK_CPA_PHASE_SPEC,
     &SRK_MATCOP_PHASE_SPEC,
     &SRK_PENELOUX_PHASE_SPEC,
@@ -58018,6 +58776,7 @@ static ALL_MODELS: &[&ModelSpec] = &[
     &UNIQUAC_ACTIVITY_COEFFICIENTS_SPEC,
     &VALVE_SCALE_DRIFT_SPEC,
     &VAN_LAAR_ACID_ACTIVITY_COEFFICIENTS_SPEC,
+    &VEGA_EOS_PHASE_SPEC,
     &VH_FLASH_SPEC,
     &VH_FLASH_QFUNC_SPEC,
     &VISCOSITY_SPEC,

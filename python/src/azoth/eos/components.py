@@ -702,6 +702,7 @@ class DatabankEntry:
     #: Not part of a citation - it is the *provenance of the lookup*, which a caller
     #: needs when a result turns out to depend on which file was in play.
     source: str = "databank"
+    triple_point_pressure: Q | None = None
     #: ``associationsites`` as the table states it, used by the UMR-CPA Rackett-Z guard.
     association_sites: int = 0
     #: ``racketZCPA``, the SRK-CPA Rackett compressibility.
@@ -760,6 +761,7 @@ class DatabankEntry:
             heat_of_fusion=self.heat_of_fusion,
             parachor=self.parachor if parachor is None else parachor,
             triple_point_temperature=self.triple_point_temperature,
+            triple_point_pressure=self.triple_point_pressure,
             melting_point_temperature=self.melting_point_temperature,
             cp_solid=self.cp_solid,
             cp_liquid=self.cp_liquid,
@@ -963,6 +965,7 @@ def _parse_table(text: str, source: str, first_wins: bool) -> dict[str, Databank
             parachor=float(row["parachor"]),
             parachor_cpa=float(row["parachor_cpa"]),
             triple_point_temperature=float(row["triplepointtemperature"]),
+            triple_point_pressure=ureg.Quantity(float(row["triplepointpressure"]) * 1.0e5, "Pa"),
             melting_point_temperature=float(row["meltingpointtemperature"]),
             cp_solid=tuple(float(row[f"cpsolid{k}"]) for k in range(1, 5)),  # type: ignore[arg-type]
             cp_liquid=tuple(float(row[f"cpliquid{k}"]) for k in range(1, 6)),  # type: ignore[arg-type]
@@ -2142,6 +2145,7 @@ def entry(name: str, *, card: keycard.Keycard | None = None) -> DatabankEntry:
         parachor_cpa=scalar("parachor", base.parachor_cpa),
         heat_of_fusion=scalar("heat_of_fusion", base.heat_of_fusion),
         triple_point_temperature=scalar("triple_point_temperature", base.triple_point_temperature),
+        triple_point_pressure=base.triple_point_pressure,
         melting_point_temperature=base.melting_point_temperature,
         lennard_jones_diameter=scalar("lennard_jones_diameter", base.lennard_jones_diameter),
         lennard_jones_energy=scalar("lennard_jones_energy", base.lennard_jones_energy),

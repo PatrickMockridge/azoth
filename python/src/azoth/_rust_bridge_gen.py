@@ -215,6 +215,7 @@ from azoth.core.result import (
     EosCgEosPhaseResult,
     EosCgPhaseResult,
     EosCgPropertiesResult,
+    EosCgVuFlashResult,
     EquilibriumConstantResult,
     EquilibriumSoundSpeedResult,
     EquilibriumSoundSpeedSample,
@@ -413,6 +414,7 @@ from azoth.core.result import (
     MercuryProcessUnitRow,
     MercuryRemovalBedResult,
     MercuryRemovalBomRow,
+    MethaneBwr32PhaseResult,
     MethaneViscosityResult,
     MineralEquilibriumRow,
     MineralH2sBufferResult,
@@ -479,6 +481,7 @@ from azoth.core.result import (
     PhaseTransportResult,
     PhFlashResult,
     PhFlashSingleCompResult,
+    PhFlashVegaResult,
     PhSolidFlashResult,
     PipeBeggsAndBrillsResult,
     PipeFireRuptureMaterialResult,
@@ -530,6 +533,7 @@ from azoth.core.result import (
     PrZFactorResult,
     PsFlashResult,
     PsFlashSingleCompResult,
+    PsFlashVegaResult,
     PsrkPhaseResult,
     PsvFireSizingResult,
     PsvSizingResult,
@@ -666,6 +670,7 @@ from azoth.core.result import (
     SoreideWhitsonAlphaResult,
     SoreideWhitsonPhaseResult,
     SoundSpeedResult,
+    SpanWagnerEosPhaseResult,
     SpeciesPhase,
     SpeciesPressureModel,
     SplitterResult,
@@ -772,6 +777,7 @@ from azoth.core.result import (
     VanLaarAcidActivityCoefficientsResult,
     VceResult,
     Vdw1fMixBinaryResult,
+    VegaEosPhaseResult,
     VesselFillingPoint,
     VesselFillingResult,
     VesselRuptureResult,
@@ -991,6 +997,7 @@ __all__ = [
     "eos_cg_eos_phase",
     "eos_cg_phase",
     "eos_cg_properties",
+    "eos_cg_vu_flash",
     "equilibrium_constant",
     "equilibrium_sound_speed",
     "equipment_cost_estimate",
@@ -1139,6 +1146,7 @@ __all__ = [
     "mercury_phase_equilibrium",
     "mercury_process_analysis",
     "mercury_removal_bed",
+    "methane_bwr32_phase",
     "methane_viscosity",
     "mineral_h2s_buffer",
     "mineral_mercury_buffer",
@@ -1184,6 +1192,7 @@ __all__ = [
     "pfp_demand",
     "ph_flash",
     "ph_flash_single_comp",
+    "ph_flash_vega",
     "ph_solid_flash",
     "phase_transport",
     "pipe",
@@ -1229,6 +1238,7 @@ __all__ = [
     "property_sweep",
     "ps_flash",
     "ps_flash_single_comp",
+    "ps_flash_vega",
     "psrk_phase",
     "psv_fire_sizing",
     "psv_sizing",
@@ -1331,6 +1341,7 @@ __all__ = [
     "soreide_whitson_alpha",
     "soreide_whitson_phase",
     "sound_speed",
+    "span_wagner_eos_phase",
     "splitter",
     "srk_alpha_ab",
     "srk_cpa_phase",
@@ -1415,6 +1426,7 @@ __all__ = [
     "van_laar_acid_activity_coefficients",
     "vce",
     "vdw1f_mix_binary",
+    "vega_eos_phase",
     "vessel_filling",
     "vessel_rupture",
     "vh_flash",
@@ -4023,6 +4035,25 @@ def eos_cg_properties(components: list[str], T: Q, molar_density: Q, z: list[flo
     )
 
 
+def eos_cg_vu_flash(component: str, molar_volume: Q, molar_internal_energy: Q, initial_temperature: Q) -> EosCgVuFlashResult:
+    """``eos.eos_cg_vu_flash``, computed in Rust."""
+    spec = _models_gen.model("eos.eos_cg_vu_flash")
+    result = _core.eos_cg_vu_flash(
+        component,
+        input_to_si(spec, "molar_volume", molar_volume),
+        input_to_si(spec, "molar_internal_energy", molar_internal_energy),
+        input_to_si(spec, "initial_temperature", initial_temperature),
+    )
+    return EosCgVuFlashResult(
+        branch=result.branch,
+        phase_type=result.phase_type,
+        temperature=from_si(result.temperature.magnitude_si, result.temperature.unit),
+        pressure=from_si(result.pressure.magnitude_si, result.pressure.unit),
+        gas_fraction=result.gas_fraction,
+        warnings=_warnings(result.warnings),
+    )
+
+
 def equilibrium_sound_speed(components: list[str], T: Q, P: Q, z: list[float], relative_pressure_step: float | None=None, specific_entropy: Q | None=None) -> EquilibriumSoundSpeedResult:
     """``eos.equilibrium_sound_speed``, computed in Rust."""
     spec = _models_gen.model("eos.equilibrium_sound_speed")
@@ -5789,6 +5820,23 @@ def mercury_phase_equilibrium(components: list[str], eos: str, T: Q, P: Q, z: li
     )
 
 
+def methane_bwr32_phase(T: Q, P: Q, root: str='gas') -> MethaneBwr32PhaseResult:
+    """``eos.methane_bwr32_phase``, computed in Rust."""
+    spec = _models_gen.model("eos.methane_bwr32_phase")
+    result = _core.methane_bwr32_phase(
+        input_to_si(spec, "T", T),
+        input_to_si(spec, "P", P),
+        root,
+    )
+    return MethaneBwr32PhaseResult(
+        z_factor=result.z_factor,
+        molar_density=from_si(result.molar_density.magnitude_si, result.molar_density.unit),
+        molar_volume=from_si(result.molar_volume.magnitude_si, result.molar_volume.unit),
+        pressure=from_si(result.pressure.magnitude_si, result.pressure.unit),
+        warnings=_warnings(result.warnings),
+    )
+
+
 def methane_viscosity(component: str, T: Q, P: Q, density: Q, tc: Q, pc: Q, molar_mass: Q, critical_volume: Q) -> MethaneViscosityResult:
     """``eos.methane_viscosity``, computed in Rust."""
     spec = _spec_for("eos.methane_viscosity")
@@ -6404,6 +6452,26 @@ def ph_flash_single_comp(mixture: Mixture, ideal_gas: IdealGasModel, P: Q, H: Q)
         temperature=from_si(result.temperature.magnitude_si, result.temperature.unit),
         vapour_fraction=result.vapour_fraction,
         phase=_Phase(result.phase),
+        iterations=result.iterations,
+        residual=result.residual,
+        warnings=_warnings(result.warnings),
+    )
+
+
+def ph_flash_vega(P: Q, H: Q, compressed_phase: str, initial_temperature: Q) -> PhFlashVegaResult:
+    """``eos.ph_flash_vega``, computed in Rust."""
+    spec = _models_gen.model("eos.ph_flash_vega")
+    result = _core.ph_flash_vega(
+        input_to_si(spec, "P", P),
+        input_to_si(spec, "H", H),
+        compressed_phase,
+        input_to_si(spec, "initial_temperature", initial_temperature),
+    )
+    return PhFlashVegaResult(
+        temperature=from_si(result.temperature.magnitude_si, result.temperature.unit),
+        z_factor=result.z_factor,
+        cp=from_si(result.cp.magnitude_si, result.cp.unit),
+        h=from_si(result.h.magnitude_si, result.h.unit),
         iterations=result.iterations,
         residual=result.residual,
         warnings=_warnings(result.warnings),
@@ -7044,6 +7112,26 @@ def ps_flash_single_comp(mixture: Mixture, ideal_gas: IdealGasModel, P: Q, S: Q)
         phase=_Phase(result.phase),
         iterations=result.iterations,
         residual=result.residual,
+        warnings=_warnings(result.warnings),
+    )
+
+
+def ps_flash_vega(P: Q, S: Q, compressed_phase: str, initial_temperature: Q) -> PsFlashVegaResult:
+    """``eos.ps_flash_vega``, computed in Rust."""
+    spec = _models_gen.model("eos.ps_flash_vega")
+    result = _core.ps_flash_vega(
+        input_to_si(spec, "P", P),
+        input_to_si(spec, "S", S),
+        compressed_phase,
+        input_to_si(spec, "initial_temperature", initial_temperature),
+    )
+    return PsFlashVegaResult(
+        temperature=from_si(result.temperature.magnitude_si, result.temperature.unit),
+        z_factor=result.z_factor,
+        cp=from_si(result.cp.magnitude_si, result.cp.unit),
+        s=from_si(result.s.magnitude_si, result.s.unit),
+        iterations=result.iterations,
+        residual=from_si(result.residual.magnitude_si, result.residual.unit),
         warnings=_warnings(result.warnings),
     )
 
@@ -8120,6 +8208,35 @@ def sound_speed(components: list[str], T: Q, P: Q, z: list[float]) -> SoundSpeed
         sound_speed=from_si(result.sound_speed.magnitude_si, result.sound_speed.unit),
         system_sound_speed=from_si(result.system_sound_speed.magnitude_si, result.system_sound_speed.unit),
         phase=_Phase(result.phase),
+        warnings=_warnings(result.warnings),
+    )
+
+
+def span_wagner_eos_phase(T: Q, P: Q, compressed_phase: str='vapour') -> SpanWagnerEosPhaseResult:
+    """``eos.span_wagner_eos_phase``, computed in Rust."""
+    spec = _models_gen.model("eos.span_wagner_eos_phase")
+    result = _core.span_wagner_eos_phase(
+        input_to_si(spec, "T", T),
+        input_to_si(spec, "P", P),
+        compressed_phase,
+    )
+    return SpanWagnerEosPhaseResult(
+        z_factor=result.z_factor,
+        molar_density=from_si(result.molar_density.magnitude_si, result.molar_density.unit),
+        molar_volume=from_si(result.molar_volume.magnitude_si, result.molar_volume.unit),
+        pressure=from_si(result.pressure.magnitude_si, result.pressure.unit),
+        phase_type=result.phase_type,
+        enthalpy=from_si(result.enthalpy.magnitude_si, result.enthalpy.unit),
+        entropy=from_si(result.entropy.magnitude_si, result.entropy.unit),
+        internal_energy=from_si(result.internal_energy.magnitude_si, result.internal_energy.unit),
+        gibbs_energy=from_si(result.gibbs_energy.magnitude_si, result.gibbs_energy.unit),
+        cp=from_si(result.cp.magnitude_si, result.cp.unit),
+        cv=from_si(result.cv.magnitude_si, result.cv.unit),
+        sound_speed=from_si(result.sound_speed.magnitude_si, result.sound_speed.unit),
+        jt=from_si(result.jt.magnitude_si, result.jt.unit),
+        dp_dt=from_si(result.dp_dt.magnitude_si, result.dp_dt.unit),
+        dp_dd=from_si(result.dp_dd.magnitude_si, result.dp_dd.unit),
+        fugacity_coefficient=result.fugacity_coefficient,
         warnings=_warnings(result.warnings),
     )
 
@@ -9312,6 +9429,36 @@ def vdw1f_mix_binary(z1: float, a1: float, a2: float, b1: float, b2: float, k12:
     return Vdw1fMixBinaryResult(
         a_mix=result.a_mix,
         b_mix=result.b_mix,
+        warnings=_warnings(result.warnings),
+    )
+
+
+def vega_eos_phase(T: Q, P: Q, compressed_phase: str='vapour') -> VegaEosPhaseResult:
+    """``eos.vega_eos_phase``, computed in Rust."""
+    spec = _models_gen.model("eos.vega_eos_phase")
+    result = _core.vega_eos_phase(
+        input_to_si(spec, "T", T),
+        input_to_si(spec, "P", P),
+        compressed_phase,
+    )
+    return VegaEosPhaseResult(
+        z_factor=result.z_factor,
+        molar_density=from_si(result.molar_density.magnitude_si, result.molar_density.unit),
+        molar_volume=from_si(result.molar_volume.magnitude_si, result.molar_volume.unit),
+        pressure=from_si(result.pressure.magnitude_si, result.pressure.unit),
+        phase_type=result.phase_type,
+        enthalpy=from_si(result.enthalpy.magnitude_si, result.enthalpy.unit),
+        entropy=from_si(result.entropy.magnitude_si, result.entropy.unit),
+        internal_energy=from_si(result.internal_energy.magnitude_si, result.internal_energy.unit),
+        gibbs_energy=from_si(result.gibbs_energy.magnitude_si, result.gibbs_energy.unit),
+        cp=from_si(result.cp.magnitude_si, result.cp.unit),
+        cv=from_si(result.cv.magnitude_si, result.cv.unit),
+        sound_speed=from_si(result.sound_speed.magnitude_si, result.sound_speed.unit),
+        jt=from_si(result.jt.magnitude_si, result.jt.unit),
+        kappa=result.kappa,
+        dp_dt=from_si(result.dp_dt.magnitude_si, result.dp_dt.unit),
+        dp_dd=from_si(result.dp_dd.magnitude_si, result.dp_dd.unit),
+        fugacity_coefficient=result.fugacity_coefficient,
         warnings=_warnings(result.warnings),
     )
 
