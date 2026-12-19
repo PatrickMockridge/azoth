@@ -18,3 +18,18 @@ compressed_phase = "liquid"
 [cases.expected]
 z_factor = 0.105050962879418
 ln_phi = [-8.02010646183615, -6.14028423012298]
+[[cases]]
+id = "teg_300_liquid"
+tolerance = 1e-05
+source = """NeqSim commit d9957c3 `SystemSrkCPA`, TEG at 300 K and 1 bara, `validation/neqsim/SrkCpaSimplifiedProbe.java`. The base SRK-CPA system keeps the fitted `mCPA`; only `SystemSrkCPAstatoil` selects term 15's TEG coefficients."""
+[cases.inputs]
+components = ["TEG"]
+T = 300.0
+P = 100000.0
+z = [1.0]
+compressed_phase = "liquid"
+[cases.expected]
+z_factor = 0.00568143260009275
+ln_phi = [-14.2817571070231]
+h_res = -86569.4480373906
+s_res = -169.819698603553

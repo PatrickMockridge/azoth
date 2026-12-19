@@ -22,10 +22,51 @@
 use azoth_core::units::{Pressure, ThermodynamicTemperature};
 use azoth_core::{AzothError, Result};
 
-use crate::association::R;
+use crate::alpha_term::CpaAlpha;
+use crate::association::{R, RdfForm};
 use crate::databank;
 use crate::mixture::{Mixture, ReducedParameters, RootSide};
 use azoth_core::spec::ModelSpec;
+
+/// The associating-cubic family a phase model runs.
+#[derive(Debug, Clone, Copy)]
+pub(crate) struct CpaPhaseFamily {
+    /// The cubic whose fitted set and interaction column are read.
+    pub cubic: crate::Cubic,
+    /// The association radial distribution.
+    pub rdf_form: RdfForm,
+    /// The alpha policy for the fitted attraction.
+    pub cpa_alpha: CpaAlpha,
+}
+
+impl CpaPhaseFamily {
+    /// The family's default phase model: Carnahan-Starling and the fitted alpha.
+    pub(crate) fn new(cubic: crate::Cubic) -> Self {
+        Self {
+            cubic,
+            rdf_form: RdfForm::CarnahanStarling,
+            cpa_alpha: CpaAlpha::Fitted,
+        }
+    }
+
+    /// The simplified CPA system, under the fitted alpha.
+    pub(crate) fn simplified() -> Self {
+        Self {
+            cubic: crate::Cubic::Srk,
+            rdf_form: RdfForm::Chapman,
+            cpa_alpha: CpaAlpha::Fitted,
+        }
+    }
+
+    /// `SystemSrkCPAstatoil`: simplified CPA and the term-15 alpha exceptions.
+    pub(crate) fn statoil() -> Self {
+        Self {
+            cubic: crate::Cubic::Srk,
+            rdf_form: RdfForm::Chapman,
+            cpa_alpha: CpaAlpha::Statoil,
+        }
+    }
+}
 
 /// One CPA phase's state, before it is wrapped in the family's own result type.
 pub(crate) struct CpaPhaseState {
@@ -56,7 +97,7 @@ pub(crate) struct CpaPhaseState {
 pub(crate) fn cpa_phase(
     spec: &ModelSpec,
     components: &[String],
-    cubic: crate::Cubic,
+    family: CpaPhaseFamily,
     t: ThermodynamicTemperature,
     p: Pressure,
     z: &[f64],
@@ -98,7 +139,10 @@ pub(crate) fn cpa_phase(
 
     let side = side_of(compressed_phase)?;
     let names: Vec<&str> = components.iter().map(String::as_str).collect();
-    let (mixture, _) = databank::associating_mixture_of(&names, cubic, None)?;
+    let (mixture, _) = databank::associating_mixture_of(&names, family.cubic, None)?;
+    let mixture = mixture
+        .with_rdf_form(family.rdf_form)
+        .with_cpa_alpha(family.cpa_alpha);
     let state = phase_state_of(&mixture, t, p, z, side)?;
     warnings.extend(state.warnings);
     Ok(CpaPhaseState { warnings, ..state })

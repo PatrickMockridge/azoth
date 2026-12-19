@@ -303,6 +303,58 @@ impl AlphaTerm for CpaStatoil {
     }
 }
 
+/// Which alpha an associating cubic's fitted `a` and `b` are scaled by.
+///
+/// `ComponentSrkCPA` installs the fitted Soave `mCPA` on its attractive term before
+/// `SystemSrkCPAstatoil` selects term 15, so the Statoil alpha differs only for the four
+/// names `AttractiveTermCPAstatoil` handles explicitly. The rest keep the fitted coefficient
+/// and are not given the acentric one.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub enum CpaAlpha {
+    /// The fitted Soave coefficient, NeqSim's `ComponentSrkCPA.setm(mCPA)`.
+    #[default]
+    Fitted,
+    /// `AttractiveTermCPAstatoil`, including its named exceptions.
+    Statoil,
+}
+
+/// The named term-15 exception for a component, or `None` for the Soave fallback.
+///
+/// `AttractiveTermCPAstatoil.init` overwrites `p0` with the fitted coefficient for every
+/// name except `TEG`; `waterG`, `MEG2` and `TEG2` therefore keep their quadratic and cubic
+/// coefficients with the fitted linear one. `SystemSrkCPAstatoil` sets term 15 after
+/// `ComponentSrkCPA` has installed `mCPA`, which is why `p0` is the fitted coefficient here
+/// rather than the constructor's acentric one.
+pub fn cpa_statoil_named(name: &str, fitted_kappa: f64) -> Option<CpaStatoil> {
+    if name.eq_ignore_ascii_case("TEG") {
+        Some(CpaStatoil {
+            p0: 0.903_477_158_616_734,
+            p1: 1.514_853_438,
+            p2: -1.864_303_998_26,
+        })
+    } else if name.eq_ignore_ascii_case("waterG") {
+        Some(CpaStatoil {
+            p0: fitted_kappa,
+            p1: -1.060_651_083_7,
+            p2: 2.207_193_651_0,
+        })
+    } else if name.eq_ignore_ascii_case("MEG2") {
+        Some(CpaStatoil {
+            p0: fitted_kappa,
+            p1: -1.005_318_015_0,
+            p2: 1.273_606_363_9,
+        })
+    } else if name.eq_ignore_ascii_case("TEG2") {
+        Some(CpaStatoil {
+            p0: fitted_kappa,
+            p1: 1.864_964_547_0,
+            p2: -4.672_039_749_6,
+        })
+    } else {
+        None
+    }
+}
+
 /// Water's ISO 18453 / GERG term, `AttractiveTermGERG`'s water branch.
 ///
 /// `alpha = P(u)^2` with `u = 1 - sqrt(Tr)` and `P = 1 + c1 u + c2 u^2 + c3 u^4`. The

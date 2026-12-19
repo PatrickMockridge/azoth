@@ -1,0 +1,76 @@
+model = "eos.srk_cpa_simplified_phase"
+[[cases]]
+id = "water_methanol_356_liquid"
+tolerance = 1e-05
+source = """NeqSim commit d9957c3 `SystemSrkCPAs`, `validation/neqsim/SrkCpaSimplifiedProbe.java` at 356 K and 1 bara. The liquid's simplified distribution gives `g = 1.56218` where the Carnahan-Starling system gives `1.70552`, moving the association and the root."""
+[cases.inputs]
+components = ["water", "methanol"]
+T = 356.0
+P = 100000.0
+z = [0.6, 0.4]
+compressed_phase = "liquid"
+[cases.expected]
+z_factor = 0.000940912823782939
+ln_phi = [-0.623819709245381, 0.703023922940054]
+h_res = -39247.9853424262
+s_res = -109.473220945494
+[[cases]]
+id = "water_methanol_356_vapour"
+tolerance = 1e-05
+source = """The vapour root of the same 356 K, 1 bara simplified CPA state. Its association is small but the density carries the simplified distribution."""
+[cases.inputs]
+components = ["water", "methanol"]
+T = 356.0
+P = 100000.0
+z = [0.6, 0.4]
+compressed_phase = "vapour"
+[cases.expected]
+z_factor = 0.949630143883559
+ln_phi = [-0.0384974985867460, -0.0694069468070723]
+h_res = -1133.53496143305
+s_res = -2.76120280306932
+[[cases]]
+id = "water_300_liquid"
+tolerance = 1e-05
+source = """NeqSim commit d9957c3 `SystemSrkCPAs`, pure water at 300 K and 10 bara, the simplified-distribution liquid root."""
+[cases.inputs]
+components = ["water"]
+T = 300.0
+P = 1000000.0
+z = [1.0]
+compressed_phase = "liquid"
+[cases.expected]
+z_factor = 0.00719341428437315
+ln_phi = [-5.63885437636721]
+h_res = -43359.0516840495
+s_res = -97.6461312804423
+[[cases]]
+id = "teg_300_liquid"
+tolerance = 1e-05
+source = """NeqSim commit d9957c3 `SystemSrkCPAs`, TEG at 300 K and 1 bara. TEG keeps the fitted `mCPA` here; its term-15 exception belongs only to the Statoil system."""
+[cases.inputs]
+components = ["TEG"]
+T = 300.0
+P = 100000.0
+z = [1.0]
+compressed_phase = "liquid"
+[cases.expected]
+z_factor = 0.00568153435822363
+ln_phi = [-14.1416929852342]
+h_res = -86347.6112181270
+s_res = -170.244800371525
+[[cases]]
+id = "methane_butane_350_vapour"
+tolerance = 1e-05
+source = """A non-associating control from NeqSim commit d9957c3 `SystemSrkCPAs`: the simplified distribution has no association to act on, so the state is the base cubic's."""
+[cases.inputs]
+components = ["methane", "n-butane"]
+T = 350.0
+P = 3000000.0
+z = [0.6, 0.4]
+compressed_phase = "vapour"
+[cases.expected]
+z_factor = 0.851820277970278
+ln_phi = [0.0266748082869016, -0.398731389859939]
+h_res = -1473.29637778806
+s_res = -3.01639542013901

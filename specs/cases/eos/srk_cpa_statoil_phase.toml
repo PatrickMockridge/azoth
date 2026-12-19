@@ -1,0 +1,31 @@
+model = "eos.srk_cpa_statoil_phase"
+[[cases]]
+id = "teg_300_liquid"
+tolerance = 1e-05
+source = """NeqSim commit d9957c3 `SystemSrkCPAstatoil`, TEG at 300 K and 1 bara. Term 15 keeps TEG's source coefficients, giving `alpha = 2.11493` where simplified CPA's fitted Soave gives `2.07119`."""
+[cases.inputs]
+components = ["TEG"]
+T = 300.0
+P = 100000.0
+z = [1.0]
+compressed_phase = "liquid"
+[cases.expected]
+z_factor = 0.00567431323121966
+ln_phi = [-14.4839616394707]
+h_res = -88955.0702051889
+s_res = -176.090550574730
+[[cases]]
+id = "water_methanol_356_liquid"
+tolerance = 1e-05
+source = """NeqSim commit d9957c3 `SystemSrkCPAstatoil`, water/methanol 0.6/0.4 at 356 K and 1 bara. Ordinary names keep the fitted `mCPA` after term 15 is installed, so this state equals simplified CPA."""
+[cases.inputs]
+components = ["water", "methanol"]
+T = 356.0
+P = 100000.0
+z = [0.6, 0.4]
+compressed_phase = "liquid"
+[cases.expected]
+z_factor = 0.000940912823782939
+ln_phi = [-0.623819709245381, 0.703023922940054]
+h_res = -39247.9853424262
+s_res = -109.473220945494

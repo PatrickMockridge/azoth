@@ -1,7 +1,7 @@
 //! `AttractiveTermCPAstatoil`'s TEG alpha term and the directional CPA path.
 
 use azoth_core::units::{kelvins, pascals};
-use azoth_eos::alpha_term::{AlphaTerm, CpaStatoil};
+use azoth_eos::alpha_term::{AlphaTerm, CpaAlpha, CpaStatoil};
 use azoth_eos::databank;
 use azoth_eos::{Cubic, RootSide};
 
@@ -36,7 +36,27 @@ fn teg_alpha_derivatives_match_centered_differences() {
 }
 
 #[test]
-fn the_teg_component_reads_the_cpa_statoil_alpha() {
+fn the_statoil_mixture_reads_the_cpa_statoil_alpha() {
+    let (mixture, _) =
+        databank::associating_mixture_of(&["water", "TEG", "methane"], Cubic::Srk, None)
+            .expect("the associating mixture");
+    let mixture = mixture.with_cpa_alpha(CpaAlpha::Statoil);
+    let reduced = mixture
+        .reduced_parameters(kelvins(320.0), pascals(5.0e6))
+        .expect("reduced parameters");
+    let teg = mixture.index_of("TEG").expect("TEG is present");
+    let t_c = mixture.components()[teg].tc.value;
+    let term = CpaStatoil {
+        p0: P0,
+        p1: P1,
+        p2: P2,
+    };
+    close(reduced.psi[teg], term.psi(320.0 / t_c), "TEG psi");
+    close(reduced.psi_t[teg], term.psi_t(320.0 / t_c), "TEG psi_t");
+}
+
+#[test]
+fn the_base_cpa_mixture_keeps_the_fitted_teg_alpha() {
     let (mixture, _) =
         databank::associating_mixture_of(&["water", "TEG", "methane"], Cubic::Srk, None)
             .expect("the associating mixture");
@@ -50,8 +70,7 @@ fn the_teg_component_reads_the_cpa_statoil_alpha() {
         p1: P1,
         p2: P2,
     };
-    close(reduced.psi[teg], term.psi(320.0 / t_c), "TEG psi");
-    close(reduced.psi_t[teg], term.psi_t(320.0 / t_c), "TEG psi_t");
+    assert!((reduced.psi[teg] - term.psi(320.0 / t_c)).abs() > 1.0e-3);
 }
 
 #[test]

@@ -8306,6 +8306,54 @@ impl CalcResult for SrkCpaPhaseResult {
     }
 }
 
+/// Result of `eos.srk_cpa_simplified_phase`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct SrkCpaSimplifiedPhaseResult {
+    /// The compressibility factor at the chosen root.
+    pub z_factor: f64,
+    /// The fugacity coefficients, as logarithms, one per component.
+    pub ln_phi: Vec<f64>,
+    /// The residual enthalpy, real minus ideal gas at the same state.
+    pub h_res: MolarEnergy,
+    /// The residual entropy, real minus ideal gas at the same state.
+    pub s_res: MolarHeatCapacity,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for SrkCpaSimplifiedPhaseResult {
+    const CALC_ID: &'static str = "eos.srk_cpa_simplified_phase";
+    const FIELDS: &'static [&'static str] = &["z_factor", "ln_phi", "h_res", "s_res", "warnings"];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// Result of `eos.srk_cpa_statoil_phase`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct SrkCpaStatoilPhaseResult {
+    /// The compressibility factor at the chosen root.
+    pub z_factor: f64,
+    /// The fugacity coefficients, as logarithms, one per component.
+    pub ln_phi: Vec<f64>,
+    /// The residual enthalpy, real minus ideal gas at the same state.
+    pub h_res: MolarEnergy,
+    /// The residual entropy, real minus ideal gas at the same state.
+    pub s_res: MolarHeatCapacity,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for SrkCpaStatoilPhaseResult {
+    const CALC_ID: &'static str = "eos.srk_cpa_statoil_phase";
+    const FIELDS: &'static [&'static str] = &["z_factor", "ln_phi", "h_res", "s_res", "warnings"];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
 /// Result of `eos.pr_cpa_phase`.
 #[derive(Debug, Clone, PartialEq)]
 pub struct PrCpaPhaseResult {

@@ -12,6 +12,7 @@
 use azoth_core::units::{Pressure, ThermodynamicTemperature};
 use azoth_core::{AzothError, Result, Warning, WarningCode, apply_checks};
 
+use crate::alpha_term::CpaAlpha;
 use crate::association::RdfForm;
 use crate::cubic::Cubic;
 use crate::databank::{associating_mixture_of, mixture_of};
@@ -97,7 +98,12 @@ pub fn saturate_with_water(
     // water by 15% in both, in opposite directions.
     let (mixture, _) = if associating {
         let (fluid, ideal) = associating_mixture_of(&refs, cubic, None)?;
-        (fluid.with_rdf_form(RdfForm::Chapman), ideal)
+        (
+            fluid
+                .with_rdf_form(RdfForm::Chapman)
+                .with_cpa_alpha(CpaAlpha::Statoil),
+            ideal,
+        )
     } else {
         mixture_of(&refs, cubic, None)?
     };

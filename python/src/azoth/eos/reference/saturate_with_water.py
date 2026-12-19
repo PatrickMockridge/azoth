@@ -143,7 +143,7 @@ def saturate_with_water(
         # `1/(1 - 1.9 eta)`. Building the Carnahan-Starling fluid instead moves the
         # dissolved water by 15% in both source states, in opposite directions; with this
         # and the temperature-dependent CPA `kij` the two reproduce to 0.2-0.3%.
-        mixture = dataclasses.replace(mixture, rdf_form=RDF_CHAPMAN)
+        mixture = dataclasses.replace(mixture, rdf_form=RDF_CHAPMAN, cpa_alpha="statoil")
     water = names.index("water")
 
     # The flood: one feed's worth of water.

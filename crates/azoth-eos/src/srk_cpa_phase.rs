@@ -32,7 +32,7 @@ pub fn srk_cpa_phase(
     let state = crate::cpa_phase::cpa_phase(
         &model_gen::SRK_CPA_PHASE_SPEC,
         components,
-        crate::Cubic::Srk,
+        crate::cpa_phase::CpaPhaseFamily::new(crate::Cubic::Srk),
         t,
         p,
         z,

@@ -8,6 +8,7 @@
 use azoth_core::{AzothError, Result};
 
 use crate::Cubic;
+use crate::alpha_term::CpaAlpha;
 use crate::association::RdfForm;
 use crate::databank::{self, Overlay};
 use crate::mixture::Mixture;
@@ -65,7 +66,12 @@ impl FluidPackage {
             Self::StatoilCpa => {
                 let (fluid, ideal_gas) =
                     databank::associating_mixture_of(components, Cubic::Srk, overlay)?;
-                Ok((fluid.with_rdf_form(RdfForm::Chapman), ideal_gas))
+                Ok((
+                    fluid
+                        .with_rdf_form(RdfForm::Chapman)
+                        .with_cpa_alpha(CpaAlpha::Statoil),
+                    ideal_gas,
+                ))
             }
         }
     }

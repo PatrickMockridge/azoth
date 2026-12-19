@@ -225,7 +225,7 @@ def mixture_for(package: str, components: list[str]) -> tuple[Any, Any]:
     if package == "classic_srk":
         return _components.mixture_of(list(components), eos="srk")
     mixture, ideal_gas = _components.mixture_of(list(components), eos="srk", associating=True)
-    mixture = dataclasses.replace(mixture, rdf_form=RDF_CHAPMAN)
+    mixture = dataclasses.replace(mixture, rdf_form=RDF_CHAPMAN, cpa_alpha="statoil")
     return mixture, ideal_gas
 
 

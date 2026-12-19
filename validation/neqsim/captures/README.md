@@ -4631,3 +4631,19 @@ cd validation/neqsim
   SaftVrMieAssociationProbe 300 10 CO2 1 \
   > captures/saft_vr_mie_association_co2_300_10.tsv
 ```
+
+## Simplified CPA and Statoil alpha
+
+**`SrkCpaSimplifiedProbe` records the two systems and the base control.** It prints the
+system, phase and component classes, model name, attractive-term number and class, the
+radial distribution and its derivatives, association energy and pressure term,
+compressibility, volume, residual enthalpy and entropy, and each component's alpha, site
+count and fractions. One run covers water/methanol at both roots, pure water, TEG in all
+three systems and the non-associating methane/butane control. It uses the CPA-pin jar.
+
+```bash
+cd validation/neqsim
+../../tools/gated.sh javac -proc:none -cp neqsim-d9957c3.jar SrkCpaSimplifiedProbe.java
+../../tools/gated.sh java -cp .:neqsim-d9957c3.jar SrkCpaSimplifiedProbe \
+  > captures/srk_cpa_simplified_probe.tsv
+```

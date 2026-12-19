@@ -22,7 +22,7 @@ reading the wrong family is a different fluid.
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import Any
 
 from azoth.core.errors import InvalidInputError
@@ -56,6 +56,9 @@ def cpa_phase(
     p: Q,
     z: list[float],
     compressed_phase: str,
+    *,
+    rdf_form: str = "carnahan_starling",
+    cpa_alpha: str = "fitted",
 ) -> CpaPhaseState:
     """One CPA phase's state at a temperature, pressure and composition.
 
@@ -104,6 +107,7 @@ def cpa_phase(
         )
 
     mixture = databank.from_names(list(components), eos=eos, associating=True)
+    mixture = replace(mixture, rdf_form=rdf_form, cpa_alpha=cpa_alpha)
     reduced = reduced_parameters(mixture, t_si, p_si)
     warnings.extend(reduced.warnings)
     state = phase_state(
