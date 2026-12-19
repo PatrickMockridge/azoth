@@ -31,6 +31,8 @@ def test_the_other_names_keep_the_fitted_linear_coefficient(
     assert term.p2 == p2
 
 
-def test_an_ordinary_name_is_not_an_exception() -> None:
-    with pytest.raises(AssertionError):
-        _cpa_statoil_named("water", 0.42)
+def test_an_ordinary_name_is_the_fitted_soave_form() -> None:
+    term = _cpa_statoil_named("water", 0.42)
+    assert term.p0 == 0.42
+    assert term.p1 == 0.0
+    assert term.p2 == 0.0

@@ -120,7 +120,7 @@ from azoth.eos.reference.twu_kappa import twu_kappa
 
 
 def _cpa_statoil_named(name: str, fitted_kappa: float) -> CpaStatoil:
-    """The four term-15 exceptions; ``AttractiveTermCPAstatoil.init`` leaves only TEG's p0."""
+    """The four term-15 exceptions, and the fitted Soave form for every other name."""
     lowered = name.lower()
     if lowered == "teg":
         return CpaStatoil(0.903477158616734, 1.514853438, -1.86430399826)
@@ -130,7 +130,7 @@ def _cpa_statoil_named(name: str, fitted_kappa: float) -> CpaStatoil:
         return CpaStatoil(fitted_kappa, -1.0053180150, 1.2736063639)
     if lowered == "teg2":
         return CpaStatoil(fitted_kappa, 1.8649645470, -4.6720397496)
-    raise AssertionError(f"{name!r} is not a named term-15 exception")
+    return CpaStatoil(fitted_kappa, 0.0, 0.0)
 
 
 if TYPE_CHECKING:
@@ -463,12 +463,7 @@ def reduced_parameters(mixture: Mixture, temperature: float, pressure: float) ->
                 alpha_value = umr_term.alpha(reduced_temperature)
                 psi_value = umr_term.psi(reduced_temperature)
                 psi_t_value = umr_term.psi_t(reduced_temperature)
-            elif mixture.cpa_alpha == "statoil" and name.lower() in {
-                "teg",
-                "waterg",
-                "meg2",
-                "teg2",
-            }:
+            elif mixture.cpa_alpha == "statoil":
                 term = _cpa_statoil_named(name, record.alpha_m(family))
                 alpha_value = term.alpha(reduced_temperature)
                 psi_value = term.psi(reduced_temperature)
