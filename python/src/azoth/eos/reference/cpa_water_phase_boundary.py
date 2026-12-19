@@ -540,7 +540,7 @@ def _water_activity(view: _View, water: int, t: float, p: float) -> float | None
         return None
     phase = view.composition[water] * math.exp(view.ln_phi[water]) * p
     reference, _ = databank.mixture_of(["water"], eos="srk", associating=True)
-    reference = dataclasses.replace(reference, rdf_form=RDF_CHAPMAN)
+    reference = dataclasses.replace(reference, rdf_form=RDF_CHAPMAN, cpa_alpha="statoil")
     reduced = reduced_parameters(reference, t, p)
     state = phase_state(reduced, reference.effective_kij(t), [1.0], liquid=True)
     pure = math.exp(state.ln_phi[0]) * p
@@ -765,7 +765,7 @@ def cpa_water_phase_boundary(
         )
 
     mixture, _ = databank.mixture_of(names, eos="srk", associating=True)
-    mixture = dataclasses.replace(mixture, rdf_form=RDF_CHAPMAN)
+    mixture = dataclasses.replace(mixture, rdf_form=RDF_CHAPMAN, cpa_alpha="statoil")
     has_former = any(
         z[index] > 0.0 and databank.entry(names[index]).hydrate_former
         for index in range(len(names))

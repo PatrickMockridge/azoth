@@ -342,6 +342,8 @@ pub fn result_fields(calc_id: &str) -> Vec<String> {
         "eos.span_wagner_eos_phase" => azoth_eos::results::SpanWagnerEosPhaseResult::FIELDS.to_vec(),
         "eos.srk_alpha_ab" => azoth_eos::results::SrkAlphaAbResult::FIELDS.to_vec(),
         "eos.srk_cpa_phase" => azoth_eos::results::SrkCpaPhaseResult::FIELDS.to_vec(),
+        "eos.srk_cpa_simplified_phase" => azoth_eos::results::SrkCpaSimplifiedPhaseResult::FIELDS.to_vec(),
+        "eos.srk_cpa_statoil_phase" => azoth_eos::results::SrkCpaStatoilPhaseResult::FIELDS.to_vec(),
         "eos.srk_departure" => azoth_eos::results::SrkDepartureResult::FIELDS.to_vec(),
         "eos.srk_kappa" => azoth_eos::results::SrkKappaResult::FIELDS.to_vec(),
         "eos.srk_matcop_phase" => azoth_eos::results::SrkMatcopPhaseResult::FIELDS.to_vec(),

@@ -1,0 +1,88 @@
+id = "eos.srk_cpa_statoil_phase"
+name = "Statoil SRK-CPA phase state"
+kind = "direct"
+assumptions = [
+    "a component's fitted set (`aCPA`, `bCPA`, `mCPA`, `kappa_AB`, `epsilon`) comes from the databank with the keycard's overrides applied. A set that is absent or all zero keeps the cubic's own `a` and `b`, which is NeqSim's `|aCPA| > 1e-6` guard.",
+    "the interaction matrix is `cpakij_SRK`, read by mixing rule 10, and the association uses `g = 1/(1 - 1.9 eta)` with `eta = B/(4 V)`, NeqSim's `PhaseSrkCPAs.calc_g`.",
+    "`SystemSrkCPAstatoil` selects term 15, `AttractiveTermCPAstatoil`, after `ComponentSrkCPA` installs the fitted `mCPA`. Water, methanol and every other ordinary name keep that fitted coefficient, so the Statoil system equals simplified CPA for them.",
+    "term 15 differs for four names: `TEG` keeps its source linear, quadratic and cubic coefficients, while `waterG`, `MEG2` and `TEG2` keep their quadratic and cubic terms with the fitted linear coefficient because `init()` overwrites it.",
+    "the association is Wertheim first-order perturbation theory: site schemes whose sites bond on a charge-sign product, an Elliott cross rule, and a successive-substitution site-fraction solve refined by Newton.",
+    "**the root is not the cubic's.** The association carries a pressure, so the volume solves `f(Z) = Z - Z/(Z-B) + A Z/((Z+d1 B)(Z+d2 B)) - P_a Z/P = 0` with `P_a = -R T d(A_assoc/(R T))/dV`.",
+    "the liquid root is the *lowest* zero above the covolume and is found by a geometric walk rather than seeded, because at low pressure the substituted cubic has a single real root and the association is what creates the liquid branch.",
+    "no association term is added to the heat-capacity departure, because the association's second temperature derivative is not derived; `cp_res` is therefore absent from the outputs rather than reported from the cubic alone.",
+]
+references = [
+    "Kontogeorgis, G. M.; Voutsas, E. C.; Yakoumis, I. V.; Tassios, D. P. (1996). \"An Equation of State for Associating Fluids.\" Industrial & Engineering Chemistry Research 35(11), 4310-4318. DOI 10.1021/ie9600203",
+    "Michelsen, M. L.; Hendriks, E. M. (2001). \"Physical properties from association models.\" Fluid Phase Equilibria 180(1-2), 165-174. DOI 10.1016/S0378-3812(01)00355-7",
+    "NeqSim master, `PhaseSrkCPAs.java` / `SystemSrkCPAstatoil.java` / `AttractiveTermCPAstatoil.java`, Apache-2.0, commit d9957c3fe5cad6a209326be03cb62c761425e4e7.",
+]
+[source]
+standard = "Kontogeorgis, G. M. et al. (1996)"
+edition = "The Equinor SRK-CPA system: simplified association and `AttractiveTermCPAstatoil` with its named exceptions on top of the fitted SRK-CPA attraction."
+doi = "10.1021/ie9600203"
+
+[source.neqsim]
+class = "SystemSrkCPAstatoil"
+members = [
+    "SystemSrkCPAstatoil",
+    "PhaseSrkCPAs",
+    "ComponentSrkCPAs",
+]
+commit = "d9957c3fe5cad6a209326be03cb62c761425e4e7"
+
+[inputs]
+[inputs.components]
+type = "components"
+length = "one entry per component"
+description = "the substances the mixture is made of, by name, resolved against the component databank with the fitted association set and the `cpakij_SRK` column"
+[inputs.T]
+unit = "K"
+description = "absolute temperature"
+[inputs.P]
+unit = "Pa"
+description = "absolute pressure"
+[inputs.z]
+type = "vector"
+unit = "dimensionless"
+length = "one per component"
+description = "the mixture's mole fractions, checked rather than renormalised"
+[inputs.compressed_phase]
+type = "enum"
+values = ["liquid", "vapour"]
+description = "which root describes the phase wanted. Not a compressibility factor: the association moves the root, so a caller could not supply one without solving the model first."
+[outputs]
+[outputs.z_factor]
+unit = "dimensionless"
+description = "the compressibility factor at the chosen root"
+[outputs.ln_phi]
+type = "vector"
+unit = "dimensionless"
+length = "one per component"
+description = "the fugacity coefficients, as logarithms, at the chosen root"
+[outputs.h_res]
+unit = "J/mol"
+description = "the residual enthalpy, real minus ideal gas at the same temperature, pressure and composition, including the association's `A/(RT) - T d(A/RT)/dT`"
+[outputs.s_res]
+unit = "J/(mol*K)"
+description = "the residual entropy, real minus ideal gas at the same state"
+[[valid_range]]
+quantity = "T"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute temperature; zero and below are not states"
+[[valid_range]]
+quantity = "P"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute pressure; zero and below are not states"
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim SystemSrkCPAstatoil"
+
+[implementations]
+python = "azoth.eos.srk_cpa_statoil_phase"
+rust = "azoth_eos::srk_cpa_statoil_phase"

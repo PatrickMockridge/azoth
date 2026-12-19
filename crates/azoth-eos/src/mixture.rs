@@ -12,9 +12,9 @@ use azoth_core::units::{Pressure, ThermodynamicTemperature};
 use azoth_core::{AzothError, Result, Warning};
 
 use crate::alpha_term::{
-    Alpha, AlphaTerm, CpaStatoil, Danesh, Delft1998, Gassem2001, GergWater, MatCop, MatCopFallback,
+    Alpha, AlphaTerm, CpaAlpha, Danesh, Delft1998, Gassem2001, GergWater, MatCop, MatCopFallback,
     Mollerup, RkAlpha, Schwartzentruber, Soave, SoreideWhitsonWater, TwuCoon, TwuCoonParam,
-    matcop_kappa, umr_kappa,
+    cpa_statoil_named, matcop_kappa, umr_kappa,
 };
 use crate::association::{
     Association, AssociationCubic, AssociationRecord, CpaFitted, NON_ASSOCIATING, R,
@@ -533,11 +533,15 @@ pub struct Mixture {
     names: Option<Vec<String>>,
     /// Which radial distribution function the association runs, when it runs one.
     ///
-    /// A phase model's choice rather than a component's: everything in NeqSim's CPA family
-    /// takes [`crate::association::RdfForm::CarnahanStarling`] except
-    /// `PhaseElectrolyteCPAstatoil`, which keeps the classical `1/(1 - 1.9 eta)` its
-    /// parameter set was fitted under.
+    /// A phase model's choice rather than a component's: NeqSim's `PhaseSrkCPA` takes
+    /// [`crate::association::RdfForm::CarnahanStarling`], while `PhaseSrkCPAs` and
+    /// `PhaseElectrolyteCPAstatoil` take the classical `1/(1 - 1.9 eta)`.
     rdf_form: crate::association::RdfForm,
+    /// Which alpha scales an associating cubic's fitted attraction.
+    ///
+    /// A family choice: `ComponentSrkCPA` installs the fitted Soave coefficient, and only
+    /// `SystemSrkCPAstatoil` selects the term-15 exceptions.
+    cpa_alpha: CpaAlpha,
     /// The association's cross-rule matrix, flattened row-major, or empty for every pair
     /// [`crate::association::CrossRule::Elliott`].
     ///
@@ -588,6 +592,7 @@ impl Mixture {
             hydration: None,
             names: None,
             rdf_form: crate::association::RdfForm::default(),
+            cpa_alpha: CpaAlpha::default(),
             cross: Vec::new(),
             volume_translation: Vec::new(),
         };
@@ -683,6 +688,13 @@ impl Mixture {
     #[must_use]
     pub fn with_rdf_form(mut self, form: crate::association::RdfForm) -> Self {
         self.rdf_form = form;
+        self
+    }
+
+    /// This mixture's associating attraction under a chosen alpha policy.
+    #[must_use]
+    pub fn with_cpa_alpha(mut self, alpha: CpaAlpha) -> Self {
+        self.cpa_alpha = alpha;
         self
     }
 
@@ -1235,12 +1247,10 @@ impl Mixture {
                     b.push(cpa.covolume(family) * p.value / r_t);
                     psi.push(psi_value);
                     psi_t.push(psi_t_value);
-                } else if term_name.eq_ignore_ascii_case("TEG") {
-                    let term = CpaStatoil {
-                        p0: 0.903_477_158_616_734,
-                        p1: 1.514_853_438,
-                        p2: -1.864_303_998_26,
-                    };
+                } else if let (CpaAlpha::Statoil, Some(term)) = (
+                    self.cpa_alpha,
+                    cpa_statoil_named(term_name, cpa.alpha_m(family)),
+                ) {
                     let alpha = term.alpha(reduced_temperature);
                     a.push(cpa.attraction(family) * alpha * p.value / (r_t * r_t));
                     b.push(cpa.covolume(family) * p.value / r_t);

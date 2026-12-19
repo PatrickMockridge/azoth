@@ -118,6 +118,21 @@ from azoth.eos.reference.srk_kappa import srk_kappa
 from azoth.eos.reference.srk_z_factor import srk_z_factor
 from azoth.eos.reference.twu_kappa import twu_kappa
 
+
+def _cpa_statoil_named(name: str, fitted_kappa: float) -> CpaStatoil:
+    """The four term-15 exceptions, and the fitted Soave form for every other name."""
+    lowered = name.lower()
+    if lowered == "teg":
+        return CpaStatoil(0.903477158616734, 1.514853438, -1.86430399826)
+    if lowered == "waterg":
+        return CpaStatoil(fitted_kappa, -1.0606510837, 2.2071936510)
+    if lowered == "meg2":
+        return CpaStatoil(fitted_kappa, -1.0053180150, 1.2736063639)
+    if lowered == "teg2":
+        return CpaStatoil(fitted_kappa, 1.8649645470, -4.6720397496)
+    return CpaStatoil(fitted_kappa, 0.0, 0.0)
+
+
 if TYPE_CHECKING:
     from azoth.eos.mixture import Component
 
@@ -448,8 +463,8 @@ def reduced_parameters(mixture: Mixture, temperature: float, pressure: float) ->
                 alpha_value = umr_term.alpha(reduced_temperature)
                 psi_value = umr_term.psi(reduced_temperature)
                 psi_t_value = umr_term.psi_t(reduced_temperature)
-            elif name.lower() == "teg":
-                term = CpaStatoil(0.903477158616734, 1.514853438, -1.86430399826)
+            elif mixture.cpa_alpha == "statoil":
+                term = _cpa_statoil_named(name, record.alpha_m(family))
                 alpha_value = term.alpha(reduced_temperature)
                 psi_value = term.psi(reduced_temperature)
                 psi_t_value = term.psi_t(reduced_temperature)

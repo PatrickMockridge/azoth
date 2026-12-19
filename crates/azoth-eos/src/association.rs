@@ -214,8 +214,8 @@ pub struct AssociationRecord {
 /// The fitted CPA cubic set a databank row carries, independent of association scheme.
 ///
 /// NeqSim's `ComponentSrkCPA.calca/calcb` substitute `aCPA`/`bCPA` for every component whose
-/// `|aCPA| > 1e-6`, including components with no association sites; the alpha coefficient
-/// is `mCPA` for those components and the `AttractiveTermCPAstatoil` polynomial for TEG.
+/// `|aCPA| > 1e-6`, including components with no association sites. The alpha coefficient is
+/// `mCPA`; only a model selecting `SystemSrkCPAstatoil`'s term 15 uses its named TEG form.
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct CpaFitted {
     /// The fitted attraction for SRK-CPA, in NeqSim's internal scale.
@@ -485,12 +485,11 @@ pub enum CrossRule {
 /// Which radial distribution function the association's `Delta` carries.
 ///
 /// **A phase model chooses this, not the components.** NeqSim's `PhaseCPAInterface.calc_g`
-/// default is the simplified Carnahan-Starling form and every `PhaseSrkCPA` family uses it;
-/// `PhaseElectrolyteCPAstatoil.calc_g` overrides it with the classical `1/(1 - 1.9 eta)`,
-/// which is the form the `aCPA`/`bCPA` columns of `COMP.csv` were fitted under and is kept
-/// for that reason. The two agree only at `eta -> 0` - at `eta = 0.20366` the CS form gives
+/// default is the simplified Carnahan-Starling form and `PhaseSrkCPA` uses it;
+/// `PhaseSrkCPAs` and `PhaseElectrolyteCPAstatoil` override it with the classical
+/// `1/(1 - 1.9 eta)`. The two agree only at `eta -> 0` - at `eta = 0.20366` the CS form gives
 /// `1.7788` where the classical one gives `1.6312` - so a mixture that reads the wrong one is
-/// wrong by 9 % in `g` at a brine's own packing fraction.
+/// wrong by 9 % in `g` at the same packing fraction.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub enum RdfForm {
     /// `g = (2 - eta) / (2 (1 - eta)^3)`, NeqSim's `PhaseCPAInterface` default.

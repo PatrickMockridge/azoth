@@ -43,7 +43,7 @@ pub fn pr_cpa_phase(
     let state = crate::cpa_phase::cpa_phase(
         &model_gen::PR_CPA_PHASE_SPEC,
         components,
-        crate::Cubic::Pr,
+        crate::cpa_phase::CpaPhaseFamily::new(crate::Cubic::Pr),
         t,
         p,
         z,

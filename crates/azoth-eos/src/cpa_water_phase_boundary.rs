@@ -17,6 +17,7 @@ use azoth_core::units::{Pressure, ThermodynamicTemperature, kelvins};
 use azoth_core::{AzothError, Result, apply_checks};
 
 use crate::Cubic;
+use crate::alpha_term::CpaAlpha;
 use crate::association::RdfForm;
 use crate::databank::{associating_mixture_of, entry, pure_reference_mixture_of};
 use crate::freezing_point::freezing_point_on;
@@ -182,7 +183,9 @@ pub fn cpa_water_phase_boundary(
 
     let names: Vec<&str> = components.iter().map(String::as_str).collect();
     let (base, _) = associating_mixture_of(&names, Cubic::Srk, None)?;
-    let fluid = base.with_rdf_form(RdfForm::Chapman);
+    let fluid = base
+        .with_rdf_form(RdfForm::Chapman)
+        .with_cpa_alpha(CpaAlpha::Statoil);
     if fluid.index_of("water") != Some(water) {
         return Err(AzothError::invalid_input(
             "components",

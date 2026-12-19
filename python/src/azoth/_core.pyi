@@ -6137,6 +6137,22 @@ class SrkCpaPhaseResult:
     warnings: list[Warning]
 
 @final
+class SrkCpaSimplifiedPhaseResult:
+    z_factor: float
+    ln_phi: list[float]
+    h_res: Qty
+    s_res: Qty
+    warnings: list[Warning]
+
+@final
+class SrkCpaStatoilPhaseResult:
+    z_factor: float
+    ln_phi: list[float]
+    h_res: Qty
+    s_res: Qty
+    warnings: list[Warning]
+
+@final
 class SrkDepartureResult:
     ln_phi: float
     h_dep_rt: float
@@ -12738,6 +12754,20 @@ def srk_cpa_phase(
     z: list[float],
     compressed_phase: str,
 ) -> SrkCpaPhaseResult: ...
+def srk_cpa_simplified_phase(
+    components: list[str],
+    T: float,
+    P: float,
+    z: list[float],
+    compressed_phase: str,
+) -> SrkCpaSimplifiedPhaseResult: ...
+def srk_cpa_statoil_phase(
+    components: list[str],
+    T: float,
+    P: float,
+    z: list[float],
+    compressed_phase: str,
+) -> SrkCpaStatoilPhaseResult: ...
 def srk_departure(
     a_reduced: float,
     b_reduced: float,

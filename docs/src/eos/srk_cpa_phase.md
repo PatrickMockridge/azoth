@@ -56,11 +56,12 @@ A **direct** model: a computation over vectors, with no iteration and therefore 
 | Case | Inputs | Expected |
 |---|---|---|
 | `water_methanol_liquid_against_neqsim` | components = ['water', 'methanol'], T = 300.0, P = 10000000.0, z = [0.6, 0.4], compressed_phase = liquid | z_factor = 0.105050962879418, ln_phi = [-8.02010646183615, -6.14028423012298] |
+| `teg_300_liquid` | components = ['TEG'], T = 300.0, P = 100000.0, z = [1.0], compressed_phase = liquid | z_factor = 0.00568143260009275, ln_phi = [-14.2817571070231], h_res = -86569.4480373906, s_res = -169.819698603553 |
 
 ## How far this is checked
 **`verified`** — at least one external case exists and every case is confirmed.
 
-- Tests: 1 declared, every one run
+- Tests: 2 declared, every one run
 - External check: 1 external validation case names it
 
 The same account travels with every result this returns: `result.provenance`

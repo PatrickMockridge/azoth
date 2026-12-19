@@ -183,6 +183,8 @@
 //!   - specs/models/eos/sound_speed.toml
 //!   - specs/models/eos/span_wagner_eos_phase.toml
 //!   - specs/models/eos/srk_cpa_phase.toml
+//!   - specs/models/eos/srk_cpa_simplified_phase.toml
+//!   - specs/models/eos/srk_cpa_statoil_phase.toml
 //!   - specs/models/eos/srk_matcop_phase.toml
 //!   - specs/models/eos/srk_peneloux_phase.toml
 //!   - specs/models/eos/srk_phase.toml
@@ -49791,25 +49793,50 @@ static SRK_CPA_PHASE_CHECKS: &[SpecCheck] = &[
     },
 ];
 
-static SRK_CPA_PHASE_CASES: &[TestCase] = &[TestCase {
-    id: "water_methanol_liquid_against_neqsim",
-    kind: "case",
-    property: None,
-    status: "active",
-    skip_reason: None,
-    tolerance: 1e-09,
-    numbers: &[("T", 300.0), ("P", 10000000.0)],
-    flags: &[],
-    lists: &[("components", &["water", "methanol"])],
-    strings: &[("compressed_phase", "liquid")],
-    vectors: &[("z", &[0.6, 0.4])],
-    matrices: &[],
-    expected: &[("z_factor", 0.105050962879418)],
-    expected_vectors: &[("ln_phi", &[-8.02010646183615, -6.14028423012298])],
-    expected_strings: &[],
-    records: &[],
-    expected_records: &[],
-}];
+static SRK_CPA_PHASE_CASES: &[TestCase] = &[
+    TestCase {
+        id: "water_methanol_liquid_against_neqsim",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-09,
+        numbers: &[("T", 300.0), ("P", 10000000.0)],
+        flags: &[],
+        lists: &[("components", &["water", "methanol"])],
+        strings: &[("compressed_phase", "liquid")],
+        vectors: &[("z", &[0.6, 0.4])],
+        matrices: &[],
+        expected: &[("z_factor", 0.105050962879418)],
+        expected_vectors: &[("ln_phi", &[-8.02010646183615, -6.14028423012298])],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "teg_300_liquid",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-05,
+        numbers: &[("T", 300.0), ("P", 100000.0)],
+        flags: &[],
+        lists: &[("components", &["TEG"])],
+        strings: &[("compressed_phase", "liquid")],
+        vectors: &[("z", &[1.0])],
+        matrices: &[],
+        expected: &[
+            ("z_factor", 0.00568143260009275),
+            ("h_res", -86569.4480373906),
+            ("s_res", -169.819698603553),
+        ],
+        expected_vectors: &[("ln_phi", &[-14.2817571070231])],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+];
 
 /// Registry entry for `eos.srk_cpa_phase`.
 pub static SRK_CPA_PHASE_SPEC: ModelSpec = ModelSpec {
@@ -49818,6 +49845,257 @@ pub static SRK_CPA_PHASE_SPEC: ModelSpec = ModelSpec {
     algorithm: None,
     checks: SRK_CPA_PHASE_CHECKS,
     cases: SRK_CPA_PHASE_CASES,
+};
+
+static SRK_CPA_SIMPLIFIED_PHASE_CHECKS: &[SpecCheck] = &[
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "T",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "an absolute temperature; zero and below are not states",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "P",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "an absolute pressure; zero and below are not states",
+        },
+    },
+];
+
+static SRK_CPA_SIMPLIFIED_PHASE_CASES: &[TestCase] = &[
+    TestCase {
+        id: "water_methanol_356_liquid",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-05,
+        numbers: &[("T", 356.0), ("P", 100000.0)],
+        flags: &[],
+        lists: &[("components", &["water", "methanol"])],
+        strings: &[("compressed_phase", "liquid")],
+        vectors: &[("z", &[0.6, 0.4])],
+        matrices: &[],
+        expected: &[
+            ("z_factor", 0.000940912823782939),
+            ("h_res", -39247.9853424262),
+            ("s_res", -109.473220945494),
+        ],
+        expected_vectors: &[("ln_phi", &[-0.623819709245381, 0.703023922940054])],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "water_methanol_356_vapour",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-05,
+        numbers: &[("T", 356.0), ("P", 100000.0)],
+        flags: &[],
+        lists: &[("components", &["water", "methanol"])],
+        strings: &[("compressed_phase", "vapour")],
+        vectors: &[("z", &[0.6, 0.4])],
+        matrices: &[],
+        expected: &[
+            ("z_factor", 0.949630143883559),
+            ("h_res", -1133.53496143305),
+            ("s_res", -2.76120280306932),
+        ],
+        expected_vectors: &[("ln_phi", &[-0.038497498586746, -0.0694069468070723])],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "water_300_liquid",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-05,
+        numbers: &[("T", 300.0), ("P", 1000000.0)],
+        flags: &[],
+        lists: &[("components", &["water"])],
+        strings: &[("compressed_phase", "liquid")],
+        vectors: &[("z", &[1.0])],
+        matrices: &[],
+        expected: &[
+            ("z_factor", 0.00719341428437315),
+            ("h_res", -43359.0516840495),
+            ("s_res", -97.6461312804423),
+        ],
+        expected_vectors: &[("ln_phi", &[-5.63885437636721])],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "teg_300_liquid",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-05,
+        numbers: &[("T", 300.0), ("P", 100000.0)],
+        flags: &[],
+        lists: &[("components", &["TEG"])],
+        strings: &[("compressed_phase", "liquid")],
+        vectors: &[("z", &[1.0])],
+        matrices: &[],
+        expected: &[
+            ("z_factor", 0.00568153435822363),
+            ("h_res", -86347.611218127),
+            ("s_res", -170.244800371525),
+        ],
+        expected_vectors: &[("ln_phi", &[-14.1416929852342])],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "methane_butane_350_vapour",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-05,
+        numbers: &[("T", 350.0), ("P", 3000000.0)],
+        flags: &[],
+        lists: &[("components", &["methane", "n-butane"])],
+        strings: &[("compressed_phase", "vapour")],
+        vectors: &[("z", &[0.6, 0.4])],
+        matrices: &[],
+        expected: &[
+            ("z_factor", 0.851820277970278),
+            ("h_res", -1473.29637778806),
+            ("s_res", -3.01639542013901),
+        ],
+        expected_vectors: &[("ln_phi", &[0.0266748082869016, -0.398731389859939])],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+];
+
+/// Registry entry for `eos.srk_cpa_simplified_phase`.
+pub static SRK_CPA_SIMPLIFIED_PHASE_SPEC: ModelSpec = ModelSpec {
+    id: "eos.srk_cpa_simplified_phase",
+    kind: "direct",
+    algorithm: None,
+    checks: SRK_CPA_SIMPLIFIED_PHASE_CHECKS,
+    cases: SRK_CPA_SIMPLIFIED_PHASE_CASES,
+};
+
+static SRK_CPA_STATOIL_PHASE_CHECKS: &[SpecCheck] = &[
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "T",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "an absolute temperature; zero and below are not states",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "P",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "an absolute pressure; zero and below are not states",
+        },
+    },
+];
+
+static SRK_CPA_STATOIL_PHASE_CASES: &[TestCase] = &[
+    TestCase {
+        id: "teg_300_liquid",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-05,
+        numbers: &[("T", 300.0), ("P", 100000.0)],
+        flags: &[],
+        lists: &[("components", &["TEG"])],
+        strings: &[("compressed_phase", "liquid")],
+        vectors: &[("z", &[1.0])],
+        matrices: &[],
+        expected: &[
+            ("z_factor", 0.00567431323121966),
+            ("h_res", -88955.0702051889),
+            ("s_res", -176.09055057473),
+        ],
+        expected_vectors: &[("ln_phi", &[-14.4839616394707])],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "water_methanol_356_liquid",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-05,
+        numbers: &[("T", 356.0), ("P", 100000.0)],
+        flags: &[],
+        lists: &[("components", &["water", "methanol"])],
+        strings: &[("compressed_phase", "liquid")],
+        vectors: &[("z", &[0.6, 0.4])],
+        matrices: &[],
+        expected: &[
+            ("z_factor", 0.000940912823782939),
+            ("h_res", -39247.9853424262),
+            ("s_res", -109.473220945494),
+        ],
+        expected_vectors: &[("ln_phi", &[-0.623819709245381, 0.703023922940054])],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+];
+
+/// Registry entry for `eos.srk_cpa_statoil_phase`.
+pub static SRK_CPA_STATOIL_PHASE_SPEC: ModelSpec = ModelSpec {
+    id: "eos.srk_cpa_statoil_phase",
+    kind: "direct",
+    algorithm: None,
+    checks: SRK_CPA_STATOIL_PHASE_CHECKS,
+    cases: SRK_CPA_STATOIL_PHASE_CASES,
 };
 
 static SRK_MATCOP_PHASE_CHECKS: &[SpecCheck] = &[
@@ -58840,6 +59118,8 @@ static ALL_MODELS: &[&ModelSpec] = &[
     &SOUND_SPEED_SPEC,
     &SPAN_WAGNER_EOS_PHASE_SPEC,
     &SRK_CPA_PHASE_SPEC,
+    &SRK_CPA_SIMPLIFIED_PHASE_SPEC,
+    &SRK_CPA_STATOIL_PHASE_SPEC,
     &SRK_MATCOP_PHASE_SPEC,
     &SRK_PENELOUX_PHASE_SPEC,
     &SRK_PHASE_SPEC,

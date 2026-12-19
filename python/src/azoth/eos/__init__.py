@@ -365,6 +365,8 @@ from azoth.core.result import (
     SpanWagnerEosPhaseResult,
     SrkAlphaAbResult,
     SrkCpaPhaseResult,
+    SrkCpaSimplifiedPhaseResult,
+    SrkCpaStatoilPhaseResult,
     SrkDepartureResult,
     SrkKappaResult,
     SrkMatcopPhaseResult,
@@ -712,6 +714,8 @@ __all__ = [
     "sound_speed",
     "srk_alpha_ab",
     "srk_cpa_phase",
+    "srk_cpa_simplified_phase",
+    "srk_cpa_statoil_phase",
     "srk_departure",
     "srk_kappa",
     "srk_matcop_phase",
@@ -870,6 +874,8 @@ _EOS_CG_EOS_PHASE = "eos.eos_cg_eos_phase"
 _AGA8_DETAIL_PHASE = "eos.aga8_detail_phase"
 _GERG_WATER_PHASE = "eos.gerg_water_phase"
 _SRK_CPA_PHASE = "eos.srk_cpa_phase"
+_SRK_CPA_SIMPLIFIED_PHASE = "eos.srk_cpa_simplified_phase"
+_SRK_CPA_STATOIL_PHASE = "eos.srk_cpa_statoil_phase"
 _PCSAFT_RAHMAT_PHASE = "eos.pcsaft_rahmat_phase"
 _SAFT_VR_MIE_PHASE = "eos.saft_vr_mie_phase"
 _TP_FLASH_SAFT = "eos.tp_flash_saft"
@@ -8304,6 +8310,36 @@ def srk_cpa_phase(
     See :func:`azoth.eos.reference.srk_cpa_phase`.
     """
     return resolve(_SRK_CPA_PHASE)(  # type: ignore[no-any-return]
+        components=components, T=T, P=P, z=z, compressed_phase=compressed_phase
+    )
+
+
+def srk_cpa_simplified_phase(
+    components: list[str], T: Q, P: Q, z: list[float], compressed_phase: str
+) -> SrkCpaSimplifiedPhaseResult:
+    """One simplified SRK-CPA phase's state.
+
+    Uses the fitted SRK-CPA attraction and interaction column with the classical
+    association distribution ``1/(1 - 1.9 eta)``.
+
+    See :func:`azoth.eos.reference.srk_cpa_simplified_phase`.
+    """
+    return resolve(_SRK_CPA_SIMPLIFIED_PHASE)(  # type: ignore[no-any-return]
+        components=components, T=T, P=P, z=z, compressed_phase=compressed_phase
+    )
+
+
+def srk_cpa_statoil_phase(
+    components: list[str], T: Q, P: Q, z: list[float], compressed_phase: str
+) -> SrkCpaStatoilPhaseResult:
+    """One Statoil SRK-CPA phase's state.
+
+    The simplified system with ``AttractiveTermCPAstatoil``'s named exceptions; every
+    other component keeps the fitted ``mCPA`` coefficient.
+
+    See :func:`azoth.eos.reference.srk_cpa_statoil_phase`.
+    """
+    return resolve(_SRK_CPA_STATOIL_PHASE)(  # type: ignore[no-any-return]
         components=components, T=T, P=P, z=z, compressed_phase=compressed_phase
     )
 

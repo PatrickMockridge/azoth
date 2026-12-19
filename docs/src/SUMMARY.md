@@ -358,6 +358,8 @@
   - [Speed of sound of a mixture](./eos/sound_speed.md)
   - [Span-Wagner CO2 phase state on the requested root](./eos/span_wagner_eos_phase.md)
   - [Soave-Redlich-Kwong CPA phase state](./eos/srk_cpa_phase.md)
+  - [Simplified SRK-CPA phase state](./eos/srk_cpa_simplified_phase.md)
+  - [Statoil SRK-CPA phase state](./eos/srk_cpa_statoil_phase.md)
   - [SRK Mathias-Copeman phase state](./eos/srk_matcop_phase.md)
   - [SRK Peneloux phase state](./eos/srk_peneloux_phase.md)
   - [Soave-Redlich-Kwong phase state](./eos/srk_phase.md)

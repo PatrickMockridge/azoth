@@ -229,10 +229,14 @@ class Mixture:
     alpha: str = field(default="pr")
     associating: bool = field(default=False)
     #: Which radial distribution function the association runs, when it runs one. A phase
-    #: model's choice rather than a component's: everything in NeqSim's CPA family takes the
-    #: simplified Carnahan-Starling default except `PhaseElectrolyteCPAstatoil`, which keeps
-    #: the classical `1/(1 - 1.9 eta)` its parameter set was fitted under.
+    #: model's choice rather than a component's: NeqSim's `PhaseSrkCPA` takes the simplified
+    #: Carnahan-Starling form, while `PhaseSrkCPAs` and `PhaseElectrolyteCPAstatoil` take the
+    #: classical `1/(1 - 1.9 eta)`.
     rdf_form: str = field(default="carnahan_starling")
+    #: Which alpha scales an associating cubic's fitted attraction: ``"fitted"`` for
+    #: NeqSim's ``mCPA``, ``"statoil"`` for the term-15 named exceptions. The Statoil
+    #: system selects the second; ordinary names still evaluate the fitted coefficient.
+    cpa_alpha: str = field(default="fitted")
     #: The temperature coefficient of the classic rule, one entry per pair: the rule reads
     #: ``kij + kij_t * T``. Empty for every mixture whose interaction matrix is constant,
     #: which is what NeqSim's ``KIJTType == 0`` column amounts to for a pair with no
