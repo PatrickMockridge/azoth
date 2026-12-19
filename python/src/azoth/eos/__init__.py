@@ -366,6 +366,7 @@ from azoth.core.result import (
     SrkAlphaAbResult,
     SrkCpaPhaseResult,
     SrkCpaSimplifiedPhaseResult,
+    SrkCpaStatoilAndersonPhaseResult,
     SrkCpaStatoilPhaseResult,
     SrkDepartureResult,
     SrkKappaResult,
@@ -715,6 +716,7 @@ __all__ = [
     "srk_alpha_ab",
     "srk_cpa_phase",
     "srk_cpa_simplified_phase",
+    "srk_cpa_statoil_anderson_phase",
     "srk_cpa_statoil_phase",
     "srk_departure",
     "srk_kappa",
@@ -875,6 +877,7 @@ _AGA8_DETAIL_PHASE = "eos.aga8_detail_phase"
 _GERG_WATER_PHASE = "eos.gerg_water_phase"
 _SRK_CPA_PHASE = "eos.srk_cpa_phase"
 _SRK_CPA_SIMPLIFIED_PHASE = "eos.srk_cpa_simplified_phase"
+_SRK_CPA_STATOIL_ANDERSON_PHASE = "eos.srk_cpa_statoil_anderson_phase"
 _SRK_CPA_STATOIL_PHASE = "eos.srk_cpa_statoil_phase"
 _PCSAFT_RAHMAT_PHASE = "eos.pcsaft_rahmat_phase"
 _SAFT_VR_MIE_PHASE = "eos.saft_vr_mie_phase"
@@ -8325,6 +8328,21 @@ def srk_cpa_simplified_phase(
     See :func:`azoth.eos.reference.srk_cpa_simplified_phase`.
     """
     return resolve(_SRK_CPA_SIMPLIFIED_PHASE)(  # type: ignore[no-any-return]
+        components=components, T=T, P=P, z=z, compressed_phase=compressed_phase
+    )
+
+
+def srk_cpa_statoil_anderson_phase(
+    components: list[str], T: Q, P: Q, z: list[float], compressed_phase: str
+) -> SrkCpaStatoilAndersonPhaseResult:
+    """One Anderson-accelerated Statoil SRK-CPA phase's state.
+
+    The same equation of state as :func:`srk_cpa_statoil_phase`, with the site-fraction
+    fixed point solved by Anderson-accelerated simultaneous substitution.
+
+    See :func:`azoth.eos.reference.srk_cpa_statoil_anderson_phase`.
+    """
+    return resolve(_SRK_CPA_STATOIL_ANDERSON_PHASE)(  # type: ignore[no-any-return]
         components=components, T=T, P=P, z=z, compressed_phase=compressed_phase
     )
 

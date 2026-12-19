@@ -1,0 +1,106 @@
+model = "eos.srk_cpa_statoil_anderson_phase"
+[[cases]]
+id = "water_methanol_356_liquid"
+tolerance = 1e-05
+source = """NeqSim commit d9957c3 `SystemSrkCPAstatoilAndersonMixing`, water/methanol 0.6/0.4 at 356 K and 1 bara. The Anderson solve converges to the same site fractions as `eos.srk_cpa_statoil_phase`; the captured values differ in the twelfth digit."""
+[cases.inputs]
+components = ["water", "methanol"]
+T = 356.0
+P = 100000.0
+z = [0.6, 0.4]
+compressed_phase = "liquid"
+[cases.expected]
+z_factor = 0.0009409128237829593
+ln_phi = [-0.6238197092454997, 0.7030239229398116]
+h_res = -39247.98534242296
+s_res = -109.47322094548426
+[[cases]]
+id = "water_methanol_356_gas"
+tolerance = 1e-05
+source = """NeqSim commit d9957c3 `SystemSrkCPAstatoilAndersonMixing`, water/methanol 0.6/0.4 at 356 K and 1 bara, vapour root."""
+[cases.inputs]
+components = ["water", "methanol"]
+T = 356.0
+P = 100000.0
+z = [0.6, 0.4]
+compressed_phase = "vapour"
+[cases.expected]
+z_factor = 0.9496301438835592
+ln_phi = [-0.03849749858674608, -0.06940694680707242]
+h_res = -1133.5349614330473
+s_res = -2.7612028030693194
+[[cases]]
+id = "water_methanol_340_gas"
+tolerance = 1e-05
+source = """NeqSim commit d9957c3 `SystemSrkCPAstatoilAndersonMixing`, water/methanol 0.6/0.4 at 340 K and 1 bara, vapour root. The second temperature exercises the temperature dependence."""
+[cases.inputs]
+components = ["water", "methanol"]
+T = 340.0
+P = 100000.0
+z = [0.6, 0.4]
+compressed_phase = "vapour"
+[cases.expected]
+z_factor = 0.9287070272610681
+ln_phi = [-0.05187323618685767, -0.10332960980313786]
+h_res = -1609.6913344664326
+s_res = -4.131955394268067
+[[cases]]
+id = "water_meg_300_liquid"
+tolerance = 1e-05
+source = """NeqSim commit d9957c3 `SystemSrkCPAstatoilAndersonMixing`, water/MEG 0.5/0.5 at 300 K and 20 bara. Eight sites share the same structure and the Anderson solve still converges to the nested answer."""
+[cases.inputs]
+components = ["water", "MEG"]
+T = 300.0
+P = 2000000.0
+z = [0.5, 0.5]
+compressed_phase = "liquid"
+[cases.expected]
+z_factor = 0.030518344692186793
+ln_phi = [-6.389598728457351, -11.864979714181576]
+h_res = -55332.339904177265
+s_res = -108.55263270752505
+[[cases]]
+id = "methane_water_300_gas"
+tolerance = 1e-05
+source = """NeqSim commit d9957c3 `SystemSrkCPAstatoilAndersonMixing`, methane/water 0.9/0.1 at 300 K and 50 bara, vapour root. The water carries the association into a gas state where Anderson converged without a Newton fallback."""
+[cases.inputs]
+components = ["methane", "water"]
+T = 300.0
+P = 5000000.0
+z = [0.9, 0.1]
+compressed_phase = "vapour"
+[cases.expected]
+z_factor = 0.8668208347272388
+ln_phi = [-0.03301587887326285, -1.1182499927739538]
+h_res = -1822.7392173291814
+s_res = -4.898974326541896
+[[cases]]
+id = "methane_ethane_300_gas"
+tolerance = 1e-05
+source = """NeqSim commit d9957c3 `SystemSrkCPAstatoilAndersonMixing`, methane/ethane 0.9/0.1 at 300 K and 50 bara. No site scheme, so the model takes the cubic path and runs no Anderson iteration."""
+[cases.inputs]
+components = ["methane", "ethane"]
+T = 300.0
+P = 5000000.0
+z = [0.9, 0.1]
+compressed_phase = "vapour"
+[cases.expected]
+z_factor = 0.9025723244183226
+ln_phi = [-0.07875765342842853, -0.3001002773766112]
+h_res = -999.0518851598545
+s_res = -2.4913109402240723
+[[cases]]
+id = "water_300_liquid"
+tolerance = 1e-05
+source = """NeqSim commit d9957c3 `SystemSrkCPAstatoilAndersonMixing`, pure water at 300 K and 10 bara. The capture's Newton-fallback count equals its Anderson-converged count on this state."""
+[cases.inputs]
+components = ["water"]
+T = 300.0
+P = 1000000.0
+z = [1.0]
+compressed_phase = "liquid"
+[cases.expected]
+z_factor = 0.007193414284372931
+ln_phi = [-5.638854376366802]
+h_res = -43359.05168405586
+s_res = -97.64613128046534

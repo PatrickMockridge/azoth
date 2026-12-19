@@ -18,7 +18,7 @@ use crate::alpha_term::{
 };
 use crate::association::{
     Association, AssociationCubic, AssociationRecord, CpaFitted, NON_ASSOCIATING, R,
-    SiteDerivatives,
+    SiteDerivatives, SiteSolver,
 };
 use crate::cubic::Cubic;
 use crate::mixing_rule::{MixingRule, SoreideWhitsonRole, UMR_HWFC};
@@ -1491,6 +1491,20 @@ impl Mixture {
         x: &[f64],
         side: RootSide,
     ) -> Result<PhaseState> {
+        self.phase_state_with_site_solver(reduced, x, side, SiteSolver::Nested)
+    }
+
+    /// The same phase state with a chosen site-fraction iteration.
+    ///
+    /// # Errors
+    /// As [`Self::phase_state`].
+    pub fn phase_state_with_site_solver(
+        &self,
+        reduced: &ReducedParameters,
+        x: &[f64],
+        side: RootSide,
+        site_solver: SiteSolver,
+    ) -> Result<PhaseState> {
         if !self.volume_translation.is_empty() {
             return self.translated_phase_state(reduced, x, side);
         }
@@ -1522,11 +1536,13 @@ impl Mixture {
             (Some(association), Some(furst)) => {
                 self.electrolyte_cpa_root(reduced, x, &association, furst, side)?
             }
-            (Some(association), None) => self.associating_root(reduced, x, &association, side)?,
+            (Some(association), None) => {
+                self.associating_root(reduced, x, &association, side, site_solver)?
+            }
             (None, Some(furst)) => self.furst_root(reduced, x, furst, side)?,
             (None, None) => seed,
         };
-        self.phase_state_at(reduced, x, z)
+        self.phase_state_at_with_site_solver(reduced, x, z, site_solver)
     }
 
     /// The root of an associating mixture's equation of state.
@@ -1564,6 +1580,7 @@ impl Mixture {
         x: &[f64],
         association: &Association,
         side: RootSide,
+        site_solver: SiteSolver,
     ) -> Result<f64> {
         let (a_mix, b_mix) = self.mixture_parameters(reduced, x);
         // The cubic's own root for this side is the seed, and its ordering is what picks
@@ -1581,7 +1598,7 @@ impl Mixture {
         // already returns, so this needs no derivative call of its own.
         let residual = |z: f64| -> Result<f64> {
             let v = z * r * t / p;
-            let state = association.solve(&covolumes, x, v, t)?;
+            let state = association.solve_with(&covolumes, x, v, t, site_solver)?;
             let p_assoc = -r * t * state.d_helmholtz_dv;
             let cubic =
                 z - z / (z - b_mix) + a_mix * z / ((z + delta1 * b_mix) * (z + delta2 * b_mix));
@@ -1853,6 +1870,20 @@ impl Mixture {
         x: &[f64],
         z: f64,
     ) -> Result<PhaseState> {
+        self.phase_state_at_with_site_solver(reduced, x, z, SiteSolver::Nested)
+    }
+
+    /// The same state at an already-solved `z` with a chosen site-fraction iteration.
+    ///
+    /// # Errors
+    /// As [`Self::phase_state_at`].
+    pub fn phase_state_at_with_site_solver(
+        &self,
+        reduced: &ReducedParameters,
+        x: &[f64],
+        z: f64,
+        site_solver: SiteSolver,
+    ) -> Result<PhaseState> {
         let n = self.len();
         if x.len() != n {
             return Err(AzothError::invalid_input(
@@ -1950,7 +1981,7 @@ impl Mixture {
                 .map(|b| b * r_t / reduced.pressure)
                 .collect();
             let v = z * r_t / reduced.pressure;
-            let state = association.solve(&covolumes, x, v, reduced.t_kelvin)?;
+            let state = association.solve_with(&covolumes, x, v, reduced.t_kelvin, site_solver)?;
             for (value, addition) in ln_phi.iter_mut().zip(&state.ln_phi) {
                 *value += addition;
             }

@@ -59,6 +59,7 @@ def cpa_phase(
     *,
     rdf_form: str = "carnahan_starling",
     cpa_alpha: str = "fitted",
+    site_solver: str = "nested",
 ) -> CpaPhaseState:
     """One CPA phase's state at a temperature, pressure and composition.
 
@@ -111,7 +112,11 @@ def cpa_phase(
     reduced = reduced_parameters(mixture, t_si, p_si)
     warnings.extend(reduced.warnings)
     state = phase_state(
-        reduced, mixture.effective_kij(reduced.t_kelvin), list(z), liquid=_PHASES[compressed_phase]
+        reduced,
+        mixture.effective_kij(reduced.t_kelvin),
+        list(z),
+        liquid=_PHASES[compressed_phase],
+        site_solver=site_solver,
     )
 
     r_t = R * t_si

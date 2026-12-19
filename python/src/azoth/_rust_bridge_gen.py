@@ -677,6 +677,7 @@ from azoth.core.result import (
     SrkAlphaAbResult,
     SrkCpaPhaseResult,
     SrkCpaSimplifiedPhaseResult,
+    SrkCpaStatoilAndersonPhaseResult,
     SrkCpaStatoilPhaseResult,
     SrkDepartureResult,
     SrkKappaResult,
@@ -1348,6 +1349,7 @@ __all__ = [
     "srk_alpha_ab",
     "srk_cpa_phase",
     "srk_cpa_simplified_phase",
+    "srk_cpa_statoil_anderson_phase",
     "srk_cpa_statoil_phase",
     "srk_departure",
     "srk_kappa",
@@ -8290,6 +8292,25 @@ def srk_cpa_simplified_phase(components: list[str], T: Q, P: Q, z: list[float], 
         compressed_phase,
     )
     return SrkCpaSimplifiedPhaseResult(
+        z_factor=result.z_factor,
+        ln_phi=tuple(result.ln_phi),
+        h_res=from_si(result.h_res.magnitude_si, result.h_res.unit),
+        s_res=from_si(result.s_res.magnitude_si, result.s_res.unit),
+        warnings=_warnings(result.warnings),
+    )
+
+
+def srk_cpa_statoil_anderson_phase(components: list[str], T: Q, P: Q, z: list[float], compressed_phase: str) -> SrkCpaStatoilAndersonPhaseResult:
+    """``eos.srk_cpa_statoil_anderson_phase``, computed in Rust."""
+    spec = _models_gen.model("eos.srk_cpa_statoil_anderson_phase")
+    result = _core.srk_cpa_statoil_anderson_phase(
+        list(components),
+        input_to_si(spec, "T", T),
+        input_to_si(spec, "P", P),
+        list(z),
+        compressed_phase,
+    )
+    return SrkCpaStatoilAndersonPhaseResult(
         z_factor=result.z_factor,
         ln_phi=tuple(result.ln_phi),
         h_res=from_si(result.h_res.magnitude_si, result.h_res.unit),
