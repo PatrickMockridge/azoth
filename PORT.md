@@ -5,7 +5,7 @@ Do not edit. A row is checked when every class it names is named by a spec.
 
 - open rows: 2
 - open classes: 31
-- remaining not-ported columns: 28
+- remaining not-ported columns: 20
 
 ## Tier 4 — batch 4.1 (9682 loc)
 
@@ -13,7 +13,7 @@ Do not edit. A row is checked when every class it names is named by a spec.
 
 ## Tier 4 — batch 4.2 (3458 loc)
 
-- [ ] [L] [solver] SAFT — `ComponentPCSAFT`, `ComponentPCSAFTa`, `ComponentSAFTVRMie`, `PhasePCSAFTRahmat`, `PhasePCSAFTa`, `SystemPCSAFT`, `SystemPCSAFTa`, `SystemSAFTVRMie`
+- [ ] [L] [solver] SAFT — `ComponentPCSAFT`, `ComponentPCSAFTa`, `ComponentSAFTVRMie`, `PhasePCSAFTRahmat`, `PhasePCSAFTa`, `SystemPCSAFT`, `SystemPCSAFTa`, `SystemSAFTVRMie` (2/8 covered)
 
 ## Blocked
 
@@ -80,16 +80,8 @@ No checkbox: these classes are plumbing, dead, or excluded.
 - [ ] neqsim/COMP.csv.Href `Component`
 - [ ] neqsim/COMP.csv.FORMATIONENTHALPYSOURCE
 - [ ] neqsim/COMP.csv.STDDENS `physicalproperties/`
-- [ ] neqsim/COMP.csv.associationboundingvolume_PCSAFT `PhasePCSAFTa`
-- [ ] neqsim/COMP.csv.associationenergy_PCSAFT `PhasePCSAFTa`
-- [ ] neqsim/COMP.csv.associationenergy_SAFTVRMie `PhaseSAFTVRMie`
-- [ ] neqsim/COMP.csv.associationvolume_SAFTVRMie `PhaseSAFTVRMie`
 - [ ] neqsim/COMP.csv.UMRCPA_assocScheme `ComponentUMRCPA`
 - [ ] neqsim/COMP_EXT.csv.STDDENS `SystemThermo.getFlowRate`
-- [ ] neqsim/COMP_EXT.csv.associationboundingvolume_PCSAFT `PhasePCSAFTa`
-- [ ] neqsim/COMP_EXT.csv.associationenergy_PCSAFT `PhasePCSAFTa`
-- [ ] neqsim/COMP_EXT.csv.associationenergy_SAFTVRMie `PhaseSAFTVRMie`
-- [ ] neqsim/COMP_EXT.csv.associationvolume_SAFTVRMie `PhaseSAFTVRMie`
 - [ ] neqsim/AdsorptionParameters.csv.eps `LangmuirAdsorption.loadParameters`
 - [ ] neqsim/AdsorptionParameters.csv.z0 `loadParameters`
 - [ ] neqsim/AdsorptionParameters.csv.beta `PotentialTheoryAdsorption.readDBParameters`

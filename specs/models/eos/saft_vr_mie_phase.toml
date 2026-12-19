@@ -11,21 +11,32 @@ assumptions = [
     "`g_hs` and the dispersion's `eta` derivatives are taken by **central difference** at a relative step of `1e-5`, as NeqSim takes them. The model's own last digits are that difference's arithmetic.",
     "`h_res`/`s_res` are `Z - 1 - T d(A^R/(RT))/dT` at constant volume, differentiated analytically, and `PhaseSAFTVRMie.dF_HC_SAFTdT` is the oracle for them since `#3830` added the chain contact value's temperature route. No `cp_res`: the second derivative is not derived.",
     "the volume solves `P/(RT) = 1/v + eta f_eta/v`, and the slope it divides by is a difference of that difference at a relative step of `1e-4` - ten times NeqSim's, because the inner difference's cancellation owns the slope at `1e-5`.",
-    "**no association term.** SAFT-VR-Mie's associating variant is a different class, so a fluid whose components carry sites is refused rather than given an association computed over nothing.",
+    "**association uses the Dufal integral**: `Delta_ij = (exp(eps_HB_ij/(RT))-1) N_A K_HB_ij I(T/eps_disp_ij, rho*)`; arithmetic cross energy, geometric cross volume and dispersion energy, `I` the Dufal 2015 polynomial. Site masks are `PhaseSAFTVRMie`'s, including `3B`.",
+    "a component associates under the class's test: sites above zero, non-zero energy (PCSAFT fallback when SAFT-VR-Mie is zero), VR or PCSAFT bond volume non-zero, Mie sigma above zero. Strength uses the VR bond volume alone.",
+    "sites solve `X_A = 1/(1 + sum_j n_j Delta_AB X_B/V)` at tolerance `1e-14` and 500 sweeps. `F_assoc = sum_i n_i sum_A (ln X_A - X_A/2 + 1/2)`; `dF/dV = (1/(2V))(1 - V d ln I/dV) hcpatot`; `dF/dn_i = sum_A ln X_A - (hcpatot/2) d ln I/dn_i`.",
+    "`ln phi` is the total-energy identity for a pure fluid; a mixture adds the association composition derivative. `T dF_assoc/dT` is a central difference at `T +- 2e-4 T`, re-solving sites at fixed volume, as NeqSim takes it.",
 ]
 references = [
     "Lafitte, T.; Apostolakou, A.; Avendano, C.; Galindo, A.; Adjiman, C. S.; Muller, E. A.; Jackson, G. (2013). \"Accurate statistical associating fluid theory for chain molecules formed from Mie segments.\" The Journal of Chemical Physics 139(15), 154504. DOI 10.1063/1.4819786",
-    "NeqSim master, `PhaseSAFTVRMie.java` / `ComponentSAFTVRMie.java`, Apache-2.0, commit d9957c3fe5cad6a209326be03cb62c761425e4e7.",
+    "Dufal, M.; Lafitte, T.; Haslam, A. J.; Galindo, A.; Jackson, G.; Moore, P. (2015). \"The A in SAFT: developing the contribution of association to the Helmholtz free energy within a Wertheim TPT1 treatment of generic Mie fluids.\" Molecular Physics 113(9-10), 948-984. DOI 10.1080/00268976.2015.1029027",
+    "NeqSim master, commit 1c7032b2a4e9c9494b2bd131f116dc0f424300c7, `PhaseSAFTVRMie.java` / `ComponentSAFTVRMie.java` / `SystemSAFTVRMie.java`, Apache-2.0.",
 ]
 [source]
-standard = "Lafitte, T. et al. (2013)"
-edition = "The variable-range Mie potential in a statistical associating fluid theory, without its association term: a chain term from the hard-sphere pair correlation and a third-order perturbation expansion in the dispersion."
+standard = "Lafitte, T. et al. (2013); Dufal, M. et al. (2015)"
+edition = "The variable-range Mie potential in a statistical associating fluid theory with its Wertheim association contribution: a chain term from the hard-sphere pair correlation, a third-order perturbation expansion in the dispersion, and the Dufal association integral."
 doi = "10.1063/1.4819786"
 
 [source.neqsim]
 class = "PhaseSAFTVRMie"
-members = ["PhaseSAFTVRMie"]
-commit = "d9957c3fe5cad6a209326be03cb62c761425e4e7"
+members = [
+    "PhaseSAFTVRMie",
+    "ComponentSAFTVRMie.getXsiteAssoc",
+    "ComponentSAFTVRMie.getAssociationEnergySAFTVRMie",
+    "ComponentSAFTVRMie.getAssociationVolumeSAFTVRMie",
+    "SystemSAFTVRMie",
+    "SystemSAFTVRMie.addComponent",
+]
+commit = "1c7032b2a4e9c9494b2bd131f116dc0f424300c7"
 
 [inputs]
 [inputs.components]

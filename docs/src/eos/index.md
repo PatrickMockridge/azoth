@@ -315,7 +315,7 @@ The calculations above are equations; these are *procedures*. A model's spec fix
 | [`eos.reservoir_mercury_estimator`](./reservoir_mercury_estimator.md) | `trace_mercury_dilute_solution` | NeqSim master `ReservoirMercuryEstimator` |
 | [`eos.reservoir_mercury_saturation_temperature`](./reservoir_mercury_saturation_temperature.md) | `sulfide_limit_temperature_bisection` | NeqSim master `ReservoirMercuryEstimator` |
 | [`eos.rk_phase`](./rk_phase.md) | `direct composition` | NeqSim master `SystemRKEos` |
-| [`eos.saft_vr_mie_phase`](./saft_vr_mie_phase.md) | `direct composition` | Lafitte, T. et al. (2013) |
+| [`eos.saft_vr_mie_phase`](./saft_vr_mie_phase.md) | `direct composition` | Lafitte, T. et al. (2013); Dufal, M. et al. (2015) |
 | [`eos.salt_precipitation`](./salt_precipitation.md) | `removal_extent_bisection` | NeqSim master `MultiSaltPrecipitation` |
 | [`eos.saturate_with_water`](./saturate_with_water.md) | `water_flood_then_dissolved_amount` | NeqSim master `SaturateWithWater` |
 | [`eos.scale_control_assessor`](./scale_control_assessor.md) | `direct composition` | NeqSim master `ScaleControlAssessor` |

@@ -518,9 +518,8 @@ fn the_pure_fugacity_coefficient_is_neqsims() {
         "methane ln phi = {ln_phi}"
     );
 
-    // **A mixture is refused**, because the identity above is the *pure* branch: for a
-    // mixture NeqSim sums three analytic per-component derivatives, and the pure formula
-    // would be right only where `m_bar` is one.
+    // **A mixture is refused** by the pure helper: the identity above is the *pure*
+    // branch, and `ln_phi` carries the mixture's per-component derivative.
     let error = ln_phi_pure(
         &[methane(), n_butane()],
         &[0.6, 0.4],
@@ -529,8 +528,8 @@ fn the_pure_fugacity_coefficient_is_neqsims() {
     )
     .expect_err("a mixture has no pure coefficient");
     assert!(
-        error.to_string().contains("not derived"),
-        "the refusal should say the mixture's derivative is not derived: {error}"
+        error.to_string().contains("use ln_phi"),
+        "the refusal should point to the mixture helper: {error}"
     );
 }
 

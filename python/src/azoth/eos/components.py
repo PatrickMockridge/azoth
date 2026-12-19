@@ -619,6 +619,16 @@ class DatabankEntry:
     sigma_mie: float
     #: SAFT-VR-Mie's segment energy over Boltzmann's constant, ``epsilon/k``, in K.
     epsik_mie: float
+    #: The association scheme name exactly as the table states it.
+    association_scheme: str
+    #: PC-SAFT association energy, in K.
+    association_energy_pcsaft: float
+    #: PC-SAFT association volume, dimensionless.
+    association_volume_pcsaft: float
+    #: SAFT-VR-Mie association energy, in K.
+    association_energy_saftvrmie: float
+    #: SAFT-VR-Mie bond volume, in m^3.
+    association_volume_saftvrmie: float
     #: ``LJDIAMETER``, the Lennard-Jones molecular diameter, in ångströms.
     #:
     #: The Fürst electrolyte reads it twice over: for a **neutral** it is the diameter its
@@ -1018,6 +1028,11 @@ def _parse_table(text: str, source: str, first_wins: bool) -> dict[str, Databank
             m_mie=float(row["msaftvrmie"]),
             sigma_mie=float(row["sigma_saft_vr_mie_m"]),
             epsik_mie=float(row["epsiksaftvrmie"]),
+            association_scheme=row["associationscheme"].strip(),
+            association_energy_pcsaft=float(row["associationenergy_pcsaft"] or 0.0),
+            association_volume_pcsaft=float(row["associationboundingvolume_pcsaft"] or 0.0),
+            association_energy_saftvrmie=float(row["associationenergy_saftvrmie"] or 0.0),
+            association_volume_saftvrmie=float(row["associationvolume_saftvrmie"] or 0.0),
             henry=HenryRecord(
                 h0=float(row["henrycoef1"]),
                 h1=float(row["henrycoef2"]),
@@ -2110,6 +2125,11 @@ def entry(name: str, *, card: keycard.Keycard | None = None) -> DatabankEntry:
             m_mie=0.0,
             sigma_mie=0.0,
             epsik_mie=0.0,
+            association_scheme="",
+            association_energy_pcsaft=0.0,
+            association_volume_pcsaft=0.0,
+            association_energy_saftvrmie=0.0,
+            association_volume_saftvrmie=0.0,
             citation=None,
             source="keycard",
         )

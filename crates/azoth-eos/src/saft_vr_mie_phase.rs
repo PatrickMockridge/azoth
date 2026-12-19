@@ -15,6 +15,7 @@ use crate::mixture::RootSide;
 use crate::pcsaft::AVOGADRO;
 use crate::results::SaftVrMiePhaseResult;
 use crate::saft_vr_mie::{self, MieComponent};
+use crate::saft_vr_mie_association::{MieAssociation, MieAssociationComponent, MieSiteScheme};
 use crate::volume_solve;
 
 /// A solved SAFT-VR-Mie volume.
@@ -44,6 +45,23 @@ pub struct MieVolume {
 /// in question and the last digit of any root here is the arithmetic.
 const SLOPE_STEP: f64 = 1.0e-4;
 
+/// The pressure over `R T`, including the association contribution.
+///
+/// # Errors
+/// As [`crate::saft_vr_mie::pressure_over_rt`] and
+/// [`crate::saft_vr_mie_association::MieAssociation::solve`].
+pub fn pressure_over_rt_with_association(
+    components: &[MieComponent],
+    association: &MieAssociation,
+    x: &[f64],
+    t: f64,
+    v: f64,
+) -> Result<f64> {
+    let base = saft_vr_mie::pressure_over_rt(components, x, t, v)?;
+    let state = association.solve(components, x, t, v)?;
+    Ok(base - state.d_helmholtz_dv)
+}
+
 /// Solve `P_calc(v) = p` for the molar volume, in m^3/mol.
 ///
 /// The packing fraction reaches one at `v = (pi/6) N_A md3`, where every hard-sphere term
@@ -63,6 +81,21 @@ pub fn molar_volume(
     p: f64,
     side: RootSide,
 ) -> Result<MieVolume> {
+    molar_volume_with_association(components, &MieAssociation::empty(), x, t, p, side)
+}
+
+/// Solve the volume with the association contribution in the pressure.
+///
+/// # Errors
+/// As [`molar_volume`].
+pub fn molar_volume_with_association(
+    components: &[MieComponent],
+    association: &MieAssociation,
+    x: &[f64],
+    t: f64,
+    p: f64,
+    side: RootSide,
+) -> Result<MieVolume> {
     if !p.is_finite() || p <= 0.0 {
         return Err(AzothError::OutOfRange {
             field: "P".to_string(),
@@ -77,7 +110,7 @@ pub fn molar_volume(
 
     // `P_calc(v) - p` in Pa, and its slope in v from a central difference of the pressure.
     let residual = |v: f64| -> Result<(f64, f64)> {
-        let pressure = saft_vr_mie::pressure_over_rt(components, x, t, v)? * rt;
+        let pressure = pressure_over_rt_with_association(components, association, x, t, v)? * rt;
         let step = SLOPE_STEP * v;
         let (high, low) = (v + step, v - step);
         // **One-sided near the floor**, because a difference that reaches under it is a
@@ -86,11 +119,13 @@ pub fn molar_volume(
         // state with a liquid root that means towards the floor - so the choice is between
         // a one-sided slope and refusing a solve that has a perfectly good answer above it.
         let slope = if low <= floor {
-            let upper = saft_vr_mie::pressure_over_rt(components, x, t, high)? * rt;
+            let upper =
+                pressure_over_rt_with_association(components, association, x, t, high)? * rt;
             (upper - pressure) / step
         } else {
-            let upper = saft_vr_mie::pressure_over_rt(components, x, t, high)? * rt;
-            let lower = saft_vr_mie::pressure_over_rt(components, x, t, low)? * rt;
+            let upper =
+                pressure_over_rt_with_association(components, association, x, t, high)? * rt;
+            let lower = pressure_over_rt_with_association(components, association, x, t, low)? * rt;
             (upper - lower) / (2.0 * step)
         };
         Ok((pressure - p, slope))
@@ -127,30 +162,42 @@ pub fn molar_volume(
 /// ln phi = f + Z - 1 - ln Z
 /// ```
 ///
-/// **The mixture branch is not this.** NeqSim sums three analytic per-component derivatives
-/// there (`dF_HC_SAFTdN + dF_DISP_SAFTdN + dFCPAdN`), and the dispersion's is a pair sum
-/// whose cross parameters depend on both compositions. That is not ported, and a mixture is
-/// refused rather than given the pure formula - which is right only at `m_bar = 1` and
-/// silently wrong otherwise.
+/// **The mixture branch is not this.** NeqSim sums analytic per-component derivatives
+/// there; use [`ln_phi`] for a mixture rather than the pure identity, which is right only
+/// at `m_bar = 1` and silently wrong otherwise.
 ///
 /// # Errors
 /// * [`AzothError::InvalidInput`] if more than one component is given.
 /// * [`AzothError::OutOfRange`] if the state's compressibility is not positive, where the
 ///   logarithm is not defined.
 pub fn ln_phi_pure(components: &[MieComponent], x: &[f64], t: f64, v: f64) -> Result<f64> {
+    ln_phi_pure_with_association(components, &MieAssociation::empty(), x, t, v)
+}
+
+/// The pure-component fugacity coefficient with association.
+///
+/// # Errors
+/// As [`ln_phi_pure`].
+pub fn ln_phi_pure_with_association(
+    components: &[MieComponent],
+    association: &MieAssociation,
+    x: &[f64],
+    t: f64,
+    v: f64,
+) -> Result<f64> {
     if components.len() != 1 {
         return Err(AzothError::invalid_input(
             "components",
             format!(
                 "this is the pure component's fugacity coefficient and {} components were \
-                 given. The mixture's is NeqSim's `dF_DISP_SAFTdN`, a pair sum whose cross \
-                 parameters depend on both compositions, and it is not derived",
+                 given; use ln_phi for a mixture",
                 components.len()
             ),
         ));
     }
     let s = saft_vr_mie::state(components, x, t, v)?;
-    let z = saft_vr_mie::pressure_over_rt(components, x, t, v)? * v;
+    let assoc = association.solve(components, x, t, v)?;
+    let z = pressure_over_rt_with_association(components, association, x, t, v)? * v;
     if !z.is_finite() || z <= 0.0 {
         return Err(AzothError::OutOfRange {
             field: "Z".to_string(),
@@ -160,7 +207,7 @@ pub fn ln_phi_pure(components: &[MieComponent], x: &[f64], t: f64, v: f64) -> Re
                 .to_string(),
         });
     }
-    Ok(s.f() + z - 1.0 - z.ln())
+    Ok(s.f() + assoc.helmholtz_rt + z - 1.0 - z.ln())
 }
 
 /// Every component's fugacity coefficient at a state, as `ln phi`.
@@ -170,7 +217,7 @@ pub fn ln_phi_pure(components: &[MieComponent], x: &[f64], t: f64, v: f64) -> Re
 ///
 /// - **One component** is the identity `dF/dN = F/n - v dF/dV`, which is `f + Z - 1`, so
 ///   the result is `f + Z - 1 - ln Z`.
-/// - **A mixture** sums two analytic per-component derivatives. The hard-sphere and chain
+/// - **A mixture** sums the analytic per-component derivatives. The hard-sphere and chain
 ///   part is
 ///   `m_i a_hs + m_bar a_hs' eta_i - (m_i - 1) ln g_hs - m_min1 (g_hs'/g_hs) eta_i`,
 ///   which is the *same* expression PC-SAFT's composition derivative reduces to - the only
@@ -182,16 +229,31 @@ pub fn ln_phi_pure(components: &[MieComponent], x: &[f64], t: f64, v: f64) -> Re
 /// `eta_i = (pi/6) N_A m_i d_i^3/v` is the packing fraction's own derivative, and the `eta`
 /// derivatives of `g_hs` and of the dispersion are the central differences NeqSim takes.
 ///
-/// No association term: SAFT-VR-Mie's association is not in this port's scope, and a
-/// mixture whose components have sites would need `dFCPAdN` beside these.
+/// The association derivative `dF_assoc/dn_i` is added from
+/// [`crate::saft_vr_mie_association`]; it is zero when no component has active sites.
 ///
 /// # Errors
 /// * [`AzothError::OutOfRange`] if the compressibility is not positive, or the state is not
 ///   one.
 /// * [`AzothError::InvalidInput`] as [`saft_vr_mie::state`].
 pub fn ln_phi(components: &[MieComponent], x: &[f64], t: f64, v: f64) -> Result<Vec<f64>> {
+    ln_phi_with_association(components, &MieAssociation::empty(), x, t, v)
+}
+
+/// Every component's fugacity coefficient with association.
+///
+/// # Errors
+/// As [`ln_phi`].
+pub fn ln_phi_with_association(
+    components: &[MieComponent],
+    association: &MieAssociation,
+    x: &[f64],
+    t: f64,
+    v: f64,
+) -> Result<Vec<f64>> {
     let state = saft_vr_mie::state(components, x, t, v)?;
-    let z = saft_vr_mie::pressure_over_rt(components, x, t, v)? * v;
+    let assoc = association.solve(components, x, t, v)?;
+    let z = pressure_over_rt_with_association(components, association, x, t, v)? * v;
     if !z.is_finite() || z <= 0.0 {
         return Err(AzothError::OutOfRange {
             field: "Z".to_string(),
@@ -202,7 +264,7 @@ pub fn ln_phi(components: &[MieComponent], x: &[f64], t: f64, v: f64) -> Result<
         });
     }
     if components.len() == 1 {
-        return Ok(vec![state.f() + z - 1.0 - z.ln()]);
+        return Ok(vec![state.f() + assoc.helmholtz_rt + z - 1.0 - z.ln()]);
     }
 
     let eta = state.eta;
@@ -234,7 +296,7 @@ pub fn ln_phi(components: &[MieComponent], x: &[f64], t: f64, v: f64) -> Result<
             - state.m_minus_1 * g_eta / state.g_hs * eta_i;
         let dispersion_i =
             component.m * (2.0 * rows[i] - a_disp) + state.m_bar * dispersion_eta * eta_i;
-        out.push(hard_chain + dispersion_i - z.ln());
+        out.push(hard_chain + dispersion_i + assoc.d_helmholtz_dn[i] - z.ln());
     }
     Ok(out)
 }
@@ -261,10 +323,34 @@ pub fn departure(
     v: f64,
     compressibility: f64,
 ) -> Result<(f64, f64)> {
+    departure_with_association(
+        components,
+        &MieAssociation::empty(),
+        x,
+        t,
+        v,
+        compressibility,
+    )
+}
+
+/// The residual enthalpy and entropy with association.
+///
+/// # Errors
+/// As [`departure`].
+pub fn departure_with_association(
+    components: &[MieComponent],
+    association: &MieAssociation,
+    x: &[f64],
+    t: f64,
+    v: f64,
+    compressibility: f64,
+) -> Result<(f64, f64)> {
     let state = saft_vr_mie::state(components, x, t, v)?;
-    let t_d_f = saft_vr_mie::t_d_helmholtz_rt_dt(components, x, t, &state)?;
+    let assoc = association.solve(components, x, t, v)?;
+    let t_d_f = saft_vr_mie::t_d_helmholtz_rt_dt(components, x, t, &state)?
+        + association.t_d_helmholtz_dt(components, x, t, v, &assoc)?;
     let h_over_rt = compressibility - 1.0 - t_d_f;
-    let s_over_r = compressibility.ln() - t_d_f - state.f();
+    let s_over_r = compressibility.ln() - t_d_f - (state.f() + assoc.helmholtz_rt);
     Ok((h_over_rt, s_over_r))
 }
 
@@ -275,8 +361,9 @@ pub fn departure(
 ///   SAFT-VR-Mie set - which the table spells as zeros in `m`, `sigma` and `epsilon/k`, 337
 ///   of its 350 rows. `lambda_r` is the standard `12` on exactly those and a fitted
 ///   exponent on the 12 that have a set; `lambda_a` is `6` on 349, so it marks nothing.
-pub fn parameters_of(names: &[&str]) -> Result<Vec<MieComponent>> {
+pub fn parameters_of(names: &[&str]) -> Result<(Vec<MieComponent>, MieAssociation)> {
     let mut out = Vec::with_capacity(names.len());
+    let mut association = Vec::with_capacity(names.len());
     for name in names {
         let entry = crate::databank::entry(name, None)?;
         out.push(MieComponent {
@@ -286,8 +373,17 @@ pub fn parameters_of(names: &[&str]) -> Result<Vec<MieComponent>> {
             sigma: entry.sigma_mie,
             epsik: entry.epsik_mie,
         });
+        association.push(MieAssociationComponent::from_databank(
+            entry.association_sites as usize,
+            MieSiteScheme::from_name(&entry.association_scheme),
+            entry.sigma_mie,
+            entry.association_energy_pcsaft,
+            entry.association_volume_pcsaft,
+            entry.association_energy_saftvrmie,
+            entry.association_volume_saftvrmie,
+        ));
     }
-    Ok(out)
+    Ok((out, MieAssociation::new(association)))
 }
 
 /// `eos.saft_vr_mie_phase`: the phase state SAFT-VR-Mie gives at a temperature and a
@@ -323,9 +419,9 @@ pub fn saft_vr_mie_phase(
     )?;
 
     let names: Vec<&str> = components.iter().map(String::as_str).collect();
-    let parameters = parameters_of(&names)?;
+    let (parameters, association) = parameters_of(&names)?;
     let side = side_of(compressed_phase)?;
-    let mut result = phase_state_of(&parameters, t, p, z, side)?;
+    let mut result = phase_state_of_with_association(&parameters, &association, t, p, z, side)?;
     warnings.extend(result.warnings);
     result.warnings = warnings;
     Ok(result)
@@ -360,6 +456,21 @@ pub fn phase_state_of(
     z: &[f64],
     side: RootSide,
 ) -> Result<SaftVrMiePhaseResult> {
+    phase_state_of_with_association(components, &MieAssociation::empty(), t, p, z, side)
+}
+
+/// The same state with association.
+///
+/// # Errors
+/// As [`phase_state_of`].
+pub fn phase_state_of_with_association(
+    components: &[MieComponent],
+    association: &MieAssociation,
+    t: ThermodynamicTemperature,
+    p: Pressure,
+    z: &[f64],
+    side: RootSide,
+) -> Result<SaftVrMiePhaseResult> {
     let n = components.len();
     if z.len() != n {
         return Err(AzothError::invalid_input(
@@ -382,12 +493,13 @@ pub fn phase_state_of(
         ));
     }
 
-    let solved = molar_volume(components, z, t.value, p.value, side)?;
-    let (h_over_rt, s_over_r) = departure(components, z, t.value, solved.v, solved.z)?;
+    let solved = molar_volume_with_association(components, association, z, t.value, p.value, side)?;
+    let (h_over_rt, s_over_r) =
+        departure_with_association(components, association, z, t.value, solved.v, solved.z)?;
     let r_t = R * t.value;
     Ok(SaftVrMiePhaseResult {
         z_factor: solved.z,
-        ln_phi: ln_phi(components, z, t.value, solved.v)?,
+        ln_phi: ln_phi_with_association(components, association, z, t.value, solved.v)?,
         v: cubic_meters_per_mole(solved.v),
         h_res: azoth_core::units::joules_per_mole(h_over_rt * r_t),
         s_res: azoth_core::units::joules_per_mole_kelvin(s_over_r * R),

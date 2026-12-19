@@ -292,6 +292,8 @@ pub struct Entry {
     pub rackett_z: f64,
     /// `associationsites`, the table's raw site count for the UMR-CPA Rackett-Z zero guard.
     pub association_sites: f64,
+    /// `associationscheme`, the table's raw scheme name.
+    pub association_scheme: String,
     /// `racketZCPA`, the SRK-CPA Rackett compressibility, read by the UMR-CPA translation
     /// when `UMRCPA_racketZ` is zero.
     pub racket_z_cpa: f64,
@@ -496,6 +498,18 @@ pub struct Entry {
     pub sigma_mie: f64,
     /// SAFT-VR-Mie's segment energy over Boltzmann's constant, `epsilon/k`, in K.
     pub epsik_mie: f64,
+    /// PC-SAFT association energy, in K: NeqSim's `associationenergy_PCSAFT`. Zero where
+    /// the row carries no fit.
+    pub association_energy_pcsaft: f64,
+    /// PC-SAFT association volume, dimensionless: NeqSim's
+    /// `associationboundingvolume_PCSAFT`.
+    pub association_volume_pcsaft: f64,
+    /// SAFT-VR-Mie association energy, in K: NeqSim's `associationenergy_SAFTVRMie`.
+    /// Zero is both an absent fit and a zero one; the component's sites decide whether
+    /// association runs.
+    pub association_energy_saftvrmie: f64,
+    /// SAFT-VR-Mie bond volume, in m^3: NeqSim's `associationvolume_SAFTVRMie`.
+    pub association_volume_saftvrmie: f64,
     /// The ionic charge, in units of the elementary charge; zero for a neutral.
     ///
     /// **Zero does not mean "not an ion".** Four rows the table classes [`ION`] carry
@@ -1719,6 +1733,10 @@ fn parse_components_text(text: &str, first_wins: bool) -> Result<HashMap<String,
         "msaftvrmie",
         "sigma_saft_vr_mie_m",
         "epsiksaftvrmie",
+        "associationboundingvolume_pcsaft",
+        "associationenergy_pcsaft",
+        "associationenergy_saftvrmie",
+        "associationvolume_saftvrmie",
         "acpa_srk",
         "bcpa_srk",
         "mcpa_srk",
@@ -1869,6 +1887,11 @@ fn parse_components_text(text: &str, first_wins: bool) -> Result<HashMap<String,
                     "associationsites",
                     row,
                 )?,
+                association_scheme: record
+                    .get(index["associationscheme"])
+                    .unwrap_or("")
+                    .trim()
+                    .to_string(),
                 racket_z_cpa: number(&record, index["racketzcpa"], "racketzcpa", row)?,
                 umr_cpa_racket_z: number(&record, index["umrcpa_racketz"], "umrcpa_racketz", row)?,
                 liqvisc: [
@@ -2096,6 +2119,30 @@ fn parse_components_text(text: &str, first_wins: bool) -> Result<HashMap<String,
                     row,
                 )?,
                 epsik_mie: number(&record, index["epsiksaftvrmie"], "epsiksaftvrmie", row)?,
+                association_energy_pcsaft: optional_number(
+                    &record,
+                    index["associationenergy_pcsaft"],
+                    "associationenergy_pcsaft",
+                    row,
+                )?,
+                association_volume_pcsaft: optional_number(
+                    &record,
+                    index["associationboundingvolume_pcsaft"],
+                    "associationboundingvolume_pcsaft",
+                    row,
+                )?,
+                association_energy_saftvrmie: optional_number(
+                    &record,
+                    index["associationenergy_saftvrmie"],
+                    "associationenergy_saftvrmie",
+                    row,
+                )?,
+                association_volume_saftvrmie: optional_number(
+                    &record,
+                    index["associationvolume_saftvrmie"],
+                    "associationvolume_saftvrmie",
+                    row,
+                )?,
                 ionic_charge: number(&record, index["ioniccharge"], "ioniccharge", row)?,
                 deshmukh_mather_diameter: number(
                     &record,
@@ -2451,6 +2498,7 @@ pub fn entry(name: &str, overlay: Option<&Overlay>) -> Result<Entry> {
                 // a zero column too.
                 rackett_z: over.rackett_z.unwrap_or_default(),
                 association_sites: 0.0,
+                association_scheme: String::new(),
                 racket_z_cpa: 0.0,
                 umr_cpa_racket_z: 0.0,
                 // An absent set is a model of zero - NeqSim's own default branch, and the
@@ -2503,6 +2551,10 @@ pub fn entry(name: &str, overlay: Option<&Overlay>) -> Result<Entry> {
                 m_mie: 0.0,
                 sigma_mie: 0.0,
                 epsik_mie: 0.0,
+                association_energy_pcsaft: 0.0,
+                association_volume_pcsaft: 0.0,
+                association_energy_saftvrmie: 0.0,
+                association_volume_saftvrmie: 0.0,
                 // Named rather than left blank: a card states a substance a cubic can
                 // describe, and a cubic has no reference state. The activity-coefficient
                 // phases read this, so a blank would have to mean something.
@@ -2574,6 +2626,7 @@ pub fn entry(name: &str, overlay: Option<&Overlay>) -> Result<Entry> {
             // compressibility the volume translation reads.
             rackett_z: over.rackett_z.unwrap_or(base.rackett_z),
             association_sites: base.association_sites,
+            association_scheme: base.association_scheme.clone(),
             racket_z_cpa: base.racket_z_cpa,
             umr_cpa_racket_z: base.umr_cpa_racket_z,
             // The table's, for the reason the PC-SAFT set below is: `ComponentOverride`
@@ -2627,6 +2680,10 @@ pub fn entry(name: &str, overlay: Option<&Overlay>) -> Result<Entry> {
             m_mie: base.m_mie,
             sigma_mie: base.sigma_mie,
             epsik_mie: base.epsik_mie,
+            association_energy_pcsaft: base.association_energy_pcsaft,
+            association_volume_pcsaft: base.association_volume_pcsaft,
+            association_energy_saftvrmie: base.association_energy_saftvrmie,
+            association_volume_saftvrmie: base.association_volume_saftvrmie,
             reference_state: base.reference_state,
             // The table's, for the reason the PC-SAFT set below is: `ComponentOverride` is
             // a closed list, so a card correcting `Tc` does not turn an ion into a cubic.
