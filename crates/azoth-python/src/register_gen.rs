@@ -136,6 +136,7 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<crate::transport_gen::PyEosCgEosPhaseResult>()?;
     m.add_class::<crate::transport_gen::PyEosCgPhaseResult>()?;
     m.add_class::<crate::transport_gen::PyEosCgPropertiesResult>()?;
+    m.add_class::<crate::transport_gen::PyEosCgVuFlashResult>()?;
     m.add_class::<crate::transport_gen::PyEquilibriumSoundSpeedResult>()?;
     m.add_class::<crate::transport_gen::PyErosionPredictionResult>()?;
     m.add_class::<crate::transport_gen::PyFilippovConductivityResult>()?;
@@ -225,6 +226,7 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<crate::transport_gen::PyMercuryFluidConverterResult>()?;
     m.add_class::<crate::transport_gen::PyMercuryHydrocarbonBipResult>()?;
     m.add_class::<crate::transport_gen::PyMercuryPhaseEquilibriumResult>()?;
+    m.add_class::<crate::transport_gen::PyMethaneBwr32PhaseResult>()?;
     m.add_class::<crate::transport_gen::PyMethaneViscosityResult>()?;
     m.add_class::<crate::transport_gen::PyMineralH2sBufferResult>()?;
     m.add_class::<crate::transport_gen::PyMineralMercuryBufferResult>()?;
@@ -253,6 +255,7 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<crate::transport_gen::PyPfctMod86ViscosityResult>()?;
     m.add_class::<crate::transport_gen::PyPhFlashResult>()?;
     m.add_class::<crate::transport_gen::PyPhFlashSingleCompResult>()?;
+    m.add_class::<crate::transport_gen::PyPhFlashVegaResult>()?;
     m.add_class::<crate::transport_gen::PyPhSolidFlashResult>()?;
     m.add_class::<crate::transport_gen::PyPhaseTransportResult>()?;
     m.add_class::<crate::transport_gen::PyPipeBeggsAndBrillsResult>()?;
@@ -284,6 +287,7 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<crate::transport_gen::PyProductionChemicalScaleScenarioResult>()?;
     m.add_class::<crate::transport_gen::PyPsFlashResult>()?;
     m.add_class::<crate::transport_gen::PyPsFlashSingleCompResult>()?;
+    m.add_class::<crate::transport_gen::PyPsFlashVegaResult>()?;
     m.add_class::<crate::transport_gen::PyPsrkPhaseResult>()?;
     m.add_class::<crate::transport_gen::PyPtFlashResult>()?;
     m.add_class::<crate::transport_gen::PyPtPhaseEnvelopeResult>()?;
@@ -334,6 +338,7 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<crate::transport_gen::PySoreideWhitsonAlphaResult>()?;
     m.add_class::<crate::transport_gen::PySoreideWhitsonPhaseResult>()?;
     m.add_class::<crate::transport_gen::PySoundSpeedResult>()?;
+    m.add_class::<crate::transport_gen::PySpanWagnerEosPhaseResult>()?;
     m.add_class::<crate::transport_gen::PySrkAlphaAbResult>()?;
     m.add_class::<crate::transport_gen::PySrkCpaPhaseResult>()?;
     m.add_class::<crate::transport_gen::PySrkDepartureResult>()?;
@@ -389,6 +394,7 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<crate::transport_gen::PyValveScaleDriftResult>()?;
     m.add_class::<crate::transport_gen::PyVanLaarAcidActivityCoefficientsResult>()?;
     m.add_class::<crate::transport_gen::PyVdw1fMixBinaryResult>()?;
+    m.add_class::<crate::transport_gen::PyVegaEosPhaseResult>()?;
     m.add_class::<crate::transport_gen::PyVhFlashResult>()?;
     m.add_class::<crate::transport_gen::PyVhFlashQfuncResult>()?;
     m.add_class::<crate::transport_gen::PyViscosityResult>()?;
@@ -1135,6 +1141,7 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::eos_cg_eos_phase, m)?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::eos_cg_phase, m)?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::eos_cg_properties, m)?)?;
+    m.add_function(wrap_pyfunction!(crate::wrappers_gen::eos_cg_vu_flash, m)?)?;
     m.add_function(wrap_pyfunction!(
         crate::wrappers_gen::equilibrium_sound_speed,
         m
@@ -1386,6 +1393,10 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
         crate::wrappers_gen::mercury_phase_equilibrium,
         m
     )?)?;
+    m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::methane_bwr32_phase,
+        m
+    )?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::methane_viscosity, m)?)?;
     m.add_function(wrap_pyfunction!(
         crate::wrappers_gen::mineral_h2s_buffer,
@@ -1480,6 +1491,7 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
         crate::wrappers_gen::ph_flash_single_comp,
         m
     )?)?;
+    m.add_function(wrap_pyfunction!(crate::wrappers_gen::ph_flash_vega, m)?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::ph_solid_flash, m)?)?;
     m.add_function(wrap_pyfunction!(crate::eos::phase_transport, m)?)?;
     m.add_function(wrap_pyfunction!(
@@ -1544,6 +1556,7 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
         crate::wrappers_gen::ps_flash_single_comp,
         m
     )?)?;
+    m.add_function(wrap_pyfunction!(crate::wrappers_gen::ps_flash_vega, m)?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::psrk_phase, m)?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::pt_flash, m)?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::pt_phase_envelope, m)?)?;
@@ -1675,6 +1688,10 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
         m
     )?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::sound_speed, m)?)?;
+    m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::span_wagner_eos_phase,
+        m
+    )?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::srk_alpha_ab, m)?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::srk_cpa_phase, m)?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::srk_departure, m)?)?;
@@ -1802,6 +1819,7 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
         m
     )?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::vdw1f_mix_binary, m)?)?;
+    m.add_function(wrap_pyfunction!(crate::wrappers_gen::vega_eos_phase, m)?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::vh_flash, m)?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::vh_flash_qfunc, m)?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::viscosity, m)?)?;

@@ -1,0 +1,25 @@
+model = "eos.methane_bwr32_phase"
+[[cases]]
+id = "methane_298k_1bar"
+tolerance = 1e-08
+[cases.inputs]
+T = 298.0
+P = 100000.0
+root = "gas"
+[cases.expected]
+z_factor = 1.0630541740834059
+molar_density = 38.46955384108821
+molar_volume = 0.02599458273238223
+pressure = 100000.0
+[[cases]]
+id = "methane_150k_50bar"
+tolerance = 1e-08
+[cases.inputs]
+T = 150.0
+P = 5000000.0
+root = "liquid"
+[cases.expected]
+z_factor = 3.6857911164474886
+molar_density = 1102.1401838549156
+molar_volume = 0.0009073255967333813
+pressure = 5000000.0

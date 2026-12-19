@@ -469,6 +469,9 @@ pub struct Entry {
     /// Triple-point temperature, in K: NeqSim's `TRIPLEPOINTTEMPERATURE`, read beside it.
     /// Methane's is `90.69` K.
     pub triple_point_temperature: f64,
+    /// Triple-point pressure, in Pa: NeqSim's `TRIPLEPOINTPRESSURE`. Zero where the
+    /// table states none.
+    pub triple_point_pressure: f64,
     /// Melting-point temperature, in K: NeqSim's `MELTINGPOINTTEMPERATURE`, which the table
     /// states beside the triple point and not as the same number. Methane's is `90.65` K.
     pub melting_point_temperature: f64,
@@ -728,6 +731,8 @@ pub struct ComponentOverride {
     pub heat_of_fusion: Option<f64>,
     /// The triple-point temperature, in K.
     pub triple_point_temperature: Option<f64>,
+    /// The triple-point pressure, in Pa.
+    pub triple_point_pressure: Option<f64>,
     /// Whether the substance forms wax.
     pub wax_former: Option<bool>,
     /// The Lennard-Jones segment diameter, in ångström.
@@ -1737,6 +1742,7 @@ fn parse_components_text(text: &str, first_wins: bool) -> Result<HashMap<String,
         "heatofvaporizationcoefs3",
         "heatofvaporizationcoefs4",
         "triplepointtemperature",
+        "triplepointpressure",
         "meltingpointtemperature",
         "cpsolid1",
         "cpsolid2",
@@ -2025,6 +2031,12 @@ fn parse_components_text(text: &str, first_wins: bool) -> Result<HashMap<String,
                     "triplepointtemperature",
                     row,
                 )?,
+                triple_point_pressure: number(
+                    &record,
+                    index["triplepointpressure"],
+                    "triplepointpressure",
+                    row,
+                )? * 1.0e5,
                 melting_point_temperature: number(
                     &record,
                     index["meltingpointtemperature"],
@@ -2476,6 +2488,7 @@ pub fn entry(name: &str, overlay: Option<&Overlay>) -> Result<Entry> {
                 heat_of_fusion: over.heat_of_fusion.unwrap_or_default(),
                 heat_of_vaporization_coefs: [0.0; 4],
                 triple_point_temperature: over.triple_point_temperature.unwrap_or_default(),
+                triple_point_pressure: over.triple_point_pressure.unwrap_or_default(),
                 // A card states no melting point, so a substance that exists only as a
                 // card's carries the zero - and `eos.water_dew_point_temperature` refuses
                 // a zero rather than seeding its fixed point at absolute zero.
@@ -2596,6 +2609,9 @@ pub fn entry(name: &str, overlay: Option<&Overlay>) -> Result<Entry> {
             triple_point_temperature: over
                 .triple_point_temperature
                 .unwrap_or(base.triple_point_temperature),
+            triple_point_pressure: over
+                .triple_point_pressure
+                .unwrap_or(base.triple_point_pressure),
             // Not in `ComponentOverride`, and deliberately: a keycard exists to state the
             // parameters a caller wants *changed*, and no caller has a melting point to
             // state that the table does not. The table's survives a card untouched.

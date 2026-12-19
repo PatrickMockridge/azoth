@@ -1,0 +1,43 @@
+model = "eos.eos_cg_vu_flash"
+[[cases]]
+id = "co2_single_phase_294k_125bar"
+tolerance = 1e-06
+[cases.inputs]
+component = "CO2"
+molar_volume = 5.019797924224607e-05
+molar_internal_energy = -12292.079993712692
+initial_temperature = 294.25
+[cases.expected]
+branch = "single_phase"
+phase_type = "liquid"
+temperature = 294.25
+pressure = 12540000.0
+gas_fraction = 0.0
+[[cases]]
+id = "co2_two_phase_52bar_025"
+tolerance = 1e-06
+[cases.inputs]
+component = "CO2"
+molar_volume = 0.00010681909705708762
+molar_internal_energy = -10276.898138932569
+initial_temperature = 294.25
+[cases.expected]
+branch = "two_phase"
+phase_type = "two_phase"
+temperature = 289.0680739552755
+pressure = 5200000.0
+gas_fraction = 0.25
+[[cases]]
+id = "co2_two_phase_10bar_050"
+tolerance = 1e-06
+[cases.inputs]
+component = "CO2"
+molar_volume = 0.0008657488077863376
+molar_internal_energy = -11110.17477330522
+initial_temperature = 294.25
+[cases.expected]
+branch = "two_phase"
+phase_type = "two_phase"
+temperature = 233.02768917289004
+pressure = 1000000.0
+gas_fraction = 0.5

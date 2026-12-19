@@ -8084,6 +8084,68 @@ impl From<&azoth_eos::results::EosCgPropertiesResult> for PyEosCgPropertiesResul
         }
     }
 }
+/// Result of `eos.eos_cg_vu_flash`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "EosCgVuFlashResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyEosCgVuFlashResult {
+    /// which solver produced the answer
+    #[pyo3(get)]
+    pub branch: String,
+    /// the phase state at the answer
+    #[pyo3(get)]
+    pub phase_type: String,
+    /// the solved temperature
+    #[pyo3(get)]
+    pub temperature: PyQty,
+    /// the solved pressure
+    #[pyo3(get)]
+    pub pressure: PyQty,
+    /// the vapor fraction, one for a single gas phase and zero for a single liquid phase
+    #[pyo3(get)]
+    pub gas_fraction: f64,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyEosCgVuFlashResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "EosCgVuFlashResult(branch={:?}, phase_type={:?}, temperature={:?}, pressure={:?}, gas_fraction={:?}, {} warning(s))",
+            self.branch,
+            self.phase_type,
+            self.temperature,
+            self.pressure,
+            self.gas_fraction,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::EosCgVuFlashResult> for PyEosCgVuFlashResult {
+    fn from(r: &azoth_eos::results::EosCgVuFlashResult) -> Self {
+        Self {
+            branch: r.branch.clone(),
+            phase_type: r.phase_type.clone(),
+            temperature: PyQty {
+                magnitude_si: r.temperature.value,
+                unit: "K".to_string(),
+            },
+            pressure: PyQty {
+                magnitude_si: r.pressure.value,
+                unit: "Pa".to_string(),
+            },
+            gas_fraction: r.gas_fraction,
+            warnings: transport(&r.warnings),
+        }
+    }
+}
 /// Result of `eos.equilibrium_sound_speed`, transported.
 #[pyclass(
     frozen,
@@ -13225,6 +13287,66 @@ impl From<&azoth_eos::results::MercuryPhaseEquilibriumResult> for PyMercuryPhase
         }
     }
 }
+/// Result of `eos.methane_bwr32_phase`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "MethaneBwr32PhaseResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyMethaneBwr32PhaseResult {
+    /// the compressibility factor `P/(rho R T)`
+    #[pyo3(get)]
+    pub z_factor: f64,
+    /// the molar density in SI
+    #[pyo3(get)]
+    pub molar_density: PyQty,
+    /// the molar volume
+    #[pyo3(get)]
+    pub molar_volume: PyQty,
+    /// the pressure evaluated from the density in SI
+    #[pyo3(get)]
+    pub pressure: PyQty,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyMethaneBwr32PhaseResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "MethaneBwr32PhaseResult(z_factor={:?}, molar_density={:?}, molar_volume={:?}, pressure={:?}, {} warning(s))",
+            self.z_factor,
+            self.molar_density,
+            self.molar_volume,
+            self.pressure,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::MethaneBwr32PhaseResult> for PyMethaneBwr32PhaseResult {
+    fn from(r: &azoth_eos::results::MethaneBwr32PhaseResult) -> Self {
+        Self {
+            z_factor: r.z_factor,
+            molar_density: PyQty {
+                magnitude_si: r.molar_density.value,
+                unit: "mol/m**3".to_string(),
+            },
+            molar_volume: PyQty {
+                magnitude_si: r.molar_volume.value,
+                unit: "m**3/mol".to_string(),
+            },
+            pressure: PyQty {
+                magnitude_si: r.pressure.value,
+                unit: "Pa".to_string(),
+            },
+            warnings: transport(&r.warnings),
+        }
+    }
+}
 /// Result of `eos.methane_viscosity`, transported.
 #[pyclass(
     frozen,
@@ -14963,6 +15085,76 @@ impl From<&azoth_eos::results::PhFlashSingleCompResult> for PyPhFlashSingleCompR
             },
             vapour_fraction: r.vapour_fraction,
             phase: r.phase.as_str().to_string(),
+            iterations: r.iterations,
+            residual: r.residual,
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `eos.ph_flash_vega`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "PhFlashVegaResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyPhFlashVegaResult {
+    /// the temperature that satisfies the enthalpy
+    #[pyo3(get)]
+    pub temperature: PyQty,
+    /// the Vega kernel compressibility factor at the answer
+    #[pyo3(get)]
+    pub z_factor: f64,
+    /// the molar isobaric heat capacity at the answer
+    #[pyo3(get)]
+    pub cp: PyQty,
+    /// the molar enthalpy at the answer
+    #[pyo3(get)]
+    pub h: PyQty,
+    /// the wrapper's iteration counter
+    #[pyo3(get)]
+    pub iterations: u32,
+    /// the relative enthalpy closure at the returned temperature
+    #[pyo3(get)]
+    pub residual: f64,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyPhFlashVegaResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "PhFlashVegaResult(temperature={:?}, z_factor={:?}, cp={:?}, h={:?}, iterations={:?}, residual={:?}, {} warning(s))",
+            self.temperature,
+            self.z_factor,
+            self.cp,
+            self.h,
+            self.iterations,
+            self.residual,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::PhFlashVegaResult> for PyPhFlashVegaResult {
+    fn from(r: &azoth_eos::results::PhFlashVegaResult) -> Self {
+        Self {
+            temperature: PyQty {
+                magnitude_si: r.temperature.value,
+                unit: "K".to_string(),
+            },
+            z_factor: r.z_factor,
+            cp: PyQty {
+                magnitude_si: r.cp.value,
+                unit: "J/(mol*K)".to_string(),
+            },
+            h: PyQty {
+                magnitude_si: r.h.value,
+                unit: "J/mol".to_string(),
+            },
             iterations: r.iterations,
             residual: r.residual,
             warnings: transport(&r.warnings),
@@ -16925,6 +17117,79 @@ impl From<&azoth_eos::results::PsFlashSingleCompResult> for PyPsFlashSingleCompR
             phase: r.phase.as_str().to_string(),
             iterations: r.iterations,
             residual: r.residual,
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `eos.ps_flash_vega`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "PsFlashVegaResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyPsFlashVegaResult {
+    /// the temperature that satisfies the entropy
+    #[pyo3(get)]
+    pub temperature: PyQty,
+    /// the Vega kernel compressibility factor at the answer
+    #[pyo3(get)]
+    pub z_factor: f64,
+    /// the molar isobaric heat capacity at the answer
+    #[pyo3(get)]
+    pub cp: PyQty,
+    /// the molar entropy at the answer
+    #[pyo3(get)]
+    pub s: PyQty,
+    /// the wrapper's iteration counter
+    #[pyo3(get)]
+    pub iterations: u32,
+    /// the entropy closure `S_target - S` at the returned temperature
+    #[pyo3(get)]
+    pub residual: PyQty,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyPsFlashVegaResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "PsFlashVegaResult(temperature={:?}, z_factor={:?}, cp={:?}, s={:?}, iterations={:?}, residual={:?}, {} warning(s))",
+            self.temperature,
+            self.z_factor,
+            self.cp,
+            self.s,
+            self.iterations,
+            self.residual,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::PsFlashVegaResult> for PyPsFlashVegaResult {
+    fn from(r: &azoth_eos::results::PsFlashVegaResult) -> Self {
+        Self {
+            temperature: PyQty {
+                magnitude_si: r.temperature.value,
+                unit: "K".to_string(),
+            },
+            z_factor: r.z_factor,
+            cp: PyQty {
+                magnitude_si: r.cp.value,
+                unit: "J/(mol*K)".to_string(),
+            },
+            s: PyQty {
+                magnitude_si: r.s.value,
+                unit: "J/(mol*K)".to_string(),
+            },
+            iterations: r.iterations,
+            residual: PyQty {
+                magnitude_si: r.residual,
+                unit: "J/(mol*K)".to_string(),
+            },
             warnings: transport(&r.warnings),
         }
     }
@@ -20162,6 +20427,156 @@ impl From<&azoth_eos::results::SoundSpeedResult> for PySoundSpeedResult {
                 unit: "m/s".to_string(),
             },
             phase: r.phase.as_str().to_string(),
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `eos.span_wagner_eos_phase`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "SpanWagnerEosPhaseResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PySpanWagnerEosPhaseResult {
+    /// the compressibility factor at the selected root
+    #[pyo3(get)]
+    pub z_factor: f64,
+    /// the molar density at the selected root
+    #[pyo3(get)]
+    pub molar_density: PyQty,
+    /// the molar volume `1/rho`
+    #[pyo3(get)]
+    pub molar_volume: PyQty,
+    /// the pressure at the selected root
+    #[pyo3(get)]
+    pub pressure: PyQty,
+    /// the published phase type after the phase rule and the density-based outside-range rule
+    #[pyo3(get)]
+    pub phase_type: String,
+    /// the molar enthalpy
+    #[pyo3(get)]
+    pub enthalpy: PyQty,
+    /// the molar entropy
+    #[pyo3(get)]
+    pub entropy: PyQty,
+    /// the molar internal energy
+    #[pyo3(get)]
+    pub internal_energy: PyQty,
+    /// the molar Gibbs energy
+    #[pyo3(get)]
+    pub gibbs_energy: PyQty,
+    /// the isobaric heat capacity
+    #[pyo3(get)]
+    pub cp: PyQty,
+    /// the isochoric heat capacity
+    #[pyo3(get)]
+    pub cv: PyQty,
+    /// the speed of sound
+    #[pyo3(get)]
+    pub sound_speed: PyQty,
+    /// the Joule-Thomson coefficient
+    #[pyo3(get)]
+    pub jt: PyQty,
+    /// `dP/dT` at constant molar density
+    #[pyo3(get)]
+    pub dp_dt: PyQty,
+    /// `dP/drho` at constant temperature
+    #[pyo3(get)]
+    pub dp_dd: PyQty,
+    /// the component's fugacity coefficient from the Span-Wagner residual Helmholtz energy
+    #[pyo3(get)]
+    pub fugacity_coefficient: f64,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PySpanWagnerEosPhaseResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "SpanWagnerEosPhaseResult(z_factor={:?}, molar_density={:?}, molar_volume={:?}, pressure={:?}, phase_type={:?}, enthalpy={:?}, entropy={:?}, internal_energy={:?}, gibbs_energy={:?}, cp={:?}, cv={:?}, sound_speed={:?}, jt={:?}, dp_dt={:?}, dp_dd={:?}, fugacity_coefficient={:?}, {} warning(s))",
+            self.z_factor,
+            self.molar_density,
+            self.molar_volume,
+            self.pressure,
+            self.phase_type,
+            self.enthalpy,
+            self.entropy,
+            self.internal_energy,
+            self.gibbs_energy,
+            self.cp,
+            self.cv,
+            self.sound_speed,
+            self.jt,
+            self.dp_dt,
+            self.dp_dd,
+            self.fugacity_coefficient,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::SpanWagnerEosPhaseResult> for PySpanWagnerEosPhaseResult {
+    fn from(r: &azoth_eos::results::SpanWagnerEosPhaseResult) -> Self {
+        Self {
+            z_factor: r.z_factor,
+            molar_density: PyQty {
+                magnitude_si: r.molar_density.value,
+                unit: "mol/m**3".to_string(),
+            },
+            molar_volume: PyQty {
+                magnitude_si: r.molar_volume.value,
+                unit: "m**3/mol".to_string(),
+            },
+            pressure: PyQty {
+                magnitude_si: r.pressure.value,
+                unit: "Pa".to_string(),
+            },
+            phase_type: r.phase_type.clone(),
+            enthalpy: PyQty {
+                magnitude_si: r.enthalpy.value,
+                unit: "J/mol".to_string(),
+            },
+            entropy: PyQty {
+                magnitude_si: r.entropy.value,
+                unit: "J/(mol*K)".to_string(),
+            },
+            internal_energy: PyQty {
+                magnitude_si: r.internal_energy.value,
+                unit: "J/mol".to_string(),
+            },
+            gibbs_energy: PyQty {
+                magnitude_si: r.gibbs_energy.value,
+                unit: "J/mol".to_string(),
+            },
+            cp: PyQty {
+                magnitude_si: r.cp.value,
+                unit: "J/(mol*K)".to_string(),
+            },
+            cv: PyQty {
+                magnitude_si: r.cv.value,
+                unit: "J/(mol*K)".to_string(),
+            },
+            sound_speed: PyQty {
+                magnitude_si: r.sound_speed.value,
+                unit: "m/s".to_string(),
+            },
+            jt: PyQty {
+                magnitude_si: r.jt.value,
+                unit: "K/Pa".to_string(),
+            },
+            dp_dt: PyQty {
+                magnitude_si: r.dp_dt.value,
+                unit: "Pa/K".to_string(),
+            },
+            dp_dd: PyQty {
+                magnitude_si: r.dp_dd.value,
+                unit: "J/mol".to_string(),
+            },
+            fugacity_coefficient: r.fugacity_coefficient,
             warnings: transport(&r.warnings),
         }
     }
@@ -23646,6 +24061,161 @@ impl From<&azoth_eos::results::Vdw1fMixBinaryResult> for PyVdw1fMixBinaryResult 
         Self {
             a_mix: r.a_mix,
             b_mix: r.b_mix,
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `eos.vega_eos_phase`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "VegaEosPhaseResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyVegaEosPhaseResult {
+    /// the compressibility factor at the requested root
+    #[pyo3(get)]
+    pub z_factor: f64,
+    /// the molar density at the requested root
+    #[pyo3(get)]
+    pub molar_density: PyQty,
+    /// the molar volume from the density
+    #[pyo3(get)]
+    pub molar_volume: PyQty,
+    /// the pressure evaluated from the Vega property vector
+    #[pyo3(get)]
+    pub pressure: PyQty,
+    /// the phase type the class publishes, which is the requested type
+    #[pyo3(get)]
+    pub phase_type: String,
+    /// the molar enthalpy
+    #[pyo3(get)]
+    pub enthalpy: PyQty,
+    /// the molar entropy
+    #[pyo3(get)]
+    pub entropy: PyQty,
+    /// the molar internal energy
+    #[pyo3(get)]
+    pub internal_energy: PyQty,
+    /// the molar Gibbs energy
+    #[pyo3(get)]
+    pub gibbs_energy: PyQty,
+    /// the isobaric heat capacity
+    #[pyo3(get)]
+    pub cp: PyQty,
+    /// the isochoric heat capacity
+    #[pyo3(get)]
+    pub cv: PyQty,
+    /// the speed of sound
+    #[pyo3(get)]
+    pub sound_speed: PyQty,
+    /// the Joule-Thomson coefficient
+    #[pyo3(get)]
+    pub jt: PyQty,
+    /// the isentropic exponent
+    #[pyo3(get)]
+    pub kappa: f64,
+    /// `dP/dT` at constant molar density
+    #[pyo3(get)]
+    pub dp_dt: PyQty,
+    /// `dP/drho` at constant temperature
+    #[pyo3(get)]
+    pub dp_dd: PyQty,
+    /// the component fugacity coefficient from `ComponentVegaEos.fugcoef`
+    #[pyo3(get)]
+    pub fugacity_coefficient: f64,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyVegaEosPhaseResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "VegaEosPhaseResult(z_factor={:?}, molar_density={:?}, molar_volume={:?}, pressure={:?}, phase_type={:?}, enthalpy={:?}, entropy={:?}, internal_energy={:?}, gibbs_energy={:?}, cp={:?}, cv={:?}, sound_speed={:?}, jt={:?}, kappa={:?}, dp_dt={:?}, dp_dd={:?}, fugacity_coefficient={:?}, {} warning(s))",
+            self.z_factor,
+            self.molar_density,
+            self.molar_volume,
+            self.pressure,
+            self.phase_type,
+            self.enthalpy,
+            self.entropy,
+            self.internal_energy,
+            self.gibbs_energy,
+            self.cp,
+            self.cv,
+            self.sound_speed,
+            self.jt,
+            self.kappa,
+            self.dp_dt,
+            self.dp_dd,
+            self.fugacity_coefficient,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::VegaEosPhaseResult> for PyVegaEosPhaseResult {
+    fn from(r: &azoth_eos::results::VegaEosPhaseResult) -> Self {
+        Self {
+            z_factor: r.z_factor,
+            molar_density: PyQty {
+                magnitude_si: r.molar_density.value,
+                unit: "mol/m**3".to_string(),
+            },
+            molar_volume: PyQty {
+                magnitude_si: r.molar_volume.value,
+                unit: "m**3/mol".to_string(),
+            },
+            pressure: PyQty {
+                magnitude_si: r.pressure.value,
+                unit: "Pa".to_string(),
+            },
+            phase_type: r.phase_type.clone(),
+            enthalpy: PyQty {
+                magnitude_si: r.enthalpy.value,
+                unit: "J/mol".to_string(),
+            },
+            entropy: PyQty {
+                magnitude_si: r.entropy.value,
+                unit: "J/(mol*K)".to_string(),
+            },
+            internal_energy: PyQty {
+                magnitude_si: r.internal_energy.value,
+                unit: "J/mol".to_string(),
+            },
+            gibbs_energy: PyQty {
+                magnitude_si: r.gibbs_energy.value,
+                unit: "J/mol".to_string(),
+            },
+            cp: PyQty {
+                magnitude_si: r.cp.value,
+                unit: "J/(mol*K)".to_string(),
+            },
+            cv: PyQty {
+                magnitude_si: r.cv.value,
+                unit: "J/(mol*K)".to_string(),
+            },
+            sound_speed: PyQty {
+                magnitude_si: r.sound_speed.value,
+                unit: "m/s".to_string(),
+            },
+            jt: PyQty {
+                magnitude_si: r.jt.value,
+                unit: "K/Pa".to_string(),
+            },
+            kappa: r.kappa,
+            dp_dt: PyQty {
+                magnitude_si: r.dp_dt.value,
+                unit: "Pa/K".to_string(),
+            },
+            dp_dd: PyQty {
+                magnitude_si: r.dp_dd.value,
+                unit: "J/mol".to_string(),
+            },
+            fugacity_coefficient: r.fugacity_coefficient,
             warnings: transport(&r.warnings),
         }
     }

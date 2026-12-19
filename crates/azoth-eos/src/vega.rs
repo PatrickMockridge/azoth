@@ -210,6 +210,18 @@ pub struct Properties {
     pub cp: f64,
     /// Gibbs energy, J/mol.
     pub g: f64,
+    /// Sound speed, m/s.
+    pub sound: f64,
+    /// Joule-Thomson coefficient, K/Pa.
+    pub jt: f64,
+    /// Isentropic exponent.
+    pub kappa: f64,
+    /// `dP/dT` at fixed density, Pa/K.
+    pub dp_dt: f64,
+    /// `dP/drho` at fixed temperature, Pa/(mol/m3).
+    pub dp_drho: f64,
+    /// The single-component fugacity coefficient.
+    pub phi: f64,
 }
 
 /// The molar properties at a temperature and molar density.
@@ -231,6 +243,12 @@ pub fn properties(t: f64, rho: f64) -> Properties {
     let cv = -R * tau * tau * (id.alpha_tau_tau + res.alpha_tau_tau);
     let cp = cv + R * numer * numer / denom;
     let g = R * t * (1.0 + delta * res.alpha_delta + id.alpha + res.alpha);
+    let dp_drho = R * t * denom;
+    let dp_dt = R * rho * numer;
+    let sound = (cp / cv * dp_drho / MOLAR_MASS).max(0.0).sqrt();
+    let jt = (t / (rho * rho) * (dp_dt / dp_drho) - 1.0 / rho) / cp;
+    let kappa = sound * sound * MOLAR_MASS / (R * t * z);
+    let phi = (res.alpha + delta * res.alpha_delta - z.ln()).exp();
 
     Properties {
         z,
@@ -240,6 +258,12 @@ pub fn properties(t: f64, rho: f64) -> Properties {
         cv,
         cp,
         g,
+        sound,
+        jt,
+        kappa,
+        dp_dt,
+        dp_drho,
+        phi,
     }
 }
 
@@ -262,4 +286,102 @@ pub fn solve_density(t: f64, p: f64) -> f64 {
         }
     }
     rho
+}
+
+const RHO_CRIT_MOL_PER_L: f64 = 17.3837;
+
+fn pressure_and_derivative_kpa(t: f64, density_mol_per_l: f64) -> (f64, f64) {
+    let delta = density_mol_per_l / RHO_CRIT_MOL_PER_L;
+    let tau = T_CRIT / t;
+    let res = residual(delta, tau);
+    let z = 1.0 + delta * res.alpha_delta;
+    let pressure = density_mol_per_l * R * t * z;
+    let derivative =
+        R * t * (1.0 + 2.0 * delta * res.alpha_delta + delta * delta * res.alpha_delta_delta);
+    (pressure, derivative)
+}
+
+/// The Vega density solver with NeqSim's `iFlag` root policy: 0 is the gas search, 2
+/// the liquid search. Returns the molar density in mol/m3, or the ideal-gas density on
+/// the same non-convergence path as `DensityVega`, which callers treat as a refusal.
+pub fn solve_density_for_phase(t: f64, p: f64, liquid: bool) -> Result<f64, f64> {
+    let siflag = if liquid { 2 } else { 0 };
+    let p_kpa = p / 1000.0;
+    let ideal = p_kpa / (R * t);
+    if p_kpa < f64::EPSILON {
+        return Ok(0.0);
+    }
+    let dc = RHO_CRIT_MOL_PER_L;
+    let mut density = ideal;
+    if siflag == 2 {
+        density = dc * 3.0;
+    }
+    let plog = p_kpa.ln();
+    let mut vlog = -density.ln();
+    let mut nfail = 0;
+    let mut ifail = 0;
+    for it in 1..=50 {
+        if vlog < -7.0 || vlog > 100.0 || it == 20 || it == 30 || it == 40 || ifail == 1 {
+            ifail = 0;
+            if nfail > 2 {
+                return Err(ideal);
+            }
+            nfail += 1;
+            match nfail {
+                1 => density = dc * 3.0,
+                2 => density = dc * 2.5,
+                3 => density = dc * 2.0,
+                _ => {}
+            }
+            vlog = -density.ln();
+        }
+        density = (-vlog).exp();
+        let (p_calc, dpdd) = pressure_and_derivative_kpa(t, density);
+        if dpdd < f64::EPSILON || p_calc < f64::EPSILON {
+            let mut vinc = 0.1;
+            if density > dc {
+                vinc = -0.1;
+            }
+            if it > 5 {
+                vinc /= 2.0;
+            }
+            if it > 10 && it < 20 {
+                vinc /= 5.0;
+            }
+            vlog += vinc;
+        } else {
+            let dpdlv = -density * dpdd;
+            let vdiff = (p_calc.ln() - plog) * p_calc / dpdlv;
+            vlog -= vdiff;
+            if vdiff.abs() < 1.0e-12 {
+                if dpdd < 0.0 {
+                    ifail = 1;
+                } else {
+                    density = (-vlog).exp();
+                    if siflag > 0 {
+                        let rho = density * 1000.0;
+                        let props = properties(t, rho);
+                        if p_calc <= 0.0
+                            || props.dp_drho <= 0.0
+                            || props.cv <= 0.0
+                            || props.cp <= 0.0
+                            || props.sound <= 0.0
+                        {
+                            return Err(ideal);
+                        }
+                    }
+                    return Ok(density * 1000.0);
+                }
+            }
+        }
+    }
+    Err(ideal)
+}
+
+/// The pressure and its two first derivatives at a temperature and molar density:
+/// `(P, Pa, dP/dT, Pa/K, dP/drho, Pa/(mol/m3))`.
+#[must_use]
+pub fn pressure_and_derivatives(t: f64, rho: f64) -> (f64, f64, f64) {
+    let props = properties(t, rho);
+    (rho * R * t * props.z, props.dp_dt, props.dp_drho)
 }

@@ -4367,6 +4367,15 @@ class EosCgPropertiesResult:
     warnings: list[Warning]
 
 @final
+class EosCgVuFlashResult:
+    branch: str
+    phase_type: str
+    temperature: Qty
+    pressure: Qty
+    gas_fraction: float
+    warnings: list[Warning]
+
+@final
 class EquilibriumSoundSpeedResult:
     sound_speed: Qty | None
     status: str
@@ -5076,6 +5085,14 @@ class MercuryPhaseEquilibriumResult:
     warnings: list[Warning]
 
 @final
+class MethaneBwr32PhaseResult:
+    z_factor: float
+    molar_density: Qty
+    molar_volume: Qty
+    pressure: Qty
+    warnings: list[Warning]
+
+@final
 class MethaneViscosityResult:
     mu: Qty
     warnings: list[Warning]
@@ -5315,6 +5332,16 @@ class PhFlashSingleCompResult:
     temperature: Qty
     vapour_fraction: float | None
     phase: str
+    iterations: int
+    residual: float
+    warnings: list[Warning]
+
+@final
+class PhFlashVegaResult:
+    temperature: Qty
+    z_factor: float
+    cp: Qty
+    h: Qty
     iterations: int
     residual: float
     warnings: list[Warning]
@@ -5592,6 +5619,16 @@ class PsFlashSingleCompResult:
     phase: str
     iterations: int
     residual: float
+    warnings: list[Warning]
+
+@final
+class PsFlashVegaResult:
+    temperature: Qty
+    z_factor: float
+    cp: Qty
+    s: Qty
+    iterations: int
+    residual: Qty
     warnings: list[Warning]
 
 @final
@@ -6062,6 +6099,26 @@ class SoundSpeedResult:
     sound_speed: Qty
     system_sound_speed: Qty
     phase: str
+    warnings: list[Warning]
+
+@final
+class SpanWagnerEosPhaseResult:
+    z_factor: float
+    molar_density: Qty
+    molar_volume: Qty
+    pressure: Qty
+    phase_type: str
+    enthalpy: Qty
+    entropy: Qty
+    internal_energy: Qty
+    gibbs_energy: Qty
+    cp: Qty
+    cv: Qty
+    sound_speed: Qty
+    jt: Qty
+    dp_dt: Qty
+    dp_dd: Qty
+    fugacity_coefficient: float
     warnings: list[Warning]
 
 @final
@@ -6574,6 +6631,27 @@ class VanLaarAcidActivityCoefficientsResult:
 class Vdw1fMixBinaryResult:
     a_mix: float
     b_mix: float
+    warnings: list[Warning]
+
+@final
+class VegaEosPhaseResult:
+    z_factor: float
+    molar_density: Qty
+    molar_volume: Qty
+    pressure: Qty
+    phase_type: str
+    enthalpy: Qty
+    entropy: Qty
+    internal_energy: Qty
+    gibbs_energy: Qty
+    cp: Qty
+    cv: Qty
+    sound_speed: Qty
+    jt: Qty
+    kappa: float
+    dp_dt: Qty
+    dp_dd: Qty
+    fugacity_coefficient: float
     warnings: list[Warning]
 
 @final
@@ -11048,6 +11126,12 @@ def eos_cg_properties(
     molar_density: float,
     z: list[float],
 ) -> EosCgPropertiesResult: ...
+def eos_cg_vu_flash(
+    component: str,
+    molar_volume: float,
+    molar_internal_energy: float,
+    initial_temperature: float,
+) -> EosCgVuFlashResult: ...
 def equilibrium_sound_speed(
     components: list[str],
     T: float,
@@ -11772,6 +11856,7 @@ def mercury_phase_equilibrium(
     z: list[float],
     total_moles: float | None = None,
 ) -> MercuryPhaseEquilibriumResult: ...
+def methane_bwr32_phase(T: float, P: float, root: str) -> MethaneBwr32PhaseResult: ...
 def methane_viscosity(
     component: str,
     T: float,
@@ -12016,6 +12101,12 @@ def ph_flash_single_comp(
     alpha: str = "pr",
     alpha_params: list[list[float]] | None = None,
 ) -> PhFlashSingleCompResult: ...
+def ph_flash_vega(
+    P: float,
+    H: float,
+    compressed_phase: str,
+    initial_temperature: float,
+) -> PhFlashVegaResult: ...
 def ph_solid_flash(
     components: list[str],
     z: list[float],
@@ -12234,6 +12325,12 @@ def ps_flash_single_comp(
     alpha: str = "pr",
     alpha_params: list[list[float]] | None = None,
 ) -> PsFlashSingleCompResult: ...
+def ps_flash_vega(
+    P: float,
+    S: float,
+    compressed_phase: str,
+    initial_temperature: float,
+) -> PsFlashVegaResult: ...
 def psrk_phase(
     components: list[str],
     T: float,
@@ -12628,6 +12725,11 @@ def soreide_whitson_phase(
     compressed_phase: str,
 ) -> SoreideWhitsonPhaseResult: ...
 def sound_speed(components: list[str], T: float, P: float, z: list[float]) -> SoundSpeedResult: ...
+def span_wagner_eos_phase(
+    T: float,
+    P: float,
+    compressed_phase: str,
+) -> SpanWagnerEosPhaseResult: ...
 def srk_alpha_ab(kappa: float, Tr: float, Pr: float) -> SrkAlphaAbResult: ...
 def srk_cpa_phase(
     components: list[str],
@@ -13057,6 +13159,7 @@ def vdw1f_mix_binary(
     b2: float,
     k12: float,
 ) -> Vdw1fMixBinaryResult: ...
+def vega_eos_phase(T: float, P: float, compressed_phase: str) -> VegaEosPhaseResult: ...
 def vh_flash(
     Tc: list[float],
     Pc: list[float],

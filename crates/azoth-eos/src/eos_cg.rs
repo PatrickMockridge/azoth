@@ -442,6 +442,18 @@ pub fn properties(t: f64, d: f64, x: &[f64]) -> Properties {
     }
 }
 
+/// The pressure and its density derivative at `(T, D, x)` without the full property set:
+/// `(kPa, kPa/(mol/L), dP/dD, kPa/(mol/L))`.
+#[must_use]
+pub fn pressure_at(t: f64, d: f64, x: &[f64]) -> (f64, f64) {
+    let ar = alphar(false, t, d, x);
+    let rt = R * t;
+    (
+        d * rt * (1.0 + ar[0][1]),
+        rt * (1.0 + 2.0 * ar[0][1] + ar[0][2]),
+    )
+}
+
 /// Solve `P(D) = pressure_kpa` for the molar density (mol/L), with the flag and error
 /// status of NeqSim's `DensityEOSCG`.
 ///

@@ -4588,3 +4588,22 @@ cd validation/neqsim
 ../../tools/gated.sh java -cp .:neqsim-d9957c3.jar ViscosityMixingProbe \
   > captures/viscosity_mixing_probe.tsv
 ```
+
+## Reference-equation phase wrappers and flashes
+
+**`ReferenceEosProbe` records the system and phase wrappers over the CO2 Span-Wagner,
+helium Vega, EOS-CG and methane BWR32 equations.** For each phase wrapper it prints the
+requested and published phase type, density and molar volume, pressure, the thermodynamic
+property set, the pressure derivatives, the component fugacity coefficient and the volume
+correction; for the Vega flashes it prints the reference and target phases, the target
+enthalpy or entropy and the final temperature and closure, and for the EOS-CG VU flash it
+prints the single-phase and two-phase answers with their volume and energy residuals.
+The probe uses the v3.32.0 jar and the component databank's triple and critical points.
+
+```bash
+cd validation/neqsim
+../../tools/gated.sh javac -proc:none -cp neqsim-3.32.0.jar -d /tmp/azoth-ref-probes \
+  ReferenceEosProbe.java
+../../tools/gated.sh java -cp /tmp/azoth-ref-probes:neqsim-3.32.0.jar ReferenceEosProbe \
+  > captures/reference_eos_probe.tsv
+```
