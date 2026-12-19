@@ -41,6 +41,8 @@ def units : List (String × Units.Dimension) :=
     ("Pa", Dim.ofExponents [-1, 1, -2, 0, 0, 0, 0]),
     ("Pa/K", Dim.ofExponents [-1, 1, -2, 0, -1, 0, 0]),
     ("K/Pa", Dim.ofExponents [1, -1, 2, 0, 1, 0, 0]),
+    ("K/m", Dim.ofExponents [-1, 0, 0, 0, 1, 0, 0]),
+    ("J/K", Dim.ofExponents [2, 1, -2, 0, -1, 0, 0]),
     ("N", Dim.ofExponents [1, 1, -2, 0, 0, 0, 0]),
     ("s", Dim.ofExponents [0, 0, 1, 0, 0, 0, 0]),
     ("h", Dim.ofExponents [0, 0, 1, 0, 0, 0, 0]),
@@ -138,6 +140,8 @@ def exponents : List (String × List Int) :=
     ("Pa", [-1, 1, -2, 0, 0, 0, 0]),
     ("Pa/K", [-1, 1, -2, 0, -1, 0, 0]),
     ("K/Pa", [1, -1, 2, 0, 1, 0, 0]),
+    ("K/m", [-1, 0, 0, 0, 1, 0, 0]),
+    ("J/K", [2, 1, -2, 0, -1, 0, 0]),
     ("N", [1, 1, -2, 0, 0, 0, 0]),
     ("s", [0, 0, 1, 0, 0, 0, 0]),
     ("h", [0, 0, 1, 0, 0, 0, 0]),
@@ -332,6 +336,18 @@ theorem u_Pa_per_K_dimension :
     `Dimension.Temperature / Dimension.Pressure`. -/
 theorem u_K_per_Pa_dimension :
     dimOf "K/Pa" = some (Dimension.Temperature / Dimension.Pressure) := by
+  simp only [dimOf, units, Azoth.Dim.ofExponents, Azoth.Dim.ofExponentsOn, Azoth.slots, Units.Dimension.Acceleration, Units.Dimension.AmountOfSubstance, Units.Dimension.Area, Units.Dimension.Charge, Units.Dimension.Current, Units.Dimension.Energy, Units.Dimension.Force, Units.Dimension.Length, Units.Dimension.Mass, Units.Dimension.Power, Units.Dimension.Pressure, Units.Dimension.Speed, Units.Dimension.Temperature, Units.Dimension.Time, Units.Dimension.Volume, Units.Dimension.ofString, Units.Dimension.div_eq_sub, Units.Dimension.mul_eq_add, Units.Dimension.npow_eq_nsmul, Units.Dimension.qpow_eq_qsmul, sub_eq_add_neg, List.zip_cons_cons, List.zip_nil_right, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil] <;> simp <;> module
+
+/-- "K/m" carries the dimension `lean-units` calls
+    `Dimension.Temperature / Dimension.Length`. -/
+theorem u_K_per_m_dimension :
+    dimOf "K/m" = some (Dimension.Temperature / Dimension.Length) := by
+  simp only [dimOf, units, Azoth.Dim.ofExponents, Azoth.Dim.ofExponentsOn, Azoth.slots, Units.Dimension.Acceleration, Units.Dimension.AmountOfSubstance, Units.Dimension.Area, Units.Dimension.Charge, Units.Dimension.Current, Units.Dimension.Energy, Units.Dimension.Force, Units.Dimension.Length, Units.Dimension.Mass, Units.Dimension.Power, Units.Dimension.Pressure, Units.Dimension.Speed, Units.Dimension.Temperature, Units.Dimension.Time, Units.Dimension.Volume, Units.Dimension.ofString, Units.Dimension.div_eq_sub, Units.Dimension.mul_eq_add, Units.Dimension.npow_eq_nsmul, Units.Dimension.qpow_eq_qsmul, sub_eq_add_neg, List.zip_cons_cons, List.zip_nil_right, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil] <;> simp <;> module
+
+/-- "J/K" carries the dimension `lean-units` calls
+    `Dimension.Energy / Dimension.Temperature`. -/
+theorem u_J_per_K_dimension :
+    dimOf "J/K" = some (Dimension.Energy / Dimension.Temperature) := by
   simp only [dimOf, units, Azoth.Dim.ofExponents, Azoth.Dim.ofExponentsOn, Azoth.slots, Units.Dimension.Acceleration, Units.Dimension.AmountOfSubstance, Units.Dimension.Area, Units.Dimension.Charge, Units.Dimension.Current, Units.Dimension.Energy, Units.Dimension.Force, Units.Dimension.Length, Units.Dimension.Mass, Units.Dimension.Power, Units.Dimension.Pressure, Units.Dimension.Speed, Units.Dimension.Temperature, Units.Dimension.Time, Units.Dimension.Volume, Units.Dimension.ofString, Units.Dimension.div_eq_sub, Units.Dimension.mul_eq_add, Units.Dimension.npow_eq_nsmul, Units.Dimension.qpow_eq_qsmul, sub_eq_add_neg, List.zip_cons_cons, List.zip_nil_right, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil] <;> simp <;> module
 
 /-- "N" carries the dimension `lean-units` calls

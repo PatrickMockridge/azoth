@@ -132,6 +132,7 @@ Every registered calculation and model, grouped by namespace, with what it is fo
 | [`eos.eos_cg_eos_phase`](../eos/eos_cg_eos_phase.md) | The EOS-CG Helmholtz state at a temperature and pressure, on the requested liquid or vapour root: the density, its compressibility, and the caloric properties. Use it when the phase root is known and the density must be solved. | `verified` | — |
 | [`eos.eos_cg_phase`](../eos/eos_cg_phase.md) | EOS-CG phase state | `partially_verified` | — |
 | [`eos.eos_cg_properties`](../eos/eos_cg_properties.md) | The EOS-CG Helmholtz property vector at a given molar density: pressure, its derivatives, and the caloric properties. Use it when the density is already known and only the state's properties are wanted. | `verified` | — |
+| [`eos.eos_cg_vu_flash`](../eos/eos_cg_vu_flash.md) | Pure-component EOS-CG volume-internal-energy flash | `partially_verified` | — |
 | [`eos.equilibrium_sound_speed`](../eos/equilibrium_sound_speed.md) | Homogeneous-equilibrium speed of sound | `partially_verified` | — |
 | [`eos.erosion_prediction`](../eos/erosion_prediction.md) | Erosional velocity and sand-erosion rate from API RP 14E and DNV RP O501. Use it to screen a line or fitting for sand and droplet erosion. | `partially_verified` | `azoth-sand-erosion-screening` |
 | [`eos.filippov_conductivity`](../eos/filippov_conductivity.md) | Liquid thermal conductivity from the Filippov mixing rule | `partially_verified` | — |
@@ -221,6 +222,7 @@ Every registered calculation and model, grouped by namespace, with what it is fo
 | [`eos.mercury_fluid_converter`](../eos/mercury_fluid_converter.md) | A characterized fluid converted to UMR-PRU-MC | `partially_verified` | — |
 | [`eos.mercury_hydrocarbon_bip`](../eos/mercury_hydrocarbon_bip.md) | Mercury-hydrocarbon binary interaction parameter. Use it to estimate mercury's kij with a hydrocarbon from the hydrocarbon's normal boiling point and molar mass. | `partially_verified` | — |
 | [`eos.mercury_phase_equilibrium`](../eos/mercury_phase_equilibrium.md) | Mercury phase equilibrium with a separate condensed mercury phase | `partially_verified` | — |
+| [`eos.methane_bwr32_phase`](../eos/methane_bwr32_phase.md) | Methane BWR32 pressure-density state | `partially_verified` | — |
 | [`eos.methane_viscosity`](../eos/methane_viscosity.md) | Pure-methane viscosity from the class's LBC base with four empirical corrections. Use it for pure methane; the class refuses every other component. | `partially_verified` | — |
 | [`eos.mineral_h2s_buffer`](../eos/mineral_h2s_buffer.md) | The H2S fugacity a mineral assemblage fixes in a reservoir fluid, with the reaction equilibrium constant, its uncertainty and the condensed-phase pressure correction. | `partially_verified` | — |
 | [`eos.mineral_mercury_buffer`](../eos/mineral_mercury_buffer.md) | The elemental-mercury fugacity a mineral assemblage allows in a reservoir fluid, with the reaction equilibrium constant, its uncertainty and the mercury vapour pressure. | `partially_verified` | — |
@@ -249,6 +251,7 @@ Every registered calculation and model, grouped by namespace, with what it is fo
 | [`eos.pfct_mod86_viscosity`](../eos/pfct_mod86_viscosity.md) | Liquid viscosity from the Pedersen 1986 (PFCT Mod86) correlation | `partially_verified` | — |
 | [`eos.ph_flash`](../eos/ph_flash.md) | Pressure-enthalpy flash | `partially_verified` | `azoth-eos-flash` |
 | [`eos.ph_flash_single_comp`](../eos/ph_flash_single_comp.md) | Pressure-enthalpy state of a pure component | `partially_verified` | — |
+| [`eos.ph_flash_vega`](../eos/ph_flash_vega.md) | Vega single-phase pressure-enthalpy flash | `partially_verified` | — |
 | [`eos.ph_solid_flash`](../eos/ph_solid_flash.md) | NeqSim's PHsolidFlash: the outer temperature secant around a solid-check TPflash at a specified molar enthalpy. | `partially_verified` | — |
 | [`eos.phase_transport`](../eos/phase_transport.md) | A phase's transport properties, by NeqSim's phase-type dispatch | `partially_verified` | — |
 | [`eos.pipe_beggs_and_brills`](../eos/pipe_beggs_and_brills.md) | Segmented pipeline pressure and temperature profile by Beggs and Brill | `partially_verified` | `azoth-sand-erosion-screening` |
@@ -280,6 +283,7 @@ Every registered calculation and model, grouped by namespace, with what it is fo
 | [`eos.production_chemical_scale_scenario`](../eos/production_chemical_scale_scenario.md) | Treatment-aware mineral-scale scenario for a produced water | `partially_verified` | — |
 | [`eos.ps_flash`](../eos/ps_flash.md) | Pressure-entropy flash | `partially_verified` | `azoth-eos-flash` |
 | [`eos.ps_flash_single_comp`](../eos/ps_flash_single_comp.md) | Pressure-entropy state of a pure component | `partially_verified` | — |
+| [`eos.ps_flash_vega`](../eos/ps_flash_vega.md) | Vega single-phase pressure-entropy flash | `partially_verified` | — |
 | [`eos.psrk_phase`](../eos/psrk_phase.md) | SRK phase state with Mathias-Copeman alpha | `partially_verified` | — |
 | [`eos.pt_flash`](../eos/pt_flash.md) | Pressure-temperature flash | `partially_verified` | `azoth-batch-composition`, `azoth-eos-flash`, `azoth-run-calculation` |
 | [`eos.pt_phase_envelope`](../eos/pt_phase_envelope.md) | PT phase envelope | `partially_verified` | — |
@@ -330,6 +334,7 @@ Every registered calculation and model, grouped by namespace, with what it is fo
 | [`eos.soreide_whitson_alpha`](../eos/soreide_whitson_alpha.md) | Soreide-Whitson alpha function for water in a cubic equation of state. Use it for water-containing mixtures with a salinity correction. | `partially_verified` | — |
 | [`eos.soreide_whitson_phase`](../eos/soreide_whitson_phase.md) | Phase state of a Soreide-Whitson fluid | `partially_verified` | — |
 | [`eos.sound_speed`](../eos/sound_speed.md) | Speed of sound of a mixture | `partially_verified` | — |
+| [`eos.span_wagner_eos_phase`](../eos/span_wagner_eos_phase.md) | Span-Wagner CO2 phase state on the requested root | `partially_verified` | — |
 | [`eos.srk_alpha_ab`](../eos/srk_alpha_ab.md) | Soave-Redlich-Kwong alpha function and reduced attraction parameters. Use it to evaluate the SRK attraction term at a reduced temperature and pressure. | `partially_verified` | `azoth-eos-cubic` |
 | [`eos.srk_cpa_phase`](../eos/srk_cpa_phase.md) | Soave-Redlich-Kwong CPA phase state | `verified` | — |
 | [`eos.srk_departure`](../eos/srk_departure.md) | Soave-Redlich-Kwong fugacity coefficient and departure functions. Use it to convert between residual and ideal-gas properties in an SRK EOS. | `partially_verified` | `azoth-eos-cubic` |
@@ -385,6 +390,7 @@ Every registered calculation and model, grouped by namespace, with what it is fo
 | [`eos.valve_scale_drift`](../eos/valve_scale_drift.md) | Valve trim fouling from a deposit growth rate | `partially_verified` | — |
 | [`eos.van_laar_acid_activity_coefficients`](../eos/van_laar_acid_activity_coefficients.md) | Activity coefficients from the Van Laar model for the water-nitric-sulfuric acid system | `verified` | — |
 | [`eos.vdw1f_mix_binary`](../eos/vdw1f_mix_binary.md) | van der Waals one-fluid mixing rules for a binary mixture. Use it to combine pure-component attraction and co-volume parameters with an interaction parameter. | `partially_verified` | `azoth-eos-cubic` |
+| [`eos.vega_eos_phase`](../eos/vega_eos_phase.md) | Vega helium phase state on the requested root | `partially_verified` | — |
 | [`eos.vh_flash`](../eos/vh_flash.md) | Volume-enthalpy flash | `partially_verified` | — |
 | [`eos.vh_flash_qfunc`](../eos/vh_flash_qfunc.md) | NeqSim's coupled volume-enthalpy flash | `partially_verified` | — |
 | [`eos.viscosity`](../eos/viscosity.md) | Liquid viscosity from the Pedersen (PFCT) heavy-oil correlation | `partially_verified` | `azoth-pvt-regression-characterization-factor` |
@@ -497,12 +503,14 @@ Every registered calculation and model, grouped by namespace, with what it is fo
 | [`process.jet_fire`](../process/jet_fire.md) | Jet fire radiation | `partially_verified` | `azoth-flare-radiation-screening`, `azoth-jet-fire-radiation-screening` |
 | [`process.leak_blowdown`](../process/leak_blowdown.md) | Vessel leak blowdown | `partially_verified` | — |
 | [`process.legacy_screening_release`](../process/legacy_screening_release.md) | Legacy orifice screening release | `partially_verified` | — |
+| [`process.lng_heat_exchanger`](../process/lng_heat_exchanger.md) | LNG heat exchanger | `partially_verified` | — |
 | [`process.lopa`](../process/lopa.md) | Layer of protection analysis | `partially_verified` | — |
 | [`process.mah_bow_tie_skeleton`](../process/mah_bow_tie_skeleton.md) | MAH bow-tie skeleton | `partially_verified` | — |
 | [`process.manifold`](../process/manifold.md) | Manifold | `partially_verified` | — |
 | [`process.map_turbo_expander_compressor`](../process/map_turbo_expander_compressor.md) | Map turbo-expander compressor | `partially_verified` | — |
 | [`process.mass_balance_leak_detection`](../process/mass_balance_leak_detection.md) | Mass-balance leak sensitivity | `partially_verified` | — |
 | [`process.mdmt`](../process/mdmt.md) | Minimum design metal temperature | `partially_verified` | `azoth-depressurization-screening`, `azoth-vacuum-collapse-screening` |
+| [`process.mercury_process_analysis`](../process/mercury_process_analysis.md) | Mercury through a process | `partially_verified` | — |
 | [`process.mercury_removal_bed`](../process/mercury_removal_bed.md) | Mercury removal bed | `partially_verified` | — |
 | [`process.mixer`](../process/mixer.md) | Mixer | `partially_verified` | — |
 | [`process.multi_vessel_blowdown_study`](../process/multi_vessel_blowdown_study.md) | Multi-vessel blowdown study | `partially_verified` | `azoth-depressurization-screening` |

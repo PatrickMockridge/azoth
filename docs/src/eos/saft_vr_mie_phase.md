@@ -6,9 +6,9 @@
 
 ## Source
 
-**Lafitte, T. et al. (2013)**
+**Lafitte, T. et al. (2013); Dufal, M. et al. (2015)**
 
-The variable-range Mie potential in a statistical associating fluid theory, without its association term: a chain term from the hard-sphere pair correlation and a third-order perturbation expansion in the dispersion.
+The variable-range Mie potential in a statistical associating fluid theory with its Wertheim association contribution: a chain term from the hard-sphere pair correlation, a third-order perturbation expansion in the dispersion, and the Dufal association integral.
 
 DOI: [10.1063/1.4819786](https://doi.org/10.1063/1.4819786)
 
@@ -54,18 +54,25 @@ A **direct** model: a computation over vectors, with no iteration and therefore 
 - `g_hs` and the dispersion's `eta` derivatives are taken by **central difference** at a relative step of `1e-5`, as NeqSim takes them. The model's own last digits are that difference's arithmetic.
 - `h_res`/`s_res` are `Z - 1 - T d(A^R/(RT))/dT` at constant volume, differentiated analytically, and `PhaseSAFTVRMie.dF_HC_SAFTdT` is the oracle for them since `#3830` added the chain contact value's temperature route. No `cp_res`: the second derivative is not derived.
 - the volume solves `P/(RT) = 1/v + eta f_eta/v`, and the slope it divides by is a difference of that difference at a relative step of `1e-4` - ten times NeqSim's, because the inner difference's cancellation owns the slope at `1e-5`.
-- **no association term.** SAFT-VR-Mie's associating variant is a different class, so a fluid whose components carry sites is refused rather than given an association computed over nothing.
+- **association uses the Dufal integral**: `Delta_ij = (exp(eps_HB_ij/(RT))-1) N_A K_HB_ij I(T/eps_disp_ij, rho*)`; arithmetic cross energy, geometric cross volume and dispersion energy, `I` the Dufal 2015 polynomial. Site masks are `PhaseSAFTVRMie`'s, including `3B`.
+- a component associates under the class's test: sites above zero, non-zero energy (PCSAFT fallback when SAFT-VR-Mie is zero), VR or PCSAFT bond volume non-zero, Mie sigma above zero. Strength uses the VR bond volume alone.
+- sites solve `X_A = 1/(1 + sum_j n_j Delta_AB X_B/V)` at tolerance `1e-14` and 500 sweeps. `F_assoc = sum_i n_i sum_A (ln X_A - X_A/2 + 1/2)`; `dF/dV = (1/(2V))(1 - V d ln I/dV) hcpatot`; `dF/dn_i = sum_A ln X_A - (hcpatot/2) d ln I/dn_i`.
+- `ln phi` is the total-energy identity for a pure fluid; a mixture adds the association composition derivative. `T dF_assoc/dT` is a central difference at `T +- 2e-4 T`, re-solving sites at fixed volume, as NeqSim takes it.
 
 ## Cases
 
 | Case | Inputs | Expected |
 |---|---|---|
 | `methane_butane_vapour_against_neqsim` | components = ['methane', 'n-butane'], T = 350.0, P = 3000000.0, z = [0.6, 0.4], compressed_phase = vapour | v = 0.0008260515668683107, z_factor = 0.8515814873614467, ln_phi = [0.0303544890821417, -0.394263574814552], h_res = -1433.6897143213828, s_res = -2.9364502191263444 |
+| `water_500_vapour` | components = ['water'], T = 500.0, P = 1000000.0, z = [1.0], compressed_phase = vapour | v = 0.00388130771197519, z_factor = 0.933628096512747, ln_phi = [-0.0660857082278883], h_res = -1379.7080747177, s_res = -2.20994903302261 |
+| `water_500_liquid` | components = ['water'], T = 500.0, P = 1000000.0, z = [1.0], compressed_phase = liquid | v = 2.1735063103975e-05, z_factor = 0.00522825477885694, ln_phi = [0.790975392456938], h_res = -35219.6015556795, s_res = -77.0157380330683 |
+| `methane_water_500_vapour` | components = ['methane', 'water'], T = 500.0, P = 5000000.0, z = [0.9, 0.1], compressed_phase = vapour | v = 0.000828656560137661, z_factor = 0.996644822204026, ln_phi = [0.00392724608935577, -0.0792458496764142], h_res = -335.123497438054, s_res = -0.633637339980602 |
+| `co2_300_inactive_sites` | components = ['CO2'], T = 300.0, P = 1000000.0, z = [1.0], compressed_phase = vapour | v = 0.00237211746878832, z_factor = 0.951000573963094, ln_phi = [-0.0476338056901234], h_res = -357.816451889089, s_res = -0.796672093592504 |
 
 ## How far this is checked
 **`verified`** — at least one external case exists and every case is confirmed.
 
-- Tests: 1 declared, every one run
+- Tests: 5 declared, every one run
 - External check: 1 external validation case names it
 
 The same account travels with every result this returns: `result.provenance`
@@ -75,4 +82,5 @@ declared checks *that call* could not evaluate.
 ## References
 
 - Lafitte, T.; Apostolakou, A.; Avendano, C.; Galindo, A.; Adjiman, C. S.; Muller, E. A.; Jackson, G. (2013). "Accurate statistical associating fluid theory for chain molecules formed from Mie segments." The Journal of Chemical Physics 139(15), 154504. DOI 10.1063/1.4819786
-- NeqSim master, `PhaseSAFTVRMie.java` / `ComponentSAFTVRMie.java`, Apache-2.0, commit d9957c3fe5cad6a209326be03cb62c761425e4e7.
+- Dufal, M.; Lafitte, T.; Haslam, A. J.; Galindo, A.; Jackson, G.; Moore, P. (2015). "The A in SAFT: developing the contribution of association to the Helmholtz free energy within a Wertheim TPT1 treatment of generic Mie fluids." Molecular Physics 113(9-10), 948-984. DOI 10.1080/00268976.2015.1029027
+- NeqSim master, commit 1c7032b2a4e9c9494b2bd131f116dc0f424300c7, `PhaseSAFTVRMie.java` / `ComponentSAFTVRMie.java` / `SystemSAFTVRMie.java`, Apache-2.0.

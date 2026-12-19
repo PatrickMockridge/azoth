@@ -85,11 +85,17 @@ from azoth.core.record_outputs_gen import (
     LeakBlowdownPoint,
     LegacyScreeningReleaseStation,
     LiteratureCaseRow,
+    LngStreamRow,
+    LngTransientRow,
+    LngZoneRow,
     LopaLayerContribution,
     MahBarrier,
     MahConsequence,
     MahThreat,
     MercuryFluidComponentRow,
+    MercuryProcessPhaseRow,
+    MercuryProcessStreamRow,
+    MercuryProcessUnitRow,
     MercuryRemovalBomRow,
     MineralEquilibriumRow,
     MinimalCutSet,
@@ -3362,6 +3368,31 @@ class EosCgPropertiesResult(_HasWarnings):
 
 
 @dataclass(frozen=True, slots=True, eq=False)
+class EosCgVuFlashResult(_HasWarnings):
+    """Result of ``eos.eos_cg_vu_flash``."""
+
+    CALC_ID: ClassVar[str] = "eos.eos_cg_vu_flash"
+
+    #: which solver produced the answer
+    branch: str
+
+    #: the phase state at the answer
+    phase_type: str
+
+    #: the solved temperature
+    temperature: Q
+
+    #: the solved pressure
+    pressure: Q
+
+    #: the vapor fraction, one for a single gas phase and zero for a single liquid phase
+    gas_fraction: float
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
 class EquilibriumSoundSpeedResult(_HasWarnings):
     """Result of ``eos.equilibrium_sound_speed``."""
 
@@ -5311,6 +5342,28 @@ class MercuryPhaseEquilibriumResult(_HasWarnings):
 
 
 @dataclass(frozen=True, slots=True, eq=False)
+class MethaneBwr32PhaseResult(_HasWarnings):
+    """Result of ``eos.methane_bwr32_phase``."""
+
+    CALC_ID: ClassVar[str] = "eos.methane_bwr32_phase"
+
+    #: the compressibility factor `P/(rho R T)`
+    z_factor: float
+
+    #: the molar density in SI
+    molar_density: Q
+
+    #: the molar volume
+    molar_volume: Q
+
+    #: the pressure evaluated from the density in SI
+    pressure: Q
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
 class MethaneViscosityResult(_HasWarnings):
     """Result of ``eos.methane_viscosity``."""
 
@@ -5980,6 +6033,34 @@ class PhFlashSingleCompResult(_HasWarnings):
     iterations: int
 
     #: the general inversion's relative enthalpy residual; zero on the saturation branch.
+    residual: float
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class PhFlashVegaResult(_HasWarnings):
+    """Result of ``eos.ph_flash_vega``."""
+
+    CALC_ID: ClassVar[str] = "eos.ph_flash_vega"
+
+    #: the temperature that satisfies the enthalpy
+    temperature: Q
+
+    #: the Vega kernel compressibility factor at the answer
+    z_factor: float
+
+    #: the molar isobaric heat capacity at the answer
+    cp: Q
+
+    #: the molar enthalpy at the answer
+    h: Q
+
+    #: the wrapper's iteration counter
+    iterations: int
+
+    #: the relative enthalpy closure at the returned temperature
     residual: float
 
     #: Caveats.
@@ -6744,6 +6825,34 @@ class PsFlashSingleCompResult(_HasWarnings):
 
     #: the general inversion's residual; zero on the saturation branch.
     residual: float
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class PsFlashVegaResult(_HasWarnings):
+    """Result of ``eos.ps_flash_vega``."""
+
+    CALC_ID: ClassVar[str] = "eos.ps_flash_vega"
+
+    #: the temperature that satisfies the entropy
+    temperature: Q
+
+    #: the Vega kernel compressibility factor at the answer
+    z_factor: float
+
+    #: the molar isobaric heat capacity at the answer
+    cp: Q
+
+    #: the molar entropy at the answer
+    s: Q
+
+    #: the wrapper's iteration counter
+    iterations: int
+
+    #: the entropy closure `S_target - S` at the returned temperature
+    residual: Q
 
     #: Caveats.
     warnings: tuple[Warning, ...]
@@ -8054,6 +8163,64 @@ class SoundSpeedResult(_HasWarnings):
 
     #: what the flash found at the state, which says whether the two speeds above differ.
     phase: Phase
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class SpanWagnerEosPhaseResult(_HasWarnings):
+    """Result of ``eos.span_wagner_eos_phase``."""
+
+    CALC_ID: ClassVar[str] = "eos.span_wagner_eos_phase"
+
+    #: the compressibility factor at the selected root
+    z_factor: float
+
+    #: the molar density at the selected root
+    molar_density: Q
+
+    #: the molar volume `1/rho`
+    molar_volume: Q
+
+    #: the pressure at the selected root
+    pressure: Q
+
+    #: the published phase type after the phase rule and the density-based outside-range rule
+    phase_type: str
+
+    #: the molar enthalpy
+    enthalpy: Q
+
+    #: the molar entropy
+    entropy: Q
+
+    #: the molar internal energy
+    internal_energy: Q
+
+    #: the molar Gibbs energy
+    gibbs_energy: Q
+
+    #: the isobaric heat capacity
+    cp: Q
+
+    #: the isochoric heat capacity
+    cv: Q
+
+    #: the speed of sound
+    sound_speed: Q
+
+    #: the Joule-Thomson coefficient
+    jt: Q
+
+    #: `dP/dT` at constant molar density
+    dp_dt: Q
+
+    #: `dP/drho` at constant temperature
+    dp_dd: Q
+
+    #: the component's fugacity coefficient from the Span-Wagner residual Helmholtz energy
+    fugacity_coefficient: float
 
     #: Caveats.
     warnings: tuple[Warning, ...]
@@ -9480,6 +9647,67 @@ class Vdw1fMixBinaryResult(_HasWarnings):
 
     #: the mixture's repulsion parameter, the mole-fraction-weighted mean of the pure ones - linear and parameter-free, with no `l12` covolume correction.
     b_mix: float
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class VegaEosPhaseResult(_HasWarnings):
+    """Result of ``eos.vega_eos_phase``."""
+
+    CALC_ID: ClassVar[str] = "eos.vega_eos_phase"
+
+    #: the compressibility factor at the requested root
+    z_factor: float
+
+    #: the molar density at the requested root
+    molar_density: Q
+
+    #: the molar volume from the density
+    molar_volume: Q
+
+    #: the pressure evaluated from the Vega property vector
+    pressure: Q
+
+    #: the phase type the class publishes, which is the requested type
+    phase_type: str
+
+    #: the molar enthalpy
+    enthalpy: Q
+
+    #: the molar entropy
+    entropy: Q
+
+    #: the molar internal energy
+    internal_energy: Q
+
+    #: the molar Gibbs energy
+    gibbs_energy: Q
+
+    #: the isobaric heat capacity
+    cp: Q
+
+    #: the isochoric heat capacity
+    cv: Q
+
+    #: the speed of sound
+    sound_speed: Q
+
+    #: the Joule-Thomson coefficient
+    jt: Q
+
+    #: the isentropic exponent
+    kappa: float
+
+    #: `dP/dT` at constant molar density
+    dp_dt: Q
+
+    #: `dP/drho` at constant temperature
+    dp_dd: Q
+
+    #: the component fugacity coefficient from `ComponentVegaEos.fugcoef`
+    fugacity_coefficient: float
 
     #: Caveats.
     warnings: tuple[Warning, ...]
@@ -13605,6 +13833,133 @@ class LegacyScreeningReleaseResult(_HasWarnings):
 
 
 @dataclass(frozen=True, slots=True, eq=False)
+class LngHeatExchangerResult(_HasWarnings):
+    """Result of ``process.lng_heat_exchanger``."""
+
+    CALC_ID: ClassVar[str] = "process.lng_heat_exchanger"
+
+    #: `getDuty()`, the solved hot-side load.
+    duty: Q
+
+    #: `energyDiff()`, the energy balance at the final outlets.
+    energy_residual: Q
+
+    #: `pinch()`, the achieved minimum approach on the parent's linear composite curves.
+    pinch: Q
+
+    #: `getSpecifiedTemperatureApproach()`.
+    specified_approach: Q
+
+    #: `getMaximumFeasibleApproach()`, evaluated for two or more unknown outlets; absent otherwise.
+    maximum_feasible_approach: Q | None
+
+    #: `getUA()`, the parent's LMTD sum over its composite-curve intervals.
+    ua: Q
+
+    #: `getOutTemperature(i)`, solved or pinned.
+    outlet_temperatures: tuple[Q, ...]
+
+    #: `getMITA()`, the smallest zone approach after the maldistribution factor.
+    mita: Q
+
+    #: `getMITAZoneIndex()`, the zone the smallest approach sits in.
+    mita_zone_index: float
+
+    #: the refined zone count, `getHotCompositeCurve().length - 1`.
+    number_of_effective_zones: float
+
+    #: `getUAPerZone()`: `|zoneDuty|*1000/LMTD`, times the maldistribution factor.
+    ua_per_zone: tuple[Q, ...]
+
+    #: `getMITAPerZone()`.
+    mita_per_zone: tuple[Q, ...]
+
+    #: `getExergyDestructionPerZone()`: `T0*|sum m*ds|`.
+    exergy_destruction_per_zone: tuple[Q, ...]
+
+    #: `getTotalExergyDestruction()`.
+    total_exergy_destruction: Q
+
+    #: `getSecondLawEfficiency()`, exergy out over exergy in.
+    second_law_efficiency: float
+
+    #: `hasFreezeOutRisk()`, any zone boundary below -56.6 C.
+    has_freeze_out_risk: bool
+
+    #: `hasThermalStressWarning()`.
+    thermal_stress_warning: bool
+
+    #: `getThermalGradientPerZone()`: the larger stream temperature change over `coreLength/zones`.
+    thermal_gradient_per_zone: tuple[Q, ...]
+
+    #: `getZoneTempProfileHotC()`, the mass-weighted hot composite temperature at each boundary.
+    zone_temperature_hot: tuple[Q, ...]
+
+    #: `getZoneTempProfileColdC()`, the mass-weighted cold composite temperature at each boundary.
+    zone_temperature_cold: tuple[Q, ...]
+
+    #: `getHotCompositeCurve()[i][0]`, the cumulative hot duty from the cold end.
+    hot_curve_duty: tuple[Q, ...]
+
+    #: `getHotCompositeCurve()[i][1]`.
+    hot_curve_temperature: tuple[Q, ...]
+
+    #: `getColdCompositeCurve()[i][0]`.
+    cold_curve_duty: tuple[Q, ...]
+
+    #: `getColdCompositeCurve()[i][1]`.
+    cold_curve_temperature: tuple[Q, ...]
+
+    #: one row per inlet stream.
+    stream_results: tuple[LngStreamRow, ...]
+
+    #: one row per effective zone.
+    zones: tuple[LngZoneRow, ...]
+
+    #: one row per cool-down step; empty when no cool-down input is given.
+    transient_points: tuple[LngTransientRow, ...]
+
+    #: `getCoreGeometry().getLength()`, configured or sized.
+    core_length: Q
+
+    #: `getCoreGeometry().getWidth()`.
+    core_width: Q
+
+    #: `getCoreGeometry().getHeight()`.
+    core_height: Q
+
+    #: `getCoreGeometry().getNumberOfLayers()`.
+    core_layers: float
+
+    #: `getCoreGeometry().getWeight()`.
+    core_weight: Q
+
+    #: `getCoreGeometry().getVolume()`.
+    core_volume: Q
+
+    #: `getCoreThermalMass()`, in SI.
+    core_thermal_mass: Q
+
+    #: the parent's `SolverStatus` name: `NOT_RUN`, `CONVERGED`, `DEGENERATE`, `INFEASIBLE`, `FALLBACK` or `FAILED`.
+    solver_status: str
+
+    #: the parent's human-readable solve outcome; empty when it converged.
+    solver_message: str
+
+    #: `isMercuryRiskPresent()`.
+    mercury_risk_present: bool
+
+    #: `getMercuryRiskMessage()`.
+    mercury_risk_message: str
+
+    #: `getExchangerType()`.
+    exchanger_type: str
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
 class LopaResult(_HasWarnings):
     """Result of ``process.lopa``."""
 
@@ -13815,6 +14170,49 @@ class MdmtResult(_HasWarnings):
 
 
 @dataclass(frozen=True, slots=True, eq=False)
+class MercuryProcessAnalysisResult(_HasWarnings):
+    """Result of ``process.mercury_process_analysis``."""
+
+    CALC_ID: ClassVar[str] = "process.mercury_process_analysis"
+
+    #: one row per stream, in the analyzer's discovery order.
+    streams: tuple[MercuryProcessStreamRow, ...]
+
+    #: one row per fluid phase of every stream with a distribution.
+    phases: tuple[MercuryProcessPhaseRow, ...]
+
+    #: one row per non-stream unit with at least one inlet or outlet.
+    units: tuple[MercuryProcessUnitRow, ...]
+
+    #: the sum of the feed streams' total mercury.
+    feed_mercury_flow: Q
+
+    #: the sum of the product streams' total mercury.
+    product_mercury_flow: Q
+
+    #: the sum of the units' retained mercury.
+    retained_mercury_flow: Q
+
+    #: the sum of the units' free-mercury accumulation.
+    free_mercury_accumulation: Q
+
+    #: `feed - product - retained`; the free accumulation is already inside the retained term.
+    balance_error: Q
+
+    #: the largest stream saturation ratio; zero when no stream has mercury.
+    maximum_saturation_ratio: float
+
+    #: whether any stream carries free mercury or any unit accumulates it.
+    has_free_mercury: bool
+
+    #: the first mercury-bearing stream's component molar mass; 0.20059 when no stream has mercury.
+    mercury_molar_mass: Q
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
 class MercuryRemovalBedResult(_HasWarnings):
     """Result of ``process.mercury_removal_bed``."""
 
@@ -13832,16 +14230,16 @@ class MercuryRemovalBedResult(_HasWarnings):
     #: the inlet temperature, at which the outlet is flashed.
     outlet_t: Q
 
-    #: the NTU efficiency `(1 - bypass)(1 - exp(-NTU))`, with `NTU = kEff tau degradation`.
-    efficiency: float
+    #: the NTU efficiency `(1 - bypass)(1 - exp(-NTU))`, with `NTU = kEff tau degradation`. **Absent on a transient step**, which does not compute it.
+    efficiency: float | None
 
-    #: the class's `getRemovalEfficiency`: the removed fraction of the inlet's total mercury, capped at 0.9999. **Absent** where the class returns `-1` (no mercury, no index or no inlet mercury).
+    #: the class's `getRemovalEfficiency`: the removed fraction of the inlet's total mercury. **Absent** where the class returns `-1` (no mercury, no index or no inlet mercury).
     removal_efficiency: float | None
 
-    #: the number of transfer units the efficiency exponent used.
-    ntu: float
+    #: the number of transfer units the efficiency exponent used. **Absent on a transient step.**
+    ntu: float | None
 
-    #: the mercury moles removed: `min(efficiency * inletMercury, 0.9999 * inletMercury)`.
+    #: the mercury moles removed: `(1 - bypass) * -expm1(-NTU) * inletMercury`.
     removed_moles: Q
 
     #: the Ergun drop, or zero when `calculate_pressure_drop` is false.
@@ -13859,8 +14257,8 @@ class MercuryRemovalBedResult(_HasWarnings):
     #: `inlet_n / (rho_mol * A)`.
     superficial_velocity: Q
 
-    #: `void * V / max(u * A, 1e-12)`.
-    residence_time: Q
+    #: `void * V / max(u * A, 1e-12)`. **Absent on a transient step**, which does not compute the steady residence time.
+    residence_time: Q | None
 
     #: the Arrhenius rate constant at the inlet temperature.
     rate_constant: Q
@@ -13894,6 +14292,45 @@ class MercuryRemovalBedResult(_HasWarnings):
 
     #: the transient elapsed time; zero in the steady path.
     elapsed_time_hours: Q
+
+    #: the transient grid's loading as a sorbent mass fraction; empty in the steady path.
+    cell_loading: tuple[float, ...]
+
+    #: the transient grid's gas-phase mercury concentration; empty in the steady path.
+    cell_mercury_concentration: tuple[Q, ...]
+
+    #: the screened contaminant's name; absent when no screen ran.
+    contaminant_component: str | None
+
+    #: the contaminant's mole fraction in the flashed outlet's least-dense phase.
+    contaminant_mole_fraction: float | None
+
+    #: the bulk saturation mole fraction the screen was given.
+    contaminant_saturation_mole_fraction: float | None
+
+    #: `contaminant_mole_fraction / contaminant_saturation_mole_fraction`.
+    contaminant_relative_saturation: float | None
+
+    #: the Kelvin onset relative saturation; zero when the effective radius is not positive.
+    contaminant_kelvin_onset: float | None
+
+    #: the Kelvin limit `onset * ySat`, or on the micropore branch `ySat * exp(-beta E / (R T) sqrt(-ln 0.05))`; 1.0 when the onset is outside `(0, 1)`.
+    contaminant_max_allowable_mole_fraction: float | None
+
+    #: the pore volume fraction the contaminant fills: 1.0 at or above the Kelvin onset, the Dubinin filling below 2 nm.
+    contaminant_pore_filling_fraction: float | None
+
+    #: `kelvin` or `micropore-filling`.
+    contaminant_mechanism: str | None
+
+    #: whether the filling crosses the class's 5 % blocking fraction.
+    contaminant_condensation_expected: bool | None
+
+    #: `contaminant_max_allowable_mole_fraction * 1e6`, the class's JSON ppmv.
+    contaminant_max_allowable_ppm: float | None
+
+    #: `1 - contaminant_pore_filling_fraction`, the number `setDegradationFactor` receives; this id does not re-run itself with it.
+    contaminant_applied_degradation: float | None
 
     #: the design pressure, `1.1 * max_operation_pressure`, in Pa.
     design_pressure: Q | None
@@ -16343,10 +16780,10 @@ class SimpleAmineAbsorberResult(_HasWarnings):
     #: the rich amine outlet's molar enthalpy from the PR TP flash.
     rich_amine_h: Q | None
 
-    #: `calcRichAmineLoading`'s stored result, `lean + (equilibrium_loading - lean)*approach`; 0 when no equilibrium loading is stated.
+    #: the rich-amine acid-gas loading: the explicit `calcRichAmineLoading` design estimate when `equilibrium_loading` is stated, otherwise the two-feed run's overall CO2+H2S per mole of the named amine; 0 without either.
     rich_amine_loading: float
 
-    #: `calcRequiredCirculationRate`'s stored result; 0 when the circulation triple is absent or its guard fires (nonpositive net loading, density or molar mass).
+    #: the design circulation: `calcRequiredCirculationRate` with the explicit triple when stated, otherwise the two-feed run's lean-density design estimate; 0 when no pickup or the guard fires (nonpositive net loading, density or molar mass).
     required_circulation_rate: Q
 
     #: `calcPackingHeight`'s `htu*ntu`; 0 when the packaging pair is absent.
@@ -16530,6 +16967,30 @@ class SimpleTegAbsorberResult(_HasWarnings):
 
     #: the feed mole fraction that formed a separate hydrocarbon liquid; zero when none formed.
     hydrocarbon_liquid_mole_fraction: float
+
+    #: the water dew point of the contactor gas at the saved pre-transfer equilibrium water fraction; absent when no solvent phase exists, the fixed-composition walk fails, or an MEG-controlled limit is found.
+    lean_teg_equilibrium_water_dew_point: Q | None
+
+    #: the Souders-Brown gas load factor from the active gas phase and the TEG-richest non-gas phase of the rich outlet; 0 when either phase or the density contrast is absent.
+    gas_load_factor: Q
+
+    #: the Fs factor `Q_gas sqrt(rho_gas) / (pi D^2 / 4)` of the active gas phase, in Pa**0.5; 0 without gas or with a non-positive area.
+    fs_factor: float
+
+    #: the class's constant maximum Fs factor, 3.0 Pa**0.5.
+    max_allowable_fs_factor: float
+
+    #: `Fs / 3.0`, or 0 when the limit is not positive.
+    fs_factor_utilization: float
+
+    #: whether `Fs` is at or below the 3.0 Pa**0.5 limit.
+    fs_factor_within_design_limit: bool
+
+    #: the minimum internal diameter `sqrt(4 Q_gas sqrt(rho_gas) / (pi Fs_max))`; 0 without gas or a positive limit.
+    minimum_diameter_for_fs_limit: Q
+
+    #: `hasAdequateTEGQualityMargin(target, margin)`: the lean-TEG equilibrium dew point at least the margin below the target; false when the dew point is unavailable; absent unless both inputs are supplied.
+    adequate_teg_quality_margin: bool | None
 
     #: Caveats.
     warnings: tuple[Warning, ...]

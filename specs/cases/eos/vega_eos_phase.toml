@@ -1,0 +1,47 @@
+model = "eos.vega_eos_phase"
+[[cases]]
+id = "helium_gas_300k_10bar"
+tolerance = 1e-06
+[cases.inputs]
+T = 300.0
+P = 1000000.0
+compressed_phase = "vapour"
+[cases.expected]
+z_factor = 1.0047412236753177
+molar_density = 399.0160507800125
+molar_volume = 0.002506164847366817
+pressure = 1000000.0
+phase_type = "gas"
+enthalpy = 6269.121073886851
+entropy = 92.96203485116708
+internal_energy = 3762.9562265200343
+gibbs_energy = -21619.48938146327
+cp = 20.78762143091442
+cv = 12.481471757039335
+sound_speed = 1023.5964763862002
+jt = -6.285046046366692e-07
+kappa = 1.6733636796189073
+fugacity_coefficient = 1.0047528123177742
+[[cases]]
+id = "helium_liquid_4k_1bar"
+tolerance = 1e-06
+[cases.inputs]
+T = 4.0
+P = 100000.0
+compressed_phase = "liquid"
+[cases.expected]
+z_factor = 0.09281297049835414
+molar_density = 32396.431741233053
+molar_volume = 3.086759702387948e-05
+pressure = 100000.0
+phase_type = "liquid"
+enthalpy = -4.197492425575655
+entropy = -1.0100371224862652
+internal_energy = -7.2842521279635815
+gibbs_energy = -0.1573439356305796
+cp = 17.025415439187636
+cv = 9.316837420242917
+sound_speed = 193.77332134754585
+jt = -7.02906072675299e-07
+kappa = 48.68862979659342
+fugacity_coefficient = 0.6552392239080783

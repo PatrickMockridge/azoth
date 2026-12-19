@@ -35,6 +35,9 @@ fn the_classic_srk_capture_matches() {
         None,
         None,
         None,
+        None,
+        None,
+        None,
     )
     .expect("the classic capture resolves");
     close(result.gas_out_n, 489.0569038083012, 5.0e-4, "gas_out_n");
@@ -211,6 +214,9 @@ fn the_hydrocarbon_rich_solvent_capture_matches() {
         None,
         Some("rich_solvent_outlet"),
         None,
+        Some(3.1),
+        Some(kelvins(230.0)),
+        Some(kelvins(5.0)),
     )
     .expect("the rich-solvent capture resolves");
     close(result.gas_out_n, 7458.779100345184, 5.0e-4, "gas_out_n");
@@ -275,4 +281,35 @@ fn the_hydrocarbon_rich_solvent_capture_matches() {
             &format!("hydrocarbon_liquid_z[{index}]"),
         );
     }
+    close(
+        result
+            .lean_teg_equilibrium_water_dew_point
+            .expect("lean-TEG dew point")
+            .value,
+        220.17510035020445,
+        1.0e-6,
+        "lean_teg_equilibrium_water_dew_point",
+    );
+    close(
+        result.gas_load_factor,
+        0.080_756_508_678_626_77,
+        1.0e-6,
+        "gas_load_factor",
+    );
+    close(result.fs_factor, 2.604_538_868_337_113, 1.0e-6, "fs_factor");
+    close(result.max_allowable_fs_factor, 3.0, 1.0e-12, "max_fs");
+    close(
+        result.fs_factor_utilization,
+        0.868_179_622_779_037_7,
+        1.0e-6,
+        "fs_factor_utilization",
+    );
+    assert!(result.fs_factor_within_design_limit);
+    close(
+        result.minimum_diameter_for_fs_limit,
+        2.888_460_866_085_354,
+        1.0e-6,
+        "minimum_diameter_for_fs_limit",
+    );
+    assert_eq!(result.adequate_teg_quality_margin, Some(true));
 }

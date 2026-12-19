@@ -5,10 +5,14 @@ assumptions = [
     "**The class runs on the inlet stream's EOS, and a palette stream carries none.** This id therefore takes `eos` and builds its own mixture; the probe's cases are `srk`, as the class test's `SystemSrkEos` is.",
     "**Phase 0 is the least dense phase.** `TPflash` ends with `SystemThermo.orderByDensity()`, which sorts by ascending mass density, so the port picks the phase with the smallest corrected mass density rather than the flash's stored order.",
     "**The density is the Peneloux-translated one.** `kg/m3` is `M/(ZRT/P - sum_i x_i c_i)`; `mol/m3` divides by `M`. The class's `R` is `8.3144621`, so the port scales the databank's exact-`R` shift by that ratio. The captured reference is `2681.2823032667816` mol/m3 against `P/(ZRT)`'s `2674.35`.",
-    "**The mercury removed is the system-total mercury moles.** The phase component getter returns the total, not the phase amount: the two-phase capture prints `3.763738830743476e-7` where `x_Hg * beta0 * n` is `1.647e-8`. The removal cap and the efficiency getter use that total.",
+    "**The mercury removed is the system-total mercury moles.** The phase component getter returns the total, not the phase amount: the two-phase capture prints `3.763738830743476e-7` where `x_Hg * beta0 * n` is `1.647e-8`. The efficiency and lifetime getters use that total.",
     "**The lifetime mixes a phase-0 mole fraction with the total molar rate**, as `estimateBedLifetime` does: `x_Hg(phase0) * totalMoles * 200.59e3` mg/s. That inconsistency is the class's and is reproduced.",
     "**The `-1` sentinels are absent outputs.** `getRemovalEfficiency`, `estimateBedLifetime` and `getBreakthroughTimeHours` return `-1`; this id returns `null` for the first two and for the breakthrough time.",
-    "**The steady path never populates the transient grid.** Average loading, utilisation and the mass-transfer-zone length are zero; breakthrough is false and elapsed time is zero. The transient contract is a later tranche.",
+    "**The transient is a stateless step with carried state.** `time_step` selects it; the grid, elapsed and breakthrough state are inputs, and absent state is a zero grid. `preload_fraction` is `preloadBed`; `resetBed` is an omitted state. A carried vector must match `number_of_cells`.",
+    "**The transient rate constant does not carry the degradation; the capacity does.** `runTransient` scales the capacity by `degradation_factor` but leaves `effectiveRateConstant` alone; the steady NTU is the path that multiplies the rate. Reproduced.",
+    "**The no-mercury transient path computes no drop.** `runTransient` returns before the Ergun call and the class's `pressureDrop` field keeps its prior value; this stateless id publishes zero and says so in a warning.",
+    "**The contaminant screen reads the flashed outlet's least-dense phase on the saturation-mole-fraction basis.** It needs only the contaminant's `Tc`, `Vc`, `omega`, `parachor` and molar mass; the class's `pSat` and `setTotalPoreVolume` are not read on this basis. Names are exact.",
+    "**The applied degradation is the class's own composition.** `applyContaminantDegradation` sets the degradation to `1 - poreFillingFraction`; this id reports it as `contaminant_applied_degradation` and does not re-run itself. Passing it back is the class's run, apply, run.",
     "**The outlet is not flashed here.** The class's `TPflash` conserves the moles, composition, pressure and temperature this id publishes; the unit op's outlet stream is the process layer's and its enthalpy and vapour fraction are not class outputs.",
     "**The design is caller-invoked and absent unless `mechanical_design`.** The wall thickness uses the literals `137.9` MPa and `0.85` with a 6 mm floor and no corrosion allowance; the weights and the four-row bill of materials follow `calcDesign`; the pressure is `max_operation_pressure * 1.1` bara.",
     "**The cost extension states the lifetime it amortises over.** `bed_lifetime_years` defaults to the class's hardcoded 5; the published annual sorbent cost is the replacement over that lifetime. `annual_operating_cost` keeps its `operating_hours` gate and the class's hardcoded 5 in its sorbent term.",
@@ -21,17 +25,31 @@ references = [
 ]
 [source]
 standard = "NeqSim process/equipment/adsorber/MercuryRemovalBed.java"
-edition = "Its steady `run` (the translated density, the Ergun drop, the NTU efficiency and the 0.9999 removal), `estimateBedLifetime`, `MercuryRemovalMechanicalDesign.calcDesign`, and `MercuryRemovalCostEstimate`'s sorbent replacement and annual cost."
+edition = "Its steady `run` and `estimateBedLifetime`, the transient `runTransient` and its grid state, the contaminant screen, `MercuryRemovalMechanicalDesign.calcDesign`, and `MercuryRemovalCostEstimate`."
 
 [source.neqsim]
 class = "MercuryRemovalBed"
 members = [
     "MercuryRemovalBed.run",
+    "MercuryRemovalBed.runTransient",
+    "MercuryRemovalBed.initialiseTransientGrid",
+    "MercuryRemovalBed.preloadBed",
+    "MercuryRemovalBed.resetBed",
+    "MercuryRemovalBed.getAverageLoading",
+    "MercuryRemovalBed.getBedUtilisation",
+    "MercuryRemovalBed.getMassTransferZoneLength",
+    "MercuryRemovalBed.assessContaminant",
+    "MercuryRemovalBed.applyContaminantDegradation",
+    "CapillaryCondensationModel.getCondensationPressure",
+    "CapillaryCondensationModel.getMaxAllowableMoleFraction",
+    "CapillaryCondensationModel.microporeFillingFraction",
+    "FluidPropertyEstimator.estimateLiquidMolarVolume",
+    "FluidPropertyEstimator.estimateSurfaceTension",
     "MercuryRemovalBed.estimateBedLifetime",
     "MercuryRemovalMechanicalDesign.calcDesign",
     "MercuryRemovalCostEstimate.getAnnualSorbentCost",
 ]
-commit = "d9957c3fe5cad6a209326be03cb62c761425e4e7"
+commit = "1c7032b2a4e9c9494b2bd131f116dc0f424300c7"
 
 [inputs]
 [inputs.components]
@@ -127,6 +145,67 @@ description = "the pressure-vessel material grade the shell and nozzle bill rows
 type = "string"
 optional = true
 description = "the design standard the result reports. Absent is `ASME-VIII-Div1`.\n"
+[inputs.time_step]
+unit = "s"
+optional = true
+description = "the transient step's duration. A positive value selects `runTransient`; absent is the steady `run`. A transient-only input without it is refused.\n"
+[inputs.number_of_cells]
+unit = "dimensionless"
+optional = true
+description = "the axial cells. Absent is the class's 50; `setNumberOfCells` floors the count at 2, and the warning says the input was moved. A carried vector's length must match it.\n"
+[inputs.preload_fraction]
+unit = "dimensionless"
+optional = true
+description = "`preloadBed`: the fraction of the effective capacity each cell starts with. Must be in `[0, 1]`; the class does not guard it.\n"
+[inputs.cell_loading]
+type = "vector"
+unit = "dimensionless"
+length = "one per cell, `number_of_cells` long"
+optional = true
+description = "the carried loading as a sorbent mass fraction (the class's mg/kg divided by 1e6). Absent is a fresh grid; present requires `cell_mercury_concentration` and `time_step`.\n"
+[inputs.cell_mercury_concentration]
+type = "vector"
+unit = "kg/m**3"
+length = "one per cell, `number_of_cells` long"
+optional = true
+description = "the carried gas-phase mercury concentration (the class's µg/m³ times 1e-9). Absent is a fresh grid; present requires `cell_loading` and `time_step`.\n"
+[inputs.elapsed_time_hours]
+unit = "h"
+optional = true
+description = "the carried elapsed clock. Absent is zero; each call advances it by `time_step / 3600`.\n"
+[inputs.breakthrough_occurred]
+type = "boolean"
+optional = true
+description = "the carried breakthrough flag. Absent is false.\n"
+[inputs.breakthrough_time_hours]
+unit = "h"
+optional = true
+description = "the carried breakthrough time. Absent is the class's `-1`.\n"
+[inputs.contaminant]
+type = "string"
+optional = true
+description = "the condensable contaminant to screen, by exact component name (for example `methanol`). Absent runs no screen; every other contaminant input is refused without it. The screen reads the flashed outlet's least-dense phase.\n"
+[inputs.contaminant_saturation_mole_fraction]
+unit = "dimensionless"
+optional = true
+description = "the bulk saturation mole fraction of the contaminant at bed conditions, in `(0, 1]`, from flashing the feed against excess pure contaminant. Required with `contaminant`.\n"
+[inputs.pore_radius]
+unit = "m"
+optional = true
+description = "the representative sorbent pore radius. Absent is 6 nm; the Kelvin branch applies at 2 nm and above, the Dubinin micropore filling below it.\n"
+[inputs.pore_type]
+type = "enum"
+values = ["cylindrical", "slit", "spherical", "ink_bottle"]
+optional = true
+description = "the pore geometry's Kelvin factor: cylindrical, spherical and ink-bottle 2, slit 1. Absent is cylindrical.\n"
+[inputs.dubinin_energy]
+unit = "J/mol"
+optional = true
+description = "the Dubinin characteristic energy, read only on the micropore branch. Absent is 8000 J/mol; must be positive.\n"
+[inputs.dubinin_affinity]
+unit = "dimensionless"
+optional = true
+description = "the Dubinin affinity coefficient. Absent is 1.0; must be positive.\n"
 
 [outputs]
 [outputs.outlet_n]
@@ -145,17 +224,19 @@ unit = "K"
 description = "the inlet temperature, at which the outlet is flashed.\n"
 [outputs.efficiency]
 unit = "dimensionless"
-description = "the NTU efficiency `(1 - bypass)(1 - exp(-NTU))`, with `NTU = kEff tau degradation`.\n"
+optional = true
+description = "the NTU efficiency `(1 - bypass)(1 - exp(-NTU))`, with `NTU = kEff tau degradation`. **Absent on a transient step**, which does not compute it.\n"
 [outputs.removal_efficiency]
 unit = "dimensionless"
 optional = true
-description = "the class's `getRemovalEfficiency`: the removed fraction of the inlet's total mercury, capped at 0.9999. **Absent** where the class returns `-1` (no mercury, no index or no inlet mercury).\n"
+description = "the class's `getRemovalEfficiency`: the removed fraction of the inlet's total mercury. **Absent** where the class returns `-1` (no mercury, no index or no inlet mercury).\n"
 [outputs.ntu]
 unit = "dimensionless"
-description = "the number of transfer units the efficiency exponent used.\n"
+optional = true
+description = "the number of transfer units the efficiency exponent used. **Absent on a transient step.**\n"
 [outputs.removed_moles]
 unit = "mol/s"
-description = "the mercury moles removed: `min(efficiency * inletMercury, 0.9999 * inletMercury)`.\n"
+description = "the mercury moles removed: `(1 - bypass) * -expm1(-NTU) * inletMercury`.\n"
 [outputs.pressure_drop]
 unit = "Pa"
 description = "the Ergun drop, or zero when `calculate_pressure_drop` is false.\n"
@@ -173,7 +254,8 @@ unit = "m/s"
 description = "`inlet_n / (rho_mol * A)`.\n"
 [outputs.residence_time]
 unit = "s"
-description = "`void * V / max(u * A, 1e-12)`.\n"
+optional = true
+description = "`void * V / max(u * A, 1e-12)`. **Absent on a transient step**, which does not compute the steady residence time.\n"
 [outputs.rate_constant]
 unit = "1/s"
 description = "the Arrhenius rate constant at the inlet temperature.\n"
@@ -209,6 +291,60 @@ description = "the breakthrough time; absent in the steady path, where the class
 [outputs.elapsed_time_hours]
 unit = "h"
 description = "the transient elapsed time; zero in the steady path.\n"
+[outputs.cell_loading]
+type = "vector"
+unit = "dimensionless"
+length = "one per cell"
+description = "the transient grid's loading as a sorbent mass fraction; empty in the steady path.\n"
+[outputs.cell_mercury_concentration]
+type = "vector"
+unit = "kg/m**3"
+length = "one per cell"
+description = "the transient grid's gas-phase mercury concentration; empty in the steady path.\n"
+[outputs.contaminant_component]
+type = "string"
+optional = true
+description = "the screened contaminant's name; absent when no screen ran.\n"
+[outputs.contaminant_mole_fraction]
+unit = "dimensionless"
+optional = true
+description = "the contaminant's mole fraction in the flashed outlet's least-dense phase.\n"
+[outputs.contaminant_saturation_mole_fraction]
+unit = "dimensionless"
+optional = true
+description = "the bulk saturation mole fraction the screen was given.\n"
+[outputs.contaminant_relative_saturation]
+unit = "dimensionless"
+optional = true
+description = "`contaminant_mole_fraction / contaminant_saturation_mole_fraction`.\n"
+[outputs.contaminant_kelvin_onset]
+unit = "dimensionless"
+optional = true
+description = "the Kelvin onset relative saturation; zero when the effective radius is not positive.\n"
+[outputs.contaminant_max_allowable_mole_fraction]
+unit = "dimensionless"
+optional = true
+description = "the Kelvin limit `onset * ySat`, or on the micropore branch `ySat * exp(-beta E / (R T) sqrt(-ln 0.05))`; 1.0 when the onset is outside `(0, 1)`.\n"
+[outputs.contaminant_pore_filling_fraction]
+unit = "dimensionless"
+optional = true
+description = "the pore volume fraction the contaminant fills: 1.0 at or above the Kelvin onset, the Dubinin filling below 2 nm.\n"
+[outputs.contaminant_mechanism]
+type = "string"
+optional = true
+description = "`kelvin` or `micropore-filling`.\n"
+[outputs.contaminant_condensation_expected]
+type = "boolean"
+optional = true
+description = "whether the filling crosses the class's 5 % blocking fraction.\n"
+[outputs.contaminant_max_allowable_ppm]
+unit = "dimensionless"
+optional = true
+description = "`contaminant_max_allowable_mole_fraction * 1e6`, the class's JSON ppmv.\n"
+[outputs.contaminant_applied_degradation]
+unit = "dimensionless"
+optional = true
+description = "`1 - contaminant_pore_filling_fraction`, the number `setDegradationFactor` receives; this id does not re-run itself with it.\n"
 [outputs.design_pressure]
 unit = "Pa"
 optional = true
@@ -353,11 +489,57 @@ min = 0
 min_inclusive = false
 severity = "error"
 rationale = "the design divides the pressure into a wall thickness"
+[[valid_range]]
+quantity = "time_step"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "a positive step selects the transient branch"
+[[valid_range]]
+quantity = "number_of_cells"
+min = 2
+min_inclusive = true
+severity = "warning"
+rationale = "`setNumberOfCells` floors the count at 2; the warning says the input was moved"
+[[valid_range]]
+quantity = "preload_fraction"
+min = 0
+min_inclusive = true
+max = 1
+max_inclusive = true
+severity = "error"
+rationale = "the class does not guard it; this id refuses a fraction outside [0,1]"
+[[valid_range]]
+quantity = "contaminant_saturation_mole_fraction"
+min = 0
+min_inclusive = false
+max = 1
+max_inclusive = true
+severity = "error"
+rationale = "`assessContaminant` requires a fraction in <0,1]"
+[[valid_range]]
+quantity = "pore_radius"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "`setSorbentPoreRadius` requires a positive radius"
+[[valid_range]]
+quantity = "dubinin_energy"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "`setDubininCharacteristicEnergy` requires a positive energy"
+[[valid_range]]
+quantity = "dubinin_affinity"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "`setDubininAffinityCoefficient` requires a positive coefficient"
 [provenance.inputs]
 default = "caller"
 
 [provenance.outputs]
-default = "NeqSim MercuryRemovalBed.run"
+default = "NeqSim MercuryRemovalBed.run, runTransient and assessContaminant"
 
 [implementations]
 python = "azoth.process.mercury_removal_bed"

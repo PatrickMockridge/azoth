@@ -1,0 +1,40 @@
+model = "eos.ph_flash_vega"
+[[cases]]
+id = "helium_ph_gas"
+tolerance = 1e-06
+[cases.inputs]
+P = 1000000.0
+H = 6279.632999018175
+compressed_phase = "vapour"
+initial_temperature = 298.0
+[cases.expected]
+temperature = 300.5056822291902
+z_factor = 1.0047312129060095
+cp = 20.787598829195993
+h = 6279.632998910985
+[[cases]]
+id = "helium_ph_gas_plus100"
+tolerance = 1e-06
+[cases.inputs]
+P = 1000000.0
+H = 6379.632999018175
+compressed_phase = "vapour"
+initial_temperature = 298.0
+[cases.expected]
+temperature = 305.31626694860756
+z_factor = 1.0046487985379933
+cp = 20.787390734066303
+h = 6379.632998713613
+[[cases]]
+id = "helium_ph_liquid_root"
+tolerance = 1e-06
+[cases.inputs]
+P = 100000.0
+H = 0.760002372094275
+compressed_phase = "liquid"
+initial_temperature = 4.0
+[cases.expected]
+temperature = 4.259817385827897
+z_factor = 0.09142939502500169
+cp = 21.681575194352902
+h = 0.760002372088209

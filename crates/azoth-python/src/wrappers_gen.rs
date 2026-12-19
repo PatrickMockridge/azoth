@@ -3424,6 +3424,29 @@ pub fn eos_cg_properties(
     .map_err(|e| to_pyerr(py, e))
 }
 
+/// Pure-component EOS-CG volume-internal-energy flash.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (component, molar_volume, molar_internal_energy, initial_temperature))]
+#[pyo3(text_signature = "(component, molar_volume, molar_internal_energy, initial_temperature)")]
+pub fn eos_cg_vu_flash(
+    py: Python<'_>,
+    component: &str,
+    molar_volume: f64,
+    molar_internal_energy: f64,
+    initial_temperature: f64,
+) -> PyResult<crate::transport_gen::PyEosCgVuFlashResult> {
+    azoth_eos::eos_cg_vu_flash::eos_cg_vu_flash(
+        component,
+        cubic_meters_per_mole(molar_volume),
+        joules_per_mole(molar_internal_energy),
+        kelvins(initial_temperature),
+    )
+    .map(|r| crate::transport_gen::PyEosCgVuFlashResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
 /// Homogeneous-equilibrium speed of sound.
 ///
 /// All arguments are SI magnitudes. See the module documentation for why.
@@ -5355,6 +5378,24 @@ pub fn mercury_phase_equilibrium(
     .map_err(|e| to_pyerr(py, e))
 }
 
+/// Methane BWR32 pressure-density state.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (T, P, root))]
+#[pyo3(text_signature = "(T, P, root)")]
+#[allow(non_snake_case)] // symbols from the published equation
+pub fn methane_bwr32_phase(
+    py: Python<'_>,
+    T: f64,
+    P: f64,
+    root: &str,
+) -> PyResult<crate::transport_gen::PyMethaneBwr32PhaseResult> {
+    azoth_eos::methane_bwr32_phase::methane_bwr32_phase(kelvins(T), pascals(P), root)
+        .map(|r| crate::transport_gen::PyMethaneBwr32PhaseResult::from(&r))
+        .map_err(|e| to_pyerr(py, e))
+}
+
 /// Methane viscosity from the corrected LBC correlation.
 ///
 /// All arguments are SI magnitudes. See the module documentation for why.
@@ -6198,6 +6239,30 @@ pub fn ph_flash_single_comp(
     .map_err(|e| to_pyerr(py, e))
 }
 
+/// Vega single-phase pressure-enthalpy flash.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (P, H, compressed_phase, initial_temperature))]
+#[pyo3(text_signature = "(P, H, compressed_phase, initial_temperature)")]
+#[allow(non_snake_case)] // symbols from the published equation
+pub fn ph_flash_vega(
+    py: Python<'_>,
+    P: f64,
+    H: f64,
+    compressed_phase: &str,
+    initial_temperature: f64,
+) -> PyResult<crate::transport_gen::PyPhFlashVegaResult> {
+    azoth_eos::ph_flash_vega::ph_flash_vega(
+        pascals(P),
+        joules_per_mole(H),
+        compressed_phase,
+        kelvins(initial_temperature),
+    )
+    .map(|r| crate::transport_gen::PyPhFlashVegaResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
 /// PH flash with a solid check.
 ///
 /// All arguments are SI magnitudes. See the module documentation for why.
@@ -7028,6 +7093,30 @@ pub fn ps_flash_single_comp(
         joules_per_mole_kelvin(S),
     )
     .map(|r| crate::transport_gen::PyPsFlashSingleCompResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
+/// Vega single-phase pressure-entropy flash.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (P, S, compressed_phase, initial_temperature))]
+#[pyo3(text_signature = "(P, S, compressed_phase, initial_temperature)")]
+#[allow(non_snake_case)] // symbols from the published equation
+pub fn ps_flash_vega(
+    py: Python<'_>,
+    P: f64,
+    S: f64,
+    compressed_phase: &str,
+    initial_temperature: f64,
+) -> PyResult<crate::transport_gen::PyPsFlashVegaResult> {
+    azoth_eos::ps_flash_vega::ps_flash_vega(
+        pascals(P),
+        joules_per_mole_kelvin(S),
+        compressed_phase,
+        kelvins(initial_temperature),
+    )
+    .map(|r| crate::transport_gen::PyPsFlashVegaResult::from(&r))
     .map_err(|e| to_pyerr(py, e))
 }
 
@@ -8352,6 +8441,28 @@ pub fn sound_speed(
     azoth_eos::sound_speed::sound_speed(&components, kelvins(T), pascals(P), &z)
         .map(|r| crate::transport_gen::PySoundSpeedResult::from(&r))
         .map_err(|e| to_pyerr(py, e))
+}
+
+/// Span-Wagner CO2 phase state on the requested root.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (T, P, compressed_phase))]
+#[pyo3(text_signature = "(T, P, compressed_phase)")]
+#[allow(non_snake_case)] // symbols from the published equation
+pub fn span_wagner_eos_phase(
+    py: Python<'_>,
+    T: f64,
+    P: f64,
+    compressed_phase: &str,
+) -> PyResult<crate::transport_gen::PySpanWagnerEosPhaseResult> {
+    azoth_eos::span_wagner_eos_phase::span_wagner_eos_phase(
+        kelvins(T),
+        pascals(P),
+        compressed_phase,
+    )
+    .map(|r| crate::transport_gen::PySpanWagnerEosPhaseResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
 }
 
 /// Soave-Redlich-Kwong alpha function and reduced attraction parameters.
@@ -9697,6 +9808,24 @@ pub fn vdw1f_mix_binary(
 ) -> PyResult<crate::transport_gen::PyVdw1fMixBinaryResult> {
     azoth_eos::vdw1f_mix_binary::vdw1f_mix_binary(z1, a1, a2, b1, b2, k12)
         .map(|r| crate::transport_gen::PyVdw1fMixBinaryResult::from(&r))
+        .map_err(|e| to_pyerr(py, e))
+}
+
+/// Vega helium phase state on the requested root.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (T, P, compressed_phase))]
+#[pyo3(text_signature = "(T, P, compressed_phase)")]
+#[allow(non_snake_case)] // symbols from the published equation
+pub fn vega_eos_phase(
+    py: Python<'_>,
+    T: f64,
+    P: f64,
+    compressed_phase: &str,
+) -> PyResult<crate::transport_gen::PyVegaEosPhaseResult> {
+    azoth_eos::vega_eos_phase::vega_eos_phase(kelvins(T), pascals(P), compressed_phase)
+        .map(|r| crate::transport_gen::PyVegaEosPhaseResult::from(&r))
         .map_err(|e| to_pyerr(py, e))
 }
 
@@ -12896,6 +13025,91 @@ pub fn legacy_screening_release(
     .map_err(|e| to_pyerr(py, e))
 }
 
+/// LNG heat exchanger.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (components, eos, stream_z, streams, number_of_zones, temperature_approach, reference_temperature, adaptive_refinement, max_adaptive_zones, adaptive_threshold_factor, reuse_zone_flash_state, flow_maldistribution_factor, max_allowable_thermal_gradient, core_length, core_width, core_height, core_thermal_mass, exchanger_type, size_core, cooldown_target_t, cooldown_ambient_t, cooldown_steps, cooldown_hours, mercury_ppb))]
+#[pyo3(
+    text_signature = "(components, eos, stream_z, streams, number_of_zones, temperature_approach, reference_temperature, adaptive_refinement, max_adaptive_zones, adaptive_threshold_factor, reuse_zone_flash_state, flow_maldistribution_factor, max_allowable_thermal_gradient, core_length, core_width, core_height, core_thermal_mass, exchanger_type, size_core, cooldown_target_t, cooldown_ambient_t, cooldown_steps, cooldown_hours, mercury_ppb)"
+)]
+#[allow(clippy::too_many_arguments)] // The signature is the spec's declared inputs.
+pub fn lng_heat_exchanger(
+    py: Python<'_>,
+    components: Vec<String>,
+    eos: &str,
+    stream_z: Vec<Vec<f64>>,
+    streams: Vec<crate::records_gen::LngStream>,
+    number_of_zones: Option<f64>,
+    temperature_approach: Option<f64>,
+    reference_temperature: Option<f64>,
+    adaptive_refinement: Option<bool>,
+    max_adaptive_zones: Option<f64>,
+    adaptive_threshold_factor: Option<f64>,
+    reuse_zone_flash_state: Option<bool>,
+    flow_maldistribution_factor: Option<f64>,
+    max_allowable_thermal_gradient: Option<f64>,
+    core_length: Option<f64>,
+    core_width: Option<f64>,
+    core_height: Option<f64>,
+    core_thermal_mass: Option<f64>,
+    exchanger_type: Option<&str>,
+    size_core: Option<bool>,
+    cooldown_target_t: Option<f64>,
+    cooldown_ambient_t: Option<f64>,
+    cooldown_steps: Option<f64>,
+    cooldown_hours: Option<f64>,
+    mercury_ppb: Option<f64>,
+) -> PyResult<crate::transport_gen::PyLngHeatExchangerResult> {
+    let streams_records: Vec<azoth_process::models::lng_heat_exchanger::LngStream> = streams
+        .into_iter()
+        .map(|row| azoth_process::models::lng_heat_exchanger::LngStream {
+            inlet_t: row.inlet_t,
+            inlet_p: row.inlet_p,
+            mass_flow: row.mass_flow,
+            is_hot: row.is_hot,
+            pressure_drop: row.pressure_drop,
+            outlet_t: row.outlet_t,
+            fin_enabled: row.fin_enabled,
+            fin_height: row.fin_height,
+            fin_thickness: row.fin_thickness,
+            fin_pitch: row.fin_pitch,
+            strip_length: row.strip_length,
+            plate_thickness: row.plate_thickness,
+            fin_conductivity: row.fin_conductivity,
+            fin_type: row.fin_type,
+        })
+        .collect();
+    azoth_process::models::lng_heat_exchanger::lng_heat_exchanger(
+        &components,
+        eos,
+        &stream_z,
+        &streams_records,
+        number_of_zones,
+        temperature_approach,
+        reference_temperature,
+        adaptive_refinement,
+        max_adaptive_zones,
+        adaptive_threshold_factor,
+        reuse_zone_flash_state,
+        flow_maldistribution_factor,
+        max_allowable_thermal_gradient,
+        core_length,
+        core_width,
+        core_height,
+        core_thermal_mass,
+        exchanger_type,
+        size_core,
+        cooldown_target_t,
+        cooldown_ambient_t,
+        cooldown_steps,
+        cooldown_hours,
+        mercury_ppb,
+    )
+    .map(|r| crate::transport_gen::PyLngHeatExchangerResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
 /// Layer of protection analysis.
 ///
 /// All arguments are SI magnitudes. See the module documentation for why.
@@ -13054,13 +13268,82 @@ pub fn mdmt(
     .map_err(|e| to_pyerr(py, e))
 }
 
+/// Mercury through a process.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (components, eos, stream_labels, stream_n, stream_z, stream_p, stream_t, stream_mass_flow, units, edges))]
+#[pyo3(
+    text_signature = "(components, eos, stream_labels, stream_n, stream_z, stream_p, stream_t, stream_mass_flow, units, edges)"
+)]
+#[allow(clippy::too_many_arguments)] // The signature is the spec's declared inputs.
+pub fn mercury_process_analysis(
+    py: Python<'_>,
+    components: Vec<String>,
+    eos: &str,
+    stream_labels: Vec<String>,
+    stream_n: Vec<f64>,
+    stream_z: Vec<Vec<f64>>,
+    stream_p: Vec<f64>,
+    stream_t: Vec<f64>,
+    stream_mass_flow: Vec<f64>,
+    units: Vec<crate::records_gen::MercuryProcessUnit>,
+    edges: Vec<crate::records_gen::MercuryProcessEdge>,
+) -> PyResult<crate::transport_gen::PyMercuryProcessAnalysisResult> {
+    let units_records: Vec<azoth_process::models::mercury_process_analysis::MercuryProcessUnit> =
+        units
+            .into_iter()
+            .map(
+                |row| azoth_process::models::mercury_process_analysis::MercuryProcessUnit {
+                    name: row.name,
+                    unit_class: row.unit_class,
+                    is_stream: row.is_stream,
+                    stream_index: row.stream_index,
+                    is_separator: row.is_separator,
+                    free_mercury_state: row.free_mercury_state,
+                    free_mercury_accumulation: row.free_mercury_accumulation,
+                },
+            )
+            .collect();
+    let edges_records: Vec<azoth_process::models::mercury_process_analysis::MercuryProcessEdge> =
+        edges
+            .into_iter()
+            .map(
+                |row| azoth_process::models::mercury_process_analysis::MercuryProcessEdge {
+                    unit_name: row.unit_name,
+                    unit_order: row.unit_order,
+                    stream_index: row.stream_index,
+                    side: row.side,
+                    stream_order: row.stream_order,
+                },
+            )
+            .collect();
+    azoth_process::models::mercury_process_analysis::mercury_process_analysis(
+        &components,
+        eos,
+        &stream_labels,
+        &stream_n,
+        &stream_z,
+        &stream_p.iter().map(|v| pascals(*v)).collect::<Vec<_>>(),
+        &stream_t.iter().map(|v| kelvins(*v)).collect::<Vec<_>>(),
+        &stream_mass_flow
+            .iter()
+            .map(|v| kilograms_per_second(*v))
+            .collect::<Vec<_>>(),
+        &units_records,
+        &edges_records,
+    )
+    .map(|r| crate::transport_gen::PyMercuryProcessAnalysisResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
 /// Mercury removal bed.
 ///
 /// All arguments are SI magnitudes. See the module documentation for why.
 #[pyfunction]
-#[pyo3(signature = (components, eos, inlet_n, inlet_z, inlet_p, inlet_t, bed_diameter, bed_length, void_fraction, sorbent_bulk_density, particle_diameter, max_mercury_capacity, reaction_rate_constant, activation_energy, reference_temperature, degradation_factor, bypass_fraction, replacement_utilisation, calculate_pressure_drop, mechanical_design, sorbent_type, max_operation_pressure, material_grade, design_standard_code))]
+#[pyo3(signature = (components, eos, inlet_n, inlet_z, inlet_p, inlet_t, bed_diameter, bed_length, void_fraction, sorbent_bulk_density, particle_diameter, max_mercury_capacity, reaction_rate_constant, activation_energy, reference_temperature, degradation_factor, bypass_fraction, replacement_utilisation, calculate_pressure_drop, mechanical_design, sorbent_type, max_operation_pressure, material_grade, design_standard_code, time_step, number_of_cells, preload_fraction, cell_loading, cell_mercury_concentration, elapsed_time_hours, breakthrough_occurred, breakthrough_time_hours, contaminant, contaminant_saturation_mole_fraction, pore_radius, pore_type, dubinin_energy, dubinin_affinity))]
 #[pyo3(
-    text_signature = "(components, eos, inlet_n, inlet_z, inlet_p, inlet_t, bed_diameter, bed_length, void_fraction, sorbent_bulk_density, particle_diameter, max_mercury_capacity, reaction_rate_constant, activation_energy, reference_temperature, degradation_factor, bypass_fraction, replacement_utilisation, calculate_pressure_drop, mechanical_design, sorbent_type, max_operation_pressure, material_grade, design_standard_code)"
+    text_signature = "(components, eos, inlet_n, inlet_z, inlet_p, inlet_t, bed_diameter, bed_length, void_fraction, sorbent_bulk_density, particle_diameter, max_mercury_capacity, reaction_rate_constant, activation_energy, reference_temperature, degradation_factor, bypass_fraction, replacement_utilisation, calculate_pressure_drop, mechanical_design, sorbent_type, max_operation_pressure, material_grade, design_standard_code, time_step, number_of_cells, preload_fraction, cell_loading, cell_mercury_concentration, elapsed_time_hours, breakthrough_occurred, breakthrough_time_hours, contaminant, contaminant_saturation_mole_fraction, pore_radius, pore_type, dubinin_energy, dubinin_affinity)"
 )]
 #[allow(clippy::too_many_arguments)] // The signature is the spec's declared inputs.
 pub fn mercury_removal_bed(
@@ -13089,6 +13372,20 @@ pub fn mercury_removal_bed(
     max_operation_pressure: Option<f64>,
     material_grade: Option<&str>,
     design_standard_code: Option<&str>,
+    time_step: Option<f64>,
+    number_of_cells: Option<f64>,
+    preload_fraction: Option<f64>,
+    cell_loading: Option<Vec<f64>>,
+    cell_mercury_concentration: Option<Vec<f64>>,
+    elapsed_time_hours: Option<f64>,
+    breakthrough_occurred: Option<bool>,
+    breakthrough_time_hours: Option<f64>,
+    contaminant: Option<&str>,
+    contaminant_saturation_mole_fraction: Option<f64>,
+    pore_radius: Option<f64>,
+    pore_type: Option<&str>,
+    dubinin_energy: Option<f64>,
+    dubinin_affinity: Option<f64>,
 ) -> PyResult<crate::transport_gen::PyMercuryRemovalBedResult> {
     azoth_process::models::mercury_removal_bed::mercury_removal_bed(
         &components,
@@ -13115,6 +13412,20 @@ pub fn mercury_removal_bed(
         max_operation_pressure.map(pascals),
         material_grade,
         design_standard_code,
+        time_step.map(seconds),
+        number_of_cells,
+        preload_fraction,
+        cell_loading.as_deref(),
+        cell_mercury_concentration.as_deref(),
+        elapsed_time_hours.map(seconds),
+        breakthrough_occurred,
+        breakthrough_time_hours.map(seconds),
+        contaminant,
+        contaminant_saturation_mole_fraction,
+        pore_radius.map(meters),
+        pore_type,
+        dubinin_energy.map(joules_per_mole),
+        dubinin_affinity,
     )
     .map(|r| crate::transport_gen::PyMercuryRemovalBedResult::from(&r))
     .map_err(|e| to_pyerr(py, e))
@@ -14662,9 +14973,9 @@ pub fn simple_amine_regenerator(
 ///
 /// All arguments are SI magnitudes. See the module documentation for why.
 #[pyfunction]
-#[pyo3(signature = (gas_in_components, solvent_in_components, fluid_package, gas_in_n, gas_in_z, gas_in_p, gas_in_t, solvent_in_n, solvent_in_z, solvent_in_p, solvent_in_t, number_of_stages, stage_efficiency, water_in_dry_gas, hydrocarbon_liquid_routing, hydrocarbon_liquid_check))]
+#[pyo3(signature = (gas_in_components, solvent_in_components, fluid_package, gas_in_n, gas_in_z, gas_in_p, gas_in_t, solvent_in_n, solvent_in_z, solvent_in_p, solvent_in_t, number_of_stages, stage_efficiency, water_in_dry_gas, hydrocarbon_liquid_routing, hydrocarbon_liquid_check, internal_diameter, target_dew_point, quality_margin))]
 #[pyo3(
-    text_signature = "(gas_in_components, solvent_in_components, fluid_package, gas_in_n, gas_in_z, gas_in_p, gas_in_t, solvent_in_n, solvent_in_z, solvent_in_p, solvent_in_t, number_of_stages, stage_efficiency, water_in_dry_gas, hydrocarbon_liquid_routing, hydrocarbon_liquid_check)"
+    text_signature = "(gas_in_components, solvent_in_components, fluid_package, gas_in_n, gas_in_z, gas_in_p, gas_in_t, solvent_in_n, solvent_in_z, solvent_in_p, solvent_in_t, number_of_stages, stage_efficiency, water_in_dry_gas, hydrocarbon_liquid_routing, hydrocarbon_liquid_check, internal_diameter, target_dew_point, quality_margin)"
 )]
 #[allow(clippy::too_many_arguments)] // The signature is the spec's declared inputs.
 pub fn simple_teg_absorber(
@@ -14685,6 +14996,9 @@ pub fn simple_teg_absorber(
     water_in_dry_gas: Option<f64>,
     hydrocarbon_liquid_routing: Option<&str>,
     hydrocarbon_liquid_check: Option<bool>,
+    internal_diameter: Option<f64>,
+    target_dew_point: Option<f64>,
+    quality_margin: Option<f64>,
 ) -> PyResult<crate::transport_gen::PySimpleTegAbsorberResult> {
     azoth_process::models::simple_teg_absorber::simple_teg_absorber(
         fluid_package,
@@ -14703,6 +15017,9 @@ pub fn simple_teg_absorber(
         water_in_dry_gas,
         hydrocarbon_liquid_routing,
         hydrocarbon_liquid_check,
+        internal_diameter,
+        target_dew_point.map(kelvins),
+        quality_margin.map(kelvins),
     )
     .map(|r| crate::transport_gen::PySimpleTegAbsorberResult::from(&r))
     .map_err(|e| to_pyerr(py, e))

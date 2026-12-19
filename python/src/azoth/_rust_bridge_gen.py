@@ -215,6 +215,7 @@ from azoth.core.result import (
     EosCgEosPhaseResult,
     EosCgPhaseResult,
     EosCgPropertiesResult,
+    EosCgVuFlashResult,
     EquilibriumConstantResult,
     EquilibriumSoundSpeedResult,
     EquilibriumSoundSpeedSample,
@@ -382,6 +383,10 @@ from azoth.core.result import (
     LiquidViscosityPureResult,
     LiteratureCaseRow,
     LmtdCorrectionFactorResult,
+    LngHeatExchangerResult,
+    LngStreamRow,
+    LngTransientRow,
+    LngZoneRow,
     LopaLayerContribution,
     LopaResult,
     LumpingResult,
@@ -403,8 +408,13 @@ from azoth.core.result import (
     MercuryFluidConverterResult,
     MercuryHydrocarbonBipResult,
     MercuryPhaseEquilibriumResult,
+    MercuryProcessAnalysisResult,
+    MercuryProcessPhaseRow,
+    MercuryProcessStreamRow,
+    MercuryProcessUnitRow,
     MercuryRemovalBedResult,
     MercuryRemovalBomRow,
+    MethaneBwr32PhaseResult,
     MethaneViscosityResult,
     MineralEquilibriumRow,
     MineralH2sBufferResult,
@@ -471,6 +481,7 @@ from azoth.core.result import (
     PhaseTransportResult,
     PhFlashResult,
     PhFlashSingleCompResult,
+    PhFlashVegaResult,
     PhSolidFlashResult,
     PipeBeggsAndBrillsResult,
     PipeFireRuptureMaterialResult,
@@ -522,6 +533,7 @@ from azoth.core.result import (
     PrZFactorResult,
     PsFlashResult,
     PsFlashSingleCompResult,
+    PsFlashVegaResult,
     PsrkPhaseResult,
     PsvFireSizingResult,
     PsvSizingResult,
@@ -658,6 +670,7 @@ from azoth.core.result import (
     SoreideWhitsonAlphaResult,
     SoreideWhitsonPhaseResult,
     SoundSpeedResult,
+    SpanWagnerEosPhaseResult,
     SpeciesPhase,
     SpeciesPressureModel,
     SplitterResult,
@@ -764,6 +777,7 @@ from azoth.core.result import (
     VanLaarAcidActivityCoefficientsResult,
     VceResult,
     Vdw1fMixBinaryResult,
+    VegaEosPhaseResult,
     VesselFillingPoint,
     VesselFillingResult,
     VesselRuptureResult,
@@ -983,6 +997,7 @@ __all__ = [
     "eos_cg_eos_phase",
     "eos_cg_phase",
     "eos_cg_properties",
+    "eos_cg_vu_flash",
     "equilibrium_constant",
     "equilibrium_sound_speed",
     "equipment_cost_estimate",
@@ -1112,6 +1127,7 @@ __all__ = [
     "liquid_heat_capacity",
     "liquid_viscosity_pure",
     "lmtd_correction_factor",
+    "lng_heat_exchanger",
     "lopa",
     "lumping",
     "mah_bow_tie_skeleton",
@@ -1128,7 +1144,9 @@ __all__ = [
     "mercury_fluid_converter",
     "mercury_hydrocarbon_bip",
     "mercury_phase_equilibrium",
+    "mercury_process_analysis",
     "mercury_removal_bed",
+    "methane_bwr32_phase",
     "methane_viscosity",
     "mineral_h2s_buffer",
     "mineral_mercury_buffer",
@@ -1174,6 +1192,7 @@ __all__ = [
     "pfp_demand",
     "ph_flash",
     "ph_flash_single_comp",
+    "ph_flash_vega",
     "ph_solid_flash",
     "phase_transport",
     "pipe",
@@ -1219,6 +1238,7 @@ __all__ = [
     "property_sweep",
     "ps_flash",
     "ps_flash_single_comp",
+    "ps_flash_vega",
     "psrk_phase",
     "psv_fire_sizing",
     "psv_sizing",
@@ -1321,6 +1341,7 @@ __all__ = [
     "soreide_whitson_alpha",
     "soreide_whitson_phase",
     "sound_speed",
+    "span_wagner_eos_phase",
     "splitter",
     "srk_alpha_ab",
     "srk_cpa_phase",
@@ -1405,6 +1426,7 @@ __all__ = [
     "van_laar_acid_activity_coefficients",
     "vce",
     "vdw1f_mix_binary",
+    "vega_eos_phase",
     "vessel_filling",
     "vessel_rupture",
     "vh_flash",
@@ -4013,6 +4035,25 @@ def eos_cg_properties(components: list[str], T: Q, molar_density: Q, z: list[flo
     )
 
 
+def eos_cg_vu_flash(component: str, molar_volume: Q, molar_internal_energy: Q, initial_temperature: Q) -> EosCgVuFlashResult:
+    """``eos.eos_cg_vu_flash``, computed in Rust."""
+    spec = _models_gen.model("eos.eos_cg_vu_flash")
+    result = _core.eos_cg_vu_flash(
+        component,
+        input_to_si(spec, "molar_volume", molar_volume),
+        input_to_si(spec, "molar_internal_energy", molar_internal_energy),
+        input_to_si(spec, "initial_temperature", initial_temperature),
+    )
+    return EosCgVuFlashResult(
+        branch=result.branch,
+        phase_type=result.phase_type,
+        temperature=from_si(result.temperature.magnitude_si, result.temperature.unit),
+        pressure=from_si(result.pressure.magnitude_si, result.pressure.unit),
+        gas_fraction=result.gas_fraction,
+        warnings=_warnings(result.warnings),
+    )
+
+
 def equilibrium_sound_speed(components: list[str], T: Q, P: Q, z: list[float], relative_pressure_step: float | None=None, specific_entropy: Q | None=None) -> EquilibriumSoundSpeedResult:
     """``eos.equilibrium_sound_speed``, computed in Rust."""
     spec = _models_gen.model("eos.equilibrium_sound_speed")
@@ -5779,6 +5820,23 @@ def mercury_phase_equilibrium(components: list[str], eos: str, T: Q, P: Q, z: li
     )
 
 
+def methane_bwr32_phase(T: Q, P: Q, root: str='gas') -> MethaneBwr32PhaseResult:
+    """``eos.methane_bwr32_phase``, computed in Rust."""
+    spec = _models_gen.model("eos.methane_bwr32_phase")
+    result = _core.methane_bwr32_phase(
+        input_to_si(spec, "T", T),
+        input_to_si(spec, "P", P),
+        root,
+    )
+    return MethaneBwr32PhaseResult(
+        z_factor=result.z_factor,
+        molar_density=from_si(result.molar_density.magnitude_si, result.molar_density.unit),
+        molar_volume=from_si(result.molar_volume.magnitude_si, result.molar_volume.unit),
+        pressure=from_si(result.pressure.magnitude_si, result.pressure.unit),
+        warnings=_warnings(result.warnings),
+    )
+
+
 def methane_viscosity(component: str, T: Q, P: Q, density: Q, tc: Q, pc: Q, molar_mass: Q, critical_volume: Q) -> MethaneViscosityResult:
     """``eos.methane_viscosity``, computed in Rust."""
     spec = _spec_for("eos.methane_viscosity")
@@ -6394,6 +6452,26 @@ def ph_flash_single_comp(mixture: Mixture, ideal_gas: IdealGasModel, P: Q, H: Q)
         temperature=from_si(result.temperature.magnitude_si, result.temperature.unit),
         vapour_fraction=result.vapour_fraction,
         phase=_Phase(result.phase),
+        iterations=result.iterations,
+        residual=result.residual,
+        warnings=_warnings(result.warnings),
+    )
+
+
+def ph_flash_vega(P: Q, H: Q, compressed_phase: str, initial_temperature: Q) -> PhFlashVegaResult:
+    """``eos.ph_flash_vega``, computed in Rust."""
+    spec = _models_gen.model("eos.ph_flash_vega")
+    result = _core.ph_flash_vega(
+        input_to_si(spec, "P", P),
+        input_to_si(spec, "H", H),
+        compressed_phase,
+        input_to_si(spec, "initial_temperature", initial_temperature),
+    )
+    return PhFlashVegaResult(
+        temperature=from_si(result.temperature.magnitude_si, result.temperature.unit),
+        z_factor=result.z_factor,
+        cp=from_si(result.cp.magnitude_si, result.cp.unit),
+        h=from_si(result.h.magnitude_si, result.h.unit),
         iterations=result.iterations,
         residual=result.residual,
         warnings=_warnings(result.warnings),
@@ -7034,6 +7112,26 @@ def ps_flash_single_comp(mixture: Mixture, ideal_gas: IdealGasModel, P: Q, S: Q)
         phase=_Phase(result.phase),
         iterations=result.iterations,
         residual=result.residual,
+        warnings=_warnings(result.warnings),
+    )
+
+
+def ps_flash_vega(P: Q, S: Q, compressed_phase: str, initial_temperature: Q) -> PsFlashVegaResult:
+    """``eos.ps_flash_vega``, computed in Rust."""
+    spec = _models_gen.model("eos.ps_flash_vega")
+    result = _core.ps_flash_vega(
+        input_to_si(spec, "P", P),
+        input_to_si(spec, "S", S),
+        compressed_phase,
+        input_to_si(spec, "initial_temperature", initial_temperature),
+    )
+    return PsFlashVegaResult(
+        temperature=from_si(result.temperature.magnitude_si, result.temperature.unit),
+        z_factor=result.z_factor,
+        cp=from_si(result.cp.magnitude_si, result.cp.unit),
+        s=from_si(result.s.magnitude_si, result.s.unit),
+        iterations=result.iterations,
+        residual=from_si(result.residual.magnitude_si, result.residual.unit),
         warnings=_warnings(result.warnings),
     )
 
@@ -8110,6 +8208,35 @@ def sound_speed(components: list[str], T: Q, P: Q, z: list[float]) -> SoundSpeed
         sound_speed=from_si(result.sound_speed.magnitude_si, result.sound_speed.unit),
         system_sound_speed=from_si(result.system_sound_speed.magnitude_si, result.system_sound_speed.unit),
         phase=_Phase(result.phase),
+        warnings=_warnings(result.warnings),
+    )
+
+
+def span_wagner_eos_phase(T: Q, P: Q, compressed_phase: str='vapour') -> SpanWagnerEosPhaseResult:
+    """``eos.span_wagner_eos_phase``, computed in Rust."""
+    spec = _models_gen.model("eos.span_wagner_eos_phase")
+    result = _core.span_wagner_eos_phase(
+        input_to_si(spec, "T", T),
+        input_to_si(spec, "P", P),
+        compressed_phase,
+    )
+    return SpanWagnerEosPhaseResult(
+        z_factor=result.z_factor,
+        molar_density=from_si(result.molar_density.magnitude_si, result.molar_density.unit),
+        molar_volume=from_si(result.molar_volume.magnitude_si, result.molar_volume.unit),
+        pressure=from_si(result.pressure.magnitude_si, result.pressure.unit),
+        phase_type=result.phase_type,
+        enthalpy=from_si(result.enthalpy.magnitude_si, result.enthalpy.unit),
+        entropy=from_si(result.entropy.magnitude_si, result.entropy.unit),
+        internal_energy=from_si(result.internal_energy.magnitude_si, result.internal_energy.unit),
+        gibbs_energy=from_si(result.gibbs_energy.magnitude_si, result.gibbs_energy.unit),
+        cp=from_si(result.cp.magnitude_si, result.cp.unit),
+        cv=from_si(result.cv.magnitude_si, result.cv.unit),
+        sound_speed=from_si(result.sound_speed.magnitude_si, result.sound_speed.unit),
+        jt=from_si(result.jt.magnitude_si, result.jt.unit),
+        dp_dt=from_si(result.dp_dt.magnitude_si, result.dp_dt.unit),
+        dp_dd=from_si(result.dp_dd.magnitude_si, result.dp_dd.unit),
+        fugacity_coefficient=result.fugacity_coefficient,
         warnings=_warnings(result.warnings),
     )
 
@@ -9302,6 +9429,36 @@ def vdw1f_mix_binary(z1: float, a1: float, a2: float, b1: float, b2: float, k12:
     return Vdw1fMixBinaryResult(
         a_mix=result.a_mix,
         b_mix=result.b_mix,
+        warnings=_warnings(result.warnings),
+    )
+
+
+def vega_eos_phase(T: Q, P: Q, compressed_phase: str='vapour') -> VegaEosPhaseResult:
+    """``eos.vega_eos_phase``, computed in Rust."""
+    spec = _models_gen.model("eos.vega_eos_phase")
+    result = _core.vega_eos_phase(
+        input_to_si(spec, "T", T),
+        input_to_si(spec, "P", P),
+        compressed_phase,
+    )
+    return VegaEosPhaseResult(
+        z_factor=result.z_factor,
+        molar_density=from_si(result.molar_density.magnitude_si, result.molar_density.unit),
+        molar_volume=from_si(result.molar_volume.magnitude_si, result.molar_volume.unit),
+        pressure=from_si(result.pressure.magnitude_si, result.pressure.unit),
+        phase_type=result.phase_type,
+        enthalpy=from_si(result.enthalpy.magnitude_si, result.enthalpy.unit),
+        entropy=from_si(result.entropy.magnitude_si, result.entropy.unit),
+        internal_energy=from_si(result.internal_energy.magnitude_si, result.internal_energy.unit),
+        gibbs_energy=from_si(result.gibbs_energy.magnitude_si, result.gibbs_energy.unit),
+        cp=from_si(result.cp.magnitude_si, result.cp.unit),
+        cv=from_si(result.cv.magnitude_si, result.cv.unit),
+        sound_speed=from_si(result.sound_speed.magnitude_si, result.sound_speed.unit),
+        jt=from_si(result.jt.magnitude_si, result.jt.unit),
+        kappa=result.kappa,
+        dp_dt=from_si(result.dp_dt.magnitude_si, result.dp_dt.unit),
+        dp_dd=from_si(result.dp_dd.magnitude_si, result.dp_dd.unit),
+        fugacity_coefficient=result.fugacity_coefficient,
         warnings=_warnings(result.warnings),
     )
 
@@ -12373,6 +12530,79 @@ def legacy_screening_release(components: list[str], upstream_z: list[float], ups
     )
 
 
+def lng_heat_exchanger(components: list[str], eos: str, stream_z: list[list[float]], streams: list[dict[str, object]], number_of_zones: Q | None=None, temperature_approach: Q | None=None, reference_temperature: Q | None=None, adaptive_refinement: bool | None=None, max_adaptive_zones: Q | None=None, adaptive_threshold_factor: Q | None=None, reuse_zone_flash_state: bool | None=None, flow_maldistribution_factor: Q | None=None, max_allowable_thermal_gradient: Q | None=None, core_length: Q | None=None, core_width: Q | None=None, core_height: Q | None=None, core_thermal_mass: Q | None=None, exchanger_type: str | None=None, size_core: bool | None=None, cooldown_target_t: Q | None=None, cooldown_ambient_t: Q | None=None, cooldown_steps: Q | None=None, cooldown_hours: Q | None=None, mercury_ppb: Q | None=None) -> LngHeatExchangerResult:
+    """``process.lng_heat_exchanger``, computed in Rust."""
+    spec = _models_gen.model("process.lng_heat_exchanger")
+    result = _core.lng_heat_exchanger(
+        list(components),
+        eos,
+        [list(row) for row in stream_z],
+        input_records_to_si(spec, "streams", streams),
+        None if number_of_zones is None else _si(spec, "number_of_zones", number_of_zones),
+        None if temperature_approach is None else input_to_si(spec, "temperature_approach", temperature_approach),
+        None if reference_temperature is None else input_to_si(spec, "reference_temperature", reference_temperature),
+        adaptive_refinement,
+        None if max_adaptive_zones is None else _si(spec, "max_adaptive_zones", max_adaptive_zones),
+        None if adaptive_threshold_factor is None else _si(spec, "adaptive_threshold_factor", adaptive_threshold_factor),
+        reuse_zone_flash_state,
+        None if flow_maldistribution_factor is None else _si(spec, "flow_maldistribution_factor", flow_maldistribution_factor),
+        None if max_allowable_thermal_gradient is None else input_to_si(spec, "max_allowable_thermal_gradient", max_allowable_thermal_gradient),
+        None if core_length is None else input_to_si(spec, "core_length", core_length),
+        None if core_width is None else input_to_si(spec, "core_width", core_width),
+        None if core_height is None else input_to_si(spec, "core_height", core_height),
+        None if core_thermal_mass is None else input_to_si(spec, "core_thermal_mass", core_thermal_mass),
+        exchanger_type,
+        size_core,
+        None if cooldown_target_t is None else input_to_si(spec, "cooldown_target_t", cooldown_target_t),
+        None if cooldown_ambient_t is None else input_to_si(spec, "cooldown_ambient_t", cooldown_ambient_t),
+        None if cooldown_steps is None else _si(spec, "cooldown_steps", cooldown_steps),
+        None if cooldown_hours is None else input_to_si(spec, "cooldown_hours", cooldown_hours),
+        None if mercury_ppb is None else _si(spec, "mercury_ppb", mercury_ppb),
+    )
+    return LngHeatExchangerResult(
+        duty=from_si(result.duty.magnitude_si, result.duty.unit),
+        energy_residual=from_si(result.energy_residual.magnitude_si, result.energy_residual.unit),
+        pinch=from_si(result.pinch.magnitude_si, result.pinch.unit),
+        specified_approach=from_si(result.specified_approach.magnitude_si, result.specified_approach.unit),
+        maximum_feasible_approach=None if result.maximum_feasible_approach is None else from_si(result.maximum_feasible_approach.magnitude_si, result.maximum_feasible_approach.unit),
+        ua=from_si(result.ua.magnitude_si, result.ua.unit),
+        outlet_temperatures=tuple(from_si(q.magnitude_si, q.unit) for q in result.outlet_temperatures),
+        mita=from_si(result.mita.magnitude_si, result.mita.unit),
+        mita_zone_index=result.mita_zone_index,
+        number_of_effective_zones=result.number_of_effective_zones,
+        ua_per_zone=tuple(from_si(q.magnitude_si, q.unit) for q in result.ua_per_zone),
+        mita_per_zone=tuple(from_si(q.magnitude_si, q.unit) for q in result.mita_per_zone),
+        exergy_destruction_per_zone=tuple(from_si(q.magnitude_si, q.unit) for q in result.exergy_destruction_per_zone),
+        total_exergy_destruction=from_si(result.total_exergy_destruction.magnitude_si, result.total_exergy_destruction.unit),
+        second_law_efficiency=result.second_law_efficiency,
+        has_freeze_out_risk=result.has_freeze_out_risk,
+        thermal_stress_warning=result.thermal_stress_warning,
+        thermal_gradient_per_zone=tuple(from_si(q.magnitude_si, q.unit) for q in result.thermal_gradient_per_zone),
+        zone_temperature_hot=tuple(from_si(q.magnitude_si, q.unit) for q in result.zone_temperature_hot),
+        zone_temperature_cold=tuple(from_si(q.magnitude_si, q.unit) for q in result.zone_temperature_cold),
+        hot_curve_duty=tuple(from_si(q.magnitude_si, q.unit) for q in result.hot_curve_duty),
+        hot_curve_temperature=tuple(from_si(q.magnitude_si, q.unit) for q in result.hot_curve_temperature),
+        cold_curve_duty=tuple(from_si(q.magnitude_si, q.unit) for q in result.cold_curve_duty),
+        cold_curve_temperature=tuple(from_si(q.magnitude_si, q.unit) for q in result.cold_curve_temperature),
+        stream_results=tuple(LngStreamRow(index=c.index, is_hot=c.is_hot, inlet_t=from_si(c.inlet_t.magnitude_si, c.inlet_t.unit), outlet_t=from_si(c.outlet_t.magnitude_si, c.outlet_t.unit), inlet_p=from_si(c.inlet_p.magnitude_si, c.inlet_p.unit), duty=from_si(c.duty.magnitude_si, c.duty.unit), computed_dp=from_si(c.computed_dp.magnitude_si, c.computed_dp.unit), j_factor=c.j_factor, f_factor=c.f_factor, fin_hydraulic_diameter=None if c.fin_hydraulic_diameter is None else from_si(c.fin_hydraulic_diameter.magnitude_si, c.fin_hydraulic_diameter.unit), fin_sigma=c.fin_sigma, fin_beta=None if c.fin_beta is None else from_si(c.fin_beta.magnitude_si, c.fin_beta.unit)) for c in result.stream_results),
+        zones=tuple(LngZoneRow(index=c.index, ua=from_si(c.ua.magnitude_si, c.ua.unit), mita=from_si(c.mita.magnitude_si, c.mita.unit), exergy_destruction=from_si(c.exergy_destruction.magnitude_si, c.exergy_destruction.unit), thermal_gradient=from_si(c.thermal_gradient.magnitude_si, c.thermal_gradient.unit), freeze_out_risk=c.freeze_out_risk) for c in result.zones),
+        transient_points=tuple(LngTransientRow(time=from_si(c.time.magnitude_si, c.time.unit), metal_temperature=from_si(c.metal_temperature.magnitude_si, c.metal_temperature.unit), fluid_outlet_temperature=from_si(c.fluid_outlet_temperature.magnitude_si, c.fluid_outlet_temperature.unit), duty=from_si(c.duty.magnitude_si, c.duty.unit)) for c in result.transient_points),
+        core_length=from_si(result.core_length.magnitude_si, result.core_length.unit),
+        core_width=from_si(result.core_width.magnitude_si, result.core_width.unit),
+        core_height=from_si(result.core_height.magnitude_si, result.core_height.unit),
+        core_layers=result.core_layers,
+        core_weight=from_si(result.core_weight.magnitude_si, result.core_weight.unit),
+        core_volume=from_si(result.core_volume.magnitude_si, result.core_volume.unit),
+        core_thermal_mass=from_si(result.core_thermal_mass.magnitude_si, result.core_thermal_mass.unit),
+        solver_status=result.solver_status,
+        solver_message=result.solver_message,
+        mercury_risk_present=result.mercury_risk_present,
+        mercury_risk_message=result.mercury_risk_message,
+        exchanger_type=result.exchanger_type,
+        warnings=_warnings(result.warnings),
+    )
+
+
 def lopa(initiating_event_frequency_per_year: float, target_frequency_per_year: float, mitigated_frequency_per_year: float, layers: list[dict[str, object]], event_pressure: Q | None=None, design_pressure: Q | None=None, test_pressure: Q | None=None) -> LopaResult:
     """``process.lopa``, computed in Rust."""
     spec = _models_gen.model("process.lopa")
@@ -12540,7 +12770,38 @@ def mdmt(material_curve: str, governing_thickness: Q, min_operating_temperature:
     )
 
 
-def mercury_removal_bed(components: list[str], eos: str, inlet_n: Q, inlet_z: list[float], inlet_p: Q, inlet_t: Q, bed_diameter: Q | None=None, bed_length: Q | None=None, void_fraction: float | None=None, sorbent_bulk_density: Q | None=None, particle_diameter: Q | None=None, max_mercury_capacity: float | None=None, reaction_rate_constant: float | None=None, activation_energy: Q | None=None, reference_temperature: Q | None=None, degradation_factor: float | None=None, bypass_fraction: float | None=None, replacement_utilisation: float | None=None, calculate_pressure_drop: bool | None=None, mechanical_design: bool | None=None, sorbent_type: str | None=None, max_operation_pressure: Q | None=None, material_grade: str | None=None, design_standard_code: str | None=None) -> MercuryRemovalBedResult:
+def mercury_process_analysis(components: list[str], eos: str, stream_labels: list[str], stream_n: list[Q], stream_z: list[list[float]], stream_p: list[Q], stream_t: list[Q], stream_mass_flow: list[Q], units: list[dict[str, object]], edges: list[dict[str, object]]) -> MercuryProcessAnalysisResult:
+    """``process.mercury_process_analysis``, computed in Rust."""
+    spec = _models_gen.model("process.mercury_process_analysis")
+    result = _core.mercury_process_analysis(
+        list(components),
+        eos,
+        list(stream_labels),
+        [input_to_si(spec, "stream_n", v) for v in stream_n],
+        [list(row) for row in stream_z],
+        [input_to_si(spec, "stream_p", v) for v in stream_p],
+        [input_to_si(spec, "stream_t", v) for v in stream_t],
+        [input_to_si(spec, "stream_mass_flow", v) for v in stream_mass_flow],
+        input_records_to_si(spec, "units", units),
+        input_records_to_si(spec, "edges", edges),
+    )
+    return MercuryProcessAnalysisResult(
+        streams=tuple(MercuryProcessStreamRow(label=c.label, stream_name=c.stream_name, source_unit=c.source_unit, feed=c.feed, product=c.product, status=c.status, temperature=from_si(c.temperature.magnitude_si, c.temperature.unit), pressure=from_si(c.pressure.magnitude_si, c.pressure.unit), mass_flow=from_si(c.mass_flow.magnitude_si, c.mass_flow.unit), mercury_flow=from_si(c.mercury_flow.magnitude_si, c.mercury_flow.unit), free_mercury_flow=from_si(c.free_mercury_flow.magnitude_si, c.free_mercury_flow.unit), dissolved_mercury_flow=from_si(c.dissolved_mercury_flow.magnitude_si, c.dissolved_mercury_flow.unit), saturation_ratio=c.saturation_ratio, free_mercury_state=c.free_mercury_state, phase_count=c.phase_count) for c in result.streams),
+        phases=tuple(MercuryProcessPhaseRow(stream_label=c.stream_label, phase_index=c.phase_index, phase_type=c.phase_type, mercury_mole_fraction=c.mercury_mole_fraction, mercury_flow=from_si(c.mercury_flow.magnitude_si, c.mercury_flow.unit), phase_molar_mass=from_si(c.phase_molar_mass.magnitude_si, c.phase_molar_mass.unit), mercury_ug_sm3=c.mercury_ug_sm3, mercury_ug_nm3=c.mercury_ug_nm3, mercury_ug_per_kg=c.mercury_ug_per_kg, mercury_ppb=c.mercury_ppb) for c in result.phases),
+        units=tuple(MercuryProcessUnitRow(name=c.name, unit_class=c.unit_class, mercury_in=from_si(c.mercury_in.magnitude_si, c.mercury_in.unit), mercury_out=from_si(c.mercury_out.magnitude_si, c.mercury_out.unit), mercury_retained=from_si(c.mercury_retained.magnitude_si, c.mercury_retained.unit), free_mercury_accumulation=from_si(c.free_mercury_accumulation.magnitude_si, c.free_mercury_accumulation.unit), free_mercury_state=c.free_mercury_state) for c in result.units),
+        feed_mercury_flow=from_si(result.feed_mercury_flow.magnitude_si, result.feed_mercury_flow.unit),
+        product_mercury_flow=from_si(result.product_mercury_flow.magnitude_si, result.product_mercury_flow.unit),
+        retained_mercury_flow=from_si(result.retained_mercury_flow.magnitude_si, result.retained_mercury_flow.unit),
+        free_mercury_accumulation=from_si(result.free_mercury_accumulation.magnitude_si, result.free_mercury_accumulation.unit),
+        balance_error=from_si(result.balance_error.magnitude_si, result.balance_error.unit),
+        maximum_saturation_ratio=result.maximum_saturation_ratio,
+        has_free_mercury=result.has_free_mercury,
+        mercury_molar_mass=from_si(result.mercury_molar_mass.magnitude_si, result.mercury_molar_mass.unit),
+        warnings=_warnings(result.warnings),
+    )
+
+
+def mercury_removal_bed(components: list[str], eos: str, inlet_n: Q, inlet_z: list[float], inlet_p: Q, inlet_t: Q, bed_diameter: Q | None=None, bed_length: Q | None=None, void_fraction: float | None=None, sorbent_bulk_density: Q | None=None, particle_diameter: Q | None=None, max_mercury_capacity: float | None=None, reaction_rate_constant: float | None=None, activation_energy: Q | None=None, reference_temperature: Q | None=None, degradation_factor: float | None=None, bypass_fraction: float | None=None, replacement_utilisation: float | None=None, calculate_pressure_drop: bool | None=None, mechanical_design: bool | None=None, sorbent_type: str | None=None, max_operation_pressure: Q | None=None, material_grade: str | None=None, design_standard_code: str | None=None, time_step: Q | None=None, number_of_cells: float | None=None, preload_fraction: float | None=None, cell_loading: list[float] | None=None, cell_mercury_concentration: list[Q] | None=None, elapsed_time_hours: Q | None=None, breakthrough_occurred: bool | None=None, breakthrough_time_hours: Q | None=None, contaminant: str | None=None, contaminant_saturation_mole_fraction: float | None=None, pore_radius: Q | None=None, pore_type: str | None=None, dubinin_energy: Q | None=None, dubinin_affinity: float | None=None) -> MercuryRemovalBedResult:
     """``process.mercury_removal_bed``, computed in Rust."""
     spec = _models_gen.model("process.mercury_removal_bed")
     result = _core.mercury_removal_bed(
@@ -12568,6 +12829,20 @@ def mercury_removal_bed(components: list[str], eos: str, inlet_n: Q, inlet_z: li
         None if max_operation_pressure is None else input_to_si(spec, "max_operation_pressure", max_operation_pressure),
         material_grade,
         design_standard_code,
+        None if time_step is None else input_to_si(spec, "time_step", time_step),
+        None if number_of_cells is None else number_of_cells,
+        None if preload_fraction is None else preload_fraction,
+        None if cell_loading is None else list(cell_loading),
+        None if cell_mercury_concentration is None else [input_to_si(spec, "cell_mercury_concentration", v) for v in cell_mercury_concentration],
+        None if elapsed_time_hours is None else input_to_si(spec, "elapsed_time_hours", elapsed_time_hours),
+        breakthrough_occurred,
+        None if breakthrough_time_hours is None else input_to_si(spec, "breakthrough_time_hours", breakthrough_time_hours),
+        contaminant,
+        None if contaminant_saturation_mole_fraction is None else contaminant_saturation_mole_fraction,
+        None if pore_radius is None else input_to_si(spec, "pore_radius", pore_radius),
+        pore_type,
+        None if dubinin_energy is None else input_to_si(spec, "dubinin_energy", dubinin_energy),
+        None if dubinin_affinity is None else dubinin_affinity,
     )
     return MercuryRemovalBedResult(
         outlet_n=from_si(result.outlet_n.magnitude_si, result.outlet_n.unit),
@@ -12583,7 +12858,7 @@ def mercury_removal_bed(components: list[str], eos: str, inlet_n: Q, inlet_z: li
         gas_density_mol=from_si(result.gas_density_mol.magnitude_si, result.gas_density_mol.unit),
         viscosity=from_si(result.viscosity.magnitude_si, result.viscosity.unit),
         superficial_velocity=from_si(result.superficial_velocity.magnitude_si, result.superficial_velocity.unit),
-        residence_time=from_si(result.residence_time.magnitude_si, result.residence_time.unit),
+        residence_time=None if result.residence_time is None else from_si(result.residence_time.magnitude_si, result.residence_time.unit),
         rate_constant=from_si(result.rate_constant.magnitude_si, result.rate_constant.unit),
         bed_volume=from_si(result.bed_volume.magnitude_si, result.bed_volume.unit),
         sorbent_mass=from_si(result.sorbent_mass.magnitude_si, result.sorbent_mass.unit),
@@ -12595,6 +12870,19 @@ def mercury_removal_bed(components: list[str], eos: str, inlet_n: Q, inlet_z: li
         breakthrough_occurred=result.breakthrough_occurred,
         breakthrough_time_hours=None if result.breakthrough_time_hours is None else from_si(result.breakthrough_time_hours.magnitude_si, result.breakthrough_time_hours.unit),
         elapsed_time_hours=from_si(result.elapsed_time_hours.magnitude_si, result.elapsed_time_hours.unit),
+        cell_loading=tuple(result.cell_loading),
+        cell_mercury_concentration=tuple(from_si(q.magnitude_si, q.unit) for q in result.cell_mercury_concentration),
+        contaminant_component=result.contaminant_component,
+        contaminant_mole_fraction=result.contaminant_mole_fraction,
+        contaminant_saturation_mole_fraction=result.contaminant_saturation_mole_fraction,
+        contaminant_relative_saturation=result.contaminant_relative_saturation,
+        contaminant_kelvin_onset=result.contaminant_kelvin_onset,
+        contaminant_max_allowable_mole_fraction=result.contaminant_max_allowable_mole_fraction,
+        contaminant_pore_filling_fraction=result.contaminant_pore_filling_fraction,
+        contaminant_mechanism=result.contaminant_mechanism,
+        contaminant_condensation_expected=result.contaminant_condensation_expected,
+        contaminant_max_allowable_ppm=result.contaminant_max_allowable_ppm,
+        contaminant_applied_degradation=result.contaminant_applied_degradation,
         design_pressure=None if result.design_pressure is None else from_si(result.design_pressure.magnitude_si, result.design_pressure.unit),
         wall_thickness=None if result.wall_thickness is None else from_si(result.wall_thickness.magnitude_si, result.wall_thickness.unit),
         outer_diameter=None if result.outer_diameter is None else from_si(result.outer_diameter.magnitude_si, result.outer_diameter.unit),
@@ -14278,7 +14566,7 @@ def sil_verification(pfd_average: float, claimed_sil: float, architecture: str, 
     )
 
 
-def simple_amine_absorber(sour_gas_components: list[str] | None=None, sour_gas_n: Q | None=None, sour_gas_z: list[float] | None=None, sour_gas_p: Q | None=None, sour_gas_t: Q | None=None, lean_amine_components: list[str] | None=None, lean_amine_n: Q | None=None, lean_amine_z: list[float] | None=None, lean_amine_p: Q | None=None, lean_amine_t: Q | None=None, amine_concentration_wt_pct: float | None=None, co2_removal_efficiency: float | None=None, h2s_removal_efficiency: float | None=None, foaming_design_margin: float | None=None, max_packing_height_per_section: Q | None=None, lean_amine_loading: float | None=None, approach_to_equilibrium: float | None=None, amine_temperature_margin: Q | None=None, equilibrium_loading: float | None=None, acid_gas_mol_flow: Q | None=None, amine_solution_density: Q | None=None, amine_molar_mass: Q | None=None, htu: Q | None=None, ntu: float | None=None, gas_velocity: Q | None=None, gas_density: Q | None=None, liquid_density: Q | None=None, gas_feed_temperature: Q | None=None, amine_inlet_temperature: Q | None=None, design_gas_flow: Q | None=None) -> SimpleAmineAbsorberResult:
+def simple_amine_absorber(sour_gas_components: list[str] | None=None, sour_gas_n: Q | None=None, sour_gas_z: list[float] | None=None, sour_gas_p: Q | None=None, sour_gas_t: Q | None=None, lean_amine_components: list[str] | None=None, lean_amine_n: Q | None=None, lean_amine_z: list[float] | None=None, lean_amine_p: Q | None=None, lean_amine_t: Q | None=None, amine_concentration_wt_pct: float | None=None, co2_removal_efficiency: float | None=None, h2s_removal_efficiency: float | None=None, foaming_design_margin: float | None=None, max_packing_height_per_section: Q | None=None, lean_amine_loading: float | None=None, approach_to_equilibrium: float | None=None, amine_temperature_margin: Q | None=None, equilibrium_loading: float | None=None, acid_gas_mol_flow: Q | None=None, amine_solution_density: Q | None=None, amine_molar_mass: Q | None=None, htu: Q | None=None, ntu: float | None=None, gas_velocity: Q | None=None, gas_density: Q | None=None, liquid_density: Q | None=None, gas_feed_temperature: Q | None=None, amine_inlet_temperature: Q | None=None, design_gas_flow: Q | None=None, amine_type: str | None=None) -> SimpleAmineAbsorberResult:
     """``process.simple_amine_absorber``, computed in Rust."""
     spec = _models_gen.model("process.simple_amine_absorber")
     result = _core.simple_amine_absorber(
@@ -14312,6 +14600,7 @@ def simple_amine_absorber(sour_gas_components: list[str] | None=None, sour_gas_n
         None if gas_feed_temperature is None else input_to_si(spec, "gas_feed_temperature", gas_feed_temperature),
         None if amine_inlet_temperature is None else input_to_si(spec, "amine_inlet_temperature", amine_inlet_temperature),
         None if design_gas_flow is None else input_to_si(spec, "design_gas_flow", design_gas_flow),
+        amine_type,
     )
     return SimpleAmineAbsorberResult(
         sweet_gas_n=None if result.sweet_gas_n is None else from_si(result.sweet_gas_n.magnitude_si, result.sweet_gas_n.unit),
@@ -14380,7 +14669,7 @@ def simple_amine_regenerator(rich_amine_components: list[str], rich_amine_n: Q, 
     )
 
 
-def simple_teg_absorber(fluid_package: str, gas_in_components: list[str], gas_in_n: Q, gas_in_z: list[float], gas_in_p: Q, gas_in_t: Q, solvent_in_components: list[str], solvent_in_n: Q, solvent_in_z: list[float], solvent_in_p: Q, solvent_in_t: Q, number_of_stages: float | None=None, stage_efficiency: float | None=None, water_in_dry_gas: float | None=None, hydrocarbon_liquid_routing: str | None=None, hydrocarbon_liquid_check: bool | None=None) -> SimpleTegAbsorberResult:
+def simple_teg_absorber(fluid_package: str, gas_in_components: list[str], gas_in_n: Q, gas_in_z: list[float], gas_in_p: Q, gas_in_t: Q, solvent_in_components: list[str], solvent_in_n: Q, solvent_in_z: list[float], solvent_in_p: Q, solvent_in_t: Q, number_of_stages: float | None=None, stage_efficiency: float | None=None, water_in_dry_gas: float | None=None, hydrocarbon_liquid_routing: str | None=None, hydrocarbon_liquid_check: bool | None=None, internal_diameter: Q | None=None, target_dew_point: Q | None=None, quality_margin: Q | None=None) -> SimpleTegAbsorberResult:
     """``process.simple_teg_absorber``, computed in Rust."""
     spec = _models_gen.model("process.simple_teg_absorber")
     result = _core.simple_teg_absorber(
@@ -14400,6 +14689,9 @@ def simple_teg_absorber(fluid_package: str, gas_in_components: list[str], gas_in
         None if water_in_dry_gas is None else water_in_dry_gas,
         hydrocarbon_liquid_routing,
         hydrocarbon_liquid_check,
+        None if internal_diameter is None else input_to_si(spec, "internal_diameter", internal_diameter),
+        None if target_dew_point is None else input_to_si(spec, "target_dew_point", target_dew_point),
+        None if quality_margin is None else input_to_si(spec, "quality_margin", quality_margin),
     )
     return SimpleTegAbsorberResult(
         gas_out_n=from_si(result.gas_out_n.magnitude_si, result.gas_out_n.unit),
@@ -14428,6 +14720,14 @@ def simple_teg_absorber(fluid_package: str, gas_in_components: list[str], gas_in
         equilibrium_liquid_glycol_rich=result.equilibrium_liquid_glycol_rich,
         has_hydrocarbon_liquid=result.has_hydrocarbon_liquid,
         hydrocarbon_liquid_mole_fraction=result.hydrocarbon_liquid_mole_fraction,
+        lean_teg_equilibrium_water_dew_point=None if result.lean_teg_equilibrium_water_dew_point is None else from_si(result.lean_teg_equilibrium_water_dew_point.magnitude_si, result.lean_teg_equilibrium_water_dew_point.unit),
+        gas_load_factor=from_si(result.gas_load_factor.magnitude_si, result.gas_load_factor.unit),
+        fs_factor=result.fs_factor,
+        max_allowable_fs_factor=result.max_allowable_fs_factor,
+        fs_factor_utilization=result.fs_factor_utilization,
+        fs_factor_within_design_limit=result.fs_factor_within_design_limit,
+        minimum_diameter_for_fs_limit=from_si(result.minimum_diameter_for_fs_limit.magnitude_si, result.minimum_diameter_for_fs_limit.unit),
+        adequate_teg_quality_margin=result.adequate_teg_quality_margin,
         warnings=_warnings(result.warnings),
     )
 

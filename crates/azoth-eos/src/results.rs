@@ -353,6 +353,276 @@ impl CalcResult for HeliumPhaseResult {
     }
 }
 
+/// Result of `eos.span_wagner_eos_phase`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct SpanWagnerEosPhaseResult {
+    /// The compressibility factor.
+    pub z_factor: f64,
+    /// The molar density.
+    pub molar_density: MolarConcentration,
+    /// The molar volume.
+    pub molar_volume: MolarVolume,
+    /// The pressure at the selected root.
+    pub pressure: Pressure,
+    /// The published phase type.
+    pub phase_type: String,
+    /// The molar enthalpy.
+    pub enthalpy: MolarEnergy,
+    /// The molar entropy.
+    pub entropy: MolarHeatCapacity,
+    /// The molar internal energy.
+    pub internal_energy: MolarEnergy,
+    /// The molar Gibbs energy.
+    pub gibbs_energy: MolarEnergy,
+    /// The isobaric heat capacity.
+    pub cp: MolarHeatCapacity,
+    /// The isochoric heat capacity.
+    pub cv: MolarHeatCapacity,
+    /// The speed of sound.
+    pub sound_speed: Velocity,
+    /// The Joule-Thomson coefficient.
+    pub jt: TemperaturePerPressure,
+    /// `dP/dT` at constant molar density.
+    pub dp_dt: PressurePerTemperature,
+    /// `dP/drho` at constant temperature.
+    pub dp_dd: MolarEnergy,
+    /// The component's fugacity coefficient.
+    pub fugacity_coefficient: f64,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for SpanWagnerEosPhaseResult {
+    const CALC_ID: &'static str = "eos.span_wagner_eos_phase";
+    const FIELDS: &'static [&'static str] = &[
+        "z_factor",
+        "molar_density",
+        "molar_volume",
+        "pressure",
+        "phase_type",
+        "enthalpy",
+        "entropy",
+        "internal_energy",
+        "gibbs_energy",
+        "cp",
+        "cv",
+        "sound_speed",
+        "jt",
+        "dp_dt",
+        "dp_dd",
+        "fugacity_coefficient",
+        "warnings",
+    ];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// Result of `eos.vega_eos_phase`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct VegaEosPhaseResult {
+    /// The compressibility factor.
+    pub z_factor: f64,
+    /// The molar density.
+    pub molar_density: MolarConcentration,
+    /// The molar volume.
+    pub molar_volume: MolarVolume,
+    /// The pressure.
+    pub pressure: Pressure,
+    /// The published phase type.
+    pub phase_type: String,
+    /// The molar enthalpy.
+    pub enthalpy: MolarEnergy,
+    /// The molar entropy.
+    pub entropy: MolarHeatCapacity,
+    /// The molar internal energy.
+    pub internal_energy: MolarEnergy,
+    /// The molar Gibbs energy.
+    pub gibbs_energy: MolarEnergy,
+    /// The isobaric heat capacity.
+    pub cp: MolarHeatCapacity,
+    /// The isochoric heat capacity.
+    pub cv: MolarHeatCapacity,
+    /// The speed of sound.
+    pub sound_speed: Velocity,
+    /// The Joule-Thomson coefficient.
+    pub jt: TemperaturePerPressure,
+    /// The isentropic exponent.
+    pub kappa: f64,
+    /// `dP/dT` at constant molar density.
+    pub dp_dt: PressurePerTemperature,
+    /// `dP/drho` at constant temperature.
+    pub dp_dd: MolarEnergy,
+    /// The component fugacity coefficient.
+    pub fugacity_coefficient: f64,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for VegaEosPhaseResult {
+    const CALC_ID: &'static str = "eos.vega_eos_phase";
+    const FIELDS: &'static [&'static str] = &[
+        "z_factor",
+        "molar_density",
+        "molar_volume",
+        "pressure",
+        "phase_type",
+        "enthalpy",
+        "entropy",
+        "internal_energy",
+        "gibbs_energy",
+        "cp",
+        "cv",
+        "sound_speed",
+        "jt",
+        "kappa",
+        "dp_dt",
+        "dp_dd",
+        "fugacity_coefficient",
+        "warnings",
+    ];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// Result of `eos.methane_bwr32_phase`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct MethaneBwr32PhaseResult {
+    /// The compressibility factor.
+    pub z_factor: f64,
+    /// The molar density.
+    pub molar_density: MolarConcentration,
+    /// The molar volume.
+    pub molar_volume: MolarVolume,
+    /// The pressure.
+    pub pressure: Pressure,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for MethaneBwr32PhaseResult {
+    const CALC_ID: &'static str = "eos.methane_bwr32_phase";
+    const FIELDS: &'static [&'static str] = &[
+        "z_factor",
+        "molar_density",
+        "molar_volume",
+        "pressure",
+        "warnings",
+    ];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// Result of `eos.ph_flash_vega`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct PhFlashVegaResult {
+    /// The temperature that satisfies the enthalpy.
+    pub temperature: ThermodynamicTemperature,
+    /// The Vega kernel compressibility factor.
+    pub z_factor: f64,
+    /// The molar isobaric heat capacity.
+    pub cp: MolarHeatCapacity,
+    /// The molar enthalpy.
+    pub h: MolarEnergy,
+    /// The wrapper's iteration counter.
+    pub iterations: u32,
+    /// The relative enthalpy closure.
+    pub residual: f64,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for PhFlashVegaResult {
+    const CALC_ID: &'static str = "eos.ph_flash_vega";
+    const FIELDS: &'static [&'static str] = &[
+        "temperature",
+        "z_factor",
+        "cp",
+        "h",
+        "iterations",
+        "residual",
+        "warnings",
+    ];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// Result of `eos.ps_flash_vega`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct PsFlashVegaResult {
+    /// The temperature that satisfies the entropy.
+    pub temperature: ThermodynamicTemperature,
+    /// The Vega kernel compressibility factor.
+    pub z_factor: f64,
+    /// The molar isobaric heat capacity.
+    pub cp: MolarHeatCapacity,
+    /// The molar entropy.
+    pub s: MolarHeatCapacity,
+    /// The wrapper's iteration counter.
+    pub iterations: u32,
+    /// The entropy closure.
+    pub residual: f64,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for PsFlashVegaResult {
+    const CALC_ID: &'static str = "eos.ps_flash_vega";
+    const FIELDS: &'static [&'static str] = &[
+        "temperature",
+        "z_factor",
+        "cp",
+        "s",
+        "iterations",
+        "residual",
+        "warnings",
+    ];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
+/// Result of `eos.eos_cg_vu_flash`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct EosCgVuFlashResult {
+    /// Which solver produced the answer.
+    pub branch: String,
+    /// The phase state at the answer.
+    pub phase_type: String,
+    /// The solved temperature.
+    pub temperature: ThermodynamicTemperature,
+    /// The solved pressure.
+    pub pressure: Pressure,
+    /// The vapor fraction.
+    pub gas_fraction: f64,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for EosCgVuFlashResult {
+    const CALC_ID: &'static str = "eos.eos_cg_vu_flash";
+    const FIELDS: &'static [&'static str] = &[
+        "branch",
+        "phase_type",
+        "temperature",
+        "pressure",
+        "gas_fraction",
+        "warnings",
+    ];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
 /// Result of `eos.co2_phase`.
 #[derive(Debug, Clone, PartialEq)]
 pub struct Co2PhaseResult {

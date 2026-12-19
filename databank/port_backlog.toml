@@ -918,58 +918,6 @@ classes = [
 ]
 
 [[package]]
-id = "tier4.mercury.port"
-tier = 4
-title = "Mercury"
-state = "port"
-loc = 762
-deps = 8
-capture = ""
-new_solver = false
-size = "M"
-classes = [
-    "MercuryFluidConverter",
-    "MercuryPhaseEquilibrium",
-    "MercuryRemovalBed",
-    "MercuryRemovalMechanicalDesign",
-    "MercuryRemovalCostEstimate",
-    "MercuryProcessAnalyzer",
-    "MercuryProcessReport",
-    "MercuryStreamResult",
-    "MercuryUnitResult",
-    "LNGHeatExchanger",
-]
-
-[[package]]
-id = "tier4.reference_equations_of_state.port"
-tier = 4
-title = "Reference equations of state"
-state = "port"
-loc = 2849
-deps = 24
-capture = "validation/neqsim/GeGamma.java"
-new_solver = false
-size = "L"
-classes = [
-    "ComponentEOSCGEos",
-    "ComponentSpanWagnerEos",
-    "ComponentVegaEos",
-    "EOSCGSaturationVUFlash",
-    "EOSCGSinglePhaseVUFlash",
-    "NeqSimVega",
-    "PHflashVega",
-    "PSFlashVega",
-    "PhaseEOSCGEos",
-    "PhaseSpanWagnerEos",
-    "PhaseVegaEos",
-    "SystemEOSCGEos",
-    "SystemSpanWagnerEos",
-    "SystemVegaEos",
-    "VUflashPureEOSCG",
-    "methaneBWR32",
-]
-
-[[package]]
 id = "tier4.saft.port"
 tier = 4
 title = "SAFT"

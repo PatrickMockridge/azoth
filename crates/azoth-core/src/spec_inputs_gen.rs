@@ -118,6 +118,7 @@
 //!   - specs/models/eos/eos_cg_eos_phase.toml
 //!   - specs/models/eos/eos_cg_phase.toml
 //!   - specs/models/eos/eos_cg_properties.toml
+//!   - specs/models/eos/eos_cg_vu_flash.toml
 //!   - specs/models/eos/equilibrium_sound_speed.toml
 //!   - specs/calcs/eos/erosion_prediction.toml
 //!   - specs/models/eos/filippov_conductivity.toml
@@ -207,6 +208,7 @@
 //!   - specs/models/eos/mercury_fluid_converter.toml
 //!   - specs/calcs/eos/mercury_hydrocarbon_bip.toml
 //!   - specs/models/eos/mercury_phase_equilibrium.toml
+//!   - specs/models/eos/methane_bwr32_phase.toml
 //!   - specs/calcs/eos/methane_viscosity.toml
 //!   - specs/calcs/eos/mineral_h2s_buffer.toml
 //!   - specs/calcs/eos/mineral_mercury_buffer.toml
@@ -235,6 +237,7 @@
 //!   - specs/models/eos/pfct_mod86_viscosity.toml
 //!   - specs/models/eos/ph_flash.toml
 //!   - specs/models/eos/ph_flash_single_comp.toml
+//!   - specs/models/eos/ph_flash_vega.toml
 //!   - specs/models/eos/ph_solid_flash.toml
 //!   - specs/models/eos/phase_transport.toml
 //!   - specs/models/eos/pipe_beggs_and_brills.toml
@@ -266,6 +269,7 @@
 //!   - specs/models/eos/production_chemical_scale_scenario.toml
 //!   - specs/models/eos/ps_flash.toml
 //!   - specs/models/eos/ps_flash_single_comp.toml
+//!   - specs/models/eos/ps_flash_vega.toml
 //!   - specs/models/eos/psrk_phase.toml
 //!   - specs/models/eos/pt_flash.toml
 //!   - specs/models/eos/pt_phase_envelope.toml
@@ -316,6 +320,7 @@
 //!   - specs/calcs/eos/soreide_whitson_alpha.toml
 //!   - specs/models/eos/soreide_whitson_phase.toml
 //!   - specs/models/eos/sound_speed.toml
+//!   - specs/models/eos/span_wagner_eos_phase.toml
 //!   - specs/calcs/eos/srk_alpha_ab.toml
 //!   - specs/models/eos/srk_cpa_phase.toml
 //!   - specs/calcs/eos/srk_departure.toml
@@ -371,6 +376,7 @@
 //!   - specs/models/eos/valve_scale_drift.toml
 //!   - specs/models/eos/van_laar_acid_activity_coefficients.toml
 //!   - specs/calcs/eos/vdw1f_mix_binary.toml
+//!   - specs/models/eos/vega_eos_phase.toml
 //!   - specs/models/eos/vh_flash.toml
 //!   - specs/models/eos/vh_flash_qfunc.toml
 //!   - specs/models/eos/viscosity.toml
@@ -473,12 +479,14 @@
 //!   - specs/models/process/jet_fire.toml
 //!   - specs/models/process/leak_blowdown.toml
 //!   - specs/models/process/legacy_screening_release.toml
+//!   - specs/models/process/lng_heat_exchanger.toml
 //!   - specs/models/process/lopa.toml
 //!   - specs/models/process/mah_bow_tie_skeleton.toml
 //!   - specs/models/process/manifold.toml
 //!   - specs/models/process/map_turbo_expander_compressor.toml
 //!   - specs/models/process/mass_balance_leak_detection.toml
 //!   - specs/models/process/mdmt.toml
+//!   - specs/models/process/mercury_process_analysis.toml
 //!   - specs/models/process/mercury_removal_bed.toml
 //!   - specs/models/process/mixer.toml
 //!   - specs/models/process/multi_vessel_blowdown_study.toml
@@ -2232,6 +2240,17 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
         "amount_concentration",
     ),
     ("eos.eos_cg_properties", "z", "dimensionless"),
+    ("eos.eos_cg_vu_flash", "molar_volume", "molar_volume"),
+    (
+        "eos.eos_cg_vu_flash",
+        "molar_internal_energy",
+        "molar_energy",
+    ),
+    (
+        "eos.eos_cg_vu_flash",
+        "initial_temperature",
+        "thermodynamic_temperature",
+    ),
     (
         "eos.equilibrium_sound_speed",
         "T",
@@ -3150,6 +3169,8 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
     ("eos.mercury_phase_equilibrium", "P", "pressure"),
     ("eos.mercury_phase_equilibrium", "z", "dimensionless"),
     ("eos.mercury_phase_equilibrium", "total_moles", "amount"),
+    ("eos.methane_bwr32_phase", "T", "thermodynamic_temperature"),
+    ("eos.methane_bwr32_phase", "P", "pressure"),
     ("eos.methane_viscosity", "T", "thermodynamic_temperature"),
     ("eos.methane_viscosity", "P", "pressure"),
     ("eos.methane_viscosity", "density", "mass_density"),
@@ -3588,6 +3609,13 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
     ("eos.ph_flash", "z", "dimensionless"),
     ("eos.ph_flash_single_comp", "P", "pressure"),
     ("eos.ph_flash_single_comp", "H", "molar_energy"),
+    ("eos.ph_flash_vega", "P", "pressure"),
+    ("eos.ph_flash_vega", "H", "molar_energy"),
+    (
+        "eos.ph_flash_vega",
+        "initial_temperature",
+        "thermodynamic_temperature",
+    ),
     ("eos.ph_solid_flash", "z", "dimensionless"),
     ("eos.ph_solid_flash", "P", "pressure"),
     ("eos.ph_solid_flash", "H", "molar_energy"),
@@ -3835,6 +3863,13 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
     ("eos.ps_flash", "z", "dimensionless"),
     ("eos.ps_flash_single_comp", "P", "pressure"),
     ("eos.ps_flash_single_comp", "S", "molar_heat_capacity"),
+    ("eos.ps_flash_vega", "P", "pressure"),
+    ("eos.ps_flash_vega", "S", "molar_heat_capacity"),
+    (
+        "eos.ps_flash_vega",
+        "initial_temperature",
+        "thermodynamic_temperature",
+    ),
     ("eos.psrk_phase", "T", "thermodynamic_temperature"),
     ("eos.psrk_phase", "P", "pressure"),
     ("eos.psrk_phase", "x", "dimensionless"),
@@ -4340,6 +4375,12 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
     ("eos.sound_speed", "T", "thermodynamic_temperature"),
     ("eos.sound_speed", "P", "pressure"),
     ("eos.sound_speed", "z", "dimensionless"),
+    (
+        "eos.span_wagner_eos_phase",
+        "T",
+        "thermodynamic_temperature",
+    ),
+    ("eos.span_wagner_eos_phase", "P", "pressure"),
     ("eos.srk_alpha_ab", "kappa", "dimensionless"),
     ("eos.srk_alpha_ab", "Tr", "dimensionless"),
     ("eos.srk_alpha_ab", "Pr", "dimensionless"),
@@ -4666,6 +4707,8 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
     ("eos.vdw1f_mix_binary", "b1", "dimensionless"),
     ("eos.vdw1f_mix_binary", "b2", "dimensionless"),
     ("eos.vdw1f_mix_binary", "k12", "dimensionless"),
+    ("eos.vega_eos_phase", "T", "thermodynamic_temperature"),
+    ("eos.vega_eos_phase", "P", "pressure"),
     ("eos.vh_flash", "V", "molar_volume"),
     ("eos.vh_flash", "H", "molar_energy"),
     ("eos.vh_flash", "z", "dimensionless"),
@@ -6753,6 +6796,67 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
         "back_pressure",
         "pressure",
     ),
+    ("process.lng_heat_exchanger", "stream_z", "dimensionless"),
+    (
+        "process.lng_heat_exchanger",
+        "number_of_zones",
+        "dimensionless",
+    ),
+    (
+        "process.lng_heat_exchanger",
+        "temperature_approach",
+        "thermodynamic_temperature",
+    ),
+    (
+        "process.lng_heat_exchanger",
+        "reference_temperature",
+        "thermodynamic_temperature",
+    ),
+    (
+        "process.lng_heat_exchanger",
+        "max_adaptive_zones",
+        "dimensionless",
+    ),
+    (
+        "process.lng_heat_exchanger",
+        "adaptive_threshold_factor",
+        "dimensionless",
+    ),
+    (
+        "process.lng_heat_exchanger",
+        "flow_maldistribution_factor",
+        "dimensionless",
+    ),
+    (
+        "process.lng_heat_exchanger",
+        "max_allowable_thermal_gradient",
+        "temperature_gradient",
+    ),
+    ("process.lng_heat_exchanger", "core_length", "length"),
+    ("process.lng_heat_exchanger", "core_width", "length"),
+    ("process.lng_heat_exchanger", "core_height", "length"),
+    (
+        "process.lng_heat_exchanger",
+        "core_thermal_mass",
+        "heat_capacity",
+    ),
+    (
+        "process.lng_heat_exchanger",
+        "cooldown_target_t",
+        "thermodynamic_temperature",
+    ),
+    (
+        "process.lng_heat_exchanger",
+        "cooldown_ambient_t",
+        "thermodynamic_temperature",
+    ),
+    (
+        "process.lng_heat_exchanger",
+        "cooldown_steps",
+        "dimensionless",
+    ),
+    ("process.lng_heat_exchanger", "cooldown_hours", "time"),
+    ("process.lng_heat_exchanger", "mercury_ppb", "dimensionless"),
     (
         "process.lopa",
         "initiating_event_frequency_per_year",
@@ -6930,6 +7034,23 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
         "thermodynamic_temperature",
     ),
     ("process.mdmt", "stress_ratio", "dimensionless"),
+    ("process.mercury_process_analysis", "stream_n", "molar_flow"),
+    (
+        "process.mercury_process_analysis",
+        "stream_z",
+        "dimensionless",
+    ),
+    ("process.mercury_process_analysis", "stream_p", "pressure"),
+    (
+        "process.mercury_process_analysis",
+        "stream_t",
+        "thermodynamic_temperature",
+    ),
+    (
+        "process.mercury_process_analysis",
+        "stream_mass_flow",
+        "mass_rate",
+    ),
     ("process.mercury_removal_bed", "inlet_n", "molar_flow"),
     ("process.mercury_removal_bed", "inlet_z", "dimensionless"),
     ("process.mercury_removal_bed", "inlet_p", "pressure"),
@@ -6990,6 +7111,49 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
         "process.mercury_removal_bed",
         "max_operation_pressure",
         "pressure",
+    ),
+    ("process.mercury_removal_bed", "time_step", "time"),
+    (
+        "process.mercury_removal_bed",
+        "number_of_cells",
+        "dimensionless",
+    ),
+    (
+        "process.mercury_removal_bed",
+        "preload_fraction",
+        "dimensionless",
+    ),
+    (
+        "process.mercury_removal_bed",
+        "cell_loading",
+        "dimensionless",
+    ),
+    (
+        "process.mercury_removal_bed",
+        "cell_mercury_concentration",
+        "mass_density",
+    ),
+    ("process.mercury_removal_bed", "elapsed_time_hours", "time"),
+    (
+        "process.mercury_removal_bed",
+        "breakthrough_time_hours",
+        "time",
+    ),
+    (
+        "process.mercury_removal_bed",
+        "contaminant_saturation_mole_fraction",
+        "dimensionless",
+    ),
+    ("process.mercury_removal_bed", "pore_radius", "length"),
+    (
+        "process.mercury_removal_bed",
+        "dubinin_energy",
+        "molar_energy",
+    ),
+    (
+        "process.mercury_removal_bed",
+        "dubinin_affinity",
+        "dimensionless",
     ),
     ("process.mixer", "feed_n", "molar_flow"),
     ("process.mixer", "feed_z", "dimensionless"),
@@ -8736,6 +8900,17 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
         "process.simple_teg_absorber",
         "water_in_dry_gas",
         "dimensionless",
+    ),
+    ("process.simple_teg_absorber", "internal_diameter", "length"),
+    (
+        "process.simple_teg_absorber",
+        "target_dew_point",
+        "thermodynamic_temperature",
+    ),
+    (
+        "process.simple_teg_absorber",
+        "quality_margin",
+        "thermodynamic_temperature",
     ),
     ("process.splitter", "feed_n", "molar_flow"),
     ("process.splitter", "feed_z", "dimensionless"),

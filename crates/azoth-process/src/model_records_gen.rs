@@ -79,12 +79,14 @@ use crate::models::inherent_safety::InherentSafetyResult;
 use crate::models::jet_fire::JetFireResult;
 use crate::models::leak_blowdown::LeakBlowdownResult;
 use crate::models::legacy_screening_release::LegacyScreeningReleaseResult;
+use crate::models::lng_heat_exchanger::LngHeatExchangerResult;
 use crate::models::lopa::LopaResult;
 use crate::models::mah_bow_tie_skeleton::MahBowTieSkeletonResult;
 use crate::models::manifold::ManifoldResult;
 use crate::models::map_turbo_expander_compressor::MapTurboExpanderResult;
 use crate::models::mass_balance_leak_detection::MassBalanceLeakDetectionResult;
 use crate::models::mdmt::MdmtResult;
+use crate::models::mercury_process_analysis::MercuryProcessAnalysisResult;
 use crate::models::mercury_removal_bed::MercuryRemovalBedResult;
 use crate::models::mixer::MixerResult;
 use crate::models::multi_vessel_blowdown_study::MultiVesselBlowdownStudyResult;
@@ -1739,6 +1741,56 @@ impl CalcResult for LegacyScreeningReleaseResult {
     }
 }
 
+impl CalcResult for LngHeatExchangerResult {
+    const CALC_ID: &'static str = "process.lng_heat_exchanger";
+    const FIELDS: &'static [&'static str] = &[
+        "duty",
+        "energy_residual",
+        "pinch",
+        "specified_approach",
+        "maximum_feasible_approach",
+        "ua",
+        "outlet_temperatures",
+        "mita",
+        "mita_zone_index",
+        "number_of_effective_zones",
+        "ua_per_zone",
+        "mita_per_zone",
+        "exergy_destruction_per_zone",
+        "total_exergy_destruction",
+        "second_law_efficiency",
+        "has_freeze_out_risk",
+        "thermal_stress_warning",
+        "thermal_gradient_per_zone",
+        "zone_temperature_hot",
+        "zone_temperature_cold",
+        "hot_curve_duty",
+        "hot_curve_temperature",
+        "cold_curve_duty",
+        "cold_curve_temperature",
+        "stream_results",
+        "zones",
+        "transient_points",
+        "core_length",
+        "core_width",
+        "core_height",
+        "core_layers",
+        "core_weight",
+        "core_volume",
+        "core_thermal_mass",
+        "solver_status",
+        "solver_message",
+        "mercury_risk_present",
+        "mercury_risk_message",
+        "exchanger_type",
+        "warnings",
+    ];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
 impl CalcResult for LopaResult {
     const CALC_ID: &'static str = "process.lopa";
     const FIELDS: &'static [&'static str] = &[
@@ -1851,6 +1903,28 @@ impl CalcResult for MdmtResult {
     }
 }
 
+impl CalcResult for MercuryProcessAnalysisResult {
+    const CALC_ID: &'static str = "process.mercury_process_analysis";
+    const FIELDS: &'static [&'static str] = &[
+        "streams",
+        "phases",
+        "units",
+        "feed_mercury_flow",
+        "product_mercury_flow",
+        "retained_mercury_flow",
+        "free_mercury_accumulation",
+        "balance_error",
+        "maximum_saturation_ratio",
+        "has_free_mercury",
+        "mercury_molar_mass",
+        "warnings",
+    ];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
 impl CalcResult for MercuryRemovalBedResult {
     const CALC_ID: &'static str = "process.mercury_removal_bed";
     const FIELDS: &'static [&'static str] = &[
@@ -1879,6 +1953,19 @@ impl CalcResult for MercuryRemovalBedResult {
         "breakthrough_occurred",
         "breakthrough_time_hours",
         "elapsed_time_hours",
+        "cell_loading",
+        "cell_mercury_concentration",
+        "contaminant_component",
+        "contaminant_mole_fraction",
+        "contaminant_saturation_mole_fraction",
+        "contaminant_relative_saturation",
+        "contaminant_kelvin_onset",
+        "contaminant_max_allowable_mole_fraction",
+        "contaminant_pore_filling_fraction",
+        "contaminant_mechanism",
+        "contaminant_condensation_expected",
+        "contaminant_max_allowable_ppm",
+        "contaminant_applied_degradation",
         "design_pressure",
         "wall_thickness",
         "outer_diameter",
@@ -3120,6 +3207,14 @@ impl CalcResult for SimpleTegAbsorberResult {
         "equilibrium_liquid_glycol_rich",
         "has_hydrocarbon_liquid",
         "hydrocarbon_liquid_mole_fraction",
+        "lean_teg_equilibrium_water_dew_point",
+        "gas_load_factor",
+        "fs_factor",
+        "max_allowable_fs_factor",
+        "fs_factor_utilization",
+        "fs_factor_within_design_limit",
+        "minimum_diameter_for_fs_limit",
+        "adequate_teg_quality_margin",
         "warnings",
     ];
 

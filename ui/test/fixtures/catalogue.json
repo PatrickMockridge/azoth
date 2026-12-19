@@ -43292,9 +43292,104 @@
           "optional": false,
           "unit": "dimensionless",
           "values": []
+        },
+        {
+          "description": "the water dew point of the contactor gas at the saved pre-transfer equilibrium water fraction; absent when no solvent phase exists, the fixed-composition walk fails, or an MEG-controlled limit is found.\n",
+          "dimension": "thermodynamic_temperature",
+          "kind": "quantity",
+          "name": "lean_teg_equilibrium_water_dew_point",
+          "optional": true,
+          "unit": "K",
+          "values": []
+        },
+        {
+          "description": "the Souders-Brown gas load factor from the active gas phase and the TEG-richest non-gas phase of the rich outlet; 0 when either phase or the density contrast is absent.\n",
+          "dimension": "velocity",
+          "kind": "quantity",
+          "name": "gas_load_factor",
+          "optional": false,
+          "unit": "m/s",
+          "values": []
+        },
+        {
+          "description": "the Fs factor `Q_gas sqrt(rho_gas) / (pi D^2 / 4)` of the active gas phase, in Pa**0.5; 0 without gas or with a non-positive area.\n",
+          "dimension": "dimensionless",
+          "kind": "quantity",
+          "name": "fs_factor",
+          "optional": false,
+          "unit": "dimensionless",
+          "values": []
+        },
+        {
+          "description": "the class's constant maximum Fs factor, 3.0 Pa**0.5.\n",
+          "dimension": "dimensionless",
+          "kind": "quantity",
+          "name": "max_allowable_fs_factor",
+          "optional": false,
+          "unit": "dimensionless",
+          "values": []
+        },
+        {
+          "description": "`Fs / 3.0`, or 0 when the limit is not positive.\n",
+          "dimension": "dimensionless",
+          "kind": "quantity",
+          "name": "fs_factor_utilization",
+          "optional": false,
+          "unit": "dimensionless",
+          "values": []
+        },
+        {
+          "description": "whether `Fs` is at or below the 3.0 Pa**0.5 limit.\n",
+          "dimension": null,
+          "kind": "boolean",
+          "name": "fs_factor_within_design_limit",
+          "optional": false,
+          "unit": null,
+          "values": []
+        },
+        {
+          "description": "the minimum internal diameter `sqrt(4 Q_gas sqrt(rho_gas) / (pi Fs_max))`; 0 without gas or a positive limit.\n",
+          "dimension": "length",
+          "kind": "quantity",
+          "name": "minimum_diameter_for_fs_limit",
+          "optional": false,
+          "unit": "m",
+          "values": []
+        },
+        {
+          "description": "`hasAdequateTEGQualityMargin(target, margin)`: the lean-TEG equilibrium dew point at least the margin below the target; false when the dew point is unavailable; absent unless both inputs are supplied.\n",
+          "dimension": null,
+          "kind": "boolean",
+          "name": "adequate_teg_quality_margin",
+          "optional": true,
+          "unit": null,
+          "values": []
         }
       ],
       "parameters": [
+        {
+          "description": "the fluid package, `classic_srk` or `statoil_cpa`; absent is `classic_srk`, the CO2 capture template's classic-mixing contactor",
+          "dimension": null,
+          "kind": "enum",
+          "name": "fluid_package",
+          "range": [],
+          "required": false,
+          "unit": null,
+          "values": [
+            "classic_srk",
+            "statoil_cpa"
+          ]
+        },
+        {
+          "description": "the contactor internal diameter; absent is the class's 1.0 m",
+          "dimension": "length",
+          "kind": "quantity",
+          "name": "internal_diameter",
+          "range": [],
+          "required": false,
+          "unit": "m",
+          "values": []
+        },
         {
           "description": "the stage count `SimpleAbsorber.setNumberOfStages` stores; the class default is 5 and the CO2 capture template sets 20 or its `absorberStages` parameter",
           "dimension": "dimensionless",
@@ -43314,6 +43409,26 @@
             }
           ],
           "required": true,
+          "unit": "dimensionless",
+          "values": []
+        },
+        {
+          "description": "the stage efficiency; absent is the class's 0.25",
+          "dimension": "dimensionless",
+          "kind": "quantity",
+          "name": "stage_efficiency",
+          "range": [],
+          "required": false,
+          "unit": "dimensionless",
+          "values": []
+        },
+        {
+          "description": "the dry-gas water mole fraction target; absent leaves the inlet-water formula",
+          "dimension": "dimensionless",
+          "kind": "quantity",
+          "name": "water_in_dry_gas",
+          "range": [],
+          "required": false,
           "unit": "dimensionless",
           "values": []
         }
@@ -43448,8 +43563,8 @@
           "name": "solvent_out"
         }
       ],
-      "refusal": "not implemented: `SimpleTEGAbsorber` is a three-phase TP/PH contactor with its own water K-value and hydrocarbon-liquid routing, a separate unit-op port; the CO2 capture template plan declares it and is not runnable",
-      "runnable": false,
+      "refusal": null,
+      "runnable": true,
       "source": "NeqSim process/equipment/absorber/SimpleTEGAbsorber.java",
       "unmodelled_ranges": [
         "gas_in_n",
@@ -53170,16 +53285,16 @@
           "values": []
         },
         {
-          "description": "the NTU efficiency `(1 - bypass)(1 - exp(-NTU))`, with `NTU = kEff tau degradation`.\n",
+          "description": "the NTU efficiency `(1 - bypass)(1 - exp(-NTU))`, with `NTU = kEff tau degradation`. **Absent on a transient step**, which does not compute it.\n",
           "dimension": "dimensionless",
           "kind": "quantity",
           "name": "efficiency",
-          "optional": false,
+          "optional": true,
           "unit": "dimensionless",
           "values": []
         },
         {
-          "description": "the class's `getRemovalEfficiency`: the removed fraction of the inlet's total mercury, capped at 0.9999. **Absent** where the class returns `-1` (no mercury, no index or no inlet mercury).\n",
+          "description": "the class's `getRemovalEfficiency`: the removed fraction of the inlet's total mercury. **Absent** where the class returns `-1` (no mercury, no index or no inlet mercury).\n",
           "dimension": "dimensionless",
           "kind": "quantity",
           "name": "removal_efficiency",
@@ -53188,16 +53303,16 @@
           "values": []
         },
         {
-          "description": "the number of transfer units the efficiency exponent used.\n",
+          "description": "the number of transfer units the efficiency exponent used. **Absent on a transient step.**\n",
           "dimension": "dimensionless",
           "kind": "quantity",
           "name": "ntu",
-          "optional": false,
+          "optional": true,
           "unit": "dimensionless",
           "values": []
         },
         {
-          "description": "the mercury moles removed: `min(efficiency * inletMercury, 0.9999 * inletMercury)`.\n",
+          "description": "the mercury moles removed: `(1 - bypass) * -expm1(-NTU) * inletMercury`.\n",
           "dimension": "molar_flow",
           "kind": "quantity",
           "name": "removed_moles",
@@ -53251,11 +53366,11 @@
           "values": []
         },
         {
-          "description": "`void * V / max(u * A, 1e-12)`.\n",
+          "description": "`void * V / max(u * A, 1e-12)`. **Absent on a transient step**, which does not compute the steady residence time.\n",
           "dimension": "time",
           "kind": "quantity",
           "name": "residence_time",
-          "optional": false,
+          "optional": true,
           "unit": "s",
           "values": []
         },
@@ -53356,6 +53471,123 @@
           "name": "elapsed_time_hours",
           "optional": false,
           "unit": "h",
+          "values": []
+        },
+        {
+          "description": "the transient grid's loading as a sorbent mass fraction; empty in the steady path.\n",
+          "dimension": "dimensionless",
+          "kind": "vector",
+          "name": "cell_loading",
+          "optional": false,
+          "unit": "dimensionless",
+          "values": []
+        },
+        {
+          "description": "the transient grid's gas-phase mercury concentration; empty in the steady path.\n",
+          "dimension": "mass_density",
+          "kind": "vector",
+          "name": "cell_mercury_concentration",
+          "optional": false,
+          "unit": "kg/m**3",
+          "values": []
+        },
+        {
+          "description": "the screened contaminant's name; absent when no screen ran.\n",
+          "dimension": null,
+          "kind": "string",
+          "name": "contaminant_component",
+          "optional": true,
+          "unit": null,
+          "values": []
+        },
+        {
+          "description": "the contaminant's mole fraction in the flashed outlet's least-dense phase.\n",
+          "dimension": "dimensionless",
+          "kind": "quantity",
+          "name": "contaminant_mole_fraction",
+          "optional": true,
+          "unit": "dimensionless",
+          "values": []
+        },
+        {
+          "description": "the bulk saturation mole fraction the screen was given.\n",
+          "dimension": "dimensionless",
+          "kind": "quantity",
+          "name": "contaminant_saturation_mole_fraction",
+          "optional": true,
+          "unit": "dimensionless",
+          "values": []
+        },
+        {
+          "description": "`contaminant_mole_fraction / contaminant_saturation_mole_fraction`.\n",
+          "dimension": "dimensionless",
+          "kind": "quantity",
+          "name": "contaminant_relative_saturation",
+          "optional": true,
+          "unit": "dimensionless",
+          "values": []
+        },
+        {
+          "description": "the Kelvin onset relative saturation; zero when the effective radius is not positive.\n",
+          "dimension": "dimensionless",
+          "kind": "quantity",
+          "name": "contaminant_kelvin_onset",
+          "optional": true,
+          "unit": "dimensionless",
+          "values": []
+        },
+        {
+          "description": "the Kelvin limit `onset * ySat`, or on the micropore branch `ySat * exp(-beta E / (R T) sqrt(-ln 0.05))`; 1.0 when the onset is outside `(0, 1)`.\n",
+          "dimension": "dimensionless",
+          "kind": "quantity",
+          "name": "contaminant_max_allowable_mole_fraction",
+          "optional": true,
+          "unit": "dimensionless",
+          "values": []
+        },
+        {
+          "description": "the pore volume fraction the contaminant fills: 1.0 at or above the Kelvin onset, the Dubinin filling below 2 nm.\n",
+          "dimension": "dimensionless",
+          "kind": "quantity",
+          "name": "contaminant_pore_filling_fraction",
+          "optional": true,
+          "unit": "dimensionless",
+          "values": []
+        },
+        {
+          "description": "`kelvin` or `micropore-filling`.\n",
+          "dimension": null,
+          "kind": "string",
+          "name": "contaminant_mechanism",
+          "optional": true,
+          "unit": null,
+          "values": []
+        },
+        {
+          "description": "whether the filling crosses the class's 5 % blocking fraction.\n",
+          "dimension": null,
+          "kind": "boolean",
+          "name": "contaminant_condensation_expected",
+          "optional": true,
+          "unit": null,
+          "values": []
+        },
+        {
+          "description": "`contaminant_max_allowable_mole_fraction * 1e6`, the class's JSON ppmv.\n",
+          "dimension": "dimensionless",
+          "kind": "quantity",
+          "name": "contaminant_max_allowable_ppm",
+          "optional": true,
+          "unit": "dimensionless",
+          "values": []
+        },
+        {
+          "description": "`1 - contaminant_pore_filling_fraction`, the number `setDegradationFactor` receives; this id does not re-run itself with it.\n",
+          "dimension": "dimensionless",
+          "kind": "quantity",
+          "name": "contaminant_applied_degradation",
+          "optional": true,
+          "unit": "dimensionless",
           "values": []
         },
         {
@@ -53813,7 +54045,14 @@
       "unmodelled_ranges": [
         "inlet_t",
         "inlet_p",
-        "max_operation_pressure"
+        "max_operation_pressure",
+        "time_step",
+        "number_of_cells",
+        "preload_fraction",
+        "contaminant_saturation_mole_fraction",
+        "pore_radius",
+        "dubinin_energy",
+        "dubinin_affinity"
       ]
     },
     {
@@ -55646,6 +55885,11 @@
       "factor": 1.0,
       "offset": 0.0
     },
+    "J/K": {
+      "dimension": "heat_capacity",
+      "factor": 1.0,
+      "offset": 0.0
+    },
     "J/kg": {
       "dimension": "specific_energy",
       "factor": 1.0,
@@ -55663,6 +55907,11 @@
     },
     "K/Pa": {
       "dimension": "temperature_per_pressure",
+      "factor": 1.0,
+      "offset": 0.0
+    },
+    "K/m": {
+      "dimension": "temperature_gradient",
       "factor": 1.0,
       "offset": 0.0
     },

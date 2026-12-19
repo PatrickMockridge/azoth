@@ -114,6 +114,10 @@ fn published() -> Vec<(&'static str, Option<&'static [&'static str]>)> {
         ),
         ("unit_ops.separator", None),
         (
+            "unit_ops.simple_teg_absorber",
+            Some(models::SimpleTegAbsorberResult::FIELDS),
+        ),
+        (
             "unit_ops.shortcut_distillation_column",
             Some(models::ShortcutDistillationColumnResult::FIELDS),
         ),

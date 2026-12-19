@@ -57,6 +57,13 @@ id = "temperature_per_pressure"
 exponents = [1, -1, 2, 0, 1, 0, 0]
 uom_absent = "uom carries a thermodynamic temperature and a pressure but no quantity for the temperature over the pressure; the unit converts through this crate's own quantity instead."
 [[dimensions]]
+id = "temperature_gradient"
+exponents = [-1, 0, 0, 0, 1, 0, 0]
+uom_absent = "uom carries a thermodynamic temperature and a length but no quantity for the temperature over the length; the unit converts through this crate's own quantity instead."
+[[dimensions]]
+id = "heat_capacity"
+exponents = [2, 1, -2, 0, -1, 0, 0]
+[[dimensions]]
 id = "force"
 exponents = [1, 1, -2, 0, 0, 0, 0]
 [[dimensions]]
@@ -238,6 +245,17 @@ id = "K/Pa"
 dimension = "temperature_per_pressure"
 pint = "kelvin/pascal"
 rust_ctor = "kelvins_per_pascal"
+[[units]]
+id = "K/m"
+dimension = "temperature_gradient"
+pint = "kelvin/meter"
+rust_ctor = "kelvins_per_meter"
+[[units]]
+id = "J/K"
+dimension = "heat_capacity"
+pint = "joule/kelvin"
+uom = "heat_capacity::joule_per_kelvin"
+rust_ctor = "joules_per_kelvin"
 [[units]]
 id = "N"
 dimension = "force"

@@ -179,15 +179,6 @@ pub fn co2_capture_template(
 ) -> Result<Co2CaptureTemplateResult> {
     let spec = &model_gen::CO2_CAPTURE_TEMPLATE_SPEC;
     let mut warnings = Vec::new();
-    apply_checks(
-        spec.input_checks(),
-        |quantity| match quantity {
-            "amine_mass_fraction" => amine_mass_fraction,
-            _ => None,
-        },
-        &mut warnings,
-    )?;
-
     for (name, value) in [
         ("gas_flow_rate", gas_flow_rate.map(|value| value.value)),
         ("amine_mass_fraction", amine_mass_fraction),
@@ -199,6 +190,14 @@ pub fn co2_capture_template(
             require_finite(name, value)?;
         }
     }
+    apply_checks(
+        spec.input_checks(),
+        |quantity| match quantity {
+            "amine_mass_fraction" => amine_mass_fraction,
+            _ => None,
+        },
+        &mut warnings,
+    )?;
 
     let row = parse_amine_type(amine_type);
 

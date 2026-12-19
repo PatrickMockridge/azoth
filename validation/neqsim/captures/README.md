@@ -4588,3 +4588,46 @@ cd validation/neqsim
 ../../tools/gated.sh java -cp .:neqsim-d9957c3.jar ViscosityMixingProbe \
   > captures/viscosity_mixing_probe.tsv
 ```
+
+## Reference-equation phase wrappers and flashes
+
+**`ReferenceEosProbe` records the system and phase wrappers over the CO2 Span-Wagner,
+helium Vega, EOS-CG and methane BWR32 equations.** For each phase wrapper it prints the
+requested and published phase type, density and molar volume, pressure, the thermodynamic
+property set, the pressure derivatives, the component fugacity coefficient and the volume
+correction; for the Vega flashes it prints the reference and target phases, the target
+enthalpy or entropy and the final temperature and closure, and for the EOS-CG VU flash it
+prints the single-phase and two-phase answers with their volume and energy residuals.
+The probe uses the v3.32.0 jar and the component databank's triple and critical points.
+
+```bash
+cd validation/neqsim
+../../tools/gated.sh javac -proc:none -cp neqsim-3.32.0.jar -d /tmp/azoth-ref-probes \
+  ReferenceEosProbe.java
+../../tools/gated.sh java -cp /tmp/azoth-ref-probes:neqsim-3.32.0.jar ReferenceEosProbe \
+  > captures/reference_eos_probe.tsv
+```
+
+## SAFT-VR-Mie association
+
+**`SaftVrMieAssociationProbe` records the association state of a SAFT-VR-Mie phase.**
+For each phase it prints the class and phase type, compressibility and molar volume,
+residual enthalpy and entropy, association toggle, site count, `hcpatot`, the Dufal
+reference integral, association Helmholtz energy, per-component Mie and association
+parameters, site fractions, fugacity coefficients and the non-zero association strength
+entries. It uses the v3.32.0 jar.
+
+```bash
+cd validation/neqsim
+../../tools/gated.sh javac -proc:none -cp neqsim-3.32.0.jar -d /tmp/azoth-saft-assoc-probes \
+  SaftVrMieAssociationProbe.java
+../../tools/gated.sh java -cp /tmp/azoth-saft-assoc-probes:neqsim-3.32.0.jar \
+  SaftVrMieAssociationProbe 500 10 water 1 \
+  > captures/saft_vr_mie_association_water_500_10.tsv
+../../tools/gated.sh java -cp /tmp/azoth-saft-assoc-probes:neqsim-3.32.0.jar \
+  SaftVrMieAssociationProbe 500 50 methane 0.9 water 0.1 \
+  > captures/saft_vr_mie_association_methane_water_500_50.tsv
+../../tools/gated.sh java -cp /tmp/azoth-saft-assoc-probes:neqsim-3.32.0.jar \
+  SaftVrMieAssociationProbe 300 10 CO2 1 \
+  > captures/saft_vr_mie_association_co2_300_10.tsv
+```

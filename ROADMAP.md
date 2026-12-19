@@ -714,16 +714,21 @@ Port on demand, as a caller needs them:
   carried for the two phase-coupled classes, which are the row's internal remainder:
   `CapillaryCondensationModel` reads the phase's surface tension, density and saturation
   pressure through the internal `FluidPropertyEstimator`, and `PotentialTheoryAdsorption`
-  integrates 500 layers over a cloned system's fugacity coefficients. `BETAdsorption`'s
-  saturation pressure comes from that estimator, so `eos.bet_adsorption` takes it as an
-  input.
+  integrates 500 layers over a cloned system's fugacity coefficients. **The mercury bed's
+  screen is the saturation-mole-fraction subset of the first:**
+  `process.mercury_removal_bed` carries the Kelvin onset, the Dubinin-Radushkevich filling
+  and the two estimator correlations the screen reads (the modified Rackett liquid volume
+  and the Macleod-Sugden tension); the pore-size-distribution integration, the fugacity and
+  partial-pressure bases and the property overrides remain with the class.
+  `BETAdsorption`'s saturation pressure comes from that estimator, so `eos.bet_adsorption`
+  takes it as an input.
 - **Minerals.** Carried by three ids over the standard-state table and the two buffer
   catalogues: `StandardStateSpecies` as `eos.standard_state_species` (the fifteen
   NIST-JANAF, Robie-Hemingway and CODATA rows), `MineralH2SBuffers` as
   `eos.mineral_h2s_buffer` (the six `all()` reactions) and `MineralMercuryBuffers` as
   `eos.mineral_mercury_buffer` (the seven `all()` reactions), all evaluated through
-  `SolidGasReactionEquilibrium`. The two reservoir estimators, `ReservoirH2SEstimator`
-  and `ReservoirMercuryEstimator`, are the row's blocked remainder: they clone the
+  `SolidGasReactionEquilibrium`. `ReservoirH2SEstimator` and `ReservoirMercuryEstimator`
+  are `eos.reservoir_h2s_estimator` and `eos.reservoir_mercury_estimator`: they clone the
   reservoir fluid and solve the buffered gas by repeated `TPflash` through
   `solveForGas`/`solveGasExchange`, and the mercury one reads `MercuryPhaseEquilibrium`.
 - **Reactive and equilibrium, the rest.** `thermodynamicoperations/chemicalequilibrium/ChemicalEquilibrium`

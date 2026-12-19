@@ -31,9 +31,11 @@ use crate::record_outputs_gen::{
     PyHeaterMechanicalType, PyHemReleaseDiagnostic, PyHemReleaseStation, PyHydrateRiskPoint,
     PyIdealGasFannoReleaseStation, PyIdealGasReleaseStation, PyIncrementalZoneRow, PyKComponent,
     PyLeakBlowdownDiagnostic, PyLeakBlowdownPoint, PyLegacyScreeningReleaseStation,
-    PyLiteratureCaseRow, PyLopaLayerContribution, PyMahBarrier, PyMahConsequence, PyMahThreat,
-    PyMercuryFluidComponentRow, PyMercuryRemovalBomRow, PyMineralEquilibriumRow, PyMinimalCutSet,
-    PyMmpPoint, PyMultiVesselContributionRow, PyMultiVesselProfileRow, PyNaceIssueRow,
+    PyLiteratureCaseRow, PyLngStreamRow, PyLngTransientRow, PyLngZoneRow, PyLopaLayerContribution,
+    PyMahBarrier, PyMahConsequence, PyMahThreat, PyMercuryFluidComponentRow,
+    PyMercuryProcessPhaseRow, PyMercuryProcessStreamRow, PyMercuryProcessUnitRow,
+    PyMercuryRemovalBomRow, PyMineralEquilibriumRow, PyMinimalCutSet, PyMmpPoint,
+    PyMultiVesselContributionRow, PyMultiVesselProfileRow, PyNaceIssueRow,
     PyNaphthenateFitParameterRow, PyNonEquilibriumBlowdownPoint, PyOpenDrainAssessment,
     PyOpenDrainResult, PyOperatingCostLine, PyP002FindingResult, PyPerformanceAssessment,
     PyPerformanceFinding, PyPerformanceInstrument, PyPerformanceSif, PyPipeFireRupturePoint,
@@ -8082,6 +8084,68 @@ impl From<&azoth_eos::results::EosCgPropertiesResult> for PyEosCgPropertiesResul
         }
     }
 }
+/// Result of `eos.eos_cg_vu_flash`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "EosCgVuFlashResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyEosCgVuFlashResult {
+    /// which solver produced the answer
+    #[pyo3(get)]
+    pub branch: String,
+    /// the phase state at the answer
+    #[pyo3(get)]
+    pub phase_type: String,
+    /// the solved temperature
+    #[pyo3(get)]
+    pub temperature: PyQty,
+    /// the solved pressure
+    #[pyo3(get)]
+    pub pressure: PyQty,
+    /// the vapor fraction, one for a single gas phase and zero for a single liquid phase
+    #[pyo3(get)]
+    pub gas_fraction: f64,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyEosCgVuFlashResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "EosCgVuFlashResult(branch={:?}, phase_type={:?}, temperature={:?}, pressure={:?}, gas_fraction={:?}, {} warning(s))",
+            self.branch,
+            self.phase_type,
+            self.temperature,
+            self.pressure,
+            self.gas_fraction,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::EosCgVuFlashResult> for PyEosCgVuFlashResult {
+    fn from(r: &azoth_eos::results::EosCgVuFlashResult) -> Self {
+        Self {
+            branch: r.branch.clone(),
+            phase_type: r.phase_type.clone(),
+            temperature: PyQty {
+                magnitude_si: r.temperature.value,
+                unit: "K".to_string(),
+            },
+            pressure: PyQty {
+                magnitude_si: r.pressure.value,
+                unit: "Pa".to_string(),
+            },
+            gas_fraction: r.gas_fraction,
+            warnings: transport(&r.warnings),
+        }
+    }
+}
 /// Result of `eos.equilibrium_sound_speed`, transported.
 #[pyclass(
     frozen,
@@ -13223,6 +13287,66 @@ impl From<&azoth_eos::results::MercuryPhaseEquilibriumResult> for PyMercuryPhase
         }
     }
 }
+/// Result of `eos.methane_bwr32_phase`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "MethaneBwr32PhaseResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyMethaneBwr32PhaseResult {
+    /// the compressibility factor `P/(rho R T)`
+    #[pyo3(get)]
+    pub z_factor: f64,
+    /// the molar density in SI
+    #[pyo3(get)]
+    pub molar_density: PyQty,
+    /// the molar volume
+    #[pyo3(get)]
+    pub molar_volume: PyQty,
+    /// the pressure evaluated from the density in SI
+    #[pyo3(get)]
+    pub pressure: PyQty,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyMethaneBwr32PhaseResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "MethaneBwr32PhaseResult(z_factor={:?}, molar_density={:?}, molar_volume={:?}, pressure={:?}, {} warning(s))",
+            self.z_factor,
+            self.molar_density,
+            self.molar_volume,
+            self.pressure,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::MethaneBwr32PhaseResult> for PyMethaneBwr32PhaseResult {
+    fn from(r: &azoth_eos::results::MethaneBwr32PhaseResult) -> Self {
+        Self {
+            z_factor: r.z_factor,
+            molar_density: PyQty {
+                magnitude_si: r.molar_density.value,
+                unit: "mol/m**3".to_string(),
+            },
+            molar_volume: PyQty {
+                magnitude_si: r.molar_volume.value,
+                unit: "m**3/mol".to_string(),
+            },
+            pressure: PyQty {
+                magnitude_si: r.pressure.value,
+                unit: "Pa".to_string(),
+            },
+            warnings: transport(&r.warnings),
+        }
+    }
+}
 /// Result of `eos.methane_viscosity`, transported.
 #[pyclass(
     frozen,
@@ -14961,6 +15085,76 @@ impl From<&azoth_eos::results::PhFlashSingleCompResult> for PyPhFlashSingleCompR
             },
             vapour_fraction: r.vapour_fraction,
             phase: r.phase.as_str().to_string(),
+            iterations: r.iterations,
+            residual: r.residual,
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `eos.ph_flash_vega`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "PhFlashVegaResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyPhFlashVegaResult {
+    /// the temperature that satisfies the enthalpy
+    #[pyo3(get)]
+    pub temperature: PyQty,
+    /// the Vega kernel compressibility factor at the answer
+    #[pyo3(get)]
+    pub z_factor: f64,
+    /// the molar isobaric heat capacity at the answer
+    #[pyo3(get)]
+    pub cp: PyQty,
+    /// the molar enthalpy at the answer
+    #[pyo3(get)]
+    pub h: PyQty,
+    /// the wrapper's iteration counter
+    #[pyo3(get)]
+    pub iterations: u32,
+    /// the relative enthalpy closure at the returned temperature
+    #[pyo3(get)]
+    pub residual: f64,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyPhFlashVegaResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "PhFlashVegaResult(temperature={:?}, z_factor={:?}, cp={:?}, h={:?}, iterations={:?}, residual={:?}, {} warning(s))",
+            self.temperature,
+            self.z_factor,
+            self.cp,
+            self.h,
+            self.iterations,
+            self.residual,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::PhFlashVegaResult> for PyPhFlashVegaResult {
+    fn from(r: &azoth_eos::results::PhFlashVegaResult) -> Self {
+        Self {
+            temperature: PyQty {
+                magnitude_si: r.temperature.value,
+                unit: "K".to_string(),
+            },
+            z_factor: r.z_factor,
+            cp: PyQty {
+                magnitude_si: r.cp.value,
+                unit: "J/(mol*K)".to_string(),
+            },
+            h: PyQty {
+                magnitude_si: r.h.value,
+                unit: "J/mol".to_string(),
+            },
             iterations: r.iterations,
             residual: r.residual,
             warnings: transport(&r.warnings),
@@ -16923,6 +17117,79 @@ impl From<&azoth_eos::results::PsFlashSingleCompResult> for PyPsFlashSingleCompR
             phase: r.phase.as_str().to_string(),
             iterations: r.iterations,
             residual: r.residual,
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `eos.ps_flash_vega`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "PsFlashVegaResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyPsFlashVegaResult {
+    /// the temperature that satisfies the entropy
+    #[pyo3(get)]
+    pub temperature: PyQty,
+    /// the Vega kernel compressibility factor at the answer
+    #[pyo3(get)]
+    pub z_factor: f64,
+    /// the molar isobaric heat capacity at the answer
+    #[pyo3(get)]
+    pub cp: PyQty,
+    /// the molar entropy at the answer
+    #[pyo3(get)]
+    pub s: PyQty,
+    /// the wrapper's iteration counter
+    #[pyo3(get)]
+    pub iterations: u32,
+    /// the entropy closure `S_target - S` at the returned temperature
+    #[pyo3(get)]
+    pub residual: PyQty,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyPsFlashVegaResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "PsFlashVegaResult(temperature={:?}, z_factor={:?}, cp={:?}, s={:?}, iterations={:?}, residual={:?}, {} warning(s))",
+            self.temperature,
+            self.z_factor,
+            self.cp,
+            self.s,
+            self.iterations,
+            self.residual,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::PsFlashVegaResult> for PyPsFlashVegaResult {
+    fn from(r: &azoth_eos::results::PsFlashVegaResult) -> Self {
+        Self {
+            temperature: PyQty {
+                magnitude_si: r.temperature.value,
+                unit: "K".to_string(),
+            },
+            z_factor: r.z_factor,
+            cp: PyQty {
+                magnitude_si: r.cp.value,
+                unit: "J/(mol*K)".to_string(),
+            },
+            s: PyQty {
+                magnitude_si: r.s.value,
+                unit: "J/(mol*K)".to_string(),
+            },
+            iterations: r.iterations,
+            residual: PyQty {
+                magnitude_si: r.residual,
+                unit: "J/(mol*K)".to_string(),
+            },
             warnings: transport(&r.warnings),
         }
     }
@@ -20160,6 +20427,156 @@ impl From<&azoth_eos::results::SoundSpeedResult> for PySoundSpeedResult {
                 unit: "m/s".to_string(),
             },
             phase: r.phase.as_str().to_string(),
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `eos.span_wagner_eos_phase`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "SpanWagnerEosPhaseResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PySpanWagnerEosPhaseResult {
+    /// the compressibility factor at the selected root
+    #[pyo3(get)]
+    pub z_factor: f64,
+    /// the molar density at the selected root
+    #[pyo3(get)]
+    pub molar_density: PyQty,
+    /// the molar volume `1/rho`
+    #[pyo3(get)]
+    pub molar_volume: PyQty,
+    /// the pressure at the selected root
+    #[pyo3(get)]
+    pub pressure: PyQty,
+    /// the published phase type after the phase rule and the density-based outside-range rule
+    #[pyo3(get)]
+    pub phase_type: String,
+    /// the molar enthalpy
+    #[pyo3(get)]
+    pub enthalpy: PyQty,
+    /// the molar entropy
+    #[pyo3(get)]
+    pub entropy: PyQty,
+    /// the molar internal energy
+    #[pyo3(get)]
+    pub internal_energy: PyQty,
+    /// the molar Gibbs energy
+    #[pyo3(get)]
+    pub gibbs_energy: PyQty,
+    /// the isobaric heat capacity
+    #[pyo3(get)]
+    pub cp: PyQty,
+    /// the isochoric heat capacity
+    #[pyo3(get)]
+    pub cv: PyQty,
+    /// the speed of sound
+    #[pyo3(get)]
+    pub sound_speed: PyQty,
+    /// the Joule-Thomson coefficient
+    #[pyo3(get)]
+    pub jt: PyQty,
+    /// `dP/dT` at constant molar density
+    #[pyo3(get)]
+    pub dp_dt: PyQty,
+    /// `dP/drho` at constant temperature
+    #[pyo3(get)]
+    pub dp_dd: PyQty,
+    /// the component's fugacity coefficient from the Span-Wagner residual Helmholtz energy
+    #[pyo3(get)]
+    pub fugacity_coefficient: f64,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PySpanWagnerEosPhaseResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "SpanWagnerEosPhaseResult(z_factor={:?}, molar_density={:?}, molar_volume={:?}, pressure={:?}, phase_type={:?}, enthalpy={:?}, entropy={:?}, internal_energy={:?}, gibbs_energy={:?}, cp={:?}, cv={:?}, sound_speed={:?}, jt={:?}, dp_dt={:?}, dp_dd={:?}, fugacity_coefficient={:?}, {} warning(s))",
+            self.z_factor,
+            self.molar_density,
+            self.molar_volume,
+            self.pressure,
+            self.phase_type,
+            self.enthalpy,
+            self.entropy,
+            self.internal_energy,
+            self.gibbs_energy,
+            self.cp,
+            self.cv,
+            self.sound_speed,
+            self.jt,
+            self.dp_dt,
+            self.dp_dd,
+            self.fugacity_coefficient,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::SpanWagnerEosPhaseResult> for PySpanWagnerEosPhaseResult {
+    fn from(r: &azoth_eos::results::SpanWagnerEosPhaseResult) -> Self {
+        Self {
+            z_factor: r.z_factor,
+            molar_density: PyQty {
+                magnitude_si: r.molar_density.value,
+                unit: "mol/m**3".to_string(),
+            },
+            molar_volume: PyQty {
+                magnitude_si: r.molar_volume.value,
+                unit: "m**3/mol".to_string(),
+            },
+            pressure: PyQty {
+                magnitude_si: r.pressure.value,
+                unit: "Pa".to_string(),
+            },
+            phase_type: r.phase_type.clone(),
+            enthalpy: PyQty {
+                magnitude_si: r.enthalpy.value,
+                unit: "J/mol".to_string(),
+            },
+            entropy: PyQty {
+                magnitude_si: r.entropy.value,
+                unit: "J/(mol*K)".to_string(),
+            },
+            internal_energy: PyQty {
+                magnitude_si: r.internal_energy.value,
+                unit: "J/mol".to_string(),
+            },
+            gibbs_energy: PyQty {
+                magnitude_si: r.gibbs_energy.value,
+                unit: "J/mol".to_string(),
+            },
+            cp: PyQty {
+                magnitude_si: r.cp.value,
+                unit: "J/(mol*K)".to_string(),
+            },
+            cv: PyQty {
+                magnitude_si: r.cv.value,
+                unit: "J/(mol*K)".to_string(),
+            },
+            sound_speed: PyQty {
+                magnitude_si: r.sound_speed.value,
+                unit: "m/s".to_string(),
+            },
+            jt: PyQty {
+                magnitude_si: r.jt.value,
+                unit: "K/Pa".to_string(),
+            },
+            dp_dt: PyQty {
+                magnitude_si: r.dp_dt.value,
+                unit: "Pa/K".to_string(),
+            },
+            dp_dd: PyQty {
+                magnitude_si: r.dp_dd.value,
+                unit: "J/mol".to_string(),
+            },
+            fugacity_coefficient: r.fugacity_coefficient,
             warnings: transport(&r.warnings),
         }
     }
@@ -23644,6 +24061,161 @@ impl From<&azoth_eos::results::Vdw1fMixBinaryResult> for PyVdw1fMixBinaryResult 
         Self {
             a_mix: r.a_mix,
             b_mix: r.b_mix,
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `eos.vega_eos_phase`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "VegaEosPhaseResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyVegaEosPhaseResult {
+    /// the compressibility factor at the requested root
+    #[pyo3(get)]
+    pub z_factor: f64,
+    /// the molar density at the requested root
+    #[pyo3(get)]
+    pub molar_density: PyQty,
+    /// the molar volume from the density
+    #[pyo3(get)]
+    pub molar_volume: PyQty,
+    /// the pressure evaluated from the Vega property vector
+    #[pyo3(get)]
+    pub pressure: PyQty,
+    /// the phase type the class publishes, which is the requested type
+    #[pyo3(get)]
+    pub phase_type: String,
+    /// the molar enthalpy
+    #[pyo3(get)]
+    pub enthalpy: PyQty,
+    /// the molar entropy
+    #[pyo3(get)]
+    pub entropy: PyQty,
+    /// the molar internal energy
+    #[pyo3(get)]
+    pub internal_energy: PyQty,
+    /// the molar Gibbs energy
+    #[pyo3(get)]
+    pub gibbs_energy: PyQty,
+    /// the isobaric heat capacity
+    #[pyo3(get)]
+    pub cp: PyQty,
+    /// the isochoric heat capacity
+    #[pyo3(get)]
+    pub cv: PyQty,
+    /// the speed of sound
+    #[pyo3(get)]
+    pub sound_speed: PyQty,
+    /// the Joule-Thomson coefficient
+    #[pyo3(get)]
+    pub jt: PyQty,
+    /// the isentropic exponent
+    #[pyo3(get)]
+    pub kappa: f64,
+    /// `dP/dT` at constant molar density
+    #[pyo3(get)]
+    pub dp_dt: PyQty,
+    /// `dP/drho` at constant temperature
+    #[pyo3(get)]
+    pub dp_dd: PyQty,
+    /// the component fugacity coefficient from `ComponentVegaEos.fugcoef`
+    #[pyo3(get)]
+    pub fugacity_coefficient: f64,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyVegaEosPhaseResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "VegaEosPhaseResult(z_factor={:?}, molar_density={:?}, molar_volume={:?}, pressure={:?}, phase_type={:?}, enthalpy={:?}, entropy={:?}, internal_energy={:?}, gibbs_energy={:?}, cp={:?}, cv={:?}, sound_speed={:?}, jt={:?}, kappa={:?}, dp_dt={:?}, dp_dd={:?}, fugacity_coefficient={:?}, {} warning(s))",
+            self.z_factor,
+            self.molar_density,
+            self.molar_volume,
+            self.pressure,
+            self.phase_type,
+            self.enthalpy,
+            self.entropy,
+            self.internal_energy,
+            self.gibbs_energy,
+            self.cp,
+            self.cv,
+            self.sound_speed,
+            self.jt,
+            self.kappa,
+            self.dp_dt,
+            self.dp_dd,
+            self.fugacity_coefficient,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::VegaEosPhaseResult> for PyVegaEosPhaseResult {
+    fn from(r: &azoth_eos::results::VegaEosPhaseResult) -> Self {
+        Self {
+            z_factor: r.z_factor,
+            molar_density: PyQty {
+                magnitude_si: r.molar_density.value,
+                unit: "mol/m**3".to_string(),
+            },
+            molar_volume: PyQty {
+                magnitude_si: r.molar_volume.value,
+                unit: "m**3/mol".to_string(),
+            },
+            pressure: PyQty {
+                magnitude_si: r.pressure.value,
+                unit: "Pa".to_string(),
+            },
+            phase_type: r.phase_type.clone(),
+            enthalpy: PyQty {
+                magnitude_si: r.enthalpy.value,
+                unit: "J/mol".to_string(),
+            },
+            entropy: PyQty {
+                magnitude_si: r.entropy.value,
+                unit: "J/(mol*K)".to_string(),
+            },
+            internal_energy: PyQty {
+                magnitude_si: r.internal_energy.value,
+                unit: "J/mol".to_string(),
+            },
+            gibbs_energy: PyQty {
+                magnitude_si: r.gibbs_energy.value,
+                unit: "J/mol".to_string(),
+            },
+            cp: PyQty {
+                magnitude_si: r.cp.value,
+                unit: "J/(mol*K)".to_string(),
+            },
+            cv: PyQty {
+                magnitude_si: r.cv.value,
+                unit: "J/(mol*K)".to_string(),
+            },
+            sound_speed: PyQty {
+                magnitude_si: r.sound_speed.value,
+                unit: "m/s".to_string(),
+            },
+            jt: PyQty {
+                magnitude_si: r.jt.value,
+                unit: "K/Pa".to_string(),
+            },
+            kappa: r.kappa,
+            dp_dt: PyQty {
+                magnitude_si: r.dp_dt.value,
+                unit: "Pa/K".to_string(),
+            },
+            dp_dd: PyQty {
+                magnitude_si: r.dp_dd.value,
+                unit: "J/mol".to_string(),
+            },
+            fugacity_coefficient: r.fugacity_coefficient,
             warnings: transport(&r.warnings),
         }
     }
@@ -33844,6 +34416,357 @@ impl From<&azoth_process::models::legacy_screening_release::LegacyScreeningRelea
         }
     }
 }
+/// Result of `process.lng_heat_exchanger`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "LngHeatExchangerResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyLngHeatExchangerResult {
+    /// `getDuty()`, the solved hot-side load.
+    #[pyo3(get)]
+    pub duty: PyQty,
+    /// `energyDiff()`, the energy balance at the final outlets.
+    #[pyo3(get)]
+    pub energy_residual: PyQty,
+    /// `pinch()`, the achieved minimum approach on the parent's linear composite curves.
+    #[pyo3(get)]
+    pub pinch: PyQty,
+    /// `getSpecifiedTemperatureApproach()`.
+    #[pyo3(get)]
+    pub specified_approach: PyQty,
+    /// `getMaximumFeasibleApproach()`, evaluated for two or more unknown outlets; absent otherwise.
+    #[pyo3(get)]
+    pub maximum_feasible_approach: Option<PyQty>,
+    /// `getUA()`, the parent's LMTD sum over its composite-curve intervals.
+    #[pyo3(get)]
+    pub ua: PyQty,
+    /// `getOutTemperature(i)`, solved or pinned.
+    #[pyo3(get)]
+    pub outlet_temperatures: Vec<PyQty>,
+    /// `getMITA()`, the smallest zone approach after the maldistribution factor.
+    #[pyo3(get)]
+    pub mita: PyQty,
+    /// `getMITAZoneIndex()`, the zone the smallest approach sits in.
+    #[pyo3(get)]
+    pub mita_zone_index: f64,
+    /// the refined zone count, `getHotCompositeCurve().length - 1`.
+    #[pyo3(get)]
+    pub number_of_effective_zones: f64,
+    /// `getUAPerZone()`: `|zoneDuty|*1000/LMTD`, times the maldistribution factor.
+    #[pyo3(get)]
+    pub ua_per_zone: Vec<PyQty>,
+    /// `getMITAPerZone()`.
+    #[pyo3(get)]
+    pub mita_per_zone: Vec<PyQty>,
+    /// `getExergyDestructionPerZone()`: `T0*|sum m*ds|`.
+    #[pyo3(get)]
+    pub exergy_destruction_per_zone: Vec<PyQty>,
+    /// `getTotalExergyDestruction()`.
+    #[pyo3(get)]
+    pub total_exergy_destruction: PyQty,
+    /// `getSecondLawEfficiency()`, exergy out over exergy in.
+    #[pyo3(get)]
+    pub second_law_efficiency: f64,
+    /// `hasFreezeOutRisk()`, any zone boundary below -56.6 C.
+    #[pyo3(get)]
+    pub has_freeze_out_risk: bool,
+    /// `hasThermalStressWarning()`.
+    #[pyo3(get)]
+    pub thermal_stress_warning: bool,
+    /// `getThermalGradientPerZone()`: the larger stream temperature change over `coreLength/zones`.
+    #[pyo3(get)]
+    pub thermal_gradient_per_zone: Vec<PyQty>,
+    /// `getZoneTempProfileHotC()`, the mass-weighted hot composite temperature at each boundary.
+    #[pyo3(get)]
+    pub zone_temperature_hot: Vec<PyQty>,
+    /// `getZoneTempProfileColdC()`, the mass-weighted cold composite temperature at each boundary.
+    #[pyo3(get)]
+    pub zone_temperature_cold: Vec<PyQty>,
+    /// `getHotCompositeCurve()[i][0]`, the cumulative hot duty from the cold end.
+    #[pyo3(get)]
+    pub hot_curve_duty: Vec<PyQty>,
+    /// `getHotCompositeCurve()[i][1]`.
+    #[pyo3(get)]
+    pub hot_curve_temperature: Vec<PyQty>,
+    /// `getColdCompositeCurve()[i][0]`.
+    #[pyo3(get)]
+    pub cold_curve_duty: Vec<PyQty>,
+    /// `getColdCompositeCurve()[i][1]`.
+    #[pyo3(get)]
+    pub cold_curve_temperature: Vec<PyQty>,
+    /// one row per inlet stream.
+    #[pyo3(get)]
+    pub stream_results: Vec<PyLngStreamRow>,
+    /// one row per effective zone.
+    #[pyo3(get)]
+    pub zones: Vec<PyLngZoneRow>,
+    /// one row per cool-down step; empty when no cool-down input is given.
+    #[pyo3(get)]
+    pub transient_points: Vec<PyLngTransientRow>,
+    /// `getCoreGeometry().getLength()`, configured or sized.
+    #[pyo3(get)]
+    pub core_length: PyQty,
+    /// `getCoreGeometry().getWidth()`.
+    #[pyo3(get)]
+    pub core_width: PyQty,
+    /// `getCoreGeometry().getHeight()`.
+    #[pyo3(get)]
+    pub core_height: PyQty,
+    /// `getCoreGeometry().getNumberOfLayers()`.
+    #[pyo3(get)]
+    pub core_layers: f64,
+    /// `getCoreGeometry().getWeight()`.
+    #[pyo3(get)]
+    pub core_weight: PyQty,
+    /// `getCoreGeometry().getVolume()`.
+    #[pyo3(get)]
+    pub core_volume: PyQty,
+    /// `getCoreThermalMass()`, in SI.
+    #[pyo3(get)]
+    pub core_thermal_mass: PyQty,
+    /// the parent's `SolverStatus` name: `NOT_RUN`, `CONVERGED`, `DEGENERATE`, `INFEASIBLE`, `FALLBACK` or `FAILED`.
+    #[pyo3(get)]
+    pub solver_status: String,
+    /// the parent's human-readable solve outcome; empty when it converged.
+    #[pyo3(get)]
+    pub solver_message: String,
+    /// `isMercuryRiskPresent()`.
+    #[pyo3(get)]
+    pub mercury_risk_present: bool,
+    /// `getMercuryRiskMessage()`.
+    #[pyo3(get)]
+    pub mercury_risk_message: String,
+    /// `getExchangerType()`.
+    #[pyo3(get)]
+    pub exchanger_type: String,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyLngHeatExchangerResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "LngHeatExchangerResult(duty={:?}, energy_residual={:?}, pinch={:?}, specified_approach={:?}, maximum_feasible_approach={:?}, ua={:?}, outlet_temperatures={:?}, mita={:?}, mita_zone_index={:?}, number_of_effective_zones={:?}, ua_per_zone={:?}, mita_per_zone={:?}, exergy_destruction_per_zone={:?}, total_exergy_destruction={:?}, second_law_efficiency={:?}, has_freeze_out_risk={:?}, thermal_stress_warning={:?}, thermal_gradient_per_zone={:?}, zone_temperature_hot={:?}, zone_temperature_cold={:?}, hot_curve_duty={:?}, hot_curve_temperature={:?}, cold_curve_duty={:?}, cold_curve_temperature={:?}, stream_results={:?}, zones={:?}, transient_points={:?}, core_length={:?}, core_width={:?}, core_height={:?}, core_layers={:?}, core_weight={:?}, core_volume={:?}, core_thermal_mass={:?}, solver_status={:?}, solver_message={:?}, mercury_risk_present={:?}, mercury_risk_message={:?}, exchanger_type={:?}, {} warning(s))",
+            self.duty,
+            self.energy_residual,
+            self.pinch,
+            self.specified_approach,
+            self.maximum_feasible_approach,
+            self.ua,
+            self.outlet_temperatures,
+            self.mita,
+            self.mita_zone_index,
+            self.number_of_effective_zones,
+            self.ua_per_zone,
+            self.mita_per_zone,
+            self.exergy_destruction_per_zone,
+            self.total_exergy_destruction,
+            self.second_law_efficiency,
+            self.has_freeze_out_risk,
+            self.thermal_stress_warning,
+            self.thermal_gradient_per_zone,
+            self.zone_temperature_hot,
+            self.zone_temperature_cold,
+            self.hot_curve_duty,
+            self.hot_curve_temperature,
+            self.cold_curve_duty,
+            self.cold_curve_temperature,
+            self.stream_results,
+            self.zones,
+            self.transient_points,
+            self.core_length,
+            self.core_width,
+            self.core_height,
+            self.core_layers,
+            self.core_weight,
+            self.core_volume,
+            self.core_thermal_mass,
+            self.solver_status,
+            self.solver_message,
+            self.mercury_risk_present,
+            self.mercury_risk_message,
+            self.exchanger_type,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_process::models::lng_heat_exchanger::LngHeatExchangerResult>
+    for PyLngHeatExchangerResult
+{
+    fn from(r: &azoth_process::models::lng_heat_exchanger::LngHeatExchangerResult) -> Self {
+        Self {
+            duty: PyQty {
+                magnitude_si: r.duty,
+                unit: "W".to_string(),
+            },
+            energy_residual: PyQty {
+                magnitude_si: r.energy_residual,
+                unit: "W".to_string(),
+            },
+            pinch: PyQty {
+                magnitude_si: r.pinch,
+                unit: "K".to_string(),
+            },
+            specified_approach: PyQty {
+                magnitude_si: r.specified_approach,
+                unit: "K".to_string(),
+            },
+            maximum_feasible_approach: r.maximum_feasible_approach.map(|v| PyQty {
+                magnitude_si: v,
+                unit: "K".to_string(),
+            }),
+            ua: PyQty {
+                magnitude_si: r.ua,
+                unit: "W/K".to_string(),
+            },
+            outlet_temperatures: r
+                .outlet_temperatures
+                .iter()
+                .map(|v| PyQty {
+                    magnitude_si: *v,
+                    unit: "K".to_string(),
+                })
+                .collect(),
+            mita: PyQty {
+                magnitude_si: r.mita,
+                unit: "K".to_string(),
+            },
+            mita_zone_index: r.mita_zone_index,
+            number_of_effective_zones: r.number_of_effective_zones,
+            ua_per_zone: r
+                .ua_per_zone
+                .iter()
+                .map(|v| PyQty {
+                    magnitude_si: *v,
+                    unit: "W/K".to_string(),
+                })
+                .collect(),
+            mita_per_zone: r
+                .mita_per_zone
+                .iter()
+                .map(|v| PyQty {
+                    magnitude_si: *v,
+                    unit: "K".to_string(),
+                })
+                .collect(),
+            exergy_destruction_per_zone: r
+                .exergy_destruction_per_zone
+                .iter()
+                .map(|v| PyQty {
+                    magnitude_si: *v,
+                    unit: "W".to_string(),
+                })
+                .collect(),
+            total_exergy_destruction: PyQty {
+                magnitude_si: r.total_exergy_destruction,
+                unit: "W".to_string(),
+            },
+            second_law_efficiency: r.second_law_efficiency,
+            has_freeze_out_risk: r.has_freeze_out_risk,
+            thermal_stress_warning: r.thermal_stress_warning,
+            thermal_gradient_per_zone: r
+                .thermal_gradient_per_zone
+                .iter()
+                .map(|v| PyQty {
+                    magnitude_si: *v,
+                    unit: "K/m".to_string(),
+                })
+                .collect(),
+            zone_temperature_hot: r
+                .zone_temperature_hot
+                .iter()
+                .map(|v| PyQty {
+                    magnitude_si: *v,
+                    unit: "K".to_string(),
+                })
+                .collect(),
+            zone_temperature_cold: r
+                .zone_temperature_cold
+                .iter()
+                .map(|v| PyQty {
+                    magnitude_si: *v,
+                    unit: "K".to_string(),
+                })
+                .collect(),
+            hot_curve_duty: r
+                .hot_curve_duty
+                .iter()
+                .map(|v| PyQty {
+                    magnitude_si: *v,
+                    unit: "W".to_string(),
+                })
+                .collect(),
+            hot_curve_temperature: r
+                .hot_curve_temperature
+                .iter()
+                .map(|v| PyQty {
+                    magnitude_si: *v,
+                    unit: "K".to_string(),
+                })
+                .collect(),
+            cold_curve_duty: r
+                .cold_curve_duty
+                .iter()
+                .map(|v| PyQty {
+                    magnitude_si: *v,
+                    unit: "W".to_string(),
+                })
+                .collect(),
+            cold_curve_temperature: r
+                .cold_curve_temperature
+                .iter()
+                .map(|v| PyQty {
+                    magnitude_si: *v,
+                    unit: "K".to_string(),
+                })
+                .collect(),
+            stream_results: r.stream_results.iter().map(PyLngStreamRow::from).collect(),
+            zones: r.zones.iter().map(PyLngZoneRow::from).collect(),
+            transient_points: r
+                .transient_points
+                .iter()
+                .map(PyLngTransientRow::from)
+                .collect(),
+            core_length: PyQty {
+                magnitude_si: r.core_length,
+                unit: "m".to_string(),
+            },
+            core_width: PyQty {
+                magnitude_si: r.core_width,
+                unit: "m".to_string(),
+            },
+            core_height: PyQty {
+                magnitude_si: r.core_height,
+                unit: "m".to_string(),
+            },
+            core_layers: r.core_layers,
+            core_weight: PyQty {
+                magnitude_si: r.core_weight,
+                unit: "kg".to_string(),
+            },
+            core_volume: PyQty {
+                magnitude_si: r.core_volume,
+                unit: "m**3".to_string(),
+            },
+            core_thermal_mass: PyQty {
+                magnitude_si: r.core_thermal_mass,
+                unit: "J/K".to_string(),
+            },
+            solver_status: r.solver_status.clone(),
+            solver_message: r.solver_message.clone(),
+            mercury_risk_present: r.mercury_risk_present,
+            mercury_risk_message: r.mercury_risk_message.clone(),
+            exchanger_type: r.exchanger_type.clone(),
+            warnings: transport(&r.warnings),
+        }
+    }
+}
 /// Result of `process.lopa`, transported.
 #[pyclass(
     frozen,
@@ -34385,6 +35308,122 @@ impl From<&azoth_process::models::mdmt::MdmtResult> for PyMdmtResult {
         }
     }
 }
+/// Result of `process.mercury_process_analysis`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "MercuryProcessAnalysisResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyMercuryProcessAnalysisResult {
+    /// one row per stream, in the analyzer's discovery order.
+    #[pyo3(get)]
+    pub streams: Vec<PyMercuryProcessStreamRow>,
+    /// one row per fluid phase of every stream with a distribution.
+    #[pyo3(get)]
+    pub phases: Vec<PyMercuryProcessPhaseRow>,
+    /// one row per non-stream unit with at least one inlet or outlet.
+    #[pyo3(get)]
+    pub units: Vec<PyMercuryProcessUnitRow>,
+    /// the sum of the feed streams' total mercury.
+    #[pyo3(get)]
+    pub feed_mercury_flow: PyQty,
+    /// the sum of the product streams' total mercury.
+    #[pyo3(get)]
+    pub product_mercury_flow: PyQty,
+    /// the sum of the units' retained mercury.
+    #[pyo3(get)]
+    pub retained_mercury_flow: PyQty,
+    /// the sum of the units' free-mercury accumulation.
+    #[pyo3(get)]
+    pub free_mercury_accumulation: PyQty,
+    /// `feed - product - retained`; the free accumulation is already inside the retained term.
+    #[pyo3(get)]
+    pub balance_error: PyQty,
+    /// the largest stream saturation ratio; zero when no stream has mercury.
+    #[pyo3(get)]
+    pub maximum_saturation_ratio: f64,
+    /// whether any stream carries free mercury or any unit accumulates it.
+    #[pyo3(get)]
+    pub has_free_mercury: bool,
+    /// the first mercury-bearing stream's component molar mass; 0.20059 when no stream has mercury.
+    #[pyo3(get)]
+    pub mercury_molar_mass: PyQty,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyMercuryProcessAnalysisResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "MercuryProcessAnalysisResult(streams={:?}, phases={:?}, units={:?}, feed_mercury_flow={:?}, product_mercury_flow={:?}, retained_mercury_flow={:?}, free_mercury_accumulation={:?}, balance_error={:?}, maximum_saturation_ratio={:?}, has_free_mercury={:?}, mercury_molar_mass={:?}, {} warning(s))",
+            self.streams,
+            self.phases,
+            self.units,
+            self.feed_mercury_flow,
+            self.product_mercury_flow,
+            self.retained_mercury_flow,
+            self.free_mercury_accumulation,
+            self.balance_error,
+            self.maximum_saturation_ratio,
+            self.has_free_mercury,
+            self.mercury_molar_mass,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_process::models::mercury_process_analysis::MercuryProcessAnalysisResult>
+    for PyMercuryProcessAnalysisResult
+{
+    fn from(
+        r: &azoth_process::models::mercury_process_analysis::MercuryProcessAnalysisResult,
+    ) -> Self {
+        Self {
+            streams: r
+                .streams
+                .iter()
+                .map(PyMercuryProcessStreamRow::from)
+                .collect(),
+            phases: r
+                .phases
+                .iter()
+                .map(PyMercuryProcessPhaseRow::from)
+                .collect(),
+            units: r.units.iter().map(PyMercuryProcessUnitRow::from).collect(),
+            feed_mercury_flow: PyQty {
+                magnitude_si: r.feed_mercury_flow,
+                unit: "mol/s".to_string(),
+            },
+            product_mercury_flow: PyQty {
+                magnitude_si: r.product_mercury_flow,
+                unit: "mol/s".to_string(),
+            },
+            retained_mercury_flow: PyQty {
+                magnitude_si: r.retained_mercury_flow,
+                unit: "mol/s".to_string(),
+            },
+            free_mercury_accumulation: PyQty {
+                magnitude_si: r.free_mercury_accumulation,
+                unit: "mol/s".to_string(),
+            },
+            balance_error: PyQty {
+                magnitude_si: r.balance_error,
+                unit: "mol/s".to_string(),
+            },
+            maximum_saturation_ratio: r.maximum_saturation_ratio,
+            has_free_mercury: r.has_free_mercury,
+            mercury_molar_mass: PyQty {
+                magnitude_si: r.mercury_molar_mass.value,
+                unit: "kg/mol".to_string(),
+            },
+            warnings: transport(&r.warnings),
+        }
+    }
+}
 /// Result of `process.mercury_removal_bed`, transported.
 #[pyclass(
     frozen,
@@ -34406,16 +35445,16 @@ pub struct PyMercuryRemovalBedResult {
     /// the inlet temperature, at which the outlet is flashed.
     #[pyo3(get)]
     pub outlet_t: PyQty,
-    /// the NTU efficiency `(1 - bypass)(1 - exp(-NTU))`, with `NTU = kEff tau degradation`.
+    /// the NTU efficiency `(1 - bypass)(1 - exp(-NTU))`, with `NTU = kEff tau degradation`. **Absent on a transient step**, which does not compute it.
     #[pyo3(get)]
-    pub efficiency: f64,
-    /// the class's `getRemovalEfficiency`: the removed fraction of the inlet's total mercury, capped at 0.9999. **Absent** where the class returns `-1` (no mercury, no index or no inlet mercury).
+    pub efficiency: Option<f64>,
+    /// the class's `getRemovalEfficiency`: the removed fraction of the inlet's total mercury. **Absent** where the class returns `-1` (no mercury, no index or no inlet mercury).
     #[pyo3(get)]
     pub removal_efficiency: Option<f64>,
-    /// the number of transfer units the efficiency exponent used.
+    /// the number of transfer units the efficiency exponent used. **Absent on a transient step.**
     #[pyo3(get)]
-    pub ntu: f64,
-    /// the mercury moles removed: `min(efficiency * inletMercury, 0.9999 * inletMercury)`.
+    pub ntu: Option<f64>,
+    /// the mercury moles removed: `(1 - bypass) * -expm1(-NTU) * inletMercury`.
     #[pyo3(get)]
     pub removed_moles: PyQty,
     /// the Ergun drop, or zero when `calculate_pressure_drop` is false.
@@ -34433,9 +35472,9 @@ pub struct PyMercuryRemovalBedResult {
     /// `inlet_n / (rho_mol * A)`.
     #[pyo3(get)]
     pub superficial_velocity: PyQty,
-    /// `void * V / max(u * A, 1e-12)`.
+    /// `void * V / max(u * A, 1e-12)`. **Absent on a transient step**, which does not compute the steady residence time.
     #[pyo3(get)]
-    pub residence_time: PyQty,
+    pub residence_time: Option<PyQty>,
     /// the Arrhenius rate constant at the inlet temperature.
     #[pyo3(get)]
     pub rate_constant: PyQty,
@@ -34469,6 +35508,45 @@ pub struct PyMercuryRemovalBedResult {
     /// the transient elapsed time; zero in the steady path.
     #[pyo3(get)]
     pub elapsed_time_hours: PyQty,
+    /// the transient grid's loading as a sorbent mass fraction; empty in the steady path.
+    #[pyo3(get)]
+    pub cell_loading: Vec<f64>,
+    /// the transient grid's gas-phase mercury concentration; empty in the steady path.
+    #[pyo3(get)]
+    pub cell_mercury_concentration: Vec<PyQty>,
+    /// the screened contaminant's name; absent when no screen ran.
+    #[pyo3(get)]
+    pub contaminant_component: Option<String>,
+    /// the contaminant's mole fraction in the flashed outlet's least-dense phase.
+    #[pyo3(get)]
+    pub contaminant_mole_fraction: Option<f64>,
+    /// the bulk saturation mole fraction the screen was given.
+    #[pyo3(get)]
+    pub contaminant_saturation_mole_fraction: Option<f64>,
+    /// `contaminant_mole_fraction / contaminant_saturation_mole_fraction`.
+    #[pyo3(get)]
+    pub contaminant_relative_saturation: Option<f64>,
+    /// the Kelvin onset relative saturation; zero when the effective radius is not positive.
+    #[pyo3(get)]
+    pub contaminant_kelvin_onset: Option<f64>,
+    /// the Kelvin limit `onset * ySat`, or on the micropore branch `ySat * exp(-beta E / (R T) sqrt(-ln 0.05))`; 1.0 when the onset is outside `(0, 1)`.
+    #[pyo3(get)]
+    pub contaminant_max_allowable_mole_fraction: Option<f64>,
+    /// the pore volume fraction the contaminant fills: 1.0 at or above the Kelvin onset, the Dubinin filling below 2 nm.
+    #[pyo3(get)]
+    pub contaminant_pore_filling_fraction: Option<f64>,
+    /// `kelvin` or `micropore-filling`.
+    #[pyo3(get)]
+    pub contaminant_mechanism: Option<String>,
+    /// whether the filling crosses the class's 5 % blocking fraction.
+    #[pyo3(get)]
+    pub contaminant_condensation_expected: Option<bool>,
+    /// `contaminant_max_allowable_mole_fraction * 1e6`, the class's JSON ppmv.
+    #[pyo3(get)]
+    pub contaminant_max_allowable_ppm: Option<f64>,
+    /// `1 - contaminant_pore_filling_fraction`, the number `setDegradationFactor` receives; this id does not re-run itself with it.
+    #[pyo3(get)]
+    pub contaminant_applied_degradation: Option<f64>,
     /// the design pressure, `1.1 * max_operation_pressure`, in Pa.
     #[pyo3(get)]
     pub design_pressure: Option<PyQty>,
@@ -34529,7 +35607,7 @@ pub struct PyMercuryRemovalBedResult {
 impl PyMercuryRemovalBedResult {
     fn __repr__(&self) -> String {
         format!(
-            "MercuryRemovalBedResult(outlet_n={:?}, outlet_z={:?}, outlet_p={:?}, outlet_t={:?}, efficiency={:?}, removal_efficiency={:?}, ntu={:?}, removed_moles={:?}, pressure_drop={:?}, gas_density={:?}, gas_density_mol={:?}, viscosity={:?}, superficial_velocity={:?}, residence_time={:?}, rate_constant={:?}, bed_volume={:?}, sorbent_mass={:?}, inlet_mercury_moles={:?}, bed_lifetime={:?}, average_loading={:?}, bed_utilisation={:?}, mass_transfer_zone_length={:?}, breakthrough_occurred={:?}, breakthrough_time_hours={:?}, elapsed_time_hours={:?}, design_pressure={:?}, wall_thickness={:?}, outer_diameter={:?}, tantan_length={:?}, vessel_shell_weight={:?}, internals_weight={:?}, sorbent_charge_weight={:?}, nozzle_weight={:?}, piping_weight={:?}, structural_weight={:?}, electrical_weight={:?}, dry_weight={:?}, total_skid_weight={:?}, module_width={:?}, module_length={:?}, module_height={:?}, bill_of_materials={:?}, {} warning(s))",
+            "MercuryRemovalBedResult(outlet_n={:?}, outlet_z={:?}, outlet_p={:?}, outlet_t={:?}, efficiency={:?}, removal_efficiency={:?}, ntu={:?}, removed_moles={:?}, pressure_drop={:?}, gas_density={:?}, gas_density_mol={:?}, viscosity={:?}, superficial_velocity={:?}, residence_time={:?}, rate_constant={:?}, bed_volume={:?}, sorbent_mass={:?}, inlet_mercury_moles={:?}, bed_lifetime={:?}, average_loading={:?}, bed_utilisation={:?}, mass_transfer_zone_length={:?}, breakthrough_occurred={:?}, breakthrough_time_hours={:?}, elapsed_time_hours={:?}, cell_loading={:?}, cell_mercury_concentration={:?}, contaminant_component={:?}, contaminant_mole_fraction={:?}, contaminant_saturation_mole_fraction={:?}, contaminant_relative_saturation={:?}, contaminant_kelvin_onset={:?}, contaminant_max_allowable_mole_fraction={:?}, contaminant_pore_filling_fraction={:?}, contaminant_mechanism={:?}, contaminant_condensation_expected={:?}, contaminant_max_allowable_ppm={:?}, contaminant_applied_degradation={:?}, design_pressure={:?}, wall_thickness={:?}, outer_diameter={:?}, tantan_length={:?}, vessel_shell_weight={:?}, internals_weight={:?}, sorbent_charge_weight={:?}, nozzle_weight={:?}, piping_weight={:?}, structural_weight={:?}, electrical_weight={:?}, dry_weight={:?}, total_skid_weight={:?}, module_width={:?}, module_length={:?}, module_height={:?}, bill_of_materials={:?}, {} warning(s))",
             self.outlet_n,
             self.outlet_z,
             self.outlet_p,
@@ -34555,6 +35633,19 @@ impl PyMercuryRemovalBedResult {
             self.breakthrough_occurred,
             self.breakthrough_time_hours,
             self.elapsed_time_hours,
+            self.cell_loading,
+            self.cell_mercury_concentration,
+            self.contaminant_component,
+            self.contaminant_mole_fraction,
+            self.contaminant_saturation_mole_fraction,
+            self.contaminant_relative_saturation,
+            self.contaminant_kelvin_onset,
+            self.contaminant_max_allowable_mole_fraction,
+            self.contaminant_pore_filling_fraction,
+            self.contaminant_mechanism,
+            self.contaminant_condensation_expected,
+            self.contaminant_max_allowable_ppm,
+            self.contaminant_applied_degradation,
             self.design_pressure,
             self.wall_thickness,
             self.outer_diameter,
@@ -34622,10 +35713,10 @@ impl From<&azoth_process::models::mercury_removal_bed::MercuryRemovalBedResult>
                 magnitude_si: r.superficial_velocity.value,
                 unit: "m/s".to_string(),
             },
-            residence_time: PyQty {
-                magnitude_si: r.residence_time.value,
+            residence_time: r.residence_time.map(|v| PyQty {
+                magnitude_si: v.value,
                 unit: "s".to_string(),
-            },
+            }),
             rate_constant: PyQty {
                 magnitude_si: r.rate_constant,
                 unit: "1/s".to_string(),
@@ -34661,6 +35752,26 @@ impl From<&azoth_process::models::mercury_removal_bed::MercuryRemovalBedResult>
                 magnitude_si: r.elapsed_time_hours.value,
                 unit: "h".to_string(),
             },
+            cell_loading: r.cell_loading.clone(),
+            cell_mercury_concentration: r
+                .cell_mercury_concentration
+                .iter()
+                .map(|v| PyQty {
+                    magnitude_si: *v,
+                    unit: "kg/m**3".to_string(),
+                })
+                .collect(),
+            contaminant_component: r.contaminant_component.clone(),
+            contaminant_mole_fraction: r.contaminant_mole_fraction,
+            contaminant_saturation_mole_fraction: r.contaminant_saturation_mole_fraction,
+            contaminant_relative_saturation: r.contaminant_relative_saturation,
+            contaminant_kelvin_onset: r.contaminant_kelvin_onset,
+            contaminant_max_allowable_mole_fraction: r.contaminant_max_allowable_mole_fraction,
+            contaminant_pore_filling_fraction: r.contaminant_pore_filling_fraction,
+            contaminant_mechanism: r.contaminant_mechanism.clone(),
+            contaminant_condensation_expected: r.contaminant_condensation_expected,
+            contaminant_max_allowable_ppm: r.contaminant_max_allowable_ppm,
+            contaminant_applied_degradation: r.contaminant_applied_degradation,
             design_pressure: r.design_pressure.map(|v| PyQty {
                 magnitude_si: v.value,
                 unit: "Pa".to_string(),
@@ -40631,10 +41742,10 @@ pub struct PySimpleAmineAbsorberResult {
     /// the rich amine outlet's molar enthalpy from the PR TP flash.
     #[pyo3(get)]
     pub rich_amine_h: Option<PyQty>,
-    /// `calcRichAmineLoading`'s stored result, `lean + (equilibrium_loading - lean)*approach`; 0 when no equilibrium loading is stated.
+    /// the rich-amine acid-gas loading: the explicit `calcRichAmineLoading` design estimate when `equilibrium_loading` is stated, otherwise the two-feed run's overall CO2+H2S per mole of the named amine; 0 without either.
     #[pyo3(get)]
     pub rich_amine_loading: f64,
-    /// `calcRequiredCirculationRate`'s stored result; 0 when the circulation triple is absent or its guard fires (nonpositive net loading, density or molar mass).
+    /// the design circulation: `calcRequiredCirculationRate` with the explicit triple when stated, otherwise the two-feed run's lean-density design estimate; 0 when no pickup or the guard fires (nonpositive net loading, density or molar mass).
     #[pyo3(get)]
     pub required_circulation_rate: PyQty,
     /// `calcPackingHeight`'s `htu*ntu`; 0 when the packaging pair is absent.
@@ -41022,6 +42133,30 @@ pub struct PySimpleTegAbsorberResult {
     /// the feed mole fraction that formed a separate hydrocarbon liquid; zero when none formed.
     #[pyo3(get)]
     pub hydrocarbon_liquid_mole_fraction: f64,
+    /// the water dew point of the contactor gas at the saved pre-transfer equilibrium water fraction; absent when no solvent phase exists, the fixed-composition walk fails, or an MEG-controlled limit is found.
+    #[pyo3(get)]
+    pub lean_teg_equilibrium_water_dew_point: Option<PyQty>,
+    /// the Souders-Brown gas load factor from the active gas phase and the TEG-richest non-gas phase of the rich outlet; 0 when either phase or the density contrast is absent.
+    #[pyo3(get)]
+    pub gas_load_factor: PyQty,
+    /// the Fs factor `Q_gas sqrt(rho_gas) / (pi D^2 / 4)` of the active gas phase, in Pa**0.5; 0 without gas or with a non-positive area.
+    #[pyo3(get)]
+    pub fs_factor: f64,
+    /// the class's constant maximum Fs factor, 3.0 Pa**0.5.
+    #[pyo3(get)]
+    pub max_allowable_fs_factor: f64,
+    /// `Fs / 3.0`, or 0 when the limit is not positive.
+    #[pyo3(get)]
+    pub fs_factor_utilization: f64,
+    /// whether `Fs` is at or below the 3.0 Pa**0.5 limit.
+    #[pyo3(get)]
+    pub fs_factor_within_design_limit: bool,
+    /// the minimum internal diameter `sqrt(4 Q_gas sqrt(rho_gas) / (pi Fs_max))`; 0 without gas or a positive limit.
+    #[pyo3(get)]
+    pub minimum_diameter_for_fs_limit: PyQty,
+    /// `hasAdequateTEGQualityMargin(target, margin)`: the lean-TEG equilibrium dew point at least the margin below the target; false when the dew point is unavailable; absent unless both inputs are supplied.
+    #[pyo3(get)]
+    pub adequate_teg_quality_margin: Option<bool>,
     /// Caveats, deduplicated.
     #[pyo3(get)]
     pub warnings: Vec<PyWarning>,
@@ -41031,7 +42166,7 @@ pub struct PySimpleTegAbsorberResult {
 impl PySimpleTegAbsorberResult {
     fn __repr__(&self) -> String {
         format!(
-            "SimpleTegAbsorberResult(gas_out_n={:?}, gas_out_z={:?}, gas_out_p={:?}, gas_out_t={:?}, gas_out_h={:?}, gas_out_phase_count={:?}, solvent_out_n={:?}, solvent_out_z={:?}, solvent_out_p={:?}, solvent_out_t={:?}, solvent_out_h={:?}, solvent_out_phase_count={:?}, hydrocarbon_liquid_n={:?}, hydrocarbon_liquid_z={:?}, hydrocarbon_liquid_p={:?}, hydrocarbon_liquid_t={:?}, hydrocarbon_liquid_h={:?}, kwater={:?}, absorption_factor={:?}, absorption_efficiency={:?}, number_of_theoretical_stages={:?}, ntu={:?}, equilibrium_liquid_teg_weight_fraction={:?}, equilibrium_liquid_glycol_rich={:?}, has_hydrocarbon_liquid={:?}, hydrocarbon_liquid_mole_fraction={:?}, {} warning(s))",
+            "SimpleTegAbsorberResult(gas_out_n={:?}, gas_out_z={:?}, gas_out_p={:?}, gas_out_t={:?}, gas_out_h={:?}, gas_out_phase_count={:?}, solvent_out_n={:?}, solvent_out_z={:?}, solvent_out_p={:?}, solvent_out_t={:?}, solvent_out_h={:?}, solvent_out_phase_count={:?}, hydrocarbon_liquid_n={:?}, hydrocarbon_liquid_z={:?}, hydrocarbon_liquid_p={:?}, hydrocarbon_liquid_t={:?}, hydrocarbon_liquid_h={:?}, kwater={:?}, absorption_factor={:?}, absorption_efficiency={:?}, number_of_theoretical_stages={:?}, ntu={:?}, equilibrium_liquid_teg_weight_fraction={:?}, equilibrium_liquid_glycol_rich={:?}, has_hydrocarbon_liquid={:?}, hydrocarbon_liquid_mole_fraction={:?}, lean_teg_equilibrium_water_dew_point={:?}, gas_load_factor={:?}, fs_factor={:?}, max_allowable_fs_factor={:?}, fs_factor_utilization={:?}, fs_factor_within_design_limit={:?}, minimum_diameter_for_fs_limit={:?}, adequate_teg_quality_margin={:?}, {} warning(s))",
             self.gas_out_n,
             self.gas_out_z,
             self.gas_out_p,
@@ -41058,6 +42193,14 @@ impl PySimpleTegAbsorberResult {
             self.equilibrium_liquid_glycol_rich,
             self.has_hydrocarbon_liquid,
             self.hydrocarbon_liquid_mole_fraction,
+            self.lean_teg_equilibrium_water_dew_point,
+            self.gas_load_factor,
+            self.fs_factor,
+            self.max_allowable_fs_factor,
+            self.fs_factor_utilization,
+            self.fs_factor_within_design_limit,
+            self.minimum_diameter_for_fs_limit,
+            self.adequate_teg_quality_margin,
             self.warnings.len()
         )
     }
@@ -41133,6 +42276,25 @@ impl From<&azoth_process::models::simple_teg_absorber::SimpleTegAbsorberResult>
             equilibrium_liquid_glycol_rich: r.equilibrium_liquid_glycol_rich,
             has_hydrocarbon_liquid: r.has_hydrocarbon_liquid,
             hydrocarbon_liquid_mole_fraction: r.hydrocarbon_liquid_mole_fraction,
+            lean_teg_equilibrium_water_dew_point: r.lean_teg_equilibrium_water_dew_point.map(|v| {
+                PyQty {
+                    magnitude_si: v.value,
+                    unit: "K".to_string(),
+                }
+            }),
+            gas_load_factor: PyQty {
+                magnitude_si: r.gas_load_factor,
+                unit: "m/s".to_string(),
+            },
+            fs_factor: r.fs_factor,
+            max_allowable_fs_factor: r.max_allowable_fs_factor,
+            fs_factor_utilization: r.fs_factor_utilization,
+            fs_factor_within_design_limit: r.fs_factor_within_design_limit,
+            minimum_diameter_for_fs_limit: PyQty {
+                magnitude_si: r.minimum_diameter_for_fs_limit,
+                unit: "m".to_string(),
+            },
+            adequate_teg_quality_margin: r.adequate_teg_quality_margin,
             warnings: transport(&r.warnings),
         }
     }

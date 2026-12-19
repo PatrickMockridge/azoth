@@ -173,3 +173,55 @@ fn the_two_fluids_the_class_walks_are_the_two_this_refuses() {
         "a zero-mole water is the phase this seeds from and should be refused"
     );
 }
+
+#[test]
+fn the_cpa_teg_dew_point_matches_the_bracketed_refinement() {
+    let names: Vec<String> = [
+        "nitrogen",
+        "CO2",
+        "methane",
+        "ethane",
+        "propane",
+        "i-butane",
+        "n-butane",
+        "i-pentane",
+        "n-pentane",
+        "n-hexane",
+        "n-heptane",
+        "n-octane",
+        "water",
+        "TEG",
+    ]
+    .into_iter()
+    .map(str::to_string)
+    .collect();
+    let z = [
+        0.00818257629993465,
+        0.01514753350225205,
+        0.8356621674312319,
+        0.08009867350473587,
+        0.03843183956417743,
+        0.005420877052155519,
+        0.008701554971209419,
+        0.0022803575113697727,
+        0.0021094503723236542,
+        0.0029211590534395674,
+        8.375813359557416e-4,
+        2.0341957220307183e-4,
+        2.7559618310594766e-6,
+        5.3867180194233674e-8,
+    ];
+    let refs: Vec<&str> = names.iter().map(String::as_str).collect();
+    let (mixture, _) = azoth_eos::FluidPackage::StatoilCpa
+        .mixture_of(&refs, None)
+        .unwrap();
+    let result = azoth_eos::water_dew_point_temperature_for_mixture(
+        &mixture,
+        &names,
+        &z,
+        pascals(5_982_000.0),
+    )
+    .unwrap();
+    assert!(result.converged);
+    assert!((result.temperature.value - 220.17510035020445).abs() < 1.0e-6);
+}

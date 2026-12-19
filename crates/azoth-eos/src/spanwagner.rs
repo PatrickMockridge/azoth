@@ -18,6 +18,12 @@ pub const MOLAR_MASS: f64 = 0.044_009_8;
 pub const T_CRIT: f64 = 304.1282;
 /// The critical molar density, mol/m³.
 pub const RHO_CRIT: f64 = 10624.9063;
+/// The triple-point temperature, K.
+pub const TRIPLE_TEMPERATURE: f64 = 216.592;
+/// The triple-point pressure, Pa.
+pub const TRIPLE_PRESSURE: f64 = 0.51795e6;
+/// The critical pressure, Pa.
+pub const CRITICAL_PRESSURE: f64 = 7.3773e6;
 
 // Ideal-part parameters. The leading and offset constants are combined.
 const A1: f64 = -6.124_871_062_431_9; // 8.37304456 - 14.4979156224319
@@ -299,4 +305,64 @@ pub fn solve_density(t: f64, p: f64, liquid: bool) -> f64 {
         delta = new_delta;
     }
     delta * RHO_CRIT
+}
+
+/// Solve `P(rho) = p` with NeqSim's phase-type initial guess. `liquid` is the requested
+/// phase; above the critical temperature a liquid request at less than the critical
+/// pressure starts from the gas guess, as `NeqSimSpanWagner.density` does.
+#[must_use]
+pub fn solve_density_for_phase(t: f64, p: f64, liquid: bool) -> f64 {
+    let tau = T_CRIT / t;
+    let mut delta = if liquid && (tau > 1.0 || p >= CRITICAL_PRESSURE) {
+        3.0
+    } else {
+        p / (R * t) / RHO_CRIT
+    };
+    for _ in 0..100 {
+        let res = residual(delta, tau);
+        let f = R * t * RHO_CRIT * delta * (1.0 + delta * res.alpha_delta) - p;
+        let df = R
+            * t
+            * RHO_CRIT
+            * (1.0 + 2.0 * delta * res.alpha_delta + delta * delta * res.alpha_delta_delta);
+        let new_delta = delta - f / df;
+        if (new_delta - delta).abs() < 1e-12 {
+            return new_delta * RHO_CRIT;
+        }
+        delta = new_delta;
+    }
+    delta * RHO_CRIT
+}
+
+/// The two analytic pressure derivatives at a temperature and molar density:
+/// `(dP/dT at fixed density, Pa/K, dP/drho at fixed temperature, Pa/(mol/m3))`.
+#[must_use]
+pub fn pressure_derivatives(t: f64, rho: f64) -> (f64, f64) {
+    let delta = rho / RHO_CRIT;
+    let tau = T_CRIT / t;
+    let res = residual(delta, tau);
+    let d_p_d_t = R * rho * (1.0 + delta * res.alpha_delta - delta * tau * res.alpha_delta_tau);
+    let d_p_d_rho =
+        R * t * (1.0 + 2.0 * delta * res.alpha_delta + delta * delta * res.alpha_delta_delta);
+    (d_p_d_t, d_p_d_rho)
+}
+
+/// The Span-Wagner ancillary saturation pressure for CO2, in Pa. Below the triple
+/// point the class returns the triple-point pressure; at or above the critical point
+/// it returns the critical pressure.
+#[must_use]
+pub fn saturation_pressure(t: f64) -> f64 {
+    if t < TRIPLE_TEMPERATURE {
+        return TRIPLE_PRESSURE;
+    }
+    if t >= T_CRIT {
+        return CRITICAL_PRESSURE;
+    }
+    let theta = 1.0 - t / T_CRIT;
+    let coefficients = [-7.060_208_7, 1.939_121_8, -1.646_359_7, -3.299_563_4];
+    let exponents = [1.0, 1.5, 2.0, 4.0];
+    let sum: f64 = (0..4)
+        .map(|index| coefficients[index] * theta.powf(exponents[index]))
+        .sum();
+    CRITICAL_PRESSURE * ((T_CRIT / t) * sum).exp()
 }

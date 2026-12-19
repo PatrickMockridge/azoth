@@ -409,7 +409,16 @@ KERNEL_CONSUMERS: dict[str, tuple[str, ...]] = {
     ),
     "expander": ("map_turbo_expander_compressor", "turbo_expander_compressor"),
     "filter_design": ("filter",),
+    # The steady kernel's inlet preparation is shared by the two Stage E kernels; a change
+    # to it reaches them, and they reach the model. A kernel name is allowed here beside an
+    # id, and the resolver follows it to the model ids it reaches.
+    "mercury_removal_bed": (
+        "mercury_removal_bed_contaminant",
+        "mercury_removal_bed_transient",
+    ),
+    "mercury_removal_bed_contaminant": ("mercury_removal_bed",),
     "mercury_removal_bed_design": ("mercury_removal_bed",),
+    "mercury_removal_bed_transient": ("mercury_removal_bed",),
     "heater": ("cooler",),
     "heater_electrical": ("heater",),
     "heater_mechanical": ("heater", "heat_exchanger"),
@@ -1111,10 +1120,30 @@ def table_problems() -> list[str]:
         kernel_file = ROOT / "crates" / "azoth-process" / "src" / "kernels" / f"{stem}.rs"
         if not kernel_file.exists():
             problems.append(f"KERNEL_CONSUMERS names {stem!r}, and {kernel_file} does not exist")
-        unknown = sorted({f"process.{consumer}" for consumer in consumers} - registered_ids())
+        unknown = []
+        for consumer in consumers:
+            qualified = f"process.{consumer}"
+            if qualified in registered_ids():
+                # The model id wins over a kernel file of the same stem: a kernel consumer
+                # named `mercury_removal_bed` means the model, not the shared kernel.
+                continue
+            kernel_consumer = (
+                ROOT / "crates" / "azoth-process" / "src" / "kernels" / f"{consumer}.rs"
+            )
+            if kernel_consumer.exists():
+                # A kernel consumer must itself reach something, or the chain ends in a
+                # file no registered id claims.
+                if consumer not in KERNEL_CONSUMERS:
+                    problems.append(
+                        f"KERNEL_CONSUMERS[{stem!r}] names the kernel {consumer!r}, which is "
+                        "not in KERNEL_CONSUMERS, so the chain reaches no model"
+                    )
+                continue
+            unknown.append(qualified)
         if unknown:
             problems.append(
-                f"KERNEL_CONSUMERS[{stem!r}] names {unknown}, which are not registered ids"
+                f"KERNEL_CONSUMERS[{stem!r}] names {sorted(unknown)}, which are not registered "
+                "ids and name no kernel"
             )
     for stem, importers in kernel_importers().items():
         expected = {stem} | set(KERNEL_CONSUMERS.get(stem, ()))
@@ -1141,6 +1170,30 @@ def table_problems() -> list[str]:
     return problems
 
 
+def kernel_model_ids(namespace: str, stem: str, seen: frozenset[str] = frozenset()) -> list[str]:
+    """The model ids a kernel reaches, following a kernel-to-kernel consumer to its models.
+
+    **A consumer that is a registered id is a model, even when a kernel file has the same
+    stem** - `mercury_removal_bed` names both the model and the steady kernel. The visited
+    set bounds a chain that names kernels back and forth without reaching an id.
+    """
+    if stem in seen:
+        return []
+    seen = seen | {stem}
+    found: list[str] = []
+    for consumer in KERNEL_CONSUMERS.get(stem, ()):
+        qualified = f"{namespace}.{consumer}"
+        if qualified in registered_ids():
+            found.append(qualified)
+            continue
+        kernel_consumer = ROOT / "crates" / "azoth-process" / "src" / "kernels" / f"{consumer}.rs"
+        if kernel_consumer.exists():
+            found.extend(kernel_model_ids(namespace, consumer, seen))
+        else:
+            found.append(qualified)
+    return found
+
+
 def model_ids_for_crate_path(parts: list[str]) -> tuple[str, ...]:
     """The registered ids a model-shaped crate source names, possibly none.
 
@@ -1160,7 +1213,7 @@ def model_ids_for_crate_path(parts: list[str]) -> tuple[str, ...]:
     if candidate in registered_ids():
         found.append(candidate)
     if parts[3] == "kernels":
-        found.extend(f"{namespace}.{consumer}" for consumer in KERNEL_CONSUMERS.get(stem, ()))
+        found.extend(kernel_model_ids(namespace, stem))
     return tuple(dict.fromkeys(found))
 
 

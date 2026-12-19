@@ -358,7 +358,24 @@ pub fn water_dew_point_temperature(
 
     let names: Vec<&str> = components.iter().map(String::as_str).collect();
     let (mixture, _) = crate::databank::mixture_of(&names, cubic, None)?;
+    let walk = choose_target_walk(&mixture, components, z, p)?;
 
+    Ok(WaterDewPointTemperatureResult {
+        temperature: kelvins(walk.temperature),
+        residual: walk.residual,
+        iterations: walk.iterations,
+        converged: walk.converged,
+        warnings,
+    })
+}
+
+/// Select and run the target walk on an already-built mixture.
+fn choose_target_walk(
+    mixture: &Mixture,
+    components: &[String],
+    z: &[f64],
+    p: Pressure,
+) -> Result<Walk> {
     let mut best: Option<Walk> = None;
     for (index, name) in components.iter().enumerate() {
         let lowered = name.trim().to_lowercase();
@@ -390,7 +407,7 @@ pub fn water_dew_point_temperature(
                 ),
             ));
         }
-        let result = walk(&mixture, p, z, index, seed)?;
+        let result = walk(mixture, p, z, index, seed)?;
         if best
             .as_ref()
             .is_none_or(|held| result.temperature > held.temperature)
@@ -398,8 +415,7 @@ pub fn water_dew_point_temperature(
             best = Some(result);
         }
     }
-
-    let walk = best.ok_or_else(|| {
+    best.ok_or_else(|| {
         AzothError::invalid_input(
             "components",
             "the fluid names neither `water` nor `MEG`, which are the two components this \
@@ -407,13 +423,156 @@ pub fn water_dew_point_temperature(
              this refuses."
                 .to_string(),
         )
-    })?;
+    })
+}
 
+/// The fixed-point water dew point on a caller-built mixture, including a CPA one.
+///
+/// # Errors
+/// As [`water_dew_point_temperature`], without the spec range check.
+pub fn water_dew_point_temperature_for_mixture(
+    mixture: &Mixture,
+    components: &[String],
+    z: &[f64],
+    p: Pressure,
+) -> Result<WaterDewPointTemperatureResult> {
+    if components.len() != z.len() || components.len() != mixture.len() {
+        return Err(AzothError::invalid_input(
+            "z",
+            format!(
+                "{} components, {} mole fractions and a {}-component mixture",
+                components.len(),
+                z.len(),
+                mixture.len()
+            ),
+        ));
+    }
+    let walk = choose_bracket_walk(mixture, components, z, p)?;
     Ok(WaterDewPointTemperatureResult {
         temperature: kelvins(walk.temperature),
         residual: walk.residual,
         iterations: walk.iterations,
         converged: walk.converged,
-        warnings,
+        warnings: Vec::new(),
+    })
+}
+
+const BRACKET_FUGACITY_TOLERANCE: f64 = 1.0e-9;
+const BRACKET_MINIMUM_TEMPERATURE: f64 = 100.0;
+const BRACKET_STEP: f64 = 10.0;
+const BRACKET_ITERATIONS: u32 = 100;
+
+fn log_dew_residual(
+    mixture: &Mixture,
+    p: Pressure,
+    feed: &[f64],
+    index: usize,
+    temperature: f64,
+) -> Result<f64> {
+    let x = incipient(index, mixture.len());
+    let reduced = mixture.reduced_parameters(kelvins(temperature), p)?;
+    let vapour = mixture.phase_state(&reduced, feed, RootSide::Vapour)?;
+    let aqueous = mixture.phase_state(&reduced, &x, RootSide::Liquid)?;
+    let value = feed[index].ln() + vapour.ln_phi[index] - aqueous.ln_phi[index];
+    if !value.is_finite() {
+        return Err(AzothError::property_unavailable(
+            "water dew point",
+            "a finite logarithmic fugacity residual",
+            format!("the residual at {temperature} K is {value}"),
+        ));
+    }
+    Ok(value)
+}
+
+fn solve_bracket_target(
+    mixture: &Mixture,
+    p: Pressure,
+    feed: &[f64],
+    index: usize,
+) -> Result<Walk> {
+    let component = &mixture.components()[index];
+    let minimum = BRACKET_MINIMUM_TEMPERATURE;
+    let maximum = 0.95 * component.tc.value;
+    let mut lower = minimum.max(maximum.min(component.melting_point_temperature));
+    let mut upper = lower;
+    let mut lower_residual = log_dew_residual(mixture, p, feed, index, lower)?;
+    let mut upper_residual = lower_residual;
+    while lower_residual < 0.0 && lower > minimum {
+        lower = minimum.max(lower - BRACKET_STEP);
+        lower_residual = log_dew_residual(mixture, p, feed, index, lower)?;
+    }
+    while upper_residual > 0.0 && upper < maximum {
+        upper = maximum.min(upper + BRACKET_STEP);
+        upper_residual = log_dew_residual(mixture, p, feed, index, upper)?;
+    }
+    if lower_residual < 0.0 || upper_residual > 0.0 {
+        return Err(AzothError::SolverNotConverged {
+            iterations: 0,
+            residual: lower_residual,
+            tolerance: BRACKET_FUGACITY_TOLERANCE,
+        });
+    }
+    for iteration in 0..BRACKET_ITERATIONS {
+        let mut temperature =
+            lower - lower_residual * (upper - lower) / (upper_residual - lower_residual);
+        if iteration % 2 == 1
+            || !temperature.is_finite()
+            || temperature <= lower
+            || temperature >= upper
+        {
+            temperature = 0.5 * (lower + upper);
+        }
+        let value = log_dew_residual(mixture, p, feed, index, temperature)?;
+        if value.abs() <= BRACKET_FUGACITY_TOLERANCE {
+            return Ok(Walk {
+                temperature,
+                residual: value,
+                iterations: iteration + 1,
+                converged: true,
+            });
+        }
+        if value > 0.0 {
+            lower = temperature;
+            lower_residual = value;
+        } else {
+            upper = temperature;
+            upper_residual = value;
+        }
+    }
+    Err(AzothError::SolverNotConverged {
+        iterations: BRACKET_ITERATIONS,
+        residual: lower_residual,
+        tolerance: BRACKET_FUGACITY_TOLERANCE,
+    })
+}
+
+fn choose_bracket_walk(
+    mixture: &Mixture,
+    components: &[String],
+    z: &[f64],
+    p: Pressure,
+) -> Result<Walk> {
+    let mut best: Option<Walk> = None;
+    for (index, name) in components.iter().enumerate() {
+        let lowered = name.trim().to_lowercase();
+        if !TARGETS.contains(&lowered.as_str()) {
+            continue;
+        }
+        if !z[index].is_finite() || z[index] <= 0.0 {
+            continue;
+        }
+        let result = solve_bracket_target(mixture, p, z, index)?;
+        if best
+            .as_ref()
+            .is_none_or(|held| result.temperature > held.temperature)
+        {
+            best = Some(result);
+        }
+    }
+    best.ok_or_else(|| {
+        AzothError::invalid_input(
+            "components",
+            "the fluid needs a positive water or MEG mole fraction for a water dew point",
+        )
     })
 }

@@ -1590,6 +1590,19 @@ lead = "azoth-lead-core"
 skills = []
 
 [[id]]
+id = "eos.eos_cg_vu_flash"
+name = "Pure-component EOS-CG volume-internal-energy flash"
+kind = "model"
+namespace = "eos"
+summary = "Pure-component EOS-CG volume-internal-energy flash"
+summary_source = "name"
+verification = "partially_verified"
+source_standard = "Gernert, J.; Span, R. (2016)"
+group = "core"
+lead = "azoth-lead-core"
+skills = []
+
+[[id]]
 id = "eos.equilibrium_sound_speed"
 name = "Homogeneous-equilibrium speed of sound"
 kind = "model"
@@ -2747,6 +2760,19 @@ lead = "azoth-lead-core"
 skills = []
 
 [[id]]
+id = "eos.methane_bwr32_phase"
+name = "Methane BWR32 pressure-density state"
+kind = "model"
+namespace = "eos"
+summary = "Methane BWR32 pressure-density state"
+summary_source = "name"
+verification = "partially_verified"
+source_standard = "Benedict-Webb-Rubin (1940) equation, methane parameter set"
+group = "core"
+lead = "azoth-lead-core"
+skills = []
+
+[[id]]
 id = "eos.methane_viscosity"
 name = "Methane viscosity from the corrected LBC correlation"
 kind = "calc"
@@ -3106,6 +3132,19 @@ summary = "Pressure-enthalpy state of a pure component"
 summary_source = "name"
 verification = "partially_verified"
 source_standard = "Standard thermodynamics, as in Michelsen & Mollerup"
+group = "core"
+lead = "azoth-lead-core"
+skills = []
+
+[[id]]
+id = "eos.ph_flash_vega"
+name = "Vega single-phase pressure-enthalpy flash"
+kind = "model"
+namespace = "eos"
+summary = "Vega single-phase pressure-enthalpy flash"
+summary_source = "name"
+verification = "partially_verified"
+source_standard = "Ortiz-Vega et al. (2013)"
 group = "core"
 lead = "azoth-lead-core"
 skills = []
@@ -3514,6 +3553,19 @@ lead = "azoth-lead-core"
 skills = []
 
 [[id]]
+id = "eos.ps_flash_vega"
+name = "Vega single-phase pressure-entropy flash"
+kind = "model"
+namespace = "eos"
+summary = "Vega single-phase pressure-entropy flash"
+summary_source = "name"
+verification = "partially_verified"
+source_standard = "Ortiz-Vega et al. (2013)"
+group = "core"
+lead = "azoth-lead-core"
+skills = []
+
+[[id]]
 id = "eos.psrk_phase"
 name = "SRK phase state with Mathias-Copeman alpha"
 kind = "model"
@@ -3820,7 +3872,7 @@ namespace = "eos"
 summary = "SAFT-VR-Mie phase state"
 summary_source = "name"
 verification = "verified"
-source_standard = "Lafitte, T. et al. (2013)"
+source_standard = "Lafitte, T. et al. (2013); Dufal, M. et al. (2015)"
 group = "core"
 lead = "azoth-lead-core"
 skills = []
@@ -4159,6 +4211,19 @@ summary = "Speed of sound of a mixture"
 summary_source = "name"
 verification = "partially_verified"
 source_standard = "NeqSim thermo/phase/PhaseEos.java"
+group = "core"
+lead = "azoth-lead-core"
+skills = []
+
+[[id]]
+id = "eos.span_wagner_eos_phase"
+name = "Span-Wagner CO2 phase state on the requested root"
+kind = "model"
+namespace = "eos"
+summary = "Span-Wagner CO2 phase state on the requested root"
+summary_source = "name"
+verification = "partially_verified"
+source_standard = "Span, R.; Wagner, W. (1996)"
 group = "core"
 lead = "azoth-lead-core"
 skills = []
@@ -4877,6 +4942,19 @@ source_standard = "van der Waals, J. D. (1890); and the conventional one-fluid t
 group = "core"
 lead = "azoth-lead-core"
 skills = ["azoth-eos-cubic"]
+
+[[id]]
+id = "eos.vega_eos_phase"
+name = "Vega helium phase state on the requested root"
+kind = "model"
+namespace = "eos"
+summary = "Vega helium phase state on the requested root"
+summary_source = "name"
+verification = "partially_verified"
+source_standard = "Ortiz-Vega et al. (2013)"
+group = "core"
+lead = "azoth-lead-core"
+skills = []
 
 [[id]]
 id = "eos.vh_flash"
@@ -6205,6 +6283,19 @@ lead = "azoth-lead-process"
 skills = []
 
 [[id]]
+id = "process.lng_heat_exchanger"
+name = "LNG heat exchanger"
+kind = "model"
+namespace = "process"
+summary = "LNG heat exchanger"
+summary_source = "name"
+verification = "partially_verified"
+source_standard = "NeqSim process/equipment/heatexchanger/LNGHeatExchanger.java"
+group = "process"
+lead = "azoth-lead-process"
+skills = []
+
+[[id]]
 id = "process.lopa"
 name = "Layer of protection analysis"
 kind = "model"
@@ -6281,6 +6372,19 @@ source_standard = "NeqSim process/safety/mdmt/MDMTCalculator.java"
 group = "process"
 lead = "azoth-lead-process"
 skills = ["azoth-depressurization-screening", "azoth-vacuum-collapse-screening"]
+
+[[id]]
+id = "process.mercury_process_analysis"
+name = "Mercury through a process"
+kind = "model"
+namespace = "process"
+summary = "Mercury through a process"
+summary_source = "name"
+verification = "partially_verified"
+source_standard = "NeqSim process/util/mercury/MercuryProcessAnalyzer.java"
+group = "process"
+lead = "azoth-lead-process"
+skills = []
 
 [[id]]
 id = "process.mercury_removal_bed"
