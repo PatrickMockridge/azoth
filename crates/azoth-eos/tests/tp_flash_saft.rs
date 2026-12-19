@@ -118,3 +118,18 @@ fn the_seed_is_wilsons() {
         k[1]
     );
 }
+
+#[test]
+fn an_associating_component_is_refused() {
+    let error = tp_flash_saft(
+        &["water".to_string()],
+        kelvins(500.0),
+        pascals(1.0e6),
+        &[1.0],
+    )
+    .expect_err("the non-associating flash must not omit water's association");
+    assert!(
+        error.to_string().contains("association"),
+        "the refusal should name association: {error}"
+    );
+}

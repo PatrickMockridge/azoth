@@ -355,6 +355,7 @@ pub mod results;
 pub mod rk_alpha_ab;
 pub mod rk_departure;
 pub mod saft_vr_mie;
+pub mod saft_vr_mie_association;
 pub mod saft_vr_mie_phase;
 mod salt_equilibrium;
 pub mod salt_precipitation;

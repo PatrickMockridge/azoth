@@ -2,7 +2,7 @@
 
 The second, independent expression of the physics the Rust ``azoth_eos::saft_vr_mie_phase``
 computes: Lafitte 2013's statistical associating fluid theory for chain molecules formed
-from Mie segments, without its association term.
+from Mie segments, with its Dufal association contribution.
 
 Spec: ``specs/models/eos/saft_vr_mie_phase.toml``, which carries why the exponents are not
 the absence marker, why the chain term's contact value is a weighted geometric mean, and
@@ -95,16 +95,39 @@ class _Component(NamedTuple):
     lambda_a: float
     sigma: float
     epsik: float
+    sites: int = 0
+    scheme: str = "0"
+    association_energy: float = 0.0
+    association_volume: float = 0.0
+    association_active: bool = False
 
     @classmethod
     def of(cls, name: str) -> _Component:
         record = entry(name)
+        energy = (
+            record.association_energy_saftvrmie
+            if record.association_energy_saftvrmie > 0.0
+            else record.association_energy_pcsaft
+        )
+        active = (
+            record.association_sites > 0
+            and energy != 0.0
+            and (
+                record.association_volume_saftvrmie > 0.0 or record.association_volume_pcsaft != 0.0
+            )
+            and record.sigma_mie > 0.0
+        )
         return cls(
             record.m_mie,
             record.lambda_r_mie,
             record.lambda_a_mie,
             record.sigma_mie,
             record.epsik_mie,
+            record.association_sites,
+            record.association_scheme,
+            energy,
+            record.association_volume_saftvrmie,
+            active,
         )
 
     def has_parameters(self) -> bool:
@@ -893,13 +916,344 @@ def t_d_helmholtz_rt_dt(
     return t_d_f_hc + state.m_bar * (t_d_dispersion + dispersion_eta_value * t_d_eta)
 
 
+_DUFAL_C = (
+    (
+        0.0756425183020431,
+        -0.128667137050961,
+        0.128350632316055,
+        -0.0725321780970292,
+        0.0257782547511452,
+        -0.00601170055221687,
+        0.000933363147191978,
+        -9.55607377143667e-05,
+        6.19576039900837e-06,
+        -2.30466608213628e-07,
+        3.74605718435540e-09,
+    ),
+    (
+        0.134228218276565,
+        -0.182682168504886,
+        0.0771662412959262,
+        -0.000717458641164565,
+        -0.00872427344283170,
+        0.00297971836051287,
+        -0.000484863997651451,
+        4.35262491516424e-05,
+        -2.07789181640066e-06,
+        4.13749349344802e-08,
+        0.0,
+    ),
+    (
+        -0.565116428942893,
+        1.00930692226792,
+        -0.660166945915607,
+        0.214492212294301,
+        -0.0388462990166792,
+        0.00406016982985030,
+        -0.000239515566373142,
+        7.25488368831468e-06,
+        -8.58904640281928e-08,
+        0.0,
+        0.0,
+    ),
+    (
+        -0.387336382687019,
+        -0.211614570109503,
+        0.450442894490509,
+        -0.176931752538907,
+        0.0317171522104923,
+        -0.00291368915845693,
+        0.000130193710011706,
+        -2.14505500786531e-06,
+        0.0,
+        0.0,
+        0.0,
+    ),
+    (
+        2.13713180911797,
+        -2.02798460133021,
+        0.336709255682693,
+        0.00118106507393722,
+        -0.00600058423301506,
+        0.000626343952584415,
+        -2.03636395699819e-05,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+    ),
+    (
+        -0.300527494795524,
+        2.89920714512243,
+        -0.567134839686498,
+        0.0518085125423494,
+        -0.00239326776760414,
+        4.15107362643844e-05,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+    ),
+    (
+        -6.21028065719194,
+        -1.92883360342573,
+        0.284109761066570,
+        -0.0157606767372364,
+        0.000368599073256615,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+    ),
+    (
+        11.6083532818029,
+        0.742215544511197,
+        -0.0823976531246117,
+        0.00186167650098254,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+    ),
+    (
+        -10.2632535542427,
+        -0.125035689035085,
+        0.0114299144831867,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+    ),
+    (4.65297446837297, -0.00192518067137033, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0),
+    (-0.867296219639940, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0),
+)
+
+
+def dufal_integral(tr: float, rho_star: float) -> float:
+    """The Dufal association integral ``I(T*, rho*)``."""
+    result = 0.0
+    rho_n = 1.0
+    for n, row in enumerate(_DUFAL_C):
+        sum_m = 0.0
+        tr_m = 1.0
+        for coefficient in row[: 11 - n]:
+            sum_m += coefficient * tr_m
+            tr_m *= tr
+        result += sum_m * rho_n
+        rho_n *= rho_star
+    return result
+
+
+def dufal_integral_d_rho_star(tr: float, rho_star: float) -> float:
+    """``dI/d rho*``."""
+    result = 0.0
+    rho_nm1 = 1.0
+    for n, row in enumerate(_DUFAL_C):
+        if n == 0:
+            continue
+        sum_m = 0.0
+        tr_m = 1.0
+        for coefficient in row[: 11 - n]:
+            sum_m += coefficient * tr_m
+            tr_m *= tr
+        result += n * sum_m * rho_nm1
+        rho_nm1 *= rho_star
+    return result
+
+
+def _is_donor(scheme: str, sites: int, site: int) -> bool:
+    if scheme == "1A" and sites >= 1:
+        return site == 0
+    if scheme == "2A" and sites >= 2:
+        return site < 2
+    if scheme == "2B" and sites >= 2:
+        return site == 0
+    if scheme == "3B" and sites >= 3:
+        return site < 2
+    if scheme == "4C" and sites >= 4:
+        return site < 2
+    return False
+
+
+def _is_acceptor(scheme: str, sites: int, site: int) -> bool:
+    if scheme == "1A" and sites >= 1:
+        return site == 0
+    if scheme == "2A" and sites >= 2:
+        return site < 2
+    if scheme == "2B" and sites >= 2:
+        return site == 1
+    if scheme == "3B" and sites >= 3:
+        return site == 2
+    if scheme == "4C" and sites >= 4:
+        return 2 <= site < 4
+    return False
+
+
+class _AssociationState(NamedTuple):
+    use_association: bool
+    site_fractions: list[float]
+    unbonded_sites: float
+    helmholtz_rt: float
+    d_helmholtz_dv: float
+    d_helmholtz_dn: list[float]
+
+
+def _association_sites(components: Sequence[_Component]) -> tuple[list[int], int]:
+    offsets = [0]
+    total = 0
+    for component in components:
+        if component.association_active:
+            total += component.sites
+        offsets.append(total)
+    return offsets, total
+
+
+def _association_solve(
+    components: Sequence[_Component],
+    x: Sequence[float],
+    t: float,
+    v: float,
+    initial: Sequence[float] | None = None,
+) -> _AssociationState:
+    offsets, total_sites = _association_sites(components)
+    if total_sites == 0:
+        return _AssociationState(False, [], 0.0, 0.0, 0.0, [0.0] * len(components))
+
+    total_segments = sum(xi * c.m for xi, c in zip(x, components, strict=True))
+    sigma3 = sum((xi * c.m) ** 2 * c.sigma**3 for xi, c in zip(x, components, strict=True))
+    if total_segments > 0.0:
+        sigma3 /= total_segments * total_segments
+    rho_star = AVOGADRO * total_segments / v * sigma3
+
+    eps_ref = next(
+        (c.epsik for c in components if c.association_active),
+        1.0,
+    )
+    tr_ref = t / eps_ref
+    integral_ref = dufal_integral(tr_ref, rho_star)
+    d_integral = dufal_integral_d_rho_star(tr_ref, rho_star)
+    gcpav = -rho_star / (v * integral_ref) * d_integral if integral_ref > 1.0e-30 else 0.0
+
+    def component_of(site: int) -> int:
+        for i in range(len(components)):
+            if offsets[i] <= site < offsets[i + 1]:
+                return i
+        raise IndexError(site)
+
+    def bonds(a: int, b: int) -> bool:
+        ia, ib = component_of(a), component_of(b)
+        ca, cb = components[ia], components[ib]
+        if not (ca.association_active and cb.association_active):
+            return False
+        sa, sb = a - offsets[ia], b - offsets[ib]
+        return (_is_donor(ca.scheme, ca.sites, sa) and _is_acceptor(cb.scheme, cb.sites, sb)) or (
+            _is_acceptor(ca.scheme, ca.sites, sa) and _is_donor(cb.scheme, cb.sites, sb)
+        )
+
+    delta = [0.0] * (total_sites * total_sites)
+    for a in range(total_sites):
+        ia = component_of(a)
+        for b in range(total_sites):
+            if not bonds(a, b):
+                continue
+            ib = component_of(b)
+            ca, cb = components[ia], components[ib]
+            energy = 0.5 * (ca.association_energy + cb.association_energy)
+            volume = math.sqrt(abs(ca.association_volume) * abs(cb.association_volume))
+            eps_disp = math.sqrt(ca.epsik * cb.epsik)
+            integral = dufal_integral(t / eps_disp, rho_star)
+            delta[a * total_sites + b] = (
+                (_exp(energy / (R * t)) - 1.0) * AVOGADRO * volume * integral
+            )
+
+    fractions = (
+        list(initial)
+        if initial is not None and len(initial) == total_sites
+        else [1.0] * total_sites
+    )
+    for _ in range(500):
+        max_change = 0.0
+        for i in range(len(components)):
+            for a in range(offsets[i], offsets[i + 1]):
+                total = 0.0
+                for j in range(len(components)):
+                    for b in range(offsets[j], offsets[j + 1]):
+                        total += x[j] / v * delta[a * total_sites + b] * fractions[b]
+                new = 1.0 / (1.0 + total)
+                max_change = max(max_change, abs(new - fractions[a]))
+                fractions[a] = new
+        if max_change < 1.0e-14:
+            break
+
+    unbonded = sum(
+        x[i] * sum(1.0 - fractions[a] for a in range(offsets[i], offsets[i + 1]))
+        for i in range(len(components))
+    )
+    helmholtz = sum(
+        x[i]
+        * sum(
+            _log(fractions[a]) - fractions[a] / 2.0 + 0.5 for a in range(offsets[i], offsets[i + 1])
+        )
+        for i in range(len(components))
+    )
+    d_helmholtz_dv = 0.5 / v * (1.0 - v * gcpav) * unbonded
+    d_helmholtz_dn: list[float] = []
+    for i, component in enumerate(components):
+        if offsets[i] == offsets[i + 1]:
+            d_helmholtz_dn.append(0.0)
+            continue
+        sum_ln = sum(_log(fractions[a]) for a in range(offsets[i], offsets[i + 1]))
+        d_rho_star = AVOGADRO * component.m * component.sigma**3 / v
+        d_ln_integral = d_integral / integral_ref * d_rho_star if integral_ref > 1.0e-30 else 0.0
+        d_helmholtz_dn.append(sum_ln - 0.5 * unbonded * d_ln_integral)
+    return _AssociationState(
+        True,
+        fractions,
+        unbonded,
+        helmholtz,
+        d_helmholtz_dv,
+        d_helmholtz_dn,
+    )
+
+
+def _association_t_d_helmholtz_dt(
+    components: Sequence[_Component],
+    x: Sequence[float],
+    t: float,
+    v: float,
+    state: _AssociationState,
+) -> float:
+    if not state.use_association:
+        return 0.0
+    step = t * 2.0e-4
+    plus = _association_solve(components, x, t + step, v, state.site_fractions)
+    minus = _association_solve(components, x, t - step, v, state.site_fractions)
+    return t * (plus.helmholtz_rt - minus.helmholtz_rt) / (2.0 * step)
+
+
 def _departure(
     components: Sequence[_Component], x: Sequence[float], t: float, v: float, z: float
 ) -> tuple[float, float]:
     """``(H^R/(RT), S^R/R)``, from ``Z - 1 - T dF/dT`` and the ``P``-to-``V`` conversion."""
     state = _state(components, x, t, v)
-    t_d_f = t_d_helmholtz_rt_dt(components, x, t, state)
-    return z - 1.0 - t_d_f, _log(z) - t_d_f - _energy(state)
+    assoc = _association_solve(components, x, t, v)
+    t_d_f = t_d_helmholtz_rt_dt(components, x, t, state) + _association_t_d_helmholtz_dt(
+        components, x, t, v, assoc
+    )
+    return (
+        z - 1.0 - t_d_f,
+        _log(z) - t_d_f - (_energy(state) + assoc.helmholtz_rt),
+    )
 
 
 def _energy(state: _State) -> float:
@@ -936,7 +1290,7 @@ def _pressure_over_rt(
     f_eta = (
         state.m_bar * a_hs_eta - state.m_minus_1 * g_eta / state.g_hs + state.m_bar * dispersion_eta
     )
-    return 1.0 / v + eta * f_eta / v
+    return 1.0 / v + eta * f_eta / v - _association_solve(components, x, t, v).d_helmholtz_dv
 
 
 #: The step the pressure's slope is differenced at, as a fraction of the volume. Ten times
@@ -1034,12 +1388,13 @@ def _ln_phi(
 ) -> list[float]:
     """``ln phi_i = d(nF)/dn_i - ln Z``, on NeqSim's branch."""
     state = _state(components, x, t, v)
+    assoc = _association_solve(components, x, t, v)
     z = _pressure_over_rt(components, x, t, v) * v
     if not z > 0.0:
         raise OutOfRangeError("Z", z, "the fugacity coefficients carry `- ln Z`")
 
     if len(components) == 1:
-        return [_energy(state) + z - 1.0 - math.log(z)]
+        return [_energy(state) + assoc.helmholtz_rt + z - 1.0 - math.log(z)]
 
     eta = state.eta
     high, low, step = _eta_step(eta)
@@ -1067,7 +1422,7 @@ def _ln_phi(
             - state.m_minus_1 * g_eta / state.g_hs * eta_i
         )
         dispersion_i = component.m * (2.0 * rows[i] - a_disp) + state.m_bar * dispersion_eta * eta_i
-        out.append(hard_chain + dispersion_i - math.log(z))
+        out.append(hard_chain + dispersion_i + assoc.d_helmholtz_dn[i] - math.log(z))
     return out
 
 

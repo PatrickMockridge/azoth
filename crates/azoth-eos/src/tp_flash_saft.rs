@@ -246,7 +246,15 @@ pub fn tp_flash_saft(
     )?;
 
     let names: Vec<&str> = components.iter().map(String::as_str).collect();
-    let parameters = crate::saft_vr_mie_phase::parameters_of(&names)?;
+    let (parameters, association) = crate::saft_vr_mie_phase::parameters_of(&names)?;
+    if association.is_active() {
+        return Err(AzothError::invalid_input(
+            "components",
+            "this flash omits the SAFT-VR-Mie association term; a component with active \
+             association sites has no flash in this model"
+                .to_string(),
+        ));
+    }
 
     let mut pc = Vec::with_capacity(names.len());
     let mut omega = Vec::with_capacity(names.len());

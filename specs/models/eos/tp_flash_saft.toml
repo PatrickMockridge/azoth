@@ -8,7 +8,7 @@ assumptions = [
     "**the loop stops at a relative K change of `1e-5` where NeqSim stops at `1e-6`**: the K-values carry this model's central differences and their noise floor is about `2e-6`. The threshold decides which branch is taken, so one below that floor is a different answer, not a stricter test.",
     "a vapour fraction outside `(1e-10, 1 - 1e-10)` is **a branch, not a failure**: the model reports a single phase and picks between gas and liquid by comparing `sum_i x_i ln phi_i` on the two roots. The ideal part is identical in both, so that is the whole of the Gibbs comparison.",
     "the chain term's contact value is guarded to the Carnahan-Starling one outside a packing fraction of `(1e-10, 0.7)`, as `calcGMieBlended` is: the quartic it would otherwise evaluate carries `ln(1 - eta)`, which past one is not a number. A flash's trial compositions walk through that region.",
-    "**no association term**, for the reason `eos.saft_vr_mie_phase` records. A fluid whose components carry sites is refused rather than given an association computed over nothing.",
+    "**no association term in this flash.** The phase model `eos.saft_vr_mie_phase` carries SAFT-VR-Mie association, but this flash's successive-substitution loop does not; a component with active SAFT-VR-Mie association is refused rather than flashed with association omitted.",
     "the two phases are assumed to be at the same temperature and pressure as the feed - a flash, not a rigorous column stage. Nothing here does an energy balance.",
 ]
 references = [

@@ -3230,12 +3230,12 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.saft_vr_mie_phase': {
         "calc_id": 'eos.saft_vr_mie_phase',
         "name": 'SAFT-VR-Mie phase state',
-        "spec": {'path': 'specs/models/eos/saft_vr_mie_phase.toml', 'sha256': 'd2e1a2db511a0da3e601b756a8dc4a89aa2af18ae471a36bfdc8f1c4fa61f5fc'},
-        "code": [{'path': 'python/src/azoth/eos/reference/saft_vr_mie_phase.py', 'sha256': '08e82651d7746cde71bcfbdd510d6a386bf0939645e961d406dece64af167bdd'}, {'path': 'crates/azoth-eos/src/saft_vr_mie_phase.rs', 'sha256': '9df92144d5595dfd6ca7f9685623f52c2a4be70e65271055929a48c8e75899fd'}],
-        "source": 'Lafitte, T. et al. (2013)',
+        "spec": {'path': 'specs/models/eos/saft_vr_mie_phase.toml', 'sha256': '35a35eb8aa3c566c8d9758e83be5703d2ca2182dc9223354985ce58f13d8479d'},
+        "code": [{'path': 'python/src/azoth/eos/reference/saft_vr_mie_phase.py', 'sha256': '00e642c05c951c3e8f56a9b9ec28e92b769c40bff1046337fa7983802fe82c0a'}, {'path': 'crates/azoth-eos/src/saft_vr_mie_phase.rs', 'sha256': '92c90a06381366dcf80f67ca489579082e8d631721195e290084f9cfc518a730'}],
+        "source": 'Lafitte, T. et al. (2013); Dufal, M. et al. (2015)',
         "verification": 'verified',
         "validation_cases": 1,
-        "tests_active": 1,
+        "tests_active": 5,
         "tests_skipped": 0,
     },
     'eos.salt_precipitation': {
@@ -3835,8 +3835,8 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.tp_flash_saft': {
         "calc_id": 'eos.tp_flash_saft',
         "name": 'SAFT-VR-Mie flash',
-        "spec": {'path': 'specs/models/eos/tp_flash_saft.toml', 'sha256': '2639435dbc00136c02f73142c3afdbcfac0e5079fb5e114a78a268289bbd4cda'},
-        "code": [{'path': 'python/src/azoth/eos/reference/tp_flash_saft.py', 'sha256': '2fffc17a6adb99892ffe34e67e0bfa5a793c6f9693fa38b63a031627dd65283f'}, {'path': 'crates/azoth-eos/src/tp_flash_saft.rs', 'sha256': '55c527417f1ab50dcbb889b53b04335f04a779c64855eaa01245e130f82cb2c7'}],
+        "spec": {'path': 'specs/models/eos/tp_flash_saft.toml', 'sha256': 'cff8b2b7930687367dd5e50069ea288514b604b776b079dabf1ab7bfb9638f0c'},
+        "code": [{'path': 'python/src/azoth/eos/reference/tp_flash_saft.py', 'sha256': '2fffc17a6adb99892ffe34e67e0bfa5a793c6f9693fa38b63a031627dd65283f'}, {'path': 'crates/azoth-eos/src/tp_flash_saft.rs', 'sha256': '1d0c70a656266a7455101bb82a0f7e251c25cfad8a4fbfc6fdd906e2d1925d02'}],
         "source": 'Lafitte, T. et al. (2013)',
         "verification": 'verified',
         "validation_cases": 1,
