@@ -51,7 +51,7 @@ pub fn span_wagner_eos_phase(
 
     let t = T.value;
     let p = P.value;
-    let in_vapour_liquid_range = t >= spanwagner::TRIPLE_TEMPERATURE && t < spanwagner::T_CRIT;
+    let in_vapour_liquid_range = (spanwagner::TRIPLE_TEMPERATURE..spanwagner::T_CRIT).contains(&t);
     let mut effective_liquid = requested_liquid;
     if t < spanwagner::T_CRIT {
         let saturation = spanwagner::saturation_pressure(t);

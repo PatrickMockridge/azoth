@@ -62,7 +62,7 @@ pub fn ps_flash_vega(
         }
     };
 
-    let mut algorithm = crate::algorithm_of(spec)?.clone();
+    let mut algorithm = *crate::algorithm_of(spec)?;
     algorithm.initial_temperature = Some(initial_temperature.value);
     let solution = single_phase_flash::solve_entropy(
         |t| vega_surface(t, P.value, liquid),

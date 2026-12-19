@@ -108,13 +108,11 @@ fn roots_at(t: f64, pressure_bar: f64, x: &[f64], gas_scan: bool) -> Vec<Root> {
     let mut roots = Vec::new();
     let mut previous: Option<(f64, f64)> = None;
     for density in densities {
-        let Some((p, _)) = (|| {
-            let (p, dp) = eos_cg::pressure_at(t, density, x);
-            (p.is_finite() && dp.is_finite()).then_some((p, dp))
-        })() else {
+        let (p, dp) = eos_cg::pressure_at(t, density, x);
+        if !(p.is_finite() && dp.is_finite()) {
             previous = None;
             continue;
-        };
+        }
         let residual = p - target;
         if let Some((prev_density, prev_residual)) = previous {
             if residual * prev_residual < 0.0 {
@@ -348,6 +346,7 @@ fn interpolate_temperature(lower: SingleCandidate, upper: SingleCandidate) -> f6
     }
 }
 
+#[allow(clippy::too_many_arguments)]
 fn single_phase(
     density: f64,
     target_v: f64,
@@ -394,9 +393,7 @@ fn single_phase(
     };
     for _ in 0..MAX_ROOT_ITERATIONS {
         let temperature = interpolate_temperature(lower, upper);
-        let Some(candidate) = single_evaluate(temperature, density, target_u, x) else {
-            return None;
-        };
+        let candidate = single_evaluate(temperature, density, target_u, x)?;
         if candidate.energy_residual.abs() < best.energy_residual.abs() {
             best = candidate;
         }
@@ -476,7 +473,7 @@ fn saturation_phase(
 ) -> Option<(SatCandidate, f64, f64)> {
     let lower_pressure = (triple_pressure_bar + 1.0e-6).max(0.01);
     let upper_pressure = critical_pressure_bar - (critical_pressure_bar * 1.0e-8).max(1.0e-6);
-    if !(lower_pressure < upper_pressure) {
+    if lower_pressure >= upper_pressure {
         return None;
     }
     let mut previous: Option<SatCandidate> = None;
@@ -518,11 +515,8 @@ fn saturation_phase(
     };
     for _ in 0..MAX_ROOT_ITERATIONS {
         let pressure = 0.5 * (lower.pressure_bar + upper.pressure_bar);
-        let Some(candidate) =
-            saturation_candidate(pressure, target_v, target_u, x, triple_t, t_crit, guess)
-        else {
-            return None;
-        };
+        let candidate =
+            saturation_candidate(pressure, target_v, target_u, x, triple_t, t_crit, guess)?;
         guess = Some(candidate.temperature);
         if candidate.physical && candidate.volume_residual.abs() < best.volume_residual.abs() {
             best = candidate;

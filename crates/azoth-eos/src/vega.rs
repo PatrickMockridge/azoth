@@ -321,7 +321,7 @@ pub fn solve_density_for_phase(t: f64, p: f64, liquid: bool) -> Result<f64, f64>
     let mut nfail = 0;
     let mut ifail = 0;
     for it in 1..=50 {
-        if vlog < -7.0 || vlog > 100.0 || it == 20 || it == 30 || it == 40 || ifail == 1 {
+        if !(-7.0..=100.0).contains(&vlog) || it == 20 || it == 30 || it == 40 || ifail == 1 {
             ifail = 0;
             if nfail > 2 {
                 return Err(ideal);
