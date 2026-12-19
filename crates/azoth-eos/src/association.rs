@@ -1697,19 +1697,10 @@ impl Association {
     }
 }
 
-/// Solve `A x = b` for several right-hand sides at once, in place.
-///
-/// The association kernel's Jacobian is the only dense solve in this crate, and it is
-/// `sites x sites` - a handful - which is why it is written here rather than taken as a
-/// dependency. NeqSim uses EJML for the same solve. The factorization is shared across the
-/// right-hand sides because the implicit derivatives are one solve each against the *same*
-/// matrix, which is also why `A` is not consumed: elimination runs on a copy.
-///
-/// Returns `false` on a singular matrix, leaving `rhs` untouched, so a caller reports an
-/// undefined derivative rather than a wrong one.
 /// The Anderson mixing coefficients, `(G^T G + 1e-10 I) gamma = G^T g`.
 ///
 /// `G` carries the last `hist_len` residual differences as rows of length `sites`.
+#[allow(clippy::needless_range_loop)]
 fn anderson_least_squares(
     g_matrix: &[Vec<f64>],
     g_vec: &[f64],
@@ -1775,6 +1766,16 @@ fn anderson_least_squares(
     gamma
 }
 
+/// Solve `A x = b` for several right-hand sides at once, in place.
+///
+/// The association kernel's Jacobian is the only dense solve in this crate, and it is
+/// `sites x sites` - a handful - which is why it is written here rather than taken as a
+/// dependency. NeqSim uses EJML for the same solve. The factorization is shared across the
+/// right-hand sides because the implicit derivatives are one solve each against the *same*
+/// matrix, which is also why `A` is not consumed: elimination runs on a copy.
+///
+/// Returns `false` on a singular matrix, leaving `rhs` untouched, so a caller reports an
+/// undefined derivative rather than a wrong one.
 fn solve_many(a: &[f64], rhs: &mut [Vec<f64>], n: usize) -> bool {
     let mut lu = a.to_vec();
     for col in 0..n {
