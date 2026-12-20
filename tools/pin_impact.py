@@ -125,11 +125,14 @@ def literals_at(
     """The file's numeric literals at a revision, or None when the file is not there."""
     key = (rev, path)
     if key not in cache:
-        present = subprocess.run(
-            ["git", "-C", str(checkout), "cat-file", "-e", f"{rev}:{path}"],
-            capture_output=True,
-            check=False,
-        ).returncode == 0
+        present = (
+            subprocess.run(
+                ["git", "-C", str(checkout), "cat-file", "-e", f"{rev}:{path}"],
+                capture_output=True,
+                check=False,
+            ).returncode
+            == 0
+        )
         text = git(checkout, "show", f"{rev}:{path}") if present else ""
         cache[key] = None if not text else sorted(m.group() for m in LITERAL.finditer(text))
     return cache[key]

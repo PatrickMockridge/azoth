@@ -98,6 +98,7 @@ def _solve_association(
         ia, ib = comp_of(a), comp_of(b)
         sa = components[ia].scheme
         sb = components[ib].scheme
+        # claim-ok: test_python_and_rust_agree
         assert sa is not None and sb is not None
         if ia == ib:
             return _within(sa, local_site(a), local_site(b))
