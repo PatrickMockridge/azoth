@@ -211,10 +211,10 @@ impl PcsaftaAssociation {
                     let site = self.offsets[component_index] + local;
                     let old = sites[site];
                     let mut sum = 0.0;
-                    for partner_component in 0..self.components.len() {
+                    for (partner_component, &partner_fraction) in x.iter().enumerate() {
                         for partner in self.sites_of(partner_component) {
                             if self.allowed(site, partner) {
-                                sum += x[partner_component]
+                                sum += partner_fraction
                                     * sites[partner]
                                     * delta[site * count + partner];
                             }
