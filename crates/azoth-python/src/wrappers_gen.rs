@@ -8561,6 +8561,32 @@ pub fn srk_cpa_statoil_anderson_phase(
     .map_err(|e| to_pyerr(py, e))
 }
 
+/// Statoil SRK-CPA phase state (site-reduced Anderson site fractions).
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (components, T, P, z, compressed_phase))]
+#[pyo3(text_signature = "(components, T, P, z, compressed_phase)")]
+#[allow(non_snake_case)] // symbols from the published equation
+pub fn srk_cpa_statoil_anderson_reduced_phase(
+    py: Python<'_>,
+    components: Vec<String>,
+    T: f64,
+    P: f64,
+    z: Vec<f64>,
+    compressed_phase: &str,
+) -> PyResult<crate::transport_gen::PySrkCpaStatoilAndersonReducedPhaseResult> {
+    azoth_eos::srk_cpa_statoil_anderson_reduced_phase::srk_cpa_statoil_anderson_reduced_phase(
+        &components,
+        kelvins(T),
+        pascals(P),
+        &z,
+        compressed_phase,
+    )
+    .map(|r| crate::transport_gen::PySrkCpaStatoilAndersonReducedPhaseResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
 /// Statoil SRK-CPA phase state.
 ///
 /// All arguments are SI magnitudes. See the module documentation for why.

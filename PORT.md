@@ -9,7 +9,7 @@ Do not edit. A row is checked when every class it names is named by a spec.
 
 ## Tier 4 — batch 4.1 (9682 loc)
 
-- [ ] [L] [solver] CPA — `CPAMixingRuleHandler`, `ComponentPrCPA`, `ComponentSrkCPA`, `ComponentSrkCPAMM`, `ComponentSrkCPAs`, `ComponentUMRCPA`, `PhaseSrkCPABroydenImplicit`, `PhaseSrkCPAandersonMixing`, `PhaseSrkCPAandersonReduced`, `PhaseSrkCPAfullyImplicit`, `PhaseSrkCPAfullyImplicitReduced`, `PhaseSrkCPAreduced`, `PhaseSrkCPAs`, `SystemPrCPA`, `SystemSrkCPA`, `SystemSrkCPAs`, `SystemSrkCPAstatoil`, `SystemSrkCPAstatoilAndersonMixing`, `SystemSrkCPAstatoilAndersonReduced`, `SystemSrkCPAstatoilBroydenImplicit`, `SystemSrkCPAstatoilFullyImplicit`, `SystemSrkCPAstatoilFullyImplicitReduced`, `SystemSrkCPAstatoilReduced` (10/23 covered)
+- [ ] [L] [solver] CPA — `CPAMixingRuleHandler`, `ComponentPrCPA`, `ComponentSrkCPA`, `ComponentSrkCPAMM`, `ComponentSrkCPAs`, `ComponentUMRCPA`, `PhaseSrkCPABroydenImplicit`, `PhaseSrkCPAandersonMixing`, `PhaseSrkCPAandersonReduced`, `PhaseSrkCPAfullyImplicit`, `PhaseSrkCPAfullyImplicitReduced`, `PhaseSrkCPAreduced`, `PhaseSrkCPAs`, `SystemPrCPA`, `SystemSrkCPA`, `SystemSrkCPAs`, `SystemSrkCPAstatoil`, `SystemSrkCPAstatoilAndersonMixing`, `SystemSrkCPAstatoilAndersonReduced`, `SystemSrkCPAstatoilBroydenImplicit`, `SystemSrkCPAstatoilFullyImplicit`, `SystemSrkCPAstatoilFullyImplicitReduced`, `SystemSrkCPAstatoilReduced` (12/23 covered)
 
 ## Tier 4 — batch 4.2 (3458 loc)
 

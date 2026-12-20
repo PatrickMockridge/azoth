@@ -8378,6 +8378,30 @@ impl CalcResult for SrkCpaStatoilAndersonPhaseResult {
     }
 }
 
+/// Result of `eos.srk_cpa_statoil_anderson_reduced_phase`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct SrkCpaStatoilAndersonReducedPhaseResult {
+    /// The compressibility factor at the chosen root.
+    pub z_factor: f64,
+    /// The fugacity coefficients, as logarithms, one per component.
+    pub ln_phi: Vec<f64>,
+    /// The residual enthalpy, real minus ideal gas at the same state.
+    pub h_res: MolarEnergy,
+    /// The residual entropy, real minus ideal gas at the same state.
+    pub s_res: MolarHeatCapacity,
+    /// Caveats.
+    pub warnings: Vec<Warning>,
+}
+
+impl CalcResult for SrkCpaStatoilAndersonReducedPhaseResult {
+    const CALC_ID: &'static str = "eos.srk_cpa_statoil_anderson_reduced_phase";
+    const FIELDS: &'static [&'static str] = &["z_factor", "ln_phi", "h_res", "s_res", "warnings"];
+
+    fn warnings(&self) -> &[Warning] {
+        &self.warnings
+    }
+}
+
 /// Result of `eos.pr_cpa_phase`.
 #[derive(Debug, Clone, PartialEq)]
 pub struct PrCpaPhaseResult {

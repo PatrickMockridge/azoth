@@ -4281,6 +4281,19 @@ lead = "azoth-lead-core"
 skills = []
 
 [[id]]
+id = "eos.srk_cpa_statoil_anderson_reduced_phase"
+name = "Statoil SRK-CPA phase state (site-reduced Anderson site fractions)"
+kind = "model"
+namespace = "eos"
+summary = "Statoil SRK-CPA phase state (site-reduced Anderson site fractions)"
+summary_source = "name"
+verification = "partially_verified"
+source_standard = "Kontogeorgis, G. M. et al. (1996)"
+group = "core"
+lead = "azoth-lead-core"
+skills = []
+
+[[id]]
 id = "eos.srk_cpa_statoil_phase"
 name = "Statoil SRK-CPA phase state"
 kind = "model"

@@ -360,6 +360,7 @@
   - [Soave-Redlich-Kwong CPA phase state](./eos/srk_cpa_phase.md)
   - [Simplified SRK-CPA phase state](./eos/srk_cpa_simplified_phase.md)
   - [Statoil SRK-CPA phase state (Anderson site fractions)](./eos/srk_cpa_statoil_anderson_phase.md)
+  - [Statoil SRK-CPA phase state (site-reduced Anderson site fractions)](./eos/srk_cpa_statoil_anderson_reduced_phase.md)
   - [Statoil SRK-CPA phase state](./eos/srk_cpa_statoil_phase.md)
   - [SRK Mathias-Copeman phase state](./eos/srk_matcop_phase.md)
   - [SRK Peneloux phase state](./eos/srk_peneloux_phase.md)

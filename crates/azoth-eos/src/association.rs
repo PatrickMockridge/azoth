@@ -816,6 +816,17 @@ pub enum SiteSolver {
     Nested,
     /// Anderson-accelerated simultaneous substitution with a Newton fallback.
     Anderson,
+    /// Anderson acceleration on sites grouped into equivalent types, with a Newton
+    /// fallback; no reduction takes the nested path.
+    AndersonReduced,
+}
+
+/// Equivalent association sites collapsed into types.
+struct SiteTypes {
+    site_to_type: Vec<usize>,
+    rep_site: Vec<usize>,
+    multiplicity: Vec<usize>,
+    component: Vec<usize>,
 }
 
 /// The converged site fractions and the energies they carry.
@@ -855,12 +866,8 @@ pub const SOLVE_TOLERANCE: f64 = 1.0e-12;
 pub const MAX_SWEEPS: usize = 15;
 
 impl Association {
-    /// The association strength matrix, `Delta_ij = bond(i,j) deltaNog_ij g`.
-    ///
-    /// NeqSim builds this once per state in `initCPAMatrix` and reuses it for the solve
-    /// and for every derivative, which is why it is returned rather than recomputed.
-    #[must_use]
-    pub fn delta_matrix(&self, covolumes: &[f64], t: f64, rdf: &Rdf) -> Vec<f64> {
+    /// `deltaNog_ij` with no distribution function, zero for a pair that does not bond.
+    fn delta_nog_matrix(&self, covolumes: &[f64], t: f64) -> Vec<f64> {
         let n = self.site_count();
         let mut delta = vec![0.0; n * n];
         for i in 0..n {
@@ -877,10 +884,22 @@ impl Association {
                     covolumes[cj],
                     self.cross_rule(ci, cj),
                     t,
-                ) * rdf.g;
+                );
             }
         }
         delta
+    }
+
+    /// The association strength matrix, `Delta_ij = bond(i,j) deltaNog_ij g`.
+    ///
+    /// NeqSim builds this once per state in `initCPAMatrix` and reuses it for the solve
+    /// and for every derivative, which is why it is returned rather than recomputed.
+    #[must_use]
+    pub fn delta_matrix(&self, covolumes: &[f64], t: f64, rdf: &Rdf) -> Vec<f64> {
+        self.delta_nog_matrix(covolumes, t)
+            .into_iter()
+            .map(|value| value * rdf.g)
+            .collect()
     }
 
     /// Solve for the site fractions and evaluate the association energy.
@@ -944,7 +963,8 @@ impl Association {
         }
 
         let rdf = Rdf::with_form(covolumes, moles, v, self.rdf_form);
-        let delta = self.delta_matrix(covolumes, t, &rdf);
+        let delta_nog = self.delta_nog_matrix(covolumes, t);
+        let delta: Vec<f64> = delta_nog.iter().map(|value| value * rdf.g).collect();
         // `K_ij = n_j Delta_ij / V`, so that `sum_j K_ij X_j` is `S_i` and the fixed point
         // `X_i = 1/(1 + S_i)` is NeqSim's `solveX2`.
         //
@@ -961,31 +981,11 @@ impl Association {
         }
 
         let (x, iterations, converged, refined) = match solver {
-            SiteSolver::Nested => {
-                // Successive substitution, Gauss-Seidel: the site written this sweep is
-                // visible to the rest of the sweep, which is NeqSim's in-place update.
-                let mut x = vec![1.0; sites];
-                let mut iterations = 0;
-                let mut converged = false;
-                while iterations < MAX_SWEEPS {
-                    iterations += 1;
-                    let mut error = 0.0;
-                    for i in 0..sites {
-                        let old = x[i];
-                        let sum: f64 = (0..sites).map(|j| klk[i * sites + j] * x[j]).sum();
-                        let new = 1.0 / (1.0 + sum);
-                        x[i] = new;
-                        error += ((old - new) / new).abs();
-                    }
-                    if error < SOLVE_TOLERANCE {
-                        converged = true;
-                        break;
-                    }
-                }
-                let refined = self.newton_refine(&mut x, &klk, sites);
-                (x, iterations, converged, refined)
-            }
+            SiteSolver::Nested => self.solve_nested(&klk, sites),
             SiteSolver::Anderson => self.solve_anderson(&klk, sites),
+            SiteSolver::AndersonReduced => {
+                self.solve_anderson_reduced(&klk, &delta, &delta_nog, moles, v, sites)
+            }
         };
 
         // `A_assoc/(RT) = sum_i n_i sum_{A in i} (ln X_A - X_A/2 + 1/2)`.
@@ -1030,6 +1030,33 @@ impl Association {
         })
     }
 
+    /// Successive substitution, Gauss-Seidel, then Newton refinement: NeqSim's `solveX`.
+    ///
+    /// The site written this sweep is visible to the rest of the sweep, which is NeqSim's
+    /// in-place update.
+    fn solve_nested(&self, klk: &[f64], sites: usize) -> (Vec<f64>, usize, bool, bool) {
+        let mut x = vec![1.0; sites];
+        let mut iterations = 0;
+        let mut converged = false;
+        while iterations < MAX_SWEEPS {
+            iterations += 1;
+            let mut error = 0.0;
+            for i in 0..sites {
+                let old = x[i];
+                let sum: f64 = (0..sites).map(|j| klk[i * sites + j] * x[j]).sum();
+                let new = 1.0 / (1.0 + sum);
+                x[i] = new;
+                error += ((old - new) / new).abs();
+            }
+            if error < SOLVE_TOLERANCE {
+                converged = true;
+                break;
+            }
+        }
+        let refined = self.newton_refine(&mut x, klk, sites);
+        (x, iterations, converged, refined)
+    }
+
     /// Anderson-accelerated simultaneous substitution, NeqSim's `solveXAnderson`.
     ///
     /// The fixed point is the same one the nested solver uses, evaluated simultaneously
@@ -1039,10 +1066,6 @@ impl Association {
     /// `1e-10` diagonal regularization. If thirty steps do not meet the tolerance, the
     /// fractions are Newton-refined exactly as the nested path does.
     fn solve_anderson(&self, klk: &[f64], sites: usize) -> (Vec<f64>, usize, bool, bool) {
-        const ANDERSON_M: usize = 3;
-        const MAX_INNER_ITERS: usize = 30;
-        const INNER_TOL: f64 = 1.0e-12;
-
         let mut x = vec![1.0; sites];
         for _ in 0..10 {
             let mut error = 0.0;
@@ -1057,67 +1080,111 @@ impl Association {
                 break;
             }
         }
-
-        let mut g_hist = vec![vec![0.0; sites]; ANDERSON_M];
-        let mut x_hist = vec![vec![0.0; sites]; ANDERSON_M];
-        let mut g_prev = vec![0.0; sites];
-        let mut x_prev = vec![0.0; sites];
-        let mut hist_len = 0usize;
-        let mut has_prev = false;
-        let mut iterations = 0usize;
-
-        for _ in 0..MAX_INNER_ITERS {
-            iterations += 1;
-            let mut f_x = vec![0.0; sites];
-            let mut g_curr = vec![0.0; sites];
-            let mut max_g = 0.0f64;
-            for k in 0..sites {
-                let sum: f64 = (0..sites).map(|j| klk[k * sites + j] * x[j]).sum();
-                f_x[k] = 1.0 / (1.0 + sum);
-                g_curr[k] = f_x[k] - x[k];
-                max_g = max_g.max(g_curr[k].abs());
-            }
-            if max_g < INNER_TOL {
-                return (x, iterations, true, false);
-            }
-
-            let x_new = if has_prev {
-                // NeqSim's history slot is `hist_len < m ? hist_len : hist_len % m`;
-                // once full, `hist_len` stays `m`, so the slot is zero.
-                let slot = if hist_len < ANDERSON_M {
-                    hist_len
-                } else {
-                    hist_len % ANDERSON_M
-                };
-                for k in 0..sites {
-                    g_hist[slot][k] = g_curr[k] - g_prev[k];
-                    x_hist[slot][k] = x[k] - x_prev[k];
-                }
-                if hist_len < ANDERSON_M {
-                    hist_len += 1;
-                }
-                let gamma = anderson_least_squares(&g_hist, &g_curr, sites, hist_len);
-                let mut next = vec![0.0; sites];
-                for k in 0..sites {
-                    let mut value = x[k] + g_curr[k];
-                    for i in 0..hist_len {
-                        value -= gamma[i] * (x_hist[i][k] + g_hist[i][k]);
-                    }
-                    next[k] = value.clamp(1.0e-15, 1.0);
-                }
-                next
-            } else {
-                f_x
-            };
-
-            g_prev.clone_from(&g_curr);
-            x_prev.clone_from(&x);
-            has_prev = true;
-            x = x_new;
+        let (x, iterations, converged) = anderson_mix(klk, sites, x);
+        if converged {
+            return (x, iterations, true, false);
         }
-
+        let mut x = x;
         let refined = self.newton_refine(&mut x, klk, sites);
         (x, iterations, refined, true)
+    }
+
+    /// Site-reduced Anderson acceleration, NeqSim's `solveXAndersonReduced`.
+    ///
+    /// Sites on one component with identical `deltaNog` rows are grouped into types with
+    /// multiplicities, the fixed point is solved in that reduced space, and the result is
+    /// expanded back to all sites. When no grouping is possible the nested solver runs,
+    /// which is NeqSim's parent-class fallback.
+    fn solve_anderson_reduced(
+        &self,
+        klk: &[f64],
+        delta: &[f64],
+        delta_nog: &[f64],
+        moles: &[f64],
+        v: f64,
+        sites: usize,
+    ) -> (Vec<f64>, usize, bool, bool) {
+        let types = self.site_types(delta_nog, sites);
+        let p = types.rep_site.len();
+        if p == 0 || p == sites {
+            return self.solve_nested(klk, sites);
+        }
+
+        let mut klk_red = vec![0.0; p * p];
+        for a in 0..p {
+            let rep_a = types.rep_site[a];
+            for b in 0..p {
+                let rep_b = types.rep_site[b];
+                klk_red[a * p + b] = types.multiplicity[b] as f64
+                    * moles[types.component[b]]
+                    * delta[rep_a * sites + rep_b]
+                    / v;
+            }
+        }
+
+        let mut x_full = vec![0.5; sites];
+        for _ in 0..10 {
+            let mut error = 0.0;
+            for i in 0..sites {
+                let old = x_full[i];
+                let sum: f64 = (0..sites).map(|j| klk[i * sites + j] * x_full[j]).sum();
+                let new = 1.0 / (1.0 + sum);
+                x_full[i] = new;
+                error += ((old - new) / new).abs();
+            }
+            if error < SOLVE_TOLERANCE {
+                break;
+            }
+        }
+        let x_type: Vec<f64> = (0..p).map(|t| x_full[types.rep_site[t]]).collect();
+        let (x_type, iterations, converged) = anderson_mix(&klk_red, p, x_type);
+        let expand = |x_type: &[f64]| -> Vec<f64> {
+            (0..sites).map(|i| x_type[types.site_to_type[i]]).collect()
+        };
+        if converged {
+            return (expand(&x_type), iterations, true, false);
+        }
+        let mut x_full = expand(&x_type);
+        let refined = self.newton_refine(&mut x_full, klk, sites);
+        (x_full, iterations, refined, true)
+    }
+
+    /// NeqSim's `buildSiteTypeMap`: equivalent sites share a component and a `deltaNog`
+    /// row within `1e-30`; type order is first-seen site order.
+    fn site_types(&self, delta_nog: &[f64], sites: usize) -> SiteTypes {
+        let mut types = SiteTypes {
+            site_to_type: vec![0; sites],
+            rep_site: Vec::new(),
+            multiplicity: Vec::new(),
+            component: Vec::new(),
+        };
+        for i in 0..sites {
+            let ci = self.component_of_site(i);
+            let mut matched = false;
+            for t in 0..types.rep_site.len() {
+                if ci != types.component[t] {
+                    continue;
+                }
+                let rep = types.rep_site[t];
+                let identical = (0..sites).all(|j| {
+                    (delta_nog[i * sites + j] - delta_nog[rep * sites + j]).abs() <= 1.0e-30
+                });
+                if identical {
+                    types.site_to_type[i] = t;
+                    types.multiplicity[t] += 1;
+                    matched = true;
+                    break;
+                }
+            }
+            if !matched {
+                let t = types.rep_site.len();
+                types.rep_site.push(i);
+                types.multiplicity.push(1);
+                types.component.push(ci);
+                types.site_to_type[i] = t;
+            }
+        }
+        types
     }
 
     /// Newton-refine the site fractions in place, returning whether it converged on a
@@ -1695,6 +1762,74 @@ impl Association {
             d2_helmholtz_dv_dt,
         })
     }
+}
+
+/// Anderson-accelerated simultaneous substitution on the fixed point
+/// `x_k = 1 / (1 + sum_j klk_kj x_j)`: depth-3 history, `1e-12` tolerance, thirty steps.
+fn anderson_mix(klk: &[f64], dim: usize, mut x: Vec<f64>) -> (Vec<f64>, usize, bool) {
+    const ANDERSON_M: usize = 3;
+    const MAX_INNER_ITERS: usize = 30;
+    const INNER_TOL: f64 = 1.0e-12;
+
+    let mut g_hist = vec![vec![0.0; dim]; ANDERSON_M];
+    let mut x_hist = vec![vec![0.0; dim]; ANDERSON_M];
+    let mut g_prev = vec![0.0; dim];
+    let mut x_prev = vec![0.0; dim];
+    let mut hist_len = 0usize;
+    let mut has_prev = false;
+    let mut iterations = 0usize;
+
+    for _ in 0..MAX_INNER_ITERS {
+        iterations += 1;
+        let mut f_x = vec![0.0; dim];
+        let mut g_curr = vec![0.0; dim];
+        let mut max_g = 0.0f64;
+        for k in 0..dim {
+            let sum: f64 = (0..dim).map(|j| klk[k * dim + j] * x[j]).sum();
+            f_x[k] = 1.0 / (1.0 + sum);
+            g_curr[k] = f_x[k] - x[k];
+            max_g = max_g.max(g_curr[k].abs());
+        }
+        if max_g < INNER_TOL {
+            return (x, iterations, true);
+        }
+
+        let x_new = if has_prev {
+            // NeqSim's history slot is `hist_len < m ? hist_len : hist_len % m`;
+            // once full, `hist_len` stays `m`, so the slot is zero.
+            let slot = if hist_len < ANDERSON_M {
+                hist_len
+            } else {
+                hist_len % ANDERSON_M
+            };
+            for k in 0..dim {
+                g_hist[slot][k] = g_curr[k] - g_prev[k];
+                x_hist[slot][k] = x[k] - x_prev[k];
+            }
+            if hist_len < ANDERSON_M {
+                hist_len += 1;
+            }
+            let gamma = anderson_least_squares(&g_hist, &g_curr, dim, hist_len);
+            let mut next = vec![0.0; dim];
+            for k in 0..dim {
+                let mut value = x[k] + g_curr[k];
+                for i in 0..hist_len {
+                    value -= gamma[i] * (x_hist[i][k] + g_hist[i][k]);
+                }
+                next[k] = value.clamp(1.0e-15, 1.0);
+            }
+            next
+        } else {
+            f_x
+        };
+
+        g_prev.clone_from(&g_curr);
+        x_prev.clone_from(&x);
+        has_prev = true;
+        x = x_new;
+    }
+
+    (x, iterations, false)
 }
 
 /// The Anderson mixing coefficients, `(G^T G + 1e-10 I) gamma = G^T g`.
@@ -2593,6 +2728,61 @@ mod tests {
             (nested.d_helmholtz_dv - anderson.d_helmholtz_dv).abs()
                 < 1.0e-8 * nested.d_helmholtz_dv.abs().max(1.0)
         );
+    }
+
+    #[test]
+    fn reduced_anderson_and_nested_converge_to_the_same_site_fractions() {
+        let four_c = Association::new(
+            vec![AssociationComponent {
+                scheme: SiteScheme::FourC,
+                energy: 16655.0,
+                volume: 0.0692,
+            }],
+            Vec::new(),
+        )
+        .unwrap();
+        let delta_nog = four_c.delta_nog_matrix(&[4.0e-5], 300.0);
+        assert_eq!(four_c.site_types(&delta_nog, 4).rep_site.len(), 2);
+        let nested = four_c.solve(&[4.0e-5], &[1.0], 1.0e-4, 300.0).unwrap();
+        let reduced = four_c
+            .solve_with(
+                &[4.0e-5],
+                &[1.0],
+                1.0e-4,
+                300.0,
+                SiteSolver::AndersonReduced,
+            )
+            .unwrap();
+        for (a, b) in nested.fractions.iter().zip(&reduced.fractions) {
+            assert!((a - b).abs() < 1.0e-10, "nested {a} vs reduced {b}");
+        }
+        assert!(
+            (nested.d_helmholtz_dv - reduced.d_helmholtz_dv).abs()
+                < 1.0e-8 * nested.d_helmholtz_dv.abs().max(1.0)
+        );
+
+        let two_b = Association::new(
+            vec![AssociationComponent {
+                scheme: SiteScheme::TwoB,
+                energy: 22000.0,
+                volume: 0.03,
+            }],
+            Vec::new(),
+        )
+        .unwrap();
+        let delta_nog = two_b.delta_nog_matrix(&[4.0e-5], 300.0);
+        assert_eq!(two_b.site_types(&delta_nog, 2).rep_site.len(), 2);
+        let nested = two_b.solve(&[4.0e-5], &[1.0], 1.0e-4, 300.0).unwrap();
+        let reduced = two_b
+            .solve_with(
+                &[4.0e-5],
+                &[1.0],
+                1.0e-4,
+                300.0,
+                SiteSolver::AndersonReduced,
+            )
+            .unwrap();
+        assert_eq!(nested.fractions, reduced.fractions);
     }
 
     #[test]
