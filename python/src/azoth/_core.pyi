@@ -6145,6 +6145,14 @@ class SrkCpaSimplifiedPhaseResult:
     warnings: list[Warning]
 
 @final
+class SrkCpaStatoilAndersonPhaseResult:
+    z_factor: float
+    ln_phi: list[float]
+    h_res: Qty
+    s_res: Qty
+    warnings: list[Warning]
+
+@final
 class SrkCpaStatoilPhaseResult:
     z_factor: float
     ln_phi: list[float]
@@ -12761,6 +12769,13 @@ def srk_cpa_simplified_phase(
     z: list[float],
     compressed_phase: str,
 ) -> SrkCpaSimplifiedPhaseResult: ...
+def srk_cpa_statoil_anderson_phase(
+    components: list[str],
+    T: float,
+    P: float,
+    z: list[float],
+    compressed_phase: str,
+) -> SrkCpaStatoilAndersonPhaseResult: ...
 def srk_cpa_statoil_phase(
     components: list[str],
     T: float,

@@ -804,6 +804,20 @@ pub fn delta_nog(
     }
 }
 
+/// Which site-fraction solver a phase runs.
+///
+/// NeqSim's `PhaseSrkCPAs` takes the successive-substitution and Newton path; its
+/// `PhaseSrkCPAandersonMixing` subclass solves the same fixed point with Anderson
+/// acceleration. Both converge to the same equations, so this selects the iteration
+/// only.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum SiteSolver {
+    /// Successive substitution followed by Newton refinement.
+    Nested,
+    /// Anderson-accelerated simultaneous substitution with a Newton fallback.
+    Anderson,
+}
+
 /// The converged site fractions and the energies they carry.
 #[derive(Debug, Clone, PartialEq)]
 pub struct SiteState {
@@ -880,6 +894,21 @@ impl Association {
     /// * [`AzothError::InvalidInput`] if the state vectors are not one entry per component.
     /// * [`AzothError::OutOfRange`] if `t` or `v` is not positive.
     pub fn solve(&self, covolumes: &[f64], moles: &[f64], v: f64, t: f64) -> Result<SiteState> {
+        self.solve_with(covolumes, moles, v, t, SiteSolver::Nested)
+    }
+
+    /// The same solve under a chosen site-fraction iteration.
+    ///
+    /// # Errors
+    /// As [`Self::solve`].
+    pub fn solve_with(
+        &self,
+        covolumes: &[f64],
+        moles: &[f64],
+        v: f64,
+        t: f64,
+        solver: SiteSolver,
+    ) -> Result<SiteState> {
         let n = self.len();
         for (field, given) in [("covolumes", covolumes.len()), ("moles", moles.len())] {
             if given != n {
@@ -931,28 +960,33 @@ impl Association {
             }
         }
 
-        // Successive substitution, Gauss-Seidel: the site written this sweep is visible to
-        // the rest of the sweep, which is NeqSim's in-place update.
-        let mut x = vec![1.0; sites];
-        let mut iterations = 0;
-        let mut converged = false;
-        while iterations < MAX_SWEEPS {
-            iterations += 1;
-            let mut error = 0.0;
-            for i in 0..sites {
-                let old = x[i];
-                let sum: f64 = (0..sites).map(|j| klk[i * sites + j] * x[j]).sum();
-                let new = 1.0 / (1.0 + sum);
-                x[i] = new;
-                error += ((old - new) / new).abs();
+        let (x, iterations, converged, refined) = match solver {
+            SiteSolver::Nested => {
+                // Successive substitution, Gauss-Seidel: the site written this sweep is
+                // visible to the rest of the sweep, which is NeqSim's in-place update.
+                let mut x = vec![1.0; sites];
+                let mut iterations = 0;
+                let mut converged = false;
+                while iterations < MAX_SWEEPS {
+                    iterations += 1;
+                    let mut error = 0.0;
+                    for i in 0..sites {
+                        let old = x[i];
+                        let sum: f64 = (0..sites).map(|j| klk[i * sites + j] * x[j]).sum();
+                        let new = 1.0 / (1.0 + sum);
+                        x[i] = new;
+                        error += ((old - new) / new).abs();
+                    }
+                    if error < SOLVE_TOLERANCE {
+                        converged = true;
+                        break;
+                    }
+                }
+                let refined = self.newton_refine(&mut x, &klk, sites);
+                (x, iterations, converged, refined)
             }
-            if error < SOLVE_TOLERANCE {
-                converged = true;
-                break;
-            }
-        }
-
-        let refined = self.newton_refine(&mut x, &klk, sites);
+            SiteSolver::Anderson => self.solve_anderson(&klk, sites),
+        };
 
         // `A_assoc/(RT) = sum_i n_i sum_{A in i} (ln X_A - X_A/2 + 1/2)`.
         let helmholtz_rt: f64 = moles
@@ -994,6 +1028,96 @@ impl Association {
             d_helmholtz_dv,
             ln_phi,
         })
+    }
+
+    /// Anderson-accelerated simultaneous substitution, NeqSim's `solveXAnderson`.
+    ///
+    /// The fixed point is the same one the nested solver uses, evaluated simultaneously
+    /// rather than in place. The first ten Gauss-Seidel sweeps are NeqSim's
+    /// `solveX2(10)` warm start before the outer volume loop; the acceleration keeps the
+    /// last three residual and iterate differences and solves the normal equations with a
+    /// `1e-10` diagonal regularization. If thirty steps do not meet the tolerance, the
+    /// fractions are Newton-refined exactly as the nested path does.
+    fn solve_anderson(&self, klk: &[f64], sites: usize) -> (Vec<f64>, usize, bool, bool) {
+        const ANDERSON_M: usize = 3;
+        const MAX_INNER_ITERS: usize = 30;
+        const INNER_TOL: f64 = 1.0e-12;
+
+        let mut x = vec![1.0; sites];
+        for _ in 0..10 {
+            let mut error = 0.0;
+            for i in 0..sites {
+                let old = x[i];
+                let sum: f64 = (0..sites).map(|j| klk[i * sites + j] * x[j]).sum();
+                let new = 1.0 / (1.0 + sum);
+                x[i] = new;
+                error += ((old - new) / new).abs();
+            }
+            if error < SOLVE_TOLERANCE {
+                break;
+            }
+        }
+
+        let mut g_hist = vec![vec![0.0; sites]; ANDERSON_M];
+        let mut x_hist = vec![vec![0.0; sites]; ANDERSON_M];
+        let mut g_prev = vec![0.0; sites];
+        let mut x_prev = vec![0.0; sites];
+        let mut hist_len = 0usize;
+        let mut has_prev = false;
+        let mut iterations = 0usize;
+
+        for _ in 0..MAX_INNER_ITERS {
+            iterations += 1;
+            let mut f_x = vec![0.0; sites];
+            let mut g_curr = vec![0.0; sites];
+            let mut max_g = 0.0f64;
+            for k in 0..sites {
+                let sum: f64 = (0..sites).map(|j| klk[k * sites + j] * x[j]).sum();
+                f_x[k] = 1.0 / (1.0 + sum);
+                g_curr[k] = f_x[k] - x[k];
+                max_g = max_g.max(g_curr[k].abs());
+            }
+            if max_g < INNER_TOL {
+                return (x, iterations, true, false);
+            }
+
+            let x_new = if has_prev {
+                // NeqSim's history slot is `hist_len < m ? hist_len : hist_len % m`;
+                // once full, `hist_len` stays `m`, so the slot is zero.
+                let slot = if hist_len < ANDERSON_M {
+                    hist_len
+                } else {
+                    hist_len % ANDERSON_M
+                };
+                for k in 0..sites {
+                    g_hist[slot][k] = g_curr[k] - g_prev[k];
+                    x_hist[slot][k] = x[k] - x_prev[k];
+                }
+                if hist_len < ANDERSON_M {
+                    hist_len += 1;
+                }
+                let gamma = anderson_least_squares(&g_hist, &g_curr, sites, hist_len);
+                let mut next = vec![0.0; sites];
+                for k in 0..sites {
+                    let mut value = x[k] + g_curr[k];
+                    for i in 0..hist_len {
+                        value -= gamma[i] * (x_hist[i][k] + g_hist[i][k]);
+                    }
+                    next[k] = value.clamp(1.0e-15, 1.0);
+                }
+                next
+            } else {
+                f_x
+            };
+
+            g_prev.clone_from(&g_curr);
+            x_prev.clone_from(&x);
+            has_prev = true;
+            x = x_new;
+        }
+
+        let refined = self.newton_refine(&mut x, klk, sites);
+        (x, iterations, refined, true)
     }
 
     /// Newton-refine the site fractions in place, returning whether it converged on a
@@ -1571,6 +1695,75 @@ impl Association {
             d2_helmholtz_dv_dt,
         })
     }
+}
+
+/// The Anderson mixing coefficients, `(G^T G + 1e-10 I) gamma = G^T g`.
+///
+/// `G` carries the last `hist_len` residual differences as rows of length `sites`.
+#[allow(clippy::needless_range_loop)]
+fn anderson_least_squares(
+    g_matrix: &[Vec<f64>],
+    g_vec: &[f64],
+    sites: usize,
+    hist_len: usize,
+) -> Vec<f64> {
+    let mut gtg = vec![vec![0.0; hist_len]; hist_len];
+    for i in 0..hist_len {
+        for j in i..hist_len {
+            let mut dot = 0.0;
+            for k in 0..sites {
+                dot += g_matrix[i][k] * g_matrix[j][k];
+            }
+            gtg[i][j] = dot;
+            gtg[j][i] = dot;
+        }
+    }
+    let mut rhs = vec![0.0; hist_len];
+    for i in 0..hist_len {
+        let mut dot = 0.0;
+        for k in 0..sites {
+            dot += g_matrix[i][k] * g_vec[k];
+        }
+        rhs[i] = dot;
+    }
+    for i in 0..hist_len {
+        gtg[i][i] += 1.0e-10;
+    }
+    for col in 0..hist_len {
+        let mut max_row = col;
+        let mut max_val = gtg[col][col].abs();
+        for row in col + 1..hist_len {
+            let value = gtg[row][col].abs();
+            if value > max_val {
+                max_val = value;
+                max_row = row;
+            }
+        }
+        if max_val < 1.0e-30 {
+            return vec![0.0; hist_len];
+        }
+        if max_row != col {
+            gtg.swap(col, max_row);
+            rhs.swap(col, max_row);
+        }
+        let pivot = gtg[col][col];
+        for row in col + 1..hist_len {
+            let factor = gtg[row][col] / pivot;
+            for k in col + 1..hist_len {
+                gtg[row][k] -= factor * gtg[col][k];
+            }
+            rhs[row] -= factor * rhs[col];
+        }
+    }
+    let mut gamma = vec![0.0; hist_len];
+    for row in (0..hist_len).rev() {
+        let mut sum = rhs[row];
+        for k in row + 1..hist_len {
+            sum -= gtg[row][k] * gamma[k];
+        }
+        gamma[row] = sum / gtg[row][row];
+    }
+    gamma
 }
 
 /// Solve `A x = b` for several right-hand sides at once, in place.
@@ -2376,6 +2569,30 @@ mod tests {
             Vec::new(),
         );
         assert!(bad.is_err());
+    }
+
+    #[test]
+    fn anderson_and_nested_converge_to_the_same_site_fractions() {
+        let assoc = Association::new(
+            vec![AssociationComponent {
+                scheme: SiteScheme::FourC,
+                energy: 16655.0,
+                volume: 0.0692,
+            }],
+            Vec::new(),
+        )
+        .unwrap();
+        let nested = assoc.solve(&[4.0e-5], &[1.0], 1.0e-4, 300.0).unwrap();
+        let anderson = assoc
+            .solve_with(&[4.0e-5], &[1.0], 1.0e-4, 300.0, SiteSolver::Anderson)
+            .unwrap();
+        for (a, b) in nested.fractions.iter().zip(&anderson.fractions) {
+            assert!((a - b).abs() < 1.0e-10, "nested {a} vs Anderson {b}");
+        }
+        assert!(
+            (nested.d_helmholtz_dv - anderson.d_helmholtz_dv).abs()
+                < 1.0e-8 * nested.d_helmholtz_dv.abs().max(1.0)
+        );
     }
 
     #[test]

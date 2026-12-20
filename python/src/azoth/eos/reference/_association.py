@@ -488,7 +488,12 @@ class Association:
         return delta
 
     def solve(
-        self, covolumes: Sequence[float], moles: Sequence[float], v: float, t: float
+        self,
+        covolumes: Sequence[float],
+        moles: Sequence[float],
+        v: float,
+        t: float,
+        solver: str = "nested",
     ) -> SiteState:
         """Solve for the site fractions and evaluate the association energy.
 
@@ -545,24 +550,27 @@ class Association:
             for j in range(sites)
         ]
 
-        # Successive substitution, Gauss-Seidel: the site written this sweep is visible to
-        # the rest of the sweep, which is NeqSim's in-place update.
-        x = [1.0] * sites
-        iterations = 0
-        converged = False
-        while iterations < MAX_SWEEPS:
-            iterations += 1
-            error = 0.0
-            for i in range(sites):
-                old = x[i]
-                new = 1.0 / (1.0 + sum(klk[i * sites + j] * x[j] for j in range(sites)))
-                x[i] = new
-                error += abs((old - new) / new)
-            if error < SOLVE_TOLERANCE:
-                converged = True
-                break
+        if solver == "anderson":
+            x, iterations, converged, refined = _solve_anderson(klk, sites)
+        else:
+            # Successive substitution, Gauss-Seidel: the site written this sweep is visible
+            # to the rest of the sweep, which is NeqSim's in-place update.
+            x = [1.0] * sites
+            iterations = 0
+            converged = False
+            while iterations < MAX_SWEEPS:
+                iterations += 1
+                error = 0.0
+                for i in range(sites):
+                    old = x[i]
+                    new = 1.0 / (1.0 + sum(klk[i * sites + j] * x[j] for j in range(sites)))
+                    x[i] = new
+                    error += abs((old - new) / new)
+                if error < SOLVE_TOLERANCE:
+                    converged = True
+                    break
 
-        refined = _newton_refine(x, klk, sites)
+            refined = _newton_refine(x, klk, sites)
 
         # `A_assoc/(RT) = sum_i n_i sum_{A in i} (ln X_A - X_A/2 + 1/2)`.
         helmholtz_rt = sum(
@@ -1033,6 +1041,111 @@ def _solve_many_checked(jacobian: list[float], rhs: list[list[float]], sites: in
             "the site-fraction Jacobian is singular at this state, so the association's "
             "derivatives are not defined here",
         )
+
+
+def _anderson_least_squares(
+    g_matrix: list[list[float]], g_vec: list[float], sites: int, hist_len: int
+) -> list[float]:
+    """The Anderson mixing coefficients, ``(G^T G + 1e-10 I) gamma = G^T g``."""
+    gtg = [[0.0] * hist_len for _ in range(hist_len)]
+    for i in range(hist_len):
+        for j in range(i, hist_len):
+            dot = sum(g_matrix[i][k] * g_matrix[j][k] for k in range(sites))
+            gtg[i][j] = dot
+            gtg[j][i] = dot
+    rhs = [sum(g_matrix[i][k] * g_vec[k] for k in range(sites)) for i in range(hist_len)]
+    for i in range(hist_len):
+        gtg[i][i] += 1.0e-10
+    for col in range(hist_len):
+        max_row = col
+        max_val = abs(gtg[col][col])
+        for row in range(col + 1, hist_len):
+            value = abs(gtg[row][col])
+            if value > max_val:
+                max_val = value
+                max_row = row
+        if max_val < 1.0e-30:
+            return [0.0] * hist_len
+        if max_row != col:
+            gtg[col], gtg[max_row] = gtg[max_row], gtg[col]
+            rhs[col], rhs[max_row] = rhs[max_row], rhs[col]
+        pivot = gtg[col][col]
+        for row in range(col + 1, hist_len):
+            factor = gtg[row][col] / pivot
+            for k in range(col + 1, hist_len):
+                gtg[row][k] -= factor * gtg[col][k]
+            rhs[row] -= factor * rhs[col]
+    gamma = [0.0] * hist_len
+    for row in range(hist_len - 1, -1, -1):
+        total = rhs[row]
+        for k in range(row + 1, hist_len):
+            total -= gtg[row][k] * gamma[k]
+        gamma[row] = total / gtg[row][row]
+    return gamma
+
+
+def _solve_anderson(klk: Sequence[float], sites: int) -> tuple[list[float], int, bool, bool]:
+    """NeqSim's ``solveXAnderson``: Anderson-accelerated simultaneous substitution."""
+    anderson_m = 3
+    max_inner = 30
+    inner_tol = 1.0e-12
+
+    x = [1.0] * sites
+    for _ in range(10):
+        error = 0.0
+        for i in range(sites):
+            old = x[i]
+            new = 1.0 / (1.0 + sum(klk[i * sites + j] * x[j] for j in range(sites)))
+            x[i] = new
+            error += abs((old - new) / new)
+        if error < SOLVE_TOLERANCE:
+            break
+
+    g_hist = [[0.0] * sites for _ in range(anderson_m)]
+    x_hist = [[0.0] * sites for _ in range(anderson_m)]
+    g_prev = [0.0] * sites
+    x_prev = [0.0] * sites
+    hist_len = 0
+    has_prev = False
+    iterations = 0
+
+    for _ in range(max_inner):
+        iterations += 1
+        f_x = [0.0] * sites
+        g_curr = [0.0] * sites
+        max_g = 0.0
+        for k in range(sites):
+            total = sum(klk[k * sites + j] * x[j] for j in range(sites))
+            f_x[k] = 1.0 / (1.0 + total)
+            g_curr[k] = f_x[k] - x[k]
+            max_g = max(max_g, abs(g_curr[k]))
+        if max_g < inner_tol:
+            return x, iterations, True, False
+
+        if has_prev:
+            slot = hist_len if hist_len < anderson_m else hist_len % anderson_m
+            for k in range(sites):
+                g_hist[slot][k] = g_curr[k] - g_prev[k]
+                x_hist[slot][k] = x[k] - x_prev[k]
+            if hist_len < anderson_m:
+                hist_len += 1
+            gamma = _anderson_least_squares(g_hist, g_curr, sites, hist_len)
+            next_x = [0.0] * sites
+            for k in range(sites):
+                value = x[k] + g_curr[k]
+                for i in range(hist_len):
+                    value -= gamma[i] * (x_hist[i][k] + g_hist[i][k])
+                next_x[k] = min(1.0, max(1.0e-15, value))
+        else:
+            next_x = f_x
+
+        g_prev = g_curr
+        x_prev = list(x)
+        has_prev = True
+        x = next_x
+
+    refined = _newton_refine(x, klk, sites)
+    return x, iterations, refined, True
 
 
 def _newton_refine(x: list[float], klk: Sequence[float], sites: int) -> bool:

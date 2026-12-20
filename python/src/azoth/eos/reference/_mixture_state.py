@@ -1101,6 +1101,7 @@ def phase_state(
     x: list[float],
     *,
     liquid: bool,
+    site_solver: str = "nested",
 ) -> PhaseState:
     """One phase's state at a composition.
 
@@ -1139,7 +1140,8 @@ def phase_state(
         reduced,
         kij,
         x,
-        _associating_root(reduced, x, seed, a_mix, b_mix, liquid=liquid),
+        _associating_root(reduced, x, seed, a_mix, b_mix, liquid=liquid, site_solver=site_solver),
+        site_solver=site_solver,
     )
 
 
@@ -1384,6 +1386,7 @@ def _associating_root(
     b_mix: float,
     *,
     liquid: bool,
+    site_solver: str = "nested",
 ) -> float:
     """The root of an associating mixture's equation of state.
 
@@ -1413,7 +1416,7 @@ def _associating_root(
 
     def residual(z: float) -> float:
         v = z * r_t / pressure
-        state = association.solve(covolumes, x, v, reduced.t_kelvin)
+        state = association.solve(covolumes, x, v, reduced.t_kelvin, solver=site_solver)
         p_assoc = -r_t * state.d_helmholtz_dv
         return (
             z
@@ -1587,6 +1590,8 @@ def phase_state_at(
     kij: tuple[tuple[float, ...], ...],
     x: list[float],
     z: float,
+    *,
+    site_solver: str = "nested",
 ) -> PhaseState:
     """One phase's state, at a root the caller has already chosen.
 
@@ -1665,7 +1670,7 @@ def phase_state_at(
         r_t = R * reduced.t_kelvin
         covolumes = [b_i * r_t / reduced.pressure for b_i in b]
         v = z * r_t / reduced.pressure
-        kernel = reduced.association.solve(covolumes, x, v, reduced.t_kelvin)
+        kernel = reduced.association.solve(covolumes, x, v, reduced.t_kelvin, solver=site_solver)
         for i, addition in enumerate(kernel.ln_phi):
             ln_phi[i] += addition
         # **`-T d(A/RT)/dT`, with no `A/(RT)` beside it.** NeqSim's own departure is

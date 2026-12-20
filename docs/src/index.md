@@ -443,6 +443,7 @@ Five sections, and the difference between them is the point:
 - [`eos.span_wagner_eos_phase`](./eos/span_wagner_eos_phase.md) — Span-Wagner CO2 phase state on the requested root
 - [`eos.srk_cpa_phase`](./eos/srk_cpa_phase.md) — Soave-Redlich-Kwong CPA phase state
 - [`eos.srk_cpa_simplified_phase`](./eos/srk_cpa_simplified_phase.md) — Simplified SRK-CPA phase state
+- [`eos.srk_cpa_statoil_anderson_phase`](./eos/srk_cpa_statoil_anderson_phase.md) — Statoil SRK-CPA phase state (Anderson site fractions)
 - [`eos.srk_cpa_statoil_phase`](./eos/srk_cpa_statoil_phase.md) — Statoil SRK-CPA phase state
 - [`eos.srk_matcop_phase`](./eos/srk_matcop_phase.md) — SRK Mathias-Copeman phase state
 - [`eos.srk_peneloux_phase`](./eos/srk_peneloux_phase.md) — SRK Peneloux phase state

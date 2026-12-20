@@ -324,6 +324,7 @@
 //!   - specs/calcs/eos/srk_alpha_ab.toml
 //!   - specs/models/eos/srk_cpa_phase.toml
 //!   - specs/models/eos/srk_cpa_simplified_phase.toml
+//!   - specs/models/eos/srk_cpa_statoil_anderson_phase.toml
 //!   - specs/models/eos/srk_cpa_statoil_phase.toml
 //!   - specs/calcs/eos/srk_departure.toml
 //!   - specs/calcs/eos/srk_kappa.toml
@@ -4396,6 +4397,13 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
     ),
     ("eos.srk_cpa_simplified_phase", "P", "pressure"),
     ("eos.srk_cpa_simplified_phase", "z", "dimensionless"),
+    (
+        "eos.srk_cpa_statoil_anderson_phase",
+        "T",
+        "thermodynamic_temperature",
+    ),
+    ("eos.srk_cpa_statoil_anderson_phase", "P", "pressure"),
+    ("eos.srk_cpa_statoil_anderson_phase", "z", "dimensionless"),
     (
         "eos.srk_cpa_statoil_phase",
         "T",

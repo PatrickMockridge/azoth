@@ -23,7 +23,7 @@ use azoth_core::units::{Pressure, ThermodynamicTemperature};
 use azoth_core::{AzothError, Result};
 
 use crate::alpha_term::CpaAlpha;
-use crate::association::{R, RdfForm};
+use crate::association::{R, RdfForm, SiteSolver};
 use crate::databank;
 use crate::mixture::{Mixture, ReducedParameters, RootSide};
 use azoth_core::spec::ModelSpec;
@@ -103,6 +103,33 @@ pub(crate) fn cpa_phase(
     z: &[f64],
     compressed_phase: &str,
 ) -> Result<CpaPhaseState> {
+    cpa_phase_with_site_solver(
+        spec,
+        components,
+        family,
+        t,
+        p,
+        z,
+        compressed_phase,
+        SiteSolver::Nested,
+    )
+}
+
+/// The same phase state under a chosen site-fraction iteration.
+///
+/// # Errors
+/// As [`cpa_phase`].
+#[allow(clippy::too_many_arguments)] // The spec's declared inputs, the family and the solver.
+pub(crate) fn cpa_phase_with_site_solver(
+    spec: &ModelSpec,
+    components: &[String],
+    family: CpaPhaseFamily,
+    t: ThermodynamicTemperature,
+    p: Pressure,
+    z: &[f64],
+    compressed_phase: &str,
+    site_solver: SiteSolver,
+) -> Result<CpaPhaseState> {
     let mut warnings = Vec::new();
 
     azoth_core::range::apply_checks(
@@ -143,7 +170,7 @@ pub(crate) fn cpa_phase(
     let mixture = mixture
         .with_rdf_form(family.rdf_form)
         .with_cpa_alpha(family.cpa_alpha);
-    let state = phase_state_of(&mixture, t, p, z, side)?;
+    let state = phase_state_of_with_site_solver(&mixture, t, p, z, side, site_solver)?;
     warnings.extend(state.warnings);
     Ok(CpaPhaseState { warnings, ..state })
 }
@@ -218,6 +245,32 @@ pub(crate) fn phase_state_of(
 ) -> Result<CpaPhaseState> {
     let reduced = mixture.reduced_parameters(t, p)?;
     phase_state_of_reduced(mixture, &reduced, t, p, z, side)
+}
+
+/// The same with a chosen site-fraction iteration.
+///
+/// # Errors
+/// As [`phase_state_of`].
+pub(crate) fn phase_state_of_with_site_solver(
+    mixture: &Mixture,
+    t: ThermodynamicTemperature,
+    p: Pressure,
+    z: &[f64],
+    side: RootSide,
+    site_solver: SiteSolver,
+) -> Result<CpaPhaseState> {
+    let reduced = mixture.reduced_parameters(t, p)?;
+    let state = mixture.phase_state_with_site_solver(&reduced, z, side, site_solver)?;
+    let r_t = R * t.value;
+    Ok(CpaPhaseState {
+        z_factor: state.z,
+        ln_phi: state.ln_phi,
+        h_res: state.h_dep_rt * r_t,
+        s_res: state.s_dep_r * R,
+        cp_res: state.cp_dep_r * R,
+        molar_volume: state.z * r_t / p.value,
+        warnings: reduced.warnings.clone(),
+    })
 }
 
 /// The same phase state with the reduced parameters already formed, for a model that

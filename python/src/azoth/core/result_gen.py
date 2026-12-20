@@ -8290,6 +8290,28 @@ class SrkCpaSimplifiedPhaseResult(_HasWarnings):
 
 
 @dataclass(frozen=True, slots=True, eq=False)
+class SrkCpaStatoilAndersonPhaseResult(_HasWarnings):
+    """Result of ``eos.srk_cpa_statoil_anderson_phase``."""
+
+    CALC_ID: ClassVar[str] = "eos.srk_cpa_statoil_anderson_phase"
+
+    #: the compressibility factor at the chosen root
+    z_factor: float
+
+    #: the fugacity coefficients, as logarithms, at the chosen root
+    ln_phi: tuple[float, ...]
+
+    #: the residual enthalpy, real minus ideal gas at the same temperature, pressure and composition, including the association's `A/(RT) - T d(A/RT)/dT`
+    h_res: Q
+
+    #: the residual entropy, real minus ideal gas at the same state
+    s_res: Q
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
 class SrkCpaStatoilPhaseResult(_HasWarnings):
     """Result of ``eos.srk_cpa_statoil_phase``."""
 

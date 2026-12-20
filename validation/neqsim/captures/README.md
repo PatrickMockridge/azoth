@@ -4661,3 +4661,17 @@ cd validation/neqsim
 ../../tools/gated.sh java -cp .:neqsim-d9957c3.jar CpaBaseClassesProbe \
   > captures/cpa_base_classes_probe.tsv
 ```
+
+## CPA Anderson solver
+
+**`CpaAndersonProbe` compares `SystemSrkCPAstatoil` with
+`SystemSrkCPAstatoilAndersonMixing` at the same states.** It prints the classes,
+mixing rule, site fractions, volume, `Z`, `h_res`, `s_res`, fugacity coefficients
+and the Anderson solver's profiling counters. It uses the CPA-pin jar.
+
+```bash
+cd validation/neqsim
+../../tools/gated.sh javac -proc:none -cp neqsim-d9957c3.jar CpaAndersonProbe.java
+../../tools/gated.sh java -cp .:neqsim-d9957c3.jar CpaAndersonProbe \
+  > captures/cpa_anderson_probe.tsv
+```
