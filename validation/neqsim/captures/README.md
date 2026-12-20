@@ -4689,3 +4689,31 @@ cd validation/neqsim
 ../../tools/gated.sh java -cp .:neqsim-d9957c3.jar CpaAndersonReducedProbe \
   > captures/cpa_anderson_reduced_probe.tsv
 ```
+
+## CPA coupled solvers
+
+**`CpaCoupledSolversProbe` compares `SystemSrkCPAstatoil` with the four coupled
+systems at the same states.** It prints the classes, mixing rule, site fractions, volume,
+`Z`, `h_res`, `s_res`, the public `FCPA` and volume-derivative getters, and each solver's
+profiling counters.
+
+```bash
+cd validation/neqsim
+../../tools/gated.sh javac -proc:none -cp neqsim-d9957c3.jar CpaCoupledSolversProbe.java
+../../tools/gated.sh java -cp .:neqsim-d9957c3.jar CpaCoupledSolversProbe \
+  > captures/cpa_coupled_solvers_probe.tsv
+```
+
+## SystemPrCPA at the pin
+
+**`PrCpaSystemProbe` reads `SystemPrCPA` as a direct phase state** with CPA mixing rule
+10: its classes, the phase's site count, the fitted state, the association fields and the
+site fractions. At `d9957c3` the repaired PR-CPA association runs and matches
+`eos.pr_cpa_phase`.
+
+```bash
+cd validation/neqsim
+../../tools/gated.sh javac -proc:none -cp neqsim-d9957c3.jar PrCpaSystemProbe.java
+../../tools/gated.sh java -cp .:neqsim-d9957c3.jar PrCpaSystemProbe \
+  > captures/pr_cpa_system_probe.tsv
+```

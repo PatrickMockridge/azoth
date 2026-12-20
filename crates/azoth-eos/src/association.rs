@@ -822,11 +822,11 @@ pub enum SiteSolver {
 }
 
 /// Equivalent association sites collapsed into types.
-struct SiteTypes {
-    site_to_type: Vec<usize>,
-    rep_site: Vec<usize>,
-    multiplicity: Vec<usize>,
-    component: Vec<usize>,
+pub(crate) struct SiteTypes {
+    pub(crate) site_to_type: Vec<usize>,
+    pub(crate) rep_site: Vec<usize>,
+    pub(crate) multiplicity: Vec<usize>,
+    pub(crate) component: Vec<usize>,
 }
 
 /// The converged site fractions and the energies they carry.
@@ -867,7 +867,7 @@ pub const MAX_SWEEPS: usize = 15;
 
 impl Association {
     /// `deltaNog_ij` with no distribution function, zero for a pair that does not bond.
-    fn delta_nog_matrix(&self, covolumes: &[f64], t: f64) -> Vec<f64> {
+    pub(crate) fn delta_nog_matrix(&self, covolumes: &[f64], t: f64) -> Vec<f64> {
         let n = self.site_count();
         let mut delta = vec![0.0; n * n];
         for i in 0..n {
@@ -1151,7 +1151,7 @@ impl Association {
 
     /// NeqSim's `buildSiteTypeMap`: equivalent sites share a component and a `deltaNog`
     /// row within `1e-30`; type order is first-seen site order.
-    fn site_types(&self, delta_nog: &[f64], sites: usize) -> SiteTypes {
+    pub(crate) fn site_types(&self, delta_nog: &[f64], sites: usize) -> SiteTypes {
         let mut types = SiteTypes {
             site_to_type: vec![0; sites],
             rep_site: Vec::new(),

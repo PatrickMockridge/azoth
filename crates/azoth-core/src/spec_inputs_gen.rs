@@ -326,7 +326,11 @@
 //!   - specs/models/eos/srk_cpa_simplified_phase.toml
 //!   - specs/models/eos/srk_cpa_statoil_anderson_phase.toml
 //!   - specs/models/eos/srk_cpa_statoil_anderson_reduced_phase.toml
+//!   - specs/models/eos/srk_cpa_statoil_broyden_implicit_phase.toml
+//!   - specs/models/eos/srk_cpa_statoil_fully_implicit_phase.toml
+//!   - specs/models/eos/srk_cpa_statoil_fully_implicit_reduced_phase.toml
 //!   - specs/models/eos/srk_cpa_statoil_phase.toml
+//!   - specs/models/eos/srk_cpa_statoil_reduced_phase.toml
 //!   - specs/calcs/eos/srk_departure.toml
 //!   - specs/calcs/eos/srk_kappa.toml
 //!   - specs/models/eos/srk_matcop_phase.toml
@@ -4421,12 +4425,60 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
         "dimensionless",
     ),
     (
+        "eos.srk_cpa_statoil_broyden_implicit_phase",
+        "T",
+        "thermodynamic_temperature",
+    ),
+    (
+        "eos.srk_cpa_statoil_broyden_implicit_phase",
+        "P",
+        "pressure",
+    ),
+    (
+        "eos.srk_cpa_statoil_broyden_implicit_phase",
+        "z",
+        "dimensionless",
+    ),
+    (
+        "eos.srk_cpa_statoil_fully_implicit_phase",
+        "T",
+        "thermodynamic_temperature",
+    ),
+    ("eos.srk_cpa_statoil_fully_implicit_phase", "P", "pressure"),
+    (
+        "eos.srk_cpa_statoil_fully_implicit_phase",
+        "z",
+        "dimensionless",
+    ),
+    (
+        "eos.srk_cpa_statoil_fully_implicit_reduced_phase",
+        "T",
+        "thermodynamic_temperature",
+    ),
+    (
+        "eos.srk_cpa_statoil_fully_implicit_reduced_phase",
+        "P",
+        "pressure",
+    ),
+    (
+        "eos.srk_cpa_statoil_fully_implicit_reduced_phase",
+        "z",
+        "dimensionless",
+    ),
+    (
         "eos.srk_cpa_statoil_phase",
         "T",
         "thermodynamic_temperature",
     ),
     ("eos.srk_cpa_statoil_phase", "P", "pressure"),
     ("eos.srk_cpa_statoil_phase", "z", "dimensionless"),
+    (
+        "eos.srk_cpa_statoil_reduced_phase",
+        "T",
+        "thermodynamic_temperature",
+    ),
+    ("eos.srk_cpa_statoil_reduced_phase", "P", "pressure"),
+    ("eos.srk_cpa_statoil_reduced_phase", "z", "dimensionless"),
     ("eos.srk_departure", "a_reduced", "dimensionless"),
     ("eos.srk_departure", "b_reduced", "dimensionless"),
     ("eos.srk_departure", "z", "dimensionless"),

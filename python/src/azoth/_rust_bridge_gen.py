@@ -679,7 +679,11 @@ from azoth.core.result import (
     SrkCpaSimplifiedPhaseResult,
     SrkCpaStatoilAndersonPhaseResult,
     SrkCpaStatoilAndersonReducedPhaseResult,
+    SrkCpaStatoilBroydenImplicitPhaseResult,
+    SrkCpaStatoilFullyImplicitPhaseResult,
+    SrkCpaStatoilFullyImplicitReducedPhaseResult,
     SrkCpaStatoilPhaseResult,
+    SrkCpaStatoilReducedPhaseResult,
     SrkDepartureResult,
     SrkKappaResult,
     SrkMatcopPhaseResult,
@@ -1352,7 +1356,11 @@ __all__ = [
     "srk_cpa_simplified_phase",
     "srk_cpa_statoil_anderson_phase",
     "srk_cpa_statoil_anderson_reduced_phase",
+    "srk_cpa_statoil_broyden_implicit_phase",
+    "srk_cpa_statoil_fully_implicit_phase",
+    "srk_cpa_statoil_fully_implicit_reduced_phase",
     "srk_cpa_statoil_phase",
+    "srk_cpa_statoil_reduced_phase",
     "srk_departure",
     "srk_kappa",
     "srk_matcop_phase",
@@ -8340,6 +8348,63 @@ def srk_cpa_statoil_anderson_reduced_phase(components: list[str], T: Q, P: Q, z:
     )
 
 
+def srk_cpa_statoil_broyden_implicit_phase(components: list[str], T: Q, P: Q, z: list[float], compressed_phase: str) -> SrkCpaStatoilBroydenImplicitPhaseResult:
+    """``eos.srk_cpa_statoil_broyden_implicit_phase``, computed in Rust."""
+    spec = _models_gen.model("eos.srk_cpa_statoil_broyden_implicit_phase")
+    result = _core.srk_cpa_statoil_broyden_implicit_phase(
+        list(components),
+        input_to_si(spec, "T", T),
+        input_to_si(spec, "P", P),
+        list(z),
+        compressed_phase,
+    )
+    return SrkCpaStatoilBroydenImplicitPhaseResult(
+        z_factor=result.z_factor,
+        ln_phi=tuple(result.ln_phi),
+        h_res=from_si(result.h_res.magnitude_si, result.h_res.unit),
+        s_res=from_si(result.s_res.magnitude_si, result.s_res.unit),
+        warnings=_warnings(result.warnings),
+    )
+
+
+def srk_cpa_statoil_fully_implicit_phase(components: list[str], T: Q, P: Q, z: list[float], compressed_phase: str) -> SrkCpaStatoilFullyImplicitPhaseResult:
+    """``eos.srk_cpa_statoil_fully_implicit_phase``, computed in Rust."""
+    spec = _models_gen.model("eos.srk_cpa_statoil_fully_implicit_phase")
+    result = _core.srk_cpa_statoil_fully_implicit_phase(
+        list(components),
+        input_to_si(spec, "T", T),
+        input_to_si(spec, "P", P),
+        list(z),
+        compressed_phase,
+    )
+    return SrkCpaStatoilFullyImplicitPhaseResult(
+        z_factor=result.z_factor,
+        ln_phi=tuple(result.ln_phi),
+        h_res=from_si(result.h_res.magnitude_si, result.h_res.unit),
+        s_res=from_si(result.s_res.magnitude_si, result.s_res.unit),
+        warnings=_warnings(result.warnings),
+    )
+
+
+def srk_cpa_statoil_fully_implicit_reduced_phase(components: list[str], T: Q, P: Q, z: list[float], compressed_phase: str) -> SrkCpaStatoilFullyImplicitReducedPhaseResult:
+    """``eos.srk_cpa_statoil_fully_implicit_reduced_phase``, computed in Rust."""
+    spec = _models_gen.model("eos.srk_cpa_statoil_fully_implicit_reduced_phase")
+    result = _core.srk_cpa_statoil_fully_implicit_reduced_phase(
+        list(components),
+        input_to_si(spec, "T", T),
+        input_to_si(spec, "P", P),
+        list(z),
+        compressed_phase,
+    )
+    return SrkCpaStatoilFullyImplicitReducedPhaseResult(
+        z_factor=result.z_factor,
+        ln_phi=tuple(result.ln_phi),
+        h_res=from_si(result.h_res.magnitude_si, result.h_res.unit),
+        s_res=from_si(result.s_res.magnitude_si, result.s_res.unit),
+        warnings=_warnings(result.warnings),
+    )
+
+
 def srk_cpa_statoil_phase(components: list[str], T: Q, P: Q, z: list[float], compressed_phase: str) -> SrkCpaStatoilPhaseResult:
     """``eos.srk_cpa_statoil_phase``, computed in Rust."""
     spec = _models_gen.model("eos.srk_cpa_statoil_phase")
@@ -8351,6 +8416,25 @@ def srk_cpa_statoil_phase(components: list[str], T: Q, P: Q, z: list[float], com
         compressed_phase,
     )
     return SrkCpaStatoilPhaseResult(
+        z_factor=result.z_factor,
+        ln_phi=tuple(result.ln_phi),
+        h_res=from_si(result.h_res.magnitude_si, result.h_res.unit),
+        s_res=from_si(result.s_res.magnitude_si, result.s_res.unit),
+        warnings=_warnings(result.warnings),
+    )
+
+
+def srk_cpa_statoil_reduced_phase(components: list[str], T: Q, P: Q, z: list[float], compressed_phase: str) -> SrkCpaStatoilReducedPhaseResult:
+    """``eos.srk_cpa_statoil_reduced_phase``, computed in Rust."""
+    spec = _models_gen.model("eos.srk_cpa_statoil_reduced_phase")
+    result = _core.srk_cpa_statoil_reduced_phase(
+        list(components),
+        input_to_si(spec, "T", T),
+        input_to_si(spec, "P", P),
+        list(z),
+        compressed_phase,
+    )
+    return SrkCpaStatoilReducedPhaseResult(
         z_factor=result.z_factor,
         ln_phi=tuple(result.ln_phi),
         h_res=from_si(result.h_res.magnitude_si, result.h_res.unit),

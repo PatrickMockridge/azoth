@@ -8,12 +8,14 @@ assumptions = [
     "the association is Wertheim first-order perturbation theory with a Carnahan-Starling radial distribution function: site schemes whose sites bond on a charge-sign product, an Elliott cross rule, and a successive-substitution site-fraction solve refined by Newton.",
     "**the root is not the cubic's.** The association carries a pressure, so the volume solves `f(Z) = Z - Z/(Z-B) + A Z/((Z+d1 B)(Z+d2 B)) - P_a Z/P = 0` with `P_a = -R T d(A_assoc/(R T))/dV`.",
     "the liquid root is the *lowest* zero above the covolume and is found by a geometric walk rather than seeded, because at low pressure the substituted cubic has a single real root and the association is what creates the liquid branch.",
+    "`SystemPrCPA` builds `PhasePrCPA`, which extends `PhaseUMRCPA` and adds `ComponentPrCPA`; `ComponentPrCPA` disables the UMR parameter and alpha families, so the generic PR-CPA fitted set and PR alpha are used with CPA mixing rule 10.",
+    "At commit d9957c3 the repaired `SystemPrCPA` runs the association; `validation/neqsim/PrCpaSystemProbe.java` is the oracle and this model matches its captured phase state within the case tolerance.",
     "no association term is added to the heat-capacity departure, because the association's second temperature derivative is not derived; `cp_res` is therefore absent from the outputs rather than reported from the cubic alone.",
 ]
 references = [
     "Kontogeorgis, G. M.; Voutsas, E. C.; Yakoumis, I. V.; Tassios, D. P. (1996). \"An Equation of State for Associating Fluids.\" Industrial & Engineering Chemistry Research 35(11), 4310-4318. DOI 10.1021/ie9600203",
     "Michelsen, M. L.; Hendriks, E. M. (2001). \"Physical properties from association models.\" Fluid Phase Equilibria 180(1-2), 165-174. DOI 10.1016/S0378-3812(01)00355-7",
-    "NeqSim master, `PhasePrCPA.java` / `ComponentPrCPA.java` / `SystemPrCPA.java`, Apache-2.0, commit d9957c3fe5cad6a209326be03cb62c761425e4e7. **The classes are read for their structure, not their answers** - see the case's source for why there is no reading to take.",
+    "NeqSim master, `PhasePrCPA.java` / `ComponentPrCPA.java` / `SystemPrCPA.java`, Apache-2.0, commit d9957c3fe5cad6a209326be03cb62c761425e4e7.",
 ]
 [source]
 standard = "Kontogeorgis, G. M. et al. (1996)"
@@ -22,7 +24,7 @@ doi = "10.1021/ie9600203"
 
 [source.neqsim]
 class = "PhasePrCPA"
-members = ["PhasePrCPA"]
+members = ["SystemPrCPA", "PhasePrCPA", "ComponentPrCPA"]
 commit = "d9957c3fe5cad6a209326be03cb62c761425e4e7"
 
 [inputs]
@@ -76,7 +78,7 @@ rationale = "an absolute pressure; zero and below are not states"
 default = "caller"
 
 [provenance.outputs]
-default = "NeqSim PhasePrCPA"
+default = "NeqSim SystemPrCPA"
 
 [implementations]
 python = "azoth.eos.pr_cpa_phase"

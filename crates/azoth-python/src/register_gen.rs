@@ -344,7 +344,11 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<crate::transport_gen::PySrkCpaSimplifiedPhaseResult>()?;
     m.add_class::<crate::transport_gen::PySrkCpaStatoilAndersonPhaseResult>()?;
     m.add_class::<crate::transport_gen::PySrkCpaStatoilAndersonReducedPhaseResult>()?;
+    m.add_class::<crate::transport_gen::PySrkCpaStatoilBroydenImplicitPhaseResult>()?;
+    m.add_class::<crate::transport_gen::PySrkCpaStatoilFullyImplicitPhaseResult>()?;
+    m.add_class::<crate::transport_gen::PySrkCpaStatoilFullyImplicitReducedPhaseResult>()?;
     m.add_class::<crate::transport_gen::PySrkCpaStatoilPhaseResult>()?;
+    m.add_class::<crate::transport_gen::PySrkCpaStatoilReducedPhaseResult>()?;
     m.add_class::<crate::transport_gen::PySrkDepartureResult>()?;
     m.add_class::<crate::transport_gen::PySrkKappaResult>()?;
     m.add_class::<crate::transport_gen::PySrkMatcopPhaseResult>()?;
@@ -1711,7 +1715,23 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
         m
     )?)?;
     m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::srk_cpa_statoil_broyden_implicit_phase,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::srk_cpa_statoil_fully_implicit_phase,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::srk_cpa_statoil_fully_implicit_reduced_phase,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
         crate::wrappers_gen::srk_cpa_statoil_phase,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        crate::wrappers_gen::srk_cpa_statoil_reduced_phase,
         m
     )?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::srk_departure, m)?)?;

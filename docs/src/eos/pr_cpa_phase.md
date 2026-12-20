@@ -50,18 +50,26 @@ A **direct** model: a computation over vectors, with no iteration and therefore 
 - the association is Wertheim first-order perturbation theory with a Carnahan-Starling radial distribution function: site schemes whose sites bond on a charge-sign product, an Elliott cross rule, and a successive-substitution site-fraction solve refined by Newton.
 - **the root is not the cubic's.** The association carries a pressure, so the volume solves `f(Z) = Z - Z/(Z-B) + A Z/((Z+d1 B)(Z+d2 B)) - P_a Z/P = 0` with `P_a = -R T d(A_assoc/(R T))/dV`.
 - the liquid root is the *lowest* zero above the covolume and is found by a geometric walk rather than seeded, because at low pressure the substituted cubic has a single real root and the association is what creates the liquid branch.
+- `SystemPrCPA` builds `PhasePrCPA`, which extends `PhaseUMRCPA` and adds `ComponentPrCPA`; `ComponentPrCPA` disables the UMR parameter and alpha families, so the generic PR-CPA fitted set and PR alpha are used with CPA mixing rule 10.
+- At commit d9957c3 the repaired `SystemPrCPA` runs the association; `validation/neqsim/PrCpaSystemProbe.java` is the oracle and this model matches its captured phase state within the case tolerance.
 - no association term is added to the heat-capacity departure, because the association's second temperature derivative is not derived; `cp_res` is therefore absent from the outputs rather than reported from the cubic alone.
 
 ## Cases
 
 | Case | Inputs | Expected |
 |---|---|---|
-| `water_methanol_pr_liquid` | components = ['water', 'methanol'], eos = pr, associating = True, T = 300.0, P = 10000000.0, z = [0.6, 0.4], compressed_phase = liquid | z_factor = 0.1075970257848238, ln_phi = [-7.317420134313837, -7.878653311740308], h_res = -43490.57273629496, s_res = -82.26162261793057 |
+| `water_methanol_pr_liquid` | components = ['water', 'methanol'], eos = pr, associating = True, T = 300.0, P = 10000000.0, z = [0.6, 0.4], compressed_phase = liquid | z_factor = 0.1075970257848237, ln_phi = [-7.317420134314559, -7.878653311740719], h_res = -43490.57273629507, s_res = -82.26162261792624 |
+| `water_methanol_356_liquid` | components = ['water', 'methanol'], eos = pr, associating = True, T = 356.0, P = 100000.0, z = [0.6, 0.4], compressed_phase = liquid | z_factor = 0.0009635789588508554, ln_phi = [-0.10689021140133373, -0.7458247988935156], h_res = -41137.5614384462, s_res = -112.54125428441317 |
+| `water_methanol_356_gas` | components = ['water', 'methanol'], eos = pr, associating = True, T = 356.0, P = 100000.0, z = [0.6, 0.4], compressed_phase = vapour | z_factor = 0.9267995009858887, ln_phi = [-0.015646459069349757, -0.166835760489492], h_res = -1745.9865712456508, s_res = -4.271541683194534 |
+| `water_methanol_340_liquid` | components = ['water', 'methanol'], eos = pr, associating = True, T = 340.0, P = 100000.0, z = [0.6, 0.4], compressed_phase = liquid | z_factor = 0.0009918146317935157, ln_phi = [-0.7659321335835374, -1.4078089033115377], h_res = -41900.48950677799, s_res = -114.73367611770284 |
+| `water_meg_300_liquid` | components = ['water', 'MEG'], eos = pr, associating = True, T = 300.0, P = 2000000.0, z = [0.5, 0.5], compressed_phase = liquid | z_factor = 0.03061009627406243, ln_phi = [-5.802243141910619, -13.53522038956488], h_res = -54045.90354295673, s_res = -99.76270798856355 |
+| `methane_water_300_gas` | components = ['methane', 'water'], eos = pr, associating = True, T = 300.0, P = 5000000.0, z = [0.9, 0.1], compressed_phase = vapour | z_factor = 0.8626113269841161, ln_phi = [-0.06734227745463896, -0.8301365617302994], h_res = -1590.623567044521, s_res = -4.107941326520361 |
+| `pure_water_liquid` | components = ['water'], eos = pr, associating = True, T = 300.0, P = 1000000.0, z = [1.0], compressed_phase = liquid | z_factor = 0.007190174753594012, ln_phi = [-5.0585229727718435], h_res = -42890.681181520005, s_res = -100.91003973264404 |
 
 ## How far this is checked
 **`partially_verified`** — exercised against expectations pinned in its own spec, with no independent oracle recorded for it - **the normal case rather than a defect**.
 
-- Tests: 1 declared, every one run
+- Tests: 7 declared, every one run
 - External check: no external validation case names it
 
 The same account travels with every result this returns: `result.provenance`
@@ -72,4 +80,4 @@ declared checks *that call* could not evaluate.
 
 - Kontogeorgis, G. M.; Voutsas, E. C.; Yakoumis, I. V.; Tassios, D. P. (1996). "An Equation of State for Associating Fluids." Industrial & Engineering Chemistry Research 35(11), 4310-4318. DOI 10.1021/ie9600203
 - Michelsen, M. L.; Hendriks, E. M. (2001). "Physical properties from association models." Fluid Phase Equilibria 180(1-2), 165-174. DOI 10.1016/S0378-3812(01)00355-7
-- NeqSim master, `PhasePrCPA.java` / `ComponentPrCPA.java` / `SystemPrCPA.java`, Apache-2.0, commit d9957c3fe5cad6a209326be03cb62c761425e4e7. **The classes are read for their structure, not their answers** - see the case's source for why there is no reading to take.
+- NeqSim master, `PhasePrCPA.java` / `ComponentPrCPA.java` / `SystemPrCPA.java`, Apache-2.0, commit d9957c3fe5cad6a209326be03cb62c761425e4e7.

@@ -368,7 +368,11 @@ from azoth.core.result import (
     SrkCpaSimplifiedPhaseResult,
     SrkCpaStatoilAndersonPhaseResult,
     SrkCpaStatoilAndersonReducedPhaseResult,
+    SrkCpaStatoilBroydenImplicitPhaseResult,
+    SrkCpaStatoilFullyImplicitPhaseResult,
+    SrkCpaStatoilFullyImplicitReducedPhaseResult,
     SrkCpaStatoilPhaseResult,
+    SrkCpaStatoilReducedPhaseResult,
     SrkDepartureResult,
     SrkKappaResult,
     SrkMatcopPhaseResult,
@@ -719,7 +723,11 @@ __all__ = [
     "srk_cpa_simplified_phase",
     "srk_cpa_statoil_anderson_phase",
     "srk_cpa_statoil_anderson_reduced_phase",
+    "srk_cpa_statoil_broyden_implicit_phase",
+    "srk_cpa_statoil_fully_implicit_phase",
+    "srk_cpa_statoil_fully_implicit_reduced_phase",
     "srk_cpa_statoil_phase",
+    "srk_cpa_statoil_reduced_phase",
     "srk_departure",
     "srk_kappa",
     "srk_matcop_phase",
@@ -881,7 +889,11 @@ _SRK_CPA_PHASE = "eos.srk_cpa_phase"
 _SRK_CPA_SIMPLIFIED_PHASE = "eos.srk_cpa_simplified_phase"
 _SRK_CPA_STATOIL_ANDERSON_PHASE = "eos.srk_cpa_statoil_anderson_phase"
 _SRK_CPA_STATOIL_ANDERSON_REDUCED_PHASE = "eos.srk_cpa_statoil_anderson_reduced_phase"
+_SRK_CPA_STATOIL_BROYDEN_IMPLICIT_PHASE = "eos.srk_cpa_statoil_broyden_implicit_phase"
+_SRK_CPA_STATOIL_FULLY_IMPLICIT_PHASE = "eos.srk_cpa_statoil_fully_implicit_phase"
+_SRK_CPA_STATOIL_FULLY_IMPLICIT_REDUCED_PHASE = "eos.srk_cpa_statoil_fully_implicit_reduced_phase"
 _SRK_CPA_STATOIL_PHASE = "eos.srk_cpa_statoil_phase"
+_SRK_CPA_STATOIL_REDUCED_PHASE = "eos.srk_cpa_statoil_reduced_phase"
 _PCSAFT_RAHMAT_PHASE = "eos.pcsaft_rahmat_phase"
 _SAFT_VR_MIE_PHASE = "eos.saft_vr_mie_phase"
 _TP_FLASH_SAFT = "eos.tp_flash_saft"
@@ -8361,6 +8373,66 @@ def srk_cpa_statoil_anderson_reduced_phase(
     See :func:`azoth.eos.reference.srk_cpa_statoil_anderson_reduced_phase`.
     """
     return resolve(_SRK_CPA_STATOIL_ANDERSON_REDUCED_PHASE)(  # type: ignore[no-any-return]
+        components=components, T=T, P=P, z=z, compressed_phase=compressed_phase
+    )
+
+
+def srk_cpa_statoil_broyden_implicit_phase(
+    components: list[str], T: Q, P: Q, z: list[float], compressed_phase: str
+) -> SrkCpaStatoilBroydenImplicitPhaseResult:
+    """One Broyden implicit coupled Statoil SRK-CPA phase's state.
+
+    The same equation of state as :func:`srk_cpa_statoil_phase`, with volume and site
+    fractions solved together by coupled Newton steps and Broyden rank-1 updates.
+
+    See :func:`azoth.eos.reference.srk_cpa_statoil_broyden_implicit_phase`.
+    """
+    return resolve(_SRK_CPA_STATOIL_BROYDEN_IMPLICIT_PHASE)(  # type: ignore[no-any-return]
+        components=components, T=T, P=P, z=z, compressed_phase=compressed_phase
+    )
+
+
+def srk_cpa_statoil_fully_implicit_phase(
+    components: list[str], T: Q, P: Q, z: list[float], compressed_phase: str
+) -> SrkCpaStatoilFullyImplicitPhaseResult:
+    """One fully implicit coupled Statoil SRK-CPA phase's state.
+
+    The same equation of state as :func:`srk_cpa_statoil_phase`, with volume and site
+    fractions solved together by coupled Newton-Raphson.
+
+    See :func:`azoth.eos.reference.srk_cpa_statoil_fully_implicit_phase`.
+    """
+    return resolve(_SRK_CPA_STATOIL_FULLY_IMPLICIT_PHASE)(  # type: ignore[no-any-return]
+        components=components, T=T, P=P, z=z, compressed_phase=compressed_phase
+    )
+
+
+def srk_cpa_statoil_fully_implicit_reduced_phase(
+    components: list[str], T: Q, P: Q, z: list[float], compressed_phase: str
+) -> SrkCpaStatoilFullyImplicitReducedPhaseResult:
+    """One site-reduced implicit coupled Statoil SRK-CPA phase's state.
+
+    The same equation of state as :func:`srk_cpa_statoil_phase`, with equivalent
+    association sites grouped into types for the coupled volume/site solve.
+
+    See :func:`azoth.eos.reference.srk_cpa_statoil_fully_implicit_reduced_phase`.
+    """
+    return resolve(_SRK_CPA_STATOIL_FULLY_IMPLICIT_REDUCED_PHASE)(  # type: ignore[no-any-return]
+        components=components, T=T, P=P, z=z, compressed_phase=compressed_phase
+    )
+
+
+def srk_cpa_statoil_reduced_phase(
+    components: list[str], T: Q, P: Q, z: list[float], compressed_phase: str
+) -> SrkCpaStatoilReducedPhaseResult:
+    """One site-reduced Broyden-coupled Statoil SRK-CPA phase's state.
+
+    The same equation of state as :func:`srk_cpa_statoil_phase`, with equivalent
+    association sites grouped into types for the coupled Newton/Broyden solve.
+
+    See :func:`azoth.eos.reference.srk_cpa_statoil_reduced_phase`.
+    """
+    return resolve(_SRK_CPA_STATOIL_REDUCED_PHASE)(  # type: ignore[no-any-return]
         components=components, T=T, P=P, z=z, compressed_phase=compressed_phase
     )
 

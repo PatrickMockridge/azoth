@@ -6161,7 +6161,39 @@ class SrkCpaStatoilAndersonReducedPhaseResult:
     warnings: list[Warning]
 
 @final
+class SrkCpaStatoilBroydenImplicitPhaseResult:
+    z_factor: float
+    ln_phi: list[float]
+    h_res: Qty
+    s_res: Qty
+    warnings: list[Warning]
+
+@final
+class SrkCpaStatoilFullyImplicitPhaseResult:
+    z_factor: float
+    ln_phi: list[float]
+    h_res: Qty
+    s_res: Qty
+    warnings: list[Warning]
+
+@final
+class SrkCpaStatoilFullyImplicitReducedPhaseResult:
+    z_factor: float
+    ln_phi: list[float]
+    h_res: Qty
+    s_res: Qty
+    warnings: list[Warning]
+
+@final
 class SrkCpaStatoilPhaseResult:
+    z_factor: float
+    ln_phi: list[float]
+    h_res: Qty
+    s_res: Qty
+    warnings: list[Warning]
+
+@final
+class SrkCpaStatoilReducedPhaseResult:
     z_factor: float
     ln_phi: list[float]
     h_res: Qty
@@ -12791,6 +12823,27 @@ def srk_cpa_statoil_anderson_reduced_phase(
     z: list[float],
     compressed_phase: str,
 ) -> SrkCpaStatoilAndersonReducedPhaseResult: ...
+def srk_cpa_statoil_broyden_implicit_phase(
+    components: list[str],
+    T: float,
+    P: float,
+    z: list[float],
+    compressed_phase: str,
+) -> SrkCpaStatoilBroydenImplicitPhaseResult: ...
+def srk_cpa_statoil_fully_implicit_phase(
+    components: list[str],
+    T: float,
+    P: float,
+    z: list[float],
+    compressed_phase: str,
+) -> SrkCpaStatoilFullyImplicitPhaseResult: ...
+def srk_cpa_statoil_fully_implicit_reduced_phase(
+    components: list[str],
+    T: float,
+    P: float,
+    z: list[float],
+    compressed_phase: str,
+) -> SrkCpaStatoilFullyImplicitReducedPhaseResult: ...
 def srk_cpa_statoil_phase(
     components: list[str],
     T: float,
@@ -12798,6 +12851,13 @@ def srk_cpa_statoil_phase(
     z: list[float],
     compressed_phase: str,
 ) -> SrkCpaStatoilPhaseResult: ...
+def srk_cpa_statoil_reduced_phase(
+    components: list[str],
+    T: float,
+    P: float,
+    z: list[float],
+    compressed_phase: str,
+) -> SrkCpaStatoilReducedPhaseResult: ...
 def srk_departure(
     a_reduced: float,
     b_reduced: float,
