@@ -18,20 +18,20 @@
 
 === the same brine at 0.5 mol/sec salinity ===
   salt input = 0.500000000000 mol/sec, phase concentration = 0.00000000000
-  after the flash: salt = 0.500000000000, phase concentration = 18.6818202163
+  after the flash: salt = 0.500000000000, phase concentration = 18.6822497908
   phases = 2   T = 318.15 K   P = 40.0000 bar
-  [0] PhaseSoreideWhitson beta = 0.900957936509  z = 0.870552111432386  salinity = 0.00000000000
-        nitrogen   x = 0.110992863880  ln phi = 0.0471006782056
-        CO2        x = 0.221985009289  ln phi = -0.154001680613
-        methane    x = 0.332978852846  ln phi = -0.0561305291887
-        ethane     x = 0.332978897006  ln phi = -0.250291717828
-        water      x = 0.00106437697991  ln phi = -0.190656442176
-  [1] PhaseSoreideWhitson beta = 0.0990420634906  z = 0.0321265381818418  salinity = 18.6818202163
-        nitrogen   x = 9.93433563284e-07  ln phi = 11.6709100021
-        CO2        x = 8.52259067246e-06  ln phi = 10.0136431774
-        methane    x = 6.04176190888e-07  ln phi = 13.1635932249
-        ethane     x = 2.02464818071e-07  ln phi = 14.0627319134
-        water      x = 0.999989677335  ln phi = -7.03601178043
+  [0] PhaseSoreideWhitson beta = 0.900957912180  z = 0.870552112816282  salinity = 0.00000000000
+        nitrogen   x = 0.110992866885  ln phi = 0.0471006769667
+        CO2        x = 0.221985015429  ln phi = -0.154001675438
+        methane    x = 0.332978861846  ln phi = -0.0561305305923
+        ethane     x = 0.332978906001  ln phi = -0.250291719531
+        water      x = 0.00106434983934  ln phi = -0.190656890816
+  [1] PhaseSoreideWhitson beta = 0.0990420878195  z = 0.0321265285627062  salinity = 18.6822497908
+        nitrogen   x = 9.93356885322e-07  ln phi = 11.6709872405
+        CO2        x = 8.52126719744e-06  ln phi = 10.0137985625
+        methane    x = 6.04097066049e-07  ln phi = 13.1637242645
+        ethane     x = 2.02432702020e-07  ln phi = 14.0628906277
+        water      x = 0.999989678846  ln phi = -7.03603773812
 
 === a condensate: CO2 C1 nC4 nC7 water, 60 C, 100 bara ===
   salt input = 0.00000000000 mol/sec, phase concentration = 0.00000000000

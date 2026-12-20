@@ -1,0 +1,68 @@
+model = "eos.pcsafta_phase"
+[[cases]]
+id = "water_liquid_300k_1bar"
+tolerance = 1e-08
+source = "`validation/neqsim/PcsaftaProbe.java` at 300 K and 1 bar: pure water on the liquid side, where the PC-SAFT association term lowers the compressibility from 0.00089270 to 0.00072068."
+[cases.inputs]
+components = ["water"]
+T = 300.0
+P = 100000.0
+z = [1.0]
+compressed_phase = "liquid"
+[cases.expected]
+z_factor = 0.000720683252064495
+ln_phi = [-10.2536727589697]
+v = 1.79762807561850e-05
+h_res = -23570.9846034078
+s_res = 6.68382486223036
+
+[[cases]]
+id = "water_methanol_liquid_356k_1bar"
+tolerance = 1e-08
+source = "The probe's water/methanol liquid at 356 K and 1 bar: two associating components with different schemes (4C and 2B)."
+[cases.inputs]
+components = ["water", "methanol"]
+T = 356.0
+P = 100000.0
+z = [0.6, 0.4]
+compressed_phase = "liquid"
+[cases.expected]
+z_factor = 0.000875812172224076
+ln_phi = [-5.65057267212779, 1.45324754396917]
+v = 2.59235893211257e-05
+h_res = -17861.4996021593
+s_res = -26.8170569465372
+
+[[cases]]
+id = "water_methanol_vapour_356k_1bar"
+tolerance = 1e-08
+source = "The same mixture on the vapour side at 356 K and 1 bar; the association term remains live in the gas."
+[cases.inputs]
+components = ["water", "methanol"]
+T = 356.0
+P = 100000.0
+z = [0.6, 0.4]
+compressed_phase = "vapour"
+[cases.expected]
+z_factor = 0.913351888844938
+ln_phi = [-0.0904266179063309, -0.0830562978022461]
+v = 0.0270347456030022
+h_res = -277.319404224369
+s_res = -0.0516505019331439
+
+[[cases]]
+id = "methane_nbutane_control_350k_30bar"
+tolerance = 1e-08
+source = "The non-associating methane/n-butane control at 350 K and 30 bar: zero sites take the parent PC-SAFT path."
+[cases.inputs]
+components = ["methane", "n-butane"]
+T = 350.0
+P = 3000000.0
+z = [0.6, 0.4]
+compressed_phase = "vapour"
+[cases.expected]
+z_factor = 0.83927058127975
+ln_phi = [0.0229798951082738, -0.421092485337383]
+v = 0.000814109734631136
+h_res = -1487.25099492908
+s_res = -2.96346483312761

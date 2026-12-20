@@ -48,15 +48,15 @@ NeqSim is Apache-2.0; the attribution is in [`NOTICE`](../NOTICE).
 ## `manifest.toml` is the record of what was taken
 
 Every resource file NeqSim ships is declared once, and every column of every one of
-them whose columns are enumerated — 38 files, 1,782 columns — is listed with what was
+them whose columns are enumerated — 38 files, 1,783 columns — is listed with what was
 done with it and a reason; the other six are vendored whole, four of them because
 they are not tabular at all. `tools/check_manifest.py` prints the tally:
 
 ```
-check_manifest: OK (44 vendored file(s), 1782 column(s), 1713 carried of which 1652 read, 0 not-vendored entr(ies))
+check_manifest: OK (44 vendored file(s), 1783 column(s), 1713 carried of which 1652 read, 0 not-vendored entr(ies))
    61  carried, nothing reads it yet
   1143  carried with no unit NeqSim states (neqsim-internal)
-   20  not-ported
+   21  not-ported
    28  not-a-value
    26  empty-upstream
     1  superseded-by
@@ -70,8 +70,8 @@ the number that matters.** NeqSim is the target, not a reference: each carried c
 physical property whose model NeqSim implements and azoth has not ported, and the
 `not-ported` reason names the class that would close it — **28 columns carry it**, carried
 and dropped together, with a handful `unreachable-upstream`, thirteen `uncalled-upstream`, thirty-four
-`unread-upstream` and the rest `not-a-value` or `empty-upstream` — `PhaseHydrate`,
-`CPAMixingRuleHandler`, `SolidFlash1`, `PhasePCSAFTa`, `ParachorSurfaceTension` and the rest.
+`unread-upstream` and the rest `not-a-value` or `empty-upstream` — `ComponentHydrateGF`,
+`CPAMixingRuleHandler`, `StatoilElectrolyteProfile`, `ComponentUMRCPA` and the rest.
 The check refuses a `not-ported` reason with no NeqSim name in it, so the list cannot drift
 back into being somewhere to put a column.
 
@@ -138,7 +138,7 @@ generated into the wrong tree.
 ## What none of this can tell you
 
 **Whether the vendored slice is current.** `manifest.toml` records the NeqSim commit it
-was last checked against (`d9957c3fe5cad6a209326be03cb62c761425e4e7`, master), and
+was last checked against (`c34cfa4f3757f773b46b68e1e37364e0f2e1f195`, master), and
 nothing here can tell you a newer NeqSim exists. The `not_vendored` list was built by
 expanding NeqSim's resource directory by hand, at that commit.
 

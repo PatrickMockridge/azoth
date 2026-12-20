@@ -46,7 +46,7 @@ use crate::databank::{formation_properties, ionic_charge};
 use crate::formula_matrix::FormulaMatrix;
 use crate::model_gen;
 use crate::rand_solver::{PhaseFeed, ThermoData, solve_single_phase, standard_potentials};
-use crate::reactive_flash::{DriverState, run};
+use crate::reactive_flash::{DriverState, gibbs_energy as phase_gibbs_energy, run};
 use crate::reactive_stability::CriticalConstants;
 
 /// The cubic this model flashes with **when the caller states none**, from the oracle's
@@ -324,7 +324,7 @@ pub fn reactive_tp_flash(
 
     // The moles per phase are the solve's own `n[j][i]`; the phases the *single-phase* branch
     // returns have a solve too, so the two branches are read the same way.
-    let phases: Vec<Vec<f64>> = outcome
+    let mut phases: Vec<Vec<f64>> = outcome
         .phases
         .iter()
         .enumerate()
@@ -342,6 +342,39 @@ pub fn reactive_tp_flash(
                 })
         })
         .collect();
+    let mut phase_fraction: Vec<f64> = outcome.phases.iter().map(|phase| phase.beta).collect();
+    let mut gibbs_energy = outcome.gibbs_energy;
+
+    // Two neutral phases with the same composition and compressibility are one physical root.
+    // NeqSim's `publishNeutralInventory` coalesces them after a converged outer loop, and the
+    // coalesced state has one phase with the overall composition and one phase's Gibbs energy.
+    if phases.len() == 2 {
+        let totals: Vec<f64> = phases.iter().map(|row| row.iter().sum()).collect();
+        if totals.iter().all(|total| *total > 0.0) {
+            let first: Vec<f64> = phases[0].iter().map(|moles| moles / totals[0]).collect();
+            let second: Vec<f64> = phases[1].iter().map(|moles| moles / totals[1]).collect();
+            if first
+                .iter()
+                .zip(&second)
+                .all(|(a, b)| (a - b).abs() <= 1.0e-8)
+            {
+                let combined: Vec<f64> = phases[0]
+                    .iter()
+                    .zip(&phases[1])
+                    .map(|(a, b)| a + b)
+                    .collect();
+                let total: f64 = combined.iter().sum();
+                let fractions: Vec<f64> = combined.iter().map(|moles| moles / total).collect();
+                let ln_phi = mixture
+                    .phase_state(&reduced, &fractions, RootSide::Vapour)?
+                    .ln_phi
+                    .clone();
+                gibbs_energy = phase_gibbs_energy(&fractions, &ln_phi);
+                phases = vec![combined];
+                phase_fraction = vec![1.0];
+            }
+        }
+    }
 
     let phase_type: Vec<String> = match outcome.gas_index {
         Some(gas) => (0..phases.len())
@@ -360,11 +393,11 @@ pub fn reactive_tp_flash(
         phase_count: phases.len(),
         phase_type,
         phase_moles: phases,
-        phase_fraction: outcome.phases.iter().map(|phase| phase.beta).collect(),
+        phase_fraction,
         converged: outcome.converged,
         total_iterations: outcome.total_iterations,
         equilibrium_total_moles: outcome.equilibrium_total_moles,
-        gibbs_energy: outcome.gibbs_energy,
+        gibbs_energy,
         residual,
         element_residual,
         warnings,

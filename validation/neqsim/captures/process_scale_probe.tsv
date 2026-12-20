@@ -82,9 +82,9 @@ process_scale
   custom_order s=15.848931924611133 induction_h=0.0014813310407223003 surface_mm_yr=6548.105143711861 transport_mm_yr=0.0 effective_mm_yr=6548.105143711861 regime=REACTION
   clamped_setters s=10.0 induction_h=0.0 surface_mm_yr=0.0 transport_mm_yr=0.0 effective_mm_yr=0.0 regime=REACTION
  control_assessor
-  rca_state thermodynamic_caco3=0.22664177212405553 risk_caco3=-2.187371248783493 risk_baso4=2.4351734337231576 risk_srso4=NaN risk_caso4=-0.09682449444821394 risk_feco3=NaN worst_risk=2.4351734337231576 controlled_0.5=false evaluated=true
-  skill_state thermodynamic_caco3=-1.2245006188239176 risk_caco3=-1.2245006188239176 risk_baso4=3.205981481024372 risk_srso4=NaN risk_caso4=0.48292792588753775 risk_feco3=NaN worst_risk=3.205981481024372 controlled_0.5=false evaluated=true
-  no_inhibitor thermodynamic_caco3=0.22664177212405553 risk_caco3=0.22664177212405553 risk_baso4=2.4351734337231576 risk_srso4=NaN risk_caso4=-0.09682449444821394 risk_feco3=NaN worst_risk=2.4351734337231576 controlled_0.5=false evaluated=true
-  zero_dose thermodynamic_caco3=0.22664177212405553 risk_caco3=0.22664177212405553 risk_baso4=2.4351734337231576 risk_srso4=NaN risk_caso4=-0.09682449444821394 risk_feco3=NaN worst_risk=2.4351734337231576 controlled_0.5=false evaluated=true
-  huge_dose thermodynamic_caco3=0.22664177212405553 risk_caco3=-2.773358227875944 risk_baso4=2.4351734337231576 risk_srso4=NaN risk_caso4=-0.09682449444821394 risk_feco3=NaN worst_risk=2.4351734337231576 controlled_0.5=false evaluated=true
+  rca_state thermodynamic_caco3=0.22664177212405553 risk_caco3=-2.187371248783493 risk_baso4=2.4351734337231576 risk_srso4=-Infinity risk_caso4=-0.09682449444821394 risk_feco3=-Infinity worst_risk=2.4351734337231576 controlled_0.5=false evaluated=true
+  skill_state thermodynamic_caco3=-1.2245006188239176 risk_caco3=-1.2245006188239176 risk_baso4=3.205981481024372 risk_srso4=-Infinity risk_caso4=0.48292792588753775 risk_feco3=-Infinity worst_risk=3.205981481024372 controlled_0.5=false evaluated=true
+  no_inhibitor thermodynamic_caco3=0.22664177212405553 risk_caco3=0.22664177212405553 risk_baso4=2.4351734337231576 risk_srso4=-Infinity risk_caso4=-0.09682449444821394 risk_feco3=-Infinity worst_risk=2.4351734337231576 controlled_0.5=false evaluated=true
+  zero_dose thermodynamic_caco3=0.22664177212405553 risk_caco3=0.22664177212405553 risk_baso4=2.4351734337231576 risk_srso4=-Infinity risk_caso4=-0.09682449444821394 risk_feco3=-Infinity worst_risk=2.4351734337231576 controlled_0.5=false evaluated=true
+  huge_dose thermodynamic_caco3=0.22664177212405553 risk_caco3=-2.773358227875944 risk_baso4=2.4351734337231576 risk_srso4=-Infinity risk_caso4=-0.09682449444821394 risk_feco3=-Infinity worst_risk=2.4351734337231576 controlled_0.5=false evaluated=true
   not_evaluated evaluated=false worst_risk=NaN

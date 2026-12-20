@@ -629,7 +629,7 @@ lower_topology                                       [AQUEOUS, GAS]
 upper_topology                                       [AQUEOUS, OIL]
 maximum_material_balance_residual                    2.6423307986078726e-13
 maximum_phase_normalization_residual                 0.0000000000000000
-aqueous_charge_molality                              2.7759378476390020e-15
+aqueous_charge_molality                              2.7759481354830590e-15
 maximum_ion_mole_fraction_outside_aqueous            1.0000000000023452e-50
 maximum_log_fugacity_residual                        2.6451063561694355e-12
 maximum_absolute_element_balance_residual            2.6834356958715944e-10

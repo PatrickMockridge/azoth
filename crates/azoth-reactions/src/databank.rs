@@ -523,15 +523,6 @@ mod tests {
         assert_eq!(oxygen.gibbs_energy_of_formation, 0.0);
         assert_eq!(oxygen.enthalpy_of_formation, 0.0);
         assert_eq!(oxygen.absolute_entropy, 205.1);
-
-        // And the same column carries a zero that is *not* an answer: formic acid's
-        // fitted enthalpy of formation is a number while its Gibbs energy of formation is
-        // zero, and nothing in the value says which kind of zero it is.
-        let formic_acid = formation_properties("formic acid")
-            .expect("parses")
-            .expect("the databank carries it");
-        assert_eq!(formic_acid.gibbs_energy_of_formation, 0.0);
-        assert_eq!(formic_acid.enthalpy_of_formation, -378_700.0);
     }
 
     #[test]

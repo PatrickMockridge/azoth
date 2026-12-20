@@ -131,38 +131,41 @@ multi_mineral_equilibrium
     residual_SO4--=0.0
     residual_CO3--=0.0
     activity_divalent=0.976903933457206
-  iteration_limit_one_step iterations=1 limit_reached=true complementarity=4.576732406066938 ion_balance=8.673617379884035E-19 divalent_gamma=0.5977037496634197 total_mass_mg_per_l=860.7912193829654
-    mineral=BaSO4 common=barite initial_si=4.876927696792897 final_si=4.576732406066938 product=0.35724977236171185 mol_per_l=0.0 mg_per_l=0.0 grams=0.0 limiting=false
-    mineral=SrSO4 common=celestite initial_si=2.85474543420353 final_si=2.4906248195026977 product=0.35724977236171185 mol_per_l=0.0046863633459438446 mg_per_l=860.7912193829654 grams=0.8607912193829654 limiting=false
-    mineral=CaSO4 common=anhydrite initial_si=0.5172688634965064 final_si=0.21707357277054734 product=0.35724977236171185 mol_per_l=0.0 mg_per_l=0.0 grams=0.0 limiting=false
-    residual_Ca++=0.018421642448111977
+  iteration_limit_one_step iterations=1 limit_reached=true complementarity=4.576733201361816 ion_balance=0.0 divalent_gamma=0.5977037496634197 total_mass_mg_per_l=860.7927994754467
+    mineral=BaSO4 common=barite initial_si=4.876928493039695 final_si=4.576733201361816 product=0.35724977236171185 mol_per_l=0.0 mg_per_l=0.0 grams=0.0 limiting=false
+    mineral=SrSO4 common=celestite initial_si=2.8547462304503277 final_si=2.4906254883785817 product=0.35724977236171185 mol_per_l=0.004686371948363712 mg_per_l=860.7927994754467 grams=0.8607927994754467 limiting=false
+    mineral=CaSO4 common=anhydrite initial_si=0.5172676622001673 final_si=0.21707237052228778 product=0.35724977236171185 mol_per_l=0.0 mg_per_l=0.0 grams=0.0 limiting=false
+    mineral=CaCO3 common=calcite initial_si=-1.3016976181344617 final_si=-1.3016976181344617 product=0.35724977236171185 mol_per_l=0.0 mg_per_l=0.0 grams=0.0 limiting=false
+    residual_Ca++=0.01842155771772199
     residual_Ba++=0.007281889213337508
-    residual_Sr++=0.02955239492842274
+    residual_Sr++=0.029552386326002874
     residual_Fe++=0.0
-    residual_SO4--=0.004704429610112452
-    residual_CO3--=3.386049682281995E-59
+    residual_SO4--=0.0047044382250324025
+    residual_CO3--=1.2602521040868504E-8
     activity_divalent=0.5977037496634197
-  water_volume_1000l iterations=1876 limit_reached=false complementarity=3.5502872872667976E-11 ion_balance=2.0816681711721685E-17 divalent_gamma=0.5977037496634197 total_mass_mg_per_l=2081.0886815989184
-    mineral=BaSO4 common=barite initial_si=4.876927696792897 final_si=3.5502872872667976E-11 product=0.35724977236171185 mol_per_l=0.007217060854171392 mg_per_l=1684.389832755061 grams=1684.389832755061 limiting=false
-    mineral=SrSO4 common=celestite initial_si=2.85474543420353 final_si=-1.6599402629458907E-11 product=0.35724977236171185 mol_per_l=0.0021597280533746585 mg_per_l=396.6988488438573 grams=396.6988488438573 limiting=false
-    mineral=CaSO4 common=anhydrite initial_si=0.5172688634965064 final_si=-2.309179795529378 product=0.35724977236171185 mol_per_l=0.0 mg_per_l=0.0 grams=0.0 limiting=false
-    residual_Ca++=0.018421642448111977
-    residual_Ba++=6.482835916612979E-5
-    residual_Sr++=0.03207903022099191
+  water_volume_1000l iterations=1876 limit_reached=false complementarity=3.547606456909999E-11 ion_balance=2.6020852139652106E-17 divalent_gamma=0.5977037496634197 total_mass_mg_per_l=2081.0918444280887
+    mineral=BaSO4 common=barite initial_si=4.876928493039695 final_si=3.547606456909999E-11 product=0.35724977236171185 mol_per_l=0.00721706088888051 mg_per_l=1684.3898408558223 grams=1684.3898408558223 limiting=false
+    mineral=SrSO4 common=celestite initial_si=2.8547462304503277 final_si=-1.661676052385753E-11 product=0.35724977236171185 mol_per_l=0.002159745228507549 mg_per_l=396.7020035722667 grams=396.7020035722667 limiting=false
+    mineral=CaSO4 common=anhydrite initial_si=0.5172676622001673 final_si=-2.309181560550933 product=0.35724977236171185 mol_per_l=0.0 mg_per_l=0.0 grams=0.0 limiting=false
+    mineral=CaCO3 common=calcite initial_si=-1.3016976181344617 final_si=-1.3016976181344617 product=0.35724977236171185 mol_per_l=0.0 mg_per_l=0.0 grams=0.0 limiting=false
+    residual_Ca++=0.01842155771772199
+    residual_Ba++=6.482832445698432E-5
+    residual_Sr++=0.03207901304585906
     residual_Fe++=0.0
-    residual_SO4--=1.4004048510259276E-5
-    residual_CO3--=3.386049682281995E-59
+    residual_SO4--=1.4004056008039064E-5
+    residual_CO3--=1.2602521040868504E-8
     activity_divalent=0.5977037496634197
-  pitzer_explicit_i_1p5 iterations=146 limit_reached=false complementarity=4.4537464042535194E-12 ion_balance=6.938893903907228E-18 divalent_gamma=0.15204348374063842 total_mass_mg_per_l=1944.236828561949
-    mineral=BaSO4 common=barite initial_si=3.055585310712245 final_si=4.4537464042535194E-12 product=0.005390506507357176 mol_per_l=0.007202201386215298 mg_per_l=1680.9217815287882 grams=1.6809217815287882 limiting=false
-    mineral=SrSO4 common=celestite initial_si=1.1133084768715404 final_si=-4.332241143492803E-13 product=0.006479403160571401 mol_per_l=0.0014335531741787935 mg_per_l=263.3150470331608 grams=0.2633150470331608 limiting=false
-    mineral=CaSO4 common=anhydrite initial_si=-1.2358009687706295 final_si=-2.3305341971030837 product=0.006308151695075457 mol_per_l=0.0 mg_per_l=0.0 grams=0.0 limiting=false
-    residual_Ca++=0.018421642448111977
-    residual_Ba++=7.968782712220837E-5
-    residual_Sr++=0.032805205100187786
+  pitzer_explicit_i_1p5 iterations=146 limit_reached=false complementarity=4.4531678077735934E-12 ion_balance=2.688821387764051E-17 divalent_gamma=0.15204348374063842 total_mass_mg_per_l=1944.2399220893667
+    mineral=BaSO4 common=barite initial_si=3.0555861069590433 final_si=4.4531678077735934E-12 product=0.005390506507357176 mol_per_l=0.0072022014270005305 mg_per_l=1680.9217910476536 grams=1.6809217910476537 limiting=false
+    mineral=SrSO4 common=celestite initial_si=1.1133092731183385 final_si=-4.328383833626586E-13 product=0.006479403160571401 mol_per_l=0.0014335699642950414 mg_per_l=263.3181310417132 grams=0.2633181310417132 limiting=false
+    mineral=CaSO4 common=anhydrite initial_si=-1.2358021700669686 final_si=-2.33053597236879 product=0.006308151695075457 mol_per_l=0.0 mg_per_l=0.0 grams=0.0 limiting=false
+    mineral=CaCO3 common=calcite initial_si=-2.904432486673338 final_si=-2.904432486673338 product=0.008917376270933143 mol_per_l=0.0 mg_per_l=0.0 grams=0.0 limiting=false
+    residual_Ca++=0.01842155771772199
+    residual_Ba++=7.96877863369769E-5
+    residual_Sr++=0.03280518831007157
     residual_Fe++=0.0
-    residual_SO4--=7.550383956622048E-4
-    residual_CO3--=3.386049682281995E-59
+    residual_SO4--=7.550387821005422E-4
+    residual_CO3--=1.2602521040868504E-8
     activity_Na+=0.6534446620528015
     activity_Cl-=0.6534446620528015
     activity_Ca++=0.15204348374063842
@@ -175,60 +178,60 @@ multi_mineral_equilibrium
 
 flowline_scale_profile
   upstream_state ph_argument=6.5 segments=10
-    fraction=0.0 t_c=80.0 p_bar=200.0 si_caco3=-0.5354413918208152 si_baso4=0.33344821269580377 si_srso4=-2.361761427059773 si_caso4=-2.1200032759616736 si_feco3=NaN
-    fraction=0.1 t_c=74.0 p_bar=185.0 si_caco3=-0.5829624143384334 si_baso4=0.3670291527860441 si_srso4=-2.3902994801531623 si_caso4=-2.1949909075284944 si_feco3=NaN
-    fraction=0.2 t_c=68.0 p_bar=170.0 si_caco3=-0.6300423460027208 si_baso4=0.40743293150656873 si_srso4=-2.4161368900077678 si_caso4=-2.2641649463242195 si_feco3=NaN
-    fraction=0.3 t_c=62.0 p_bar=155.0 si_caco3=-0.6769249965150664 si_baso4=0.4551808540992592 si_srso4=-2.4389653506586533 si_caso4=-2.3270082326603387 si_feco3=NaN
-    fraction=0.4 t_c=56.0 p_bar=140.0 si_caco3=-0.7238917201390003 si_baso4=0.5108327710599033 si_srso4=-2.458449918071069 si_caso4=-2.3829635510641864 si_feco3=NaN
-    fraction=0.5 t_c=50.0 p_bar=125.0 si_caco3=-0.7712656160518646 si_baso4=0.5749912137808355 si_srso4=-2.474225524765412 si_caso4=-2.431429252072116 si_feco3=NaN
-    fraction=0.6 t_c=44.0 p_bar=110.0 si_caco3=-0.8194163016629658 si_baso4=0.6483059804134023 si_srso4=-2.485893058945126 si_caso4=-2.4717543881216555 si_feco3=NaN
-    fraction=0.7 t_c=38.0 p_bar=95.0 si_caco3=-0.8687653264730618 si_baso4=0.7314792408594665 si_srso4=-2.4930149325733932 si_caso4=-2.5032332890860074 si_feco3=NaN
-    fraction=0.8 t_c=32.0 p_bar=80.0 si_caco3=-0.9197923093616684 si_baso4=0.8252712400802729 si_srso4=-2.4951100500855667 si_caso4=-2.5250994918023997 si_feco3=NaN
-    fraction=0.9 t_c=26.0 p_bar=65.0 si_caco3=-0.9730419020429558 si_baso4=0.9305066911905926 si_srso4=-2.491648073947315 si_caso4=-2.5365189245728623 si_feco3=NaN
-    fraction=1.0 t_c=20.0 p_bar=50.0 si_caco3=-1.0291317074510238 si_baso4=1.048081964483009 si_srso4=-2.482042864471638 si_caso4=-2.5365822316268236 si_feco3=NaN
+    fraction=0.0 t_c=80.0 p_bar=200.0 si_caco3=-0.5354413918208152 si_baso4=0.33344821269580377 si_srso4=-2.361761427059773 si_caso4=-2.1200032759616736 si_feco3=-Infinity
+    fraction=0.1 t_c=74.0 p_bar=185.0 si_caco3=-0.5829624143384334 si_baso4=0.3670291527860441 si_srso4=-2.3902994801531623 si_caso4=-2.1949909075284944 si_feco3=-Infinity
+    fraction=0.2 t_c=68.0 p_bar=170.0 si_caco3=-0.6300423460027208 si_baso4=0.40743293150656873 si_srso4=-2.4161368900077678 si_caso4=-2.2641649463242195 si_feco3=-Infinity
+    fraction=0.3 t_c=62.0 p_bar=155.0 si_caco3=-0.6769249965150664 si_baso4=0.4551808540992592 si_srso4=-2.4389653506586533 si_caso4=-2.3270082326603387 si_feco3=-Infinity
+    fraction=0.4 t_c=56.0 p_bar=140.0 si_caco3=-0.7238917201390003 si_baso4=0.5108327710599033 si_srso4=-2.458449918071069 si_caso4=-2.3829635510641864 si_feco3=-Infinity
+    fraction=0.5 t_c=50.0 p_bar=125.0 si_caco3=-0.7712656160518646 si_baso4=0.5749912137808355 si_srso4=-2.474225524765412 si_caso4=-2.431429252072116 si_feco3=-Infinity
+    fraction=0.6 t_c=44.0 p_bar=110.0 si_caco3=-0.8194163016629658 si_baso4=0.6483059804134023 si_srso4=-2.485893058945126 si_caso4=-2.4717543881216555 si_feco3=-Infinity
+    fraction=0.7 t_c=38.0 p_bar=95.0 si_caco3=-0.8687653264730618 si_baso4=0.7314792408594665 si_srso4=-2.4930149325733932 si_caso4=-2.5032332890860074 si_feco3=-Infinity
+    fraction=0.8 t_c=32.0 p_bar=80.0 si_caco3=-0.9197923093616684 si_baso4=0.8252712400802729 si_srso4=-2.4951100500855667 si_caso4=-2.5250994918023997 si_feco3=-Infinity
+    fraction=0.9 t_c=26.0 p_bar=65.0 si_caco3=-0.9730419020429558 si_baso4=0.9305066911905926 si_srso4=-2.491648073947315 si_caso4=-2.5365189245728623 si_feco3=-Infinity
+    fraction=1.0 t_c=20.0 p_bar=50.0 si_caco3=-1.0291317074510238 si_baso4=1.048081964483009 si_srso4=-2.482042864471638 si_caso4=-2.5365822316268236 si_feco3=-Infinity
     max_CaCO3=-0.5354413918208152
     max_BaSO4=1.048081964483009
     max_SrSO4=-2.361761427059773
     max_CaSO4=-2.1200032759616736
     max_FeCO3=-Infinity
   one_segment_clamped ph_argument=6.5 segments=1
-    fraction=0.0 t_c=80.0 p_bar=200.0 si_caco3=-0.5354413918208152 si_baso4=0.33344821269580377 si_srso4=-2.361761427059773 si_caso4=-2.1200032759616736 si_feco3=NaN
-    fraction=0.5 t_c=50.0 p_bar=125.0 si_caco3=-0.7712656160518646 si_baso4=0.5749912137808355 si_srso4=-2.474225524765412 si_caso4=-2.431429252072116 si_feco3=NaN
-    fraction=1.0 t_c=20.0 p_bar=50.0 si_caco3=-1.0291317074510238 si_baso4=1.048081964483009 si_srso4=-2.482042864471638 si_caso4=-2.5365822316268236 si_feco3=NaN
+    fraction=0.0 t_c=80.0 p_bar=200.0 si_caco3=-0.5354413918208152 si_baso4=0.33344821269580377 si_srso4=-2.361761427059773 si_caso4=-2.1200032759616736 si_feco3=-Infinity
+    fraction=0.5 t_c=50.0 p_bar=125.0 si_caco3=-0.7712656160518646 si_baso4=0.5749912137808355 si_srso4=-2.474225524765412 si_caso4=-2.431429252072116 si_feco3=-Infinity
+    fraction=1.0 t_c=20.0 p_bar=50.0 si_caco3=-1.0291317074510238 si_baso4=1.048081964483009 si_srso4=-2.482042864471638 si_caso4=-2.5365822316268236 si_feco3=-Infinity
     max_CaCO3=-0.5354413918208152
     max_BaSO4=1.048081964483009
     max_SrSO4=-2.361761427059773
     max_CaSO4=-2.1200032759616736
     max_FeCO3=-Infinity
   ph_argument_four ph_argument=4.0 segments=10
-    fraction=0.0 t_c=80.0 p_bar=200.0 si_caco3=-0.5354413918208152 si_baso4=0.33344821269580377 si_srso4=-2.361761427059773 si_caso4=-2.1200032759616736 si_feco3=NaN
-    fraction=0.1 t_c=74.0 p_bar=185.0 si_caco3=-0.5829624143384334 si_baso4=0.3670291527860441 si_srso4=-2.3902994801531623 si_caso4=-2.1949909075284944 si_feco3=NaN
-    fraction=0.2 t_c=68.0 p_bar=170.0 si_caco3=-0.6300423460027208 si_baso4=0.40743293150656873 si_srso4=-2.4161368900077678 si_caso4=-2.2641649463242195 si_feco3=NaN
-    fraction=0.3 t_c=62.0 p_bar=155.0 si_caco3=-0.6769249965150664 si_baso4=0.4551808540992592 si_srso4=-2.4389653506586533 si_caso4=-2.3270082326603387 si_feco3=NaN
-    fraction=0.4 t_c=56.0 p_bar=140.0 si_caco3=-0.7238917201390003 si_baso4=0.5108327710599033 si_srso4=-2.458449918071069 si_caso4=-2.3829635510641864 si_feco3=NaN
-    fraction=0.5 t_c=50.0 p_bar=125.0 si_caco3=-0.7712656160518646 si_baso4=0.5749912137808355 si_srso4=-2.474225524765412 si_caso4=-2.431429252072116 si_feco3=NaN
-    fraction=0.6 t_c=44.0 p_bar=110.0 si_caco3=-0.8194163016629658 si_baso4=0.6483059804134023 si_srso4=-2.485893058945126 si_caso4=-2.4717543881216555 si_feco3=NaN
-    fraction=0.7 t_c=38.0 p_bar=95.0 si_caco3=-0.8687653264730618 si_baso4=0.7314792408594665 si_srso4=-2.4930149325733932 si_caso4=-2.5032332890860074 si_feco3=NaN
-    fraction=0.8 t_c=32.0 p_bar=80.0 si_caco3=-0.9197923093616684 si_baso4=0.8252712400802729 si_srso4=-2.4951100500855667 si_caso4=-2.5250994918023997 si_feco3=NaN
-    fraction=0.9 t_c=26.0 p_bar=65.0 si_caco3=-0.9730419020429558 si_baso4=0.9305066911905926 si_srso4=-2.491648073947315 si_caso4=-2.5365189245728623 si_feco3=NaN
-    fraction=1.0 t_c=20.0 p_bar=50.0 si_caco3=-1.0291317074510238 si_baso4=1.048081964483009 si_srso4=-2.482042864471638 si_caso4=-2.5365822316268236 si_feco3=NaN
+    fraction=0.0 t_c=80.0 p_bar=200.0 si_caco3=-0.5354413918208152 si_baso4=0.33344821269580377 si_srso4=-2.361761427059773 si_caso4=-2.1200032759616736 si_feco3=-Infinity
+    fraction=0.1 t_c=74.0 p_bar=185.0 si_caco3=-0.5829624143384334 si_baso4=0.3670291527860441 si_srso4=-2.3902994801531623 si_caso4=-2.1949909075284944 si_feco3=-Infinity
+    fraction=0.2 t_c=68.0 p_bar=170.0 si_caco3=-0.6300423460027208 si_baso4=0.40743293150656873 si_srso4=-2.4161368900077678 si_caso4=-2.2641649463242195 si_feco3=-Infinity
+    fraction=0.3 t_c=62.0 p_bar=155.0 si_caco3=-0.6769249965150664 si_baso4=0.4551808540992592 si_srso4=-2.4389653506586533 si_caso4=-2.3270082326603387 si_feco3=-Infinity
+    fraction=0.4 t_c=56.0 p_bar=140.0 si_caco3=-0.7238917201390003 si_baso4=0.5108327710599033 si_srso4=-2.458449918071069 si_caso4=-2.3829635510641864 si_feco3=-Infinity
+    fraction=0.5 t_c=50.0 p_bar=125.0 si_caco3=-0.7712656160518646 si_baso4=0.5749912137808355 si_srso4=-2.474225524765412 si_caso4=-2.431429252072116 si_feco3=-Infinity
+    fraction=0.6 t_c=44.0 p_bar=110.0 si_caco3=-0.8194163016629658 si_baso4=0.6483059804134023 si_srso4=-2.485893058945126 si_caso4=-2.4717543881216555 si_feco3=-Infinity
+    fraction=0.7 t_c=38.0 p_bar=95.0 si_caco3=-0.8687653264730618 si_baso4=0.7314792408594665 si_srso4=-2.4930149325733932 si_caso4=-2.5032332890860074 si_feco3=-Infinity
+    fraction=0.8 t_c=32.0 p_bar=80.0 si_caco3=-0.9197923093616684 si_baso4=0.8252712400802729 si_srso4=-2.4951100500855667 si_caso4=-2.5250994918023997 si_feco3=-Infinity
+    fraction=0.9 t_c=26.0 p_bar=65.0 si_caco3=-0.9730419020429558 si_baso4=0.9305066911905926 si_srso4=-2.491648073947315 si_caso4=-2.5365189245728623 si_feco3=-Infinity
+    fraction=1.0 t_c=20.0 p_bar=50.0 si_caco3=-1.0291317074510238 si_baso4=1.048081964483009 si_srso4=-2.482042864471638 si_caso4=-2.5365822316268236 si_feco3=-Infinity
     max_CaCO3=-0.5354413918208152
     max_BaSO4=1.048081964483009
     max_SrSO4=-2.361761427059773
     max_CaSO4=-2.1200032759616736
     max_FeCO3=-Infinity
   high_sulphate_120c ph_argument=6.5 segments=10
-    fraction=0.0 t_c=120.0 p_bar=200.0 si_caco3=-0.40284134419014656 si_baso4=NaN si_srso4=NaN si_caso4=1.7185687934587706 si_feco3=NaN
-    fraction=0.1 t_c=112.0 p_bar=185.0 si_caco3=-0.46967783430031257 si_baso4=NaN si_srso4=NaN si_caso4=1.5687057193136105 si_feco3=NaN
-    fraction=0.2 t_c=104.0 p_bar=170.0 si_caco3=-0.5326393148875113 si_baso4=NaN si_srso4=NaN si_caso4=1.4261512242761611 si_feco3=NaN
-    fraction=0.3 t_c=96.0 p_bar=155.0 si_caco3=-0.5919154375544268 si_baso4=NaN si_srso4=NaN si_caso4=1.2916524329275658 si_feco3=NaN
-    fraction=0.4 t_c=88.0 p_bar=140.0 si_caco3=-0.6477333471636294 si_baso4=NaN si_srso4=NaN si_caso4=1.1660338639172694 si_feco3=NaN
-    fraction=0.5 t_c=80.0 p_bar=125.0 si_caco3=-0.7003666051485793 si_baso4=NaN si_srso4=NaN si_caso4=1.050207181917238 si_feco3=NaN
-    fraction=0.6 t_c=72.0 p_bar=110.0 si_caco3=-0.7501456657276302 si_baso4=NaN si_srso4=NaN si_caso4=0.9451822823144291 si_feco3=NaN
-    fraction=0.7 t_c=64.0 p_bar=95.0 si_caco3=-0.7974703130838006 si_baso4=NaN si_srso4=NaN si_caso4=0.8520799635355949 si_feco3=NaN
-    fraction=0.8 t_c=56.0 p_bar=80.0 si_caco3=-0.8428245671088269 si_baso4=NaN si_srso4=NaN si_caso4=0.7721464837333817 si_feco3=NaN
-    fraction=0.9 t_c=48.0 p_bar=65.0 si_caco3=-0.8867946962095278 si_baso4=NaN si_srso4=NaN si_caso4=0.706770352369742 si_feco3=NaN
-    fraction=1.0 t_c=40.0 p_bar=50.0 si_caco3=-0.9300911474097698 si_baso4=NaN si_srso4=NaN si_caso4=0.6575017753770802 si_feco3=NaN
+    fraction=0.0 t_c=120.0 p_bar=200.0 si_caco3=-0.40284134419014656 si_baso4=-Infinity si_srso4=-Infinity si_caso4=1.7185687934587706 si_feco3=-Infinity
+    fraction=0.1 t_c=112.0 p_bar=185.0 si_caco3=-0.46967783430031257 si_baso4=-Infinity si_srso4=-Infinity si_caso4=1.5687057193136105 si_feco3=-Infinity
+    fraction=0.2 t_c=104.0 p_bar=170.0 si_caco3=-0.5326393148875113 si_baso4=-Infinity si_srso4=-Infinity si_caso4=1.4261512242761611 si_feco3=-Infinity
+    fraction=0.3 t_c=96.0 p_bar=155.0 si_caco3=-0.5919154375544268 si_baso4=-Infinity si_srso4=-Infinity si_caso4=1.2916524329275658 si_feco3=-Infinity
+    fraction=0.4 t_c=88.0 p_bar=140.0 si_caco3=-0.6477333471636294 si_baso4=-Infinity si_srso4=-Infinity si_caso4=1.1660338639172694 si_feco3=-Infinity
+    fraction=0.5 t_c=80.0 p_bar=125.0 si_caco3=-0.7003666051485793 si_baso4=-Infinity si_srso4=-Infinity si_caso4=1.050207181917238 si_feco3=-Infinity
+    fraction=0.6 t_c=72.0 p_bar=110.0 si_caco3=-0.7501456657276302 si_baso4=-Infinity si_srso4=-Infinity si_caso4=0.9451822823144291 si_feco3=-Infinity
+    fraction=0.7 t_c=64.0 p_bar=95.0 si_caco3=-0.7974703130838006 si_baso4=-Infinity si_srso4=-Infinity si_caso4=0.8520799635355949 si_feco3=-Infinity
+    fraction=0.8 t_c=56.0 p_bar=80.0 si_caco3=-0.8428245671088269 si_baso4=-Infinity si_srso4=-Infinity si_caso4=0.7721464837333817 si_feco3=-Infinity
+    fraction=0.9 t_c=48.0 p_bar=65.0 si_caco3=-0.8867946962095278 si_baso4=-Infinity si_srso4=-Infinity si_caso4=0.706770352369742 si_feco3=-Infinity
+    fraction=1.0 t_c=40.0 p_bar=50.0 si_caco3=-0.9300911474097698 si_baso4=-Infinity si_srso4=-Infinity si_caso4=0.6575017753770802 si_feco3=-Infinity
     max_CaCO3=-0.40284134419014656
     max_BaSO4=-Infinity
     max_SrSO4=-Infinity
@@ -237,36 +240,36 @@ flowline_scale_profile
 
 water_compatibility
   upstream_seawater ph_argument=6.5
-    fraction_pct=0.0 si_caco3=-52.24840783232192 si_baso4=1.7099735185305647 si_srso4=-2.285378670139988 si_caso4=-2.036987907773766 si_feco3=NaN
-    fraction_pct=10.0 si_caco3=-52.329921416787116 si_baso4=3.1181806270104584 si_srso4=-0.9394106343264199 si_caso4=-0.7433743001524477 si_feco3=NaN
-    fraction_pct=20.0 si_caco3=-52.41746020260077 si_baso4=3.3740447058235024 si_srso4=-0.749912047384164 si_caso4=-0.6010093903862389 si_feco3=NaN
-    fraction_pct=30.0 si_caco3=-52.511958367392836 si_baso4=3.509654690473085 si_srso4=-0.6850071999363487 si_caso4=-0.5778205480714317 si_feco3=NaN
-    fraction_pct=40.0 si_caco3=-52.614439970881946 si_baso4=3.5936087424018033 si_srso4=-0.6763230803917395 si_caso4=-0.6050407430255403 si_feco3=NaN
-    fraction_pct=50.0 si_caco3=-52.72628168858727 si_baso4=3.6457653669145365 si_srso4=-0.7042389088248502 si_caso4=-0.6623094533654097 si_feco3=NaN
-    fraction_pct=60.0 si_caco3=-52.84981404309792 si_baso4=3.6714748302694473 si_srso4=-0.7636553865851886 si_caso4=-0.7430873941556531 si_feco3=NaN
-    fraction_pct=70.0 si_caco3=-52.98974318466464 si_baso4=3.6666474768798554 si_srso4=-0.8589270540713018 si_caso4=-0.8485760089468426 si_feco3=NaN
-    fraction_pct=80.0 si_caco3=-53.15709713274702 si_baso4=3.612245606457187 si_srso4=-1.0093710877419022 si_caso4=-0.9894791550964106 si_feco3=NaN
-    fraction_pct=90.0 si_caco3=-53.38400905952058 si_baso4=3.4374762712919846 si_srso4=-1.286075163876589 si_caso4=-1.2004943645649975 si_feco3=NaN
-    fraction_pct=100.0 si_caco3=-53.83091631710796 si_baso4=NaN si_srso4=NaN si_caso4=-1.6488454046476255 si_feco3=NaN
-    worst_ratio=60.0 worst_scale=BaSO4 worst_si=3.6714748302694473
+    fraction_pct=0.0 si_caco3=-1.6161762182652974 si_baso4=1.7099735926204045 si_srso4=-2.2853785960501485 si_caso4=-2.036988896972832 si_feco3=-Infinity
+    fraction_pct=10.0 si_caco3=-1.7335119184830312 si_baso4=3.118180679115362 si_srso4=-0.9394105822215163 si_caso4=-0.7433751780283846 si_feco3=-Infinity
+    fraction_pct=20.0 si_caco3=-1.8600744604508352 si_baso4=3.374044741338405 si_srso4=-0.7499120118692614 si_caso4=-0.6010101511390865 si_feco3=-Infinity
+    fraction_pct=30.0 si_caco3=-1.997007906450985 si_baso4=3.509654713875203 si_srso4=-0.6850071765342308 si_caso4=-0.5778211920994512 si_feco3=-Infinity
+    fraction_pct=40.0 si_caco3=-2.1455698670491374 si_baso4=3.5936087572649433 si_srso4=-0.6763230655285992 si_caso4=-0.6050412762895296 si_feco3=-Infinity
+    fraction_pct=50.0 si_caco3=-2.307397429321045 si_baso4=3.64576537597685 si_srso4=-0.7042388997625366 si_caso4=-0.662309886191621 si_feco3=-Infinity
+    fraction_pct=60.0 si_caco3=-2.4851120721512303 si_baso4=3.671474835540337 si_srso4=-0.7636553813142993 si_caso4=-0.7430877397058542 si_feco3=-Infinity
+    fraction_pct=70.0 si_caco3=-2.6837457054671368 si_baso4=3.6666474797695923 si_srso4=-0.8589270511815652 si_caso4=-0.8485762816704977 si_feco3=-Infinity
+    fraction_pct=80.0 si_caco3=-2.9146918464565594 si_baso4=3.6122456079113223 si_srso4=-1.009371086287767 si_caso4=-0.9894793694629999 si_feco3=-Infinity
+    fraction_pct=90.0 si_caco3=-3.21049463484029 si_baso4=3.437476271914879 si_srso4=-1.2860751632536949 si_caso4=-1.2004945343035083 si_feco3=-Infinity
+    fraction_pct=100.0 si_caco3=-3.7320545341247917 si_baso4=-Infinity si_srso4=-Infinity si_caso4=-1.6488455427301711 si_feco3=-Infinity
+    worst_ratio=60.0 worst_scale=BaSO4 worst_si=3.671474835540337
   single_ratio ph_argument=6.5
-    fraction_pct=0.0 si_caco3=-52.24840783232192 si_baso4=1.7099735185305647 si_srso4=-2.285378670139988 si_caso4=-2.036987907773766 si_feco3=NaN
-    worst_ratio=0.0 worst_scale=BaSO4 worst_si=1.7099735185305647
+    fraction_pct=0.0 si_caco3=-1.6161762182652974 si_baso4=1.7099735926204045 si_srso4=-2.2853785960501485 si_caso4=-2.036988896972832 si_feco3=-Infinity
+    worst_ratio=0.0 worst_scale=BaSO4 worst_si=1.7099735926204045
   ph_argument_four ph_argument=4.0
-    fraction_pct=0.0 si_caco3=-52.24840783232192 si_baso4=1.7099735185305647 si_srso4=-2.285378670139988 si_caso4=-2.036987907773766 si_feco3=NaN
-    fraction_pct=50.0 si_caco3=-52.72628168858727 si_baso4=3.6457653669145365 si_srso4=-0.7042389088248502 si_caso4=-0.6623094533654097 si_feco3=NaN
-    fraction_pct=100.0 si_caco3=-53.83091631710796 si_baso4=NaN si_srso4=NaN si_caso4=-1.6488454046476255 si_feco3=NaN
-    worst_ratio=50.0 worst_scale=BaSO4 worst_si=3.6457653669145365
+    fraction_pct=0.0 si_caco3=-1.6161762182652974 si_baso4=1.7099735926204045 si_srso4=-2.2853785960501485 si_caso4=-2.036988896972832 si_feco3=-Infinity
+    fraction_pct=50.0 si_caco3=-2.307397429321045 si_baso4=3.64576537597685 si_srso4=-0.7042388997625366 si_caso4=-0.662309886191621 si_feco3=-Infinity
+    fraction_pct=100.0 si_caco3=-3.7320545341247917 si_baso4=-Infinity si_srso4=-Infinity si_caso4=-1.6488455427301711 si_feco3=-Infinity
+    worst_ratio=50.0 worst_scale=BaSO4 worst_si=3.64576537597685
   ph_argument_eleven ph_argument=11.0
-    fraction_pct=0.0 si_caco3=-52.24840783232192 si_baso4=1.7099735185305647 si_srso4=-2.285378670139988 si_caso4=-2.036987907773766 si_feco3=NaN
-    fraction_pct=50.0 si_caco3=-52.72628168858727 si_baso4=3.6457653669145365 si_srso4=-0.7042389088248502 si_caso4=-0.6623094533654097 si_feco3=NaN
-    fraction_pct=100.0 si_caco3=-53.83091631710796 si_baso4=NaN si_srso4=NaN si_caso4=-1.6488454046476255 si_feco3=NaN
-    worst_ratio=50.0 worst_scale=BaSO4 worst_si=3.6457653669145365
+    fraction_pct=0.0 si_caco3=-1.6161762182652974 si_baso4=1.7099735926204045 si_srso4=-2.2853785960501485 si_caso4=-2.036988896972832 si_feco3=-Infinity
+    fraction_pct=50.0 si_caco3=-2.307397429321045 si_baso4=3.64576537597685 si_srso4=-0.7042388997625366 si_caso4=-0.662309886191621 si_feco3=-Infinity
+    fraction_pct=100.0 si_caco3=-3.7320545341247917 si_baso4=-Infinity si_srso4=-Infinity si_caso4=-1.6488455427301711 si_feco3=-Infinity
+    worst_ratio=50.0 worst_scale=BaSO4 worst_si=3.64576537597685
   five_ratios ph_argument=6.5
-    fraction_pct=0.0 si_caco3=-52.24840783232192 si_baso4=1.7099735185305647 si_srso4=-2.285378670139988 si_caso4=-2.036987907773766 si_feco3=NaN
-    fraction_pct=25.0 si_caco3=-52.46377946748017 si_baso4=3.4505770635136166 si_srso4=-0.7081760177774649 si_caso4=-0.5808273781794384 si_feco3=NaN
-    fraction_pct=50.0 si_caco3=-52.72628168858727 si_baso4=3.6457653669145365 si_srso4=-0.7042389088248502 si_caso4=-0.6623094533654097 si_feco3=NaN
-    fraction_pct=75.0 si_caco3=-53.06881919278403 si_baso4=3.6479083203227107 si_srso4=-0.9249695056423914 si_caso4=-0.9133413642430633 si_feco3=NaN
-    fraction_pct=100.0 si_caco3=-53.83091631710796 si_baso4=NaN si_srso4=NaN si_caso4=-1.6488454046476255 si_feco3=NaN
-    worst_ratio=75.0 worst_scale=BaSO4 worst_si=3.6479083203227107
+    fraction_pct=0.0 si_caco3=-1.6161762182652974 si_baso4=1.7099735926204045 si_srso4=-2.2853785960501485 si_caso4=-2.036988896972832 si_feco3=-Infinity
+    fraction_pct=25.0 si_caco3=-1.9271709182842083 si_baso4=3.4505770924699677 si_srso4=-0.7081759888211134 si_caso4=-0.5808280801501884 si_feco3=-Infinity
+    fraction_pct=50.0 si_caco3=-2.307397429321045 si_baso4=3.64576537597685 si_srso4=-0.7042388997625366 si_caso4=-0.662309886191621 si_feco3=-Infinity
+    fraction_pct=75.0 si_caco3=-2.79398230084098 si_baso4=3.6479083224004585 si_srso4=-0.9249695035646437 si_caso4=-0.9133416060152056 si_feco3=-Infinity
+    fraction_pct=100.0 si_caco3=-3.7320545341247917 si_baso4=-Infinity si_srso4=-Infinity si_caso4=-1.6488455427301711 si_feco3=-Infinity
+    worst_ratio=75.0 worst_scale=BaSO4 worst_si=3.6479083224004585
 

@@ -5,13 +5,13 @@
 # pvtsimulation/: its package, kind, line count and the NeqSim classes it names.
 # `tools/check_port_backlog` holds the inventory's size metric to this file.
 
-commit = "588eeac33876026318887e4ef4a5697e0cfe9a80"
+commit = "c34cfa4f3757f773b46b68e1e37364e0f2e1f195"
 
 [[class]]
 name = "AbstractAdsorptionModel"
 package = "neqsim.physicalproperties.interfaceproperties.solidadsorption"
 kind = "abstract"
-loc = 318
+loc = 332
 refs = ["AdsorptionInterface", "IsothermType", "SystemInterface"]
 
 [[class]]
@@ -25,7 +25,7 @@ refs = ["ConstantDutyTemperatureFlash", "NeqSimDataBase", "PhaseInterface", "Pha
 name = "AdsorptionInterface"
 package = "neqsim.physicalproperties.interfaceproperties.solidadsorption"
 kind = "interface"
-loc = 66
+loc = 81
 refs = ["IsothermType", "ThermodynamicConstantsInterface"]
 
 [[class]]
@@ -88,7 +88,7 @@ refs = ["PhysicalProperties", "Viscosity"]
 name = "Ammonia2023"
 package = "neqsim.thermo.util.referenceequations"
 kind = "class"
-loc = 491
+loc = 685
 refs = ["PhaseInterface", "PhaseType"]
 
 [[class]]
@@ -97,6 +97,13 @@ package = "neqsim.thermo.component"
 kind = "enum"
 loc = 53
 refs = []
+
+[[class]]
+name = "AqueousIonBalance"
+package = "neqsim.thermo.phase"
+kind = "class"
+loc = 58
+refs = ["ComponentInterface", "PhaseInterface"]
 
 [[class]]
 name = "ArgonSolidHelmholtzEquation"
@@ -130,7 +137,7 @@ refs = ["AsphalteneCharacterization", "AsphalteneStabilityAnalyzer", "DeBoerAsph
 name = "AsphalteneMultiMethodBenchmark"
 package = "neqsim.pvtsimulation.flowassurance"
 kind = "class"
-loc = 1416
+loc = 1418
 refs = ["AsphalteneCharacterization", "AsphalteneStabilityAnalyzer", "DeBoerAsphalteneScreening", "FloryHugginsAsphalteneModel", "PedersenAsphalteneCharacterization", "RefractiveIndexAsphalteneScreening", "SystemInterface", "TPflash", "ThermodynamicOperations"]
 
 [[class]]
@@ -158,8 +165,8 @@ refs = ["AsphalteneComponents", "AsphalteneOnsetPressureFlash", "AsphalteneSolid
 name = "AsphalteneOnsetPressureFlash"
 package = "neqsim.thermodynamicoperations.flashops.saturationops"
 kind = "class"
-loc = 398
-refs = ["AsphalteneOnsetFlashSupport", "ConstantDutyFlash", "SystemInterface", "ThermodynamicOperations"]
+loc = 418
+refs = ["AsphalteneOnsetFlashSupport", "ConstantDutyFlash", "PressureUnit", "SystemInterface", "ThermodynamicOperations"]
 
 [[class]]
 name = "AsphalteneOnsetTemperatureFlash"
@@ -368,7 +375,7 @@ refs = ["AttractiveTermPr", "ComponentEosInterface"]
 name = "BETAdsorption"
 package = "neqsim.physicalproperties.interfaceproperties.solidadsorption"
 kind = "class"
-loc = 327
+loc = 330
 refs = ["AbstractAdsorptionModel", "FluidPropertyEstimator", "IsothermType", "NeqSimDataBase", "SystemInterface"]
 
 [[class]]
@@ -389,7 +396,7 @@ refs = ["BIPEstimationMethod", "ComponentInterface", "SystemInterface"]
 name = "BariteCelestiteSolidSolution"
 package = "neqsim.pvtsimulation.flowassurance"
 kind = "class"
-loc = 284
+loc = 283
 refs = []
 
 [[class]]
@@ -438,7 +445,7 @@ refs = ["BlackOilUnits"]
 name = "BlackOilTableValidator"
 package = "neqsim.pvtsimulation.util"
 kind = "class"
-loc = 411
+loc = 124
 refs = ["ValidationResult"]
 
 [[class]]
@@ -466,7 +473,7 @@ refs = []
 name = "BubblePointPressureFlash"
 package = "neqsim.thermodynamicoperations.flashops.saturationops"
 kind = "class"
-loc = 263
+loc = 268
 refs = ["ComponentInterface", "ConstantDutyPressureFlash", "CubicPureSaturation", "PhaseEos", "PhasePrEos", "PhaseSrkEos", "SystemInterface", "WilsonSaturationEstimate"]
 
 [[class]]
@@ -487,7 +494,7 @@ refs = ["ConstantDutyTemperatureFlash", "SystemInterface"]
 name = "BubblePointTemperatureNoDer"
 package = "neqsim.thermodynamicoperations.flashops.saturationops"
 kind = "class"
-loc = 183
+loc = 204
 refs = ["ComponentInterface", "ConstantDutyTemperatureFlash", "SystemInterface", "WilsonSaturationEstimate"]
 
 [[class]]
@@ -508,7 +515,7 @@ refs = []
 name = "CDFTSurfaceTension"
 package = "neqsim.physicalproperties.interfaceproperties.surfacetension"
 kind = "class"
-loc = 875
+loc = 865
 refs = ["ComponentEos", "PhaseInterface", "PhaseType", "SurfaceTension", "SystemInterface", "ThermodynamicConstantsInterface"]
 
 [[class]]
@@ -522,7 +529,7 @@ refs = ["LevenbergMarquardtFunction", "SystemInterface", "TPflash"]
 name = "CO2BrinePhaseEquilibrium"
 package = "neqsim.thermodynamicoperations.flashops"
 kind = "class"
-loc = 465
+loc = 464
 refs = ["ComponentInterface", "PhaseType", "SystemElectrolyteCPAMM", "SystemElectrolyteCPAstatoil", "SystemInterface"]
 
 [[class]]
@@ -571,8 +578,8 @@ refs = ["PhaseEos"]
 name = "CPAMixingRuleHandler"
 package = "neqsim.thermo.mixingrule"
 kind = "class"
-loc = 877
-refs = ["CPAMixingRuleType", "CPAMixingRulesInterface", "ComponentEosInterface", "ComponentSrkCPA", "ComponentUMRCPA", "InvalidInputException", "MixingRuleHandler", "MixingRuleTypeInterface", "MixingRulesInterface", "NeqSimDataBase", "PhaseCPAInterface", "PhaseInterface"]
+loc = 904
+refs = ["CPAMixingRuleType", "CPAMixingRulesInterface", "ComponentCPAInterface", "ComponentEosInterface", "ComponentSrkCPA", "ComponentUMRCPA", "InvalidInputException", "MixingRuleHandler", "MixingRuleTypeInterface", "MixingRulesInterface", "NeqSimDataBase", "PhaseCPAInterface", "PhaseInterface"]
 
 [[class]]
 name = "CPAMixingRuleType"
@@ -613,8 +620,8 @@ refs = ["Flash", "SystemInterface"]
 name = "CalcSaltSatauration"
 package = "neqsim.thermodynamicoperations.flashops.saturationops"
 kind = "class"
-loc = 837
-refs = ["ComponentInterface", "ConstantDutyTemperatureFlash", "NeqSimDataBase", "PhaseInterface", "SaltPrecipitationResult", "SaltSaturationResult", "SystemInterface", "SystemPitzer", "TPflash"]
+loc = 833
+refs = ["ComponentInterface", "ConstantDutyTemperatureFlash", "NeqSimDataBase", "PhaseInterface", "SaltPrecipitationResult", "SaltSaturationResult", "ScaleSaltEquilibrium", "SystemInterface", "SystemPitzer", "TPflash"]
 
 [[class]]
 name = "CalciumSulfatePhaseBoundaryQualification"
@@ -648,7 +655,7 @@ refs = ["BubblePointTemperatureNoDer", "ConstantDutyTemperatureFlash", "SystemIn
 name = "Characterise"
 package = "neqsim.thermo.characterization"
 kind = "class"
-loc = 320
+loc = 326
 refs = ["CharacterizationOptions", "LumpingConfigBuilder", "LumpingModel", "LumpingModelInterface", "PlusFractionModel", "PlusFractionModelInterface", "PseudoComponentCombiner", "SystemInterface", "TBPCharacterize", "TBPModelInterface", "TBPfractionModel"]
 
 [[class]]
@@ -662,7 +669,7 @@ refs = []
 name = "CharacterizationOptions"
 package = "neqsim.thermo.characterization"
 kind = "class"
-loc = 362
+loc = 391
 refs = []
 
 [[class]]
@@ -715,6 +722,20 @@ loc = 141
 refs = ["PhysicalProperties", "Viscosity"]
 
 [[class]]
+name = "ClosedCalciteBrine"
+package = "neqsim.thermodynamicoperations.flashops.saturationops"
+kind = "class"
+loc = 386
+refs = ["ChemicalReactionOperations", "NeqSimDataBase", "PhaseInterface", "PhaseType", "ScaleSaltEquilibrium", "SystemElectrolyteCPAstatoil"]
+
+[[class]]
+name = "CombustionGasCaloric"
+package = "neqsim.thermo.component"
+kind = "enum"
+loc = 168
+refs = ["ComponentInterface"]
+
+[[class]]
 name = "CommonPhysicalPropertyMethod"
 package = "neqsim.physicalproperties.methods.commonphasephysicalproperties"
 kind = "abstract"
@@ -725,14 +746,14 @@ refs = ["PhysicalProperties", "PhysicalPropertyMethod"]
 name = "Component"
 package = "neqsim.thermo.component"
 kind = "abstract"
-loc = 3107
-refs = ["AntoineForm", "AttractiveTermInterface", "ComponentInterface", "ComponentSrkCPA", "Element", "InvalidInputException", "NeqSimDataBase", "PhaseInterface", "PressureUnit", "RateUnit", "TemperatureUnit", "ThermodynamicConstantsInterface", "ThermodynamicModelSettings", "Unit"]
+loc = 3134
+refs = ["AntoineForm", "AttractiveTermInterface", "CombustionGasCaloric", "ComponentInterface", "ComponentSrkCPA", "Element", "InvalidInputException", "NeqSimDataBase", "PhaseInterface", "PressureUnit", "RateUnit", "TemperatureUnit", "ThermodynamicConstantsInterface", "ThermodynamicModelSettings", "Unit"]
 
 [[class]]
 name = "ComponentAmmoniaEos"
 package = "neqsim.thermo.component"
 kind = "class"
-loc = 196
+loc = 199
 refs = ["ComponentEos", "PhaseAmmoniaEos", "PhaseInterface", "ThermodynamicConstantsInterface"]
 
 [[class]]
@@ -788,7 +809,7 @@ refs = ["ComponentGERG2008Eos"]
 name = "ComponentElectrolyteCPA"
 package = "neqsim.thermo.component"
 kind = "class"
-loc = 662
+loc = 667
 refs = ["ComponentCPAInterface", "ComponentEosInterface", "ComponentModifiedFurstElectrolyteEos", "FurstElectrolyteConstants", "PhaseCPAInterface", "PhaseInterface"]
 
 [[class]]
@@ -809,14 +830,14 @@ refs = ["ComponentCPAInterface", "ComponentModifiedFurstElectrolyteEos", "PhaseC
 name = "ComponentElectrolyteCPAstatoil"
 package = "neqsim.thermo.component"
 kind = "class"
-loc = 81
+loc = 116
 refs = ["ComponentElectrolyteCPA", "ComponentEosInterface", "PhaseInterface"]
 
 [[class]]
 name = "ComponentEos"
 package = "neqsim.thermo.component"
 kind = "abstract"
-loc = 926
+loc = 935
 refs = ["AtractiveTermMatCopPRUMRNew", "AttractiveTermCPAWaterCaloric", "AttractiveTermCPAstatoil", "AttractiveTermGERG", "AttractiveTermInterface", "AttractiveTermMatCop", "AttractiveTermMatCop5PRUMR", "AttractiveTermMatCopPR", "AttractiveTermMatCopPRUMR", "AttractiveTermMollerup", "AttractiveTermPr", "AttractiveTermPr1978", "AttractiveTermPrDanesh", "AttractiveTermPrDelft1998", "AttractiveTermPrGassem2001", "AttractiveTermPrLeeKesler", "AttractiveTermRk", "AttractiveTermSchwartzentruber", "AttractiveTermSoreideWhitson", "AttractiveTermSrk", "AttractiveTermTwu", "AttractiveTermTwuCoon", "AttractiveTermTwuCoonParam", "AttractiveTermTwuCoonStatoil", "AttractiveTermUMRPRU", "Component", "ComponentEosInterface", "InvalidInputException", "PhaseInterface", "ThermodynamicModelSettings"]
 
 [[class]]
@@ -865,8 +886,8 @@ refs = ["ComponentEos", "PhaseInterface"]
 name = "ComponentGERG2008Eos"
 package = "neqsim.thermo.component"
 kind = "class"
-loc = 226
-refs = ["ComponentEos", "PhaseGERG2008Eos", "PhaseInterface", "ThermodynamicConstantsInterface"]
+loc = 153
+refs = ["ComponentEos", "PhaseGERG2008Eos", "PhaseInterface"]
 
 [[class]]
 name = "ComponentGEUnifac"
@@ -928,22 +949,22 @@ refs = ["ComponentGE", "ComponentInterface", "PhaseGE", "PhaseInterface", "Phase
 name = "ComponentGeNRTL"
 package = "neqsim.thermo.component"
 kind = "class"
-loc = 258
+loc = 255
 refs = ["ComponentGE", "ComponentInterface", "PhaseInterface", "PhaseType"]
 
 [[class]]
 name = "ComponentGePitzer"
 package = "neqsim.thermo.component"
 kind = "class"
-loc = 708
-refs = ["ComponentGE", "IapwsHenryLaw", "PhaseInterface", "PhasePitzer", "PhaseType", "PitzerAttenuation", "PitzerElectrostaticMixing", "PitzerMegParameters"]
+loc = 749
+refs = ["ComponentGE", "IapwsHenryLaw", "PhaseInterface", "PhasePitzer", "PhaseType", "PitzerAttenuation", "PitzerElectrostaticMixing", "PitzerGasSolubilityDiagnostic", "PitzerMegParameters"]
 
 [[class]]
 name = "ComponentHydrate"
 package = "neqsim.thermo.component"
 kind = "class"
-loc = 687
-refs = ["Component", "ComponentInterface", "NeqSimDataBase", "PhaseInterface", "PhaseType", "ThermodynamicConstantsInterface", "ThermodynamicModelSettings"]
+loc = 752
+refs = ["Component", "ComponentInterface", "NeqSimDataBase", "PhaseHydrate", "PhaseInterface", "PhaseType", "StructureHHydrate", "ThermodynamicConstantsInterface", "ThermodynamicModelSettings"]
 
 [[class]]
 name = "ComponentHydrateBallard"
@@ -956,8 +977,8 @@ refs = ["ComponentHydrate", "PhaseInterface", "PhaseType"]
 name = "ComponentHydrateGF"
 package = "neqsim.thermo.component"
 kind = "class"
-loc = 248
-refs = ["ComponentHydrate", "NeqSimDataBase", "PhaseInterface", "PhaseType"]
+loc = 274
+refs = ["ComponentHydrate", "NeqSimDataBase", "PhaseHydrate", "PhaseInterface", "PhaseType", "StructureHHydrate"]
 
 [[class]]
 name = "ComponentHydrateKluda"
@@ -970,8 +991,8 @@ refs = ["Component", "PhaseInterface", "ThermodynamicConstantsInterface"]
 name = "ComponentHydratePVTsim"
 package = "neqsim.thermo.component"
 kind = "class"
-loc = 230
-refs = ["ComponentHydrate", "NeqSimDataBase", "PhaseInterface", "PhaseType"]
+loc = 233
+refs = ["ComponentHydrate", "NeqSimDataBase", "PhaseHydrate", "PhaseInterface", "PhaseType", "StructureHHydrate"]
 
 [[class]]
 name = "ComponentHydratePitzer"
@@ -998,7 +1019,7 @@ refs = ["Component", "PhaseInterface"]
 name = "ComponentInterface"
 package = "neqsim.thermo.component"
 kind = "interface"
-loc = 2250
+loc = 2330
 refs = ["AntoineForm", "AttractiveTermInterface", "Component", "ComponentNameResolver", "Element", "PhaseInterface", "SaturationPressureResult", "ThermodynamicConstantsInterface"]
 
 [[class]]
@@ -1019,8 +1040,8 @@ refs = ["ComponentEos", "PhaseInterface"]
 name = "ComponentModifiedFurstElectrolyteEos"
 package = "neqsim.thermo.component"
 kind = "class"
-loc = 836
-refs = ["AttractiveTermSchwartzentruber", "ComponentSrk", "FurstElectrolyteConstants", "PhaseInterface", "PhaseModifiedFurstElectrolyteEos"]
+loc = 886
+refs = ["AttractiveTermSchwartzentruber", "ComponentInterface", "ComponentSrk", "FurstElectrolyteConstants", "PhaseInterface", "PhaseModifiedFurstElectrolyteEos"]
 
 [[class]]
 name = "ComponentModifiedFurstElectrolyteEosMod2004"
@@ -1033,15 +1054,15 @@ refs = ["AttractiveTermSchwartzentruber", "ComponentSrk", "FurstElectrolyteConst
 name = "ComponentNameResolver"
 package = "neqsim.thermo.component"
 kind = "class"
-loc = 821
+loc = 822
 refs = []
 
 [[class]]
 name = "ComponentPCSAFT"
 package = "neqsim.thermo.component"
 kind = "class"
-loc = 559
-refs = ["ComponentSrk", "PhaseEosInterface", "PhaseInterface", "PhasePCSAFT", "ThermodynamicConstantsInterface"]
+loc = 598
+refs = ["Component", "ComponentSrk", "PhaseEosInterface", "PhaseInterface", "PhasePCSAFT", "ThermodynamicConstantsInterface"]
 
 [[class]]
 name = "ComponentPCSAFTa"
@@ -1061,7 +1082,7 @@ refs = ["AttractiveTermPr", "ComponentCPAInterface", "ComponentEos"]
 name = "ComponentPRvolcor"
 package = "neqsim.thermo.component"
 kind = "class"
-loc = 250
+loc = 246
 refs = ["ComponentEosInterface", "ComponentPR", "PhaseInterface", "PhasePrEosvolcor", "ThermodynamicModelSettings"]
 
 [[class]]
@@ -1082,8 +1103,8 @@ refs = ["AttractiveTermRk", "ComponentEos"]
 name = "ComponentSAFTVRMie"
 package = "neqsim.thermo.component"
 kind = "class"
-loc = 864
-refs = ["ComponentSrk", "PhaseInterface", "PhaseSAFTVRMie", "ThermodynamicConstantsInterface"]
+loc = 857
+refs = ["Component", "ComponentSrk", "PhaseInterface", "PhaseSAFTVRMie", "ThermodynamicConstantsInterface"]
 
 [[class]]
 name = "ComponentSolid"
@@ -1131,14 +1152,14 @@ refs = ["ComponentCPAInterface", "ComponentEosInterface", "ComponentSrk", "Phase
 name = "ComponentSrkCPAMM"
 package = "neqsim.thermo.component"
 kind = "class"
-loc = 897
+loc = 872
 refs = ["ComponentSrkCPAs", "FurstElectrolyteConstants", "IonParametersMM", "PhaseCPAInterface", "PhaseElectrolyteCPAMM", "PhaseInterface", "ThermodynamicConstantsInterface"]
 
 [[class]]
 name = "ComponentSrkCPAs"
 package = "neqsim.thermo.component"
 kind = "class"
-loc = 93
+loc = 118
 refs = ["ComponentEosInterface", "ComponentSrkCPA", "PhaseInterface"]
 
 [[class]]
@@ -1152,7 +1173,7 @@ refs = ["AttractiveTermSrk", "ComponentSrk"]
 name = "ComponentSrkvolcor"
 package = "neqsim.thermo.component"
 kind = "class"
-loc = 250
+loc = 246
 refs = ["ComponentEosInterface", "ComponentSrk", "PhaseInterface", "PhaseSrkEosvolcor", "ThermodynamicModelSettings"]
 
 [[class]]
@@ -1292,7 +1313,7 @@ refs = ["ComponentInterface", "ConstantDutyFlash", "SystemInterface"]
 name = "ConstantMassExpansion"
 package = "neqsim.pvtsimulation.simulation"
 kind = "class"
-loc = 658
+loc = 664
 refs = ["BasePVTsimulation", "CMEFunction", "DepletionSnapshot", "ExcludeFromJacocoGeneratedReport", "LevenbergMarquardt", "SampleSet", "SampleValue", "SystemInterface", "SystemSrkEos", "TPflash", "ThermodynamicConstantsInterface"]
 
 [[class]]
@@ -1411,7 +1432,7 @@ refs = []
 name = "DeBoerAsphalteneScreening"
 package = "neqsim.pvtsimulation.flowassurance"
 kind = "class"
-loc = 471
+loc = 483
 refs = ["SystemInterface", "TPflash", "ThermodynamicOperations"]
 
 [[class]]
@@ -1460,8 +1481,8 @@ refs = ["DensityInterface", "LiquidPhysicalPropertyMethod", "PhysicalProperties"
 name = "Density"
 package = "neqsim.physicalproperties.methods.solidphysicalproperties.density"
 kind = "class"
-loc = 80
-refs = ["DensityInterface", "PhaseHydrate", "PhaseType", "PhysicalProperties", "SolidPhysicalPropertyMethod"]
+loc = 81
+refs = ["DensityInterface", "PhaseHydrate", "PhaseType", "PhaseWax", "PhysicalProperties", "SolidPhysicalPropertyMethod"]
 
 [[class]]
 name = "DensityFunction"
@@ -1482,7 +1503,7 @@ name = "DensitySim"
 package = "neqsim.pvtsimulation.simulation"
 kind = "class"
 loc = 204
-refs = ["BasePVTsimulation", "ExcludeFromJacocoGeneratedReport", "LevenbergMarquardt", "SampleSet", "SampleValue", "SystemInterface", "SystemSrkEos", "TPflash", "ViscosityFunction"]
+refs = ["BasePVTsimulation", "ExcludeFromJacocoGeneratedReport", "LevenbergMarquardt", "SampleSet", "SampleValue", "SystemInterface", "SystemSrkEos", "ViscosityFunction"]
 
 [[class]]
 name = "DepletionExperiment"
@@ -1509,8 +1530,8 @@ refs = ["SystemInterface"]
 name = "DewPointPressureFlash"
 package = "neqsim.thermodynamicoperations.flashops.saturationops"
 kind = "class"
-loc = 132
-refs = ["BubblePointPressureFlash", "ComponentInterface", "ConstantDutyTemperatureFlash", "PhasePrEos", "PhaseSrkEos", "SystemInterface"]
+loc = 149
+refs = ["BubblePointPressureFlash", "ComponentInterface", "ConstantDutyTemperatureFlash", "PhasePrEos", "PhaseSrkEos", "SystemInterface", "WilsonSaturationEstimate"]
 
 [[class]]
 name = "DewPointTemperatureFlash"
@@ -1600,28 +1621,28 @@ refs = ["ExcludeFromJacocoGeneratedReport", "SystemElectrolyteCPAstatoil", "Syst
 name = "EOSCG"
 package = "neqsim.thermo.util.gerg"
 kind = "class"
-loc = 69
-refs = ["EOSCGCorrelationBackend"]
+loc = 78
+refs = ["EOSCGCorrelationBackend", "MultiFluidKernel"]
 
 [[class]]
 name = "EOSCGCorrelationBackend"
 package = "neqsim.thermo.util.gerg"
 kind = "class"
-loc = 71
-refs = ["EOSCGModel"]
+loc = 81
+refs = ["EOSCGModel", "MultiFluidKernel"]
 
 [[class]]
 name = "EOSCGModel"
 package = "neqsim.thermo.util.gerg"
 kind = "class"
-loc = 4274
-refs = ["ExcludeFromJacocoGeneratedReport"]
+loc = 4326
+refs = ["ExcludeFromJacocoGeneratedReport", "MultiFluidKernel"]
 
 [[class]]
 name = "EOSCGSaturationVUFlash"
 package = "neqsim.thermodynamicoperations.flashops"
 kind = "class"
-loc = 324
+loc = 363
 refs = ["PhaseInterface", "PhaseType", "SystemInterface", "ThermodynamicOperations", "VUflashPureEOSCG"]
 
 [[class]]
@@ -1635,8 +1656,15 @@ refs = ["NeqSimEOSCG", "PhaseType", "SystemInterface", "TPflash", "Thermodynamic
 name = "EclipseFluidReadWrite"
 package = "neqsim.thermo.util.readwrite"
 kind = "class"
-loc = 2326
+loc = 2231
 refs = ["ComponentEos", "ComponentEosInterface", "ComponentInterface", "ComponentNameResolver", "ComponentPR", "LBCViscosityMethod", "PhaseEosInterface", "PhaseInterface", "PhaseType", "SystemInterface", "SystemPrEos", "SystemPrEos1978", "SystemPrLeeKeslerEos", "SystemSrkEos", "ThermodynamicConstantsInterface"]
+
+[[class]]
+name = "ElectrolyteCPAMMReactiveQualification"
+package = "neqsim.thermo.system"
+kind = "class"
+loc = 156
+refs = ["ChemicalReactionConcentrationBasis", "ChemicalReactionDataSource", "PhaseElectrolyteCPAMM"]
 
 [[class]]
 name = "ElectrolyteMixingRulesInterface"
@@ -1649,7 +1677,7 @@ refs = ["MixingRulesInterface", "PhaseInterface"]
 name = "ElectrolytePhaseBoundaryFlash"
 package = "neqsim.thermodynamicoperations.flashops.saturationops"
 kind = "class"
-loc = 410
+loc = 413
 refs = ["ComponentInterface", "ElectrolytePhaseBoundaryResult", "PhaseInterface", "PhaseType", "SystemInterface", "SystemPitzer", "TPflash", "ThermodynamicOperations"]
 
 [[class]]
@@ -1698,7 +1726,7 @@ refs = ["ComponentInterface", "PhaseInterface"]
 name = "EosMixingRuleHandler"
 package = "neqsim.thermo.mixingrule"
 kind = "class"
-loc = 4443
+loc = 5067
 refs = ["BIPEstimator", "ComponentEos", "ComponentEosInterface", "ComponentGEInterface", "ComponentInterface", "ElectrolyteMixingRulesInterface", "EosMixingRulesInterface", "ExcludeFromJacocoGeneratedReport", "FurstElectrolyteConstants", "HVMixingRulesInterface", "MixingRuleHandler", "NeqSimDataBase", "PhaseCPAInterface", "PhaseElectrolyteCPAstatoil", "PhaseGE", "PhaseGENRTLmodifiedHV", "PhaseGEUnifac", "PhaseGEUnifacPSRK", "PhaseGEUnifacUMRPRU", "PhaseInterface", "PhasePrCPA", "PhasePrEos", "PhaseSoreideWhitson", "PhaseSrkCPA", "PhaseSrkEos", "PhaseType", "SoreideWhitson2026ParameterSet", "SoreideWhitsonParameterization"]
 
 [[class]]
@@ -1712,7 +1740,7 @@ refs = ["InvalidInputException", "MixingRuleTypeInterface"]
 name = "EosMixingRulesInterface"
 package = "neqsim.thermo.mixingrule"
 kind = "interface"
-loc = 234
+loc = 315
 refs = ["MixingRulesInterface", "PhaseInterface"]
 
 [[class]]
@@ -1726,7 +1754,7 @@ refs = ["PhaseType", "SystemInterface", "TPflash", "ThermodynamicModelSettings",
 name = "ErosionPredictionCalculator"
 package = "neqsim.pvtsimulation.flowassurance"
 kind = "class"
-loc = 1059
+loc = 1064
 refs = []
 
 [[class]]
@@ -1768,8 +1796,8 @@ refs = ["ParachorSurfaceTension", "SurfaceTension", "SystemInterface"]
 name = "Flash"
 package = "neqsim.thermodynamicoperations.flashops"
 kind = "abstract"
-loc = 1651
-refs = ["BaseOperation", "ComponentInterface", "EjmlLinearAlgebra", "ExcludeFromJacocoGeneratedReport", "IsNaNException", "LinearAlgebraOperations", "PhaseEosInterface", "PhaseInterface", "PhaseType", "RachfordRice", "SolidFlash", "SysNewtonRhapsonTPflash", "SystemElectrolyteCPAstatoil", "SystemInterface", "TPflash", "ThermodynamicModelSettings", "TooManyIterationsException"]
+loc = 1852
+refs = ["BaseOperation", "ComponentInterface", "EjmlLinearAlgebra", "ExcludeFromJacocoGeneratedReport", "IsNaNException", "LinearAlgebraOperations", "PhaseEosInterface", "PhaseInterface", "PhaseType", "RachfordRice", "SolidFlash", "SysNewtonRhapsonTPflash", "SystemElectrolyteCPAstatoil", "SystemInterface", "SystemPrEos", "SystemSrkEos", "TPflash", "ThermodynamicModelSettings", "TooManyIterationsException"]
 
 [[class]]
 name = "FlashGradients"
@@ -1814,6 +1842,13 @@ loc = 385
 refs = ["ReservoirFluidType", "SystemInterface", "TPflash", "ThermodynamicOperations"]
 
 [[class]]
+name = "FluidComponentResponse"
+package = "neqsim.thermo.util.readwrite"
+kind = "class"
+loc = 97
+refs = ["ComponentInterface", "PhaseInterface", "SystemInterface", "SystemSrkEos", "Units", "Value"]
+
+[[class]]
 name = "FluidCreator"
 package = "neqsim.thermo"
 kind = "class"
@@ -1826,6 +1861,13 @@ package = "neqsim.physicalproperties.interfaceproperties.solidadsorption"
 kind = "class"
 loc = 227
 refs = ["SystemInterface"]
+
+[[class]]
+name = "FluidResponse"
+package = "neqsim.thermo.util.readwrite"
+kind = "class"
+loc = 185
+refs = ["SystemInterface", "SystemSrkEos", "Units", "Value"]
 
 [[class]]
 name = "FormulaMatrix"
@@ -1873,7 +1915,7 @@ refs = ["ConstantDutyTemperatureFlash", "SystemInterface", "SystemSrkSchwartzent
 name = "FreundlichAdsorption"
 package = "neqsim.physicalproperties.interfaceproperties.solidadsorption"
 kind = "class"
-loc = 272
+loc = 275
 refs = ["AbstractAdsorptionModel", "IsothermType", "NeqSimDataBase", "SystemInterface"]
 
 [[class]]
@@ -1936,28 +1978,28 @@ refs = ["ExcludeFromJacocoGeneratedReport"]
 name = "GERG2008"
 package = "neqsim.thermo.util.gerg"
 kind = "class"
-loc = 3382
-refs = ["ExcludeFromJacocoGeneratedReport", "ReferenceEosLiquidDensitySolver"]
+loc = 3441
+refs = ["ExcludeFromJacocoGeneratedReport", "MultiFluidKernel", "ReferenceEosLiquidDensitySolver"]
 
 [[class]]
 name = "GERG2008H2"
 package = "neqsim.thermo.util.gerg"
 kind = "class"
-loc = 535
-refs = ["ExcludeFromJacocoGeneratedReport", "GERG2008"]
+loc = 188
+refs = ["GERG2008"]
 
 [[class]]
 name = "GERG2008NH3"
 package = "neqsim.thermo.util.gerg"
 kind = "class"
-loc = 743
+loc = 750
 refs = ["ExcludeFromJacocoGeneratedReport", "GERG2008"]
 
 [[class]]
 name = "GERG2008Type"
 package = "neqsim.thermo.util.gerg"
 kind = "enum"
-loc = 79
+loc = 78
 refs = []
 
 [[class]]
@@ -2013,8 +2055,8 @@ refs = ["ZFactorCorrelations"]
 name = "GasPhysicalProperties"
 package = "neqsim.physicalproperties.system.gasphysicalproperties"
 kind = "class"
-loc = 84
-refs = ["CO2ConductivityMethod", "CO2ViscosityMethod", "Density", "Diffusivity", "HydrogenConductivityMethod", "PFCTConductivityMethodMod86", "PFCTViscosityMethodHeavyOil", "PhaseInterface", "PhaseSpanWagnerEos", "PhysicalProperties", "WaterConductivityMethod"]
+loc = 87
+refs = ["CO2ConductivityMethod", "CO2ViscosityMethod", "Conductivity", "Density", "Diffusivity", "HydrogenConductivityMethod", "MethanolGasTransport", "PFCTConductivityMethodMod86", "PFCTViscosityMethodHeavyOil", "PhaseInterface", "PhaseSpanWagnerEos", "PhysicalProperties", "Viscosity", "WaterConductivityMethod"]
 
 [[class]]
 name = "GasPhysicalPropertyMethod"
@@ -2063,7 +2105,7 @@ name = "HPTphaseEnvelope"
 package = "neqsim.thermodynamicoperations.phaseenvelopeops.multicomponentenvelopeops"
 kind = "class"
 loc = 120
-refs = ["BaseOperation", "ExcludeFromJacocoGeneratedReport", "SystemInterface", "TPflash", "ThermodynamicOperations"]
+refs = ["BaseOperation", "ExcludeFromJacocoGeneratedReport", "SystemInterface", "ThermodynamicOperations"]
 
 [[class]]
 name = "HVMixingRulesInterface"
@@ -2097,8 +2139,8 @@ refs = ["HenryWaterReferencePoint"]
 name = "HighPressureDiffusivity"
 package = "neqsim.physicalproperties.methods.liquidphysicalproperties.diffusivity"
 kind = "class"
-loc = 214
-refs = ["Diffusivity", "HaydukMinhasDiffusivity", "PhysicalProperties"]
+loc = 142
+refs = ["Diffusivity", "HaydukMinhasDiffusivity", "PhaseInterface", "PhysicalProperties", "StateOfMatter"]
 
 [[class]]
 name = "HumidAir"
@@ -2118,8 +2160,8 @@ refs = ["EosGeFlashModel"]
 name = "HydrateEquilibriumDiagnostics"
 package = "neqsim.thermodynamicoperations.flashops.saturationops"
 kind = "class"
-loc = 148
-refs = ["PhaseType", "SystemInterface"]
+loc = 237
+refs = ["HydrateFormationTemperatureFlash", "PhaseHydrate", "PhaseType", "SystemInterface"]
 
 [[class]]
 name = "HydrateEquilibriumLine"
@@ -2132,15 +2174,15 @@ refs = ["ConstantDutyTemperatureFlash", "SystemInterface", "SystemPitzer", "Ther
 name = "HydrateFormationPressureFlash"
 package = "neqsim.thermodynamicoperations.flashops.saturationops"
 kind = "class"
-loc = 86
-refs = ["ComponentHydrate", "ConstantDutyTemperatureFlash", "HydrateFormationTemperatureFlash", "PitzerHydrateFlash", "SystemInterface", "SystemPitzer", "TPflash", "ThermodynamicOperations"]
+loc = 29
+refs = ["HydrateFormationTemperatureFlash", "SystemInterface"]
 
 [[class]]
 name = "HydrateFormationTemperatureFlash"
 package = "neqsim.thermodynamicoperations.flashops.saturationops"
 kind = "class"
-loc = 771
-refs = ["CO2BrinePhaseEquilibrium", "ComponentHydrate", "ComponentInterface", "ConstantDutyTemperatureFlash", "HydrateEquilibriumDiagnostics", "PhaseHydrate", "PhaseInterface", "PhaseType", "PitzerHydrateFlash", "ReactiveCO2BrinePhaseEquilibrium", "SystemInterface", "SystemPitzer", "TPflash", "ThermodynamicOperations"]
+loc = 854
+refs = ["CO2BrinePhaseEquilibrium", "ComponentHydrate", "ComponentInterface", "ConstantDutyTemperatureFlash", "HydrateEquilibriumDiagnostics", "HydrateWaterReference", "PhaseHydrate", "PhaseInterface", "PhaseType", "PitzerHydrateFlash", "ReactiveCO2BrinePhaseEquilibrium", "SystemInterface", "SystemPitzer", "TPflash", "ThermodynamicOperations"]
 
 [[class]]
 name = "HydrateInhibitorConcentrationFlash"
@@ -2162,6 +2204,13 @@ package = "neqsim.pvtsimulation.flowassurance"
 kind = "class"
 loc = 444
 refs = ["SystemInterface", "ThermodynamicOperations"]
+
+[[class]]
+name = "HydrateWaterReference"
+package = "neqsim.thermodynamicoperations.flashops.saturationops"
+kind = "class"
+loc = 47
+refs = ["ComponentHydrate", "ComponentHydrateGF", "ComponentHydratePVTsim", "MethaneIceHydrateEquilibrium", "SystemInterface", "ThermodynamicConstantsInterface"]
 
 [[class]]
 name = "HydrideStorageScreening"
@@ -2188,7 +2237,7 @@ refs = ["WaterReferenceConstants"]
 name = "Iapws_if97"
 package = "neqsim.thermo.util.steam"
 kind = "class"
-loc = 420
+loc = 498
 refs = []
 
 [[class]]
@@ -2202,7 +2251,7 @@ refs = ["Flash", "SystemInterface", "TPflash", "ThermodynamicConstantsInterface"
 name = "InterfaceProperties"
 package = "neqsim.physicalproperties.interfaceproperties"
 kind = "class"
-loc = 321
+loc = 328
 refs = ["AdsorptionInterface", "BETAdsorption", "CDFTSurfaceTension", "FirozabadiRamleyInterfaceTension", "FreundlichAdsorption", "GTSurfaceTension", "GTSurfaceTensionSimple", "InterphasePropertiesInterface", "IsothermType", "LGTSurfaceTension", "LangmuirAdsorption", "ParachorSurfaceTension", "PhaseType", "PotentialTheoryAdsorption", "SipsAdsorption", "SurfaceTension", "SurfaceTensionInterface", "SystemInterface"]
 
 [[class]]
@@ -2279,14 +2328,14 @@ refs = ["GTSurfaceTensionUtils", "SurfaceTension", "SystemInterface"]
 name = "LangmuirAdsorption"
 package = "neqsim.physicalproperties.interfaceproperties.solidadsorption"
 kind = "class"
-loc = 297
+loc = 311
 refs = ["AbstractAdsorptionModel", "IsothermType", "NeqSimDataBase", "SystemInterface"]
 
 [[class]]
 name = "Leachman"
 package = "neqsim.thermo.util.leachman"
 kind = "class"
-loc = 912
+loc = 906
 refs = ["ExcludeFromJacocoGeneratedReport"]
 
 [[class]]
@@ -2335,7 +2384,7 @@ refs = ["Characterise"]
 name = "LumpingModel"
 package = "neqsim.thermo.characterization"
 kind = "class"
-loc = 498
+loc = 489
 refs = ["Characterise", "LumpingModelInterface", "NotInitializedException", "SystemInterface"]
 
 [[class]]
@@ -2349,14 +2398,14 @@ refs = ["Characterise"]
 name = "LumpingResult"
 package = "neqsim.thermo.characterization"
 kind = "class"
-loc = 357
+loc = 381
 refs = []
 
 [[class]]
 name = "MMPCalculator"
 package = "neqsim.pvtsimulation.simulation"
 kind = "class"
-loc = 522
+loc = 521
 refs = ["BasePVTsimulation", "SystemInterface", "TPflash", "ThermodynamicOperations"]
 
 [[class]]
@@ -2381,11 +2430,25 @@ loc = 534
 refs = ["EosMixingRuleType", "PhaseInterface", "PhaseType", "SystemInterface", "TPflash", "ThermodynamicOperations"]
 
 [[class]]
+name = "MethaneIceHydrateEquilibrium"
+package = "neqsim.thermodynamicoperations.flashops.saturationops"
+kind = "class"
+loc = 206
+refs = ["ComponentHydrateGF", "PhaseInterface", "SystemInterface", "SystemSrkEos", "ThermodynamicConstantsInterface"]
+
+[[class]]
 name = "MethaneViscosityMethod"
 package = "neqsim.physicalproperties.methods.commonphasephysicalproperties.viscosity"
 kind = "class"
 loc = 102
 refs = ["PhysicalProperties", "Viscosity"]
+
+[[class]]
+name = "MethanolGasTransport"
+package = "neqsim.physicalproperties.system.gasphysicalproperties"
+kind = "class"
+loc = 194
+refs = ["Conductivity", "PFCTConductivityMethodMod86", "PFCTViscosityMethodHeavyOil", "PhaseInterface", "PhaseType", "PhysicalProperties", "Viscosity"]
 
 [[class]]
 name = "MineralH2SBuffers"
@@ -2426,8 +2489,22 @@ refs = []
 name = "ModifiedRANDSolver"
 package = "neqsim.thermodynamicoperations.flashops.reactiveflash"
 kind = "class"
-loc = 1231
+loc = 1289
 refs = ["DIISAccelerator", "FormulaMatrix", "PhaseInterface", "SystemFurstElectrolyteEos", "SystemInterface"]
+
+[[class]]
+name = "MultiFluidKernel"
+package = "neqsim.thermo.util.gerg"
+kind = "interface"
+loc = 75
+refs = []
+
+[[class]]
+name = "MultiFluidResidualDerivatives"
+package = "neqsim.thermo.util.gerg"
+kind = "class"
+loc = 442
+refs = ["MultiFluidKernel"]
 
 [[class]]
 name = "MultiMineralScaleEquilibrium"
@@ -2455,7 +2532,7 @@ name = "MultiStageSeparatorTest"
 package = "neqsim.pvtsimulation.simulation"
 kind = "class"
 loc = 697
-refs = ["BasePVTsimulation", "PhaseInterface", "PhaseType", "SystemInterface", "TPflash", "ThermodynamicOperations"]
+refs = ["BasePVTsimulation", "PhaseInterface", "PhaseType", "SystemInterface", "ThermodynamicOperations"]
 
 [[class]]
 name = "MuznyModViscosityMethod"
@@ -2503,35 +2580,35 @@ refs = ["DETAIL", "ExcludeFromJacocoGeneratedReport", "PhaseInterface", "SystemI
 name = "NeqSimEOSCG"
 package = "neqsim.thermo.util.gerg"
 kind = "class"
-loc = 453
-refs = ["EOSCG", "PhaseGERG2008Eos", "PhaseInterface", "PhaseType", "ReferenceEosLiquidDensitySolver"]
+loc = 375
+refs = ["EOSCG", "MultiFluidResidualDerivatives", "PhaseGERG2008Eos", "PhaseInterface", "PhaseType", "ReferenceEosLiquidDensitySolver", "ReferenceFluidMapping"]
 
 [[class]]
 name = "NeqSimGERG2008"
 package = "neqsim.thermo.util.gerg"
 kind = "class"
-loc = 625
-refs = ["ExcludeFromJacocoGeneratedReport", "GERG2008", "GERG2008H2", "GERG2008NH3", "GERG2008Type", "PhaseGERG2008Eos", "PhaseInterface", "PhaseType", "SystemInterface", "SystemSrkEos", "TPflash", "ThermodynamicOperations"]
+loc = 622
+refs = ["ExcludeFromJacocoGeneratedReport", "GERG2008", "GERG2008H2", "GERG2008NH3", "GERG2008Type", "MultiFluidResidualDerivatives", "PhaseGERG2008Eos", "PhaseInterface", "PhaseType", "ReferenceFluidMapping", "SystemInterface", "SystemSrkEos", "TPflash", "ThermodynamicOperations"]
 
 [[class]]
 name = "NeqSimLeachman"
 package = "neqsim.thermo.util.leachman"
 kind = "class"
-loc = 454
+loc = 499
 refs = ["ExcludeFromJacocoGeneratedReport", "Leachman", "PhaseInterface", "PhaseLeachmanEos", "ReferenceEosLiquidDensitySolver", "SystemInterface", "SystemSrkEos", "TPflash", "ThermodynamicOperations"]
 
 [[class]]
 name = "NeqSimSpanWagner"
 package = "neqsim.thermo.util.spanwagner"
 kind = "class"
-loc = 248
+loc = 251
 refs = ["PhaseType"]
 
 [[class]]
 name = "NeqSimVega"
 package = "neqsim.thermo.util.Vega"
 kind = "class"
-loc = 349
+loc = 348
 refs = ["ExcludeFromJacocoGeneratedReport", "PhaseInterface", "StateOfMatter", "SystemInterface", "SystemSrkEos", "TPflash", "ThermodynamicOperations", "Vega"]
 
 [[class]]
@@ -2574,21 +2651,21 @@ name = "OLGApropertyTableGenerator"
 package = "neqsim.thermodynamicoperations.propertygenerator"
 kind = "class"
 loc = 247
-refs = ["BaseOperation", "ExcludeFromJacocoGeneratedReport", "PhaseType", "SystemInterface", "TPflash", "ThermodynamicOperations"]
+refs = ["BaseOperation", "ExcludeFromJacocoGeneratedReport", "PhaseType", "SystemInterface", "ThermodynamicOperations"]
 
 [[class]]
 name = "OLGApropertyTableGeneratorKeywordFormat"
 package = "neqsim.thermodynamicoperations.propertygenerator"
 kind = "class"
-loc = 1163
-refs = ["BaseOperation", "ExcludeFromJacocoGeneratedReport", "GOR", "OlgaEnvelopeInfo", "OlgaTableGrid", "OlgaTableGridFiller", "OlgaTableQualityReport", "OlgaTableReportWriter", "PhaseInterface", "SystemInterface", "TPflash", "ThermodynamicConstantsInterface", "ThermodynamicOperations"]
+loc = 1161
+refs = ["BaseOperation", "ExcludeFromJacocoGeneratedReport", "GOR", "OlgaEnvelopeInfo", "OlgaTableGrid", "OlgaTableGridFiller", "OlgaTableQualityReport", "OlgaTableReportWriter", "PhaseInterface", "SystemInterface", "ThermodynamicConstantsInterface", "ThermodynamicOperations"]
 
 [[class]]
 name = "OLGApropertyTableGeneratorWater"
 package = "neqsim.thermodynamicoperations.propertygenerator"
 kind = "class"
 loc = 1442
-refs = ["BaseOperation", "ExcludeFromJacocoGeneratedReport", "PhaseType", "SystemInterface", "SystemSrkCPAstatoil", "SystemSrkEos", "TPflash", "ThermodynamicConstantsInterface", "ThermodynamicOperations"]
+refs = ["BaseOperation", "ExcludeFromJacocoGeneratedReport", "PhaseType", "SystemInterface", "SystemSrkCPAstatoil", "SystemSrkEos", "ThermodynamicConstantsInterface", "ThermodynamicOperations"]
 
 [[class]]
 name = "OLGApropertyTableGeneratorWaterEven"
@@ -2601,8 +2678,8 @@ refs = ["BaseOperation", "ExcludeFromJacocoGeneratedReport", "SystemInterface", 
 name = "OLGApropertyTableGeneratorWaterKeywordFormat"
 package = "neqsim.thermodynamicoperations.propertygenerator"
 kind = "class"
-loc = 1493
-refs = ["BaseOperation", "BrineSalinityCorrection", "ExcludeFromJacocoGeneratedReport", "GOR", "LiquidWaterReference", "OlgaEnvelopeInfo", "OlgaProducedWater", "OlgaTableGrid", "OlgaTableGridFiller", "OlgaTableQualityReport", "OlgaTableReportWriter", "PhaseEosInterface", "PhaseInterface", "SystemInterface", "TPflash", "ThermodynamicConstantsInterface", "ThermodynamicOperations"]
+loc = 1491
+refs = ["BaseOperation", "BrineSalinityCorrection", "ExcludeFromJacocoGeneratedReport", "GOR", "LiquidWaterReference", "OlgaEnvelopeInfo", "OlgaProducedWater", "OlgaTableGrid", "OlgaTableGridFiller", "OlgaTableQualityReport", "OlgaTableReportWriter", "PhaseEosInterface", "PhaseInterface", "SystemInterface", "ThermodynamicConstantsInterface", "ThermodynamicOperations"]
 
 [[class]]
 name = "OLGApropertyTableGeneratorWaterStudents"
@@ -2644,7 +2721,7 @@ name = "OlgaProducedWater"
 package = "neqsim.thermodynamicoperations.propertygenerator"
 kind = "class"
 loc = 194
-refs = ["MixingRuleTypeInterface", "PhaseInterface", "SystemInterface", "TPflash", "ThermodynamicOperations"]
+refs = ["MixingRuleTypeInterface", "PhaseInterface", "SystemInterface", "ThermodynamicOperations"]
 
 [[class]]
 name = "OlgaTableGrid"
@@ -2685,15 +2762,36 @@ refs = ["SystemInterface"]
 name = "OptimizedVUflash"
 package = "neqsim.thermodynamicoperations.flashops"
 kind = "class"
-loc = 943
+loc = 983
 refs = ["Flash", "SystemInterface", "TPflash", "ThermodynamicConstantsInterface", "ThermodynamicModelSettings"]
+
+[[class]]
+name = "PCSAFTAsphalteneTitration"
+package = "neqsim.pvtsimulation.flowassurance"
+kind = "class"
+loc = 687
+refs = ["PCSAFTPseudoComponent", "PhaseType", "SystemInterface", "SystemPCSAFT"]
+
+[[class]]
+name = "PCSAFTPseudoComponent"
+package = "neqsim.thermo.characterization"
+kind = "class"
+loc = 366
+refs = ["SystemInterface", "SystemPCSAFT"]
 
 [[class]]
 name = "PFCTConductivityMethodMod86"
 package = "neqsim.physicalproperties.methods.commonphasephysicalproperties.conductivity"
 kind = "class"
-loc = 365
-refs = ["Conductivity", "PhysicalProperties", "SystemInterface", "SystemSrkEos", "ThermodynamicConstantsInterface"]
+loc = 368
+refs = ["Conductivity", "PFCTReferencePhase", "PhaseInterface", "PhysicalProperties", "SystemInterface", "SystemSrkEos", "ThermodynamicConstantsInterface"]
+
+[[class]]
+name = "PFCTReferencePhase"
+package = "neqsim.physicalproperties.methods.commonphasephysicalproperties"
+kind = "class"
+loc = 62
+refs = ["ComponentInterface", "PhaseInterface", "PhaseSrkEos", "PhysicalProperties", "SystemInterface", "ThermodynamicConstantsInterface"]
 
 [[class]]
 name = "PFCTViscosityMethod"
@@ -2706,22 +2804,22 @@ refs = ["PhaseType", "PhysicalProperties", "SystemInterface", "SystemSrkEos", "T
 name = "PFCTViscosityMethodHeavyOil"
 package = "neqsim.physicalproperties.methods.commonphasephysicalproperties.viscosity"
 kind = "class"
-loc = 342
-refs = ["PhysicalProperties", "SystemInterface", "SystemSrkEos", "ThermodynamicConstantsInterface", "Viscosity"]
+loc = 339
+refs = ["PFCTReferencePhase", "PhaseInterface", "PhysicalProperties", "SystemInterface", "SystemSrkEos", "ThermodynamicConstantsInterface", "Viscosity"]
 
 [[class]]
 name = "PFCTViscosityMethodMod86"
 package = "neqsim.physicalproperties.methods.commonphasephysicalproperties.viscosity"
 kind = "class"
-loc = 280
-refs = ["PhysicalProperties", "SystemInterface", "SystemSrkEos", "ThermodynamicConstantsInterface", "Viscosity"]
+loc = 281
+refs = ["PFCTReferencePhase", "PhysicalProperties", "SystemInterface", "SystemSrkEos", "ThermodynamicConstantsInterface", "Viscosity"]
 
 [[class]]
 name = "PHflash"
 package = "neqsim.thermodynamicoperations.flashops"
 kind = "class"
-loc = 454
-refs = ["Flash", "SysNewtonRhapsonPHflash", "SystemInterface", "TPflash", "ThermodynamicModelSettings"]
+loc = 525
+refs = ["Flash", "PhaseType", "SysNewtonRhapsonPHflash", "SystemInterface", "TPflash", "ThermodynamicModelSettings"]
 
 [[class]]
 name = "PHflashGERG2008"
@@ -2742,7 +2840,7 @@ name = "PHflashSingleComp"
 package = "neqsim.thermodynamicoperations.flashops"
 kind = "class"
 loc = 90
-refs = ["Flash", "PhaseType", "SystemInterface", "TPflash", "ThermodynamicOperations"]
+refs = ["Flash", "PhaseType", "SystemInterface", "ThermodynamicOperations"]
 
 [[class]]
 name = "PHflashVega"
@@ -2762,7 +2860,7 @@ refs = ["Flash", "SystemInterface", "TPflash", "ThermodynamicModelSettings"]
 name = "PSFlash"
 package = "neqsim.thermodynamicoperations.flashops"
 kind = "class"
-loc = 467
+loc = 487
 refs = ["Flash", "QfuncFlash", "SysNewtonRhapsonPHflash", "SystemInterface", "TPflash", "ThermodynamicModelSettings"]
 
 [[class]]
@@ -2791,20 +2889,20 @@ name = "PSflashSingleComp"
 package = "neqsim.thermodynamicoperations.flashops"
 kind = "class"
 loc = 84
-refs = ["Flash", "PSFlash", "PhaseType", "SystemInterface", "TPflash", "ThermodynamicOperations"]
+refs = ["Flash", "PSFlash", "PhaseType", "SystemInterface", "ThermodynamicOperations"]
 
 [[class]]
 name = "PTPhaseEnvelopeMichelsen"
 package = "neqsim.thermodynamicoperations.phaseenvelopeops.multicomponentenvelopeops"
 kind = "class"
-loc = 1519
-refs = ["BaseOperation", "EnvelopeSegment", "PhaseGERG2008Eos", "PhaseInterface", "PhaseType", "SysNewtonRhapsonPhaseEnvelope", "SystemInterface", "TPflash", "ThermodynamicOperations"]
+loc = 1728
+refs = ["BaseOperation", "EnvelopeSegment", "PhaseInterface", "PhaseType", "SysNewtonRhapsonPhaseEnvelope", "SystemInterface", "ThermodynamicOperations"]
 
 [[class]]
 name = "PTphaseEnvelope"
 package = "neqsim.thermodynamicoperations.phaseenvelopeops.multicomponentenvelopeops"
 kind = "class"
-loc = 942
+loc = 943
 refs = ["BaseOperation", "ExcludeFromJacocoGeneratedReport", "Graph2b", "SysNewtonRhapsonPhaseEnvelope", "SystemInterface", "ThermodynamicOperations"]
 
 [[class]]
@@ -2812,7 +2910,7 @@ name = "PTphaseEnvelopeNew3"
 package = "neqsim.thermodynamicoperations.phaseenvelopeops.multicomponentenvelopeops"
 kind = "class"
 loc = 373
-refs = ["OperationInterface", "SystemInterface", "TPflash", "ThermodynamicOperations"]
+refs = ["OperationInterface", "SystemInterface", "ThermodynamicOperations"]
 
 [[class]]
 name = "PUflash"
@@ -2825,7 +2923,7 @@ refs = ["Flash", "SystemInterface", "TPflash", "ThermodynamicModelSettings"]
 name = "PVFflash"
 package = "neqsim.thermodynamicoperations.flashops"
 kind = "class"
-loc = 251
+loc = 250
 refs = ["Flash", "PhaseType", "SystemInterface", "TPflash", "ThermodynamicModelSettings", "ThermodynamicOperations"]
 
 [[class]]
@@ -2916,14 +3014,14 @@ refs = ["EjmlLinearAlgebra", "LinearAlgebraOperations", "PlusFractionModel", "Sy
 name = "Phase"
 package = "neqsim.thermo.phase"
 kind = "abstract"
-loc = 3418
+loc = 3419
 refs = ["ComponentInterface", "InvalidInputException", "MixingRuleTypeInterface", "NeqSimAGA8Detail", "NeqSimEOSCG", "NeqSimGERG2008", "NeqSimLeachman", "NeqSimVega", "PhaseInterface", "PhaseType", "PhysicalProperties", "PhysicalPropertyHandler", "PhysicalPropertyModel", "PhysicalPropertyType", "PressureUnit", "SystemInterface", "TemperatureUnit", "ThermodynamicConstantsInterface", "ThermodynamicModelSettings", "Vega", "Water"]
 
 [[class]]
 name = "PhaseAmmoniaEos"
 package = "neqsim.thermo.phase"
 kind = "class"
-loc = 249
+loc = 279
 refs = ["Ammonia2023", "ComponentAmmoniaEos", "ComponentEosInterface", "PhaseEos", "PhaseType"]
 
 [[class]]
@@ -2965,7 +3063,7 @@ refs = ["ComponentInterface", "EosMixingRulesInterface", "IsNaNException", "Mixi
 name = "PhaseDesmukhMather"
 package = "neqsim.thermo.phase"
 kind = "class"
-loc = 305
+loc = 312
 refs = ["ComponentDesmukhMather", "ComponentGEInterface", "IsNaNException", "MixingRuleTypeInterface", "NeqSimDataBase", "PhaseGE", "PhaseInterface", "PhaseType", "TooManyIterationsException"]
 
 [[class]]
@@ -2979,14 +3077,14 @@ refs = ["ComponentGeDuanSun", "IsNaNException", "MixingRuleTypeInterface", "Phas
 name = "PhaseEOSCGEos"
 package = "neqsim.thermo.phase"
 kind = "class"
-loc = 289
-refs = ["ComponentEOSCGEos", "ComponentEosInterface", "IsNaNException", "NeqSimEOSCG", "PhaseGERG2008Eos", "PhaseType", "TooManyIterationsException"]
+loc = 308
+refs = ["ComponentEOSCGEos", "ComponentEosInterface", "IsNaNException", "MultiFluidResidualDerivatives", "NeqSimEOSCG", "PhaseGERG2008Eos", "PhaseType", "TooManyIterationsException"]
 
 [[class]]
 name = "PhaseElectrolyteCPA"
 package = "neqsim.thermo.phase"
 kind = "class"
-loc = 1576
+loc = 1575
 refs = ["CPAMixingRuleHandler", "CPAMixingRulesInterface", "ComponentCPAInterface", "ComponentElectrolyteCPA", "IsNaNException", "MixingRuleTypeInterface", "PhaseCPAInterface", "PhaseModifiedFurstElectrolyteEos", "PhaseType", "TooManyIterationsException"]
 
 [[class]]
@@ -3000,21 +3098,21 @@ refs = ["ComponentElectrolyteCPAAdvanced", "IonParametersAdvanced", "PhaseElectr
 name = "PhaseElectrolyteCPAMM"
 package = "neqsim.thermo.phase"
 kind = "class"
-loc = 3156
+loc = 3169
 refs = ["ComponentEosInterface", "ComponentInterface", "ComponentSrk", "ComponentSrkCPA", "ComponentSrkCPAMM", "DebyeHuckelDerivativeState", "ElectrolyteMixingRulesInterface", "IonParametersMM", "IsNaNException", "PhaseInterface", "PhaseSrkCPAs", "PhaseType", "ThermodynamicConstantsInterface", "TooManyIterationsException"]
 
 [[class]]
 name = "PhaseElectrolyteCPAstatoil"
 package = "neqsim.thermo.phase"
 kind = "class"
-loc = 123
-refs = ["ComponentElectrolyteCPAstatoil", "ComponentInterface", "PhaseElectrolyteCPA", "PhaseType"]
+loc = 195
+refs = ["ComponentElectrolyteCPAstatoil", "ComponentInterface", "EosMixingRuleType", "MixingRuleTypeInterface", "PhaseElectrolyteCPA", "PhaseType", "StatoilElectrolyteProfile"]
 
 [[class]]
 name = "PhaseEos"
 package = "neqsim.thermo.phase"
 kind = "abstract"
-loc = 1423
+loc = 2027
 refs = ["ComponentEosInterface", "EosMixingRuleHandler", "EosMixingRuleType", "EosMixingRulesInterface", "ExcludeFromJacocoGeneratedReport", "InvalidInputException", "IsNaNException", "MixingRuleTypeInterface", "Phase", "PhaseEosInterface", "PhaseInterface", "PhasePrEos", "PhaseSrkEos", "PhaseType", "ThermodynamicModelSettings", "TooManyIterationsException"]
 
 [[class]]
@@ -3028,7 +3126,7 @@ refs = ["EosMixingRulesInterface", "ExcludeFromJacocoGeneratedReport", "PhaseInt
 name = "PhaseGE"
 package = "neqsim.thermo.phase"
 kind = "abstract"
-loc = 415
+loc = 438
 refs = ["ComponentGEInterface", "EosMixingRuleHandler", "EosMixingRuleType", "EosMixingRulesInterface", "InvalidInputException", "MixingRuleTypeInterface", "Phase", "PhaseGEInterface", "PhaseType", "ThermodynamicConstantsInterface", "ThermodynamicModelSettings"]
 
 [[class]]
@@ -3070,8 +3168,8 @@ refs = ["ComponentGERG2004", "GERG2004EOS", "IsNaNException", "PhaseEos", "Phase
 name = "PhaseGERG2008Eos"
 package = "neqsim.thermo.phase"
 kind = "class"
-loc = 611
-refs = ["ComponentEosInterface", "ComponentGERG2008Eos", "GERG2008Type", "IsNaNException", "NeqSimGERG2008", "PhaseEos", "PhaseType", "TooManyIterationsException"]
+loc = 691
+refs = ["ComponentEosInterface", "ComponentGERG2008Eos", "GERG2008Type", "IsNaNException", "MultiFluidResidualDerivatives", "NeqSimGERG2008", "PhaseEos", "PhaseType", "TooManyIterationsException"]
 
 [[class]]
 name = "PhaseGEUnifac"
@@ -3126,8 +3224,8 @@ refs = ["ComponentGEWilson", "IsNaNException", "MixingRuleTypeInterface", "Phase
 name = "PhaseHydrate"
 package = "neqsim.thermo.phase"
 kind = "class"
-loc = 481
-refs = ["ComponentHydrate", "ComponentHydrateGF", "ComponentHydratePVTsim", "ComponentHydratePitzer", "IsNaNException", "MixingRuleTypeInterface", "MixingRulesInterface", "Phase", "PhaseInterface", "PhaseType", "SystemElectrolyteCPA", "SystemElectrolyteCPAAdvanced", "SystemElectrolyteCPAstatoil", "SystemInterface", "SystemPitzer", "SystemSrkCPA", "TooManyIterationsException"]
+loc = 516
+refs = ["ComponentHydrate", "ComponentHydrateGF", "ComponentHydratePVTsim", "ComponentHydratePitzer", "IsNaNException", "MixingRuleTypeInterface", "MixingRulesInterface", "Phase", "PhaseInterface", "PhaseType", "StructureHHydrate", "SystemElectrolyteCPA", "SystemElectrolyteCPAAdvanced", "SystemElectrolyteCPAstatoil", "SystemInterface", "SystemPitzer", "SystemSrkCPA", "TooManyIterationsException"]
 
 [[class]]
 name = "PhaseIdealGas"
@@ -3140,8 +3238,8 @@ refs = ["ComponentIdealGas", "EosMixingRulesInterface", "IsNaNException", "Mixin
 name = "PhaseInterface"
 package = "neqsim.thermo.phase"
 kind = "interface"
-loc = 2006
-refs = ["AsphalteneComponents", "ComponentInterface", "EosMixingRuleType", "IsNaNException", "MixingRuleTypeInterface", "MixingRulesInterface", "PhaseType", "PhysicalProperties", "PhysicalPropertyModel", "PhysicalPropertyType", "StateOfMatter", "SystemInterface", "ThermodynamicConstantsInterface", "TooManyIterationsException"]
+loc = 2058
+refs = ["AqueousIonBalance", "AsphalteneComponents", "ComponentInterface", "EosMixingRuleType", "IsNaNException", "MixingRuleTypeInterface", "MixingRulesInterface", "PhaseType", "PhysicalProperties", "PhysicalPropertyModel", "PhysicalPropertyType", "StateOfMatter", "SystemInterface", "ThermodynamicConstantsInterface", "TooManyIterationsException"]
 
 [[class]]
 name = "PhaseKentEisenberg"
@@ -3161,7 +3259,7 @@ refs = ["ComponentEosInterface", "ComponentLeachmanEos", "IsNaNException", "Phas
 name = "PhaseModifiedFurstElectrolyteEos"
 package = "neqsim.thermo.phase"
 kind = "class"
-loc = 1784
+loc = 1817
 refs = ["ComponentModifiedFurstElectrolyteEos", "ElectrolyteMixingRulesInterface", "IsNaNException", "PhaseInterface", "PhaseSrkEos", "PhaseType", "TooManyIterationsException"]
 
 [[class]]
@@ -3189,15 +3287,15 @@ refs = ["ComponentPCSAFT", "IsNaNException", "PhasePCSAFT", "PhaseType", "Thermo
 name = "PhasePCSAFTa"
 package = "neqsim.thermo.phase"
 kind = "class"
-loc = 507
+loc = 478
 refs = ["CPAMixingRuleHandler", "CPAMixingRulesInterface", "ComponentCPAInterface", "ComponentPCSAFTa", "IsNaNException", "MixingRuleTypeInterface", "PhaseCPAInterface", "PhasePCSAFT", "PhaseType", "TooManyIterationsException"]
 
 [[class]]
 name = "PhasePitzer"
 package = "neqsim.thermo.phase"
 kind = "class"
-loc = 2339
-refs = ["ComponentGEInterface", "ComponentGePitzer", "IsNaNException", "MixingRuleTypeInterface", "NeqSimDataBase", "PhaseGE", "PhaseInterface", "PhaseType", "PhysicalPropertyModel", "PitzerElectrostaticMixing", "PitzerMegParameters", "PitzerNeutralInteraction", "PitzerNeutralParameterCoverage", "PitzerParameterCoverage", "PitzerParameterDatasets", "PitzerTemperatureFunction", "TooManyIterationsException", "Water"]
+loc = 2411
+refs = ["ComponentGEInterface", "ComponentGePitzer", "IsNaNException", "MixingRuleTypeInterface", "NeqSimDataBase", "PhaseGE", "PhaseInterface", "PhaseType", "PhysicalPropertyModel", "PitzerElectrostaticMixing", "PitzerGasBrineFlash", "PitzerGasSolubilityDiagnostic", "PitzerMegParameters", "PitzerNeutralInteraction", "PitzerNeutralParameterCoverage", "PitzerParameterCoverage", "PitzerParameterDatasets", "PitzerTemperatureFunction", "TooManyIterationsException", "Water"]
 
 [[class]]
 name = "PhasePrCPA"
@@ -3238,7 +3336,7 @@ refs = ["ComponentRK", "PhaseEos"]
 name = "PhaseSAFTVRMie"
 package = "neqsim.thermo.phase"
 kind = "class"
-loc = 3017
+loc = 2784
 refs = ["ComponentSAFTVRMie", "IsNaNException", "PhaseSrkEos", "PhaseType", "ThermodynamicConstantsInterface", "TooManyIterationsException"]
 
 [[class]]
@@ -3273,28 +3371,28 @@ refs = ["ComponentSoreideWhitson", "PhasePrEos", "SoreideWhitsonParameterization
 name = "PhaseSpanWagnerEos"
 package = "neqsim.thermo.phase"
 kind = "class"
-loc = 283
+loc = 280
 refs = ["ComponentSpanWagnerEos", "NeqSimSpanWagner", "PhaseEos", "PhaseType"]
 
 [[class]]
 name = "PhaseSrkCPA"
 package = "neqsim.thermo.phase"
 kind = "class"
-loc = 2423
+loc = 2432
 refs = ["CPAMixingRuleHandler", "CPAMixingRulesInterface", "ComponentCPAInterface", "ComponentSrkCPA", "IsNaNException", "MixingRuleTypeInterface", "PhaseCPAInterface", "PhaseSrkEos", "PhaseType", "TooManyIterationsException"]
 
 [[class]]
 name = "PhaseSrkCPABroydenImplicit"
 package = "neqsim.thermo.phase"
 kind = "class"
-loc = 784
+loc = 719
 refs = ["ComponentCPAInterface", "ComponentSrkCPA", "IsNaNException", "PhaseSrkCPAs", "PhaseType", "TooManyIterationsException"]
 
 [[class]]
 name = "PhaseSrkCPAandersonMixing"
 package = "neqsim.thermo.phase"
 kind = "class"
-loc = 634
+loc = 568
 refs = ["ComponentCPAInterface", "ComponentSrkCPA", "IsNaNException", "PhaseSrkCPAs", "PhaseType", "TooManyIterationsException"]
 
 [[class]]
@@ -3308,14 +3406,14 @@ refs = ["ComponentCPAInterface", "ComponentSrkCPA", "IsNaNException", "PhaseSrkC
 name = "PhaseSrkCPAfullyImplicit"
 package = "neqsim.thermo.phase"
 kind = "class"
-loc = 661
+loc = 620
 refs = ["ComponentCPAInterface", "ComponentSrkCPA", "IsNaNException", "PhaseSrkCPAs", "PhaseType", "TooManyIterationsException"]
 
 [[class]]
 name = "PhaseSrkCPAfullyImplicitReduced"
 package = "neqsim.thermo.phase"
 kind = "class"
-loc = 911
+loc = 910
 refs = ["ComponentCPAInterface", "ComponentSrkCPA", "IsNaNException", "PhaseSrkCPAs", "PhaseType", "TooManyIterationsException"]
 
 [[class]]
@@ -3329,15 +3427,15 @@ refs = ["ComponentCPAInterface", "ComponentSrkCPA", "IsNaNException", "PhaseSrkC
 name = "PhaseSrkCPAs"
 package = "neqsim.thermo.phase"
 kind = "class"
-loc = 99
-refs = ["ComponentSrkCPA", "ComponentSrkCPAs", "PhaseSrkCPA"]
+loc = 122
+refs = ["ComponentSrkCPA", "ComponentSrkCPAs", "PhaseSrkCPA", "PhaseType"]
 
 [[class]]
 name = "PhaseSrkEos"
 package = "neqsim.thermo.phase"
 kind = "class"
-loc = 57
-refs = ["ComponentSrk", "PhaseEos"]
+loc = 157
+refs = ["ComponentEosInterface", "ComponentSrk", "EosMixingRuleType", "PhaseEos"]
 
 [[class]]
 name = "PhaseSrkEosvolcor"
@@ -3392,15 +3490,15 @@ refs = ["ComponentEosInterface", "ComponentVegaEos", "IsNaNException", "PhaseEos
 name = "PhaseWaterIAPWS"
 package = "neqsim.thermo.phase"
 kind = "class"
-loc = 250
+loc = 267
 refs = ["ComponentWater", "Iapws_if97", "PhaseEos", "PhaseType", "SeawaterProperties"]
 
 [[class]]
 name = "PhaseWax"
 package = "neqsim.thermo.phase"
 kind = "class"
-loc = 113
-refs = ["ComponentCoutinhoWax", "ComponentWax", "ComponentWaxWilson", "ComponentWonWax", "PhaseSolid", "PhaseType"]
+loc = 146
+refs = ["ComponentCoutinhoWax", "ComponentWax", "ComponentWaxWilson", "ComponentWonWax", "PhaseSolid", "PhaseType", "WaxCharacterise"]
 
 [[class]]
 name = "PhreeqcPitzerParameterCatalog"
@@ -3413,8 +3511,8 @@ refs = []
 name = "PhysicalProperties"
 package = "neqsim.physicalproperties.system"
 kind = "abstract"
-loc = 739
-refs = ["AmineDiffusivity", "CO2ConductivityMethod", "CO2ViscosityMethod", "ChungConductivityMethod", "ChungDenseConductivityMethod", "Conductivity", "ConductivityInterface", "CorrespondingStatesDiffusivity", "Costald", "Density", "DensityInterface", "Diffusivity", "DiffusivityInterface", "FilippovConductivityMethod", "FrictionTheoryConductivityMethod", "FrictionTheoryViscosityMethod", "FullerSchettlerGiddingsDiffusivity", "HaydukMinhasDiffusivity", "HighPressureDiffusivity", "HydrogenConductivityMethod", "KTAViscosityMethod", "KTAViscosityMethodMod", "LBCViscosityMethod", "LetsouStielViscosity", "MethaneViscosityMethod", "MuznyModViscosityMethod", "MuznyViscosityMethod", "PFCTConductivityMethodMod86", "PFCTViscosityMethod", "PFCTViscosityMethodHeavyOil", "PFCTViscosityMethodMod86", "PhaseInterface", "PhysicalPropertyMixingRuleInterface", "PhysicalPropertyType", "Rackett", "SiddiqiLucasMethod", "ThermodynamicConstantsInterface", "TynCalusDiffusivity", "Viscosity", "ViscosityInterface", "Water", "WaterConductivityMethod", "WilkeChangDiffusivity", "WilkeLeeDiffusivity"]
+loc = 776
+refs = ["AmineDiffusivity", "CO2ConductivityMethod", "CO2ViscosityMethod", "ChungConductivityMethod", "ChungDenseConductivityMethod", "Conductivity", "ConductivityInterface", "CorrespondingStatesDiffusivity", "Costald", "Density", "DensityInterface", "Diffusivity", "DiffusivityInterface", "FilippovConductivityMethod", "FrictionTheoryConductivityMethod", "FrictionTheoryViscosityMethod", "FullerSchettlerGiddingsDiffusivity", "HaydukMinhasDiffusivity", "HighPressureDiffusivity", "HydrogenConductivityMethod", "KTAViscosityMethod", "KTAViscosityMethodMod", "LBCViscosityMethod", "LetsouStielViscosity", "MethaneViscosityMethod", "MuznyModViscosityMethod", "MuznyViscosityMethod", "PFCTConductivityMethodMod86", "PFCTViscosityMethod", "PFCTViscosityMethodHeavyOil", "PFCTViscosityMethodMod86", "PhaseInterface", "PhaseType", "PhysicalPropertyMixingRuleInterface", "PhysicalPropertyType", "Rackett", "SiddiqiLucasMethod", "ThermodynamicConstantsInterface", "TynCalusDiffusivity", "Viscosity", "ViscosityInterface", "Water", "WaterConductivityMethod", "WilkeChangDiffusivity", "WilkeLeeDiffusivity"]
 
 [[class]]
 name = "PhysicalPropertyHandler"
@@ -3441,8 +3539,8 @@ refs = ["PhysicalProperties"]
 name = "PhysicalPropertyMixingRule"
 package = "neqsim.physicalproperties.mixingrule"
 kind = "class"
-loc = 130
-refs = ["NeqSimDataBase", "PhaseInterface", "PhysicalPropertyMixingRuleInterface", "ThermodynamicConstantsInterface"]
+loc = 222
+refs = ["ComponentInterface", "NeqSimDataBase", "PhaseInterface", "PhysicalPropertyMixingRuleInterface", "ThermodynamicConstantsInterface"]
 
 [[class]]
 name = "PhysicalPropertyMixingRuleInterface"
@@ -3522,11 +3620,25 @@ loc = 111
 refs = []
 
 [[class]]
+name = "PitzerGasBrineFlash"
+package = "neqsim.thermo.phase"
+kind = "class"
+loc = 191
+refs = ["ComponentInterface", "HumidAir", "PhaseInterface", "PhasePitzer", "PhaseType", "PitzerGasSolubilityDiagnostic", "SystemPitzer", "TPflash", "ThermodynamicOperations"]
+
+[[class]]
+name = "PitzerGasSolubilityDiagnostic"
+package = "neqsim.thermo.phase"
+kind = "class"
+loc = 285
+refs = ["ComponentGePitzer", "ComponentInterface", "HumidAir", "IapwsHenryLaw", "PhasePitzer", "PitzerNeutralParameterCoverage", "PitzerParameterCoverage", "PitzerParameterDatasets", "PitzerParameterQualification"]
+
+[[class]]
 name = "PitzerHydrateFlash"
 package = "neqsim.thermodynamicoperations.flashops.saturationops"
 kind = "class"
-loc = 315
-refs = ["ComponentHydrate", "ComponentHydratePitzer", "ConstantDutyTemperatureFlash", "IapwsHenryLaw", "PhaseInterface", "PhasePitzer", "PitzerMegParameters", "SystemPitzer", "TPflash", "ThermodynamicOperations"]
+loc = 331
+refs = ["ComponentHydrate", "ComponentHydratePitzer", "ConstantDutyTemperatureFlash", "HydrateEquilibriumDiagnostics", "IapwsHenryLaw", "PhaseInterface", "PhasePitzer", "PitzerMegParameters", "SystemPitzer", "TPflash", "ThermodynamicOperations"]
 
 [[class]]
 name = "PitzerMegParameters"
@@ -3546,7 +3658,7 @@ refs = ["PhasePitzer", "PitzerTemperatureFunction"]
 name = "PitzerNeutralParameterCoverage"
 package = "neqsim.thermo.phase"
 kind = "class"
-loc = 89
+loc = 138
 refs = []
 
 [[class]]
@@ -3602,14 +3714,14 @@ refs = ["BaseOperation", "DataHandling", "ExcludeFromJacocoGeneratedReport", "Gr
 name = "PlusCharacterize"
 package = "neqsim.thermo.characterization"
 kind = "class"
-loc = 476
-refs = ["CharacteriseInterface", "SystemInterface"]
+loc = 466
+refs = ["CharacteriseInterface", "PlusFractionModel", "SystemInterface"]
 
 [[class]]
 name = "PlusFractionModel"
 package = "neqsim.thermo.characterization"
 kind = "class"
-loc = 732
+loc = 750
 refs = ["PedersenPlusModelSolver", "PlusFractionModelInterface", "SystemInterface", "TBPModelInterface"]
 
 [[class]]
@@ -3623,7 +3735,7 @@ refs = ["TBPModelInterface"]
 name = "PotentialTheoryAdsorption"
 package = "neqsim.physicalproperties.interfaceproperties.solidadsorption"
 kind = "class"
-loc = 204
+loc = 220
 refs = ["AdsorptionInterface", "IsothermType", "NeqSimDataBase", "SystemInterface"]
 
 [[class]]
@@ -3644,7 +3756,7 @@ refs = []
 name = "PseudoComponentCombiner"
 package = "neqsim.thermo.characterization"
 kind = "class"
-loc = 1837
+loc = 1833
 refs = ["AttractiveTermInterface", "CharacterizationOptions", "CharacterizationValidationReport", "ComponentInterface", "PhaseEos", "PhaseInterface", "SystemInterface"]
 
 [[class]]
@@ -3659,7 +3771,7 @@ name = "PvtSeparatorPath"
 package = "neqsim.pvtsimulation.util"
 kind = "class"
 loc = 278
-refs = ["CalibratedPvtModel", "PhaseInterface", "SystemInterface", "TPflash", "ThermodynamicOperations"]
+refs = ["CalibratedPvtModel", "PhaseInterface", "SystemInterface", "ThermodynamicOperations"]
 
 [[class]]
 name = "QfuncFlash"
@@ -3697,6 +3809,13 @@ loc = 245
 refs = ["RadialBessel"]
 
 [[class]]
+name = "ReactiveAmineFlash"
+package = "neqsim.thermo.system"
+kind = "class"
+loc = 449
+refs = ["ChemicalReactionConcentrationBasis", "ChemicalReactionDataSource", "ComponentInterface", "PhaseInterface", "PhaseType", "SystemElectrolyteCPAstatoil", "SystemInterface"]
+
+[[class]]
 name = "ReactiveCO2BrinePhaseEquilibrium"
 package = "neqsim.thermodynamicoperations.flashops"
 kind = "class"
@@ -3704,25 +3823,39 @@ loc = 193
 refs = ["CO2BrinePhaseEquilibrium", "ChemicalReactionOperations", "FormulaMatrix", "PhaseType", "SystemInterface"]
 
 [[class]]
+name = "ReactiveElectrolyteCPAMMFlash"
+package = "neqsim.thermo.system"
+kind = "class"
+loc = 209
+refs = ["PhaseInterface", "PhaseType", "ReactiveFlashAcceptance", "SystemElectrolyteCPAMM", "SystemInterface", "TPflash", "ThermodynamicOperations"]
+
+[[class]]
+name = "ReactiveFlashAcceptance"
+package = "neqsim.thermo.system"
+kind = "class"
+loc = 202
+refs = ["ChemicalReactionOperations", "ComponentInterface", "FormulaMatrix", "PhaseInterface", "PhaseType", "SystemInterface", "SystemThermo"]
+
+[[class]]
 name = "ReactiveMegFlash"
 package = "neqsim.thermo.system"
 kind = "class"
-loc = 195
-refs = ["ChemicalReactionOperations", "ComponentInterface", "FormulaMatrix", "PhaseInterface", "PhaseType", "SystemElectrolyteCPAstatoil", "SystemInterface"]
+loc = 72
+refs = ["ComponentInterface", "PhaseInterface", "ReactiveFlashAcceptance", "SystemElectrolyteCPAstatoil", "SystemInterface"]
 
 [[class]]
 name = "ReactiveMultiphasePHflash"
 package = "neqsim.thermodynamicoperations.flashops.reactiveflash"
 kind = "class"
-loc = 727
+loc = 712
 refs = ["BaseOperation", "FormulaMatrix", "PHflash", "PSFlash", "ReactiveMultiphaseTPflash", "SystemInterface"]
 
 [[class]]
 name = "ReactiveMultiphaseTPflash"
 package = "neqsim.thermodynamicoperations.flashops.reactiveflash"
 kind = "class"
-loc = 1033
-refs = ["BaseOperation", "FormulaMatrix", "ModifiedRANDSolver", "PhaseInterface", "PhaseType", "ReactiveMegFlash", "ReactiveStabilityAnalysis", "SystemInterface"]
+loc = 1125
+refs = ["BaseOperation", "FormulaMatrix", "ModifiedRANDSolver", "PhaseInterface", "PhaseType", "ReactiveElectrolyteCPAMMFlash", "ReactiveMegFlash", "ReactiveStabilityAnalysis", "SystemElectrolyteCPAMM", "SystemInterface"]
 
 [[class]]
 name = "ReactiveScaleEquilibrium"
@@ -3753,6 +3886,13 @@ loc = 273
 refs = []
 
 [[class]]
+name = "ReferenceFluidMapping"
+package = "neqsim.thermo.util.gerg"
+kind = "class"
+loc = 163
+refs = ["ComponentInterface", "GERG2008Type"]
+
+[[class]]
 name = "ReferenceWaterTransportProperties"
 package = "neqsim.physicalproperties.methods.liquidphysicalproperties"
 kind = "class"
@@ -3763,7 +3903,7 @@ refs = ["ConductivityInterface", "CoolingWaterTransport", "DensityInterface", "L
 name = "RefineryAssayBlend"
 package = "neqsim.thermo.characterization"
 kind = "class"
-loc = 223
+loc = 308
 refs = ["OilAssayCharacterisation"]
 
 [[class]]
@@ -3777,7 +3917,7 @@ refs = ["RefineryAssayBlend", "RefineryViscosityBlend"]
 name = "RefineryBlendBatch"
 package = "neqsim.thermo.characterization"
 kind = "class"
-loc = 217
+loc = 280
 refs = ["RefineryAssayBlend", "RefineryLinearBlendOptimizer"]
 
 [[class]]
@@ -3861,7 +4001,7 @@ refs = []
 name = "RefineryHydrotreatingHydrogenEmissionsBalance"
 package = "neqsim.thermo.characterization"
 kind = "class"
-loc = 109
+loc = 159
 refs = ["RefineryHydrotreatingHydrogenUtilityBalance"]
 
 [[class]]
@@ -3903,7 +4043,7 @@ refs = ["RefineryHydrotreatingHydrogenEmissionsBalance", "RefineryHydrotreatingH
 name = "RefineryHydrotreatingSulfurBalance"
 package = "neqsim.thermo.characterization"
 kind = "class"
-loc = 278
+loc = 325
 refs = ["OilAssayCharacterisation"]
 
 [[class]]
@@ -3980,7 +4120,7 @@ refs = ["RefineryHydrotreatingSulfurNitrogenThermalDutyBalance"]
 name = "RefineryHydrotreatingSulfurNitrogenHydrogenEmissionsBalance"
 package = "neqsim.thermo.characterization"
 kind = "class"
-loc = 110
+loc = 160
 refs = ["RefineryHydrotreatingSulfurNitrogenHydrogenUtilityBalance"]
 
 [[class]]
@@ -4078,7 +4218,7 @@ refs = ["RefineryAssayBlend", "RefineryViscosityBlend"]
 name = "RefineryViscosityBlend"
 package = "neqsim.thermo.characterization"
 kind = "class"
-loc = 225
+loc = 269
 refs = []
 
 [[class]]
@@ -4170,7 +4310,7 @@ name = "RobustPhaseEnvelope"
 package = "neqsim.thermodynamicoperations.phaseenvelopeops.multicomponentenvelopeops"
 kind = "class"
 loc = 517
-refs = ["SystemInterface", "TPflash", "ThermodynamicOperations"]
+refs = ["SystemInterface", "ThermodynamicOperations"]
 
 [[class]]
 name = "SaltPrecipitationResult"
@@ -4219,7 +4359,7 @@ name = "SaturationPressure"
 package = "neqsim.pvtsimulation.simulation"
 kind = "class"
 loc = 179
-refs = ["BasePVTsimulation", "ExcludeFromJacocoGeneratedReport", "SimulationInterface", "SystemInterface", "SystemSrkEos", "TPflash"]
+refs = ["BasePVTsimulation", "ExcludeFromJacocoGeneratedReport", "SimulationInterface", "SystemInterface", "SystemSrkEos"]
 
 [[class]]
 name = "SaturationPressureCorrelation"
@@ -4239,7 +4379,7 @@ refs = ["LevenbergMarquardtFunction", "SaturationPressure", "SystemInterface"]
 name = "SaturationPressureResult"
 package = "neqsim.thermo.component"
 kind = "class"
-loc = 76
+loc = 112
 refs = ["AntoineForm", "ComponentInterface"]
 
 [[class]]
@@ -4247,7 +4387,7 @@ name = "SaturationTemperature"
 package = "neqsim.pvtsimulation.simulation"
 kind = "class"
 loc = 226
-refs = ["BasePVTsimulation", "ExcludeFromJacocoGeneratedReport", "SimulationInterface", "SystemInterface", "SystemSrkEos", "TPflash"]
+refs = ["BasePVTsimulation", "ExcludeFromJacocoGeneratedReport", "SimulationInterface", "SystemInterface", "SystemSrkEos"]
 
 [[class]]
 name = "ScaleBrineActivities"
@@ -4267,15 +4407,15 @@ refs = ["ScalePredictionCalculator"]
 name = "ScalePredictionCalculator"
 package = "neqsim.pvtsimulation.flowassurance"
 kind = "class"
-loc = 1173
-refs = []
+loc = 1184
+refs = ["ComponentInterface", "NaphthenatePrecipitationModel", "PhaseInterface", "SystemInterface"]
 
 [[class]]
 name = "ScaleSaltEquilibrium"
 package = "neqsim.thermodynamicoperations.flashops.saturationops"
 kind = "class"
-loc = 223
-refs = ["PhaseInterface"]
+loc = 243
+refs = ["PhaseElectrolyteCPAstatoil", "PhaseInterface"]
 
 [[class]]
 name = "SeawaterPHflash"
@@ -4302,8 +4442,8 @@ refs = []
 name = "SeparatorTest"
 package = "neqsim.pvtsimulation.simulation"
 kind = "class"
-loc = 214
-refs = ["BasePVTsimulation", "ExcludeFromJacocoGeneratedReport", "GOR", "PhaseInterface", "PhaseType", "SystemInterface", "SystemSrkEos", "TPflash", "ThermodynamicConstantsInterface"]
+loc = 215
+refs = ["BasePVTsimulation", "ExcludeFromJacocoGeneratedReport", "GOR", "PhaseInterface", "PhaseType", "PhysicalPropertyType", "SystemInterface", "SystemSrkEos", "ThermodynamicConstantsInterface"]
 
 [[class]]
 name = "SiddiqiLucasMethod"
@@ -4330,7 +4470,7 @@ refs = ["LevenbergMarquardt", "SystemInterface"]
 name = "SipsAdsorption"
 package = "neqsim.physicalproperties.interfaceproperties.solidadsorption"
 kind = "class"
-loc = 337
+loc = 340
 refs = ["AbstractAdsorptionModel", "IsothermType", "NeqSimDataBase", "SystemInterface"]
 
 [[class]]
@@ -4344,8 +4484,15 @@ refs = ["BasePVTsimulation", "ExcludeFromJacocoGeneratedReport", "SystemInterfac
 name = "SolidComplexTemperatureCalc"
 package = "neqsim.thermodynamicoperations.flashops.saturationops"
 kind = "class"
-loc = 248
-refs = ["ConstantDutyTemperatureFlash", "SystemInterface", "TPflash", "ThermodynamicConstantsInterface", "ThermodynamicOperations"]
+loc = 499
+refs = ["ConstantDutyTemperatureFlash", "IsNaNException", "PhaseInterface", "SolidComplexTemperatureResult", "SystemInterface", "TPflash", "ThermodynamicConstantsInterface", "ThermodynamicOperations", "TooManyIterationsException"]
+
+[[class]]
+name = "SolidComplexTemperatureResult"
+package = "neqsim.thermodynamicoperations.flashops.saturationops"
+kind = "class"
+loc = 157
+refs = ["TemperatureUnit"]
 
 [[class]]
 name = "SolidFlash"
@@ -4358,7 +4505,7 @@ refs = ["EjmlLinearAlgebra", "LinearAlgebraOperations", "PhaseType", "SystemInte
 name = "SolidFlash1"
 package = "neqsim.thermodynamicoperations.flashops"
 kind = "class"
-loc = 758
+loc = 756
 refs = ["EjmlLinearAlgebra", "LinearAlgebraOperations", "PhaseInterface", "PhaseType", "SystemInterface", "TPflash", "ThermodynamicModelSettings", "ThermodynamicOperations"]
 
 [[class]]
@@ -4386,7 +4533,7 @@ refs = ["SolidHelmholtzState"]
 name = "SolidHelmholtzState"
 package = "neqsim.thermo.util.solid"
 kind = "class"
-loc = 98
+loc = 145
 refs = []
 
 [[class]]
@@ -4414,14 +4561,14 @@ refs = ["BasePVTsimulation", "ExcludeFromJacocoGeneratedReport", "PhaseType", "S
 name = "SoreideWhitson2026ParameterSet"
 package = "neqsim.thermo.mixingrule"
 kind = "class"
-loc = 260
+loc = 261
 refs = []
 
 [[class]]
 name = "SoreideWhitsonParameterization"
 package = "neqsim.thermo.mixingrule"
 kind = "enum"
-loc = 47
+loc = 48
 refs = []
 
 [[class]]
@@ -4437,6 +4584,34 @@ package = "neqsim.thermo.phase"
 kind = "enum"
 loc = 82
 refs = ["InvalidInputException", "PhaseType"]
+
+[[class]]
+name = "StatoilElectrolyteProfile"
+package = "neqsim.thermo.system"
+kind = "enum"
+loc = 209
+refs = ["ComponentElectrolyteCPAstatoil", "ElectrolyteMixingRulesInterface", "NeqSimDataBase", "PhaseElectrolyteCPAstatoil", "PhaseType", "SystemElectrolyteCPAstatoil"]
+
+[[class]]
+name = "StatoilNaClJointFit"
+package = "neqsim.thermo.system"
+kind = "class"
+loc = 93
+refs = ["PhaseElectrolyteCPAstatoil", "PhaseType", "StatoilElectrolyteProfile"]
+
+[[class]]
+name = "StructureHHydrate"
+package = "neqsim.thermo.phase"
+kind = "class"
+loc = 172
+refs = ["PhaseInterface", "SystemInterface"]
+
+[[class]]
+name = "SulfateMixingOnset"
+package = "neqsim.pvtsimulation.flowassurance"
+kind = "class"
+loc = 194
+refs = ["ScaleBrineActivities", "ScalePredictionCalculator"]
 
 [[class]]
 name = "SulfurThermodynamics"
@@ -4484,15 +4659,15 @@ refs = ["SystemInterface", "ThermodynamicConstantsInterface"]
 name = "SysNewtonRhapsonPhaseEnvelope"
 package = "neqsim.thermodynamicoperations.phaseenvelopeops.multicomponentenvelopeops"
 kind = "class"
-loc = 774
+loc = 1376
 refs = ["ArrayUtils", "EjmlLinearAlgebra", "LinearAlgebraOperations", "NewtonRhapson", "PhaseEosInterface", "SystemInterface"]
 
 [[class]]
 name = "SysNewtonRhapsonTPflash"
 package = "neqsim.thermodynamicoperations.flashops"
 kind = "class"
-loc = 421
-refs = ["SystemInterface"]
+loc = 564
+refs = ["SystemInterface", "SystemPrEos", "SystemSrkEos"]
 
 [[class]]
 name = "SysNewtonRhapsonTPflashNew"
@@ -4554,8 +4729,8 @@ refs = ["ComponentInterface", "PhaseDuanSun", "PhasePureComponentSolid", "PhaseS
 name = "SystemEOSCGEos"
 package = "neqsim.thermo.system"
 kind = "class"
-loc = 101
-refs = ["PhaseEOSCGEos", "PhaseGERG2008Eos", "PhaseHydrate", "PhasePureComponentSolid", "PhaseType", "SystemEos"]
+loc = 140
+refs = ["IsNaNException", "NeqSimSpanWagner", "PhaseEOSCGEos", "PhaseHydrate", "PhaseInterface", "PhasePureComponentSolid", "PhaseType", "ReferenceFluidMapping", "SystemEos"]
 
 [[class]]
 name = "SystemElectrolyteCPA"
@@ -4575,15 +4750,15 @@ refs = ["PhaseElectrolyteCPAAdvanced", "SystemFurstElectrolyteEos"]
 name = "SystemElectrolyteCPAMM"
 package = "neqsim.thermo.system"
 kind = "class"
-loc = 364
-refs = ["HVMixingRulesInterface", "IonParametersMM", "PhaseElectrolyteCPAMM", "PhaseEos", "SystemSrkCPA"]
+loc = 444
+refs = ["ComponentInterface", "ElectrolyteCPAMMReactiveQualification", "HVMixingRulesInterface", "IonParametersMM", "PhaseElectrolyteCPAMM", "PhaseEos", "SystemSrkCPA"]
 
 [[class]]
 name = "SystemElectrolyteCPAstatoil"
 package = "neqsim.thermo.system"
 kind = "class"
-loc = 125
-refs = ["ChemicalReactionConcentrationBasis", "ChemicalReactionDataSource", "PhaseElectrolyteCPAstatoil", "SystemFurstElectrolyteEos"]
+loc = 205
+refs = ["ChemicalReactionConcentrationBasis", "ChemicalReactionDataSource", "PhaseElectrolyteCPAstatoil", "PhaseType", "StatoilElectrolyteProfile", "SystemFurstElectrolyteEos"]
 
 [[class]]
 name = "SystemEos"
@@ -4624,8 +4799,8 @@ refs = ["PhaseGERG2004Eos", "PhaseHydrate", "PhasePureComponentSolid", "SystemEo
 name = "SystemGERG2008Eos"
 package = "neqsim.thermo.system"
 kind = "class"
-loc = 213
-refs = ["GERG2008Type", "PhaseGERG2008Eos", "PhaseHydrate", "PhasePureComponentSolid", "SystemEos"]
+loc = 272
+refs = ["ComponentInterface", "GERG2008Type", "IsNaNException", "PhaseGERG2008Eos", "PhaseHydrate", "PhasePureComponentSolid", "PhaseType", "ReferenceFluidMapping", "SystemEos"]
 
 [[class]]
 name = "SystemGERGwaterEos"
@@ -4652,8 +4827,8 @@ refs = ["PhaseIdealGas", "SystemThermo"]
 name = "SystemInterface"
 package = "neqsim.thermo.system"
 kind = "interface"
-loc = 3315
-refs = ["Characterise", "ChemicalReactionConcentrationBasis", "ChemicalReactionDataSource", "ChemicalReactionOperations", "ComponentInterface", "EosMixingRuleType", "EquilibriumSoundSpeed", "ExcludeFromJacocoGeneratedReport", "InterphasePropertiesInterface", "MixingRuleTypeInterface", "OilAssayCharacterisation", "PhaseInterface", "PhaseType", "PhysicalPropertyModel", "PhysicalPropertyType", "PseudoComponentCombiner", "StandardInterface", "SystemProperties", "TPflash", "TablePrinter", "TbpClosure", "TemperatureUnit", "ThermodynamicConstantsInterface", "ThermodynamicOperations", "ValidationResult", "WaxCharacterise", "WaxModelInterface"]
+loc = 3378
+refs = ["Characterise", "ChemicalReactionConcentrationBasis", "ChemicalReactionDataSource", "ChemicalReactionOperations", "ComponentInterface", "EosMixingRuleType", "EquilibriumSoundSpeed", "ExcludeFromJacocoGeneratedReport", "InterphasePropertiesInterface", "IsNaNException", "MixingRuleTypeInterface", "OilAssayCharacterisation", "PhaseInterface", "PhaseType", "PhysicalPropertyModel", "PhysicalPropertyType", "PseudoComponentCombiner", "StandardInterface", "SystemProperties", "TablePrinter", "TbpClosure", "TemperatureUnit", "ThermodynamicConstantsInterface", "ThermodynamicOperations", "ValidationResult", "WaxCharacterise", "WaxModelInterface"]
 
 [[class]]
 name = "SystemKentEisenberg"
@@ -4694,8 +4869,8 @@ refs = ["PhaseHydrate", "PhasePCSAFTa", "PhasePureComponentSolid", "SystemSrkEos
 name = "SystemPitzer"
 package = "neqsim.thermo.system"
 kind = "class"
-loc = 333
-refs = ["ChemicalReactionConcentrationBasis", "ChemicalReactionDataSource", "EosMixingRuleType", "PhasePitzer", "PhaseSrkEos", "PitzerParameterDatasets", "PitzerParameterQualification", "SystemEosGE"]
+loc = 352
+refs = ["ChemicalReactionConcentrationBasis", "ChemicalReactionDataSource", "EosMixingRuleType", "PhasePitzer", "PhaseSrkEos", "PitzerGasSolubilityDiagnostic", "PitzerParameterDatasets", "PitzerParameterQualification", "SystemEosGE"]
 
 [[class]]
 name = "SystemPrCPA"
@@ -4715,7 +4890,7 @@ refs = ["PhaseHydrate", "PhasePrEos", "PhasePureComponentSolid", "SystemPrEos"]
 name = "SystemPrEos"
 package = "neqsim.thermo.system"
 kind = "class"
-loc = 103
+loc = 104
 refs = ["PhaseHydrate", "PhasePrEos", "PhasePureComponentSolid", "SystemEos"]
 
 [[class]]
@@ -4806,15 +4981,15 @@ refs = ["ComponentInterface", "PhaseSolidHelmholtzEos", "SolidHelmholtzEquation"
 name = "SystemSoreideWhitson"
 package = "neqsim.thermo.system"
 kind = "class"
-loc = 309
+loc = 313
 refs = ["AttractiveTermInterface", "AttractiveTermSoreideWhitson", "ComponentEosInterface", "ComponentInterface", "PhaseInterface", "PhaseSoreideWhitson", "PhaseType", "SoreideWhitsonParameterization", "SystemPrEos1978"]
 
 [[class]]
 name = "SystemSpanWagnerEos"
 package = "neqsim.thermo.system"
 kind = "class"
-loc = 95
-refs = ["ComponentInterface", "PhasePureComponentSolid", "PhaseSpanWagnerEos", "SystemEos"]
+loc = 143
+refs = ["ComponentInterface", "IsNaNException", "NeqSimSpanWagner", "PhaseInterface", "PhasePureComponentSolid", "PhaseSpanWagnerEos", "SystemEos"]
 
 [[class]]
 name = "SystemSrkCPA"
@@ -4883,7 +5058,7 @@ refs = ["PhaseHydrate", "PhasePureComponentSolid", "PhaseSrkCPAreduced", "System
 name = "SystemSrkEos"
 package = "neqsim.thermo.system"
 kind = "class"
-loc = 86
+loc = 89
 refs = ["PhaseHydrate", "PhasePureComponentSolid", "PhaseSrkEos", "SystemEos"]
 
 [[class]]
@@ -4946,7 +5121,7 @@ refs = ["PhaseHydrate", "PhasePureComponentSolid", "PhaseTSTEos", "SystemEos"]
 name = "SystemThermo"
 package = "neqsim.thermo.system"
 kind = "abstract"
-loc = 6586
+loc = 6623
 refs = ["Characterise", "ChemicalReactionOperations", "ComponentInterface", "ComponentSrk", "Draft_ISO18453", "EosMixingRuleHandler", "EosMixingRulesInterface", "ExcludeFromJacocoGeneratedReport", "FluidComponentResponse", "FluidResponse", "InterfaceProperties", "InterphasePropertiesInterface", "InvalidInputException", "MixingRuleTypeInterface", "NeqSimBlobDatabase", "NeqSimDataBase", "NeqSimFluidDataBase", "OilAssayCharacterisation", "Phase", "PhaseEosInterface", "PhaseHydrate", "PhaseInterface", "PhasePureComponentSolid", "PhaseSolid", "PhaseSolidComplex", "PhaseType", "PhaseWax", "PhysicalPropertyType", "PlusCharacterize", "PressureUnit", "RateUnit", "StandardInterface", "Standard_ISO6976", "SystemElectrolyteCPAstatoil", "SystemFurstElectrolyteEos", "SystemGERG2004Eos", "SystemGERGwaterEos", "SystemInterface", "SystemPCSAFT", "SystemPrEos", "SystemProperties", "SystemSrkCPAs", "SystemSrkCPAstatoil", "SystemSrkEos", "SystemSrkSchwartzentruberEos", "SystemSrkTwuCoonParamEos", "SystemSrkTwuCoonStatoilEos", "SystemUMRCPAEoS", "SystemUMRPRUMCEos", "TbpClosure", "TemperatureUnit", "TextFile", "ThermodynamicConstantsInterface", "ThermodynamicModelSettings", "Unit", "Units", "WaxCharacterise", "WaxModelInterface"]
 
 [[class]]
@@ -5016,8 +5191,8 @@ refs = ["ComponentInterface", "PhaseHydrate", "PhasePureComponentSolid", "PhaseV
 name = "SystemWaterIF97"
 package = "neqsim.thermo.system"
 kind = "class"
-loc = 116
-refs = ["ComponentInterface", "PhaseHydrate", "PhasePureComponentSolid", "PhaseWaterIAPWS", "PhysicalPropertyModel", "SystemEos"]
+loc = 157
+refs = ["ComponentInterface", "Iapws_if97", "IsNaNException", "PhaseHydrate", "PhasePureComponentSolid", "PhaseWaterIAPWS", "PhysicalPropertyModel", "SystemEos", "SystemSeawater"]
 
 [[class]]
 name = "TBPCharacterize"
@@ -5037,7 +5212,7 @@ refs = ["SystemInterface"]
 name = "TBPfractionModel"
 package = "neqsim.thermo.characterization"
 kind = "class"
-loc = 1351
+loc = 1335
 refs = ["NotImplementedException", "SystemInterface", "TBPModelInterface", "ThermodynamicConstantsInterface"]
 
 [[class]]
@@ -5058,15 +5233,15 @@ refs = ["ComponentInterface", "HybridEosGeFlashModel", "PhaseInterface", "System
 name = "TPHydrateFlash"
 package = "neqsim.thermodynamicoperations.flashops"
 kind = "class"
-loc = 706
-refs = ["ComponentHydrate", "EjmlLinearAlgebra", "LinearAlgebraOperations", "PhaseHydrate", "PhaseInterface", "PhaseType", "SystemInterface", "SystemPitzer", "TPflash"]
+loc = 715
+refs = ["ComponentHydrate", "EjmlLinearAlgebra", "LinearAlgebraOperations", "PhaseHydrate", "PhaseInterface", "PhaseType", "StructureHHydrate", "SystemInterface", "SystemPitzer", "TPflash"]
 
 [[class]]
 name = "TPflash"
 package = "neqsim.thermodynamicoperations.flashops"
 kind = "class"
-loc = 5294
-refs = ["ComponentInterface", "EosGeFlashModel", "Flash", "HybridEosGeFlashModel", "IonicAqueousPhaseEquilibrium", "IsNaNException", "NeqSimGERG2008", "PhaseGERG2008Eos", "PhaseInterface", "PhaseType", "RachfordRice", "ReactiveMegFlash", "SeawaterProperties", "SysNewtonRhapsonTPflash", "SystemElectrolyteCPAstatoil", "SystemInterface", "SystemSeawater", "SystemWaterIF97", "TPHybridEosGeFlash", "TPmultiflash", "TPmultiflashWAX", "ThermodynamicModelSettings", "ThermodynamicOperations", "TooManyIterationsException"]
+loc = 5541
+refs = ["ComponentInterface", "EosGeFlashModel", "Flash", "HybridEosGeFlashModel", "IonicAqueousPhaseEquilibrium", "IsNaNException", "NeqSimLeachman", "PhaseCPAInterface", "PhaseGERG2008Eos", "PhaseInterface", "PhaseType", "RachfordRice", "ReactiveAmineFlash", "ReactiveElectrolyteCPAMMFlash", "ReactiveMegFlash", "SeawaterProperties", "SysNewtonRhapsonTPflash", "SystemElectrolyteCPAstatoil", "SystemGERG2008Eos", "SystemInterface", "SystemLeachmanEos", "SystemPrEos", "SystemSeawater", "SystemSrkEos", "SystemThermo", "SystemWaterIF97", "TPHybridEosGeFlash", "TPmultiflash", "TPmultiflashWAX", "ThermodynamicModelSettings", "ThermodynamicOperations", "TooManyIterationsException"]
 
 [[class]]
 name = "TPflashSAFT"
@@ -5107,22 +5282,22 @@ refs = ["ComponentInterface", "EjmlLinearAlgebra", "Flash", "LinearAlgebraOperat
 name = "TPmultiflash"
 package = "neqsim.thermodynamicoperations.flashops"
 kind = "class"
-loc = 4463
-refs = ["ChemicalReactionDataSource", "ComponentInterface", "PhaseInterface", "PhaseType", "SystemElectrolyteCPAstatoil", "SystemFurstElectrolyteEos", "SystemInterface", "SystemUMRPRUMCEos", "TPflash", "ThermodynamicModelSettings", "TooManyIterationsException"]
+loc = 4522
+refs = ["ChemicalReactionDataSource", "ComponentInterface", "PhaseInterface", "PhaseType", "SystemElectrolyteCPAstatoil", "SystemFurstElectrolyteEos", "SystemGERG2008Eos", "SystemInterface", "SystemUMRPRUMCEos", "TPflash", "ThermodynamicModelSettings", "TooManyIterationsException"]
 
 [[class]]
 name = "TPmultiflashWAX"
 package = "neqsim.thermodynamicoperations.flashops"
 kind = "class"
-loc = 528
-refs = ["EjmlLinearAlgebra", "LinearAlgebraOperations", "PhaseType", "SystemInterface", "TPflash"]
+loc = 473
+refs = ["EjmlLinearAlgebra", "LinearAlgebraOperations", "PhaseInterface", "PhaseType", "SystemInterface", "TPflash"]
 
 [[class]]
 name = "TSFlash"
 package = "neqsim.thermodynamicoperations.flashops"
 kind = "class"
-loc = 204
-refs = ["ExcludeFromJacocoGeneratedReport", "Flash", "QfuncFlash", "SystemInterface", "SystemSrkEos", "TPflash", "ThermodynamicModelSettings", "ThermodynamicOperations"]
+loc = 280
+refs = ["ExcludeFromJacocoGeneratedReport", "Flash", "IsNaNException", "PhaseType", "QfuncFlash", "SystemInterface", "SystemSrkEos", "TPflash", "ThermodynamicModelSettings", "ThermodynamicOperations"]
 
 [[class]]
 name = "TUflash"
@@ -5135,7 +5310,7 @@ refs = ["Flash", "QfuncFlash", "SystemInterface", "TPflash", "ThermodynamicModel
 name = "TVflash"
 package = "neqsim.thermodynamicoperations.flashops"
 kind = "class"
-loc = 268
+loc = 272
 refs = ["Flash", "SystemInterface", "TPflash", "ThermodynamicModelSettings"]
 
 [[class]]
@@ -5226,8 +5401,8 @@ refs = ["ComponentInterface", "PhaseInterface", "SystemInterface", "Thermodynami
 name = "ThermodynamicOperations"
 package = "neqsim.thermodynamicoperations"
 kind = "class"
-loc = 3056
-refs = ["AddIonToScaleSaturation", "AsphalteneOnsetPressureFlash", "AsphalteneOnsetTemperatureFlash", "BubblePointPressureFlash", "BubblePointPressureFlashDer", "BubblePointTemperatureNoDer", "CalcIonicComposition", "CalcSaltSatauration", "CalciumSulfatePhaseBoundaryQualification", "CalculationResult", "CapillaryDewPointFlash", "CheckScalePotential", "ChemicalEquilibrium", "ComponentHydrate", "ComponentInterface", "ConstantDutyFlashInterface", "ConstantDutyPressureFlash", "ConstantDutyTemperatureFlash", "CpaWaterPhaseBoundaryCalculator", "CricondenBarFlash", "CricondenThermFlash", "CricondenbarFlash", "CriticalPointFlash", "DewPointPressureFlash", "DewPointTemperatureFlash", "DewPointTemperatureFlashDer", "ElectrolytePhaseBoundaryFlash", "ElectrolytePhaseBoundaryResult", "EnvelopeSegment", "ExcludeFromJacocoGeneratedReport", "FreezingPointResult", "FreezingPointTemperatureFlash", "HCdewPointPressureFlash", "HPTphaseEnvelope", "HydrateEquilibriumLine", "HydrateFormationPressureFlash", "HydrateFormationTemperatureFlash", "HydrateInhibitorConcentrationFlash", "HydrateInhibitorwtFlash", "InvalidInputException", "IsNaNException", "MultiSaltPrecipitation", "MultiSaltPrecipitationResult", "OLGApropertyTableGeneratorWaterKeywordFormat", "OLGApropertyTableGeneratorWaterStudents", "OLGApropertyTableGeneratorWaterStudentsPH", "OperationInterface", "OptimizedVUflash", "PHflash", "PHflashGERG2008", "PHflashLeachman", "PHflashSingleComp", "PHflashVega", "PHsolidFlash", "PSFlash", "PSFlashGERG2008", "PSFlashLeachman", "PSFlashVega", "PSflashSingleComp", "PTPhaseEnvelopeMichelsen", "PTphaseEnvelopeNew3", "PUflash", "PVFflash", "PVflash", "PVrefluxflash", "PhaseType", "PitzerHydrateFlash", "PloadingCurve2", "ReactiveMegFlash", "ReactiveMultiphasePHflash", "ReactiveMultiphaseTPflash", "SaltPrecipitationResult", "SaltSaturationResult", "SaturateWithWater", "SeawaterPHflash", "SolidComplexTemperatureCalc", "SolidFlash1", "SystemInterface", "SystemPitzer", "SystemProperties", "SystemSAFTVRMie", "SystemSeawater", "SystemSoreideWhitson", "SystemWaterIF97", "THflash", "TPHydrateFlash", "TPflash", "TPflashSAFT", "TPgradientFlash", "TSFlash", "TUflash", "TVflash", "TVfractionFlash", "VHflash", "VHflashQfunc", "VSflash", "VUflash", "VUflashPureEOSCG", "VUflashSingleComp", "WATcalc", "WaterDewPointEquilibriumLine", "WaterDewPointTemperatureFlash", "WaterDewPointTemperatureMultiphaseFlash", "WaterPhaseBoundaryResult"]
+loc = 3409
+refs = ["AddIonToScaleSaturation", "AsphalteneOnsetPressureFlash", "AsphalteneOnsetTemperatureFlash", "BubblePointPressureFlash", "BubblePointPressureFlashDer", "BubblePointTemperatureNoDer", "CalcIonicComposition", "CalcSaltSatauration", "CalciumSulfatePhaseBoundaryQualification", "CalculationResult", "CapillaryDewPointFlash", "CheckScalePotential", "ChemicalEquilibrium", "ComponentHydrate", "ComponentInterface", "ConstantDutyFlashInterface", "ConstantDutyPressureFlash", "ConstantDutyTemperatureFlash", "CpaWaterPhaseBoundaryCalculator", "CricondenBarFlash", "CricondenThermFlash", "CricondenbarFlash", "CriticalPointFlash", "DewPointPressureFlash", "DewPointTemperatureFlash", "DewPointTemperatureFlashDer", "ElectrolytePhaseBoundaryFlash", "ElectrolytePhaseBoundaryResult", "EnvelopeSegment", "ExcludeFromJacocoGeneratedReport", "FreezingPointResult", "FreezingPointTemperatureFlash", "HCdewPointPressureFlash", "HPTphaseEnvelope", "HydrateEquilibriumDiagnostics", "HydrateEquilibriumLine", "HydrateFormationPressureFlash", "HydrateFormationTemperatureFlash", "HydrateInhibitorConcentrationFlash", "HydrateInhibitorwtFlash", "InvalidInputException", "IsNaNException", "MethaneIceHydrateEquilibrium", "MultiSaltPrecipitation", "MultiSaltPrecipitationResult", "OLGApropertyTableGeneratorWaterKeywordFormat", "OLGApropertyTableGeneratorWaterStudents", "OLGApropertyTableGeneratorWaterStudentsPH", "OperationInterface", "OptimizedVUflash", "PHflash", "PHflashGERG2008", "PHflashLeachman", "PHflashSingleComp", "PHflashVega", "PHsolidFlash", "PSFlash", "PSFlashGERG2008", "PSFlashLeachman", "PSFlashVega", "PSflashSingleComp", "PTPhaseEnvelopeMichelsen", "PTphaseEnvelopeNew3", "PUflash", "PVFflash", "PVflash", "PVrefluxflash", "PhaseType", "PitzerHydrateFlash", "PloadingCurve2", "ReactiveElectrolyteCPAMMFlash", "ReactiveMegFlash", "ReactiveMultiphasePHflash", "ReactiveMultiphaseTPflash", "SaltPrecipitationResult", "SaltSaturationResult", "SaturateWithWater", "SeawaterPHflash", "SolidComplexTemperatureCalc", "SolidComplexTemperatureResult", "SolidFlash1", "SystemInterface", "SystemPitzer", "SystemPrEos", "SystemProperties", "SystemSAFTVRMie", "SystemSeawater", "SystemSoreideWhitson", "SystemSrkEos", "SystemWaterIF97", "THflash", "TPHydrateFlash", "TPflash", "TPflashSAFT", "TPgradientFlash", "TSFlash", "TUflash", "TVflash", "TVfractionFlash", "VHflash", "VHflashQfunc", "VSflash", "VUflash", "VUflashPureEOSCG", "VUflashSingleComp", "WATcalc", "WaterDewPointEquilibriumLine", "WaterDewPointTemperatureFlash", "WaterDewPointTemperatureMultiphaseFlash", "WaterIF97Flash", "WaterPhaseBoundaryResult"]
 
 [[class]]
 name = "TuneToSaturation"
@@ -5310,8 +5485,15 @@ refs = ["ExcludeFromJacocoGeneratedReport", "Flash", "SystemInterface", "SystemS
 name = "VUflashSingleComp"
 package = "neqsim.thermodynamicoperations.flashops"
 kind = "class"
-loc = 80
-refs = ["Flash", "PhaseType", "SystemInterface", "TPflash", "ThermodynamicOperations", "VUflash"]
+loc = 93
+refs = ["EOSCGSaturationVUFlash", "Flash", "PhaseType", "SystemInterface", "ThermodynamicOperations", "VUflash", "VUflashPureEOSCG"]
+
+[[class]]
+name = "Value"
+package = "neqsim.thermo.util.readwrite"
+kind = "class"
+loc = 22
+refs = []
 
 [[class]]
 name = "VanEverdingenHurstAquifer"
@@ -5324,7 +5506,7 @@ refs = ["FiniteRadialAquiferInfluence", "RadialInfiniteInfluence"]
 name = "Vega"
 package = "neqsim.thermo.util.Vega"
 kind = "class"
-loc = 662
+loc = 660
 refs = ["ExcludeFromJacocoGeneratedReport"]
 
 [[class]]
@@ -5352,8 +5534,8 @@ refs = ["LiquidPhysicalPropertyMethod", "PhysicalProperties", "ViscosityInterfac
 name = "Viscosity"
 package = "neqsim.physicalproperties.methods.solidphysicalproperties.viscosity"
 kind = "class"
-loc = 103
-refs = ["PhysicalProperties", "SolidPhysicalPropertyMethod", "ViscosityInterface"]
+loc = 109
+refs = ["PhaseWax", "PhysicalProperties", "SolidPhysicalPropertyMethod", "ViscosityInterface"]
 
 [[class]]
 name = "ViscosityDataPoint"
@@ -5415,8 +5597,8 @@ refs = ["ComponentInterface", "DensityInterface", "LiquidPhysicalPropertyMethod"
 name = "Water"
 package = "neqsim.physicalproperties.methods.liquidphysicalproperties.viscosity"
 kind = "class"
-loc = 232
-refs = ["PhysicalProperties", "Viscosity"]
+loc = 312
+refs = ["ComponentInterface", "PhysicalProperties", "Viscosity"]
 
 [[class]]
 name = "Water"
@@ -5461,6 +5643,13 @@ loc = 102
 refs = ["ConstantDutyTemperatureFlash", "SystemInterface", "TPflash", "ThermodynamicOperations"]
 
 [[class]]
+name = "WaterIF97Flash"
+package = "neqsim.thermodynamicoperations.flashops"
+kind = "class"
+loc = 149
+refs = ["Flash", "Iapws_if97", "PhaseType", "PhaseWaterIAPWS", "SystemSeawater", "SystemWaterIF97"]
+
+[[class]]
 name = "WaterPhaseBoundaryResult"
 package = "neqsim.thermodynamicoperations"
 kind = "class"
@@ -5472,7 +5661,7 @@ name = "WaterPhysicalProperties"
 package = "neqsim.physicalproperties.system.liquidphysicalproperties"
 kind = "class"
 loc = 48
-refs = ["Conductivity", "Density", "LiquidPhysicalProperties", "PhaseInterface", "PhaseWaterIAPWS", "ReferenceWaterTransportProperties", "SiddiqiLucasMethod", "Viscosity"]
+refs = ["Conductivity", "Density", "LiquidPhysicalProperties", "PhaseInterface", "PhaseWaterIAPWS", "ReferenceWaterTransportProperties", "SiddiqiLucasMethod", "Water"]
 
 [[class]]
 name = "WaterPropertyCorrelations"
@@ -5492,14 +5681,14 @@ refs = []
 name = "WaxCharacterise"
 package = "neqsim.thermo.characterization"
 kind = "class"
-loc = 388
+loc = 399
 refs = ["ComponentInterface", "PhaseInterface", "SystemInterface", "WaxModelInterface"]
 
 [[class]]
 name = "WaxCurveCalculator"
 package = "neqsim.pvtsimulation.flowassurance"
 kind = "class"
-loc = 546
+loc = 592
 refs = ["PhaseType", "SystemInterface", "TPflash", "ThermodynamicOperations"]
 
 [[class]]
@@ -5531,10 +5720,17 @@ loc = 92
 refs = []
 
 [[class]]
+name = "WellstreamRecombiner"
+package = "neqsim.thermo.util"
+kind = "class"
+loc = 308
+refs = ["PhaseInterface", "PhaseType", "SystemInterface", "TPflash", "ThermodynamicOperations"]
+
+[[class]]
 name = "WhitsonPVTReader"
 package = "neqsim.thermo.util.readwrite"
 kind = "class"
-loc = 648
+loc = 647
 refs = ["ComponentInterface", "PhaseEosInterface", "SystemInterface", "SystemPrEos", "SystemPrEos1978", "SystemSrkEos", "ThermodynamicConstantsInterface"]
 
 [[class]]

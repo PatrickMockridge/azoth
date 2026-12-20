@@ -74,8 +74,7 @@ public class ReactivePhFlashProbe {
 
     ReactiveMultiphasePHflash phFlash = new ReactiveMultiphasePHflash(system, enthalpySpec);
     printPrivate("formation_inventory_at_construction", phFlash,
-        "getFormationEnthalpyInventory");
-    printPrivate("thermochemical_enthalpy_spec", phFlash, "getThermochemicalEnthalpySpec");
+        "getFormationEnthalpyInventory", true);
     phFlash.run();
 
     System.out.println("converged=" + phFlash.isConverged());
@@ -85,7 +84,8 @@ public class ReactivePhFlashProbe {
     system.init(2);
     System.out.println("final_sensible_enthalpy_J=" + system.getEnthalpy());
     printPrivate("final_thermochemical_enthalpy", phFlash, "getThermochemicalEnthalpy");
-    printPrivate("final_formation_inventory", phFlash, "getFormationEnthalpyInventory");
+    printPrivate("final_formation_inventory", phFlash, "getFormationEnthalpyInventory",
+        false);
     System.out.println("final_entropy_J_per_K=" + system.getEntropy());
     System.out.println("final_cp_J_per_K=" + system.getCp());
     printComposition("final_x", system);
@@ -124,6 +124,16 @@ public class ReactivePhFlashProbe {
       java.lang.reflect.Method reader = target.getClass().getDeclaredMethod(method);
       reader.setAccessible(true);
       System.out.println(label + "=" + reader.invoke(target));
+    } catch (ReflectiveOperationException ex) {
+      System.out.println(label + "_failed=" + ex);
+    }
+  }
+
+  static void printPrivate(String label, Object target, String method, boolean argument) {
+    try {
+      java.lang.reflect.Method reader = target.getClass().getDeclaredMethod(method, boolean.class);
+      reader.setAccessible(true);
+      System.out.println(label + "=" + reader.invoke(target, argument));
     } catch (ReflectiveOperationException ex) {
       System.out.println(label + "_failed=" + ex);
     }

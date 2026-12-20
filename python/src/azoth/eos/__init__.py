@@ -275,6 +275,7 @@ from azoth.core.result import (
     ParahydrogenFrozenRotationalCpResult,
     ParahydrogenNormalConversionHeatResult,
     ParahydrogenSolidPhaseResult,
+    PcsaftaPhaseResult,
     PcsaftRahmatPhaseResult,
     PfctMod86ViscosityResult,
     PhaseTransportResult,
@@ -655,6 +656,7 @@ __all__ = [
     "parahydrogen_normal_conversion_heat",
     "parahydrogen_solid_phase",
     "pcsaft_rahmat_phase",
+    "pcsafta_phase",
     "pfct_mod86_viscosity",
     "ph_flash",
     "ph_flash_single_comp",
@@ -895,6 +897,7 @@ _SRK_CPA_STATOIL_FULLY_IMPLICIT_REDUCED_PHASE = "eos.srk_cpa_statoil_fully_impli
 _SRK_CPA_STATOIL_PHASE = "eos.srk_cpa_statoil_phase"
 _SRK_CPA_STATOIL_REDUCED_PHASE = "eos.srk_cpa_statoil_reduced_phase"
 _PCSAFT_RAHMAT_PHASE = "eos.pcsaft_rahmat_phase"
+_PCSAFTA_PHASE = "eos.pcsafta_phase"
 _SAFT_VR_MIE_PHASE = "eos.saft_vr_mie_phase"
 _TP_FLASH_SAFT = "eos.tp_flash_saft"
 _PR_CPA_PHASE = "eos.pr_cpa_phase"
@@ -7580,6 +7583,29 @@ def pcsaft_rahmat_phase(
     See :func:`azoth.eos.reference.pcsaft_rahmat_phase`.
     """
     return resolve(_PCSAFT_RAHMAT_PHASE)(  # type: ignore[no-any-return]
+        components=components, T=T, P=P, z=z, compressed_phase=compressed_phase
+    )
+
+
+def pcsafta_phase(
+    components: list[str], T: Q, P: Q, z: list[float], compressed_phase: str
+) -> PcsaftaPhaseResult:
+    """One associating PC-SAFT phase's state at a temperature, pressure and composition.
+
+    The PC-SAFT equation with the Wertheim association term: the databank's PC-SAFT
+    parameters and ``associationenergy_PCSAFT``/``associationboundingvolume_PCSAFT`` set,
+    the sites from ``associationsites`` and ``associationscheme``, and the
+    ``PCSAFTa_Radoch`` cross rules.
+
+    Raises:
+        InvalidInputError: if a component carries no PC-SAFT set, if ``z`` is not a
+            composition of the right length, or if ``compressed_phase`` is neither name.
+        OutOfRangeError: if ``T`` or ``P`` is not positive, or the wanted branch has no root
+            at this state.
+
+    See :func:`azoth.eos.reference.pcsafta_phase`.
+    """
+    return resolve(_PCSAFTA_PHASE)(  # type: ignore[no-any-return]
         components=components, T=T, P=P, z=z, compressed_phase=compressed_phase
     )
 

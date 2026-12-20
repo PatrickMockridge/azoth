@@ -125,6 +125,7 @@
 //!   - specs/models/eos/parachor_mixture_surface_tension.toml
 //!   - specs/models/eos/parahydrogen_solid_phase.toml
 //!   - specs/models/eos/pcsaft_rahmat_phase.toml
+//!   - specs/models/eos/pcsafta_phase.toml
 //!   - specs/models/eos/pfct_mod86_viscosity.toml
 //!   - specs/models/eos/ph_flash.toml
 //!   - specs/models/eos/ph_flash_single_comp.toml
@@ -2739,7 +2740,7 @@ static AMINE_PHYSICAL_PROPERTIES_CASES: &[TestCase] = &[
         numbers: &[
             ("T", 313.15),
             ("P", 101325.0),
-            ("molar_volume", 3.180435475757997e-05),
+            ("molar_volume", 3.1626606623962067e-05),
         ],
         flags: &[("use_volume_correction", true)],
         lists: &[(
@@ -2753,14 +2754,14 @@ static AMINE_PHYSICAL_PROPERTIES_CASES: &[TestCase] = &[
             (
                 "z",
                 &[
-                    2.473170485488408e-06,
-                    0.8676372561305287,
-                    0.1316759153900927,
-                    7.158128819382891e-05,
-                    0.00027059640190158553,
-                    3.00270897781011e-09,
-                    0.00034217454479078117,
-                    7.129783230484439e-11,
+                    0.00032845529500322916,
+                    0.8588135418495433,
+                    0.13081443127873035,
+                    0.0008557493762456621,
+                    0.0041660365131491696,
+                    3.26121126061449e-10,
+                    0.0050217851591405896,
+                    2.0206656305600046e-10,
                 ],
             ),
             (
@@ -2770,24 +2771,24 @@ static AMINE_PHYSICAL_PROPERTIES_CASES: &[TestCase] = &[
         ],
         matrices: &[],
         expected: &[
-            ("mu", 0.004912122058163668),
-            ("k", 0.6353731340509438),
-            ("density", 983.9797381287833),
-            ("kinematic_viscosity", 4.992096755472794e-06),
-            ("d_co2", 3.313555945414059e-08),
-            ("d_mdea", 3.9551917842847726e-10),
+            ("mu", 0.014495319924663826),
+            ("k", 0.6349084409652429),
+            ("density", 996.0358253593779),
+            ("kinematic_viscosity", 1.4553010600229962e-05),
+            ("d_co2", 1.837244011183427e-08),
+            ("d_mdea", 3.9348658906965426e-10),
         ],
         expected_vectors: &[(
             "d_effective",
             &[
-                3.313555945414059e-08,
-                3.313555945414059e-08,
-                3.9551917842847726e-10,
-                3.313555945414059e-08,
-                3.313555945414059e-08,
-                3.313555945414059e-08,
-                3.313555945414059e-08,
-                3.313555945414059e-08,
+                1.837244011183427e-08,
+                1.8372440111834275e-08,
+                3.9348658906965426e-10,
+                1.8372440111834268e-08,
+                1.8372440111834268e-08,
+                1.8372440111834268e-08,
+                1.8372440111834268e-08,
+                1.8372440111834268e-08,
             ],
         )],
         expected_strings: &[],
@@ -35169,6 +35170,147 @@ pub static PCSAFT_RAHMAT_PHASE_SPEC: ModelSpec = ModelSpec {
     cases: PCSAFT_RAHMAT_PHASE_CASES,
 };
 
+static PCSAFTA_PHASE_CHECKS: &[SpecCheck] = &[
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "T",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "an absolute temperature; zero and below are not states",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "P",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "an absolute pressure; zero and below are not states",
+        },
+    },
+];
+
+static PCSAFTA_PHASE_CASES: &[TestCase] = &[
+    TestCase {
+        id: "water_liquid_300k_1bar",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-08,
+        numbers: &[("T", 300.0), ("P", 100000.0)],
+        flags: &[],
+        lists: &[("components", &["water"])],
+        strings: &[("compressed_phase", "liquid")],
+        vectors: &[("z", &[1.0])],
+        matrices: &[],
+        expected: &[
+            ("z_factor", 0.000720683252064495),
+            ("v", 1.7976280756185e-05),
+            ("h_res", -23570.9846034078),
+            ("s_res", 6.68382486223036),
+        ],
+        expected_vectors: &[("ln_phi", &[-10.2536727589697])],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "water_methanol_liquid_356k_1bar",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-08,
+        numbers: &[("T", 356.0), ("P", 100000.0)],
+        flags: &[],
+        lists: &[("components", &["water", "methanol"])],
+        strings: &[("compressed_phase", "liquid")],
+        vectors: &[("z", &[0.6, 0.4])],
+        matrices: &[],
+        expected: &[
+            ("z_factor", 0.000875812172224076),
+            ("v", 2.59235893211257e-05),
+            ("h_res", -17861.4996021593),
+            ("s_res", -26.8170569465372),
+        ],
+        expected_vectors: &[("ln_phi", &[-5.65057267212779, 1.45324754396917])],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "water_methanol_vapour_356k_1bar",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-08,
+        numbers: &[("T", 356.0), ("P", 100000.0)],
+        flags: &[],
+        lists: &[("components", &["water", "methanol"])],
+        strings: &[("compressed_phase", "vapour")],
+        vectors: &[("z", &[0.6, 0.4])],
+        matrices: &[],
+        expected: &[
+            ("z_factor", 0.913351888844938),
+            ("v", 0.0270347456030022),
+            ("h_res", -277.319404224369),
+            ("s_res", -0.0516505019331439),
+        ],
+        expected_vectors: &[("ln_phi", &[-0.0904266179063309, -0.0830562978022461])],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "methane_nbutane_control_350k_30bar",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 1e-08,
+        numbers: &[("T", 350.0), ("P", 3000000.0)],
+        flags: &[],
+        lists: &[("components", &["methane", "n-butane"])],
+        strings: &[("compressed_phase", "vapour")],
+        vectors: &[("z", &[0.6, 0.4])],
+        matrices: &[],
+        expected: &[
+            ("z_factor", 0.83927058127975),
+            ("v", 0.000814109734631136),
+            ("h_res", -1487.25099492908),
+            ("s_res", -2.96346483312761),
+        ],
+        expected_vectors: &[("ln_phi", &[0.0229798951082738, -0.421092485337383])],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+];
+
+/// Registry entry for `eos.pcsafta_phase`.
+pub static PCSAFTA_PHASE_SPEC: ModelSpec = ModelSpec {
+    id: "eos.pcsafta_phase",
+    kind: "direct",
+    algorithm: None,
+    checks: PCSAFTA_PHASE_CHECKS,
+    cases: PCSAFTA_PHASE_CASES,
+};
+
 static PFCT_MOD86_VISCOSITY_CHECKS: &[SpecCheck] = &[
     SpecCheck {
         on_input: true,
@@ -60557,6 +60699,7 @@ static ALL_MODELS: &[&ModelSpec] = &[
     &PARACHOR_MIXTURE_SURFACE_TENSION_SPEC,
     &PARAHYDROGEN_SOLID_PHASE_SPEC,
     &PCSAFT_RAHMAT_PHASE_SPEC,
+    &PCSAFTA_PHASE_SPEC,
     &PFCT_MOD86_VISCOSITY_SPEC,
     &PH_FLASH_SPEC,
     &PH_FLASH_SINGLE_COMP_SPEC,

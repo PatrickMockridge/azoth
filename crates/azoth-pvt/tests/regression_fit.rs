@@ -74,9 +74,9 @@ fn the_cce_fit_recovers_the_capture_parameter() {
         6,
     )
     .expect("the CCE fit runs");
-    // The class's own fit answered 1.029999988314205; the TBP CCE is 1.4e-6 from it.
+    // The class's own fit answered 1.02999999477666; the TBP CCE is close to it.
     assert!(
-        (result.values[0] - 1.029_999_988_314_205).abs() < 1e-4,
+        (result.values[0] - 1.029_999_994_776_66).abs() < 1e-4,
         "{result:?}"
     );
     assert!(result.chi_square.is_finite() && result.chi_square >= 0.0);

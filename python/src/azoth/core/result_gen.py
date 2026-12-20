@@ -5962,6 +5962,31 @@ class PcsaftRahmatPhaseResult(_HasWarnings):
 
 
 @dataclass(frozen=True, slots=True, eq=False)
+class PcsaftaPhaseResult(_HasWarnings):
+    """Result of ``eos.pcsafta_phase``."""
+
+    CALC_ID: ClassVar[str] = "eos.pcsafta_phase"
+
+    #: the compressibility factor at the chosen root
+    z_factor: float
+
+    #: the fugacity coefficients, as logarithms, at the chosen root
+    ln_phi: tuple[float, ...]
+
+    #: the molar volume at the chosen root
+    v: Q
+
+    #: the residual enthalpy, real minus ideal gas at the same temperature, pressure and composition
+    h_res: Q
+
+    #: the residual entropy, real minus ideal gas at the same state
+    s_res: Q
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
 class PfctMod86ViscosityResult(_HasWarnings):
     """Result of ``eos.pfct_mod86_viscosity``."""
 

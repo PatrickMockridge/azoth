@@ -384,6 +384,7 @@ Five sections, and the difference between them is the point:
 - [`eos.parachor_mixture_surface_tension`](./eos/parachor_mixture_surface_tension.md) — Interface surface tension from the parachor (Weinaug-Katz)
 - [`eos.parahydrogen_solid_phase`](./eos/parahydrogen_solid_phase.md) — Solid para-hydrogen reference phase state
 - [`eos.pcsaft_rahmat_phase`](./eos/pcsaft_rahmat_phase.md) — PC-SAFT (Rahmat) phase state
+- [`eos.pcsafta_phase`](./eos/pcsafta_phase.md) — Associating PC-SAFT phase state
 - [`eos.pfct_mod86_viscosity`](./eos/pfct_mod86_viscosity.md) — Liquid viscosity from the Pedersen 1986 (PFCT Mod86) correlation
 - [`eos.ph_flash`](./eos/ph_flash.md) — Pressure-enthalpy flash
 - [`eos.ph_flash_single_comp`](./eos/ph_flash_single_comp.md) — Pressure-enthalpy state of a pure component

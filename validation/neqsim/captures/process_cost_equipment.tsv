@@ -110,15 +110,15 @@ installation_man_hours=4454.316328804066
 total_cost=4839311.2792258235
 
 equipment_pump
-power_kw=75.0
-weight_total_kg=753.7347107302816
+power_kw=75000.0
+weight_total_kg=591.0174737529803
 max_design_pressure_barg=110.00000000000001
-purchased_equipment_cost=65559.63184309719
-bare_module_cost=269941.78411395266
-total_module_cost=337427.2301424408
-grass_roots_cost=506140.8452136612
-installation_man_hours=37.68673553651408
-total_cost=337427.2301424408
+purchased_equipment_cost=1.775294899877881E7
+bare_module_cost=7.309776750247175E7
+total_module_cost=9.137220937808968E7
+grass_roots_cost=1.3705831406713453E8
+installation_man_hours=29.550873687649016
+total_cost=9.137220937808968E7
 
 equipment_expander
 purchased_equipment_cost=1411833.2623659396
@@ -128,7 +128,7 @@ grass_roots_cost=0.0
 installation_man_hours=0.0
 total_cost=0.0
 
-process_duty_w=-6386.94902869549
+process_duty_w=-6386.949028699135
 equipment_heat_exchanger
 area_m2=1.7241379310344827
 duty_kw=0.0

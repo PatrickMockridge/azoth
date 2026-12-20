@@ -50,7 +50,7 @@ no_meg_table_3_2	48.52790775201574
 no_meg_table_4_0	Na+ HCO3-
 no_meg_table_4_1	1.0217199346412363E-8
 no_meg_table_4_2	0.4034575600347121
-with_meg_flash_exception	IllegalStateException: Reactive electrolyte-CPA MEG flash failed overall methane closure: feed 90.00226670107642, phase sum 90.00000000000001
+with_meg_flash_exception	IllegalStateException: Reactive electrolyte-CPA MEG flash failed overall methane closure: reference 90.00226670107642, compared value 90.00000000000001
 halite_25c_aqueous_phase_number	0.0000000000000000
 halite_25c_temperature_K_before	298.15000000000000
 halite_25c_pressure_bara_before	10.000000000000000

@@ -5309,6 +5309,15 @@ class PcsaftRahmatPhaseResult:
     warnings: list[Warning]
 
 @final
+class PcsaftaPhaseResult:
+    z_factor: float
+    ln_phi: list[float]
+    v: Qty
+    h_res: Qty
+    s_res: Qty
+    warnings: list[Warning]
+
+@final
 class PfctMod86ViscosityResult:
     mu: Qty
     warnings: list[Warning]
@@ -12112,6 +12121,13 @@ def pcsaft_rahmat_phase(
     z: list[float],
     compressed_phase: str,
 ) -> PcsaftRahmatPhaseResult: ...
+def pcsafta_phase(
+    components: list[str],
+    T: float,
+    P: float,
+    z: list[float],
+    compressed_phase: str,
+) -> PcsaftaPhaseResult: ...
 def pfct_mod86_viscosity(
     Tc: list[float],
     Pc: list[float],

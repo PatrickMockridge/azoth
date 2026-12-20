@@ -20,14 +20,11 @@
 //! `eos.molar_enthalpy_entropy` and the inventory from the component databank's formation
 //! column.
 //!
-//! **And both halves are twice what the fluid holds.** The capture's specification is
-//! `-364017.4239 J` against this port's `-182011.91` - a factor of two - because the two phase
-//! objects the constructor leaves *each* report the whole fluid's moles, so `getEnthalpy()` and
-//! `getFormationEnthalpyInventory()` both sum it twice. **The doubling cancels exactly in the
-//! residual**, which is a ratio of two quantities that both carry it, so the loop's answer and
-//! its iteration count are unaffected - and that is why nothing has ever noticed. The port
-//! computes the fluid's own enthalpy once and reproduces the same temperature, which is the
-//! test below.
+//! **The inventory is counted once since NeqSim's feed-inventory repair.** The constructor now
+//! reads the overall feed's component amounts for its inventory, rather than summing the two
+//! trial phase objects that each report the whole fluid. The capture's specification and this
+//! port's are therefore the same number, a ratio of one, and the round trip below compares them
+//! directly.
 
 use azoth_core::Result;
 use azoth_core::units::{kelvins, pascals};
@@ -132,17 +129,14 @@ fn round_trip(
     let result = solve_enthalpy_spec(perturbed, specified, &mut inner).expect("the search runs");
     let (captured_temperature, captured_outer) = captured_round_trip(label);
 
-    // The specification itself: the capture's is **twice** this one, which is the measurement
-    // the module docstring records - `22975.77712336643 - 386993.2010304381` is what the class
-    // built, and both halves of it count the fluid twice. The ratio is asserted rather than the
-    // number, because what is compared is a property of the class's bookkeeping.
+    // The feed inventory is counted once upstream, so the capture's thermochemical
+    // specification is the port's own enthalpy rather than twice it.
     let captured_specification = captured_specification(label);
     let ratio = captured_specification / specified;
     assert!(
-        (ratio - 2.0).abs() < 1.0e-3,
+        (ratio - 1.0).abs() < 1.0e-3,
         "{label}: the capture's thermochemical specification is {captured_specification} against \
-         this port's {specified}, a ratio of {ratio} rather than the two the doubled phase \
-         objects account for"
+         this port's {specified}, a ratio of {ratio} rather than one"
     );
     (result, captured_temperature, captured_outer)
 }
@@ -290,10 +284,9 @@ fn captured_value(label: &str, key: &str) -> String {
     panic!("no `{key}` for `{label}` in the capture");
 }
 
-/// **The model, on the capture's own specification.** The class's thermochemical specification
-/// counts the fluid twice, so the input here is the capture's number **halved** - the stated
-/// transformation, not a second measurement - and the temperature that comes back is the
-/// capture's own.
+/// **The model, on the capture's own specification.** The upstream constructor counts the
+/// feed inventory once, so the input here is the capture's thermochemical specification and the
+/// temperature that comes back is the capture's own.
 ///
 /// This is the whole model rather than the loop: the inner flash, the enthalpy and the heat
 /// capacity all come from the crate's own pieces, and only the temperature is asked of the
@@ -311,7 +304,7 @@ fn the_model_finds_the_captured_temperature() {
         500.0,
         PRESSURE_PA,
         &FEED,
-        captured_spec / 2.0,
+        captured_spec,
         2,
     )
     .expect("the search runs");

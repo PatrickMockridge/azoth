@@ -2,51 +2,51 @@ system=SystemSrkTwuCoonParamEos
 param_ternary_model	TwuCoonRKparam-EOS
 param_ternary_phases	2
 param_ternary_p0_phase_type	gas
-param_ternary_p0_beta	0.475090475220425
+param_ternary_p0_beta	0.475090475220797
 param_ternary_p0_T	300.000000000000
 param_ternary_p0_P	50.0000000000000
-param_ternary_p0_Z	0.918871618409660
+param_ternary_p0_Z	0.918871618409652
 param_ternary_p0_term_methane	AttractiveTermTwuCoonParam
 param_ternary_p0_term_number_methane	12
 param_ternary_p0_params_methane	[0.122841598, 0.914470789, 2.741978611]
 param_ternary_p0_alpha_methane	0.692887690633025
-param_ternary_p0_x_methane	0.865994054747866
-param_ternary_p0_lnphi_methane	-0.0645629312740439
+param_ternary_p0_x_methane	0.865994054747812
+param_ternary_p0_lnphi_methane	-0.0645629312740430
 param_ternary_p0_term_CO2	AttractiveTermTwuCoonParam
 param_ternary_p0_term_number_CO2	12
 param_ternary_p0_params_CO2	[1.413601068, -0.605965449, 1.101814948]
 param_ternary_p0_alpha_CO2	1.01145638652600
-param_ternary_p0_x_CO2	0.129883220698008
-param_ternary_p0_lnphi_CO2	-0.189682163617593
+param_ternary_p0_x_CO2	0.129883220698060
+param_ternary_p0_lnphi_CO2	-0.189682163617602
 param_ternary_p0_term_n-heptane	AttractiveTermTwuCoonParam
 param_ternary_p0_term_number_n-heptane	12
 param_ternary_p0_params_n-heptane	[0.423359, 0.83515, 1.98292]
 param_ternary_p0_alpha_n-heptane	1.57739096125106
-param_ternary_p0_x_n-heptane	0.00412272455412695
-param_ternary_p0_lnphi_n-heptane	-1.06777727952657
+param_ternary_p0_x_n-heptane	0.00412272455412839
+param_ternary_p0_lnphi_n-heptane	-1.06777727952661
 param_ternary_p1_phase_type	oil
-param_ternary_p1_beta	0.524909524779575
+param_ternary_p1_beta	0.524909524779203
 param_ternary_p1_T	300.000000000000
 param_ternary_p1_P	50.0000000000000
-param_ternary_p1_Z	0.283581726970224
+param_ternary_p1_Z	0.283581726970331
 param_ternary_p1_term_methane	AttractiveTermTwuCoonParam
 param_ternary_p1_term_number_methane	12
 param_ternary_p1_params_methane	[0.122841598, 0.914470789, 2.741978611]
 param_ternary_p1_alpha_methane	0.692887690633025
-param_ternary_p1_x_methane	0.168742361905511
-param_ternary_p1_lnphi_methane	1.57094204609567
+param_ternary_p1_x_methane	0.168742361905066
+param_ternary_p1_lnphi_methane	1.57094204609595
 param_ternary_p1_term_CO2	AttractiveTermTwuCoonParam
 param_ternary_p1_term_number_CO2	12
 param_ternary_p1_params_CO2	[1.413601068, -0.605965449, 1.101814948]
 param_ternary_p1_alpha_CO2	1.01145638652600
-param_ternary_p1_x_CO2	0.0729529893213763
-param_ternary_p1_lnphi_CO2	0.387138328959786
+param_ternary_p1_x_CO2	0.0729529893212889
+param_ternary_p1_lnphi_CO2	0.387138328959947
 param_ternary_p1_term_n-heptane	AttractiveTermTwuCoonParam
 param_ternary_p1_term_number_n-heptane	12
 param_ternary_p1_params_n-heptane	[0.423359, 0.83515, 1.98292]
 param_ternary_p1_alpha_n-heptane	1.57739096125106
-param_ternary_p1_x_n-heptane	0.758304648773112
-param_ternary_p1_lnphi_n-heptane	-6.28234825142562
+param_ternary_p1_x_n-heptane	0.758304648773645
+param_ternary_p1_lnphi_n-heptane	-6.28234825142569
 param_methanol_model	TwuCoonRKparam-EOS
 param_methanol_phases	1
 param_methanol_p0_phase_type	gas
