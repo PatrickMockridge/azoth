@@ -56,12 +56,12 @@ fn the_fire_exposed_state_reads_the_capture() {
     .expect("the captured state is valid");
     close(
         result.final_gas_temperature.value,
-        277.597_535_494_783_76,
+        277.615_359_008_272_66,
         "final gas temperature",
     );
     close(
         result.final_liquid_temperature.value,
-        279.657_209_954_789_66,
+        279.996_445_286_576_83,
         "final liquid temperature",
     );
     assert_eq!(result.recorded_points, 21.0);

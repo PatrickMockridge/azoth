@@ -235,6 +235,7 @@ pub struct CapacitySizing {
 /// # Errors
 /// The gas density, the liquid-minus-gas difference and the admissible flow are the class's
 /// own evidence checks; NeqSim answers `NaN` where this refuses.
+#[allow(clippy::too_many_arguments)]
 pub fn sizing_states(
     feed: &Stream,
     gas_outlet: &Stream,
@@ -243,6 +244,7 @@ pub fn sizing_states(
     design_load_factor: Velocity,
     horizontal: bool,
     level_fraction: f64,
+    operating_level: Option<f64>,
 ) -> Result<Option<CapacitySizing>> {
     let (mixture, _ideal_gas) = feed.mixture()?;
     let flash = pt_flash(&mixture, gas_outlet.t, gas_outlet.p, &feed.z)?;
@@ -293,7 +295,10 @@ pub fn sizing_states(
     let diameter = internal_diameter.value;
     let area = std::f64::consts::PI * diameter * diameter / 4.0;
     let gas_area = if horizontal {
-        area * (1.0 - level_fraction)
+        match operating_level {
+            Some(level) => area - liquid_area(level * diameter, diameter, true),
+            None => area * (1.0 - level_fraction),
+        }
     } else {
         area
     };
@@ -339,6 +344,7 @@ pub fn sizing_states(
     }))
 }
 
+#[allow(clippy::too_many_arguments)]
 pub fn capacity_states(
     feed: &Stream,
     gas_outlet: &Stream,
@@ -347,6 +353,7 @@ pub fn capacity_states(
     design_load_factor: Velocity,
     horizontal: bool,
     level_fraction: f64,
+    operating_level: Option<f64>,
 ) -> Result<Capacity> {
     let Some(sizing) = sizing_states(
         feed,
@@ -356,6 +363,7 @@ pub fn capacity_states(
         design_load_factor,
         horizontal,
         level_fraction,
+        operating_level,
     )?
     else {
         // The class's own first answer: a stream with no gas phase uses none of its capacity.
@@ -451,7 +459,7 @@ pub fn sizing_getters(
     horizontal: bool,
     design_level_fraction: f64,
     separator_length: Length,
-    liquid_level_fraction: f64,
+    liquid_level_fraction: Option<f64>,
     safety_factor: Option<f64>,
 ) -> Result<Option<SizingGetters>> {
     let Some(sizing) = sizing_states(
@@ -462,10 +470,12 @@ pub fn sizing_getters(
         design_load_factor,
         horizontal,
         design_level_fraction,
+        liquid_level_fraction,
     )?
     else {
         return Ok(None);
     };
+    let liquid_level_fraction = liquid_level_fraction.unwrap_or(0.5);
 
     let diameter = internal_diameter.value;
     let length = separator_length.value;
@@ -717,6 +727,7 @@ pub fn capacity_assessment(
         design_load_factor,
         orientation == "horizontal",
         level_fraction,
+        None,
     ) {
         Ok(sizing) => sizing,
         Err(_) => return Ok(unassessed(BAD_EVIDENCE)),

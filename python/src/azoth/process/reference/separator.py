@@ -318,6 +318,7 @@ def separator(
             load_factor,
             kind,
             level,
+            liquid_level_fraction,
         )
     )
     vessel = (
@@ -362,7 +363,7 @@ def separator(
             kind,
             level,
             5.0 if length is None else length,
-            0.5 if operating_level is None else operating_level,
+            liquid_level_fraction,
             safety,
         )
     )
@@ -631,6 +632,7 @@ def _sizing_states(
     design_load_factor: float,
     orientation: str,
     level_fraction: float,
+    operating_level: float | None = None,
 ) -> SizingStates | None:
     """The sizing half: densities, area, flows, velocity and utilisation.
 
@@ -664,7 +666,13 @@ def _sizing_states(
         liquid_density = DEFAULT_LIQUID_DENSITY_FOR_SIZING
 
     area = math.pi * diameter_m * diameter_m / 4.0
-    gas_area = area * (1.0 - level_fraction) if orientation == "horizontal" else area
+    gas_area = (
+        area - _liquid_area(operating_level * diameter_m, diameter_m)
+        if orientation == "horizontal" and operating_level is not None
+        else area * (1.0 - level_fraction)
+        if orientation == "horizontal"
+        else area
+    )
     volumetric_flow = gas_n * gas_molar_mass / gas_density
 
     # **The sizing rule has no floor**: a liquid denser than the gas is all it needs, and the
@@ -707,6 +715,7 @@ def _capacity_states(
     design_load_factor: float,
     orientation: str,
     level_fraction: float,
+    operating_level: float | None = None,
 ) -> CapacityStates:
     """`Separator`'s steady capacity getters, on the system ``run`` leaves behind.
 
@@ -727,6 +736,7 @@ def _capacity_states(
         design_load_factor,
         orientation,
         level_fraction,
+        operating_level,
     )
     if sizing is None:
         # The class's own first answer: a stream with no gas phase uses none of its capacity.
@@ -789,7 +799,7 @@ def _sizing_getters(
     orientation: str,
     design_level_fraction: float,
     separator_length_m: float,
-    liquid_level_fraction: float,
+    liquid_level_fraction: float | None,
     safety_factor: float | None,
 ) -> SizingGetters | None:
     """The phase-indexed load factors and the closed-form sizing.
@@ -811,9 +821,11 @@ def _sizing_getters(
         design_load_factor,
         orientation,
         design_level_fraction,
+        liquid_level_fraction,
     )
     if sizing is None:
         return None
+    liquid_level_fraction = 0.5 if liquid_level_fraction is None else liquid_level_fraction
 
     horizontal = orientation == "horizontal"
     cross_area = math.pi * diameter_m * diameter_m / 4.0

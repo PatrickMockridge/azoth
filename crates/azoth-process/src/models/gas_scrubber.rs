@@ -270,7 +270,7 @@ pub fn gas_scrubber(
             orientation == "horizontal",
             design_liquid_level_fraction.unwrap_or(0.8),
             meters(diameter.value * 5.0),
-            0.5,
+            None,
             Some(safety),
         )?
         .and_then(|sizing| sizing.required_diameter)

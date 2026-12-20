@@ -12,7 +12,7 @@ assumptions = [
     "**the fluid is PR with the classic mixing rule**, because `Stream::mixture()` resolves `databank::mixture_of(names, Cubic::Pr, None)` and has no other route.",
     "**the capacity surface is a second fold on the same flash, and it is optional.** The diameter and design `K` are **both or neither**; `orientation` and the liquid level are refused without them, and the five outputs are absent.",
     "**its two density rules are not one.** The sizing family reads the liquid's own density, `1000.0` where none exists, with **no floor**. `getGasLoadFactor()` applies `MIN_LIQUID_GAS_DENSITY_DIFFERENCE = 10.0`: under it, `1000.0` is substituted.",
-    "**the gas area is the design area**: full cross-section vertical, `(1 - design_liquid_level_fraction)` horizontal. **Horizontal and `0.8` are the class's defaults when the vessel states neither** - a foot-gun: a vertical scrubber on them derates five-fold. `GasScrubber`'s defaults are not adopted.",
+    "**the rating gas area is the design area unless `liquid_level_fraction` is stated**: full cross-section vertical, `(1 - design_liquid_level_fraction)` horizontal; a stated horizontal level rates the circular segment above it. Horizontal and `0.8` are the defaults; `GasScrubber`'s are not adopted.",
     "**no gas phase answers `0.0` utilisation and `false` overload, and the three velocity metrics are absent.** The class's velocity and load-factor getters still read phase 0, which is then the liquid; a metric formed from it is not a gas metric, so the port omits it rather than publishing one.",
     "**the metric is read at the outlet state and on the entrained liquid.** `Q`, `rho_g` and `rho_l` are the system after `run` - `feed_p - pressure_drop`, the flash's temperature - and the liquid density is the one that absorbed `gas_in_liquid`.",
     "**one liquid.** `getGasLoadFactor()` reads phase 1 and the sizing family prefers `oil` then `aqueous`; with one condensed phase the branch is that phase, and `process.three_phase_separator` owns the other.",
@@ -90,7 +90,7 @@ description = "the vessel's tangent-to-tangent length, which the horizontal liqu
 [inputs.liquid_level_fraction]
 unit = "dimensionless"
 optional = true
-description = "the operating liquid level, as the fraction of the maximum liquid height the class's `setLiquidLevel` takes - the diameter on a horizontal vessel and the length on a vertical one. **Absent is the class's `0.5`**; refused without the diameter and load factor.\n"
+description = "the operating liquid level as a fraction of maximum liquid height, `setLiquidLevel`'s argument. **Absent is `0.5`** and keeps the design gas area; stated, a horizontal vessel rates the circular gas segment above it. Refused without diameter and load factor.\n"
 [inputs.safety_factor]
 unit = "dimensionless"
 optional = true
@@ -177,7 +177,7 @@ description = "`getMaxAllowableGasVelocity`: `K sqrt((rho_l - rho_g)/rho_g)` wit
 [outputs.gas_superficial_velocity]
 unit = "m/s"
 optional = true
-description = "`getGasSuperficialVelocity`: `Q/A` over the design gas area, so a horizontal vessel's is the area-derated one. Present as above.\n"
+description = "`getGasSuperficialVelocity`: `Q/A` over the rating gas area, the explicit operating-level segment when stated on a horizontal vessel and the design area otherwise. Present as above.\n"
 [outputs.gas_load_factor]
 unit = "m/s"
 optional = true

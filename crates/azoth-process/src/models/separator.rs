@@ -320,6 +320,7 @@ pub fn separator(
             load_factor,
             orientation == "horizontal",
             level_fraction,
+            liquid_level_fraction,
         )?),
         _ => None,
     };
@@ -333,7 +334,7 @@ pub fn separator(
             orientation == "horizontal",
             level_fraction,
             separator_length.unwrap_or(meters(5.0)),
-            liquid_level_fraction.unwrap_or(0.5),
+            liquid_level_fraction,
             safety_factor,
         )?,
         _ => None,

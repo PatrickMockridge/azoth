@@ -270,6 +270,53 @@ fn push_point(
     });
 }
 
+fn equilibrium_molar_enthalpy(
+    mixture: &Mixture,
+    ideal_gas: &IdealGasModel,
+    temperature: f64,
+    pressure: f64,
+    z: &[f64],
+) -> Result<f64> {
+    let t = kelvins(temperature);
+    let p = pascals(pressure);
+    let flash = pt_flash(mixture, t, p, z)?;
+    match flash.phase {
+        Phase::TwoPhase => {
+            let beta = flash.vapour_fraction.ok_or_else(|| {
+                AzothError::invalid_input(
+                    "initial_p",
+                    "the liquid-zone TP flash split and reported no vapour fraction",
+                )
+            })?;
+            let vapour =
+                molar_enthalpy_entropy(mixture, ideal_gas, t, p, &flash.y, flash.z_vapour)?
+                    .h
+                    .value;
+            let liquid =
+                molar_enthalpy_entropy(mixture, ideal_gas, t, p, &flash.x, flash.z_liquid)?
+                    .h
+                    .value;
+            Ok(beta * vapour + (1.0 - beta) * liquid)
+        }
+        Phase::Trivial => Err(AzothError::invalid_input(
+            "initial_p",
+            "the liquid-zone TP flash found a trivial solution",
+        )),
+        Phase::AllVapour | Phase::AllLiquid => {
+            let reduced = mixture.reduced_parameters(t, p)?;
+            let side = if matches!(flash.phase, Phase::AllVapour) {
+                RootSide::Vapour
+            } else {
+                RootSide::Liquid
+            };
+            let root = mixture.phase_state(&reduced, z, side)?.z;
+            Ok(molar_enthalpy_entropy(mixture, ideal_gas, t, p, z, root)?
+                .h
+                .value)
+        }
+    }
+}
+
 /// The two-zone fire-exposed blowdown.
 ///
 /// # Errors
@@ -626,27 +673,14 @@ pub fn non_equilibrium_blowdown(
         let liquid_mass_now = liquid_moles * molar_mass_of(&mixture, &liquid_composition)?;
         if liquid_moles > 0.0 && liquid_mass_now > 1.0e-6 {
             let liquid_pressure = pascals(pressure);
-            // **The liquid system is a single oil phase, so its enthalpy is the liquid
-            // root's, not the equilibrium split's**: the class's `TPflash` on the phase
-            // system leaves one phase, and the PH flash is what creates the vapour.
-            let liquid_root_enthalpy = (|| -> std::result::Result<f64, AzothError> {
-                let reduced =
-                    mixture.reduced_parameters(kelvins(liquid_temperature), liquid_pressure)?;
-                let root = mixture
-                    .phase_state(&reduced, &liquid_composition, RootSide::Liquid)?
-                    .z;
-                Ok(molar_enthalpy_entropy(
-                    &mixture,
-                    &ideal_gas,
-                    kelvins(liquid_temperature),
-                    liquid_pressure,
-                    &liquid_composition,
-                    root,
-                )?
-                .h
-                .value)
-            })();
-            let flashed = liquid_root_enthalpy.and_then(|enthalpy| {
+            let flashed = equilibrium_molar_enthalpy(
+                &mixture,
+                &ideal_gas,
+                liquid_temperature,
+                pressure,
+                &liquid_composition,
+            )
+            .and_then(|enthalpy| {
                 ph_flash(
                     &mixture,
                     &ideal_gas,
