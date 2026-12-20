@@ -532,12 +532,12 @@ fn row_number(row: &std::collections::BTreeMap<String, String>, key: &str) -> f6
 /// not about a mis-built state.
 ///
 /// What they show is not that the branches are slow. **They are refused because neither
-/// publishes a state anything can be held to**: `SIMULTANEOUS_RESIDUAL` takes the whole twenty
-/// pass cap at `0.022` mol/s against a `1e-9` gate, and `EQUATION_ORIENTED` stalls after two
-/// Newton passes with a residual `66.2` against its `1e-6` gate. Both leave the outlets at the
-/// feed's temperatures because the outlet streams are never updated. In both equation-oriented
-/// rows the component balances close **exactly** and the energy balance does not - the stall is
-/// the energy equation alone.
+/// publishes a state anything can be held to**: `SIMULTANEOUS_RESIDUAL` fails at iteration 9
+/// before a valid thermodynamic profile is obtained, publishing no segments, and
+/// `EQUATION_ORIENTED` stalls after two Newton passes with a residual `66.2` against its
+/// `1e-6` gate. Both leave the outlets at the feed's temperatures because the outlet streams
+/// are never updated. In both equation-oriented rows the component balances close **exactly**
+/// and the energy balance does not - the stall is the energy equation alone.
 ///
 /// **The class's own test of that Newton is the reason this is a recorded non-port rather than a
 /// tranche.** It caps the Newton at two iterations and the homotopy at one, and asserts
@@ -580,23 +580,30 @@ fn neither_refused_solver_converges_on_the_classs_own_state() {
         "the control row's residual, against this port's",
     );
 
-    // `SIMULTANEOUS_RESIDUAL`: the cap, still above the gate, and the feed temperature
-    // left in place because the outlet streams are never updated.
+    // `SIMULTANEOUS_RESIDUAL`: upstream now fails at iteration 9 before a valid profile is
+    // obtained, publishes no segments, and leaves the feed temperature in place because the
+    // outlet streams are never updated.
     let simultaneous = capture_row(CAPTURE, "simultaneous_fixed_point");
     assert_eq!(
         row_number(&simultaneous, "convergence_tolerance_mol_per_s"),
         1.0e-9
     );
-    assert_eq!(
-        row_number(&simultaneous, "iterations"),
-        row_number(&simultaneous, "max_iterations"),
-        "the segment solve takes the whole cap"
+    assert_eq!(row_number(&simultaneous, "iterations"), 9.0);
+    assert!(
+        row_number(&simultaneous, "iterations") < row_number(&simultaneous, "max_iterations"),
+        "the segment solve stops before its cap"
     );
     assert!(
-        row_number(&simultaneous, "convergence_residual")
-            > row_number(&simultaneous, "convergence_tolerance_mol_per_s"),
-        "and ends above its gate: {} mol/s",
-        row_number(&simultaneous, "convergence_residual")
+        simultaneous
+            .get("exception")
+            .is_some_and(|text| text.contains("failed at iteration 9")),
+        "the segment solve reports the failed iteration: {:?}",
+        simultaneous.get("exception")
+    );
+    assert_eq!(row_number(&simultaneous, "segment_count"), 0.0);
+    assert!(
+        row_number(&simultaneous, "convergence_residual").is_infinite(),
+        "no residual is published for a failed profile"
     );
     relative(
         row_number(&simultaneous, "gas_out_T"),
@@ -644,20 +651,18 @@ fn neither_refused_solver_converges_on_the_classs_own_state() {
         "the unupdated liquid outlet keeps the feed temperature",
     );
 
-    // Both together, which is worse on both counts: a larger norm and a transfer two orders below
-    // the control's.
+    // Both together: the same failed profile at iteration 9, publishing no norm or transfer.
     let both = capture_row(CAPTURE, "simultaneous_equation_oriented");
     assert!(
-        row_number(&both, "column_residual_norm") > 1.0,
-        "the pair is no better: {}",
+        row_number(&both, "column_residual_norm").is_nan(),
+        "the pair publishes no residual norm: {}",
         row_number(&both, "column_residual_norm")
     );
-    relative(
+    assert_eq!(
         row_number(&both, "total_absolute_molar_transfer_mol_per_s"),
-        5.477522604169529e-7,
-        1.0e-6,
-        "the pair's transfer",
+        0.0
     );
+    assert_eq!(row_number(&both, "segment_count"), 0.0);
     assert!(
         row_number(&both, "total_absolute_molar_transfer_mol_per_s")
             < row_number(&control, "total_absolute_molar_transfer_mol_per_s"),

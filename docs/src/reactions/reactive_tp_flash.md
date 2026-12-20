@@ -70,8 +70,8 @@ not an equation, and both implementations read it from here.
 ## Assumptions
 
 - **the phases are the system's two and no trial phase is added.** `SystemSrkEos` constructs with two phase objects at `beta = 1.0`, `init(0)` restores that count, and `skipStability` sends the driver into the outer loop at once.
-- **the Gibbs measure is weighed by a stale fraction.** `updateSystem` writes the solved fractions into the phases and then `system.init(1)` re-initialises them from the *system's* array, refreshed only on the ionic branch - so the weights stay `(1.0, 1.0)` and the number is doubled.
-- **the split is a flat direction and is not reproduced.** Both phases converge to the *same* composition, so any split satisfies the equilibrium conditions and the one reported is path-decided: NeqSim lands at `(0.014138, 0.985862)` and this at `(0.016, 0.984)`.
+- **two neutral phases with the same composition are one root.** The converged outer loop coalesces duplicate trial phases to one phase at `beta = 1.0` and the overall composition, so the Gibbs energy is one phase's value.
+- **the split is a flat direction and is not reproduced.** Both phases converge to the *same* composition, so any split satisfies the equilibrium conditions; the coalescing rule removes the duplicate and leaves the single physical root.
 - **the composition is the answer and it is pinned.** The moles summed over the phases agree with the capture to `1e-6` at 600 K and `1.2e-5` at 300 K; the per-phase rows are reported and no agreement is claimed for them.
 - **the removal step reads the stale array too.** `removeNegligiblePhases` tests `system.getBeta(j)`, so a phase the solve drove to nothing is not removed; and the next iterate re-reads it, so the fraction a solve starts from never moves.
 - **`removePhaseKeepTotalComposition` touches no moles.** The name describes an intent the method does not carry out: it shifts the phase *index* array and decrements the count. That is what a phase leaving the list is here.
@@ -88,9 +88,9 @@ not an equation, and both implementations read it from here.
 
 | Case | Inputs | Expected |
 |---|---|---|
-| `wgs_600k_the_class_own_two_phase_state` | components = ['CO', 'water', 'CO2', 'hydrogen'], T = 600.0, P = 100000.0, moles = [0.25, 0.25, 0.25, 0.25], max_phases = 2 | phase_count = 2.0, converged = True, equilibrium_total_moles = 0.999999128896382, gibbs_energy = -2.2595355427150547 |
+| `wgs_600k_the_class_own_single_phase_state` | components = ['CO', 'water', 'CO2', 'hydrogen'], T = 600.0, P = 100000.0, moles = [0.25, 0.25, 0.25, 0.25], max_phases = 2 | phase_count = 1.0, converged = True, equilibrium_total_moles = 1.0, gibbs_energy = -1.1297029276790336 |
 | `methane_water_has_no_reaction_to_run` | components = ['methane', 'water'], T = 300.0, P = 5000000.0, moles = [0.5, 0.5], max_phases = 2 | phase_count = 2.0, converged = True, total_iterations = 0.0, phase_fraction = [0.5003348951610832, 0.4996651048389168] |
-| `wgs_600k_on_the_process_layers_cubic` | components = ['CO', 'water', 'CO2', 'hydrogen'], T = 600.0, P = 100000.0, moles = [0.25, 0.25, 0.25, 0.25], max_phases = 2, cubic = pr | phase_count = 2.0, converged = True, gibbs_energy = -2.259693384757628 |
+| `wgs_600k_on_the_process_layers_cubic` | components = ['CO', 'water', 'CO2', 'hydrogen'], T = 600.0, P = 100000.0, moles = [0.25, 0.25, 0.25, 0.25], max_phases = 2, cubic = pr | phase_count = 1.0, converged = True, gibbs_energy = -1.1298460062531834 |
 
 ## How far this is checked
 **`partially_verified`** — exercised against expectations pinned in its own spec, with no independent oracle recorded for it - **the normal case rather than a defect**.

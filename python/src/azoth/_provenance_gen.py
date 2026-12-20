@@ -6596,7 +6596,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'reactions.reactive_ph_flash': {
         "calc_id": 'reactions.reactive_ph_flash',
         "name": 'Reactive flash at fixed pressure and enthalpy',
-        "spec": {'path': 'specs/models/reactions/reactive_ph_flash.toml', 'sha256': '1974837b62993f40b75d18ab82410ef18c46daf64b55d9dcaadfe83a4d1e2631'},
+        "spec": {'path': 'specs/models/reactions/reactive_ph_flash.toml', 'sha256': 'a99a43eec93de512a5c285427e2b27dd1553b0c04bb5fd6ec5c293bafed73767'},
         "code": [{'path': 'python/src/azoth/reactions/reference/reactive_ph_flash.py', 'sha256': '1ee4cb2906a6c67e15d63a111532f29a368e31c4210cda4930b8fdcb05929ed9'}, {'path': 'crates/azoth-reactions/src/reactive_ph_flash.rs', 'sha256': '6be9dcc4d37ffaf3dec3afd3c26ddd53c47551f992a8990b17865b34518bbc6e'}],
         "source": 'NeqSim master `ReactiveMultiphasePHflash`',
         "verification": 'partially_verified',
@@ -6618,8 +6618,8 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'reactions.reactive_tp_flash': {
         "calc_id": 'reactions.reactive_tp_flash',
         "name": 'Reactive flash at fixed temperature and pressure',
-        "spec": {'path': 'specs/models/reactions/reactive_tp_flash.toml', 'sha256': '60c54026bf6123bb643f08db88a5cc618c97529b61f48d9bd34acd928cf37a17'},
-        "code": [{'path': 'python/src/azoth/reactions/reference/reactive_tp_flash.py', 'sha256': '202f419687f5b591faf197b420c9591ad791050bc972597e113f2d5bbce0527c'}, {'path': 'crates/azoth-reactions/src/reactive_tp_flash.rs', 'sha256': '706fcefc9a3098c5a8d6a69b0662000f92cd3dca3e698a68d744e3ad414d9eb7'}],
+        "spec": {'path': 'specs/models/reactions/reactive_tp_flash.toml', 'sha256': 'a9c0eb88c73deb18bb985fae35f014c05e28960c6cc8174618b096beace52e73'},
+        "code": [{'path': 'python/src/azoth/reactions/reference/reactive_tp_flash.py', 'sha256': 'cf6cb9aa4dfd2094f5c9ce3725cca186b436955aafd91b2a3d6d9615b92a4660'}, {'path': 'crates/azoth-reactions/src/reactive_tp_flash.rs', 'sha256': '073ba21a7ec3fe6c692165d9f6b60acf6d5eb093f56db15abe98844accac3f99'}],
         "source": 'NeqSim master `ReactiveMultiphaseTPflash`',
         "verification": 'partially_verified',
         "validation_cases": 0,

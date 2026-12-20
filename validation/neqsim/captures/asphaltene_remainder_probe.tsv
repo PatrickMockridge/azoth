@@ -37,7 +37,7 @@ state.temperature_K = 450.000000000000
 state.start_bara = 500.000000000000
 state.min_bara = 495.000000000000
 state.step_bara = 0.00100000000000000
-  # search failed: IllegalStateException: Asphaltene pressure search exhausted before reaching the minimum pressure
+  # search failed: IllegalStateException: Asphaltene upper onset search exhausted 1000 pressure steps at 499.00000000002365 bara before reaching 495.0 bara (step 0.001 bar). Increase the limit with setMaximumPressureSteps or review setPressureStep. A coarser grid can miss a narrow precipitation interval.
 step[0.00000000000000] = refused: IllegalArgumentException
 step[-1.00000000000000] = refused: IllegalArgumentException
 step[NaN] = refused: IllegalArgumentException
@@ -148,6 +148,7 @@ benchmark[cubic]
   method[DeBoer].detail[risk_index] = 6.65564876582220
   method[DeBoer].detail[undersaturation_bar] = 217.821232336000
   method[DeBoer].detail[api_gravity] = 57.1666666666667
+  method[DeBoer].detail[api_gravity_basis] = in_situ_density
   method[DeBoer].detail[description] = Moderate Problem - Asphaltene management recommended
   method[SARA_CII].name = SARA CII Analysis
   method[SARA_CII].risk = HIGH_RISK
@@ -242,6 +243,7 @@ benchmark[cpa]
   method[DeBoer].detail[risk_index] = 6.40885178051713
   method[DeBoer].detail[undersaturation_bar] = 209.744240089652
   method[DeBoer].detail[api_gravity] = 57.1666666666667
+  method[DeBoer].detail[api_gravity_basis] = in_situ_density
   method[DeBoer].detail[description] = Moderate Problem - Asphaltene management recommended
   method[SARA_CII].name = SARA CII Analysis
   method[SARA_CII].risk = HIGH_RISK

@@ -560,7 +560,7 @@ slate[named_after][nC24].is_plus = 0.0000000000000000
 # section = model, Pedersen, T = 265.00000000000000 K
 # wax_component_class = ComponentWax
 phases = 3.0000000000000000
-wax_beta = 0.069043378014237270
+wax_beta = 0.069043378014237250
 wax_x[methane] = 9.8603502209034140e-51
 wax_former[methane] = 0.0000000000000000
 wax_x[n-heptane] = 0.013583881536581029
@@ -594,7 +594,7 @@ wax_phi_direct[nC20] = 2.8283839800514070e-11
 # section = model, Won, T = 265.00000000000000 K
 # wax_component_class = ComponentWonWax
 phases = 3.0000000000000000
-wax_beta = 0.061950294833081090
+wax_beta = 0.061950294833081080
 wax_x[methane] = 9.8605805012151780e-31
 wax_former[methane] = 0.0000000000000000
 wax_x[n-heptane] = 0.0090250782228634560
@@ -760,7 +760,7 @@ flash_evaluations = 23.000000000000000
 # refused: IllegalArgumentException: calcWAT requires at least one nonzero wax-forming component
 
 # section = curve, Pedersen, monotonicity = true
-wat_celsius = -6.9722697245629470e-07
+wat_celsius = -4.0039062500000000
 success_count = 19.000000000000000
 fail_count = 0.0000000000000000
 monotonicity_corrections = 0.0000000000000000
@@ -819,11 +819,11 @@ curve[17].temperature_c = -5.0000000000000000
 curve[17].raw = 0.071712658825938100
 curve[17].enforced = 0.071712658825938100
 curve[18].temperature_c = -10.000000000000000
-curve[18].raw = 0.28451389712132110
-curve[18].enforced = 0.28451389712132110
+curve[18].raw = 0.28451389712132114
+curve[18].enforced = 0.28451389712132114
 
 # section = curve, Pedersen, monotonicity = false
-wat_celsius = -6.9722697245629470e-07
+wat_celsius = -4.0039062500000000
 success_count = 19.000000000000000
 fail_count = 0.0000000000000000
 monotonicity_corrections = 0.0000000000000000
@@ -882,11 +882,11 @@ curve[17].temperature_c = -5.0000000000000000
 curve[17].raw = 0.071712658825938100
 curve[17].enforced = 0.071712658825938100
 curve[18].temperature_c = -10.000000000000000
-curve[18].raw = 0.28451389712132110
-curve[18].enforced = 0.28451389712132110
+curve[18].raw = 0.28451389712132114
+curve[18].enforced = 0.28451389712132114
 
 # section = curve, Won, monotonicity = true
-wat_celsius = -1.2373079424353927e-06
+wat_celsius = -4.4335937500000000
 success_count = 19.000000000000000
 fail_count = 0.0000000000000000
 monotonicity_corrections = 0.0000000000000000
@@ -949,7 +949,7 @@ curve[18].raw = 0.26361839233545875
 curve[18].enforced = 0.26361839233545875
 
 # section = curve, Won, monotonicity = false
-wat_celsius = -1.2373079424353927e-06
+wat_celsius = -4.4335937500000000
 success_count = 19.000000000000000
 fail_count = 0.0000000000000000
 monotonicity_corrections = 0.0000000000000000

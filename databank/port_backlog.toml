@@ -40,6 +40,9 @@ classes = [
     "TestParachorFit",
     "TestViscosityFit",
     "WhitsonPVTReader",
+    "FluidComponentResponse",
+    "FluidResponse",
+    "Value",
 ]
 
 [[package]]
@@ -248,6 +251,11 @@ classes = [
     "WaterReferenceConstants",
     "WaxFractionSim",
     "WaxFunction",
+    "PCSAFTPseudoComponent",
+    "ReactiveAmineFlash",
+    "ReactiveElectrolyteCPAMMFlash",
+    "ReactiveFlashAcceptance",
+    "WellstreamRecombiner",
 ]
 
 [[package]]
@@ -310,6 +318,7 @@ classes = [
     "ComponentEosInterface",
     "ComponentGEInterface",
     "ComponentInterface",
+    "CombustionGasCaloric",
 ]
 
 [[package]]
@@ -357,6 +366,8 @@ new_solver = false
 size = "S"
 classes = [
     "CO2CorrosionAnalyzer",
+    "PCSAFTAsphalteneTitration",
+    "SulfateMixingOnset",
 ]
 
 [[package]]
@@ -437,6 +448,7 @@ classes = [
     "SysNewtonRhapsonTPflashNew",
     "SystemEos",
     "WilsonSaturationEstimate",
+    "SolidComplexTemperatureResult",
 ]
 
 [[package]]
@@ -458,6 +470,8 @@ classes = [
     "PFCTViscosityMethod",
     "LeeViscosityMethod",
     "SurfaceTension",
+    "MethanolGasTransport",
+    "PFCTReferencePhase",
 ]
 
 [[package]]
@@ -561,6 +575,11 @@ classes = [
     "PitzerTemperatureFunction",
     "SystemDesmukhMather",
     "SystemKentEisenberg",
+    "AqueousIonBalance",
+    "PitzerGasBrineFlash",
+    "PitzerGasSolubilityDiagnostic",
+    "StatoilElectrolyteProfile",
+    "StatoilNaClJointFit",
 ]
 
 [[package]]
@@ -607,6 +626,7 @@ classes = [
     "CalcSaltSatauration",
     "ReactiveScaleEquilibrium",
     "ScaleBrineActivities",
+    "ClosedCalciteBrine",
 ]
 
 [[package]]
@@ -625,6 +645,7 @@ classes = [
     "PhaseWaterIAPWS",
     "SystemPitzer",
     "SystemWaterIF97",
+    "WaterIF97Flash",
 ]
 
 [[package]]
@@ -686,6 +707,7 @@ classes = [
     "SystemElectrolyteCPA",
     "SystemElectrolyteCPAAdvanced",
     "SystemElectrolyteCPAMM",
+    "ElectrolyteCPAMMReactiveQualification",
 ]
 
 [[package]]
@@ -717,6 +739,9 @@ new_solver = true
 size = "S"
 classes = [
     "GERG2008Type",
+    "MultiFluidKernel",
+    "MultiFluidResidualDerivatives",
+    "ReferenceFluidMapping",
 ]
 
 [[package]]
@@ -736,6 +761,9 @@ classes = [
     "ComponentHydratePitzer",
     "HydrateEquilibriumDiagnostics",
     "PhaseHydrate",
+    "HydrateWaterReference",
+    "MethaneIceHydrateEquilibrium",
+    "StructureHHydrate",
 ]
 
 [[package]]
@@ -887,8 +915,8 @@ id = "tier4.saft.port"
 tier = 4
 title = "SAFT"
 state = "port"
-loc = 3458
-deps = 17
+loc = 3461
+deps = 18
 capture = "validation/neqsim/PcsaftCompositionProbe.java"
 new_solver = true
 size = "L"

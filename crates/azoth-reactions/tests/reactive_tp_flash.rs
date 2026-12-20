@@ -38,12 +38,15 @@ fn the_water_gas_shift_is_the_captured_composition() {
         .expect("the flash runs");
 
     assert!(result.converged, "the captured state converges");
-    assert_eq!(result.phase_count, 2, "the constructor's pair survives");
+    assert_eq!(
+        result.phase_count, 1,
+        "the duplicate neutral phases coalesce"
+    );
     let captured = [
-        0.079_120_948_086_210_83,
-        0.079_120_948_160_501_98,
-        0.420_877_601_471_954_97,
-        0.420_877_601_314_960_3,
+        0.079_121_177_651_196_94,
+        0.079_121_177_651_196_86,
+        0.420_878_822_348_803_1,
+        0.420_878_822_348_803_14,
     ];
     for (index, (got, want)) in overall(&result).iter().zip(captured).enumerate() {
         let relative = (got - want).abs() / want.abs();
@@ -53,9 +56,8 @@ fn the_water_gas_shift_is_the_captured_composition() {
         );
     }
 
-    // `final_gibbs_energy`, **twice** one phase's worth: the driver weighs each phase by the
-    // fraction its list carries, and the constructor leaves both at one.
-    let captured_gibbs = -2.259_405_858_361_138_7_f64;
+    // `final_gibbs_energy`, one coalesced phase's worth.
+    let captured_gibbs = -1.129_702_927_679_033_6_f64;
     assert!(
         (result.gibbs_energy - captured_gibbs).abs() / captured_gibbs.abs() < 1.0e-5,
         "the Gibbs measure is {} against the capture's {captured_gibbs}",
@@ -101,10 +103,10 @@ fn the_hot_four_component_fluid_is_the_captured_composition() {
         result.residual
     );
     let captured = [
-        0.318_453_902_859_046_73,
-        0.036_906_715_373_946_55,
-        0.281_546_862_268_622_36,
-        0.526_186_104_244_170_4,
+        0.318_466_585_494_098_06,
+        0.036_933_170_988_194_27,
+        0.281_533_414_505_902_47,
+        0.526_133_658_023_608_1,
     ];
     for (index, (got, want)) in overall(&result).iter().zip(captured).enumerate() {
         let relative = (got - want).abs() / want.abs();
@@ -113,7 +115,7 @@ fn the_hot_four_component_fluid_is_the_captured_composition() {
             "component {index}: {got} against the capture's {want}, a relative {relative:.3e}"
         );
     }
-    let captured_gibbs = -2.332_221_011_612_903_f64;
+    let captured_gibbs = -1.166_177_767_508_572_7_f64;
     assert!(
         (result.gibbs_energy - captured_gibbs).abs() / captured_gibbs.abs() < 1.0e-4,
         "the Gibbs measure is {} against the capture's {captured_gibbs}",
@@ -181,8 +183,8 @@ fn the_cubic_moves_the_answer_and_each_row_is_reproduced() {
     let pr = reactive_tp_flash(&components, Cubic::Pr, 600.0, BAR, &feed, 2).expect("it runs");
     let srk = reactive_tp_flash(&components, Cubic::Srk, 600.0, BAR, &feed, 2).expect("it runs");
 
-    let captured_pr = -2.259_693_384_757_628;
-    let captured_srk = -2.259_405_858_361_138_7;
+    let captured_pr = -1.129_846_006_253_183_4;
+    let captured_srk = -1.129_702_927_679_033_6;
     assert!(
         (pr.gibbs_energy - captured_pr).abs() / captured_pr.abs() < 1.0e-6,
         "PR: {} against the capture's {captured_pr}",

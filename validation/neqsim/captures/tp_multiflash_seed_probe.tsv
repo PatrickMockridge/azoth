@@ -652,96 +652,101 @@ full_no_post_enhanced.phases = 2.0000000000000000
     full_no_post_enhanced.phase_1_x =  CO2=0.020000019452187767  nitrogen=0.010000009726128472  methane=0.89996587531752110  ethane=0.050000048630642360  propane=0.010000009726128472  i-butane=0.0050000048630642370  n-butane=0.0050000048630642360  water=3.4027421263297470e-05
 
 === C1/nC4 50/50 370 K 40 bar
-initial.phases = 1.0000000000000000
+initial.phases = 2.0000000000000000
     initial.phase_0_type = GAS
-    initial.phase_0_beta = 1.0000000000000000
-    initial.phase_0_z = 0.74227664071172130
+    initial.phase_0_beta = 0.99014376199248690
+    initial.phase_0_z = 0.74521777373276430
     initial.phase_0_water_x = NaN
-    initial.phase_0_x =  methane=0.50000000000000000  n-butane=0.50000000000000000
-basic.added = 1.0000000000000000
-basic.multiPhaseTest = 1.0000000000000000
+    initial.phase_0_x =  methane=0.50375260983320180  n-butane=0.49624739016679814
+    initial.phase_1_type = OIL
+    initial.phase_1_beta = 0.0098562380075131180
+    initial.phase_1_z = 0.15881375383199345
+    initial.phase_1_water_x = NaN
+    initial.phase_1_x =  methane=0.12301811150418726  n-butane=0.87698188849581270
+basic.added = 0.0000000000000000
+basic.multiPhaseTest = 0.0000000000000000
 basic.phases = 2.0000000000000000
     basic.phase_0_type = GAS
-    basic.phase_0_beta = 0.66666666666666660
-    basic.phase_0_z = 0.74227664071172130
+    basic.phase_0_beta = 0.99014376199248690
+    basic.phase_0_z = 0.74521777373276430
     basic.phase_0_water_x = NaN
-    basic.phase_0_x =  methane=0.50000000000000000  n-butane=0.50000000000000000
+    basic.phase_0_x =  methane=0.50375260983320180  n-butane=0.49624739016679814
     basic.phase_1_type = OIL
-    basic.phase_1_beta = 0.33333333333333330
-    basic.phase_1_z = 0.15858839820929500
+    basic.phase_1_beta = 0.0098562380075131180
+    basic.phase_1_z = 0.15881375383199345
     basic.phase_1_water_x = NaN
-    basic.phase_1_x =  methane=0.12061735764365666  n-butane=0.87938264235634340
-enhanced.added = 1.0000000000000000
-enhanced.multiPhaseTest = 1.0000000000000000
+    basic.phase_1_x =  methane=0.12301811150418726  n-butane=0.87698188849581270
+enhanced.added = 0.0000000000000000
+enhanced.multiPhaseTest = 0.0000000000000000
 enhanced.phases = 2.0000000000000000
     enhanced.phase_0_type = GAS
-    enhanced.phase_0_beta = 0.66666666666666660
-    enhanced.phase_0_z = 0.74227664071172130
+    enhanced.phase_0_beta = 0.99014376199248690
+    enhanced.phase_0_z = 0.74521777373276430
     enhanced.phase_0_water_x = NaN
-    enhanced.phase_0_x =  methane=0.50000000000000000  n-butane=0.50000000000000000
+    enhanced.phase_0_x =  methane=0.50375260983320180  n-butane=0.49624739016679814
     enhanced.phase_1_type = OIL
-    enhanced.phase_1_beta = 0.33333333333333330
-    enhanced.phase_1_z = 0.15858839820929507
+    enhanced.phase_1_beta = 0.0098562380075131180
+    enhanced.phase_1_z = 0.15881375383199345
     enhanced.phase_1_water_x = NaN
-    enhanced.phase_1_x =  methane=0.12061735764365679  n-butane=0.87938264235634310
+    enhanced.phase_1_x =  methane=0.12301811150418726  n-butane=0.87698188849581270
 gas_seed.fired = 0.0000000000000000
 gas_seed.phases = 2.0000000000000000
     gas_seed.phase_0_type = GAS
-    gas_seed.phase_0_beta = 0.66666666666666660
-    gas_seed.phase_0_z = 0.74227664071172130
+    gas_seed.phase_0_beta = 0.99014376199248690
+    gas_seed.phase_0_z = 0.74521777373276430
     gas_seed.phase_0_water_x = NaN
-    gas_seed.phase_0_x =  methane=0.50000000000000000  n-butane=0.50000000000000000
+    gas_seed.phase_0_x =  methane=0.50375260983320180  n-butane=0.49624739016679814
     gas_seed.phase_1_type = OIL
-    gas_seed.phase_1_beta = 0.33333333333333330
-    gas_seed.phase_1_z = 0.15858839820929500
+    gas_seed.phase_1_beta = 0.0098562380075131180
+    gas_seed.phase_1_z = 0.15881375383199345
     gas_seed.phase_1_water_x = NaN
-    gas_seed.phase_1_x =  methane=0.12061735764365666  n-butane=0.87938264235634340
+    gas_seed.phase_1_x =  methane=0.12301811150418726  n-butane=0.87698188849581270
 oil_seed.fired = 0.0000000000000000
 oil_seed.phases = 2.0000000000000000
     oil_seed.phase_0_type = GAS
-    oil_seed.phase_0_beta = 0.66666666666666660
-    oil_seed.phase_0_z = 0.74227664071172130
+    oil_seed.phase_0_beta = 0.99014376199248690
+    oil_seed.phase_0_z = 0.74521777373276430
     oil_seed.phase_0_water_x = NaN
-    oil_seed.phase_0_x =  methane=0.50000000000000000  n-butane=0.50000000000000000
+    oil_seed.phase_0_x =  methane=0.50375260983320180  n-butane=0.49624739016679814
     oil_seed.phase_1_type = OIL
-    oil_seed.phase_1_beta = 0.33333333333333330
-    oil_seed.phase_1_z = 0.15858839820929500
+    oil_seed.phase_1_beta = 0.0098562380075131180
+    oil_seed.phase_1_z = 0.15881375383199345
     oil_seed.phase_1_water_x = NaN
-    oil_seed.phase_1_x =  methane=0.12061735764365666  n-butane=0.87938264235634340
+    oil_seed.phase_1_x =  methane=0.12301811150418726  n-butane=0.87698188849581270
 full.phases = 2.0000000000000000
     full.phase_0_type = GAS
-    full.phase_0_beta = 0.99014376199219710
-    full.phase_0_z = 0.74521777373285090
+    full.phase_0_beta = 0.99014376199248690
+    full.phase_0_z = 0.74521777373276430
     full.phase_0_water_x = NaN
-    full.phase_0_x =  methane=0.50375260983331300  n-butane=0.49624739016668695
+    full.phase_0_x =  methane=0.50375260983320180  n-butane=0.49624739016679814
     full.phase_1_type = OIL
-    full.phase_1_beta = 0.0098562380078028540
-    full.phase_1_z = 0.15881375383199456
+    full.phase_1_beta = 0.0098562380075131180
+    full.phase_1_z = 0.15881375383199345
     full.phase_1_water_x = NaN
-    full.phase_1_x =  methane=0.12301811150419914  n-butane=0.87698188849580080
-full.multiPhaseTest = 1.0000000000000000
+    full.phase_1_x =  methane=0.12301811150418726  n-butane=0.87698188849581270
+full.multiPhaseTest = 0.0000000000000000
 full_no_inline_aqueous.phases = 2.0000000000000000
     full_no_inline_aqueous.phase_0_type = GAS
-    full_no_inline_aqueous.phase_0_beta = 0.99014376199219710
-    full_no_inline_aqueous.phase_0_z = 0.74521777373285090
+    full_no_inline_aqueous.phase_0_beta = 0.99014376199248690
+    full_no_inline_aqueous.phase_0_z = 0.74521777373276430
     full_no_inline_aqueous.phase_0_water_x = NaN
-    full_no_inline_aqueous.phase_0_x =  methane=0.50375260983331300  n-butane=0.49624739016668695
+    full_no_inline_aqueous.phase_0_x =  methane=0.50375260983320180  n-butane=0.49624739016679814
     full_no_inline_aqueous.phase_1_type = OIL
-    full_no_inline_aqueous.phase_1_beta = 0.0098562380078028540
-    full_no_inline_aqueous.phase_1_z = 0.15881375383199456
+    full_no_inline_aqueous.phase_1_beta = 0.0098562380075131180
+    full_no_inline_aqueous.phase_1_z = 0.15881375383199345
     full_no_inline_aqueous.phase_1_water_x = NaN
-    full_no_inline_aqueous.phase_1_x =  methane=0.12301811150419914  n-butane=0.87698188849580080
+    full_no_inline_aqueous.phase_1_x =  methane=0.12301811150418726  n-butane=0.87698188849581270
 full_no_post_enhanced.phases = 2.0000000000000000
     full_no_post_enhanced.phase_0_type = GAS
-    full_no_post_enhanced.phase_0_beta = 0.99014376199219710
-    full_no_post_enhanced.phase_0_z = 0.74521777373285090
+    full_no_post_enhanced.phase_0_beta = 0.99014376199248690
+    full_no_post_enhanced.phase_0_z = 0.74521777373276430
     full_no_post_enhanced.phase_0_water_x = NaN
-    full_no_post_enhanced.phase_0_x =  methane=0.50375260983331300  n-butane=0.49624739016668695
+    full_no_post_enhanced.phase_0_x =  methane=0.50375260983320180  n-butane=0.49624739016679814
     full_no_post_enhanced.phase_1_type = OIL
-    full_no_post_enhanced.phase_1_beta = 0.0098562380078028540
-    full_no_post_enhanced.phase_1_z = 0.15881375383199456
+    full_no_post_enhanced.phase_1_beta = 0.0098562380075131180
+    full_no_post_enhanced.phase_1_z = 0.15881375383199345
     full_no_post_enhanced.phase_1_water_x = NaN
-    full_no_post_enhanced.phase_1_x =  methane=0.12301811150419914  n-butane=0.87698188849580080
+    full_no_post_enhanced.phase_1_x =  methane=0.12301811150418726  n-butane=0.87698188849581270
 
 === C1/nC4 50/50 + 1e-4 water 370 K 40 bar
 initial.phases = 1.0000000000000000
@@ -836,7 +841,6 @@ full_no_post_enhanced.phases = 2.0000000000000000
     full_no_post_enhanced.phase_1_x =  methane=0.12299408866858495  n-butane=0.87697231875042000  water=3.3592580995040280e-05
 
 # scan
-<state> C1/nC4 T=370 P=40 plain_phases=1 full_phases=2 full_types=GAS,OIL fired=basic enhanced
 <state> C1/nC4 + 1e-4 water T=370 P=40 plain_phases=1 full_phases=2 full_types=GAS,OIL fired=basic enhanced
 <state> C1/nC4 + 1e-4 water T=370 P=100 plain_phases=2 full_phases=2 full_types=GAS,OIL fired=basic enhanced
 <state> C1/nC7 + 1e-4 water T=360 P=1 plain_phases=1 full_phases=1 full_types=GAS fired=basic

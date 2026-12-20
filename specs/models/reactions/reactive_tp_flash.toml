@@ -3,8 +3,8 @@ name = "Reactive flash at fixed temperature and pressure"
 kind = "procedure"
 assumptions = [
     "**the phases are the system's two and no trial phase is added.** `SystemSrkEos` constructs with two phase objects at `beta = 1.0`, `init(0)` restores that count, and `skipStability` sends the driver into the outer loop at once.",
-    "**the Gibbs measure is weighed by a stale fraction.** `updateSystem` writes the solved fractions into the phases and then `system.init(1)` re-initialises them from the *system's* array, refreshed only on the ionic branch - so the weights stay `(1.0, 1.0)` and the number is doubled.",
-    "**the split is a flat direction and is not reproduced.** Both phases converge to the *same* composition, so any split satisfies the equilibrium conditions and the one reported is path-decided: NeqSim lands at `(0.014138, 0.985862)` and this at `(0.016, 0.984)`.",
+    "**two neutral phases with the same composition are one root.** The converged outer loop coalesces duplicate trial phases to one phase at `beta = 1.0` and the overall composition, so the Gibbs energy is one phase's value.",
+    "**the split is a flat direction and is not reproduced.** Both phases converge to the *same* composition, so any split satisfies the equilibrium conditions; the coalescing rule removes the duplicate and leaves the single physical root.",
     "**the composition is the answer and it is pinned.** The moles summed over the phases agree with the capture to `1e-6` at 600 K and `1.2e-5` at 300 K; the per-phase rows are reported and no agreement is claimed for them.",
     "**the removal step reads the stale array too.** `removeNegligiblePhases` tests `system.getBeta(j)`, so a phase the solve drove to nothing is not removed; and the next iterate re-reads it, so the fraction a solve starts from never moves.",
     "**`removePhaseKeepTotalComposition` touches no moles.** The name describes an intent the method does not carry out: it shifts the phase *index* array and decrements the count. That is what a phase leaving the list is here.",
@@ -31,7 +31,7 @@ edition = "The whole stack as one procedure: the formula matrix, the `NR = 0` di
 [source.neqsim]
 class = "ReactiveMultiphaseTPflash"
 members = ["ReactiveMultiphaseTPflash"]
-commit = "d9957c3fe5cad6a209326be03cb62c761425e4e7"
+commit = "c34cfa4f3757f773b46b68e1e37364e0f2e1f195"
 
 [algorithm]
 scheme = "phase_add_remove_loop"
