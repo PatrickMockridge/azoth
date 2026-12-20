@@ -273,6 +273,7 @@ The calculations above are equations; these are *procedures*. A model's spec fix
 | [`eos.parachor_mixture_surface_tension`](./parachor_mixture_surface_tension.md) | `direct composition` | NeqSim master `ParachorSurfaceTension` |
 | [`eos.parahydrogen_solid_phase`](./parahydrogen_solid_phase.md) | `bracketed_log_volume_newton` | Sannerhaugen, A. (2026) |
 | [`eos.pcsaft_rahmat_phase`](./pcsaft_rahmat_phase.md) | `direct composition` | Gross, J.; Sadowski, G. (2001) |
+| [`eos.pcsafta_phase`](./pcsafta_phase.md) | `direct composition` | Gross, J.; Sadowski, G. (2001); Wertheim, M. S. (1984) |
 | [`eos.pfct_mod86_viscosity`](./pfct_mod86_viscosity.md) | `direct composition` | NeqSim master `PFCTViscosityMethodMod86` |
 | [`eos.ph_flash`](./ph_flash.md) | `ph_flash_inverse_temperature_newton` | Standard thermodynamics, as in Smith, Van Ness & Abbott; Michelsen & Mollerup |
 | [`eos.ph_flash_single_comp`](./ph_flash_single_comp.md) | `saturation_lever_rule_with_ph_inversion` | Standard thermodynamics, as in Michelsen & Mollerup |

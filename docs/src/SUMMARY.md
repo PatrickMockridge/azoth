@@ -300,6 +300,7 @@
   - [Interface surface tension from the parachor (Weinaug-Katz)](./eos/parachor_mixture_surface_tension.md)
   - [Solid para-hydrogen reference phase state](./eos/parahydrogen_solid_phase.md)
   - [PC-SAFT (Rahmat) phase state](./eos/pcsaft_rahmat_phase.md)
+  - [Associating PC-SAFT phase state](./eos/pcsafta_phase.md)
   - [Liquid viscosity from the Pedersen 1986 (PFCT Mod86) correlation](./eos/pfct_mod86_viscosity.md)
   - [Pressure-enthalpy flash](./eos/ph_flash.md)
   - [Pressure-enthalpy state of a pure component](./eos/ph_flash_single_comp.md)

@@ -3098,6 +3098,19 @@ lead = "azoth-lead-core"
 skills = []
 
 [[id]]
+id = "eos.pcsafta_phase"
+name = "Associating PC-SAFT phase state"
+kind = "model"
+namespace = "eos"
+summary = "Associating PC-SAFT phase state"
+summary_source = "name"
+verification = "partially_verified"
+source_standard = "Gross, J.; Sadowski, G. (2001); Wertheim, M. S. (1984)"
+group = "core"
+lead = "azoth-lead-core"
+skills = []
+
+[[id]]
 id = "eos.pfct_mod86_viscosity"
 name = "Liquid viscosity from the Pedersen 1986 (PFCT Mod86) correlation"
 kind = "model"

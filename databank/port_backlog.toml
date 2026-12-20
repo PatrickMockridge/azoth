@@ -252,6 +252,7 @@ classes = [
     "WaxFractionSim",
     "WaxFunction",
     "PCSAFTPseudoComponent",
+    "PhasePCSAFT",
     "ReactiveAmineFlash",
     "ReactiveElectrolyteCPAMMFlash",
     "ReactiveFlashAcceptance",
@@ -908,27 +909,6 @@ blocked_by = "capillary condensation reads the phase's surface tension, density 
 classes = [
     "CapillaryCondensationModel",
     "PotentialTheoryAdsorption",
-]
-
-[[package]]
-id = "tier4.saft.port"
-tier = 4
-title = "SAFT"
-state = "port"
-loc = 3461
-deps = 18
-capture = "validation/neqsim/PcsaftCompositionProbe.java"
-new_solver = true
-size = "L"
-classes = [
-    "ComponentPCSAFT",
-    "ComponentPCSAFTa",
-    "ComponentSAFTVRMie",
-    "PhasePCSAFTRahmat",
-    "PhasePCSAFTa",
-    "SystemPCSAFT",
-    "SystemPCSAFTa",
-    "SystemSAFTVRMie",
 ]
 
 [[package]]

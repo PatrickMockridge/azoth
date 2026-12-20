@@ -70,8 +70,8 @@ the number that matters.** NeqSim is the target, not a reference: each carried c
 physical property whose model NeqSim implements and azoth has not ported, and the
 `not-ported` reason names the class that would close it — **28 columns carry it**, carried
 and dropped together, with a handful `unreachable-upstream`, thirteen `uncalled-upstream`, thirty-four
-`unread-upstream` and the rest `not-a-value` or `empty-upstream` — `PhaseHydrate`,
-`CPAMixingRuleHandler`, `SolidFlash1`, `PhasePCSAFTa`, `ParachorSurfaceTension` and the rest.
+`unread-upstream` and the rest `not-a-value` or `empty-upstream` — `ComponentHydrateGF`,
+`CPAMixingRuleHandler`, `StatoilElectrolyteProfile`, `ComponentUMRCPA` and the rest.
 The check refuses a `not-ported` reason with no NeqSim name in it, so the list cannot drift
 back into being somewhere to put a column.
 

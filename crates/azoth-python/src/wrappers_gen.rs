@@ -6072,6 +6072,32 @@ pub fn pcsaft_rahmat_phase(
     .map_err(|e| to_pyerr(py, e))
 }
 
+/// Associating PC-SAFT phase state.
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (components, T, P, z, compressed_phase))]
+#[pyo3(text_signature = "(components, T, P, z, compressed_phase)")]
+#[allow(non_snake_case)] // symbols from the published equation
+pub fn pcsafta_phase(
+    py: Python<'_>,
+    components: Vec<String>,
+    T: f64,
+    P: f64,
+    z: Vec<f64>,
+    compressed_phase: &str,
+) -> PyResult<crate::transport_gen::PyPcsaftaPhaseResult> {
+    azoth_eos::pcsafta_phase::pcsafta_phase(
+        &components,
+        kelvins(T),
+        pascals(P),
+        &z,
+        compressed_phase,
+    )
+    .map(|r| crate::transport_gen::PyPcsaftaPhaseResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
 /// Liquid viscosity from the Pedersen 1986 (PFCT Mod86) correlation.
 ///
 /// All arguments are SI magnitudes. See the module documentation for why.

@@ -248,6 +248,7 @@ Every registered calculation and model, grouped by namespace, with what it is fo
 | [`eos.parahydrogen_normal_conversion_heat`](../eos/parahydrogen_normal_conversion_heat.md) | The heat released when normal hydrogen, at its 0.25 para fraction, converts to the equilibrium para fraction at a stated temperature. | `partially_verified` | — |
 | [`eos.parahydrogen_solid_phase`](../eos/parahydrogen_solid_phase.md) | Solid para-hydrogen reference phase state | `partially_verified` | — |
 | [`eos.pcsaft_rahmat_phase`](../eos/pcsaft_rahmat_phase.md) | PC-SAFT (Rahmat) phase state | `verified` | — |
+| [`eos.pcsafta_phase`](../eos/pcsafta_phase.md) | Associating PC-SAFT phase state | `partially_verified` | — |
 | [`eos.pfct_mod86_viscosity`](../eos/pfct_mod86_viscosity.md) | Liquid viscosity from the Pedersen 1986 (PFCT Mod86) correlation | `partially_verified` | — |
 | [`eos.ph_flash`](../eos/ph_flash.md) | Pressure-enthalpy flash | `partially_verified` | `azoth-eos-flash` |
 | [`eos.ph_flash_single_comp`](../eos/ph_flash_single_comp.md) | Pressure-enthalpy state of a pure component | `partially_verified` | — |
