@@ -678,6 +678,7 @@ classes = [
     "ComponentElectrolyteCPA",
     "ComponentElectrolyteCPAAdvanced",
     "ComponentElectrolyteCPAOld",
+    "ComponentSrkCPAMM",
     "PhaseElectrolyteCPA",
     "PhaseElectrolyteCPAAdvanced",
     "PhaseElectrolyteCPAMM",
@@ -879,42 +880,6 @@ blocked_by = "capillary condensation reads the phase's surface tension, density 
 classes = [
     "CapillaryCondensationModel",
     "PotentialTheoryAdsorption",
-]
-
-[[package]]
-id = "tier4.cpa.port"
-tier = 4
-title = "CPA"
-state = "port"
-loc = 9682
-deps = 27
-capture = "validation/neqsim/CpaSchemeProbe.java"
-new_solver = true
-size = "L"
-classes = [
-    "CPAMixingRuleHandler",
-    "ComponentPrCPA",
-    "ComponentSrkCPA",
-    "ComponentSrkCPAMM",
-    "ComponentSrkCPAs",
-    "ComponentUMRCPA",
-    "PhaseSrkCPABroydenImplicit",
-    "PhaseSrkCPAandersonMixing",
-    "PhaseSrkCPAandersonReduced",
-    "PhaseSrkCPAfullyImplicit",
-    "PhaseSrkCPAfullyImplicitReduced",
-    "PhaseSrkCPAreduced",
-    "PhaseSrkCPAs",
-    "SystemPrCPA",
-    "SystemSrkCPA",
-    "SystemSrkCPAs",
-    "SystemSrkCPAstatoil",
-    "SystemSrkCPAstatoilAndersonMixing",
-    "SystemSrkCPAstatoilAndersonReduced",
-    "SystemSrkCPAstatoilBroydenImplicit",
-    "SystemSrkCPAstatoilFullyImplicit",
-    "SystemSrkCPAstatoilFullyImplicitReduced",
-    "SystemSrkCPAstatoilReduced",
 ]
 
 [[package]]

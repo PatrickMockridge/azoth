@@ -115,6 +115,15 @@ pub(crate) fn cpa_phase(
     )
 }
 
+/// Which site-fraction path a model asks for.
+#[derive(Debug, Clone, Copy)]
+pub(crate) enum SiteSolveMode {
+    /// The existing inner iteration at fixed volume.
+    Site(SiteSolver),
+    /// One of the coupled volume/site-fraction solvers.
+    Coupled(crate::coupled_site_solver::CoupledVariant),
+}
+
 /// The same phase state under a chosen site-fraction iteration.
 ///
 /// # Errors
@@ -129,6 +138,56 @@ pub(crate) fn cpa_phase_with_site_solver(
     z: &[f64],
     compressed_phase: &str,
     site_solver: SiteSolver,
+) -> Result<CpaPhaseState> {
+    cpa_phase_with_mode(
+        spec,
+        components,
+        family,
+        t,
+        p,
+        z,
+        compressed_phase,
+        SiteSolveMode::Site(site_solver),
+    )
+}
+
+/// The same phase state under one of the coupled solvers.
+///
+/// # Errors
+/// As [`cpa_phase`].
+#[allow(clippy::too_many_arguments)] // The spec's declared inputs, the family and the solver.
+pub(crate) fn cpa_phase_with_coupled_solver(
+    spec: &ModelSpec,
+    components: &[String],
+    family: CpaPhaseFamily,
+    t: ThermodynamicTemperature,
+    p: Pressure,
+    z: &[f64],
+    compressed_phase: &str,
+    variant: crate::coupled_site_solver::CoupledVariant,
+) -> Result<CpaPhaseState> {
+    cpa_phase_with_mode(
+        spec,
+        components,
+        family,
+        t,
+        p,
+        z,
+        compressed_phase,
+        SiteSolveMode::Coupled(variant),
+    )
+}
+
+#[allow(clippy::too_many_arguments)] // The spec's declared inputs, the family and the solver.
+fn cpa_phase_with_mode(
+    spec: &ModelSpec,
+    components: &[String],
+    family: CpaPhaseFamily,
+    t: ThermodynamicTemperature,
+    p: Pressure,
+    z: &[f64],
+    compressed_phase: &str,
+    mode: SiteSolveMode,
 ) -> Result<CpaPhaseState> {
     let mut warnings = Vec::new();
 
@@ -170,7 +229,7 @@ pub(crate) fn cpa_phase_with_site_solver(
     let mixture = mixture
         .with_rdf_form(family.rdf_form)
         .with_cpa_alpha(family.cpa_alpha);
-    let state = phase_state_of_with_site_solver(&mixture, t, p, z, side, site_solver)?;
+    let state = phase_state_of_with_mode(&mixture, t, p, z, side, mode)?;
     warnings.extend(state.warnings);
     Ok(CpaPhaseState { warnings, ..state })
 }
@@ -251,16 +310,24 @@ pub(crate) fn phase_state_of(
 ///
 /// # Errors
 /// As [`phase_state_of`].
-pub(crate) fn phase_state_of_with_site_solver(
+#[allow(clippy::too_many_arguments)]
+fn phase_state_of_with_mode(
     mixture: &Mixture,
     t: ThermodynamicTemperature,
     p: Pressure,
     z: &[f64],
     side: RootSide,
-    site_solver: SiteSolver,
+    mode: SiteSolveMode,
 ) -> Result<CpaPhaseState> {
     let reduced = mixture.reduced_parameters(t, p)?;
-    let state = mixture.phase_state_with_site_solver(&reduced, z, side, site_solver)?;
+    let state = match mode {
+        SiteSolveMode::Site(site_solver) => {
+            mixture.phase_state_with_site_solver(&reduced, z, side, site_solver)?
+        }
+        SiteSolveMode::Coupled(variant) => {
+            mixture.phase_state_with_coupled_solver(&reduced, z, side, variant)?
+        }
+    };
     let r_t = R * t.value;
     Ok(CpaPhaseState {
         z_factor: state.z,

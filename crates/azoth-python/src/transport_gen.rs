@@ -20859,6 +20859,183 @@ impl From<&azoth_eos::results::SrkCpaStatoilAndersonReducedPhaseResult>
         }
     }
 }
+/// Result of `eos.srk_cpa_statoil_broyden_implicit_phase`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "SrkCpaStatoilBroydenImplicitPhaseResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PySrkCpaStatoilBroydenImplicitPhaseResult {
+    /// the compressibility factor at the chosen root
+    #[pyo3(get)]
+    pub z_factor: f64,
+    /// the fugacity coefficients, as logarithms, at the chosen root
+    #[pyo3(get)]
+    pub ln_phi: Vec<f64>,
+    /// the residual enthalpy, real minus ideal gas at the same temperature, pressure and composition, including the association's `A/(RT) - T d(A/RT)/dT`
+    #[pyo3(get)]
+    pub h_res: PyQty,
+    /// the residual entropy, real minus ideal gas at the same state
+    #[pyo3(get)]
+    pub s_res: PyQty,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PySrkCpaStatoilBroydenImplicitPhaseResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "SrkCpaStatoilBroydenImplicitPhaseResult(z_factor={:?}, ln_phi={:?}, h_res={:?}, s_res={:?}, {} warning(s))",
+            self.z_factor,
+            self.ln_phi,
+            self.h_res,
+            self.s_res,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::SrkCpaStatoilBroydenImplicitPhaseResult>
+    for PySrkCpaStatoilBroydenImplicitPhaseResult
+{
+    fn from(r: &azoth_eos::results::SrkCpaStatoilBroydenImplicitPhaseResult) -> Self {
+        Self {
+            z_factor: r.z_factor,
+            ln_phi: r.ln_phi.clone(),
+            h_res: PyQty {
+                magnitude_si: r.h_res.value,
+                unit: "J/mol".to_string(),
+            },
+            s_res: PyQty {
+                magnitude_si: r.s_res.value,
+                unit: "J/(mol*K)".to_string(),
+            },
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `eos.srk_cpa_statoil_fully_implicit_phase`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "SrkCpaStatoilFullyImplicitPhaseResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PySrkCpaStatoilFullyImplicitPhaseResult {
+    /// the compressibility factor at the chosen root
+    #[pyo3(get)]
+    pub z_factor: f64,
+    /// the fugacity coefficients, as logarithms, at the chosen root
+    #[pyo3(get)]
+    pub ln_phi: Vec<f64>,
+    /// the residual enthalpy, real minus ideal gas at the same temperature, pressure and composition, including the association's `A/(RT) - T d(A/RT)/dT`
+    #[pyo3(get)]
+    pub h_res: PyQty,
+    /// the residual entropy, real minus ideal gas at the same state
+    #[pyo3(get)]
+    pub s_res: PyQty,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PySrkCpaStatoilFullyImplicitPhaseResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "SrkCpaStatoilFullyImplicitPhaseResult(z_factor={:?}, ln_phi={:?}, h_res={:?}, s_res={:?}, {} warning(s))",
+            self.z_factor,
+            self.ln_phi,
+            self.h_res,
+            self.s_res,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::SrkCpaStatoilFullyImplicitPhaseResult>
+    for PySrkCpaStatoilFullyImplicitPhaseResult
+{
+    fn from(r: &azoth_eos::results::SrkCpaStatoilFullyImplicitPhaseResult) -> Self {
+        Self {
+            z_factor: r.z_factor,
+            ln_phi: r.ln_phi.clone(),
+            h_res: PyQty {
+                magnitude_si: r.h_res.value,
+                unit: "J/mol".to_string(),
+            },
+            s_res: PyQty {
+                magnitude_si: r.s_res.value,
+                unit: "J/(mol*K)".to_string(),
+            },
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `eos.srk_cpa_statoil_fully_implicit_reduced_phase`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "SrkCpaStatoilFullyImplicitReducedPhaseResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PySrkCpaStatoilFullyImplicitReducedPhaseResult {
+    /// the compressibility factor at the chosen root
+    #[pyo3(get)]
+    pub z_factor: f64,
+    /// the fugacity coefficients, as logarithms, at the chosen root
+    #[pyo3(get)]
+    pub ln_phi: Vec<f64>,
+    /// the residual enthalpy, real minus ideal gas at the same temperature, pressure and composition, including the association's `A/(RT) - T d(A/RT)/dT`
+    #[pyo3(get)]
+    pub h_res: PyQty,
+    /// the residual entropy, real minus ideal gas at the same state
+    #[pyo3(get)]
+    pub s_res: PyQty,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PySrkCpaStatoilFullyImplicitReducedPhaseResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "SrkCpaStatoilFullyImplicitReducedPhaseResult(z_factor={:?}, ln_phi={:?}, h_res={:?}, s_res={:?}, {} warning(s))",
+            self.z_factor,
+            self.ln_phi,
+            self.h_res,
+            self.s_res,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::SrkCpaStatoilFullyImplicitReducedPhaseResult>
+    for PySrkCpaStatoilFullyImplicitReducedPhaseResult
+{
+    fn from(r: &azoth_eos::results::SrkCpaStatoilFullyImplicitReducedPhaseResult) -> Self {
+        Self {
+            z_factor: r.z_factor,
+            ln_phi: r.ln_phi.clone(),
+            h_res: PyQty {
+                magnitude_si: r.h_res.value,
+                unit: "J/mol".to_string(),
+            },
+            s_res: PyQty {
+                magnitude_si: r.s_res.value,
+                unit: "J/(mol*K)".to_string(),
+            },
+            warnings: transport(&r.warnings),
+        }
+    }
+}
 /// Result of `eos.srk_cpa_statoil_phase`, transported.
 #[pyclass(
     frozen,
@@ -20901,6 +21078,65 @@ impl PySrkCpaStatoilPhaseResult {
 
 impl From<&azoth_eos::results::SrkCpaStatoilPhaseResult> for PySrkCpaStatoilPhaseResult {
     fn from(r: &azoth_eos::results::SrkCpaStatoilPhaseResult) -> Self {
+        Self {
+            z_factor: r.z_factor,
+            ln_phi: r.ln_phi.clone(),
+            h_res: PyQty {
+                magnitude_si: r.h_res.value,
+                unit: "J/mol".to_string(),
+            },
+            s_res: PyQty {
+                magnitude_si: r.s_res.value,
+                unit: "J/(mol*K)".to_string(),
+            },
+            warnings: transport(&r.warnings),
+        }
+    }
+}
+/// Result of `eos.srk_cpa_statoil_reduced_phase`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "SrkCpaStatoilReducedPhaseResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PySrkCpaStatoilReducedPhaseResult {
+    /// the compressibility factor at the chosen root
+    #[pyo3(get)]
+    pub z_factor: f64,
+    /// the fugacity coefficients, as logarithms, at the chosen root
+    #[pyo3(get)]
+    pub ln_phi: Vec<f64>,
+    /// the residual enthalpy, real minus ideal gas at the same temperature, pressure and composition, including the association's `A/(RT) - T d(A/RT)/dT`
+    #[pyo3(get)]
+    pub h_res: PyQty,
+    /// the residual entropy, real minus ideal gas at the same state
+    #[pyo3(get)]
+    pub s_res: PyQty,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PySrkCpaStatoilReducedPhaseResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "SrkCpaStatoilReducedPhaseResult(z_factor={:?}, ln_phi={:?}, h_res={:?}, s_res={:?}, {} warning(s))",
+            self.z_factor,
+            self.ln_phi,
+            self.h_res,
+            self.s_res,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::SrkCpaStatoilReducedPhaseResult>
+    for PySrkCpaStatoilReducedPhaseResult
+{
+    fn from(r: &azoth_eos::results::SrkCpaStatoilReducedPhaseResult) -> Self {
         Self {
             z_factor: r.z_factor,
             ln_phi: r.ln_phi.clone(),

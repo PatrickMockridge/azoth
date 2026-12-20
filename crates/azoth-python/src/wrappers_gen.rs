@@ -8587,6 +8587,78 @@ pub fn srk_cpa_statoil_anderson_reduced_phase(
     .map_err(|e| to_pyerr(py, e))
 }
 
+/// Statoil SRK-CPA phase state (Broyden implicit coupled solve).
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (components, T, P, z, compressed_phase))]
+#[pyo3(text_signature = "(components, T, P, z, compressed_phase)")]
+#[allow(non_snake_case)] // symbols from the published equation
+pub fn srk_cpa_statoil_broyden_implicit_phase(
+    py: Python<'_>,
+    components: Vec<String>,
+    T: f64,
+    P: f64,
+    z: Vec<f64>,
+    compressed_phase: &str,
+) -> PyResult<crate::transport_gen::PySrkCpaStatoilBroydenImplicitPhaseResult> {
+    azoth_eos::srk_cpa_statoil_broyden_implicit_phase::srk_cpa_statoil_broyden_implicit_phase(
+        &components,
+        kelvins(T),
+        pascals(P),
+        &z,
+        compressed_phase,
+    )
+    .map(|r| crate::transport_gen::PySrkCpaStatoilBroydenImplicitPhaseResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
+/// Statoil SRK-CPA phase state (fully implicit coupled solve).
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (components, T, P, z, compressed_phase))]
+#[pyo3(text_signature = "(components, T, P, z, compressed_phase)")]
+#[allow(non_snake_case)] // symbols from the published equation
+pub fn srk_cpa_statoil_fully_implicit_phase(
+    py: Python<'_>,
+    components: Vec<String>,
+    T: f64,
+    P: f64,
+    z: Vec<f64>,
+    compressed_phase: &str,
+) -> PyResult<crate::transport_gen::PySrkCpaStatoilFullyImplicitPhaseResult> {
+    azoth_eos::srk_cpa_statoil_fully_implicit_phase::srk_cpa_statoil_fully_implicit_phase(
+        &components,
+        kelvins(T),
+        pascals(P),
+        &z,
+        compressed_phase,
+    )
+    .map(|r| crate::transport_gen::PySrkCpaStatoilFullyImplicitPhaseResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
+/// Statoil SRK-CPA phase state (site-reduced implicit coupled solve).
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (components, T, P, z, compressed_phase))]
+#[pyo3(text_signature = "(components, T, P, z, compressed_phase)")]
+#[allow(non_snake_case)] // symbols from the published equation
+pub fn srk_cpa_statoil_fully_implicit_reduced_phase(
+    py: Python<'_>,
+    components: Vec<String>,
+    T: f64,
+    P: f64,
+    z: Vec<f64>,
+    compressed_phase: &str,
+) -> PyResult<crate::transport_gen::PySrkCpaStatoilFullyImplicitReducedPhaseResult> {
+    azoth_eos::srk_cpa_statoil_fully_implicit_reduced_phase::srk_cpa_statoil_fully_implicit_reduced_phase(&components, kelvins(T), pascals(P), &z, compressed_phase)
+        .map(|r| crate::transport_gen::PySrkCpaStatoilFullyImplicitReducedPhaseResult::from(&r))
+        .map_err(|e| to_pyerr(py, e))
+}
+
 /// Statoil SRK-CPA phase state.
 ///
 /// All arguments are SI magnitudes. See the module documentation for why.
@@ -8610,6 +8682,32 @@ pub fn srk_cpa_statoil_phase(
         compressed_phase,
     )
     .map(|r| crate::transport_gen::PySrkCpaStatoilPhaseResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
+/// Statoil SRK-CPA phase state (site-reduced Broyden coupled solve).
+///
+/// All arguments are SI magnitudes. See the module documentation for why.
+#[pyfunction]
+#[pyo3(signature = (components, T, P, z, compressed_phase))]
+#[pyo3(text_signature = "(components, T, P, z, compressed_phase)")]
+#[allow(non_snake_case)] // symbols from the published equation
+pub fn srk_cpa_statoil_reduced_phase(
+    py: Python<'_>,
+    components: Vec<String>,
+    T: f64,
+    P: f64,
+    z: Vec<f64>,
+    compressed_phase: &str,
+) -> PyResult<crate::transport_gen::PySrkCpaStatoilReducedPhaseResult> {
+    azoth_eos::srk_cpa_statoil_reduced_phase::srk_cpa_statoil_reduced_phase(
+        &components,
+        kelvins(T),
+        pascals(P),
+        &z,
+        compressed_phase,
+    )
+    .map(|r| crate::transport_gen::PySrkCpaStatoilReducedPhaseResult::from(&r))
     .map_err(|e| to_pyerr(py, e))
 }
 

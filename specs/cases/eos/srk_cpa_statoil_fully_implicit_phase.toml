@@ -1,0 +1,121 @@
+model = "eos.srk_cpa_statoil_fully_implicit_phase"
+[[cases]]
+id = "water_methanol_356_liquid"
+tolerance = 1e-05
+source = """NeqSim commit d9957c3 SystemSrkCPAstatoilFullyImplicit, water/methanol 0.6/0.4 at 356 K and 1 bara, liquid root. Captured by `validation/neqsim/CpaCoupledSolversProbe.java`; the coupled solver is the only difference from `eos.srk_cpa_statoil_phase`."""
+[cases.inputs]
+components = ["water", "methanol"]
+T = 356.0
+P = 100000.0
+z = [0.6, 0.4]
+compressed_phase = "liquid"
+[cases.expected]
+z_factor = 0.0009409128237829593
+ln_phi = [-0.6238197092455886, 0.7030239229396749]
+h_res = -39247.98534242338
+s_res = -109.47322094548474
+[[cases]]
+id = "water_methanol_356_gas"
+tolerance = 1e-05
+source = """NeqSim commit d9957c3 SystemSrkCPAstatoilFullyImplicit, water/methanol 0.6/0.4 at 356 K and 1 bara, vapour root. Captured by `validation/neqsim/CpaCoupledSolversProbe.java`; the coupled solver is the only difference from `eos.srk_cpa_statoil_phase`."""
+[cases.inputs]
+components = ["water", "methanol"]
+T = 356.0
+P = 100000.0
+z = [0.6, 0.4]
+compressed_phase = "vapour"
+[cases.expected]
+z_factor = 0.949630143883559
+ln_phi = [-0.03849749858674596, -0.0694069468070723]
+h_res = -1133.5349614330478
+s_res = -2.7612028030693203
+[[cases]]
+id = "water_methanol_340_gas"
+tolerance = 1e-05
+source = """NeqSim commit d9957c3 SystemSrkCPAstatoilFullyImplicit, water/methanol 0.6/0.4 at 340 K and 1 bara, vapour root. Captured by `validation/neqsim/CpaCoupledSolversProbe.java`; the coupled solver is the only difference from `eos.srk_cpa_statoil_phase`."""
+[cases.inputs]
+components = ["water", "methanol"]
+T = 340.0
+P = 100000.0
+z = [0.6, 0.4]
+compressed_phase = "vapour"
+[cases.expected]
+z_factor = 0.9287070272610685
+ln_phi = [-0.051873236186858955, -0.10332960980313885]
+h_res = -1609.6913344664313
+s_res = -4.13195539426806
+[[cases]]
+id = "water_meg_300_liquid"
+tolerance = 1e-05
+source = """NeqSim commit d9957c3 SystemSrkCPAstatoilFullyImplicit, water/MEG 0.5/0.5 at 300 K and 20 bara, liquid root. Captured by `validation/neqsim/CpaCoupledSolversProbe.java`; the coupled solver is the only difference from `eos.srk_cpa_statoil_phase`."""
+[cases.inputs]
+components = ["water", "MEG"]
+T = 300.0
+P = 2000000.0
+z = [0.5, 0.5]
+compressed_phase = "liquid"
+[cases.expected]
+z_factor = 0.030518344692186793
+ln_phi = [-6.389598728457347, -11.86497971418157]
+h_res = -55332.33990417729
+s_res = -108.55263270752513
+[[cases]]
+id = "methane_water_300_gas"
+tolerance = 1e-05
+source = """NeqSim commit d9957c3 SystemSrkCPAstatoilFullyImplicit, methane/water 0.9/0.1 at 300 K and 50 bara, vapour root. Captured by `validation/neqsim/CpaCoupledSolversProbe.java`; the coupled solver is the only difference from `eos.srk_cpa_statoil_phase`."""
+[cases.inputs]
+components = ["methane", "water"]
+T = 300.0
+P = 5000000.0
+z = [0.9, 0.1]
+compressed_phase = "vapour"
+[cases.expected]
+z_factor = 0.8668208347272386
+ln_phi = [-0.033015878873261705, -1.1182499927739895]
+h_res = -1822.73921732918
+s_res = -4.8989743265418735
+[[cases]]
+id = "methane_ethane_300_gas"
+tolerance = 1e-05
+source = """NeqSim commit d9957c3 SystemSrkCPAstatoilFullyImplicit, methane/ethane 0.9/0.1 at 300 K and 50 bara, vapour root. Captured by `validation/neqsim/CpaCoupledSolversProbe.java`; the coupled solver is the only difference from `eos.srk_cpa_statoil_phase`."""
+[cases.inputs]
+components = ["methane", "ethane"]
+T = 300.0
+P = 5000000.0
+z = [0.9, 0.1]
+compressed_phase = "vapour"
+[cases.expected]
+z_factor = 0.9025723244183226
+ln_phi = [-0.07875765342842853, -0.3001002773766112]
+h_res = -999.0518851598545
+s_res = -2.4913109402240723
+[[cases]]
+id = "pure_water_liquid"
+tolerance = 1e-05
+source = """NeqSim commit d9957c3 SystemSrkCPAstatoilFullyImplicit, pure water at 300 K and 10 bara, liquid root. Captured by `validation/neqsim/CpaCoupledSolversProbe.java`; the coupled solver is the only difference from `eos.srk_cpa_statoil_phase`."""
+[cases.inputs]
+components = ["water"]
+T = 300.0
+P = 1000000.0
+z = [1.0]
+compressed_phase = "liquid"
+[cases.expected]
+z_factor = 0.007193414284372882
+ln_phi = [-5.638854376366657]
+h_res = -43359.05168405589
+s_res = -97.64613128046557
+[[cases]]
+id = "pure_methanol_liquid"
+tolerance = 1e-05
+source = """NeqSim commit d9957c3 SystemSrkCPAstatoilFullyImplicit, pure methanol at 300 K and 10 bara, liquid root. Captured by `validation/neqsim/CpaCoupledSolversProbe.java`; the coupled solver is the only difference from `eos.srk_cpa_statoil_phase`."""
+[cases.inputs]
+components = ["methanol"]
+T = 300.0
+P = 1000000.0
+z = [1.0]
+compressed_phase = "liquid"
+[cases.expected]
+z_factor = 0.016220863196506678
+ln_phi = [-4.045559077555803]
+h_res = -37523.81219856326
+s_res = -91.44272637156216

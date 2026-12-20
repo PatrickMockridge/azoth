@@ -31,6 +31,10 @@ from azoth.core.units import Q, input_to_si
 from azoth.core.warnings import Warning
 from azoth.eos import components as databank
 from azoth.eos.reference._association import R
+from azoth.eos.reference._coupled_site_solver import (
+    COUPLED_VARIANTS,
+    coupled_phase_state,
+)
 from azoth.eos.reference._mixture_state import phase_state, reduced_parameters
 
 #: The two roots this model has, and the ``liquid`` flag each selects.
@@ -111,13 +115,23 @@ def cpa_phase(
     mixture = replace(mixture, rdf_form=rdf_form, cpa_alpha=cpa_alpha)
     reduced = reduced_parameters(mixture, t_si, p_si)
     warnings.extend(reduced.warnings)
-    state = phase_state(
-        reduced,
-        mixture.effective_kij(reduced.t_kelvin),
-        list(z),
-        liquid=_PHASES[compressed_phase],
-        site_solver=site_solver,
-    )
+    kij = mixture.effective_kij(reduced.t_kelvin)
+    if site_solver in COUPLED_VARIANTS:
+        state = coupled_phase_state(
+            reduced,
+            kij,
+            list(z),
+            liquid=_PHASES[compressed_phase],
+            variant=site_solver,
+        )
+    else:
+        state = phase_state(
+            reduced,
+            kij,
+            list(z),
+            liquid=_PHASES[compressed_phase],
+            site_solver=site_solver,
+        )
 
     r_t = R * t_si
     return CpaPhaseState(

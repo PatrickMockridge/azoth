@@ -1,0 +1,87 @@
+id = "eos.srk_cpa_statoil_broyden_implicit_phase"
+name = "Statoil SRK-CPA phase state (Broyden implicit coupled solve)"
+kind = "direct"
+assumptions = [
+    "**the equation of state is `eos.srk_cpa_statoil_phase`**: fitted SRK-CPA attraction, interaction column, simplified association and `AttractiveTermCPAstatoil` term 15 are unchanged; only the solve path differs.",
+    "a component's fitted set (`aCPA`, `bCPA`, `mCPA`, `kappa_AB`, `epsilon`) comes from the databank with the keycard's overrides applied. A set that is absent or all zero keeps the cubic's own `a` and `b`, which is NeqSim's `|aCPA| > 1e-6` guard.",
+    "the interaction matrix is `cpakij_SRK`, read by mixing rule 10.",
+    "the association is Wertheim perturbation theory with a charge-sign bond rule and an Elliott cross rule; volume and site fractions solve together by coupled Newton steps whose inverse Jacobian is updated by Broyden rank-1 updates and refreshed on stall.",
+    "a gas phase, a mixture with no sites or a non-positive `B` takes the parent nested solver; a coupled solve that fails also falls back to the parent.",
+    "the liquid state starts from `zeta = 2/(2 + T/Tc*)` with `Tc* = sum_i x_i Tc_i`; after convergence the site fractions are re-solved by `solveX()` and derivatives use the parent assembly, so outputs match `eos.srk_cpa_statoil_phase` to the solver tolerance.",
+    "no association term is added to the heat-capacity departure, because the association's second temperature derivative is not derived; `cp_res` is therefore absent from the outputs rather than reported from the cubic alone.",
+]
+references = [
+    "Kontogeorgis, G. M.; Voutsas, E. C.; Yakoumis, I. V.; Tassios, D. P. (1996). \"An Equation of State for Associating Fluids.\" Industrial & Engineering Chemistry Research 35(11), 4310-4318. DOI 10.1021/ie9600203",
+    "Igben, O. N. et al. (2026). \"Fully implicit algorithm for Cubic Plus Association equation of state.\" Fluid Phase Equilibria 608, 114734.",
+    "Broyden, C. G. (1965). \"A class of methods for solving nonlinear simultaneous equations.\" Mathematics of Computation 19, 577-593.",
+    "NeqSim master, `PhaseSrkCPABroydenImplicit.java` / `SystemSrkCPAstatoilBroydenImplicit.java`, Apache-2.0, commit d9957c3fe5cad6a209326be03cb62c761425e4e7.",
+]
+[source]
+standard = "Kontogeorgis, G. M. et al. (1996)"
+edition = "The Equinor SRK-CPA system with the Broyden implicit coupled molar-volume and site-fraction solve."
+doi = "10.1021/ie9600203"
+
+[source.neqsim]
+class = "SystemSrkCPAstatoilBroydenImplicit"
+members = [
+    "SystemSrkCPAstatoilBroydenImplicit",
+    "PhaseSrkCPABroydenImplicit",
+]
+commit = "d9957c3fe5cad6a209326be03cb62c761425e4e7"
+
+[inputs]
+[inputs.components]
+type = "components"
+length = "one entry per component"
+description = "the substances the mixture is made of, by name, resolved against the component databank with the fitted association set and the `cpakij_SRK` column"
+[inputs.T]
+unit = "K"
+description = "absolute temperature"
+[inputs.P]
+unit = "Pa"
+description = "absolute pressure"
+[inputs.z]
+type = "vector"
+unit = "dimensionless"
+length = "one per component"
+description = "the mixture's mole fractions, checked rather than renormalised"
+[inputs.compressed_phase]
+type = "enum"
+values = ["liquid", "vapour"]
+description = "which root describes the phase wanted. Not a compressibility factor: the association moves the root, so a caller could not supply one without solving the model first."
+[outputs]
+[outputs.z_factor]
+unit = "dimensionless"
+description = "the compressibility factor at the chosen root"
+[outputs.ln_phi]
+type = "vector"
+unit = "dimensionless"
+length = "one per component"
+description = "the fugacity coefficients, as logarithms, at the chosen root"
+[outputs.h_res]
+unit = "J/mol"
+description = "the residual enthalpy, real minus ideal gas at the same temperature, pressure and composition, including the association's `A/(RT) - T d(A/RT)/dT`"
+[outputs.s_res]
+unit = "J/(mol*K)"
+description = "the residual entropy, real minus ideal gas at the same state"
+[[valid_range]]
+quantity = "T"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute temperature; zero and below are not states"
+[[valid_range]]
+quantity = "P"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute pressure; zero and below are not states"
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim SystemSrkCPAstatoilBroydenImplicit"
+
+[implementations]
+python = "azoth.eos.srk_cpa_statoil_broyden_implicit_phase"
+rust = "azoth_eos::srk_cpa_statoil_broyden_implicit_phase"

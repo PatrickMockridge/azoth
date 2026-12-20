@@ -445,7 +445,11 @@ Five sections, and the difference between them is the point:
 - [`eos.srk_cpa_simplified_phase`](./eos/srk_cpa_simplified_phase.md) — Simplified SRK-CPA phase state
 - [`eos.srk_cpa_statoil_anderson_phase`](./eos/srk_cpa_statoil_anderson_phase.md) — Statoil SRK-CPA phase state (Anderson site fractions)
 - [`eos.srk_cpa_statoil_anderson_reduced_phase`](./eos/srk_cpa_statoil_anderson_reduced_phase.md) — Statoil SRK-CPA phase state (site-reduced Anderson site fractions)
+- [`eos.srk_cpa_statoil_broyden_implicit_phase`](./eos/srk_cpa_statoil_broyden_implicit_phase.md) — Statoil SRK-CPA phase state (Broyden implicit coupled solve)
+- [`eos.srk_cpa_statoil_fully_implicit_phase`](./eos/srk_cpa_statoil_fully_implicit_phase.md) — Statoil SRK-CPA phase state (fully implicit coupled solve)
+- [`eos.srk_cpa_statoil_fully_implicit_reduced_phase`](./eos/srk_cpa_statoil_fully_implicit_reduced_phase.md) — Statoil SRK-CPA phase state (site-reduced implicit coupled solve)
 - [`eos.srk_cpa_statoil_phase`](./eos/srk_cpa_statoil_phase.md) — Statoil SRK-CPA phase state
+- [`eos.srk_cpa_statoil_reduced_phase`](./eos/srk_cpa_statoil_reduced_phase.md) — Statoil SRK-CPA phase state (site-reduced Broyden coupled solve)
 - [`eos.srk_matcop_phase`](./eos/srk_matcop_phase.md) — SRK Mathias-Copeman phase state
 - [`eos.srk_peneloux_phase`](./eos/srk_peneloux_phase.md) — SRK Peneloux phase state
 - [`eos.srk_phase`](./eos/srk_phase.md) — Soave-Redlich-Kwong phase state

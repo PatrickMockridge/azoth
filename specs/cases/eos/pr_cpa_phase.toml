@@ -2,13 +2,7 @@ model = "eos.pr_cpa_phase"
 [[cases]]
 id = "water_methanol_pr_liquid"
 tolerance = 1e-09
-source = """**This model's own values, because NeqSim master has no PR-CPA answer to compare against.** `validation/neqsim/PrCpaFlash.java` builds `SystemPrCPA` at this state and prints `phase_sites=0` beside `component_sites=4,2`. `PhaseSrkCPA` sums its components' sites in its init path (`PhaseSrkCPA.java:138-155`) and **`PhasePrCPA` has the field, the getter and the setter and no block that ever sets it**, so every association term it computes is computed over nothing. The same is true of the newer checkout (`805cf0f`), so it is open upstream. Setting the count from outside would be reimplementing the missing block in the oracle, which is not NeqSim's answer.
-
-**And the rest of it is not a Peng-Robinson either.** `validation/neqsim/PrCpaSubstitution.java` runs a pair that associates in neither through both classes and prints the components: NeqSim's PR-CPA carries the **SRK** `Omega_a`/`Omega_b` - `0.427480233540342` and `0.08664034996483` at methane, to fifteen digits, against Peng-Robinson's `0.45724`/`0.07780` - and, where a component has one, the **`aCPA_SRK`/`bCPA_SRK`** fit with its acentric factor back-solved from `mCPA_SRK`. So its answer is a third model, not a wrong version of this one, and this case records the model. Write-up: `~/Desktop/neqsim-pr-cpa-is-not-a-peng-robinson.md`.
-
-Both kernels compute these numbers and `test_cross_impl` runs the case through each, so the PR family's columns and its `cpakij_PR` column - read by no shipped model before this one - are compared in two languages. The state mirrors `eos.srk_cpa_phase`'s case so the two families read side by side.
-
-**The departures moved by 28% when the association's departure term was corrected**, and that this case did not notice is the point: nothing ran it. The term carried a spurious `A/(RT)` beside `-T d(A/RT)/dT`; `eos.umr_cpa_phase`'s oracle found it, and `test_model_cases.py` is the floor that now runs every case's recorded values."""
+source = """NeqSim commit d9957c3 `SystemPrCPA`, water/methanol 0.6/0.4 at 300 K and 100 bara, liquid root, mixing rule 10. Captured by `validation/neqsim/PrCpaSystemProbe.java`; at this pin the repaired PR-CPA association runs and matches `eos.pr_cpa_phase`. The earlier probe's `phase_sites=0` finding predates this pin."""
 [cases.inputs]
 components = ["water", "methanol"]
 eos = "pr"
@@ -18,7 +12,109 @@ P = 10000000.0
 z = [0.6, 0.4]
 compressed_phase = "liquid"
 [cases.expected]
-z_factor = 0.1075970257848238
-ln_phi = [-7.317420134313837, -7.878653311740308]
-h_res = -43490.57273629496
-s_res = -82.26162261793057
+z_factor = 0.1075970257848237
+ln_phi = [-7.317420134314559, -7.878653311740719]
+h_res = -43490.57273629507
+s_res = -82.26162261792624
+[[cases]]
+id = "water_methanol_356_liquid"
+tolerance = 1e-09
+source = """NeqSim commit d9957c3 `SystemPrCPA`, water/methanol 0.6/0.4 at 356 K and 1 bara, liquid root, mixing rule 10. Captured by `validation/neqsim/PrCpaSystemProbe.java`; at this pin the repaired PR-CPA association runs and matches `eos.pr_cpa_phase`. The earlier probe's `phase_sites=0` finding predates this pin."""
+[cases.inputs]
+components = ["water", "methanol"]
+eos = "pr"
+associating = true
+T = 356.0
+P = 100000.0
+z = [0.6, 0.4]
+compressed_phase = "liquid"
+[cases.expected]
+z_factor = 0.0009635789588508554
+ln_phi = [-0.10689021140133373, -0.7458247988935156]
+h_res = -41137.5614384462
+s_res = -112.54125428441317
+[[cases]]
+id = "water_methanol_356_gas"
+tolerance = 1e-09
+source = """NeqSim commit d9957c3 `SystemPrCPA`, water/methanol 0.6/0.4 at 356 K and 1 bara, vapour root, mixing rule 10. Captured by `validation/neqsim/PrCpaSystemProbe.java`; at this pin the repaired PR-CPA association runs and matches `eos.pr_cpa_phase`. The earlier probe's `phase_sites=0` finding predates this pin."""
+[cases.inputs]
+components = ["water", "methanol"]
+eos = "pr"
+associating = true
+T = 356.0
+P = 100000.0
+z = [0.6, 0.4]
+compressed_phase = "vapour"
+[cases.expected]
+z_factor = 0.9267995009858887
+ln_phi = [-0.015646459069349757, -0.166835760489492]
+h_res = -1745.9865712456508
+s_res = -4.271541683194534
+[[cases]]
+id = "water_methanol_340_liquid"
+tolerance = 1e-09
+source = """NeqSim commit d9957c3 `SystemPrCPA`, water/methanol 0.6/0.4 at 340 K and 1 bara, liquid root, mixing rule 10. Captured by `validation/neqsim/PrCpaSystemProbe.java`; at this pin the repaired PR-CPA association runs and matches `eos.pr_cpa_phase`. The earlier probe's `phase_sites=0` finding predates this pin."""
+[cases.inputs]
+components = ["water", "methanol"]
+eos = "pr"
+associating = true
+T = 340.0
+P = 100000.0
+z = [0.6, 0.4]
+compressed_phase = "liquid"
+[cases.expected]
+z_factor = 0.0009918146317935157
+ln_phi = [-0.7659321335835374, -1.4078089033115377]
+h_res = -41900.48950677799
+s_res = -114.73367611770284
+[[cases]]
+id = "water_meg_300_liquid"
+tolerance = 1e-09
+source = """NeqSim commit d9957c3 `SystemPrCPA`, water/MEG 0.5/0.5 at 300 K and 20 bara, liquid root, mixing rule 10. Captured by `validation/neqsim/PrCpaSystemProbe.java`; at this pin the repaired PR-CPA association runs and matches `eos.pr_cpa_phase`. The earlier probe's `phase_sites=0` finding predates this pin."""
+[cases.inputs]
+components = ["water", "MEG"]
+eos = "pr"
+associating = true
+T = 300.0
+P = 2000000.0
+z = [0.5, 0.5]
+compressed_phase = "liquid"
+[cases.expected]
+z_factor = 0.03061009627406243
+ln_phi = [-5.802243141910619, -13.53522038956488]
+h_res = -54045.90354295673
+s_res = -99.76270798856355
+[[cases]]
+id = "methane_water_300_gas"
+tolerance = 1e-09
+source = """NeqSim commit d9957c3 `SystemPrCPA`, methane/water 0.9/0.1 at 300 K and 50 bara, vapour root, mixing rule 10. Captured by `validation/neqsim/PrCpaSystemProbe.java`; at this pin the repaired PR-CPA association runs and matches `eos.pr_cpa_phase`. The earlier probe's `phase_sites=0` finding predates this pin."""
+[cases.inputs]
+components = ["methane", "water"]
+eos = "pr"
+associating = true
+T = 300.0
+P = 5000000.0
+z = [0.9, 0.1]
+compressed_phase = "vapour"
+[cases.expected]
+z_factor = 0.8626113269841161
+ln_phi = [-0.06734227745463896, -0.8301365617302994]
+h_res = -1590.623567044521
+s_res = -4.107941326520361
+[[cases]]
+id = "pure_water_liquid"
+tolerance = 1e-09
+source = """NeqSim commit d9957c3 `SystemPrCPA`, pure water at 300 K and 10 bara, liquid root, mixing rule 10. Captured by `validation/neqsim/PrCpaSystemProbe.java`; at this pin the repaired PR-CPA association runs and matches `eos.pr_cpa_phase`. The earlier probe's `phase_sites=0` finding predates this pin."""
+[cases.inputs]
+components = ["water"]
+eos = "pr"
+associating = true
+T = 300.0
+P = 1000000.0
+z = [1.0]
+compressed_phase = "liquid"
+[cases.expected]
+z_factor = 0.007190174753594012
+ln_phi = [-5.0585229727718435]
+h_res = -42890.681181520005
+s_res = -100.91003973264404

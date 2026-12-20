@@ -334,7 +334,11 @@ The calculations above are equations; these are *procedures*. A model's spec fix
 | [`eos.srk_cpa_simplified_phase`](./srk_cpa_simplified_phase.md) | `direct composition` | Kontogeorgis, G. M. et al. (1996) |
 | [`eos.srk_cpa_statoil_anderson_phase`](./srk_cpa_statoil_anderson_phase.md) | `direct composition` | Kontogeorgis, G. M. et al. (1996) |
 | [`eos.srk_cpa_statoil_anderson_reduced_phase`](./srk_cpa_statoil_anderson_reduced_phase.md) | `direct composition` | Kontogeorgis, G. M. et al. (1996) |
+| [`eos.srk_cpa_statoil_broyden_implicit_phase`](./srk_cpa_statoil_broyden_implicit_phase.md) | `direct composition` | Kontogeorgis, G. M. et al. (1996) |
+| [`eos.srk_cpa_statoil_fully_implicit_phase`](./srk_cpa_statoil_fully_implicit_phase.md) | `direct composition` | Kontogeorgis, G. M. et al. (1996) |
+| [`eos.srk_cpa_statoil_fully_implicit_reduced_phase`](./srk_cpa_statoil_fully_implicit_reduced_phase.md) | `direct composition` | Kontogeorgis, G. M. et al. (1996) |
 | [`eos.srk_cpa_statoil_phase`](./srk_cpa_statoil_phase.md) | `direct composition` | Kontogeorgis, G. M. et al. (1996) |
+| [`eos.srk_cpa_statoil_reduced_phase`](./srk_cpa_statoil_reduced_phase.md) | `direct composition` | Kontogeorgis, G. M. et al. (1996) |
 | [`eos.srk_matcop_phase`](./srk_matcop_phase.md) | `direct composition` | NeqSim master `SystemSrkMathiasCopeman` |
 | [`eos.srk_peneloux_phase`](./srk_peneloux_phase.md) | `direct composition` | Peneloux, A.; Rauzy, E.; Freze, R. (1982) |
 | [`eos.srk_phase`](./srk_phase.md) | `direct composition` | NeqSim master `SystemSrkEos` |

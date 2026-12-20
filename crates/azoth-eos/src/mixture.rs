@@ -1545,6 +1545,30 @@ impl Mixture {
         self.phase_state_at_with_site_solver(reduced, x, z, site_solver)
     }
 
+    /// The same phase state through one of the coupled volume/site-fraction solvers.
+    ///
+    /// A guard or a failed coupled solve takes the existing nested parent path.
+    ///
+    /// # Errors
+    /// As [`Self::phase_state`].
+    pub(crate) fn phase_state_with_coupled_solver(
+        &self,
+        reduced: &ReducedParameters,
+        x: &[f64],
+        side: RootSide,
+        variant: crate::coupled_site_solver::CoupledVariant,
+    ) -> Result<PhaseState> {
+        if !self.volume_translation.is_empty() {
+            return self.phase_state_with_site_solver(reduced, x, side, SiteSolver::Nested);
+        }
+        let outcome = crate::coupled_site_solver::solve(self, reduced, x, side, variant)?;
+        if let Some(z) = outcome.z_factor {
+            self.phase_state_at_with_site_solver(reduced, x, z, SiteSolver::Nested)
+        } else {
+            self.phase_state_with_site_solver(reduced, x, side, SiteSolver::Nested)
+        }
+    }
+
     /// The root of an associating mixture's equation of state.
     ///
     /// **The association carries a pressure, so the root is not the cubic's.**
