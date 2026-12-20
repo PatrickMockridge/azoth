@@ -4675,3 +4675,17 @@ cd validation/neqsim
 ../../tools/gated.sh java -cp .:neqsim-d9957c3.jar CpaAndersonProbe \
   > captures/cpa_anderson_probe.tsv
 ```
+
+## CPA Anderson reduced solver
+
+**`CpaAndersonReducedProbe` compares `SystemSrkCPAstatoil` with
+`SystemSrkCPAstatoilAndersonReduced` at the same states, plus pure methanol as the
+no-reduction control.** It prints the classes, mixing rule, site fractions, volume, `Z`,
+`h_res`, `s_res`, fugacity coefficients and the reduced solver's profiling counters.
+
+```bash
+cd validation/neqsim
+../../tools/gated.sh javac -proc:none -cp neqsim-d9957c3.jar CpaAndersonReducedProbe.java
+../../tools/gated.sh java -cp .:neqsim-d9957c3.jar CpaAndersonReducedProbe \
+  > captures/cpa_anderson_reduced_probe.tsv
+```

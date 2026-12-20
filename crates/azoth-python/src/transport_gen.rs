@@ -20800,6 +20800,65 @@ impl From<&azoth_eos::results::SrkCpaStatoilAndersonPhaseResult>
         }
     }
 }
+/// Result of `eos.srk_cpa_statoil_anderson_reduced_phase`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "SrkCpaStatoilAndersonReducedPhaseResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PySrkCpaStatoilAndersonReducedPhaseResult {
+    /// the compressibility factor at the chosen root
+    #[pyo3(get)]
+    pub z_factor: f64,
+    /// the fugacity coefficients, as logarithms, at the chosen root
+    #[pyo3(get)]
+    pub ln_phi: Vec<f64>,
+    /// the residual enthalpy, real minus ideal gas at the same temperature, pressure and composition, including the association's `A/(RT) - T d(A/RT)/dT`
+    #[pyo3(get)]
+    pub h_res: PyQty,
+    /// the residual entropy, real minus ideal gas at the same state
+    #[pyo3(get)]
+    pub s_res: PyQty,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PySrkCpaStatoilAndersonReducedPhaseResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "SrkCpaStatoilAndersonReducedPhaseResult(z_factor={:?}, ln_phi={:?}, h_res={:?}, s_res={:?}, {} warning(s))",
+            self.z_factor,
+            self.ln_phi,
+            self.h_res,
+            self.s_res,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_eos::results::SrkCpaStatoilAndersonReducedPhaseResult>
+    for PySrkCpaStatoilAndersonReducedPhaseResult
+{
+    fn from(r: &azoth_eos::results::SrkCpaStatoilAndersonReducedPhaseResult) -> Self {
+        Self {
+            z_factor: r.z_factor,
+            ln_phi: r.ln_phi.clone(),
+            h_res: PyQty {
+                magnitude_si: r.h_res.value,
+                unit: "J/mol".to_string(),
+            },
+            s_res: PyQty {
+                magnitude_si: r.s_res.value,
+                unit: "J/(mol*K)".to_string(),
+            },
+            warnings: transport(&r.warnings),
+        }
+    }
+}
 /// Result of `eos.srk_cpa_statoil_phase`, transported.
 #[pyclass(
     frozen,

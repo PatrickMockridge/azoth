@@ -460,12 +460,8 @@ class Association:
         n = self.site_count
         return any(self.bonds(a, b) for a in range(n) for b in range(n))
 
-    def delta_matrix(self, covolumes: Sequence[float], t: float, rdf: Rdf) -> list[float]:
-        """``Delta_ij = bond(i,j) deltaNog_ij g``, row-major.
-
-        NeqSim builds this once per state in ``initCPAMatrix`` and reuses it for the solve
-        and for every derivative, which is why it is returned rather than recomputed.
-        """
+    def delta_nog_matrix(self, covolumes: Sequence[float], t: float) -> list[float]:
+        """``deltaNog_ij`` with no distribution function, zero for a non-bonding pair."""
         n = self.site_count
         delta = [0.0] * (n * n)
         for i in range(n):
@@ -474,18 +470,55 @@ class Association:
                 if not self.bonds(i, j):
                     continue
                 cj = self.component_of_site(j)
-                delta[i * n + j] = (
-                    delta_nog(
-                        self.components[ci],
-                        covolumes[ci],
-                        self.components[cj],
-                        covolumes[cj],
-                        self.cross_rule(ci, cj),
-                        t,
-                    )
-                    * rdf.g
+                delta[i * n + j] = delta_nog(
+                    self.components[ci],
+                    covolumes[ci],
+                    self.components[cj],
+                    covolumes[cj],
+                    self.cross_rule(ci, cj),
+                    t,
                 )
         return delta
+
+    def delta_matrix(self, covolumes: Sequence[float], t: float, rdf: Rdf) -> list[float]:
+        """``Delta_ij = bond(i,j) deltaNog_ij g``, row-major.
+
+        NeqSim builds this once per state in ``initCPAMatrix`` and reuses it for the solve
+        and for every derivative, which is why it is returned rather than recomputed.
+        """
+        return [value * rdf.g for value in self.delta_nog_matrix(covolumes, t)]
+
+    def site_types(
+        self, delta_nog: Sequence[float], sites: int
+    ) -> tuple[list[int], list[int], list[int], list[int]]:
+        """NeqSim's ``buildSiteTypeMap``; first-seen site order."""
+        site_to_type = [0] * sites
+        rep_site: list[int] = []
+        multiplicity: list[int] = []
+        component: list[int] = []
+        for i in range(sites):
+            ci = self.component_of_site(i)
+            matched = False
+            for t in range(len(rep_site)):
+                if ci != component[t]:
+                    continue
+                rep = rep_site[t]
+                identical = all(
+                    abs(delta_nog[i * sites + j] - delta_nog[rep * sites + j]) <= 1.0e-30
+                    for j in range(sites)
+                )
+                if identical:
+                    site_to_type[i] = t
+                    multiplicity[t] += 1
+                    matched = True
+                    break
+            if not matched:
+                t = len(rep_site)
+                rep_site.append(i)
+                multiplicity.append(1)
+                component.append(ci)
+                site_to_type[i] = t
+        return site_to_type, rep_site, multiplicity, component
 
     def solve(
         self,
@@ -535,7 +568,8 @@ class Association:
             )
 
         rdf = Rdf(covolumes, moles, v, self.rdf_form)
-        delta = self.delta_matrix(covolumes, t, rdf)
+        delta_nog = self.delta_nog_matrix(covolumes, t)
+        delta = [value * rdf.g for value in delta_nog]
         # `K_ij = n_j Delta_ij / V`, so that `sum_j K_ij X_j` is `S_i` and the fixed point
         # `X_i = 1/(1 + S_i)` is NeqSim's `solveX2`.
         #
@@ -552,25 +586,12 @@ class Association:
 
         if solver == "anderson":
             x, iterations, converged, refined = _solve_anderson(klk, sites)
+        elif solver == "anderson_reduced":
+            x, iterations, converged, refined = self._solve_anderson_reduced(
+                klk, delta, delta_nog, moles, v, sites
+            )
         else:
-            # Successive substitution, Gauss-Seidel: the site written this sweep is visible
-            # to the rest of the sweep, which is NeqSim's in-place update.
-            x = [1.0] * sites
-            iterations = 0
-            converged = False
-            while iterations < MAX_SWEEPS:
-                iterations += 1
-                error = 0.0
-                for i in range(sites):
-                    old = x[i]
-                    new = 1.0 / (1.0 + sum(klk[i * sites + j] * x[j] for j in range(sites)))
-                    x[i] = new
-                    error += abs((old - new) / new)
-                if error < SOLVE_TOLERANCE:
-                    converged = True
-                    break
-
-            refined = _newton_refine(x, klk, sites)
+            x, iterations, converged, refined = _solve_nested(klk, sites)
 
         # `A_assoc/(RT) = sum_i n_i sum_{A in i} (ln X_A - X_A/2 + 1/2)`.
         helmholtz_rt = sum(
@@ -600,6 +621,49 @@ class Association:
             d_helmholtz_dv=d_helmholtz_dv,
             ln_phi=ln_phi,
         )
+
+    def _solve_anderson_reduced(
+        self,
+        klk: Sequence[float],
+        delta: Sequence[float],
+        delta_nog: Sequence[float],
+        moles: Sequence[float],
+        v: float,
+        sites: int,
+    ) -> tuple[list[float], int, bool, bool]:
+        """NeqSim's ``solveXAndersonReduced``; no reduction takes the nested path."""
+        site_to_type, rep_site, multiplicity, component = self.site_types(delta_nog, sites)
+        p = len(rep_site)
+        if p == 0 or p == sites:
+            return _solve_nested(klk, sites)
+
+        klk_red = [
+            multiplicity[b] * moles[component[b]] * delta[rep_site[a] * sites + rep_site[b]] / v
+            for a in range(p)
+            for b in range(p)
+        ]
+
+        x_full = [0.5] * sites
+        for _ in range(10):
+            error = 0.0
+            for i in range(sites):
+                old = x_full[i]
+                new = 1.0 / (1.0 + sum(klk[i * sites + j] * x_full[j] for j in range(sites)))
+                x_full[i] = new
+                error += abs((old - new) / new)
+            if error < SOLVE_TOLERANCE:
+                break
+        x_type = [x_full[rep_site[t]] for t in range(p)]
+        x_type, iterations, converged = _anderson_mix(klk_red, p, x_type)
+
+        def expand(values: list[float]) -> list[float]:
+            return [values[site_to_type[i]] for i in range(sites)]
+
+        if converged:
+            return expand(x_type), iterations, True, False
+        x_full = expand(x_type)
+        refined = _newton_refine(x_full, klk, sites)
+        return x_full, iterations, refined, True
 
     def temperature_derivative(
         self,
@@ -1084,14 +1148,13 @@ def _anderson_least_squares(
     return gamma
 
 
-def _solve_anderson(klk: Sequence[float], sites: int) -> tuple[list[float], int, bool, bool]:
-    """NeqSim's ``solveXAnderson``: Anderson-accelerated simultaneous substitution."""
-    anderson_m = 3
-    max_inner = 30
-    inner_tol = 1.0e-12
-
+def _solve_nested(klk: Sequence[float], sites: int) -> tuple[list[float], int, bool, bool]:
+    """Successive substitution, Gauss-Seidel, then Newton refinement."""
     x = [1.0] * sites
-    for _ in range(10):
+    iterations = 0
+    converged = False
+    while iterations < MAX_SWEEPS:
+        iterations += 1
         error = 0.0
         for i in range(sites):
             old = x[i]
@@ -1099,39 +1162,49 @@ def _solve_anderson(klk: Sequence[float], sites: int) -> tuple[list[float], int,
             x[i] = new
             error += abs((old - new) / new)
         if error < SOLVE_TOLERANCE:
+            converged = True
             break
+    refined = _newton_refine(x, klk, sites)
+    return x, iterations, converged, refined
 
-    g_hist = [[0.0] * sites for _ in range(anderson_m)]
-    x_hist = [[0.0] * sites for _ in range(anderson_m)]
-    g_prev = [0.0] * sites
-    x_prev = [0.0] * sites
+
+def _anderson_mix(klk: Sequence[float], dim: int, x: list[float]) -> tuple[list[float], int, bool]:
+    """Anderson-accelerated simultaneous substitution on a ``dim``-vector fixed point."""
+    anderson_m = 3
+    max_inner = 30
+    inner_tol = 1.0e-12
+
+    g_hist = [[0.0] * dim for _ in range(anderson_m)]
+    x_hist = [[0.0] * dim for _ in range(anderson_m)]
+    g_prev = [0.0] * dim
+    x_prev = [0.0] * dim
     hist_len = 0
     has_prev = False
     iterations = 0
 
     for _ in range(max_inner):
         iterations += 1
-        f_x = [0.0] * sites
-        g_curr = [0.0] * sites
+        f_x = [0.0] * dim
+        g_curr = [0.0] * dim
         max_g = 0.0
-        for k in range(sites):
-            total = sum(klk[k * sites + j] * x[j] for j in range(sites))
+        for k in range(dim):
+            total = sum(klk[k * dim + j] * x[j] for j in range(dim))
             f_x[k] = 1.0 / (1.0 + total)
             g_curr[k] = f_x[k] - x[k]
             max_g = max(max_g, abs(g_curr[k]))
         if max_g < inner_tol:
-            return x, iterations, True, False
+            return x, iterations, True
 
         if has_prev:
             slot = hist_len if hist_len < anderson_m else hist_len % anderson_m
-            for k in range(sites):
+            for k in range(dim):
                 g_hist[slot][k] = g_curr[k] - g_prev[k]
                 x_hist[slot][k] = x[k] - x_prev[k]
             if hist_len < anderson_m:
                 hist_len += 1
-            gamma = _anderson_least_squares(g_hist, g_curr, sites, hist_len)
-            next_x = [0.0] * sites
-            for k in range(sites):
+            gamma = _anderson_least_squares(g_hist, g_curr, dim, hist_len)
+            next_x = [0.0] * dim
+            for k in range(dim):
                 value = x[k] + g_curr[k]
                 for i in range(hist_len):
                     value -= gamma[i] * (x_hist[i][k] + g_hist[i][k])
@@ -1144,6 +1217,24 @@ def _solve_anderson(klk: Sequence[float], sites: int) -> tuple[list[float], int,
         has_prev = True
         x = next_x
 
+    return x, iterations, False
+
+
+def _solve_anderson(klk: Sequence[float], sites: int) -> tuple[list[float], int, bool, bool]:
+    """NeqSim's ``solveXAnderson``: Anderson-accelerated simultaneous substitution."""
+    x = [1.0] * sites
+    for _ in range(10):
+        error = 0.0
+        for i in range(sites):
+            old = x[i]
+            new = 1.0 / (1.0 + sum(klk[i * sites + j] * x[j] for j in range(sites)))
+            x[i] = new
+            error += abs((old - new) / new)
+        if error < SOLVE_TOLERANCE:
+            break
+    x, iterations, converged = _anderson_mix(klk, sites, x)
+    if converged:
+        return x, iterations, True, False
     refined = _newton_refine(x, klk, sites)
     return x, iterations, refined, True
 

@@ -339,6 +339,7 @@ Every registered calculation and model, grouped by namespace, with what it is fo
 | [`eos.srk_cpa_phase`](../eos/srk_cpa_phase.md) | Soave-Redlich-Kwong CPA phase state | `verified` | — |
 | [`eos.srk_cpa_simplified_phase`](../eos/srk_cpa_simplified_phase.md) | Simplified SRK-CPA phase state | `partially_verified` | — |
 | [`eos.srk_cpa_statoil_anderson_phase`](../eos/srk_cpa_statoil_anderson_phase.md) | Statoil SRK-CPA phase state (Anderson site fractions) | `partially_verified` | — |
+| [`eos.srk_cpa_statoil_anderson_reduced_phase`](../eos/srk_cpa_statoil_anderson_reduced_phase.md) | Statoil SRK-CPA phase state (site-reduced Anderson site fractions) | `partially_verified` | — |
 | [`eos.srk_cpa_statoil_phase`](../eos/srk_cpa_statoil_phase.md) | Statoil SRK-CPA phase state | `partially_verified` | — |
 | [`eos.srk_departure`](../eos/srk_departure.md) | Soave-Redlich-Kwong fugacity coefficient and departure functions. Use it to convert between residual and ideal-gas properties in an SRK EOS. | `partially_verified` | `azoth-eos-cubic` |
 | [`eos.srk_kappa`](../eos/srk_kappa.md) | Soave-Redlich-Kwong attraction-parameter coefficient from the acentric factor. Use it when assembling an SRK EOS. | `partially_verified` | `azoth-eos-cubic` |

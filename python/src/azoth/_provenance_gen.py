@@ -3579,6 +3579,17 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
         "tests_active": 7,
         "tests_skipped": 0,
     },
+    'eos.srk_cpa_statoil_anderson_reduced_phase': {
+        "calc_id": 'eos.srk_cpa_statoil_anderson_reduced_phase',
+        "name": 'Statoil SRK-CPA phase state (site-reduced Anderson site fractions)',
+        "spec": {'path': 'specs/models/eos/srk_cpa_statoil_anderson_reduced_phase.toml', 'sha256': 'd94bbfe44a10a29928c87f33958532f4cc1a322bb6a9de2042c77ab98920bbd2'},
+        "code": [{'path': 'python/src/azoth/eos/reference/srk_cpa_statoil_anderson_reduced_phase.py', 'sha256': '326d9abd81fac7f9560a99b07d79e41307e36702cf876833d95db4f2c99a04ad'}, {'path': 'crates/azoth-eos/src/srk_cpa_statoil_anderson_reduced_phase.rs', 'sha256': '1df2cee695cd41549f28af7ad35905426f933c94a4ff5be46b60ef7ad42141d4'}],
+        "source": 'Kontogeorgis, G. M. et al. (1996)',
+        "verification": 'partially_verified',
+        "validation_cases": 0,
+        "tests_active": 8,
+        "tests_skipped": 0,
+    },
     'eos.srk_cpa_statoil_phase': {
         "calc_id": 'eos.srk_cpa_statoil_phase',
         "name": 'Statoil SRK-CPA phase state',
