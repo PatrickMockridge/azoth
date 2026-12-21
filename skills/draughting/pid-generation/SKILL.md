@@ -109,7 +109,7 @@ from azoth.pnid.design.project import project_model, project_set
 
 model = load("process.design.toml")
 native_toml = project_model(model)  # single-sheet design
-projected = project_set(model)      # every sheet, legend, set manifest
+projected = project_set(model)  # every sheet, legend, set manifest
 ```
 
 The command surface and these functions are the same code. The design model is internal
