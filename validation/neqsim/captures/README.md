@@ -4727,3 +4727,19 @@ cd validation/neqsim
 ../../tools/gated.sh java -cp .:neqsim-d9957c3.jar PrCpaSystemProbe \
   > captures/pr_cpa_system_probe.tsv
 ```
+
+## Reactive flash family
+
+**`ReactiveFamilyProbe` covers the charged, entropy-specified and `NR = 0` branches of
+`ReactiveMultiphaseTPflash` and `ReactiveMultiphasePHflash`.** It prints the electrolyte
+species set, the solver's ionic facts and reference fugacities, both phase roots, the
+reactive PS and PH round trips, and the delegated `NR = 0` PH/PS states. The electrolyte
+fluid is the `SystemElectrolyteCPAstatoil` brine the class's own state-consistency test
+uses.
+
+```bash
+cd validation/neqsim
+../../tools/gated.sh javac -proc:none -cp neqsim-c34cfa4.jar ReactiveFamilyProbe.java
+../../tools/gated.sh java -cp .:neqsim-c34cfa4.jar ReactiveFamilyProbe \
+  > captures/reactive_family_probe.tsv
+```

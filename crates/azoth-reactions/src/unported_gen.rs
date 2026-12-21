@@ -13,6 +13,7 @@
 //!   - specs/models/reactions/reactive_hybrid_eos_ge_flash.toml
 //!   - specs/models/reactions/reactive_ph_flash.toml
 //!   - specs/models/reactions/reactive_phase_equilibrium.toml
+//!   - specs/models/reactions/reactive_ps_flash.toml
 //!   - specs/models/reactions/reactive_tp_flash.toml
 //!   - specs/models/reactions/reference_potentials.toml
 //!

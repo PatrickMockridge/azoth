@@ -618,6 +618,7 @@
   - [Reactive fixed-role gas-oil-brine flash](./reactions/reactive_hybrid_eos_ge_flash.md)
   - [Reactive flash at fixed pressure and enthalpy](./reactions/reactive_ph_flash.md)
   - [Reactive equilibrium as an operation on one phase](./reactions/reactive_phase_equilibrium.md)
+  - [Reactive flash at fixed pressure and entropy](./reactions/reactive_ps_flash.md)
   - [Reactive flash at fixed temperature and pressure](./reactions/reactive_tp_flash.md)
   - [Reference potentials from an independent reaction basis](./reactions/reference_potentials.md)
 - [Standards](./standards/index.md)

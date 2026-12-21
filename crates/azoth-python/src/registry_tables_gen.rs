@@ -621,6 +621,7 @@ pub fn result_fields(calc_id: &str) -> Vec<String> {
         "reactions.reactive_hybrid_eos_ge_flash" => azoth_reactions::reactive_hybrid_eos_ge_flash::ReactiveHybridEosGeFlashResult::FIELDS.to_vec(),
         "reactions.reactive_ph_flash" => azoth_reactions::reactive_ph_flash::ReactivePhFlashResult::FIELDS.to_vec(),
         "reactions.reactive_phase_equilibrium" => azoth_reactions::reactive_phase_equilibrium::ReactivePhaseEquilibriumResult::FIELDS.to_vec(),
+        "reactions.reactive_ps_flash" => azoth_reactions::reactive_ps_flash::ReactivePsFlashResult::FIELDS.to_vec(),
         "reactions.reactive_tp_flash" => azoth_reactions::reactive_tp_flash::ReactiveTpFlashResult::FIELDS.to_vec(),
         "reactions.reference_potentials" => azoth_reactions::reference_potentials::ReferencePotentialsResult::FIELDS.to_vec(),
         "standards.iso6976" => azoth_standards::results::Iso6976Result::FIELDS.to_vec(),

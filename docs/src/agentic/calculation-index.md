@@ -636,6 +636,7 @@ Every registered calculation and model, grouped by namespace, with what it is fo
 | [`reactions.reactive_hybrid_eos_ge_flash`](../reactions/reactive_hybrid_eos_ge_flash.md) | Reactive fixed-role gas-oil-brine flash | `partially_verified` | — |
 | [`reactions.reactive_ph_flash`](../reactions/reactive_ph_flash.md) | Reactive flash at fixed pressure and enthalpy | `partially_verified` | — |
 | [`reactions.reactive_phase_equilibrium`](../reactions/reactive_phase_equilibrium.md) | Reactive equilibrium as an operation on one phase | `partially_verified` | — |
+| [`reactions.reactive_ps_flash`](../reactions/reactive_ps_flash.md) | Reactive flash at fixed pressure and entropy | `partially_verified` | — |
 | [`reactions.reactive_tp_flash`](../reactions/reactive_tp_flash.md) | Reactive flash at fixed temperature and pressure | `partially_verified` | — |
 | [`reactions.reference_potentials`](../reactions/reference_potentials.md) | Reference potentials from an independent reaction basis | `partially_verified` | — |
 

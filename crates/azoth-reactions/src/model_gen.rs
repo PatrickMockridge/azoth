@@ -13,6 +13,7 @@
 //!   - specs/models/reactions/reactive_hybrid_eos_ge_flash.toml
 //!   - specs/models/reactions/reactive_ph_flash.toml
 //!   - specs/models/reactions/reactive_phase_equilibrium.toml
+//!   - specs/models/reactions/reactive_ps_flash.toml
 //!   - specs/models/reactions/reactive_tp_flash.toml
 //!   - specs/models/reactions/reference_potentials.toml
 //!
@@ -2223,6 +2224,30 @@ static REACTIVE_PH_FLASH_CASES: &[TestCase] = &[
         records: &[],
         expected_records: &[],
     },
+    TestCase {
+        id: "nr0_ph_methane_water",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 0.0001,
+        numbers: &[
+            ("T", 280.0),
+            ("P", 5000000.0),
+            ("enthalpy", -181245.62248283735),
+            ("max_phases", 2.0),
+        ],
+        flags: &[],
+        lists: &[("components", &["methane", "water"])],
+        strings: &[],
+        vectors: &[("moles", &[0.5, 0.5])],
+        matrices: &[],
+        expected: &[("temperature", 300.0)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
 ];
 
 static REACTIVE_PH_FLASH_ALGORITHM: ModelAlgorithm = ModelAlgorithm {
@@ -2608,6 +2633,126 @@ pub static REACTIVE_PHASE_EQUILIBRIUM_SPEC: ModelSpec = ModelSpec {
     cases: REACTIVE_PHASE_EQUILIBRIUM_CASES,
 };
 
+static REACTIVE_PS_FLASH_CHECKS: &[SpecCheck] = &[
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "T",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "an absolute temperature; zero and below are not states",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "P",
+            min: Some(0.0),
+            min_inclusive: false,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "an absolute pressure; zero and below are not states",
+        },
+    },
+    SpecCheck {
+        on_input: true,
+        check: RangeCheck {
+            quantity: "max_phases",
+            min: Some(1.0),
+            min_inclusive: true,
+            max: None,
+            max_inclusive: true,
+            equals: None,
+            band: Band::Outside,
+            severity: Severity::Error,
+            code: WarningCode::OutOfValidRange,
+            rationale: "a phase ceiling below one is not a ceiling",
+        },
+    },
+];
+
+static REACTIVE_PS_FLASH_CASES: &[TestCase] = &[
+    TestCase {
+        id: "wgs_ps_600k_the_capture_specification",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 0.001,
+        numbers: &[
+            ("T", 500.0),
+            ("P", 100000.0),
+            ("entropy", 36.87564406709486),
+            ("max_phases", 2.0),
+        ],
+        flags: &[],
+        lists: &[("components", &["CO", "water", "CO2", "hydrogen"])],
+        strings: &[],
+        vectors: &[("moles", &[0.25, 0.25, 0.25, 0.25])],
+        matrices: &[],
+        expected: &[("temperature", 600.0000125181599)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+    TestCase {
+        id: "nr0_ps_methane_water",
+        kind: "case",
+        property: None,
+        status: "active",
+        skip_reason: None,
+        tolerance: 0.0001,
+        numbers: &[
+            ("T", 280.0),
+            ("P", 5000000.0),
+            ("entropy", -77.08629682250098),
+            ("max_phases", 2.0),
+        ],
+        flags: &[],
+        lists: &[("components", &["methane", "water"])],
+        strings: &[],
+        vectors: &[("moles", &[0.5, 0.5])],
+        matrices: &[],
+        expected: &[("temperature", 300.00000000001376)],
+        expected_vectors: &[],
+        expected_strings: &[],
+        records: &[],
+        expected_records: &[],
+    },
+];
+
+static REACTIVE_PS_FLASH_ALGORITHM: ModelAlgorithm = ModelAlgorithm {
+    scheme: "ps_flash_secant_bisection",
+    convergence: "absolute",
+    tolerance: 1e-08,
+    max_iterations: 200,
+    bracket: None,
+    initialisation: Some("inner_reactive_flash"),
+    initial_temperature: None,
+    inner: None,
+    fallback: None,
+};
+
+/// Registry entry for `reactions.reactive_ps_flash`.
+pub static REACTIVE_PS_FLASH_SPEC: ModelSpec = ModelSpec {
+    id: "reactions.reactive_ps_flash",
+    kind: "procedure",
+    algorithm: Some(&REACTIVE_PS_FLASH_ALGORITHM),
+    checks: REACTIVE_PS_FLASH_CHECKS,
+    cases: REACTIVE_PS_FLASH_CASES,
+};
+
 static REACTIVE_TP_FLASH_CHECKS: &[SpecCheck] = &[
     SpecCheck {
         on_input: true,
@@ -2933,6 +3078,7 @@ static ALL_MODELS: &[&ModelSpec] = &[
     &REACTIVE_HYBRID_EOS_GE_FLASH_SPEC,
     &REACTIVE_PH_FLASH_SPEC,
     &REACTIVE_PHASE_EQUILIBRIUM_SPEC,
+    &REACTIVE_PS_FLASH_SPEC,
     &REACTIVE_TP_FLASH_SPEC,
     &REFERENCE_POTENTIALS_SPEC,
 ];

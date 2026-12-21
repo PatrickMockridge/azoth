@@ -332,6 +332,63 @@ def _heat_capacity(temperature: float, outcome: Any) -> float:
     return total
 
 
+def _entropy(temperature: float, outcome: Any) -> float:
+    """The system's total entropy, `sum_j n_j s_j` over the phases."""
+    import azoth
+    from azoth.eos import molar_enthalpy_entropy
+    from azoth.eos.components import from_names
+    from azoth.eos.reference._mixture_state import phase_state, reduced_parameters
+
+    mixture = from_names(NAMES, eos="srk")
+    reduced = reduced_parameters(mixture, temperature, 1.0e5)
+    ideal = _ideal_gas()
+    total = 0.0
+    assert outcome.solution is not None
+    for row in outcome.solution.phase_moles:
+        held = sum(row)
+        if held <= 0.0:
+            continue
+        composition = [moles / held for moles in row]
+        z = phase_state(reduced, mixture.kij, composition, liquid=False).z
+        state = molar_enthalpy_entropy(
+            mixture,
+            ideal,
+            azoth.ureg.Quantity(temperature, "K"),
+            azoth.ureg.Quantity(1.0, "bar"),
+            composition,
+            z,
+        )
+        total += held * float(state.s.to("J/(mol*K)").magnitude)
+    return total
+
+
+def test_the_ps_loop_finds_its_temperature_back() -> None:
+    """The entropy-specified round trip, in Python."""
+    from azoth.reactions.reference._reactive_ph_flash import PsState, solve_entropy_spec
+
+    def round_trip(flash_temperature: float, perturbed: float) -> tuple[float, int]:
+        from azoth.reactions.reference._rand_solver import PhaseFeed
+
+        reference = _driver(flash_temperature, [PhaseFeed(fractions=list(FEED), beta=1.0)] * 2)
+        specified = _entropy(flash_temperature, reference)
+
+        def inner(temperature: float) -> PsState:
+            outcome = _driver(temperature, [PhaseFeed(fractions=list(FEED), beta=1.0)] * 2)
+            return PsState(
+                iterations=outcome.total_iterations,
+                entropy=_entropy(temperature, outcome),
+                cp=_heat_capacity(temperature, outcome),
+            )
+
+        result = solve_entropy_spec(perturbed, specified, inner)
+        assert result.converged
+        return result.temperature, result.outer_iterations
+
+    recovered, _outer = round_trip(600.0, 500.0)
+    captured = 600.0000125181599
+    assert abs(recovered - captured) / captured < 1.0e-5, (recovered, captured)
+
+
 def test_the_ph_loop_finds_its_temperature_back() -> None:
     """The class's own round trip, in Python: the WGS equilibrium at 600 K sets the
     specification, the search starts from 500 K and has to come back.

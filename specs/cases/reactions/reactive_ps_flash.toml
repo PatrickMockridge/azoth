@@ -1,0 +1,29 @@
+model = "reactions.reactive_ps_flash"
+[[cases]]
+id = "wgs_ps_600k_the_capture_specification"
+tolerance = 1e-03
+source = "NeqSim master, the class's own entropy round trip: the water-gas shift brought to reactive equilibrium at 600 K and 1 bar, its entropy recorded, the temperature perturbed to 500 K, and the PS flash asked for the temperature back. The specification is the capture's `36.87564406709486 J/K`. The pass counts are path quantities and are not pinned."
+[cases.inputs]
+components = ["CO", "water", "CO2", "hydrogen"]
+T = 500.0
+P = 100000.0
+moles = [0.25, 0.25, 0.25, 0.25]
+entropy = 36.87564406709486
+max_phases = 2
+[cases.expected]
+temperature = 600.0000125181599
+converged = true
+[[cases]]
+id = "nr0_ps_methane_water"
+tolerance = 1e-04
+source = "`ReactiveFamilyProbe`'s `nr0-ps-methane-water`: a reactionless methane/water fluid at 280 K and 50 bar whose class delegates to the conventional PS flash because the maximum critical temperature exceeds the starting temperature. The entropy is the capture's `-77.08629682250098 J/K`, and the delegation returns the starting state's equilibrium temperature with one outer iteration and no inner iterations. The `1e-4 K` tolerance is the delegated `eos.ps_flash`'s own tolerance, not the reactive loop's."
+[cases.inputs]
+components = ["methane", "water"]
+T = 280.0
+P = 5000000.0
+moles = [0.5, 0.5]
+entropy = -77.08629682250098
+max_phases = 2
+[cases.expected]
+temperature = 300.00000000001376
+converged = true

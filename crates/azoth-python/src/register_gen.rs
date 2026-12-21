@@ -620,6 +620,7 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<crate::transport_gen::PyReactiveHybridEosGeFlashResult>()?;
     m.add_class::<crate::transport_gen::PyReactivePhFlashResult>()?;
     m.add_class::<crate::transport_gen::PyReactivePhaseEquilibriumResult>()?;
+    m.add_class::<crate::transport_gen::PyReactivePsFlashResult>()?;
     m.add_class::<crate::transport_gen::PyReactiveTpFlashResult>()?;
     m.add_class::<crate::transport_gen::PyReferencePotentialsResult>()?;
     m.add_class::<crate::transport_gen::PyIso6976Result>()?;
@@ -2381,6 +2382,7 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
         crate::wrappers_gen::reactive_phase_equilibrium,
         m
     )?)?;
+    m.add_function(wrap_pyfunction!(crate::reactions::reactive_ps_flash, m)?)?;
     m.add_function(wrap_pyfunction!(crate::reactions::reactive_tp_flash, m)?)?;
     m.add_function(wrap_pyfunction!(crate::reactions::reference_potentials, m)?)?;
     m.add_function(wrap_pyfunction!(crate::wrappers_gen::iso6976, m)?)?;

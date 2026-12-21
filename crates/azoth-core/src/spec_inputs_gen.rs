@@ -602,6 +602,7 @@
 //!   - specs/models/reactions/reactive_hybrid_eos_ge_flash.toml
 //!   - specs/models/reactions/reactive_ph_flash.toml
 //!   - specs/models/reactions/reactive_phase_equilibrium.toml
+//!   - specs/models/reactions/reactive_ps_flash.toml
 //!   - specs/models/reactions/reactive_tp_flash.toml
 //!   - specs/models/reactions/reference_potentials.toml
 //!   - specs/models/standards/iso6976.toml
@@ -10312,6 +10313,15 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
         "tolerance",
         "dimensionless",
     ),
+    (
+        "reactions.reactive_ps_flash",
+        "T",
+        "thermodynamic_temperature",
+    ),
+    ("reactions.reactive_ps_flash", "P", "pressure"),
+    ("reactions.reactive_ps_flash", "moles", "amount"),
+    ("reactions.reactive_ps_flash", "entropy", "heat_capacity"),
+    ("reactions.reactive_ps_flash", "max_phases", "dimensionless"),
     (
         "reactions.reactive_tp_flash",
         "T",

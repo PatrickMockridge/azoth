@@ -16,7 +16,7 @@ use azoth_reactions::databank::ReactionDataSource;
 use crate::errors::to_pyerr;
 use crate::transport_gen::{
     PyEquilibriumConstantResult, PyReactiveCo2BrinePhaseEquilibriumResult, PyReactivePhFlashResult,
-    PyReactiveTpFlashResult,
+    PyReactivePsFlashResult, PyReactiveTpFlashResult,
 };
 
 /// One reaction's equilibrium constant, its derivative and its heat of reaction.
@@ -153,5 +153,36 @@ pub fn reactive_ph_flash(
         max_phases as usize,
     )
     .map(|r| PyReactivePhFlashResult::from(&r))
+    .map_err(|e| to_pyerr(py, e))
+}
+
+/// The reactive PS flash: the temperature a specified total entropy asks for.
+#[pyfunction]
+#[pyo3(signature = (components, T, P, moles, entropy, max_phases, cubic = "srk"))]
+#[pyo3(text_signature = "(components, T, P, moles, entropy, max_phases, cubic = \"srk\")")]
+#[allow(clippy::too_many_arguments)] // one parameter per declared input, and there are seven
+#[allow(non_snake_case)] // `T` and `P` are the symbols in the flash's own name
+pub fn reactive_ps_flash(
+    py: Python<'_>,
+    components: Vec<String>,
+    T: f64,
+    P: f64,
+    moles: Vec<f64>,
+    entropy: f64,
+    max_phases: f64,
+    cubic: &str,
+) -> PyResult<PyReactivePsFlashResult> {
+    azoth_reactions::reactive_ps_flash::reactive_ps_flash(
+        &components,
+        cubic
+            .parse()
+            .map_err(pyo3::exceptions::PyValueError::new_err)?,
+        T,
+        P,
+        &moles,
+        entropy,
+        max_phases as usize,
+    )
+    .map(|r| PyReactivePsFlashResult::from(&r))
     .map_err(|e| to_pyerr(py, e))
 }
