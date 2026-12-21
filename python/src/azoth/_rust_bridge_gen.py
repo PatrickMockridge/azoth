@@ -561,6 +561,7 @@ from azoth.core.result import (
     ReactiveHybridEosGeFlashResult,
     ReactivePhaseEquilibriumResult,
     ReactivePhFlashResult,
+    ReactivePsFlashResult,
     ReactiveTpFlashResult,
     RealGasFannoReleaseResult,
     RealGasFannoReleaseStation,
@@ -1273,6 +1274,7 @@ __all__ = [
     "reactive_hybrid_eos_ge_flash",
     "reactive_ph_flash",
     "reactive_phase_equilibrium",
+    "reactive_ps_flash",
     "reactive_tp_flash",
     "real_gas_fanno_release",
     "reference_potentials",
@@ -16515,6 +16517,27 @@ def reactive_phase_equilibrium(components: list[str], source: str, phase: str, m
         max_element_residual=from_si(result.max_element_residual.magnitude_si, result.max_element_residual.unit),
         seed_applied=result.seed_applied,
         seed_moles=tuple(from_si(q.magnitude_si, q.unit) for q in result.seed_moles),
+        warnings=_warnings(result.warnings),
+    )
+
+
+def reactive_ps_flash(components: Sequence[str], T: Q, P: Q, moles: Sequence[Q], entropy: Q, max_phases: float, cubic: str | None=None) -> ReactivePsFlashResult:
+    """``reactions.reactive_ps_flash``, computed in Rust."""
+    spec = _models_gen.model("reactions.reactive_ps_flash")
+    result = _core.reactive_ps_flash(
+        list(components),
+        input_to_si(spec, "T", T),
+        input_to_si(spec, "P", P),
+        [input_to_si(spec, "moles", v) for v in moles],
+        input_to_si(spec, "entropy", entropy),
+        max_phases,
+        cubic if cubic is not None else "srk",
+    )
+    return ReactivePsFlashResult(
+        temperature=from_si(result.temperature.magnitude_si, result.temperature.unit),
+        converged=result.converged,
+        outer_iterations=result.outer_iterations,
+        total_inner_iterations=result.total_inner_iterations,
         warnings=_warnings(result.warnings),
     )
 

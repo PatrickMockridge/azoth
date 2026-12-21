@@ -1,0 +1,118 @@
+id = "reactions.reactive_ps_flash"
+name = "Reactive flash at fixed pressure and entropy"
+kind = "procedure"
+assumptions = [
+    "**the outer loop is a secant on `T`, with a `Cp/T` first step.** `solveEntropySpec` steps by the heat capacity over temperature first and interpolates the last two `(T, error)` pairs after that, bracketed on `[50, 5000] K` with a `50 K` step cap.",
+    "**the residual is the total entropy against the specification.** `error = (S - S_spec) / |S_spec|`, with `|S_spec|` floored at `1.0` below `1e-10`.",
+    "**the first-step derivative is `Cp/T`.** A magnitude below `1e-20` is replaced by `1.0` so the step cannot divide by zero.",
+    "**the specification is the fluid's total absolute entropy, J/K.** It is compared with the state's `system.getEntropy()` after the inner flash.",
+    "**the formation inventory is not involved.** An entropy specification has no thermochemical convention; the value is compared directly.",
+    "**SRK, and the vapour root on every phase**, for the reason `reactions.reactive_tp_flash` gives: the oracle's systems are `SystemSrkEos` and NeqSim's reactive phases are all `gas`-typed there.",
+    "**the initial temperature is an input and the answer can depend on it.** The loop is a secant, so a different start is a different path to the same answer.",
+    "**the outer pass count is a path quantity.** The capture takes 5 passes on the water-gas shift, and the same temperature is reached by a different count in another implementation; the count is reported rather than pinned.",
+    "**the inner flash is `reactions.reactive_tp_flash`**, whose own relaxations apply: a multiphase answer stops at `1e-4` rather than `1e-9`, so the entropy curve the outer loop walks is only as smooth as that tolerance.",
+    "**the convergence test is a bracket as well as a residual.** A bracket narrower than `1e-6 K` is accepted with the residual still above `1e-8`, so `converged` is true in a second way that the flag does not distinguish.",
+    "**`NR = 0` delegates to the conventional PS flash.** A reactionless, non-ionic fluid with `max(Tc) > T` calls `PSFlash` with the entropy and returns its temperature with one outer pass and no inner pass.",
+]
+references = [
+    "White, W. B.; Johnson, S. M.; Dantzig, G. B. (1958). \"Chemical Equilibrium in Complex Mixtures.\" The Journal of Chemical Physics 28(5), 751-755. DOI 10.1063/1.1744264. The non-stoichiometric solve the inner flash runs.",
+    "Smith, W. R.; Missen, R. W. (1982). \"Chemical Reaction Equilibrium Analysis: Theory and Algorithms.\" Wiley, New York.",
+    "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `flashops/reactiveflash/ReactiveMultiphasePHflash`: `solveEntropySpec` is the loop, `runInnerTPflash` the inner step, and `setEntropySpec` selects it.",
+    "`validation/neqsim/ReactiveFamilyProbe.java` and `captures/reactive_family_probe.tsv` - the oracle: the water-gas shift round trip through the entropy specification and the `NR = 0` PS delegation.",
+]
+[source]
+standard = "NeqSim master `ReactiveMultiphasePHflash`"
+edition = "`solveEntropySpec` ported as the loop, with the inner step left to `reactions.reactive_tp_flash` and the entropy to `azoth-eos`' `molar_enthalpy_entropy`. `NR = 0` delegates to `eos.ps_flash`."
+
+[source.neqsim]
+class = "ReactiveMultiphasePHflash"
+members = ["ReactiveMultiphasePHflash.solveEntropySpec"]
+commit = "c34cfa4f3757f773b46b68e1e37364e0f2e1f195"
+
+[algorithm]
+scheme = "ps_flash_secant_bisection"
+initialisation = "inner_reactive_flash"
+convergence = "absolute"
+tolerance = 1e-08
+max_iterations = 200
+[inputs]
+[inputs.components]
+type = "components"
+description = "the substances the fluid is made of, by name. **A charged one is refused**: the inner flash's phases are neutral."
+[inputs.cubic]
+type = "enum"
+values = ["srk", "pr"]
+optional = true
+description = "the cubic the fluid is flashed with, and the one its inner `reactions.reactive_tp_flash` is called with. **Omitted means `srk`**, which is what every captured row is and what the class flashes; `pr` is the cubic the process layer's streams carry."
+[inputs.T]
+unit = "K"
+description = "the temperature the search starts from. It is not a bound and not a guess at the answer: the loop is a secant, and where the entropy curve is not monotone the path decides which crossing is found."
+[inputs.P]
+unit = "Pa"
+description = "absolute pressure, held fixed while the temperature moves. It sets the state the cubic and the entropy are evaluated at."
+[inputs.moles]
+type = "vector"
+unit = "mol"
+length = "one per component"
+description = "the overall component amounts, the same input `reactions.reactive_tp_flash` takes. Not a composition and not renormalised."
+[inputs.entropy]
+unit = "J/K"
+description = "**the total entropy specification**: the class compares it with `system.getEntropy()` directly. For `NR = 0` it is passed to the conventional PS flash on a molar basis."
+[inputs.max_phases]
+unit = "dimensionless"
+description = "the inner flash's phase ceiling, passed through. Two is the captured states' own."
+[outputs]
+[outputs.temperature]
+unit = "K"
+description = "`getEquilibriumTemperature`: the temperature the loop stopped at."
+[outputs.converged]
+type = "boolean"
+description = "`isConverged`. **Also true where the *bracket* closed rather than the residual**, which the flag does not distinguish."
+[outputs.outer_iterations]
+unit = "dimensionless"
+description = "`getOuterIterations`: the temperature steps taken. **A path quantity**, reported rather than pinned."
+[outputs.total_inner_iterations]
+unit = "dimensionless"
+description = "`getTotalInnerIterations`: every inner flash's passes, summed over the outer loop. A path quantity too."
+[[valid_range]]
+quantity = "T"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute temperature; zero and below are not states"
+[[valid_range]]
+quantity = "P"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "an absolute pressure; zero and below are not states"
+[[valid_range]]
+quantity = "max_phases"
+min = 1
+min_inclusive = true
+severity = "error"
+rationale = "a phase ceiling below one is not a ceiling"
+[provenance.inputs]
+default = "caller"
+
+[provenance.outputs]
+default = "NeqSim ReactiveMultiphasePHflash.solveEntropySpec"
+
+[provenance.algorithm.convergence]
+source = "NeqSim ReactiveMultiphasePHflash.solveEntropySpec"
+
+[provenance.algorithm.initialisation]
+source = "NeqSim ReactiveMultiphasePHflash.solveEntropySpec"
+
+[provenance.algorithm.max_iterations]
+source = "NeqSim ReactiveMultiphasePHflash.solveEntropySpec"
+
+[provenance.algorithm.scheme]
+source = "NeqSim ReactiveMultiphasePHflash.solveEntropySpec"
+
+[provenance.algorithm.tolerance]
+source = "NeqSim ReactiveMultiphasePHflash.solveEntropySpec"
+
+[implementations]
+python = "azoth.reactions.reactive_ps_flash"
+rust = "azoth_reactions::reactive_ps_flash"

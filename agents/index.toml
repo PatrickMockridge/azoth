@@ -7882,6 +7882,19 @@ lead = "azoth-lead-core"
 skills = []
 
 [[id]]
+id = "reactions.reactive_ps_flash"
+name = "Reactive flash at fixed pressure and entropy"
+kind = "model"
+namespace = "reactions"
+summary = "Reactive flash at fixed pressure and entropy"
+summary_source = "name"
+verification = "partially_verified"
+source_standard = "NeqSim master `ReactiveMultiphasePHflash`"
+group = "core"
+lead = "azoth-lead-core"
+skills = []
+
+[[id]]
 id = "reactions.reactive_tp_flash"
 name = "Reactive flash at fixed temperature and pressure"
 kind = "model"

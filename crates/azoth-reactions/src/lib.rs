@@ -19,6 +19,7 @@
 //! * [`linalg`] - the exact rank and the LU solve those two rest on
 //! * [`reactive_tp_flash`] - the reactive flash stack as a model, over `azoth-eos`
 //! * [`reactive_ph_flash`] - that search as a model, over the same two
+//! * [`reactive_ps_flash`] - the entropy-specified sibling
 //! * [`ph_flash_loop`] - the temperature search itself, at fixed enthalpy
 
 pub mod amine_electrolyte_bubble_pressure;
@@ -46,6 +47,7 @@ pub mod reactive_hybrid_eos_ge_flash;
 pub mod reactive_ph_flash;
 pub mod reactive_phase;
 pub mod reactive_phase_equilibrium;
+pub mod reactive_ps_flash;
 pub mod reactive_stability;
 pub mod reactive_tp_flash;
 pub mod reference_potentials;

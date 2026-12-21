@@ -99,6 +99,9 @@ pub const MULTIPHASE_ERROR_TOLERANCE: f64 = 1.0e-4;
 /// `1e-8` when a charge row is present and `1e-4` when it is not.
 pub const MULTIPHASE_ELEMENT_TOLERANCE: f64 = 1.0e-4;
 
+/// The tighter element residual a multiphase solve accepts when any component is charged.
+pub const IONIC_ELEMENT_TOLERANCE: f64 = 1.0e-8;
+
 /// A component's ideal-gas heat-capacity polynomial and its two formation properties.
 ///
 /// The five coefficients are `Cp = A + B T + C T^2 + D T^3 + E T^4`, read from the component
@@ -429,7 +432,7 @@ pub fn solve(
     let mut stagnation = 0_u32;
     let mut window_residual = f64::MAX;
     let mut iterations_since_window = 0_u32;
-    let element_tolerance = MULTIPHASE_ELEMENT_TOLERANCE;
+    let element_tolerance = multiphase_element_tolerance(ions);
 
     let mut final_error = f64::MAX;
     let mut final_element = f64::MAX;
@@ -741,6 +744,15 @@ pub fn solve(
         converged,
         diis_steps,
     })
+}
+
+/// The element tolerance a multiphase solve accepts at its own iteration test.
+fn multiphase_element_tolerance(ions: Option<&IonicPhase>) -> f64 {
+    if ions.is_some() {
+        IONIC_ELEMENT_TOLERANCE
+    } else {
+        MULTIPHASE_ELEMENT_TOLERANCE
+    }
 }
 
 /// `recalcTotals`: the phase amounts from the moles, floored, and the total. The mole
@@ -1061,6 +1073,23 @@ mod tests {
         assert!(
             free.phase_moles[0][0] > 1.0e-9,
             "nothing pins it where no phase is a gas"
+        );
+    }
+
+    #[test]
+    fn ionic_facts_tighten_the_element_tolerance() {
+        let ions = IonicPhase {
+            is_ion: vec![true, false],
+            is_gas: vec![false, false],
+            ln_phi_ref: vec![0.0, 0.0],
+        };
+        assert_eq!(
+            multiphase_element_tolerance(Some(&ions)),
+            IONIC_ELEMENT_TOLERANCE
+        );
+        assert_eq!(
+            multiphase_element_tolerance(None),
+            MULTIPHASE_ELEMENT_TOLERANCE
         );
     }
 }

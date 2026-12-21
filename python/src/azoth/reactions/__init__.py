@@ -32,6 +32,7 @@ from azoth.core.result import (
     ReactiveHybridEosGeFlashResult,
     ReactivePhaseEquilibriumResult,
     ReactivePhFlashResult,
+    ReactivePsFlashResult,
     ReactiveTpFlashResult,
     ReferencePotentialsResult,
 )
@@ -51,6 +52,7 @@ __all__ = [
     "reactive_hybrid_eos_ge_flash",
     "reactive_ph_flash",
     "reactive_phase_equilibrium",
+    "reactive_ps_flash",
     "reactive_tp_flash",
     "reference_potentials",
 ]
@@ -66,6 +68,7 @@ _EQUILIBRIUM_CONSTANT = "reactions.equilibrium_constant"
 _REACTIVE_HYBRID_EOS_GE_FLASH = "reactions.reactive_hybrid_eos_ge_flash"
 _REACTIVE_PHASE_EQUILIBRIUM = "reactions.reactive_phase_equilibrium"
 _REACTIVE_PH_FLASH = "reactions.reactive_ph_flash"
+_REACTIVE_PS_FLASH = "reactions.reactive_ps_flash"
 _REACTIVE_TP_FLASH = "reactions.reactive_tp_flash"
 _REFERENCE_POTENTIALS = "reactions.reference_potentials"
 _KINETIC_RATE_LAW = "reactions.kinetic_rate_law"
@@ -435,6 +438,37 @@ def reactive_ph_flash(
         P=P,
         moles=list(moles),
         enthalpy=enthalpy,
+        max_phases=max_phases,
+        cubic=cubic,
+    )
+
+
+def reactive_ps_flash(
+    components: Sequence[str],
+    T: Q,
+    P: Q,
+    moles: Sequence[Q],
+    entropy: Q,
+    max_phases: float,
+    cubic: str | None = None,
+) -> ReactivePsFlashResult:
+    """The temperature at which a reactive fluid's entropy matches a specification.
+
+    ``entropy`` is the fluid's total absolute entropy, compared directly with the flashed
+    state. The pass counts are path quantities.
+
+    Raises:
+        InvalidInputError: for a charged component, a shape disagreement, or a component the
+            databank does not carry.
+
+    See :func:`azoth.reactions.reference.reactive_ps_flash`.
+    """
+    return resolve(_REACTIVE_PS_FLASH)(  # type: ignore[no-any-return]
+        components=list(components),
+        T=T,
+        P=P,
+        moles=list(moles),
+        entropy=entropy,
         max_phases=max_phases,
         cubic=cubic,
     )

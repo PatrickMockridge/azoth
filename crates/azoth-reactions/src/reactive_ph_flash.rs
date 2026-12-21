@@ -22,13 +22,14 @@
 //! enthalpy adds the inventory at their own composition before calling, which is the class's own
 //! arithmetic with the composition stated rather than assumed.
 
-use azoth_core::units::{kelvins, pascals};
+use azoth_core::units::{joules_per_mole, kelvins, pascals};
 use azoth_core::warning::Warning;
 use azoth_core::{AzothError, CalcResult, Result, apply_checks};
 use azoth_eos::databank::mixture_of;
 use azoth_eos::{Cubic, IdealGasModel, Mixture, RootSide, molar_enthalpy_entropy};
 
-use crate::databank::formation_properties;
+use crate::databank::{formation_properties, ionic_charge};
+use crate::formula_matrix::FormulaMatrix;
 use crate::model_gen;
 use crate::ph_flash_loop::{PhState, solve_enthalpy_spec};
 use crate::reactive_tp_flash::{ReactiveTpFlashResult, reactive_tp_flash};
@@ -130,6 +131,53 @@ pub fn reactive_ph_flash(
         formation.push(properties.enthalpy_of_formation);
     }
 
+    let mut has_ions = false;
+    for component in components {
+        match ionic_charge(component)? {
+            Some(charge) if charge != 0.0 => has_ions = true,
+            Some(_) => {}
+            None => {
+                return Err(AzothError::InvalidInput {
+                    field: "components".to_string(),
+                    reason: format!("the component databank has no row for `{component}`"),
+                });
+            }
+        }
+    }
+
+    let total_moles: f64 = moles.iter().sum();
+    if total_moles <= 0.0 {
+        return Err(AzothError::InvalidInput {
+            field: "moles".to_string(),
+            reason: "the feed holds no moles".to_string(),
+        });
+    }
+
+    let matrix = FormulaMatrix::build(components)?;
+    let could_have_vle = mixture
+        .components()
+        .iter()
+        .any(|component| component.tc.value > initial_temperature);
+    if matrix.independent_reactions() == 0 && !has_ions && could_have_vle {
+        let inventory: f64 = moles.iter().zip(&formation).map(|(n, d_hf)| n * d_hf).sum();
+        let composition: Vec<f64> = moles.iter().map(|n| n / total_moles).collect();
+        let sensible = (thermochemical_enthalpy - inventory) / total_moles;
+        let flashed = azoth_eos::ph_flash::ph_flash(
+            &mixture,
+            &ideal,
+            pascals(pressure),
+            joules_per_mole(sensible),
+            &composition,
+        )?;
+        return Ok(ReactivePhFlashResult {
+            temperature: flashed.temperature.value,
+            converged: true,
+            outer_iterations: 1,
+            total_inner_iterations: 0,
+            warnings,
+        });
+    }
+
     let components = components.to_vec();
     let moles = moles.to_vec();
     let mut inner = |temperature: f64| -> Result<PhState> {
@@ -141,7 +189,7 @@ pub fn reactive_ph_flash(
             &moles,
             max_phases,
         )?;
-        let (enthalpy, cp) = state_enthalpy(
+        let (enthalpy, _entropy, cp) = state_thermo(
             &mixture,
             &ideal,
             &outcome,
@@ -166,22 +214,23 @@ pub fn reactive_ph_flash(
     })
 }
 
-/// One flashed state's thermochemical enthalpy and its heat capacity.
+/// One flashed state's thermochemical enthalpy, entropy and heat capacity.
 ///
-/// Each phase's molar enthalpy is taken at its own composition and the cubic's vapour root, and
-/// weighted by its moles; the formation inventory is added over the same rows. The class's own
-/// `getFormationEnthalpyInventory` and `getThermochemicalEnthalpy` are this, one phase object at
-/// a time.
-fn state_enthalpy(
+/// Each phase's molar state is taken at its own composition and the cubic's vapour root, and
+/// weighted by its moles; the formation inventory is added to the enthalpy over the same rows.
+/// The class's own `getFormationEnthalpyInventory` and `getThermochemicalEnthalpy` are this,
+/// one phase object at a time.
+pub(crate) fn state_thermo(
     mixture: &Mixture,
     ideal: &IdealGasModel,
     outcome: &ReactiveTpFlashResult,
     temperature: f64,
     pressure: f64,
     formation: &[f64],
-) -> Result<(f64, f64)> {
+) -> Result<(f64, f64, f64)> {
     let reduced = mixture.reduced_parameters(kelvins(temperature), pascals(pressure))?;
     let mut sensible = 0.0_f64;
+    let mut entropy = 0.0_f64;
     let mut heat_capacity = 0.0_f64;
     let mut inventory = 0.0_f64;
 
@@ -203,10 +252,11 @@ fn state_enthalpy(
             z,
         )?;
         sensible += total * state.h.value;
+        entropy += total * state.s.value;
         heat_capacity += total * state.cp.value;
         for (moles, d_hf) in row.iter().zip(formation) {
             inventory += moles * d_hf;
         }
     }
-    Ok((sensible + inventory, heat_capacity))
+    Ok((sensible + inventory, entropy, heat_capacity))
 }

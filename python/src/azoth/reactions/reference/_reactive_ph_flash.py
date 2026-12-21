@@ -168,3 +168,103 @@ def reactive_ph_flash(
             break
 
     return PhFlashOutcome(temperature, converged, outer_iterations, total_inner_iterations)
+
+
+class PsState(NamedTuple):
+    """What one pass of the entropy-specified inner flash answers with."""
+
+    #: The flash's own passes at this temperature, which the loop reports summed.
+    iterations: int
+    #: The state's total entropy, J/K.
+    entropy: float
+    #: The state's heat capacity at constant pressure, J/K.
+    cp: float
+
+
+def solve_entropy_spec(
+    initial_temperature: float,
+    entropy_spec: float,
+    inner: Callable[[float], PsState],
+) -> PhFlashOutcome:
+    """``solveEntropySpec``: the same secant-with-bisection loop with ``S(T) - S_spec`` and
+    a ``Cp/T`` first step."""
+    absolute_spec = abs(entropy_spec)
+    if absolute_spec < 1.0e-10:
+        absolute_spec = 1.0
+
+    def residual(state: PsState) -> float:
+        return (state.entropy - entropy_spec) / absolute_spec
+
+    state = inner(initial_temperature)
+    total_inner_iterations = state.iterations
+    temperature = initial_temperature
+    error = residual(state)
+
+    if abs(error) < TOL:
+        return PhFlashOutcome(temperature, True, 0, total_inner_iterations)
+
+    low = T_MIN
+    high = T_MAX
+    if error > 0.0:
+        high = temperature
+    else:
+        low = temperature
+
+    previous_temperature = temperature
+    previous_error = math.nan
+    converged = False
+    outer_iterations = 0
+
+    for iteration in range(MAX_OUTER_ITERATIONS):
+        outer_iterations = iteration + 1
+        has_bracket = low > T_MIN and high < T_MAX
+
+        def newton(temperature: float, state: PsState = state) -> float:
+            cp_over_t = state.cp / temperature
+            if abs(cp_over_t) < 1.0e-20:
+                cp_over_t = 1.0
+            return temperature - (state.entropy - entropy_spec) / cp_over_t
+
+        if (
+            iteration == 0
+            or math.isnan(previous_error)
+            or abs(temperature - previous_temperature) < 1.0e-12
+        ):
+            following = newton(temperature)
+        else:
+            slope = (error - previous_error) / (temperature - previous_temperature)
+            following = temperature - error / slope if abs(slope) > 1.0e-30 else newton(temperature)
+
+        if abs(following - temperature) > MAX_TEMPERATURE_STEP:
+            following = temperature + math.copysign(MAX_TEMPERATURE_STEP, following - temperature)
+        if has_bracket and (following <= low or following >= high):
+            following = 0.5 * (low + high)
+        following = max(T_MIN, min(T_MAX, following))
+
+        if abs(following - temperature) < 1.0e-12:
+            following = (
+                0.5 * (low + high) if has_bracket else temperature + (-1.0 if error > 0.0 else 1.0)
+            )
+
+        previous_temperature = temperature
+        previous_error = error
+
+        state = inner(following)
+        total_inner_iterations += state.iterations
+        temperature = following
+        error = residual(state)
+
+        if error > 0.0 and temperature < high:
+            high = temperature
+        elif error < 0.0 and temperature > low:
+            low = temperature
+
+        if abs(error) < TOL:
+            converged = True
+            break
+        has_bracket = low > T_MIN and high < T_MAX
+        if has_bracket and (high - low) < BRACKET_TOLERANCE:
+            converged = True
+            break
+
+    return PhFlashOutcome(temperature, converged, outer_iterations, total_inner_iterations)

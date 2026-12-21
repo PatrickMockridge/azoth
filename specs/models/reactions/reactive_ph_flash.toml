@@ -13,17 +13,18 @@ assumptions = [
     "**the outer pass count is a path quantity.** The capture takes 3 passes where this port takes 2 on the water-gas shift, and 8 against 11 at 1000 K - the same temperature either way, arrived at along a different path. It is reported and not pinned.",
     "**the inner flash is `reactions.reactive_tp_flash`**, whose own relaxations apply: a multiphase answer stops at `1e-4` rather than `1e-9`, so the enthalpy curve the outer loop walks is only as smooth as that tolerance.",
     "**the convergence test is a bracket as well as a residual.** A bracket narrower than `1e-6 K` is accepted with the residual still above `1e-8`, so `converged` is true in a second way that the flag does not distinguish.",
+    "**`NR = 0` delegates to the conventional PH flash.** A reactionless, non-ionic fluid with `max(Tc) > T` calls `PHflash` with the sensible enthalpy and returns its temperature with one outer pass and no inner pass.",
 ]
 references = [
     "Michelsen, M. L. (1987). \"Multiphase isenthalpic and isentropic flash algorithms.\" Fluid Phase Equilibria 33(1), 13-27. DOI 10.1016/0378-3812(87)87022-5. The reference the class's docstring cites and its code does not follow.",
     "White, W. B.; Johnson, S. M.; Dantzig, G. B. (1958). \"Chemical Equilibrium in Complex Mixtures.\" The Journal of Chemical Physics 28(5), 751-755. DOI 10.1063/1.1744264. The non-stoichiometric solve the inner flash runs.",
     "Smith, W. R.; Missen, R. W. (1982). \"Chemical Reaction Equilibrium Analysis: Theory and Algorithms.\" Wiley, New York.",
     "NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `flashops/reactiveflash/ReactiveMultiphasePHflash`: `solveEnthalpySpec` is the loop, `runInnerTPflash` the inner step, and the two enthalpy readers the thermochemical convention.",
-    "`validation/neqsim/ReactivePhFlashProbe.java` and `captures/reactive_ph_flash_probe.tsv` - the oracle: three round trips, the recovered temperatures, and the class's own formation inventory.",
+    "`validation/neqsim/ReactivePhFlashProbe.java` and `captures/reactive_ph_flash_probe.tsv` - the oracle: three round trips, the recovered temperatures, and the class's own formation inventory. `ReactiveFamilyProbe.java` and `captures/reactive_family_probe.tsv` add the `NR = 0` delegation row.",
 ]
 [source]
 standard = "NeqSim master `ReactiveMultiphasePHflash`"
-edition = "`solveEnthalpySpec` ported as the loop, with the inner step left to `reactions.reactive_tp_flash` and the enthalpy to `azoth-eos`' `molar_enthalpy_entropy`. The entropy-specified variant and the `NR = 0` delegation to a standard PH flash are owed, and `ROADMAP.md` names both."
+edition = "`solveEnthalpySpec` ported as the loop, with the inner step left to `reactions.reactive_tp_flash` and the enthalpy to `azoth-eos`' `molar_enthalpy_entropy`. `NR = 0` delegates to `eos.ph_flash`; the entropy-specified variant is `reactions.reactive_ps_flash`."
 
 [source.neqsim]
 class = "ReactiveMultiphasePHflash"
@@ -39,7 +40,7 @@ max_iterations = 200
 [inputs]
 [inputs.components]
 type = "components"
-description = "the substances the fluid is made of, by name. **A charged one is refused**: the inner flash's phases are neutral, and `ROADMAP.md` names the ionic branch it owes."
+description = "the substances the fluid is made of, by name. **A charged one is refused**: the inner flash's phases are neutral."
 [inputs.cubic]
 type = "enum"
 values = ["srk", "pr"]

@@ -24,10 +24,13 @@ from azoth.core.result import ReactivePhFlashResult
 from azoth.core.units import Q, from_si, input_to_si
 from azoth.core.warnings import Warning
 from azoth.eos import IdealGasModel, molar_enthalpy_entropy
+from azoth.eos import ph_flash as eos_ph_flash
 from azoth.eos.components import entry, from_names
 from azoth.reactions.reference import _tables
+from azoth.reactions.reference._linalg import rank_of_integer_matrix
 from azoth.reactions.reference._reactive_ph_flash import PhState
 from azoth.reactions.reference._reactive_ph_flash import reactive_ph_flash as loop
+from azoth.reactions.reference.reactive_tp_flash import _element_matrix
 from azoth.reactions.reference.reactive_tp_flash import reactive_tp_flash as tp_flash
 
 __all__ = ["reactive_ph_flash"]
@@ -124,6 +127,21 @@ def reactive_ph_flash(
     if not moles:
         raise InvalidInputError("moles", "the feed holds no component")
     specified = input_to_si(spec, "enthalpy", enthalpy)
+    amounts = [_si(spec, "moles", value) for value in moles]
+    total_moles = sum(amounts)
+    if total_moles <= 0.0:
+        raise InvalidInputError("moles", "the feed holds no moles")
+
+    charges = []
+    for name in components:
+        charge = _tables.ionic_charge(name)
+        if charge is None:
+            raise InvalidInputError(
+                "components",
+                f"`{name}` has no row in the component databank, so its charge is unknown",
+            )
+        charges.append(charge)
+    has_ions = any(charge != 0.0 for charge in charges)
 
     fluid = from_names(list(components), eos="srk" if cubic is None else cubic)
     coefficients = []
@@ -152,6 +170,31 @@ def reactive_ph_flash(
         cp_d=tuple(c[3] for c in coefficients),
         cp_e=tuple(c[4] for c in coefficients),
     )
+
+    if not has_ions:
+        matrix = _element_matrix(list(components))
+        independent_reactions = len(components) - rank_of_integer_matrix(matrix)
+        could_have_vle = any(
+            component.Tc.to("K").magnitude > temperature for component in fluid.components
+        )
+        if independent_reactions == 0 and could_have_vle:
+            inventory = sum(amount * d_hf for amount, d_hf in zip(amounts, formation, strict=True))
+            composition = [amount / total_moles for amount in amounts]
+            sensible = (specified - inventory) / total_moles
+            flashed = eos_ph_flash(
+                fluid,
+                ideal,
+                _quantity(pressure, "Pa"),
+                _quantity(sensible, "J/mol"),
+                composition,
+            )
+            return ReactivePhFlashResult(
+                temperature=flashed.T,
+                converged=True,
+                outer_iterations=1,
+                total_inner_iterations=0,
+                warnings=tuple(warnings),
+            )
 
     def inner(trial: float) -> PhState:
         """The inner flash at a trial temperature: its passes, its thermochemical enthalpy
