@@ -1305,7 +1305,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.eos_cg_vu_flash': {
         "calc_id": 'eos.eos_cg_vu_flash',
         "name": 'Pure-component EOS-CG volume-internal-energy flash',
-        "spec": {'path': 'specs/models/eos/eos_cg_vu_flash.toml', 'sha256': 'd3fb047c36500ce3d6af70441729c3cb166e6d7609006802fc16744f46764af4'},
+        "spec": {'path': 'specs/models/eos/eos_cg_vu_flash.toml', 'sha256': '56008819096007443a2d4faaeb2849ae88f60057275d6e5ed646e0d082c85ca6'},
         "code": [{'path': 'python/src/azoth/eos/reference/eos_cg_vu_flash.py', 'sha256': '7debe4fefb61c510978c9e5d8863fb0640a4a1f065f2c1a70a7924d4795da023'}, {'path': 'crates/azoth-eos/src/eos_cg_vu_flash.rs', 'sha256': '79804b3a58f89ae061ee3c17b2239d5ae6d9592866f9701dabd42a035467d842'}],
         "source": 'Gernert, J.; Span, R. (2016)',
         "verification": 'partially_verified',
@@ -2625,7 +2625,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.ph_flash_vega': {
         "calc_id": 'eos.ph_flash_vega',
         "name": 'Vega single-phase pressure-enthalpy flash',
-        "spec": {'path': 'specs/models/eos/ph_flash_vega.toml', 'sha256': '301ff981cccea3ab0cfc5c7b64197223e355a99cd4805594c1ccfcece669940b'},
+        "spec": {'path': 'specs/models/eos/ph_flash_vega.toml', 'sha256': '2c99bcc5b20ff7d35e01a65b2e6160f194af46cac0fd9520bf18f1b40dd921c9'},
         "code": [{'path': 'python/src/azoth/eos/reference/ph_flash_vega.py', 'sha256': '2bd05530ac2b00497e665bdc03c430f6de6f8ebaa2940fc21e990f7539bf59cf'}, {'path': 'crates/azoth-eos/src/ph_flash_vega.rs', 'sha256': 'c8614bd487cb4443e66645bdb5c264596dfabe337392330b38748e3f4b6f1057'}],
         "source": 'Ortiz-Vega et al. (2013)',
         "verification": 'partially_verified',
@@ -2977,7 +2977,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'eos.ps_flash_vega': {
         "calc_id": 'eos.ps_flash_vega',
         "name": 'Vega single-phase pressure-entropy flash',
-        "spec": {'path': 'specs/models/eos/ps_flash_vega.toml', 'sha256': '3d6f27c0bdbf1842cc94ad97bf95aa6aadcee860fcaeb455f6e2b58138844681'},
+        "spec": {'path': 'specs/models/eos/ps_flash_vega.toml', 'sha256': '313db1a8ab523135bda0a0e5638ea637aba3147de431e9b9d5b36af83eee74cd'},
         "code": [{'path': 'python/src/azoth/eos/reference/ps_flash_vega.py', 'sha256': 'cb8123d975df00d390651e02aded1fac68611b8ed7f9a2f9760f08bb02ff68da'}, {'path': 'crates/azoth-eos/src/ps_flash_vega.rs', 'sha256': '34f3fa247873b59b1819ab96a3ad5b74598f1c4e19bb4f669d0dabc75f89c04e'}],
         "source": 'Ortiz-Vega et al. (2013)',
         "verification": 'partially_verified',
@@ -5375,8 +5375,8 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
     'process.lng_heat_exchanger': {
         "calc_id": 'process.lng_heat_exchanger',
         "name": 'LNG heat exchanger',
-        "spec": {'path': 'specs/models/process/lng_heat_exchanger.toml', 'sha256': '1b1bc4c523dd0feff1f896dc9a5a20b20e70afe7f13f5807df220c8079376165'},
-        "code": [{'path': 'python/src/azoth/process/reference/lng_heat_exchanger.py', 'sha256': 'd4bba163cc659b1fb9899601303408742fd513e8a2c783c5176b23fa7f4bf6aa'}, {'path': 'crates/azoth-process/src/models/lng_heat_exchanger.rs', 'sha256': '1c08deb772f6b265e959168c87bd53a6d438aa400b517c0e192f051d3c8de50d'}],
+        "spec": {'path': 'specs/models/process/lng_heat_exchanger.toml', 'sha256': 'f40531cf6b5a9c1789a01c45bc523656ee84de3b542e7988d6331769a83344be'},
+        "code": [{'path': 'python/src/azoth/process/reference/lng_heat_exchanger.py', 'sha256': 'f17d69786331d685d702ce5406f36796ecaafb7005c40b9853eab58e3e27c74f'}, {'path': 'crates/azoth-process/src/models/lng_heat_exchanger.rs', 'sha256': '3e31a0694860adf592fce83f3151214bddfc9ff5781fc1f357da3ae5735b0ddf'}],
         "source": 'NeqSim process/equipment/heatexchanger/LNGHeatExchanger.java',
         "verification": 'partially_verified',
         "validation_cases": 0,
@@ -6014,7 +6014,7 @@ PROVENANCE: Final[dict[str, dict[str, Any]]] = {
         "calc_id": 'process.simple_teg_absorber',
         "name": 'Simple TEG absorber',
         "spec": {'path': 'specs/models/process/simple_teg_absorber.toml', 'sha256': 'b50ad7561c045c325484e2953749843d6c9a23cfc4b9b9d120c297e5a9c13d4c'},
-        "code": [{'path': 'python/src/azoth/process/reference/simple_teg_absorber.py', 'sha256': '801eaaeeb970025488ca9e9d253996cac1f06433d0f5ee7a84ad38cb41e13047'}, {'path': 'crates/azoth-process/src/models/simple_teg_absorber.rs', 'sha256': '752919ac2613cd5fc76d30b14ab6fe07fd3bbbe211ce5c08210cc9ed17986e45'}],
+        "code": [{'path': 'python/src/azoth/process/reference/simple_teg_absorber.py', 'sha256': 'bfe80446f6686ce548e092bb929b66c118b455e6636e2d58db4eca3f575405d0'}, {'path': 'crates/azoth-process/src/models/simple_teg_absorber.rs', 'sha256': '752919ac2613cd5fc76d30b14ab6fe07fd3bbbe211ce5c08210cc9ed17986e45'}],
         "source": 'NeqSim process/equipment/absorber/SimpleTEGAbsorber.java',
         "verification": 'partially_verified',
         "validation_cases": 0,

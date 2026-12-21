@@ -5,12 +5,13 @@
 //! converts the SI boundary to the class's Celsius and bara, and maps the outcome back.
 
 use azoth_core::units::{Pressure, ThermodynamicTemperature, kelvins, pascals};
-use azoth_core::{AzothError, Result, Warning};
+use azoth_core::{AzothError, Result, Warning, apply_checks};
 use azoth_eos::Cubic;
 use serde::Serialize;
 
 use crate::executor::json::warnings as wire_warnings;
 use crate::kernels::lng_heat_exchanger::{self as kernel, Cooldown, FinGeometry, Settings};
+use crate::model_gen;
 
 /// One inlet stream, as the spec's `LngStream` row.
 #[derive(Debug, Clone, Default, PartialEq)]
@@ -291,6 +292,15 @@ pub fn lng_heat_exchanger(
     cooldown_hours: Option<f64>,
     mercury_ppb: Option<f64>,
 ) -> Result<LngHeatExchangerResult> {
+    let mut warnings = Vec::new();
+    apply_checks(
+        model_gen::LNG_HEAT_EXCHANGER_SPEC.input_checks(),
+        |quantity| match quantity {
+            "temperature_approach" => temperature_approach,
+            _ => None,
+        },
+        &mut warnings,
+    )?;
     let cubic = match eos {
         "srk" => Cubic::Srk,
         "pr" => Cubic::Pr,
@@ -440,6 +450,7 @@ pub fn lng_heat_exchanger(
         settings: &settings,
     };
     let outcome = kernel::run(&request)?;
+    warnings.extend(outcome.warnings);
 
     Ok(LngHeatExchangerResult {
         duty: outcome.duty_w,
@@ -553,6 +564,6 @@ pub fn lng_heat_exchanger(
         mercury_risk_present: outcome.mercury_risk_present,
         mercury_risk_message: outcome.mercury_risk_message,
         exchanger_type: outcome.exchanger_type,
-        warnings: outcome.warnings,
+        warnings,
     })
 }

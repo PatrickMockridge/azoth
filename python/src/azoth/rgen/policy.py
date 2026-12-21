@@ -44,6 +44,7 @@ DIAGNOSTIC_FIELDS: Final[frozenset[str]] = frozenset(
         "max_log_fugacity_residual",
         "max_material_balance_residual",
         "max_reaction_log_residual",
+        "mercury_retained",
         "maximum_complementarity_violation",
         "maximum_ion_balance_residual",
         "net_charge_moles",

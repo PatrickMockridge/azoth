@@ -211,6 +211,15 @@ fn cpa_phase_with_mode(
             ),
         ));
     }
+    if let Some(bad) = z.iter().position(|value| !value.is_finite()) {
+        return Err(AzothError::invalid_input(
+            "z",
+            format!(
+                "z[{bad}] is {} but every mole fraction must be finite",
+                z[bad]
+            ),
+        ));
+    }
     let sum: f64 = z.iter().sum();
     if (sum - 1.0).abs() > 1.0e-9 {
         return Err(AzothError::invalid_input(
