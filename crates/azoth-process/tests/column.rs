@@ -1308,13 +1308,11 @@ fn divergence_row(label: &str) -> azoth_process::kernels::distillation_column::C
 
 /// **The control, at this pin, is a measured divergence rather than a settle.**
 ///
-/// The `0.6` endpoint used to be the row this port reproduced, so one pass from it was the
-/// instrument's floor. At `118d9af` the target's `0.6` row has moved to its own fixed point:
-/// the ends and tray 1 still settle (`0` and `5.8e-7` K), and trays 2, 3 and 4 move
-/// `4.8909`, `16.1496` and `13.4052` K - the same `10`-`180` per cent divergence
-/// `_MURPHREE_DIVERGENCE` records for this column. The control therefore measures the
-/// distance the target's `0.6` endpoint still has to travel under this port's map, and the
-/// `0.85` reading below is the second measurement on the same instrument.
+/// At `c34cfa4` the target's `0.6` endpoint is still away from a fixed point of this port's
+/// map: the ends settle (`0` K), while trays 1, 2, 3 and 4 move `1.6144`, `-4.8417`,
+/// `-13.8327` and `-10.4587` K. The control measures the distance the target's `0.6`
+/// endpoint still has to travel under this port's map, and the `0.85` reading below is the
+/// second measurement on the same instrument.
 #[test]
 fn the_0_6_control_records_where_the_targets_fixed_point_sits() {
     let before = capture_row("process_column_divergence.tsv", "divergence_0_6");
@@ -1330,14 +1328,15 @@ fn the_0_6_control_records_where_the_targets_fixed_point_sits() {
             )
         })
         .collect();
-    // The ends are uncorrected and tray 1 reads a reboiler that has not moved.
+    // The ends are uncorrected; every interior tray, tray 1 included, moves away from
+    // the target's endpoint under this port's map.
     assert!(moved[0].1.abs() < 1.0e-10, "tray 0 is the reboiler");
     assert!(moved[5].1.abs() < 1.0e-10, "tray 5 is the condenser");
-    assert!(moved[1].1.abs() < 1.0e-4, "tray 1 has not moved");
     for (index, expected) in [
-        (2, -4.8908697069279015),
-        (3, -16.14957621050297),
-        (4, -13.40524244041086),
+        (1, 1.61444909737736),
+        (2, -4.841725934428553),
+        (3, -13.832684887049083),
+        (4, -10.458686575732315),
     ] {
         assert!(
             (moved[index].1 - expected).abs() < 1.0e-3,
@@ -1348,8 +1347,8 @@ fn the_0_6_control_records_where_the_targets_fixed_point_sits() {
 }
 
 /// **The `0.85` reading, pre-registered.** The target's `0.85` endpoint is one pass from this
-/// port's fixed point; the first interior tray to move is where the two maps part, and the
-/// ends are the correction's own guard.
+/// port's fixed point; every interior tray moves where the two maps part, and the ends are the
+/// correction's own guard.
 #[test]
 fn neqsims_0_85_endpoint_under_one_pass_of_this_ports_map() {
     let before = capture_row("process_column_divergence.tsv", "divergence_0_85");
@@ -1365,18 +1364,18 @@ fn neqsims_0_85_endpoint_under_one_pass_of_this_ports_map() {
         }
     }
     // **The localisation is the result, so it is asserted and not printed.** Measured on the
-    // `0.85` row: `{2: -2.729838753187437, 3: -9.834727741719178,
-    // 4: -10.188776101788562}` and nothing on trays 0, 1 or 5. Tray 1 sits inside the
-    // `1e-4` band at this pin, so the first interior tray where the maps part is tray 2.
+    // `0.85` row at `c34cfa4`: every interior tray moves, tray 1 by `0.5717` K and trays 2,
+    // 3 and 4 by `-1.0316`, `-4.0266` and `-4.2836` K.
     let expected = [
-        (2_usize, -2.729838753187437_f64),
-        (3, -9.834727741719178),
-        (4, -10.188776101788562),
+        (1_usize, 0.5716502855641465_f64),
+        (2, -1.031553249081412),
+        (3, -4.0266256079698906),
+        (4, -4.283605639857797),
     ];
     let seen: Vec<usize> = moved.iter().map(|(index, _, _)| *index).collect();
     assert_eq!(
         seen,
-        vec![2, 3, 4],
+        vec![1, 2, 3, 4],
         "the moving interior trays; the ends are uncorrected: {moved:?}"
     );
     for (index, delta) in &expected {

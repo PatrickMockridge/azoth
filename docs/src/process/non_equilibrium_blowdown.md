@@ -87,7 +87,7 @@ checked against one.
 
 | Case | Inputs | Expected |
 |---|---|---|
-| `fire_exposed_two_phase` | components = ['methane', 'propane', 'n-butane'], initial_z = [0.6, 0.2, 0.2], initial_t = 280.0, initial_p = 5000000.0, vessel_volume = 10.0, orifice_diameter = 0.012, discharge_coefficient = 0.85, back_pressure = 100000.0, fire_flame_temperature = 1200.0, fire_exposed_area = 20.0, wall_mass = 4000.0, wall_specific_heat = 470.0, inside_gas_coefficient = 50.0, interfacial_coefficient = 80.0, interfacial_area = 4.0, latent_heat = 350000.0, time_step = 1.0, max_time = 20.0, stop_pressure = 300000.0 | initial_pressure = 5000000.0, flash_fallback_count = 0.0, final_gas_temperature = 277.59753549478376, final_liquid_temperature = 279.65720995478966, max_temperature_bifurcation = 0.0, recorded_points = 21.0 |
+| `fire_exposed_two_phase` | components = ['methane', 'propane', 'n-butane'], initial_z = [0.6, 0.2, 0.2], initial_t = 280.0, initial_p = 5000000.0, vessel_volume = 10.0, orifice_diameter = 0.012, discharge_coefficient = 0.85, back_pressure = 100000.0, fire_flame_temperature = 1200.0, fire_exposed_area = 20.0, wall_mass = 4000.0, wall_specific_heat = 470.0, inside_gas_coefficient = 50.0, interfacial_coefficient = 80.0, interfacial_area = 4.0, latent_heat = 350000.0, time_step = 1.0, max_time = 20.0, stop_pressure = 300000.0 | initial_pressure = 5000000.0, flash_fallback_count = 0.0, final_gas_temperature = 277.61535900827266, final_liquid_temperature = 279.99644528657683, max_temperature_bifurcation = 0.0, recorded_points = 21.0 |
 
 ## How far this is checked
 **`partially_verified`** — exercised against expectations pinned in its own spec, with no independent oracle recorded for it - **the normal case rather than a defect**.

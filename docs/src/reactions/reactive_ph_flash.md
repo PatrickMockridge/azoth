@@ -56,8 +56,8 @@ not an equation, and both implementations read it from here.
 
 - **the outer loop is a secant on `T`, and its docstring says it is a Newton on `1/T`.** `solveEnthalpySpec` steps by the heat capacity first and interpolates the last two `(T, error)` pairs after that, bracketed on `[50, 5000] K`. `1/T` is in the comments only.
 - **and the `1/T` derivative the docstring describes is dead code.** `computeEnthalpyDerivative` computes `dQ/d(1/T) = -T**2 Cp / |H_spec|` and is called from nowhere in the file. The class carries the derivative for a loop it does not run.
-- **the class's enthalpy counts the fluid twice.** The two phase objects its constructor leaves each report the whole fluid's moles, so `getEnthalpy()` and `getFormationEnthalpyInventory()` both sum it twice - the same bookkeeping the TP flash's Gibbs measure doubles.
-- **and the factor cancels.** The residual is `(H_T + inv_T - H_spec - inv_0) / |H_0|` and both halves of it carry the two, so the loop's answer and its path are unaffected. The capture's `-364017.4239 J` is twice the fluid's own `-182008.71`, which is what the case below states.
+- **the feed inventory is counted once.** The constructor reads the overall feed's component amounts for its formation inventory, so `getEnthalpy()` and `getFormationEnthalpyInventory()` do not double the fluid's moles.
+- **the specification is the fluid's own thermochemical enthalpy.** The capture's sensible enthalpy and formation inventory sum to `-182019.0365 J` at 600 K, which is the number the case below states.
 - **the specification here is thermochemical, and the caller states it.** NeqSim's `getEnthalpy()` is a sensible enthalpy without the formation enthalpies; the class's constructor adds the inventory `sum n_i dHf_i` at the system's composition when it is built, which its own test flashes first.
 - **a model has no system to read that composition from**, so this takes the thermochemical specification directly and adds nothing. A caller with a sensible enthalpy adds the inventory at their own composition first, which is the class's arithmetic with the composition stated rather than assumed.
 - **SRK, and the vapour root on every phase**, for the reason `reactions.reactive_tp_flash` gives: the oracle's systems are `SystemSrkEos` and NeqSim's reactive phases are all `gas`-typed there.
@@ -70,8 +70,8 @@ not an equation, and both implementations read it from here.
 
 | Case | Inputs | Expected |
 |---|---|---|
-| `wgs_600k_the_capture_specification_halved` | components = ['CO', 'water', 'CO2', 'hydrogen'], T = 500.0, P = 100000.0, moles = [0.25, 0.25, 0.25, 0.25], enthalpy = -182008.71195353585, max_phases = 2 | temperature = 600.0000397583285, converged = True |
-| `wgs_600k_the_round_trip_on_pr` | components = ['CO', 'water', 'CO2', 'hydrogen'], T = 500.0, P = 100000.0, moles = [0.25, 0.25, 0.25, 0.25], enthalpy = -182009.96741333907, max_phases = 2, cubic = pr | temperature = 600.0, converged = True |
+| `wgs_600k_the_capture_specification` | components = ['CO', 'water', 'CO2', 'hydrogen'], T = 500.0, P = 100000.0, moles = [0.25, 0.25, 0.25, 0.25], enthalpy = -182019.03654417783, max_phases = 2 | temperature = 600.0, converged = True |
+| `wgs_600k_the_round_trip_on_pr` | components = ['CO', 'water', 'CO2', 'hydrogen'], T = 500.0, P = 100000.0, moles = [0.25, 0.25, 0.25, 0.25], enthalpy = -182020.28397794135, max_phases = 2, cubic = pr | temperature = 600.0, converged = True |
 
 ## How far this is checked
 **`partially_verified`** — exercised against expectations pinned in its own spec, with no independent oracle recorded for it - **the normal case rather than a defect**.

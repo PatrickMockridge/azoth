@@ -252,6 +252,7 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<crate::transport_gen::PyParahydrogenNormalConversionHeatResult>()?;
     m.add_class::<crate::transport_gen::PyParahydrogenSolidPhaseResult>()?;
     m.add_class::<crate::transport_gen::PyPcsaftRahmatPhaseResult>()?;
+    m.add_class::<crate::transport_gen::PyPcsaftaPhaseResult>()?;
     m.add_class::<crate::transport_gen::PyPfctMod86ViscosityResult>()?;
     m.add_class::<crate::transport_gen::PyPhFlashResult>()?;
     m.add_class::<crate::transport_gen::PyPhFlashSingleCompResult>()?;
@@ -1490,6 +1491,7 @@ pub(crate) fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
         crate::wrappers_gen::pcsaft_rahmat_phase,
         m
     )?)?;
+    m.add_function(wrap_pyfunction!(crate::wrappers_gen::pcsafta_phase, m)?)?;
     m.add_function(wrap_pyfunction!(
         crate::wrappers_gen::pfct_mod86_viscosity,
         m

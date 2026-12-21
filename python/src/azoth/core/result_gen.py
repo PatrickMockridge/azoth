@@ -5962,6 +5962,31 @@ class PcsaftRahmatPhaseResult(_HasWarnings):
 
 
 @dataclass(frozen=True, slots=True, eq=False)
+class PcsaftaPhaseResult(_HasWarnings):
+    """Result of ``eos.pcsafta_phase``."""
+
+    CALC_ID: ClassVar[str] = "eos.pcsafta_phase"
+
+    #: the compressibility factor at the chosen root
+    z_factor: float
+
+    #: the fugacity coefficients, as logarithms, at the chosen root
+    ln_phi: tuple[float, ...]
+
+    #: the molar volume at the chosen root
+    v: Q
+
+    #: the residual enthalpy, real minus ideal gas at the same temperature, pressure and composition
+    h_res: Q
+
+    #: the residual entropy, real minus ideal gas at the same state
+    s_res: Q
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
 class PfctMod86ViscosityResult(_HasWarnings):
     """Result of ``eos.pfct_mod86_viscosity``."""
 
@@ -16461,7 +16486,7 @@ class SeparatorResult(_HasWarnings):
     #: `getMaxAllowableGasVelocity`: `K sqrt((rho_l - rho_g)/rho_g)` with the liquid's own density, or `1000.0` where no liquid exists - **the sizing rule's, with no `10.0` floor**. Present only when the vessel is stated and a gas phase exists.
     max_allowable_gas_velocity: Q | None
 
-    #: `getGasSuperficialVelocity`: `Q/A` over the design gas area, so a horizontal vessel's is the area-derated one. Present as above.
+    #: `getGasSuperficialVelocity`: `Q/A` over the rating gas area, the explicit operating-level segment when stated on a horizontal vessel and the design area otherwise. Present as above.
     gas_superficial_velocity: Q | None
 
     #: `getGasLoadFactor()`: the gas's *actual* Souders-Brown `K`, `u sqrt(rho_g/(rho_l - rho_g))`, with the `10.0` near-dry floor on `rho_l`. **Not `design_gas_load_factor`.** Present as above.

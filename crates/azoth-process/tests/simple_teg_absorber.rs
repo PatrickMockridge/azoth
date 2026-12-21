@@ -48,7 +48,7 @@ fn the_classic_srk_capture_matches() {
         0.020017993803828297,
         0.020017322524528064,
         0.010008993078765672,
-        0.00010321295099631364,
+        0.00010321295099642,
         7.570725803180358e-11,
     ];
     for (index, (actual, expected)) in result.gas_out_z.iter().zip(expected_gas_z).enumerate() {
@@ -131,7 +131,7 @@ fn the_classic_srk_capture_matches() {
         5.0e-4,
         "number_of_theoretical_stages",
     );
-    close(result.ntu, 1.3076205319505896, 5.0e-4, "ntu");
+    close(result.ntu, 1.30762053194926, 5.0e-4, "ntu");
     close(
         result
             .equilibrium_liquid_teg_weight_fraction

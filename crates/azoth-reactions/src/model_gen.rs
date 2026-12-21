@@ -2176,7 +2176,7 @@ static REACTIVE_PH_FLASH_CHECKS: &[SpecCheck] = &[
 
 static REACTIVE_PH_FLASH_CASES: &[TestCase] = &[
     TestCase {
-        id: "wgs_600k_the_capture_specification_halved",
+        id: "wgs_600k_the_capture_specification",
         kind: "case",
         property: None,
         status: "active",
@@ -2185,7 +2185,7 @@ static REACTIVE_PH_FLASH_CASES: &[TestCase] = &[
         numbers: &[
             ("T", 500.0),
             ("P", 100000.0),
-            ("enthalpy", -182008.71195353585),
+            ("enthalpy", -182019.03654417783),
             ("max_phases", 2.0),
         ],
         flags: &[],
@@ -2193,7 +2193,7 @@ static REACTIVE_PH_FLASH_CASES: &[TestCase] = &[
         strings: &[],
         vectors: &[("moles", &[0.25, 0.25, 0.25, 0.25])],
         matrices: &[],
-        expected: &[("temperature", 600.0000397583285)],
+        expected: &[("temperature", 600.0)],
         expected_vectors: &[],
         expected_strings: &[],
         records: &[],
@@ -2209,7 +2209,7 @@ static REACTIVE_PH_FLASH_CASES: &[TestCase] = &[
         numbers: &[
             ("T", 500.0),
             ("P", 100000.0),
-            ("enthalpy", -182009.96741333907),
+            ("enthalpy", -182020.28397794135),
             ("max_phases", 2.0),
         ],
         flags: &[],
@@ -2658,7 +2658,7 @@ static REACTIVE_TP_FLASH_CHECKS: &[SpecCheck] = &[
 
 static REACTIVE_TP_FLASH_CASES: &[TestCase] = &[
     TestCase {
-        id: "wgs_600k_the_class_own_two_phase_state",
+        id: "wgs_600k_the_class_own_single_phase_state",
         kind: "case",
         property: None,
         status: "active",
@@ -2671,9 +2671,9 @@ static REACTIVE_TP_FLASH_CASES: &[TestCase] = &[
         vectors: &[("moles", &[0.25, 0.25, 0.25, 0.25])],
         matrices: &[],
         expected: &[
-            ("phase_count", 2.0),
-            ("equilibrium_total_moles", 0.999999128896382),
-            ("gibbs_energy", -2.2595355427150547),
+            ("phase_count", 1.0),
+            ("equilibrium_total_moles", 1.0),
+            ("gibbs_energy", -1.1297029276790336),
         ],
         expected_vectors: &[],
         expected_strings: &[],
@@ -2712,7 +2712,7 @@ static REACTIVE_TP_FLASH_CASES: &[TestCase] = &[
         strings: &[("cubic", "pr")],
         vectors: &[("moles", &[0.25, 0.25, 0.25, 0.25])],
         matrices: &[],
-        expected: &[("phase_count", 2.0), ("gibbs_energy", -2.259693384757628)],
+        expected: &[("phase_count", 1.0), ("gibbs_energy", -1.1298460062531834)],
         expected_vectors: &[],
         expected_strings: &[],
         records: &[],

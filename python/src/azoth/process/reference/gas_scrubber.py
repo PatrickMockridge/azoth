@@ -321,7 +321,7 @@ def gas_scrubber(
             kind,
             0.8 if level_fraction is None else level_fraction,
             diameter * 5.0,
-            0.5,
+            None,
             float(safety_factor),
         )
         if sizing is not None and sizing.required_diameter is not None:

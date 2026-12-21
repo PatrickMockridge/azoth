@@ -3006,6 +3006,9 @@ def _separator(inputs: Mapping[str, Any]) -> dict[str, float]:
         float(inputs["design_gas_load_factor"]),
         str(inputs.get("orientation") or "horizontal"),
         0.8 if level is None else float(level),
+        None
+        if inputs.get("liquid_level_fraction") is None
+        else float(inputs["liquid_level_fraction"]),
     )
     dump = {"capacity_utilization": capacity.utilization}
     gas_density = capacity.gas_density
@@ -3050,7 +3053,7 @@ def _separator(inputs: Mapping[str, Any]) -> dict[str, float]:
         str(inputs.get("orientation") or "horizontal"),
         0.8 if level is None else float(level),
         5.0 if inputs.get("separator_length") is None else float(inputs["separator_length"]),
-        0.5
+        None
         if inputs.get("liquid_level_fraction") is None
         else float(inputs["liquid_level_fraction"]),
         None if inputs.get("safety_factor") is None else float(inputs["safety_factor"]),
@@ -5526,30 +5529,30 @@ _PACKED_BILLET = _divergences(
 
 _MURPHREE_REASON = (
     "the target's #4127 full-tray sweep lands this 0.6-efficiency column on a different "
-    "fixed point; the port's staged substitution reaches its own, 10-180% away on the "
-    "middle trays. The correction itself is the same formula; the recorded profile is the "
-    "solver's trajectory, not a widened tolerance."
+    "fixed point; the port's staged substitution reaches its own, with the largest gaps on "
+    "the lower liquid draw and the middle temperatures. The correction itself is the same "
+    "formula; the recorded profile is the solver's trajectory, not a widened tolerance."
 )
 
 _MURPHREE_DIVERGENCE = _divergences(
     _MURPHREE_REASON,
     {
-        "tray0_gas_n": 1.10,
-        "tray0_liquid_n": 1.004,
-        "tray1_temperature_K": 1.005,
-        "tray1_gas_n": 1.07,
-        "tray1_liquid_n": 1.05,
+        "tray0_gas_n": 1.004,
+        "tray0_liquid_n": 1.001,
+        "tray1_temperature_K": 1.0007,
+        "tray1_gas_n": 1.008,
+        "tray1_liquid_n": 1.011,
         "tray2_temperature_K": 1.016,
-        "tray2_gas_n": 1.034,
-        "tray2_liquid_n": 1.038,
-        "tray3_temperature_K": 1.06,
-        "tray3_gas_n": 1.18,
-        "tray3_liquid_n": 1.013,
-        "tray4_temperature_K": 1.058,
-        "tray4_gas_n": 1.22,
-        "tray4_liquid_n": 1.82,
-        "tray5_gas_n": 1.004,
-        "tray5_liquid_n": 2.20,
+        "tray2_gas_n": 1.039,
+        "tray2_liquid_n": 1.025,
+        "tray3_temperature_K": 1.053,
+        "tray3_gas_n": 1.169,
+        "tray3_liquid_n": 1.047,
+        "tray4_temperature_K": 1.046,
+        "tray4_gas_n": 1.198,
+        "tray4_liquid_n": 1.85,
+        "tray5_gas_n": 1.001,
+        "tray5_liquid_n": 2.19,
     },
 )
 

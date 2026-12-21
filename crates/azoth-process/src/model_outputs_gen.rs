@@ -7020,7 +7020,7 @@ static ALL: &[ModelOutputs] = &[
                 unit: Some("m/s"),
                 dimension: Some("velocity"),
                 values: &[],
-                description: "`getGasSuperficialVelocity`: `Q/A` over the design gas area, so a horizontal vessel's is the area-derated one. Present as above.\n",
+                description: "`getGasSuperficialVelocity`: `Q/A` over the rating gas area, the explicit operating-level segment when stated on a horizontal vessel and the design area otherwise. Present as above.\n",
                 optional: true,
             },
             ModelOutput {

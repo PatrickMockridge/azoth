@@ -1,16 +1,16 @@
 methane_nbutane_300K_20bara
 phase_count=2
 phase0_type=GAS
-phase0_molar_volume=115.34527341775251
-phase0_component_0_x=0.8356249351028912
+phase0_molar_volume=115.34527341775876
+phase0_component_0_x=0.835624935103047
 phase0_component_0_influence_parameter=9.634812734820117E-21
-phase0_component_1_x=0.1643750648971088
+phase0_component_1_x=0.16437506489695292
 phase0_component_1_influence_parameter=2.7571945977326497E-19
 phase1_type=OIL
-phase1_molar_volume=10.590737562944744
-phase1_component_0_x=0.09542082642782022
+phase1_molar_volume=10.590737562944755
+phase1_component_0_x=0.09542082642781638
 phase1_component_0_influence_parameter=9.634812734820117E-21
-phase1_component_1_x=0.9045791735721797
+phase1_component_1_x=0.9045791735721836
 phase1_component_1_influence_parameter=2.7571945977326497E-19
 error=IllegalStateException:Full gradient-theory Newton iteration did not converge
 

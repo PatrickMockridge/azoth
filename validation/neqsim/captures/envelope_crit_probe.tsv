@@ -77,11 +77,11 @@ bubble_points=18 bubble_last_T_K=464.389382451924 bubble_last_P_bar=91.410471973
 dew_points=12 dew_last_T_K=363.040277408643 dew_last_P_bar=2.57794666074793
 
 dTmax=100 dPmax=100
-critical_T_K=464.388728603569
-critical_P_bar=91.4093338400665
+critical_T_K=464.388728605046
+critical_P_bar=91.4093338385917
 number_of_critical_points=1
-bubble_points=16 bubble_last_T_K=464.388728603569 bubble_last_P_bar=91.4093338400665
-dew_points=12 dew_last_T_K=363.040277408643 dew_last_P_bar=2.57794666074792
+bubble_points=16 bubble_last_T_K=464.388728605046 bubble_last_P_bar=91.4093338385917
+dew_points=12 dew_last_T_K=363.040277408642 dew_last_P_bar=2.57794666074793
 
 dTmax=250 dPmax=250
 critical_T_K=464.391069524120

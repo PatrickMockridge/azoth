@@ -78,22 +78,18 @@ fn a_stage_with_no_reaction_to_run_is_the_plain_stage() {
     );
 }
 
-/// **Where the reactive answer has two phases of the same composition, the stage refuses.** The
-/// water-gas shift is the class's own reactive example and its two phases converge to one
-/// composition there - measured, on both cubics - so there is nothing to say which row leaves up
-/// the column and which leaves down. A tray that picked one would be inventing an outlet, and
-/// this port reports the absence as an absence.
+/// **A coalesced reactive answer leaves one phase, and the stage uses that phase.** The
+/// water-gas shift's two neutral trial phases converge to the same composition and
+/// compressibility, so the flash coalesces them to one physical phase; the tray has a gas
+/// outlet and no liquid outlet, not an ambiguity.
 #[test]
-fn a_two_phase_reactive_answer_without_a_label_is_refused() {
+fn a_coalesced_reactive_answer_leaves_one_phase() {
     let inlets = [wgs(600.0, 1.0)];
-    let error = tray(&inlets, None, None, watts(0.0), SideDraws::NONE, true)
-        .expect_err("the two phases are the same state, so no outlet pair is determined");
-    let message = format!("{error}");
-    assert!(
-        message.contains("same composition") || message.contains("label"),
-        "{message}"
-    );
-    // The plain stage on the same fluid is an ordinary tray and is not refused.
+    let reactive = tray(&inlets, None, None, watts(0.0), SideDraws::NONE, true)
+        .expect("the coalesced phase leaves by the vapour port");
+    assert!(reactive.gas.is_some(), "the coalesced phase is the gas");
+    assert!(reactive.liquid.is_none(), "no second phase exists");
+    // The plain stage on the same fluid is an ordinary tray too.
     let plain = tray(&inlets, None, None, watts(0.0), SideDraws::NONE, false)
         .expect("the plain tray solves");
     assert!(plain.gas.is_some() || plain.liquid.is_some());

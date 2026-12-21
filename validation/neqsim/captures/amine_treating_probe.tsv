@@ -66,9 +66,9 @@ getter_after_negative	-23.790087463556850
 === scenario=absorber_circulation_guard
 valid_before	23.790087463556850
 zero_density	0.0000000000000000
-getter_after_guard	23.790087463556850
+getter_after_guard	0.0000000000000000
 zero_molar_mass	0.0000000000000000
-getter_after_molar_guard	23.790087463556850
+getter_after_molar_guard	0.0000000000000000
 fresh_guard	0.0000000000000000
 fresh_getter	0.0000000000000000
 === scenario=absorber_packing
@@ -656,7 +656,7 @@ lean_amine.total_moles	50.000000000000000
 lean_amine.p_bara	10.000000000000000
 lean_amine.p_pa	1000000.0000000000
 lean_amine.t_k	393.15000000000000
-lean_amine.h_j_per_mol	-55581.952742968446
+lean_amine.h_j_per_mol	-55581.952742968580
 lean_amine.z	MDEA:0.5 water:0.5
 lean_amine.fluid_total_moles	50.000000000000000
 acid_gas.present	1
@@ -666,7 +666,7 @@ acid_gas.total_moles	1.0000000000000000e-50
 acid_gas.p_bara	10.000000000000000
 acid_gas.p_pa	1000000.0000000000
 acid_gas.t_k	323.15000000000000
-acid_gas.h_j_per_mol	-63247.009828919620
+acid_gas.h_j_per_mol	-63247.009828919840
 acid_gas.z	MDEA:0.5 water:0.5
 acid_gas.fluid_total_moles	1.0000000000000000e-50
 === scenario=regenerator_target_above_rich_pr

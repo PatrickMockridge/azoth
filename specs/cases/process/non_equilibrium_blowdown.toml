@@ -26,7 +26,7 @@ stop_pressure = 300000.0
 [cases.expected]
 initial_pressure = 5000000.0
 flash_fallback_count = 0.0
-final_gas_temperature = 277.59753549478376
-final_liquid_temperature = 279.65720995478966
+final_gas_temperature = 277.61535900827266
+final_liquid_temperature = 279.99644528657683
 max_temperature_bifurcation = 0.0
 recorded_points = 21.0

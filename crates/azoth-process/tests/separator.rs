@@ -406,7 +406,7 @@ fn the_phase_indexed_load_factor_reads_the_operating_level() {
     assert_eq!(rated.len(), 1);
     close(
         rated[0],
-        8.268_694_445_732_268e-4,
+        3.307_477_778_291_756_3e-4,
         2.0e-4,
         "the phase-indexed load factor",
     );
@@ -415,7 +415,7 @@ fn the_phase_indexed_load_factor_reads_the_operating_level() {
             .required_diameter
             .expect("a stated safety factor")
             .value,
-        0.103_104_976_637_995_05,
+        0.103_104_976_637_977_12,
         2.0e-4,
         "sizeFromFlow's diameter",
     );

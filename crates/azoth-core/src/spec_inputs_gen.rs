@@ -234,6 +234,7 @@
 //!   - specs/calcs/eos/parahydrogen_normal_conversion_heat.toml
 //!   - specs/models/eos/parahydrogen_solid_phase.toml
 //!   - specs/models/eos/pcsaft_rahmat_phase.toml
+//!   - specs/models/eos/pcsafta_phase.toml
 //!   - specs/models/eos/pfct_mod86_viscosity.toml
 //!   - specs/models/eos/ph_flash.toml
 //!   - specs/models/eos/ph_flash_single_comp.toml
@@ -3608,6 +3609,9 @@ pub const SPEC_INPUT_DIMENSIONS: &[(&str, &str, &str)] = &[
     ("eos.pcsaft_rahmat_phase", "T", "thermodynamic_temperature"),
     ("eos.pcsaft_rahmat_phase", "P", "pressure"),
     ("eos.pcsaft_rahmat_phase", "z", "dimensionless"),
+    ("eos.pcsafta_phase", "T", "thermodynamic_temperature"),
+    ("eos.pcsafta_phase", "P", "pressure"),
+    ("eos.pcsafta_phase", "z", "dimensionless"),
     ("eos.pfct_mod86_viscosity", "T", "thermodynamic_temperature"),
     ("eos.pfct_mod86_viscosity", "P", "pressure"),
     ("eos.pfct_mod86_viscosity", "z", "dimensionless"),

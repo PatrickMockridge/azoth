@@ -1488,7 +1488,7 @@ low_water_non_nan.balance.TEG.out	0.18496716847748560
 low_water_non_nan.balance.TEG.diff	5.1930681976841700e-14
 low_water_non_nan.balance.methane.in	489.49657037001950
 low_water_non_nan.balance.methane.out	489.49657037001947
-low_water_non_nan.balance.methane.diff	-5.6843418860808020e-14
+low_water_non_nan.balance.methane.diff	-5.6843418860808015e-14
 low_water_non_nan.balance.water.in	0.00050848512363136030
 low_water_non_nan.balance.water.out	0.00050848512363142510
 low_water_non_nan.balance.water.diff	6.4835289914633170e-17
@@ -4910,7 +4910,7 @@ hydrocarbon_no_check_lean.balance.methane.out	6336.4634127623450
 hydrocarbon_no_check_lean.balance.methane.diff	0.0000000000000000
 hydrocarbon_no_check_lean.balance.n-butane.in	77.273944058077380
 hydrocarbon_no_check_lean.balance.n-butane.out	77.273944058077400
-hydrocarbon_no_check_lean.balance.n-butane.diff	2.8421709430404010e-14
+hydrocarbon_no_check_lean.balance.n-butane.diff	2.8421709430404007e-14
 hydrocarbon_no_check_lean.balance.n-heptane.in	0.0000000000000000
 hydrocarbon_no_check_lean.balance.n-heptane.out	0.0000000000000000
 hydrocarbon_no_check_lean.balance.n-heptane.diff	0.0000000000000000
@@ -4925,7 +4925,7 @@ hydrocarbon_no_check_lean.balance.n-pentane.out	23.182183217423212
 hydrocarbon_no_check_lean.balance.n-pentane.diff	0.0000000000000000
 hydrocarbon_no_check_lean.balance.nitrogen.in	61.819155246461910
 hydrocarbon_no_check_lean.balance.nitrogen.out	61.819155246461940
-hydrocarbon_no_check_lean.balance.nitrogen.diff	2.8421709430404010e-14
+hydrocarbon_no_check_lean.balance.nitrogen.diff	2.8421709430404007e-14
 hydrocarbon_no_check_lean.balance.propane.in	309.09577623230950
 hydrocarbon_no_check_lean.balance.propane.out	309.09577623230960
 hydrocarbon_no_check_lean.balance.propane.diff	1.1368683772161603e-13

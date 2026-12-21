@@ -4193,7 +4193,7 @@ result.costs.material_USD=4405.470674446983
 result.costs.fabrication_USD=14868.463526258565
 result.costs.total_USD=19273.93420070555
 
-refusals.designation_short=StringIndexOutOfBoundsException: Index 2 out of bounds for length 2
+refusals.designation_short=StringIndexOutOfBoundsException: String index out of range: 2
 refusals.designation_unknown_shell=IllegalArgumentException: No enum constant neqsim.process.mechanicaldesign.heatexchanger.TEMAStandard.ShellType.Z
 refusals.zero_passes=ArithmeticException: / by zero
 refusals.zero_area=none

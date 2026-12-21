@@ -283,36 +283,53 @@ def reactive_tp_flash(
     # The moles per phase are the solve's own `n[j][i]`, and the `NR = 0` branch has none:
     # its phases carry a composition at `beta = 1.0` and the amounts follow from it.
     rows: list[tuple[Q, ...]] = []
+    raw_rows: list[list[float]] = []
     for index, phase in enumerate(outcome.phases):
         held = (
             solution.phase_moles[index]
             if solution is not None and index < len(solution.phase_moles)
             else [x * total_moles * phase.beta for x in phase.fractions]
         )
+        raw_rows.append(list(held))
         rows.append(tuple(from_si(value, "mol") for value in held))
+
+    phase_fraction = [phase.beta for phase in outcome.phases]
+    gibbs_energy = outcome.gibbs_energy
+    # Two neutral phases with the same composition and compressibility are one physical root.
+    # NeqSim's `publishNeutralInventory` coalesces them after a converged outer loop, and the
+    # coalesced state has one phase with the overall composition and one phase's Gibbs energy.
+    if len(raw_rows) == 2:
+        totals = [sum(row) for row in raw_rows]
+        if all(total > 0.0 for total in totals):
+            first = [moles / totals[0] for moles in raw_rows[0]]
+            second = [moles / totals[1] for moles in raw_rows[1]]
+            if all(abs(a - b) <= 1.0e-8 for a, b in zip(first, second, strict=True)):
+                combined = [a + b for a, b in zip(raw_rows[0], raw_rows[1], strict=True)]
+                total = sum(combined)
+                fractions = [moles / total for moles in combined]
+                gibbs_energy = driver.gibbs_energy(fractions, ln_phi_at(fractions))
+                rows = [tuple(from_si(value, "mol") for value in combined)]
+                phase_fraction = [1.0]
 
     # **The label is the driver's own index, where it built a pair, and nothing where it did
     # not.** The `NR = 0` delegation and the VLE initialisation index their phases by vapour and
     # liquid; a reacting solve's phases come out of the loop as two copies of the feed, so naming
     # one of them the vapour would be picking a row.
     phase_type = (
-        tuple(
-            "vapour" if index == outcome.gas_index else "liquid"
-            for index in range(len(outcome.phases))
-        )
+        tuple("vapour" if index == outcome.gas_index else "liquid" for index in range(len(rows)))
         if outcome.gas_index is not None
         else ()
     )
 
     return ReactiveTpFlashResult(
-        phase_count=len(outcome.phases),
+        phase_count=len(rows),
         phase_type=phase_type,
         phase_moles=tuple(rows),
-        phase_fraction=tuple(phase.beta for phase in outcome.phases),
+        phase_fraction=tuple(phase_fraction),
         converged=outcome.converged,
         total_iterations=outcome.total_iterations,
         equilibrium_total_moles=from_si(outcome.equilibrium_total_moles, "mol"),
-        gibbs_energy=outcome.gibbs_energy,
+        gibbs_energy=gibbs_energy,
         residual=solution.final_residual if solution is not None else 0.0,
         element_residual=solution.element_residual if solution is not None else 0.0,
         warnings=tuple(warnings),

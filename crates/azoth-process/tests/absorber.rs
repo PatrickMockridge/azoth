@@ -457,16 +457,14 @@ fn the_stripping_column_id_reaches_the_absorber_model() {
 /// **On a fluid that reacts the class does not reach a column result** - the hydrocarbon
 /// absorber at this port's own gate ends `FALLBACK_PRODUCTS` with a mass residual of `6.4e5`
 /// after 16 iterations, and its own log calls the published products not a rigorous column
-/// result. This port refuses it one stage earlier and names the reason the reactive tray
-/// tranche already codified: the reactive flash's two phases converge to one composition, so
-/// nothing says which of them leaves by the vapour port.
+/// result. This port refuses it earlier, at the reactive flash's non-converged solver.
 #[test]
 fn a_reactive_absorber_is_refused_where_the_class_does_not_converge_it_either() {
     let mut setup = lean_oil();
     setup.reactive = azoth_process::kernels::ReactiveSection::All;
     let error = distillation_column(&setup).expect_err("neither library reaches a column result");
     assert!(
-        error.to_string().contains("without a vapour/liquid label"),
+        error.to_string().contains("solver did not converge"),
         "the refusal names the reactive flash's own reason: {error}"
     );
 }

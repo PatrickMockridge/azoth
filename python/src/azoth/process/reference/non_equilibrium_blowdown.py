@@ -161,6 +161,61 @@ def _spec() -> dict[str, Any]:
     return model(MODEL_ID)
 
 
+def _equilibrium_molar_enthalpy(
+    mixture: Any, ideal_gas: Any, t: float, p: float, z: list[float]
+) -> float:
+    flash = pt_flash(mixture, quantity(t, "K"), quantity(p, "Pa"), z)
+    if flash.phase == "two_phase":
+        beta = flash.vapour_fraction
+        if beta is None:
+            raise InvalidInputError(
+                "initial_p",
+                "the liquid-zone TP flash split and reported no vapour fraction",
+            )
+        vapour = float(
+            molar_enthalpy_entropy(
+                mixture,
+                ideal_gas,
+                quantity(t, "K"),
+                quantity(p, "Pa"),
+                list(flash.y),
+                flash.z_vapour,
+            )
+            .h.to("J/mol")
+            .magnitude
+        )
+        liquid = float(
+            molar_enthalpy_entropy(
+                mixture,
+                ideal_gas,
+                quantity(t, "K"),
+                quantity(p, "Pa"),
+                list(flash.x),
+                flash.z_liquid,
+            )
+            .h.to("J/mol")
+            .magnitude
+        )
+        return beta * vapour + (1.0 - beta) * liquid
+    if flash.phase == "trivial":
+        raise InvalidInputError("initial_p", "the liquid-zone TP flash found a trivial solution")
+    reduced = reduced_parameters(mixture, t, p)
+    kij = mixture.effective_kij(reduced.t_kelvin)
+    root = phase_state(reduced, kij, z, liquid=flash.phase != "all_vapour").z
+    return float(
+        molar_enthalpy_entropy(
+            mixture,
+            ideal_gas,
+            quantity(t, "K"),
+            quantity(p, "Pa"),
+            z,
+            root,
+        )
+        .h.to("J/mol")
+        .magnitude
+    )
+
+
 def _evaluate(
     components: list[str],
     initial_z: list[float],
@@ -498,24 +553,8 @@ def _evaluate(
         liquid_mass_now = liquid_moles * molar_mass_of(mixture, liquid_composition)
         if liquid_moles > 0.0 and liquid_mass_now > 1.0e-6:
             try:
-                # **The liquid system is a single oil phase, so its enthalpy is the liquid
-                # root's, not the equilibrium split's**: the class's ``TPflash`` on the
-                # phase system leaves one phase, and the PH flash is what creates the
-                # vapour.
-                reduced = reduced_parameters(mixture, liquid_temperature, pressure)
-                kij = mixture.effective_kij(reduced.t_kelvin)
-                root = phase_state(reduced, kij, liquid_composition, liquid=True).z
-                enthalpy = float(
-                    molar_enthalpy_entropy(
-                        mixture,
-                        ideal_gas,
-                        quantity(liquid_temperature, "K"),
-                        quantity(pressure, "Pa"),
-                        liquid_composition,
-                        root,
-                    )
-                    .h.to("J/mol")
-                    .magnitude
+                enthalpy = _equilibrium_molar_enthalpy(
+                    mixture, ideal_gas, liquid_temperature, pressure, liquid_composition
                 )
                 solution = ph_flash(
                     mixture,

@@ -7883,19 +7883,19 @@ value = 0.462
 unit = "dimensionless"
 
 [components."acetic acid".cp_a]
-value = 0.0
+value = 1.7976142638391
 unit = "J/(mol*K)"
 
 [components."acetic acid".cp_b]
-value = 0.0
+value = 0.2439627367814
 unit = "J/(mol*K**2)"
 
 [components."acetic acid".cp_c]
-value = 0.0
+value = -0.00013260959429188
 unit = "J/(mol*K**3)"
 
 [components."acetic acid".cp_d]
-value = 0.0
+value = 2.6148037991483e-08
 unit = "J/(mol*K**4)"
 
 [components."acetic acid".cp_e]

@@ -253,6 +253,7 @@ pub fn result_fields(calc_id: &str) -> Vec<String> {
         "eos.parahydrogen_normal_conversion_heat" => azoth_eos::results::ParahydrogenNormalConversionHeatResult::FIELDS.to_vec(),
         "eos.parahydrogen_solid_phase" => azoth_eos::results::ParahydrogenSolidPhaseResult::FIELDS.to_vec(),
         "eos.pcsaft_rahmat_phase" => azoth_eos::results::PcsaftRahmatPhaseResult::FIELDS.to_vec(),
+        "eos.pcsafta_phase" => azoth_eos::results::PcsaftaPhaseResult::FIELDS.to_vec(),
         "eos.pfct_mod86_viscosity" => azoth_eos::results::PfctMod86ViscosityResult::FIELDS.to_vec(),
         "eos.ph_flash" => azoth_eos::results::PhFlashResult::FIELDS.to_vec(),
         "eos.ph_flash_single_comp" => azoth_eos::results::PhFlashSingleCompResult::FIELDS.to_vec(),

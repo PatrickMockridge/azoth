@@ -249,7 +249,7 @@ is_overloaded = false
 [[cases]]
 id = "the_phase_indexed_load_factor_reads_the_operating_level"
 tolerance = 2e-04
-source = "The sizing capture's horizontal block: the equilibrium fluid in a 1 m x 5 m vessel, with the design level at `0.8` and the operating level at `0.5`. **The two fractions are different fields**, and this row is the one that separates them: the superficial velocity divides by the *design* gas area (`0.392699...` m2) while the indexed load factor divides its radicand by the *operating* area fraction `1 - liquidVolume/separatorVolume = 0.5`. The no-argument load factor is `1.1693699828273657e-3` m/s and the phase-indexed one is `8.268694445732268e-4`, the ratio `sqrt(0.5)`. `sizeFromFlow(1.0)` answers `0.10310497663799505` m.\n"
+source = "The sizing capture's horizontal block: the equilibrium fluid in a 1 m x 5 m vessel, with the design level at `0.8` and the explicitly set operating level at `0.5`. The superficial velocity now rates the circular gas segment above the operating height (`0.5` of the cross-section here), and the phase-indexed load factor still divides its radicand by the operating-area fraction `1 - liquidVolume/separatorVolume = 0.5`. `sizeFromFlow(1.0)` answers `0.10310497663797712` m.\n"
 [cases.inputs]
 components = ["methane", "n-butane"]
 feed_n = 1.0
@@ -267,8 +267,8 @@ liquid_level_fraction = 0.5
 safety_factor = 1.0
 [cases.expected]
 gas_area_fraction = 0.5
-rated_gas_load_factor_by_phase = [8.268694445732268e-4]
-required_diameter = 0.10310497663799505
+rated_gas_load_factor_by_phase = [3.3074777782917563e-4]
+required_diameter = 0.10310497663797712
 [[cases]]
 id = "a_vertical_vessel_ignores_the_operating_level"
 tolerance = 2e-04
@@ -317,7 +317,7 @@ required_diameter = 0.03173159963692042
 [[cases]]
 id = "the_safety_factor_scales_the_required_diameter"
 tolerance = 2e-04
-source = "The sizing capture's 1.5 block: the horizontal case with `safetyFactor = 1.5`. **The factor multiplies the gas volumetric flow and nothing else**, so the required area is 1.5 times the 1.0 case's and the diameter is `sqrt(1.5)` times it: `0.12627729135233404` against `0.10310497663799505` m. The two gas-load numbers do not move, because neither reads the safety factor.\n"
+source = "The sizing capture's 1.5 block: the horizontal case with `safetyFactor = 1.5`. **The factor multiplies the gas volumetric flow and nothing else**, so the required area is 1.5 times the 1.0 case's and the diameter is `sqrt(1.5)` times it: `0.12627729135231208` against `0.10310497663797712` m. The two gas-load numbers do not move, because neither reads the safety factor.\n"
 [cases.inputs]
 components = ["methane", "n-butane"]
 feed_n = 1.0
@@ -335,8 +335,8 @@ liquid_level_fraction = 0.5
 safety_factor = 1.5
 [cases.expected]
 gas_area_fraction = 0.5
-rated_gas_load_factor_by_phase = [8.268694445732268e-4]
-required_diameter = 0.12627729135233404
+rated_gas_load_factor_by_phase = [3.3074777782917563e-4]
+required_diameter = 0.12627729135231208
 [[cases]]
 id = "the_mechanical_design_sizes_the_vessel_from_the_default_standards"
 tolerance = 2e-04

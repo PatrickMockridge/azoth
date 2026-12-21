@@ -469,6 +469,7 @@ from azoth.core.result import (
     ParahydrogenFrozenRotationalCpResult,
     ParahydrogenNormalConversionHeatResult,
     ParahydrogenSolidPhaseResult,
+    PcsaftaPhaseResult,
     PcsaftRahmatPhaseResult,
     PedersenPlusSplitResult,
     PerformanceAssessment,
@@ -1195,6 +1196,7 @@ __all__ = [
     "parahydrogen_normal_conversion_heat",
     "parahydrogen_solid_phase",
     "pcsaft_rahmat_phase",
+    "pcsafta_phase",
     "pedersen_plus_split",
     "pfct_mod86_viscosity",
     "pfp_demand",
@@ -6372,6 +6374,26 @@ def pcsaft_rahmat_phase(components: list[str], T: Q, P: Q, z: list[float], compr
         compressed_phase,
     )
     return PcsaftRahmatPhaseResult(
+        z_factor=result.z_factor,
+        ln_phi=tuple(result.ln_phi),
+        v=from_si(result.v.magnitude_si, result.v.unit),
+        h_res=from_si(result.h_res.magnitude_si, result.h_res.unit),
+        s_res=from_si(result.s_res.magnitude_si, result.s_res.unit),
+        warnings=_warnings(result.warnings),
+    )
+
+
+def pcsafta_phase(components: list[str], T: Q, P: Q, z: list[float], compressed_phase: str) -> PcsaftaPhaseResult:
+    """``eos.pcsafta_phase``, computed in Rust."""
+    spec = _models_gen.model("eos.pcsafta_phase")
+    result = _core.pcsafta_phase(
+        list(components),
+        input_to_si(spec, "T", T),
+        input_to_si(spec, "P", P),
+        list(z),
+        compressed_phase,
+    )
+    return PcsaftaPhaseResult(
         z_factor=result.z_factor,
         ln_phi=tuple(result.ln_phi),
         v=from_si(result.v.magnitude_si, result.v.unit),

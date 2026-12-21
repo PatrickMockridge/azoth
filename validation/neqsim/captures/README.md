@@ -630,6 +630,16 @@ that has solved nothing cannot be accepted.
 ../../tools/gated.sh java -cp .:neqsim-588eeac.jar PcsaftProbe 400 50 methane 1 > captures/pcsaft_probe_methane_400_50.tsv
 ```
 
+**`PcsaftaProbe` compares `SystemPCSAFTa` with `SystemPCSAFT` at the same phase states.**
+For each state it prints the system, phase and component classes, model, mixing rule, Z,
+molar volume, residual enthalpy and entropy, `dFdV`, `dFdVdV`, the association site count,
+`hcpatot`, `FCPA`, `dFCPAdV`, `dFCPAdVdV`, `dFCPAdT`, every component's PC-SAFT and
+association parameters, `ln phi` and site fractions. It uses the 3.32.0 pin jar.
+
+```bash
+../../tools/gated.sh java -cp .:neqsim-c34cfa4.jar PcsaftaProbe > captures/pcsafta_probe.tsv
+```
+
 **`ProcessProbe` takes a unit operation's name and prints that unit operation's inlet and
 outlet on the palette's record**, so one recipe per unit operation and one capture each. It
 is the only probe here that drives `neqsim.process` rather than `neqsim.thermo`.
