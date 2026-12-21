@@ -8,6 +8,7 @@ import {
   buildFeedInvocation,
   buildInvocation,
   buildPidInvocation,
+  buildPlantInvocation,
   parseBridgeStdout,
   runBridge,
   runProcess,
@@ -273,4 +274,28 @@ test('a pid error envelope becomes a refusal with install guidance', () => {
       ),
     /optional extra/,
   )
+})
+
+
+test('the plant bridge names the action and sends the arguments on stdin', () => {
+  const invocation = buildPlantInvocation(
+    { action: 'kg-query', kg: 'kg', command: 'downstream', args: ['TK-100'] },
+    CONFIG,
+  )
+  assert.equal(invocation.command, '/usr/bin/python3')
+  assert.deepEqual(invocation.args, [
+    '-B',
+    '-m',
+    'azoth.plant_data.bridge',
+    '--action',
+    'kg-query',
+    '--args-json',
+    '-',
+  ])
+  assert.deepEqual(JSON.parse(invocation.stdin), {
+    kg: 'kg',
+    command: 'downstream',
+    args: ['TK-100'],
+  })
+  assert.throws(() => buildPlantInvocation({}, CONFIG), /`action` is required/)
 })

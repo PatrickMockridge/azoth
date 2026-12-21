@@ -913,3 +913,27 @@ description = "Drive every relief case to a disposition: sized, not required, or
 calculation_basis = "hybrid"
 path = "skills/safety/relief-case-closure/SKILL.md"
 tags = ["safety", "relief", "psv", "closure"]
+
+[[skill]]
+name = "azoth-pid-to-knowledge-graph"
+version = "0.1.0"
+description = "Read P&ID sheets or native azoth drawings into a TOML process knowledge graph with a SQLite query index, loops, QA findings, summary and gold score. USE WHEN: P&ID sheets must become searchable equipment, line, instrument, loop and signal data, a graph must be queried, or a drawing-to-graph round trip must be scored."
+calculation_basis = "advisory"
+path = "skills/plant-data/pid-to-knowledge-graph/SKILL.md"
+tags = ["plant-data", "pid", "knowledge-graph", "toml"]
+
+[[skill]]
+name = "azoth-mass-balance"
+version = "0.1.0"
+description = "Reconcile a plant historian against a process topology: draft and check a balance model, close balances, detect meter bias and losses, and write a report. USE WHEN: historian data must be reconciled around equipment or plant envelopes, a meter bias or unmetered loss must be distinguished, or a mass balance report is needed."
+calculation_basis = "hybrid"
+path = "skills/plant-data/mass-balance/SKILL.md"
+tags = ["plant-data", "historian", "mass-balance", "reconciliation"]
+
+[[skill]]
+name = "azoth-boiler-audit"
+version = "0.1.0"
+description = "Audit a boiler historian export against a reviewed TOML configuration: direct efficiency, signed fuel gap, loss mechanisms, interval evidence and a manager report. USE WHEN: a boiler or boiler-plus-economizer historian export must be checked for excess fuel, excess air, poor economizer recovery, condensate or blowdown loss, or meter bias."
+calculation_basis = "hybrid"
+path = "skills/plant-data/boiler-audit/SKILL.md"
+tags = ["plant-data", "historian", "boiler", "energy-balance"]

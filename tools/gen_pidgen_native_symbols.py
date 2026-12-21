@@ -17,6 +17,7 @@ import argparse
 import json
 import pathlib
 import sys
+import tomllib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
@@ -35,6 +36,7 @@ def _toml_dumps():
 dumps = _toml_dumps()
 
 SYMBOLS = ROOT / "crates" / "azoth-pnid" / "data" / "openpnid" / "symbols"
+TAG_LETTERS = SYMBOLS.parent / "tag_letters.toml"
 OUT = ROOT / "databank" / "pidgen" / "native_symbols.toml"
 
 
@@ -60,15 +62,17 @@ def bbox(data: dict) -> dict | None:
 
 def build() -> str:
     rows = []
+    letters = tomllib.loads(TAG_LETTERS.read_text(encoding="utf-8")).get("letters", {})
     for path in sorted(SYMBOLS.glob("*.json")):
         if path.name.startswith("_"):
             continue
         data = json.loads(path.read_text(encoding="utf-8"))
         bounds = bbox(data)
+        dexpi_class = data.get("dexpi_class") or data["key"]
         row = {
             "key": data["key"],
             "kind": data["kind"],
-            "dexpi_class": data.get("dexpi_class") or data["key"],
+            "dexpi_class": dexpi_class,
             "bbox": bounds,
             "ports": [
                 {
@@ -80,6 +84,8 @@ def build() -> str:
                 for port in data.get("ports", [])
             ],
         }
+        if letters.get(dexpi_class):
+            row["tag_letter"] = letters[dexpi_class]
         rows.append(row)
     return dumps({"schema_version": 1, "symbol": rows})
 

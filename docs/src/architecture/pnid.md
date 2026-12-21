@@ -80,14 +80,26 @@ design model is intent (equipment, lines, instruments, loops, interlocks); the n
 document is the editable drawing. A multi-sheet design splits at sheet breaks, pairs
 `FlowIn`/`FlowOut` off-page line and signal connectors with each partner's drawing and
 zone, writes a legend when there is more than one sheet, and emits a `set.toml` manifest
-plus the equipment, line, instrument, valve and connector lists. The projection is
-one-way; the sheets, SVG, DXF and DEXPI leave through the doors below, so there is no
-second renderer or DEXPI writer. Editor reconciliation is a later tranche.
+plus the equipment, line, instrument, valve and connector lists. A design model can be
+seeded from an azoth flowsheet TOML: derived equipment and lines are marked
+`status = "derived"` with a `flowsheet:` origin, junction units are contracted into tees or
+inline valves, and a flowsheet's declared instruments and signals are reported as skipped
+rather than inventing a control philosophy. Mechanical fixes added by `elaborate` are
+marked `status = "proposed"`. `review` cuts vector close-up crops of native SVG sheets and
+writes `review.toml` and `visual-review.toml`; `signoff` passes only when there are no
+blocking findings and every close-up is clean at its recorded hash. `gold` writes a
+knowledge-graph annotation for scoring a native round trip. The projection is one-way; the
+sheets, SVG, DXF and DEXPI leave through the doors below, so there is no second renderer or
+DEXPI writer. Opening a projected `.pnid.toml` in the Drawing window loads it as a one-way
+snapshot: edits change that snapshot, never the design model, and the window says so when
+the document carries the design-engine marker. Editor reconciliation is a later tranche.
 
 `azoth-pnid`'s set layer reads `set.toml`, checks connector pairs, single-sheet tags, line
 numbers and `X OF Y` numbering (`SET-01` to `SET-06`), renders every sheet and exports the
 set as one DEXPI Plant model with one combined Diagram. The DeepSeek Harness app exposes
-the same design engine through the `azoth_pid` tool.
+the same design engine through the `azoth_pid` tool (including `seed`, `review`, `signoff`
+and `gold`); the `azoth_plant` tool covers the knowledge graph, mass balance and boiler
+audit described on the [plant data](./plant-data.md) page.
 
 ## Doors
 

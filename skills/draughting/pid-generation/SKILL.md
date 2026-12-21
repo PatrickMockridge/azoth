@@ -47,6 +47,15 @@ assumption register.
   (one combined Plant/Diagram package) and `azoth pnid set check` for connector, tag, line
   and sheet-numbering checks. The native DEXPI writer is the exchange path; the design
   engine has no separate renderer or DEXPI writer.
+- When seeded from a flowsheet, a design TOML whose equipment, lines and contracted
+  junctions are marked `status = "derived"` with `origin = "flowsheet:<id>"`; elapsed
+  instruments, loops and signals are reported as skipped rather than invented.
+- A visual-review folder from `review` (`review.toml`, `visual-review.toml`,
+  `summary.md` and vector close-up SVGs; PNG overviews only when a rasteriser is
+  installed), with `signoff` passing only when there are no blocking findings and every
+  close-up is clean at the recorded hash.
+- A knowledge-graph gold TOML from `gold` for scoring a native round trip with
+  `azoth.plant_data.kg eval`.
 - The conceptual-design caveat: this is a reviewable proposal, not an issued design; safety
   controls require confirmation from the responsible engineer and control narrative.
 
@@ -64,6 +73,11 @@ python -m azoth.pnid.design expand model.design.toml -o expanded.design.toml
 python -m azoth.pnid.design project model.design.toml -o sheet.pnid.toml
 python -m azoth.pnid.design project model.design.toml --set -o set-dir
 python -m azoth.pnid.design lists model.design.toml -o lists.toml --csv csv-dir
+python -m azoth.pnid.design seed flowsheet.toml -o model.design.toml
+python -m azoth.pnid.design review --svgs svg-dir --set set-dir/set.toml \
+  --model model.design.toml -o review-out
+python -m azoth.pnid.design signoff review-out
+python -m azoth.pnid.design gold model.design.toml -o gold.toml
 azoth pnid check --input sheet.pnid.toml
 azoth pnid render --input sheet.pnid.toml --out sheet.svg
 azoth pnid export --format dxf --input sheet.pnid.toml --out sheet.dxf
@@ -74,9 +88,26 @@ azoth pnid set export --format dexpi --input set-dir/set.toml --out set.dexpi.xm
 ```
 
 In the DeepSeek Harness app the same engine is the `azoth_pid` tool: actions `rules`,
-`symbol`, `check`, `elaborate`, `expand`, `project` (with `set: true` for a set) and
-`lists`, over a design TOML path in the workspace. `azoth pnid set ...` remains the native
-set check/render/DEXPI path.
+`symbol`, `check`, `elaborate`, `expand`, `project` (with `set: true` for a set), `lists`,
+`seed`, `review`, `signoff` and `gold`, over a design TOML path in the workspace.
+`azoth pnid set ...` remains the native set check/render/DEXPI path.
+
+Seed from a simulator flowsheet when one exists: `seed` turns process equipment and lines
+into a one-sheet design model and contracts mixer/splitter/manifold/pipe/valve junctions
+into tees and inline valves. Everything it derives is marked `status = "derived"`; the
+flowsheet's declared instruments and signals are reported as skipped because a control
+philosophy is an engineer's decision. Line sizes, services, piping classes, fluid phase
+and design conditions remain placeholders and holds to complete. Elaboration adds
+mechanical fixes marked `status = "proposed"`; confirm or revise them, never treat a
+derived or proposed item as a confirmed design decision.
+
+Review the projected sheets visually with `review` over the native SVG directory (and
+`set.toml` for a set): it cuts vector close-up crops named by sheet zone, runs design and
+optional native checks, and writes `review.toml` and `visual-review.toml`. Record a clean
+verdict per close-up only after looking; `signoff` refuses any blocking finding, pending
+or dirty close-up, missing file, or close-up whose hash changed since the review.
+Raster PNG overviews are optional; when no rasteriser is installed the review states
+that the close-ups remain vector SVG.
 
 Read the rulebook before writing the model: `rules --list` names the topics, and
 `rules <ID>` prints the rule, its reason, applicability, exceptions, check mode and
@@ -104,12 +135,16 @@ cross-sheet signals get paired signal connectors.
 ## Python usage pattern
 
 ```python
+from azoth.pnid.design.gold import gold_toml
 from azoth.pnid.design.model import load
 from azoth.pnid.design.project import project_model, project_set
+from azoth.pnid.design.seed import seed_model
 
+seeded, report = seed_model("flowsheet.toml")
 model = load("process.design.toml")
 native_toml = project_model(model)  # single-sheet design
 projected = project_set(model)  # every sheet, legend, set manifest
+gold = gold_toml(model)  # knowledge-graph gold annotation
 ```
 
 The command surface and these functions are the same code. The design model is internal
@@ -140,6 +175,11 @@ them.
   validation before the file is called DEXPI.
 - [ ] The assumptions register and holds travel with the design; any departure from a rule
   is visible there, not hidden in a comment.
+- [ ] A seeded model's derived items were reviewed and completed: placeholders for line
+      size, service, class, fluid and design conditions were replaced, and no control
+      philosophy was invented from the flowsheet.
+- [ ] `review` was run on the native SVGs, every close-up was examined and marked, and
+      `signoff` passes; rendering availability is stated.
 - [ ] The conceptual caveat and the need for a qualified reviewer are stated with the result.
 
 ## Common mistakes
@@ -151,6 +191,9 @@ them.
 | `project` refuses a multi-sheet design | The sheet is not chosen | Use `project --set -o OUTDIR` for the whole set, or `--sheet NUMBER` for one sheet |
 | `check` reports a missing relief path or control loop | The model omitted processes/controls the rulebook asks for | Read the rules for the equipment traits and add the loop, relief or documented basis |
 | A JSON model or profile was tried | Upstream examples were used without conversion | Write the TOML model; the engine accepts TOML only |
+| A seeded design has no instruments or loops | The seed never invents control philosophy | Add the control narrative explicitly and re-run `check` |
+| `signoff` says NOT DELIVERABLE | A blocking finding or any close-up is pending or changed | Fix the drawing, re-run `review`, re-examine the changed crops, then mark them clean |
+| `review` made no PNGs | No optional rasteriser is installed | Use the vector close-up SVGs; the review states rendering was unavailable |
 | DEXPI export has dropped attributes | DEXPI has no home for valve positions, set pressures or insulation codes | Keep the design model and review the export report; do not claim the DEXPI carries them |
 | A safety trip was treated as a SIL-rated design | The rulebook proposes trips, not a safety study | Confirm the trip in the control narrative and a qualified review; never assign a SIL here |
 
@@ -162,7 +205,10 @@ rulebook is general practice, not an owner standard; change the profile policy o
 why. The native projection handles single sheets and multi-sheet sets (legend, paired
 off-page connectors, set manifest, combined DEXPI package and lists) and simplifies some
 catalog details such as non-standard valve bodies, closures and instrument routing; review
-the projected sheets as a draft. Layered text in the design model is not a substitute for a
+the projected sheets as a draft. Seeding carries process topology only; it does not infer
+instrumentation, control philosophy or line design conditions. Visual review crops are
+vector SVGs and optional rasterisation depends on an installed renderer; `signoff` checks
+recorded hashes and verdicts, not that an engineer looked. Layered text in the design model is not a substitute for a
 qualified engineer's review.
 
 ## Related Azoth functionality
@@ -171,6 +217,9 @@ qualified engineer's review.
 equipment and lines; this skill adds detailed design content and rule checks.
 `azoth-drawing-check` is the independent check on the drawing and register.
 `azoth-dexpi-exchange` covers validation, import and the DEXPI handoff limits.
+`azoth-pid-to-knowledge-graph` reads the projected sheet into a knowledge graph;
+`azoth-mass-balance` uses that graph for historian reconciliation; `azoth-boiler-audit`
+audits boiler historian data.
 The native sheet is checked with `azoth pnid check`; there is no second drawing renderer.
 
 ## References

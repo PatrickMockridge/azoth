@@ -252,6 +252,7 @@ jobs:
       - run: python tools/gen_pidgen_practice_index.py --check
       - run: python tools/gen_pidgen_native_symbols.py --check
       - run: python tools/check_pidgen_manifest.py
+      - run: python tools/check_plantdata_manifest.py
       # The guard theorems, against the manifest and the specs. Both are stdlib-only: the
       # checker answers "is every edge-case class owned", and Lean is what answers whether the
       # claims are true - which is the `lean-verify` job's, because it needs the toolchain.

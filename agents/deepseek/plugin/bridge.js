@@ -29,13 +29,13 @@ const REFUSAL_HELP = {
     'The dossier refuses this target. Do not present the result as a constructible basis; ' +
     'answer the data requests first.',
   ModelInvalid:
-    'The P&ID design model does not validate. Fix the TOML against the design schema and rulebook.',
+    'A TOML model or input does not validate. Fix it against the schema and rulebook.',
   MissingExtra:
-    "The P&ID design engine needs its optional extra: install with `pip install 'azoth-engine[pid-design]'`.",
+    "An azoth optional extra is missing (pid-design for azoth_pid, plant-data for azoth_plant): install it with `pip install 'azoth-engine[pid-design]'` or `'azoth-engine[plant-data]'`.",
   RuleNotFound: 'No such practice rule or topic. Call azoth_pid with action `rules` and `list: true`.',
   SymbolUnmapped: 'No semantic symbol matches that item kind, type and role.',
   ProjectRefused: 'The design cannot be projected for that sheet; check the sheet number and model.',
-  UsageError: 'The design tool was called with missing or invalid arguments.',
+  UsageError: 'An azoth tool was called with missing or invalid arguments.',
 }
 
 function refusal(document) {
@@ -327,6 +327,40 @@ export function buildPidInvocation(args, cfg) {
 
 export async function runPidBridge(args, cfg, exec = {}) {
   const invocation = buildPidInvocation(args, cfg)
+  return runProcess(invocation, {
+    timeoutMs: cfg.timeoutMs ?? DEFAULT_TIMEOUT_MS,
+    maxOutputBytes: cfg.maxOutputBytes ?? DEFAULT_MAX_OUTPUT_BYTES,
+    signal: exec.signal,
+  })
+}
+
+export function buildPlantInvocation(args, cfg) {
+  if (!cfg || !cfg.python) {
+    throw new Error('azoth bridge: config.python is required')
+  }
+  const action = String(args.action ?? '')
+  if (!action) throw new Error('azoth_plant: `action` is required')
+  const pythonpath = [...(cfg.pythonpath ?? []), process.env.PYTHONPATH]
+    .filter(Boolean)
+    .join(delimiter)
+  const env = {
+    ...process.env,
+    PYTHONPATH: pythonpath,
+    PYTHONDONTWRITEBYTECODE: '1',
+  }
+  const payload = { ...args }
+  delete payload.action
+  return {
+    command: cfg.python,
+    args: ['-B', '-m', 'azoth.plant_data.bridge', '--action', action, '--args-json', '-'],
+    env,
+    cwd: cfg.cwd,
+    stdin: JSON.stringify(payload),
+  }
+}
+
+export async function runPlantBridge(args, cfg, exec = {}) {
+  const invocation = buildPlantInvocation(args, cfg)
   return runProcess(invocation, {
     timeoutMs: cfg.timeoutMs ?? DEFAULT_TIMEOUT_MS,
     maxOutputBytes: cfg.maxOutputBytes ?? DEFAULT_MAX_OUTPUT_BYTES,

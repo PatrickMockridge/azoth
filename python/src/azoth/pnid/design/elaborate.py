@@ -30,7 +30,17 @@ from pathlib import Path
 
 from pydantic import ValidationError
 
-from .model import Equipment, Instrument, Item, Line, Nozzle, PidModel, load_raw, to_toml
+from .model import (
+    Equipment,
+    Instrument,
+    Item,
+    Line,
+    Nozzle,
+    PidModel,
+    load_raw,
+    mark_proposed,
+    to_toml,
+)
 from .profile import Profile
 from .rules import Context, Finding, is_block, run_detailed
 from .templates import TemplateError, _next_nozzle
@@ -285,8 +295,10 @@ def elaborate(
                 changes.append(Change(f.rule, f.where, what))
                 done = True
         if not done:
+            mark_proposed(model)
             return changes, [f for f, _ in detailed]
     detailed, _ = run_detailed(model, profile)
+    mark_proposed(model)
     return changes, [f for f, _ in detailed]
 
 

@@ -1,0 +1,251 @@
+schema_version = "1.0"
+page = 1
+tiles_reviewed = ["r1c1", "r1c2", "r2c1", "r2c2"]
+unreadable = []
+
+[sheet]
+drawing_number = "PID-100"
+title = "Feed tank and transfer pump"
+revision = "A"
+drawing_type = "pid"
+rotation = 0
+legend_notes = []
+
+[[equipment]]
+id = "TK-100"
+tag = "TK-100"
+name = "Feed tank"
+confidence = 0.9
+bbox = [0.1, 0.3, 0.25, 0.6]
+kind = "tank"
+
+[equipment.attributes]
+
+[[equipment]]
+id = "P-101"
+tag = "P-101"
+name = "Transfer pump"
+confidence = 0.9
+bbox = [0.4, 0.55, 0.47, 0.65]
+kind = "centrifugal_pump"
+
+[equipment.attributes]
+driver = "VFD"
+
+[[components]]
+id = "V1"
+confidence = 0.9
+bbox = [0.3, 0.58, 0.32, 0.61]
+kind = "gate_valve"
+
+[components.attributes]
+
+[[components]]
+id = "V2"
+confidence = 0.9
+bbox = [0.5, 0.58, 0.52, 0.61]
+kind = "check_valve"
+
+[components.attributes]
+
+[[components]]
+id = "FV-101"
+tag = "FV-101"
+confidence = 0.9
+bbox = [0.7, 0.58, 0.73, 0.62]
+kind = "control_valve"
+actuator = "pneumatic"
+fail_position = "FC"
+
+[components.attributes]
+
+[[components]]
+id = "V3"
+confidence = 0.9
+bbox = [0.6, 0.4, 0.62, 0.43]
+kind = "globe_valve"
+
+[components.attributes]
+
+[[instruments]]
+id = "LT-200"
+tag = "LT-200"
+confidence = 0.9
+bbox = [0.12, 0.2, 0.15, 0.24]
+location = "field"
+
+[instruments.attributes]
+
+[instruments.measures]
+item = "TK-100"
+
+[[instruments]]
+id = "LIC-200"
+tag = "LIC-200"
+confidence = 0.9
+bbox = [0.12, 0.1, 0.15, 0.14]
+location = "dcs"
+
+[instruments.attributes]
+
+[[instruments]]
+id = "LSLL-201"
+tag = "LSLL-201"
+confidence = 0.9
+bbox = [0.2, 0.62, 0.23, 0.66]
+location = "field"
+
+[instruments.attributes]
+
+[instruments.measures]
+item = "TK-100"
+
+[[instruments]]
+id = "PI-102"
+tag = "PI-102"
+confidence = 0.9
+bbox = [0.53, 0.5, 0.55, 0.53]
+location = "field"
+
+[instruments.attributes]
+
+[instruments.measures]
+line = "L2"
+after = "V2"
+
+[[instruments]]
+id = "FT-101"
+tag = "FT-101"
+confidence = 0.9
+bbox = [0.62, 0.56, 0.65, 0.62]
+location = "field"
+
+[instruments.attributes]
+
+[[instruments]]
+id = "FIC-101"
+tag = "FIC 101"
+confidence = 0.9
+bbox = [0.62, 0.4, 0.65, 0.44]
+location = "dcs"
+
+[instruments.attributes]
+
+[[instruments]]
+id = "FY-101"
+tag = "FY-101"
+confidence = 0.9
+bbox = [0.7, 0.45, 0.73, 0.49]
+location = "field"
+
+[instruments.attributes]
+
+[[instruments]]
+id = "SIC-101"
+tag = "SIC-101"
+confidence = 0.9
+bbox = [0.42, 0.4, 0.45, 0.44]
+location = "dcs"
+
+[instruments.attributes]
+
+[[lines]]
+id = "L1"
+line_number = "4\"-PW-001"
+from = "TK-100"
+to = "P-101"
+path = ["V1"]
+flow_direction = "shown"
+confidence = 0.85
+
+[[lines]]
+id = "L2"
+line_number = "3\"-PW-002"
+from = "P-101"
+to = "OPC1"
+path = ["V2", "FT-101", "FV-101"]
+flow_direction = "shown"
+confidence = 0.85
+
+[[lines]]
+id = "L3"
+line_number = "1\"-PW-003"
+to = "TK-100"
+path = ["V3"]
+flow_direction = "shown"
+confidence = 0.85
+notes = "minimum-flow recirculation"
+
+[lines.from]
+line = "L2"
+after = "V2"
+
+[[signals]]
+from = "LT-200"
+to = "LIC-200"
+type = "electrical"
+purpose = "measurement"
+confidence = 0.85
+
+[[signals]]
+from = "LIC-200"
+to = "FIC-101"
+type = "software"
+purpose = "control"
+confidence = 0.85
+
+[[signals]]
+from = "FT-101"
+to = "FIC-101"
+type = "electrical"
+purpose = "measurement"
+confidence = 0.85
+
+[[signals]]
+from = "FIC-101"
+to = "FY-101"
+type = "electrical"
+purpose = "control"
+confidence = 0.85
+
+[[signals]]
+from = "FY-101"
+to = "FV-101"
+type = "pneumatic"
+purpose = "control"
+confidence = 0.85
+
+[[signals]]
+from = "SIC-101"
+to = "P-101"
+type = "electrical"
+purpose = "control"
+confidence = 0.85
+
+[[signals]]
+from = "LSLL-201"
+to = "P-101"
+type = "electrical"
+purpose = "trip"
+confidence = 0.85
+
+[[off_page_connectors]]
+id = "OPC1"
+name = "TO PRODUCT TANK"
+confidence = 0.9
+bbox = [0.92, 0.58, 0.98, 0.62]
+direction = "out"
+other_drawing = "PID-200"
+other_item = "TK-200"
+line_number = "3\"-PW-002"
+
+[off_page_connectors.attributes]
+
+[[boundaries]]
+id = "B1"
+name = "RAW WATER SUPPLY"
+confidence = 0.9
+bbox = [0.01, 0.4, 0.06, 0.44]
+direction = "source"
+
+[boundaries.attributes]

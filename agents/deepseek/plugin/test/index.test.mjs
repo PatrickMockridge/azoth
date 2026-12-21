@@ -11,7 +11,7 @@ function harness() {
   }
 }
 
-test('apply registers the seven azoth tools', () => {
+test('apply registers the eight azoth tools', () => {
   const { ctx, tools } = harness()
   apply(ctx, { python: '/usr/bin/python3' })
   assert.deepEqual([...tools.keys()], [
@@ -22,6 +22,7 @@ test('apply registers the seven azoth tools', () => {
     'azoth_calc',
     'azoth_feed',
     'azoth_pid',
+    'azoth_plant',
   ])
   const calc = tools.get('azoth_calc')
   assert.deepEqual(calc.parameters.required, ['id'])
@@ -52,6 +53,7 @@ test('the help tool defines the ambiguous engineering terms', () => {
     assert.match(value.terms.group, /DSH lead/)
     assert.match(value.terms.verification, /partially_verified/)
     assert.match(value.terms.index, /agents\/index\.toml/)
+    assert.match(value.terms['plant data'], /mass-balance/)
     assert.match(value.choose.procedure, /summary and/)
     assert.ok(value.choose.families.pump)
   })
@@ -75,6 +77,10 @@ test('the pid tool validates action and model before spawning', async () => {
     'expand',
     'project',
     'lists',
+    'seed',
+    'review',
+    'signoff',
+    'gold',
   ])
   await assert.rejects(pid.execute({ model: 'm.toml' }, {}), /`action` is required/)
   await assert.rejects(pid.execute({ action: 'check' }, {}), /`model` is required for check/)
@@ -82,6 +88,36 @@ test('the pid tool validates action and model before spawning', async () => {
     pid.execute({ action: 'project', model: '' }, {}),
     /`model` is required for project/,
   )
+  await assert.rejects(pid.execute({ action: 'seed' }, {}), /`flowsheet` is required for seed/)
+  await assert.rejects(pid.execute({ action: 'review', svgs: 's' }, {}), /`svgs` and `out` are required/)
+  await assert.rejects(pid.execute({ action: 'signoff' }, {}), /`out` is required for signoff/)
+  await assert.rejects(pid.execute({ action: 'gold' }, {}), /`model` is required for gold/)
+})
+
+test('the plant tool validates action and required paths before spawning', async () => {
+  const { ctx, tools } = harness()
+  apply(ctx, { python: '/usr/bin/python3' })
+  const plant = tools.get('azoth_plant')
+  assert.deepEqual(plant.parameters.required, ['action'])
+  assert.deepEqual(plant.parameters.properties.action.enum, [
+    'streams',
+    'draft',
+    'check',
+    'run',
+    'note',
+    'boiler',
+    'kg-build',
+    'kg-native',
+    'kg-query',
+    'kg-eval',
+  ])
+  await assert.rejects(plant.execute({}, {}), /`action` is required/)
+  await assert.rejects(plant.execute({ action: 'streams' }, {}), /`kg` is required for streams/)
+  await assert.rejects(plant.execute({ action: 'draft', kg: 'g.toml' }, {}), /`tags` is required for draft/)
+  await assert.rejects(plant.execute({ action: 'run', model: 'm.toml' }, {}), /`out` is required for run/)
+  await assert.rejects(plant.execute({ action: 'boiler', export: 'h.csv' }, {}), /`config` is required for boiler/)
+  await assert.rejects(plant.execute({ action: 'kg-query', kg: 'g.toml' }, {}), /`command` is required for kg-query/)
+  await assert.rejects(plant.execute({ action: 'kg-eval', kg: 'g.toml' }, {}), /`gold` is required for kg-eval/)
 })
 
 test('the calc tool validates before spawning', async () => {

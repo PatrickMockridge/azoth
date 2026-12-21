@@ -122,6 +122,63 @@ databank/pidgen/symbols/PROVENANCE.md; the DEXPI model files are unchanged and
 their original notice is databank/pidgen/dexpi/2.0.1/SOURCE.md.
 
 --------------------------------------------------------------------------------
+Plant data: PID-to-Knowledge-Graph, mass-balance-skill, Boiler-Energy-Efficiency-Audit and HistorianSim
+--------------------------------------------------------------------------------
+
+  Project:   PID-to-Knowledge-Graph - https://github.com/ScottDuncanAI/PID-to-Knowledge-Graph
+  Version:   commit 97e27f66ec3a4cfc62e5415b4b36d92ccb7d5b78
+  Licence:   MIT License, Copyright (c) 2026 The pid-to-kg contributors
+  Adapted:   python/src/azoth/plant_data/kg/ - Pydantic models, graph builder,
+             loop inference, QA, TOML codecs, SQLite query index and summary;
+             skills/plant-data/pid-to-knowledge-graph/SKILL.md
+  Upstream:  skills/pid-to-kg/scripts/pidkg/ and skills/pid-to-kg/SKILL.md
+
+  Project:   mass-balance-skill - https://github.com/ScottDuncanAI/mass-balance-skill
+  Version:   commit 29a028839d5ce588ba3a2fe249166fa16769bf98
+  Licence:   MIT License, Copyright (c) 2026 Scott Duncan
+  Adapted:   python/src/azoth/plant_data/balance/ - historian loading,
+             reconciliation, detection, report and takeaways, adapted to TOML
+             canonical data and azoth units/IF97 water density; the SciPy
+             statistics were replaced by a local implementation;
+             skills/plant-data/mass-balance/SKILL.md
+  Upstream:  skills/mass-balance/scripts/massbal/ and
+             skills/mass-balance/SKILL.md
+
+  Project:   Boiler-Energy-Efficiency-Audit - https://github.com/ScottDuncanAI/Boiler-Energy-Efficiency-Audit
+  Version:   commit 0cac2dd61e70dacca4fd2052359e265ef4816f4d
+  Licence:   MIT License, Copyright (c) 2026 Scott Duncan
+  Adapted:   python/src/azoth/plant_data/boiler/ - boiler balances, capital
+             review, report, wording and simulation, adapted to TOML config
+             and run records and azoth IF97 steam properties; the embedded
+             _historiansim directory is copied from the same upstream commit;
+             skills/plant-data/boiler-audit/SKILL.md
+  Upstream:  skills/boiler-audit/scripts/boiler_audit/ and
+             skills/boiler-audit/SKILL.md
+
+  Project:   HistorianSim - https://github.com/ScottDuncanAI/HistorianSim
+  Version:   commit 14e616c382a9db8026cbb4ab86bdd803d56ca72e
+  Licence:   MIT License, Copyright (c) 2026 Scott Duncan
+  Vendored:  python/src/azoth/plant_data/boiler/_historiansim/LICENSE
+  Note:      measurement and signal-shaping primitives are embedded in the
+             boiler audit copy above; simulation.py records this commit
+
+  References reviewed, not vendored:
+  - HistorianRCA (https://github.com/ScottDuncanAI/HistorianRCA), CC BY 4.0;
+    root-cause-analysis benchmark material, datasets are not vendored.
+  - Public-Chemical-Manufacturing-Datasets
+    (https://github.com/ScottDuncanAI/Public-Chemical-Manufacturing-Datasets),
+    CC-BY-4.0; benchmark datasets are not vendored.
+  - industrial-ai-troubleshooting-agent
+    (https://github.com/ScottDuncanAI/industrial-ai-troubleshooting-agent),
+    Apache License, Version 2.0; architecture reference only, no code vendored.
+  - AI-PFD-Generator (https://github.com/ScottDuncanAI/AI-PFD-Generator),
+    MIT, commit 758c26caaf34462b3e79640b3771fe61bd506e89; reference only, no
+    renderer or DEXPI writer borrowed.
+
+The per-file record, pins, licences and checksums are in
+databank/plantdata/manifest.toml, enforced by tools/check_plantdata_manifest.py.
+
+--------------------------------------------------------------------------------
 NeqSim
 --------------------------------------------------------------------------------
 

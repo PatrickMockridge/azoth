@@ -24,6 +24,7 @@ from .model import (
     Item,
     Line,
     PidModel,
+    status_of,
 )
 from .profile import Profile, format_size
 from .sheets import Connector, SheetView
@@ -406,6 +407,9 @@ class _Projector:
                     "insulation": line.insulation,
                 }
             )
+            metadata["attrs"] = {"AzothStatus": status_of(line)}
+            if line.origin:
+                metadata["attrs"]["AzothOrigin"] = line.origin
         self.pipes.append({k: v for k, v in metadata.items() if v is not None})
         if line is not None:
             self.line_pipes.setdefault(line.seq, []).append(pipe_id)
@@ -428,6 +432,9 @@ class _Projector:
             attrs["AzothBasis"] = "; ".join(
                 f"{basis.rule or '-'}: {basis.reason}" for basis in equipment.basis
             )
+        attrs["AzothStatus"] = status_of(equipment)
+        if equipment.origin:
+            attrs["AzothOrigin"] = equipment.origin
         return attrs
 
     def place_equipment(self, selected: set[str]) -> None:
@@ -859,6 +866,9 @@ class _Projector:
             attrs["AzothBasis"] = "; ".join(
                 f"{basis.rule or '-'}: {basis.reason}" for basis in item.basis
             )
+        attrs["AzothStatus"] = status_of(item)
+        if item.origin:
+            attrs["AzothOrigin"] = item.origin
         return attrs
 
     @staticmethod
@@ -1076,6 +1086,9 @@ class _Projector:
                 attrs["AzothBasis"] = "; ".join(
                     f"{basis.rule or '-'}: {basis.reason}" for basis in instrument.basis
                 )
+            attrs["AzothStatus"] = status_of(instrument)
+            if instrument.origin:
+                attrs["AzothOrigin"] = instrument.origin
             bubble = {
                 "id": instrument.tag,
                 "tag": instrument.tag,

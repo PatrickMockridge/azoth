@@ -101,6 +101,28 @@ function fakeDoor(): PnidDoor {
   };
 }
 
+function projectedDoor(openedEnvelope: PnidEnvelope) {
+  const session: PnidSession = {
+    apply: vi.fn(async () => openedEnvelope),
+    undo: vi.fn(async () => openedEnvelope),
+    redo: vi.fn(async () => openedEnvelope),
+    exportDexpi: vi.fn(async () => ({
+      xml: "<Model/>",
+      written: 1,
+      dropped: [],
+      stand_ins: [],
+    })),
+    exportDxf: vi.fn(async () => ({ dxf: "0\nEOF\n", entities: 0, blocks: 0 })),
+  };
+  return {
+    kind: "openable" as const,
+    blank: vi.fn(async () => ({ session, envelope })),
+    open: vi.fn(async () => ({ session, envelope: openedEnvelope })),
+    importProteus: vi.fn(async () => ({ session, envelope })),
+    catalogue: vi.fn(async () => catalogue),
+  };
+}
+
 afterEach(cleanup);
 
 describe("the P&ID window", () => {
@@ -174,6 +196,39 @@ describe("the P&ID window", () => {
     fireEvent.click(toggle);
     expect(toggle.getAttribute("aria-expanded")).toBe("true");
     expect(side?.hidden).toBe(false);
+  });
+
+  it("opens a projected design sheet as a one-way snapshot", async () => {
+    const projectedDoc =
+      'schema_version = 1\nid = "P&ID-101"\n[doc_attrs]\n"azoth.design.project" = "Example plant"\n';
+    const opened: PnidEnvelope = {
+      ...envelope,
+      document: projectedDoc,
+      counts: { items: 1, pipes: 0, open_ports: 0 },
+    };
+    const door = projectedDoor(opened);
+    const { container } = render(
+      <PnidWorkspace
+        door={door}
+        hidden={false}
+        onInspect={() => {}}
+        onInterface={() => {}}
+      />,
+    );
+    expect(await screen.findByText(/0 items · 0 pipes/)).toBeTruthy();
+
+    const input = container.querySelector<HTMLInputElement>('input[type="file"]');
+    expect(input).not.toBeNull();
+    const file = { text: async () => projectedDoc };
+    fireEvent.change(input!, { target: { files: [file] } });
+
+    await waitFor(() => {
+      expect(door.open).toHaveBeenCalledWith(projectedDoc);
+    });
+    expect(await screen.findByText(/1 items · 0 pipes/)).toBeTruthy();
+    const note = await screen.findByText(/Projected design snapshot/);
+    expect(note.textContent).toMatch(/do not write back to the design model/);
+    expect(screen.queryByText(/Placing/)).toBeNull();
   });
 
   it("says so when the door is the served one with no P&ID session", async () => {
