@@ -63459,7 +63459,21 @@ pub static LEGACY_SCREENING_RELEASE_SPEC: ModelSpec = ModelSpec {
     cases: LEGACY_SCREENING_RELEASE_CASES,
 };
 
-static LNG_HEAT_EXCHANGER_CHECKS: &[SpecCheck] = &[];
+static LNG_HEAT_EXCHANGER_CHECKS: &[SpecCheck] = &[SpecCheck {
+    on_input: true,
+    check: RangeCheck {
+        quantity: "temperature_approach",
+        min: Some(0.0),
+        min_inclusive: false,
+        max: None,
+        max_inclusive: true,
+        equals: None,
+        band: Band::Outside,
+        severity: Severity::Error,
+        code: WarningCode::OutOfValidRange,
+        rationale: "a specified approach must be positive: at zero the LMTD vanishes and the required UA diverges, and a negative approach is infeasible",
+    },
+}];
 
 static LNG_HEAT_EXCHANGER_CASES: &[TestCase] = &[
     TestCase {

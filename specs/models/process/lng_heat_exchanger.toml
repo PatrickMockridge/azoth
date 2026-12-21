@@ -434,6 +434,13 @@ description = "`getMercuryRiskMessage()`.\n"
 type = "string"
 description = "`getExchangerType()`.\n"
 
+[[valid_range]]
+quantity = "temperature_approach"
+min = 0
+min_inclusive = false
+severity = "error"
+rationale = "a specified approach must be positive: at zero the LMTD vanishes and the required UA diverges, and a negative approach is infeasible"
+
 [provenance.inputs]
 default = "caller"
 [provenance.outputs]

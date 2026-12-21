@@ -329,12 +329,12 @@ def simple_teg_absorber(
         lean_teg_equilibrium_water_dew_point=(
             None if lean_dew_point is None else from_si(lean_dew_point, "K")
         ),
-        gas_load_factor=hydraulics["gas_load_factor"],
+        gas_load_factor=from_si(hydraulics["gas_load_factor"], "m/s"),
         fs_factor=hydraulics["fs_factor"],
         max_allowable_fs_factor=MAX_ALLOWABLE_FS_FACTOR,
         fs_factor_utilization=hydraulics["fs_factor_utilization"],
         fs_factor_within_design_limit=hydraulics["fs_factor_within_design_limit"],
-        minimum_diameter_for_fs_limit=hydraulics["minimum_diameter_for_fs_limit"],
+        minimum_diameter_for_fs_limit=from_si(hydraulics["minimum_diameter_for_fs_limit"], "m"),
         adequate_teg_quality_margin=adequate_margin,
         warnings=tuple(warnings),
     )
