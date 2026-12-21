@@ -98,6 +98,30 @@ All 143 files are distributed under AGPL-3.0-only; the per-file record is
 `databank/openpnid/manifest.toml`.
 
 --------------------------------------------------------------------------------
+Scott Duncan - AI-PID-Generator
+--------------------------------------------------------------------------------
+
+  Project:   AI-PID-Generator - https://github.com/ScottDuncanAI/AI-PID-Generator
+  Version:   commit 758c26caaf34462b3e79640b3771fe61bd506e89
+  Licence:   MIT License, Copyright (c) 2026 Scott Duncan, for the skill and
+             Python engine
+             CC0 1.0 Universal for the 131 symbol SVG files and their manifest
+             CC BY 4.0 for the DEXPI 2.0.1 model files (copyright DEXPI e.V.)
+  Adapted:   python/src/azoth/pnid/design/ - MIT engine adapted to TOML and
+             azoth's module layout; upstream renderer and DEXPI writer are not
+             part of the runtime path
+  Source:    databank/pidgen/ - symbols, profiles, rulebook and DEXPI model
+             files, recorded file by file in databank/pidgen/manifest.toml
+
+The design engine, rulebook, schema and symbols are vendored or adapted so the
+P&ID design capability works offline. The upstream SVG/PDF renderer and DEXPI
+writer are retained only as reference material for tests; drawings and DEXPI
+files leave azoth through azoth-pnid and azoth-dexpi. The full MIT text is in
+databank/pidgen/LICENSE-MIT. The symbol provenance note is
+databank/pidgen/symbols/PROVENANCE.md; the DEXPI model files are unchanged and
+their original notice is databank/pidgen/dexpi/2.0.1/SOURCE.md.
+
+--------------------------------------------------------------------------------
 NeqSim
 --------------------------------------------------------------------------------
 

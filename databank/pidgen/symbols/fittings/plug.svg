@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 48" width="32" height="48"
+     color="#343a46" fill="none" stroke="currentColor" stroke-width="1.6"
+     data-symbol="fittings/plug"
+     data-anchor-inlet="4,32">
+  <title>Threaded plug</title>
+  <desc>Solid plug screwed into a small vent, drain or test connection. Common on 3/4 inch
+        and smaller valves in hazardous service. Use a cap or blind flange in line sizes.</desc>
+  <style>
+    /* Standalone preview only. scripts/symbols.py strips this on load; the sheet
+       supplies one copy for the whole drawing. */
+    .pid-bg     { fill: #ffffff; }
+    .pid-fill   { fill: #f7f8fa; }
+    .pid-aid    { opacity: 0.7; }
+    .pid-flange { stroke: currentColor; }
+  </style>
+
+  <line x1="4" y1="32" x2="16" y2="32"/>
+  <rect x="16" y="26" width="7" height="12" fill="currentColor" stroke="none"/>
+  <line x1="23" y1="29" x2="27" y2="29"/>
+  <line x1="23" y1="35" x2="27" y2="35"/>
+</svg>

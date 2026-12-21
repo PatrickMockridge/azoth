@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 136" width="112" height="136"
+     color="#343a46" fill="none" stroke="currentColor" stroke-width="2.2"
+     data-symbol="equipment/tank-dome-roof"
+     data-anchor-top="56,6" data-anchor-bottom="56,130" data-anchor-side="104,60" data-shell="12,25,100,124">
+  <title>Storage tank, dome roof</title>
+  <desc>Atmospheric or low-pressure tank. Needs a pressure-vacuum vent (breather), and an
+        emergency vent sized for fire; a flame arrester where the vapour space can be
+        flammable. Show the overfill protection (high-high level independent of the gauge).</desc>
+  <style>
+    /* Standalone preview only. scripts/symbols.py strips this on load; the sheet
+       supplies one copy for the whole drawing. */
+    .pid-bg     { fill: #ffffff; }
+    .pid-fill   { fill: #f7f8fa; }
+    .pid-aid    { opacity: 0.7; }
+    .pid-flange { stroke: currentColor; }
+  </style>
+
+  <path d="M12,40 Q56,10 100,40" class="pid-fill" fill="#f7f8fa" stroke-width="2.2"/>
+  <rect x="12" y="40" width="88" height="84" class="pid-fill" fill="#f7f8fa" stroke-width="2.2"/>
+  <g data-nozzle="top">
+    <line x1="56" y1="25" x2="56" y2="6"/>
+    <line class="pid-flange" x1="51" y1="6" x2="61" y2="6" stroke-width="2"/>
+  </g>
+  <g data-nozzle="bottom">
+    <line x1="56" y1="124" x2="56" y2="130"/>
+    <line class="pid-flange" x1="51" y1="130" x2="61" y2="130" stroke-width="2"/>
+  </g>
+  <g data-nozzle="side">
+    <line x1="100" y1="60" x2="104" y2="60"/>
+    <line class="pid-flange" x1="104" y1="55" x2="104" y2="65" stroke-width="2"/>
+  </g>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 48" width="32" height="48"
+     color="#343a46" fill="none" stroke="currentColor" stroke-width="1.6"
+     data-symbol="instruments/level-radar"
+     data-anchor-connection="16,4" data-anchor-process="16,24" data-anchor-dir-connection="up" data-anchor-dir-process="down">
+  <title>Radar level transmitter (horn antenna)</title>
+  <desc>Non-contacting radar on a top nozzle, with the antenna pointing down at the surface.
+        No moving parts and nothing in the fluid, but foam, internals and a narrow nozzle
+        can give false echoes. Note a stilling well where they will.</desc>
+  <style>
+    /* Standalone preview only. scripts/symbols.py strips this on load; the sheet
+       supplies one copy for the whole drawing. */
+    .pid-bg     { fill: #ffffff; }
+    .pid-fill   { fill: #f7f8fa; }
+    .pid-aid    { opacity: 0.7; }
+    .pid-flange { stroke: currentColor; }
+  </style>
+
+  <line x1="16" y1="4" x2="16" y2="24"/>
+  <line x1="6" y1="24" x2="26" y2="24" stroke-width="2.4"/>
+  <path d="M16,26 L8,42 L24,42 Z" class="pid-bg" fill="#ffffff"/>
+</svg>

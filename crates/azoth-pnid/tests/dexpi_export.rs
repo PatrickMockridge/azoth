@@ -139,6 +139,17 @@ fn assert_schema(xml: &str) {
 }
 
 #[test]
+fn the_export_with_a_tee_passes_the_embedded_dexpi_schema() {
+    let mut document = connected();
+    let first = document.pipes[0].id.clone();
+    document
+        .branch_from_pipe(&first, 130.0, 150.0, Some("T-101"))
+        .expect("tee");
+    let report = export(&document).expect("exports");
+    assert_schema(&report.xml);
+}
+
+#[test]
 fn the_export_passes_the_embedded_dexpi_schema() {
     let report = export(&connected()).expect("exports");
     assert_schema(&report.xml);

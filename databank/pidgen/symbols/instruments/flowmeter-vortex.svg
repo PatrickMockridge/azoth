@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48"
+     color="#343a46" fill="none" stroke="currentColor" stroke-width="1.6"
+     data-symbol="instruments/flowmeter-vortex"
+     data-anchor-inlet="4,32" data-anchor-outlet="44,32" data-anchor-connection="24,6" data-anchor-dir-connection="up">
+  <title>Vortex flowmeter</title>
+  <desc>Bluff body that sheds vortices at a rate proportional to velocity. Robust for steam,
+        gas and clean liquids. It reads nothing below a minimum Reynolds number, so check
+        the turndown at low flow.</desc>
+  <style>
+    /* Standalone preview only. scripts/symbols.py strips this on load; the sheet
+       supplies one copy for the whole drawing. */
+    .pid-bg     { fill: #ffffff; }
+    .pid-fill   { fill: #f7f8fa; }
+    .pid-aid    { opacity: 0.7; }
+    .pid-flange { stroke: currentColor; }
+  </style>
+
+  <line x1="4" y1="32" x2="12" y2="32"/>
+  <line x1="36" y1="32" x2="44" y2="32"/>
+  <line x1="24" y1="22" x2="24" y2="6" stroke-width="1.2"/>
+  <rect x="12" y="22" width="24" height="20" class="pid-bg" fill="#ffffff"/>
+  <path d="M16,26 L16,38 L22,32 Z" fill="currentColor" stroke="none"/>
+  <path d="M23,32 Q25,28 27,32 T31,32" stroke-width="1.2"/>
+</svg>

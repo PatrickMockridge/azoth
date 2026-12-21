@@ -1,0 +1,1424 @@
+name = "pid-generator symbols"
+version = "1.1.0"
+license = "CC0-1.0"
+count = 131
+
+[frame]
+valve_process_line_y = 32
+valve_faces_x = [4, 44]
+stem_anchor = [24, 20]
+note = "Valve bodies and actuators share one 48-wide frame. compose() overlays them with zero translation."
+
+[classes]
+pid-bg = "opaque fill that occludes whatever the symbol sits on top of"
+pid-fill = "shell tint for vessel interiors"
+pid-aid = "drafting aid - tangent lines, liquid levels; safe to delete"
+pid-flange = "nozzle flange ticks; safe to delete"
+
+[[symbols]]
+id = "equipment/air-cooler"
+file = "equipment/air-cooler.svg"
+category = "equipment"
+size = [124.0, 92.0]
+
+[symbols.anchors]
+inlet = [4.0, 29.0]
+outlet = [120.0, 29.0]
+
+[[symbols]]
+id = "equipment/bag-filter"
+file = "equipment/bag-filter.svg"
+category = "equipment"
+size = [104.0, 156.0]
+
+[symbols.anchors]
+clean-out = [52.0, 4.0]
+dust-out = [52.0, 152.0]
+inlet = [4.0, 70.0]
+
+[[symbols]]
+id = "equipment/bin"
+file = "equipment/bin.svg"
+category = "equipment"
+size = [96.0, 112.0]
+
+[symbols.anchors]
+discharge = [48.0, 108.0]
+top = [48.0, 4.0]
+
+[[symbols]]
+id = "equipment/blower-fan"
+file = "equipment/blower-fan.svg"
+category = "equipment"
+size = [60.0, 66.0]
+
+[symbols.anchors]
+discharge = [34.0, 4.0]
+inlet = [4.0, 34.0]
+
+[[symbols]]
+id = "equipment/boiler-watertube"
+file = "equipment/boiler-watertube.svg"
+category = "equipment"
+size = [220.0, 170.0]
+
+[symbols.anchors]
+air-in = [28.0, 96.0]
+flue-out = [218.0, 92.0]
+fuel-in = [28.0, 122.0]
+pilot-in = [28.0, 144.0]
+
+[[symbols]]
+id = "equipment/centrifuge"
+file = "equipment/centrifuge.svg"
+category = "equipment"
+size = [104.0, 100.0]
+
+[symbols.anchors]
+feed = [52.0, 4.0]
+liquid-out = [100.0, 58.0]
+solids-out = [52.0, 92.0]
+
+[[symbols]]
+id = "equipment/clarifier"
+file = "equipment/clarifier.svg"
+category = "equipment"
+size = [140.0, 108.0]
+
+[symbols.anchors]
+feed = [8.0, 40.0]
+overflow = [132.0, 30.0]
+sludge = [70.0, 100.0]
+
+[[symbols]]
+id = "equipment/column-packed"
+file = "equipment/column-packed.svg"
+category = "equipment"
+size = [96.0, 220.0]
+
+[symbols.anchors]
+bottoms = [46.0, 214.0]
+feed = [8.0, 116.0]
+overhead = [46.0, 6.0]
+reboiler-return = [88.0, 178.0]
+reflux = [8.0, 52.0]
+
+[[symbols]]
+id = "equipment/column-trayed"
+file = "equipment/column-trayed.svg"
+category = "equipment"
+size = [96.0, 220.0]
+
+[symbols.anchors]
+bottoms = [46.0, 214.0]
+feed = [8.0, 116.0]
+overhead = [46.0, 6.0]
+reboiler-return = [88.0, 178.0]
+reflux = [8.0, 52.0]
+
+[[symbols]]
+id = "equipment/compressor-centrifugal"
+file = "equipment/compressor-centrifugal.svg"
+category = "equipment"
+size = [112.0, 88.0]
+
+[symbols.anchors]
+discharge = [88.0, 84.0]
+suction = [58.0, 4.0]
+
+[[symbols]]
+id = "equipment/compressor-reciprocating"
+file = "equipment/compressor-reciprocating.svg"
+category = "equipment"
+size = [104.0, 88.0]
+
+[symbols.anchors]
+discharge = [64.0, 4.0]
+suction = [40.0, 84.0]
+
+[[symbols]]
+id = "equipment/compressor-screw"
+file = "equipment/compressor-screw.svg"
+category = "equipment"
+size = [112.0, 72.0]
+
+[symbols.anchors]
+discharge = [108.0, 36.0]
+suction = [4.0, 36.0]
+
+[[symbols]]
+id = "equipment/conveyor-belt"
+file = "equipment/conveyor-belt.svg"
+category = "equipment"
+size = [160.0, 64.0]
+
+[symbols.anchors]
+discharge = [156.0, 44.0]
+feed = [24.0, 4.0]
+
+[[symbols]]
+id = "equipment/cooling-tower"
+file = "equipment/cooling-tower.svg"
+category = "equipment"
+size = [200.0, 212.0]
+
+[symbols.anchors]
+blowdown = [100.0, 208.0]
+makeup = [4.0, 180.0]
+signal = [161.0, 37.0]
+water-in = [196.0, 86.0]
+water-out = [196.0, 190.0]
+
+[[symbols]]
+id = "equipment/cyclone"
+file = "equipment/cyclone.svg"
+category = "equipment"
+size = [80.0, 132.0]
+
+[symbols.anchors]
+gas-out = [40.0, 8.0]
+inlet = [8.0, 34.0]
+solids-out = [40.0, 124.0]
+
+[[symbols]]
+id = "equipment/deaerator"
+file = "equipment/deaerator.svg"
+category = "equipment"
+size = [180.0, 150.0]
+
+[symbols.anchors]
+outlet = [112.0, 142.0]
+tray-steam-entry = [84.0, 56.0]
+vent = [64.0, 0.0]
+
+[[symbols]]
+id = "equipment/driver-motor"
+file = "equipment/driver-motor.svg"
+category = "equipment"
+size = [64.0, 48.0]
+
+[symbols.anchors]
+shaft = [60.0, 24.0]
+
+[[symbols]]
+id = "equipment/driver-steam-turbine"
+file = "equipment/driver-steam-turbine.svg"
+category = "equipment"
+size = [96.0, 72.0]
+
+[symbols.anchors]
+exhaust = [68.0, 68.0]
+shaft = [92.0, 36.0]
+steam-in = [28.0, 4.0]
+
+[[symbols]]
+id = "equipment/drum-knockout-boot"
+file = "equipment/drum-knockout-boot.svg"
+category = "equipment"
+size = [168.0, 104.0]
+
+[symbols.anchors]
+drain = [84.0, 100.0]
+inlet = [36.0, 4.0]
+side = [164.0, 40.0]
+vapour-out = [132.0, 4.0]
+
+[[symbols]]
+id = "equipment/dryer-rotary"
+file = "equipment/dryer-rotary.svg"
+category = "equipment"
+size = [176.0, 96.0]
+
+[symbols.anchors]
+feed = [20.0, 4.0]
+gas-in = [4.0, 52.0]
+gas-out = [172.0, 30.0]
+product = [156.0, 92.0]
+
+[[symbols]]
+id = "equipment/economizer"
+file = "equipment/economizer.svg"
+category = "equipment"
+size = [90.0, 150.0]
+
+[symbols.anchors]
+gas-in = [45.0, 146.0]
+gas-out = [45.0, 4.0]
+water-in = [4.0, 32.0]
+water-out = [4.0, 116.0]
+
+[[symbols]]
+id = "equipment/ejector"
+file = "equipment/ejector.svg"
+category = "equipment"
+size = [96.0, 72.0]
+
+[symbols.anchors]
+discharge = [92.0, 32.0]
+motive = [4.0, 32.0]
+suction = [34.0, 68.0]
+
+[[symbols]]
+id = "equipment/exchanger-double-pipe"
+file = "equipment/exchanger-double-pipe.svg"
+category = "equipment"
+size = [128.0, 56.0]
+
+[symbols.anchors]
+shell-in = [100.0, 4.0]
+shell-out = [28.0, 52.0]
+tube-in = [4.0, 28.0]
+tube-out = [124.0, 28.0]
+
+[[symbols]]
+id = "equipment/exchanger-hairpin"
+file = "equipment/exchanger-hairpin.svg"
+category = "equipment"
+size = [128.0, 72.0]
+
+[symbols.anchors]
+shell-in = [36.0, 4.0]
+shell-out = [36.0, 68.0]
+tube-in = [4.0, 22.0]
+tube-out = [4.0, 50.0]
+
+[[symbols]]
+id = "equipment/exchanger-plate"
+file = "equipment/exchanger-plate.svg"
+category = "equipment"
+size = [96.0, 96.0]
+
+[symbols.anchors]
+cold-in = [92.0, 66.0]
+cold-out = [92.0, 30.0]
+hot-in = [4.0, 30.0]
+hot-out = [4.0, 66.0]
+
+[[symbols]]
+id = "equipment/exchanger-shell-tube"
+file = "equipment/exchanger-shell-tube.svg"
+category = "equipment"
+size = [124.0, 96.0]
+
+[symbols.anchors]
+shell-in = [50.0, 10.0]
+shell-out = [92.0, 86.0]
+tube-in = [4.0, 34.0]
+tube-out = [4.0, 62.0]
+
+[[symbols]]
+id = "equipment/filter"
+file = "equipment/filter.svg"
+category = "equipment"
+size = [96.0, 96.0]
+
+[symbols.anchors]
+drain = [48.0, 88.0]
+inlet = [4.0, 40.0]
+outlet = [92.0, 56.0]
+
+[[symbols]]
+id = "equipment/fired-heater"
+file = "equipment/fired-heater.svg"
+category = "equipment"
+size = [104.0, 140.0]
+
+[symbols.anchors]
+fuel = [4.0, 124.0]
+inlet = [4.0, 58.0]
+outlet = [100.0, 86.0]
+stack = [52.0, 4.0]
+
+[[symbols]]
+id = "equipment/flare-elevated"
+file = "equipment/flare-elevated.svg"
+category = "equipment"
+size = [76.0, 164.0]
+
+[symbols.anchors]
+flare-gas = [38.0, 156.0]
+pilot = [68.0, 120.0]
+steam = [8.0, 120.0]
+
+[[symbols]]
+id = "equipment/pump-centrifugal"
+file = "equipment/pump-centrifugal.svg"
+category = "equipment"
+size = [60.0, 66.0]
+
+[symbols.anchors]
+discharge = [34.0, 4.0]
+suction = [4.0, 34.0]
+
+[[symbols]]
+id = "equipment/pump-diaphragm"
+file = "equipment/pump-diaphragm.svg"
+category = "equipment"
+size = [72.0, 88.0]
+
+[symbols.anchors]
+discharge = [36.0, 4.0]
+suction = [36.0, 84.0]
+
+[[symbols]]
+id = "equipment/pump-gear"
+file = "equipment/pump-gear.svg"
+category = "equipment"
+size = [68.0, 72.0]
+
+[symbols.anchors]
+discharge = [64.0, 36.0]
+suction = [4.0, 36.0]
+
+[[symbols]]
+id = "equipment/pump-metering"
+file = "equipment/pump-metering.svg"
+category = "equipment"
+size = [72.0, 80.0]
+
+[symbols.anchors]
+discharge = [36.0, 4.0]
+signal = [54.0, 40.0]
+suction = [36.0, 76.0]
+
+[[symbols]]
+id = "equipment/pump-positive-displacement"
+file = "equipment/pump-positive-displacement.svg"
+category = "equipment"
+size = [68.0, 88.0]
+
+[symbols.anchors]
+discharge = [64.0, 53.0]
+suction = [4.0, 53.0]
+
+[[symbols]]
+id = "equipment/pump-screw"
+file = "equipment/pump-screw.svg"
+category = "equipment"
+size = [104.0, 56.0]
+
+[symbols.anchors]
+discharge = [100.0, 28.0]
+suction = [4.0, 28.0]
+
+[[symbols]]
+id = "equipment/pump-submersible"
+file = "equipment/pump-submersible.svg"
+category = "equipment"
+size = [56.0, 104.0]
+
+[symbols.anchors]
+discharge = [28.0, 4.0]
+suction = [28.0, 100.0]
+
+[[symbols]]
+id = "equipment/pump-vertical-inline"
+file = "equipment/pump-vertical-inline.svg"
+category = "equipment"
+size = [64.0, 96.0]
+
+[symbols.anchors]
+discharge = [60.0, 74.0]
+suction = [4.0, 74.0]
+
+[[symbols]]
+id = "equipment/reactor-jacketed"
+file = "equipment/reactor-jacketed.svg"
+category = "equipment"
+size = [108.0, 158.0]
+
+[symbols.anchors]
+bottom = [56.0, 152.0]
+jacket-in = [100.0, 118.0]
+jacket-out = [100.0, 60.0]
+top = [40.0, 32.0]
+
+[[symbols]]
+id = "equipment/reboiler-kettle"
+file = "equipment/reboiler-kettle.svg"
+category = "equipment"
+size = [124.0, 96.0]
+
+[symbols.anchors]
+bottoms = [100.0, 90.0]
+condensate-out = [4.0, 64.0]
+feed = [40.0, 90.0]
+steam-in = [4.0, 48.0]
+vapour-out = [52.0, 10.0]
+
+[[symbols]]
+id = "equipment/scrubber"
+file = "equipment/scrubber.svg"
+category = "equipment"
+size = [96.0, 196.0]
+
+[symbols.anchors]
+gas-in = [4.0, 152.0]
+gas-out = [48.0, 4.0]
+liquid-in = [92.0, 44.0]
+liquid-out = [48.0, 192.0]
+
+[[symbols]]
+id = "equipment/silo"
+file = "equipment/silo.svg"
+category = "equipment"
+size = [104.0, 164.0]
+
+[symbols.anchors]
+discharge = [52.0, 160.0]
+top = [52.0, 4.0]
+vent = [80.0, 4.0]
+
+[[symbols]]
+id = "equipment/sphere"
+file = "equipment/sphere.svg"
+category = "equipment"
+size = [120.0, 136.0]
+
+[symbols.anchors]
+bottom = [60.0, 132.0]
+side = [116.0, 60.0]
+top = [60.0, 4.0]
+
+[[symbols]]
+id = "equipment/stack"
+file = "equipment/stack.svg"
+category = "equipment"
+size = [60.0, 220.0]
+
+[symbols.anchors]
+inlet = [4.0, 180.0]
+
+[[symbols]]
+id = "equipment/tank-agitated"
+file = "equipment/tank-agitated.svg"
+category = "equipment"
+size = [104.0, 158.0]
+
+[symbols.anchors]
+bottom = [52.0, 152.0]
+side = [99.0, 72.0]
+side-lower = [99.0, 110.0]
+top = [32.0, 20.0]
+
+[[symbols]]
+id = "equipment/tank-atmospheric"
+file = "equipment/tank-atmospheric.svg"
+category = "equipment"
+size = [104.0, 130.0]
+
+[symbols.anchors]
+bottom = [52.0, 124.0]
+side = [95.0, 50.0]
+top = [52.0, 10.0]
+
+[[symbols]]
+id = "equipment/tank-dome-roof"
+file = "equipment/tank-dome-roof.svg"
+category = "equipment"
+size = [112.0, 136.0]
+
+[symbols.anchors]
+bottom = [56.0, 130.0]
+side = [104.0, 60.0]
+top = [56.0, 6.0]
+
+[[symbols]]
+id = "equipment/tank-floating-roof"
+file = "equipment/tank-floating-roof.svg"
+category = "equipment"
+size = [112.0, 130.0]
+
+[symbols.anchors]
+bottom = [56.0, 124.0]
+side = [104.0, 60.0]
+top = [56.0, 6.0]
+
+[[symbols]]
+id = "equipment/vacuum-pump"
+file = "equipment/vacuum-pump.svg"
+category = "equipment"
+size = [68.0, 68.0]
+
+[symbols.anchors]
+discharge = [64.0, 34.0]
+suction = [4.0, 34.0]
+
+[[symbols]]
+id = "equipment/vessel-horizontal"
+file = "equipment/vessel-horizontal.svg"
+category = "equipment"
+size = [164.0, 94.0]
+
+[symbols.anchors]
+bottom = [102.0, 88.0]
+left = [8.0, 48.0]
+right = [156.0, 48.0]
+top = [62.0, 8.0]
+
+[[symbols]]
+id = "equipment/vessel-vertical"
+file = "equipment/vessel-vertical.svg"
+category = "equipment"
+size = [96.0, 164.0]
+
+[symbols.anchors]
+bottom = [42.0, 158.0]
+side-lower = [84.0, 110.0]
+side-upper = [84.0, 58.0]
+top = [42.0, 6.0]
+
+[[symbols]]
+id = "fittings/blind-flange"
+file = "fittings/blind-flange.svg"
+category = "fittings"
+size = [32.0, 48.0]
+
+[symbols.anchors]
+inlet = [4.0, 32.0]
+
+[[symbols]]
+id = "fittings/cap"
+file = "fittings/cap.svg"
+category = "fittings"
+size = [24.0, 48.0]
+
+[symbols.anchors]
+inlet = [4.0, 32.0]
+
+[[symbols]]
+id = "fittings/desuperheater"
+file = "fittings/desuperheater.svg"
+category = "fittings"
+size = [48.0, 56.0]
+
+[symbols.anchors]
+inlet = [4.0, 32.0]
+outlet = [44.0, 32.0]
+water = [24.0, 4.0]
+
+[[symbols]]
+id = "fittings/drain-funnel"
+file = "fittings/drain-funnel.svg"
+category = "fittings"
+size = [32.0, 40.0]
+
+[symbols.anchors]
+inlet = [16.0, 4.0]
+outlet = [16.0, 36.0]
+
+[[symbols]]
+id = "fittings/expansion-joint"
+file = "fittings/expansion-joint.svg"
+category = "fittings"
+size = [48.0, 48.0]
+
+[symbols.anchors]
+inlet = [4.0, 32.0]
+outlet = [44.0, 32.0]
+
+[[symbols]]
+id = "fittings/flame-arrester"
+file = "fittings/flame-arrester.svg"
+category = "fittings"
+size = [48.0, 48.0]
+
+[symbols.anchors]
+inlet = [4.0, 32.0]
+outlet = [44.0, 32.0]
+
+[[symbols]]
+id = "fittings/flange-pair"
+file = "fittings/flange-pair.svg"
+category = "fittings"
+size = [48.0, 48.0]
+
+[symbols.anchors]
+inlet = [4.0, 32.0]
+outlet = [44.0, 32.0]
+
+[[symbols]]
+id = "fittings/flexible-hose"
+file = "fittings/flexible-hose.svg"
+category = "fittings"
+size = [48.0, 48.0]
+
+[symbols.anchors]
+inlet = [4.0, 32.0]
+outlet = [44.0, 32.0]
+
+[[symbols]]
+id = "fittings/hose-connection"
+file = "fittings/hose-connection.svg"
+category = "fittings"
+size = [40.0, 48.0]
+
+[symbols.anchors]
+inlet = [4.0, 32.0]
+
+[[symbols]]
+id = "fittings/plug"
+file = "fittings/plug.svg"
+category = "fittings"
+size = [32.0, 48.0]
+
+[symbols.anchors]
+inlet = [4.0, 32.0]
+
+[[symbols]]
+id = "fittings/reducer-concentric"
+file = "fittings/reducer-concentric.svg"
+category = "fittings"
+size = [48.0, 48.0]
+
+[symbols.anchors]
+large = [4.0, 32.0]
+small = [44.0, 32.0]
+
+[[symbols]]
+id = "fittings/reducer-eccentric"
+file = "fittings/reducer-eccentric.svg"
+category = "fittings"
+size = [48.0, 48.0]
+
+[symbols.anchors]
+large = [4.0, 32.0]
+small = [44.0, 32.0]
+
+[[symbols]]
+id = "fittings/reducer-eccentric-fob"
+file = "fittings/reducer-eccentric-fob.svg"
+category = "fittings"
+size = [48.0, 48.0]
+
+[symbols.anchors]
+large = [4.0, 32.0]
+small = [44.0, 32.0]
+
+[[symbols]]
+id = "fittings/restriction-orifice"
+file = "fittings/restriction-orifice.svg"
+category = "fittings"
+size = [48.0, 48.0]
+
+[symbols.anchors]
+inlet = [4.0, 32.0]
+outlet = [44.0, 32.0]
+
+[[symbols]]
+id = "fittings/rotary-valve"
+file = "fittings/rotary-valve.svg"
+category = "fittings"
+size = [48.0, 64.0]
+
+[symbols.anchors]
+inlet = [24.0, 4.0]
+outlet = [24.0, 60.0]
+
+[[symbols]]
+id = "fittings/sample-point"
+file = "fittings/sample-point.svg"
+category = "fittings"
+size = [32.0, 48.0]
+
+[symbols.anchors]
+process = [16.0, 4.0]
+
+[[symbols]]
+id = "fittings/sight-glass"
+file = "fittings/sight-glass.svg"
+category = "fittings"
+size = [48.0, 48.0]
+
+[symbols.anchors]
+inlet = [4.0, 32.0]
+outlet = [44.0, 32.0]
+
+[[symbols]]
+id = "fittings/silencer"
+file = "fittings/silencer.svg"
+category = "fittings"
+size = [48.0, 64.0]
+
+[symbols.anchors]
+inlet = [24.0, 60.0]
+
+[[symbols]]
+id = "fittings/spec-break"
+file = "fittings/spec-break.svg"
+category = "fittings"
+size = [48.0, 48.0]
+
+[symbols.anchors]
+inlet = [4.0, 32.0]
+outlet = [44.0, 32.0]
+
+[[symbols]]
+id = "fittings/spectacle-blind"
+file = "fittings/spectacle-blind.svg"
+category = "fittings"
+size = [48.0, 48.0]
+
+[symbols.anchors]
+inlet = [4.0, 32.0]
+outlet = [44.0, 32.0]
+
+[[symbols]]
+id = "fittings/static-mixer"
+file = "fittings/static-mixer.svg"
+category = "fittings"
+size = [48.0, 48.0]
+
+[symbols.anchors]
+inlet = [4.0, 32.0]
+outlet = [44.0, 32.0]
+
+[[symbols]]
+id = "fittings/steam-trap"
+file = "fittings/steam-trap.svg"
+category = "fittings"
+size = [44.0, 48.0]
+
+[symbols.anchors]
+inlet = [22.0, 4.0]
+outlet = [22.0, 44.0]
+
+[[symbols]]
+id = "fittings/strainer"
+file = "fittings/strainer.svg"
+category = "fittings"
+size = [48.0, 52.0]
+
+[symbols.anchors]
+blowdown = [27.0, 46.0]
+inlet = [4.0, 32.0]
+outlet = [44.0, 32.0]
+
+[[symbols]]
+id = "fittings/strainer-basket"
+file = "fittings/strainer-basket.svg"
+category = "fittings"
+size = [48.0, 58.0]
+
+[symbols.anchors]
+drain = [24.0, 54.0]
+inlet = [4.0, 32.0]
+outlet = [44.0, 32.0]
+
+[[symbols]]
+id = "fittings/strainer-temporary"
+file = "fittings/strainer-temporary.svg"
+category = "fittings"
+size = [48.0, 48.0]
+
+[symbols.anchors]
+inlet = [4.0, 32.0]
+outlet = [44.0, 32.0]
+
+[[symbols]]
+id = "fittings/union"
+file = "fittings/union.svg"
+category = "fittings"
+size = [48.0, 48.0]
+
+[symbols.anchors]
+inlet = [4.0, 32.0]
+outlet = [44.0, 32.0]
+
+[[symbols]]
+id = "fittings/vent-gooseneck"
+file = "fittings/vent-gooseneck.svg"
+category = "fittings"
+size = [40.0, 48.0]
+
+[symbols.anchors]
+inlet = [12.0, 44.0]
+
+[[symbols]]
+id = "instruments/bubble-aux-panel"
+file = "instruments/bubble-aux-panel.svg"
+category = "instruments"
+size = [30.0, 30.0]
+
+[symbols.anchors]
+bottom = [15.0, 29.0]
+center = [15.0, 15.0]
+left = [1.0, 15.0]
+right = [29.0, 15.0]
+top = [15.0, 1.0]
+
+[[symbols]]
+id = "instruments/bubble-dcs"
+file = "instruments/bubble-dcs.svg"
+category = "instruments"
+size = [30.0, 30.0]
+
+[symbols.anchors]
+bottom = [15.0, 29.0]
+center = [15.0, 15.0]
+left = [1.0, 15.0]
+right = [29.0, 15.0]
+top = [15.0, 1.0]
+
+[[symbols]]
+id = "instruments/bubble-field"
+file = "instruments/bubble-field.svg"
+category = "instruments"
+size = [30.0, 30.0]
+
+[symbols.anchors]
+bottom = [15.0, 29.0]
+center = [15.0, 15.0]
+left = [1.0, 15.0]
+right = [29.0, 15.0]
+top = [15.0, 1.0]
+
+[[symbols]]
+id = "instruments/bubble-panel"
+file = "instruments/bubble-panel.svg"
+category = "instruments"
+size = [30.0, 30.0]
+
+[symbols.anchors]
+bottom = [15.0, 29.0]
+center = [15.0, 15.0]
+left = [1.0, 15.0]
+right = [29.0, 15.0]
+top = [15.0, 1.0]
+
+[[symbols]]
+id = "instruments/bubble-plc"
+file = "instruments/bubble-plc.svg"
+category = "instruments"
+size = [38.0, 38.0]
+
+[symbols.anchors]
+bottom = [19.0, 37.0]
+center = [19.0, 19.0]
+left = [1.0, 19.0]
+right = [37.0, 19.0]
+top = [19.0, 1.0]
+
+[[symbols]]
+id = "instruments/bubble-sis"
+file = "instruments/bubble-sis.svg"
+category = "instruments"
+size = [38.0, 38.0]
+
+[symbols.anchors]
+bottom = [19.0, 37.0]
+center = [19.0, 19.0]
+left = [1.0, 19.0]
+right = [37.0, 19.0]
+top = [19.0, 1.0]
+
+[[symbols]]
+id = "instruments/diaphragm-seal"
+file = "instruments/diaphragm-seal.svg"
+category = "instruments"
+size = [32.0, 40.0]
+
+[symbols.anchors]
+instrument = [16.0, 4.0]
+process = [16.0, 36.0]
+
+[[symbols]]
+id = "instruments/flowmeter-coriolis"
+file = "instruments/flowmeter-coriolis.svg"
+category = "instruments"
+size = [48.0, 48.0]
+
+[symbols.anchors]
+connection = [24.0, 6.0]
+inlet = [4.0, 32.0]
+outlet = [44.0, 32.0]
+
+[[symbols]]
+id = "instruments/flowmeter-magnetic"
+file = "instruments/flowmeter-magnetic.svg"
+category = "instruments"
+size = [48.0, 48.0]
+
+[symbols.anchors]
+connection = [24.0, 6.0]
+inlet = [4.0, 32.0]
+outlet = [44.0, 32.0]
+
+[[symbols]]
+id = "instruments/flowmeter-thermal"
+file = "instruments/flowmeter-thermal.svg"
+category = "instruments"
+size = [48.0, 48.0]
+
+[symbols.anchors]
+connection = [24.0, 6.0]
+inlet = [4.0, 32.0]
+outlet = [44.0, 32.0]
+
+[[symbols]]
+id = "instruments/flowmeter-turbine"
+file = "instruments/flowmeter-turbine.svg"
+category = "instruments"
+size = [48.0, 48.0]
+
+[symbols.anchors]
+connection = [24.0, 6.0]
+inlet = [4.0, 32.0]
+outlet = [44.0, 32.0]
+
+[[symbols]]
+id = "instruments/flowmeter-ultrasonic"
+file = "instruments/flowmeter-ultrasonic.svg"
+category = "instruments"
+size = [48.0, 48.0]
+
+[symbols.anchors]
+connection = [24.0, 6.0]
+inlet = [4.0, 32.0]
+outlet = [44.0, 32.0]
+
+[[symbols]]
+id = "instruments/flowmeter-venturi"
+file = "instruments/flowmeter-venturi.svg"
+category = "instruments"
+size = [48.0, 48.0]
+
+[symbols.anchors]
+connection = [24.0, 6.0]
+inlet = [4.0, 32.0]
+outlet = [44.0, 32.0]
+
+[[symbols]]
+id = "instruments/flowmeter-vortex"
+file = "instruments/flowmeter-vortex.svg"
+category = "instruments"
+size = [48.0, 48.0]
+
+[symbols.anchors]
+connection = [24.0, 6.0]
+inlet = [4.0, 32.0]
+outlet = [44.0, 32.0]
+
+[[symbols]]
+id = "instruments/interlock"
+file = "instruments/interlock.svg"
+category = "instruments"
+size = [38.0, 38.0]
+
+[symbols.anchors]
+bottom = [19.0, 37.0]
+center = [19.0, 19.0]
+left = [1.0, 19.0]
+right = [37.0, 19.0]
+top = [19.0, 1.0]
+
+[[symbols]]
+id = "instruments/level-displacer"
+file = "instruments/level-displacer.svg"
+category = "instruments"
+size = [40.0, 88.0]
+
+[symbols.anchors]
+connection = [20.0, 4.0]
+drain = [20.0, 84.0]
+lower = [4.0, 68.0]
+upper = [4.0, 20.0]
+
+[[symbols]]
+id = "instruments/level-gauge-glass"
+file = "instruments/level-gauge-glass.svg"
+category = "instruments"
+size = [32.0, 88.0]
+
+[symbols.anchors]
+drain = [16.0, 84.0]
+lower = [4.0, 68.0]
+upper = [4.0, 20.0]
+
+[[symbols]]
+id = "instruments/level-radar"
+file = "instruments/level-radar.svg"
+category = "instruments"
+size = [32.0, 48.0]
+
+[symbols.anchors]
+connection = [16.0, 4.0]
+process = [16.0, 24.0]
+
+[[symbols]]
+id = "instruments/orifice-plate"
+file = "instruments/orifice-plate.svg"
+category = "instruments"
+size = [48.0, 48.0]
+
+[symbols.anchors]
+inlet = [4.0, 32.0]
+outlet = [44.0, 32.0]
+tap-high = [15.0, 6.0]
+tap-low = [33.0, 6.0]
+
+[[symbols]]
+id = "instruments/pressure-gauge"
+file = "instruments/pressure-gauge.svg"
+category = "instruments"
+size = [44.0, 52.0]
+
+[symbols.anchors]
+center = [22.0, 17.0]
+process = [22.0, 48.0]
+
+[[symbols]]
+id = "instruments/rotameter"
+file = "instruments/rotameter.svg"
+category = "instruments"
+size = [48.0, 72.0]
+
+[symbols.anchors]
+inlet = [24.0, 68.0]
+outlet = [24.0, 4.0]
+
+[[symbols]]
+id = "instruments/thermowell"
+file = "instruments/thermowell.svg"
+category = "instruments"
+size = [48.0, 48.0]
+
+[symbols.anchors]
+connection = [24.0, 14.0]
+inlet = [4.0, 32.0]
+outlet = [44.0, 32.0]
+
+[[symbols]]
+id = "sheet/battery-limit"
+file = "sheet/battery-limit.svg"
+category = "sheet"
+size = [48.0, 64.0]
+
+[symbols.anchors]
+inlet = [4.0, 32.0]
+outlet = [44.0, 32.0]
+
+[[symbols]]
+id = "sheet/offpage"
+file = "sheet/offpage.svg"
+category = "sheet"
+size = [104.0, 36.0]
+
+[symbols.anchors]
+back = [4.0, 18.0]
+tip = [100.0, 18.0]
+
+[[symbols]]
+id = "sheet/offpage-signal"
+file = "sheet/offpage-signal.svg"
+category = "sheet"
+size = [72.0, 24.0]
+
+[symbols.anchors]
+back = [4.0, 12.0]
+tip = [68.0, 12.0]
+
+[[symbols]]
+id = "sheet/offpage-utility"
+file = "sheet/offpage-utility.svg"
+category = "sheet"
+size = [104.0, 36.0]
+
+[symbols.anchors]
+back = [4.0, 18.0]
+tip = [100.0, 18.0]
+
+[[symbols]]
+id = "sheet/tie-in"
+file = "sheet/tie-in.svg"
+category = "sheet"
+size = [36.0, 44.0]
+
+[symbols.anchors]
+center = [18.0, 16.0]
+point = [18.0, 40.0]
+
+[[symbols]]
+id = "valves/accessories/positioner"
+file = "valves/accessories/positioner.svg"
+category = "valves"
+size = [24.0, 24.0]
+
+[symbols.anchors]
+mount = [4.0, 12.0]
+signal = [20.0, 12.0]
+
+[[symbols]]
+id = "valves/actuators/diaphragm"
+file = "valves/actuators/diaphragm.svg"
+category = "actuators"
+size = [48.0, 22.0]
+
+[symbols.anchors]
+signal = [24.0, 4.0]
+stem = [24.0, 20.0]
+
+[[symbols]]
+id = "valves/actuators/handwheel"
+file = "valves/actuators/handwheel.svg"
+category = "actuators"
+size = [48.0, 22.0]
+
+[symbols.anchors]
+stem = [24.0, 20.0]
+
+[[symbols]]
+id = "valves/actuators/lever"
+file = "valves/actuators/lever.svg"
+category = "actuators"
+size = [48.0, 22.0]
+
+[symbols.anchors]
+stem = [24.0, 20.0]
+
+[[symbols]]
+id = "valves/actuators/motor"
+file = "valves/actuators/motor.svg"
+category = "actuators"
+size = [48.0, 22.0]
+
+[symbols.anchors]
+signal = [33.0, 9.0]
+stem = [24.0, 20.0]
+
+[[symbols]]
+id = "valves/actuators/piston"
+file = "valves/actuators/piston.svg"
+category = "actuators"
+size = [48.0, 22.0]
+
+[symbols.anchors]
+signal = [24.0, 4.0]
+stem = [24.0, 20.0]
+
+[[symbols]]
+id = "valves/actuators/solenoid"
+file = "valves/actuators/solenoid.svg"
+category = "actuators"
+size = [48.0, 22.0]
+
+[symbols.anchors]
+signal = [33.0, 10.0]
+stem = [24.0, 20.0]
+
+[[symbols]]
+id = "valves/bodies/angle"
+file = "valves/bodies/angle.svg"
+category = "valve bodies"
+size = [48.0, 56.0]
+
+[symbols.anchors]
+inlet = [24.0, 52.0]
+outlet = [44.0, 32.0]
+stem = [24.0, 20.0]
+
+[[symbols]]
+id = "valves/bodies/ball"
+file = "valves/bodies/ball.svg"
+category = "valve bodies"
+size = [48.0, 48.0]
+
+[symbols.anchors]
+inlet = [4.0, 32.0]
+outlet = [44.0, 32.0]
+stem = [24.0, 20.0]
+
+[[symbols]]
+id = "valves/bodies/butterfly"
+file = "valves/bodies/butterfly.svg"
+category = "valve bodies"
+size = [48.0, 48.0]
+
+[symbols.anchors]
+inlet = [4.0, 32.0]
+outlet = [44.0, 32.0]
+stem = [24.0, 20.0]
+
+[[symbols]]
+id = "valves/bodies/diaphragm"
+file = "valves/bodies/diaphragm.svg"
+category = "valve bodies"
+size = [48.0, 48.0]
+
+[symbols.anchors]
+inlet = [4.0, 32.0]
+outlet = [44.0, 32.0]
+stem = [24.0, 20.0]
+
+[[symbols]]
+id = "valves/bodies/gate"
+file = "valves/bodies/gate.svg"
+category = "valve bodies"
+size = [48.0, 48.0]
+
+[symbols.anchors]
+inlet = [4.0, 32.0]
+outlet = [44.0, 32.0]
+stem = [24.0, 20.0]
+
+[[symbols]]
+id = "valves/bodies/globe"
+file = "valves/bodies/globe.svg"
+category = "valve bodies"
+size = [48.0, 48.0]
+
+[symbols.anchors]
+inlet = [4.0, 32.0]
+outlet = [44.0, 32.0]
+stem = [24.0, 20.0]
+
+[[symbols]]
+id = "valves/bodies/knife-gate"
+file = "valves/bodies/knife-gate.svg"
+category = "valve bodies"
+size = [48.0, 48.0]
+
+[symbols.anchors]
+inlet = [4.0, 32.0]
+outlet = [44.0, 32.0]
+stem = [24.0, 20.0]
+
+[[symbols]]
+id = "valves/bodies/needle"
+file = "valves/bodies/needle.svg"
+category = "valve bodies"
+size = [48.0, 48.0]
+
+[symbols.anchors]
+inlet = [4.0, 32.0]
+outlet = [44.0, 32.0]
+stem = [24.0, 20.0]
+
+[[symbols]]
+id = "valves/bodies/pinch"
+file = "valves/bodies/pinch.svg"
+category = "valve bodies"
+size = [48.0, 48.0]
+
+[symbols.anchors]
+inlet = [4.0, 32.0]
+outlet = [44.0, 32.0]
+stem = [24.0, 20.0]
+
+[[symbols]]
+id = "valves/bodies/plug"
+file = "valves/bodies/plug.svg"
+category = "valve bodies"
+size = [48.0, 48.0]
+
+[symbols.anchors]
+inlet = [4.0, 32.0]
+outlet = [44.0, 32.0]
+stem = [24.0, 20.0]
+
+[[symbols]]
+id = "valves/bodies/three-way"
+file = "valves/bodies/three-way.svg"
+category = "valve bodies"
+size = [48.0, 58.0]
+
+[symbols.anchors]
+port-a = [4.0, 32.0]
+port-b = [44.0, 32.0]
+port-c = [24.0, 52.0]
+stem = [24.0, 20.0]
+
+[[symbols]]
+id = "valves/check"
+file = "valves/check.svg"
+category = "valves"
+size = [48.0, 48.0]
+
+[symbols.anchors]
+inlet = [4.0, 32.0]
+outlet = [44.0, 32.0]
+
+[[symbols]]
+id = "valves/check-lift"
+file = "valves/check-lift.svg"
+category = "valves"
+size = [48.0, 48.0]
+
+[symbols.anchors]
+inlet = [4.0, 32.0]
+outlet = [44.0, 32.0]
+
+[[symbols]]
+id = "valves/dbb-integral"
+file = "valves/dbb-integral.svg"
+category = "valves"
+size = [72.0, 56.0]
+
+[symbols.anchors]
+bleed = [36.0, 52.0]
+inlet = [4.0, 32.0]
+outlet = [68.0, 32.0]
+stem-a = [20.0, 18.0]
+stem-b = [52.0, 18.0]
+
+[[symbols]]
+id = "valves/pvrv"
+file = "valves/pvrv.svg"
+category = "valves"
+size = [56.0, 64.0]
+
+[symbols.anchors]
+atmosphere = [4.0, 34.0]
+inlet = [28.0, 60.0]
+outlet = [52.0, 34.0]
+
+[[symbols]]
+id = "valves/regulator-self-contained"
+file = "valves/regulator-self-contained.svg"
+category = "valves"
+size = [48.0, 48.0]
+
+[symbols.anchors]
+inlet = [4.0, 32.0]
+outlet = [44.0, 32.0]
+
+[[symbols]]
+id = "valves/relief-psv"
+file = "valves/relief-psv.svg"
+category = "valves"
+size = [52.0, 78.0]
+
+[symbols.anchors]
+inlet = [26.0, 70.0]
+outlet = [46.0, 50.0]
+
+[[symbols]]
+id = "valves/rupture-disc"
+file = "valves/rupture-disc.svg"
+category = "valves"
+size = [48.0, 48.0]
+
+[symbols.anchors]
+inlet = [4.0, 32.0]
+outlet = [44.0, 32.0]
+
+[[symbols]]
+id = "valves/stop-check"
+file = "valves/stop-check.svg"
+category = "valves"
+size = [48.0, 48.0]
+
+[symbols.anchors]
+inlet = [4.0, 32.0]
+outlet = [44.0, 32.0]
+stem = [24.0, 20.0]
+
+[[symbols]]
+id = "valves/vacuum-breaker"
+file = "valves/vacuum-breaker.svg"
+category = "valves"
+size = [48.0, 56.0]
+
+[symbols.anchors]
+inlet = [24.0, 4.0]
+outlet = [24.0, 52.0]

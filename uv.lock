@@ -132,6 +132,7 @@ dev = [
     { name = "mypy" },
     { name = "nbclient" },
     { name = "nbformat" },
+    { name = "pydantic" },
     { name = "pydexpi" },
     { name = "pytest" },
     { name = "pytest-cov" },
@@ -145,6 +146,9 @@ notebook = [
     { name = "nbformat" },
     { name = "numpy" },
     { name = "pandas" },
+]
+pid-design = [
+    { name = "pydantic" },
 ]
 
 [package.metadata]
@@ -163,13 +167,15 @@ requires-dist = [
     { name = "numpy", marker = "extra == 'notebook'", specifier = ">=1.26" },
     { name = "pandas", marker = "extra == 'notebook'", specifier = ">=2.2" },
     { name = "pint", specifier = ">=0.24" },
+    { name = "pydantic", marker = "extra == 'dev'", specifier = ">=2.6" },
+    { name = "pydantic", marker = "extra == 'pid-design'", specifier = ">=2.6" },
     { name = "pydexpi", marker = "extra == 'dev'", specifier = ">=2.1" },
     { name = "pytest", marker = "extra == 'dev'", specifier = ">=8" },
     { name = "pytest-cov", marker = "extra == 'dev'", specifier = ">=6" },
     { name = "pytest-xdist", marker = "extra == 'dev'", specifier = ">=3.6" },
     { name = "ruff", marker = "extra == 'dev'", specifier = ">=0.9" },
 ]
-provides-extras = ["dev", "agent", "notebook"]
+provides-extras = ["dev", "pid-design", "agent", "notebook"]
 
 [[package]]
 name = "cffi"

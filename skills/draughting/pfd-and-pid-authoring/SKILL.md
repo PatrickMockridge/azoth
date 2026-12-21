@@ -54,6 +54,8 @@ azoth pnid reconcile --input drawings/AZ-FEED-09-PFD-001.pnid.toml \
 The first cut places equipment and boundaries, tags them and connects the lines. It does not
 invent instruments or control loops: the generation report lists the flowsheet instruments
 it did not draw, and the draughtsman adds them with a source or leaves them as an open item.
+For detailed design content - instruments, controls, trips, rule checks and the assumption
+register - use `azoth-pid-generation`.
 
 ## Python usage pattern
 
@@ -96,6 +98,8 @@ validation passes; export the flowsheet's Plant model instead.
 
 `azoth-drawing-check` is the independent check. `azoth-drawing-sheet-and-register` sets the
 sheet and the register. `azoth-dexpi-exchange` covers the exchange and its refusals.
+`azoth-pid-generation` develops the detailed P&ID design and practice checks from a
+description or PFD.
 
 ## References
 

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48"
+     color="#343a46" fill="none" stroke="currentColor" stroke-width="1.6"
+     data-symbol="fittings/flexible-hose"
+     data-anchor-inlet="4,32" data-anchor-outlet="44,32">
+  <title>Flexible hose</title>
+  <desc>Permanently installed flexible connection, at loading points, on vibrating
+        equipment, and on lines that must move. Specify the material and the rating. A hose
+        is not a piping-class item, so it needs its own inspection and replacement schedule.</desc>
+  <style>
+    /* Standalone preview only. scripts/symbols.py strips this on load; the sheet
+       supplies one copy for the whole drawing. */
+    .pid-bg     { fill: #ffffff; }
+    .pid-fill   { fill: #f7f8fa; }
+    .pid-aid    { opacity: 0.7; }
+    .pid-flange { stroke: currentColor; }
+  </style>
+
+  <path d="M4,32 L10,32 C14,22 18,22 22,32 S30,42 34,32 L44,32"/>
+</svg>

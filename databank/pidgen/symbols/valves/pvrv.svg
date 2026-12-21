@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 64" width="56" height="64"
+     color="#343a46" fill="none" stroke="currentColor" stroke-width="1.6"
+     data-symbol="valves/pvrv"
+     data-anchor-inlet="28,60" data-anchor-outlet="52,34" data-anchor-atmosphere="4,34" data-anchor-dir-inlet="down" data-anchor-dir-outlet="right" data-anchor-dir-atmosphere="left">
+  <title>Pressure-vacuum relief valve (breather)</title>
+  <desc>Weighted or spring pallets on a tank nozzle: one lifts to vent on pressure, the
+        other lifts to admit air or blanket gas on vacuum. Protects atmospheric and low-
+        pressure tanks from being blown up while filling or sucked in while emptying. On
+        flammable service it usually pairs with a flame arrester. Write both set points in
+        the tag note.</desc>
+  <style>
+    /* Standalone preview only. scripts/symbols.py strips this on load; the sheet
+       supplies one copy for the whole drawing. */
+    .pid-bg     { fill: #ffffff; }
+    .pid-fill   { fill: #f7f8fa; }
+    .pid-aid    { opacity: 0.7; }
+    .pid-flange { stroke: currentColor; }
+  </style>
+
+  <line x1="28" y1="60" x2="28" y2="44"/>
+  <line x1="44" y1="34" x2="52" y2="34"/>
+  <line x1="4" y1="34" x2="12" y2="34"/>
+  <rect x="12" y="24" width="32" height="20" class="pid-bg" fill="#ffffff"/>
+  <path d="M30,40 L38,40 L34,30 Z" fill="currentColor" stroke="none"/>
+  <path d="M18,28 L26,28 L22,38 Z" fill="currentColor" stroke="none"/>
+</svg>

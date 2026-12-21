@@ -827,6 +827,14 @@ path = "skills/draughting/pfd-and-pid-authoring/SKILL.md"
 tags = ["draughting", "pfd", "pid", "dexpi"]
 
 [[skill]]
+name = "azoth-pid-generation"
+version = "0.1.0"
+description = "Design a detailed P&ID from a process description or PFD, apply the practice rulebook and project it onto the native editable drawing sheet. USE WHEN: a detailed P&ID must be designed or checked, including instruments, control loops, trips, relief paths, isolation, vents and drains, templates and an assumptions register."
+calculation_basis = "advisory"
+path = "skills/draughting/pid-generation/SKILL.md"
+tags = ["draughting", "pid", "design", "rulebook", "plant-model"]
+
+[[skill]]
 name = "azoth-dexpi-exchange"
 version = "0.1.0"
 description = "Export a flowsheet or drawing as DEXPI 2.0, validate the file and read a partner's file back. USE WHEN: a drawing must be exchanged with a CAD or CAE tool, a DEXPI file must be validated, or an imported file must be read as a flowsheet scaffold."

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 88" width="40" height="88"
+     color="#343a46" fill="none" stroke="currentColor" stroke-width="1.6"
+     data-symbol="instruments/level-displacer"
+     data-anchor-upper="4,20" data-anchor-lower="4,68" data-anchor-connection="20,4" data-anchor-drain="20,84" data-anchor-dir-upper="left" data-anchor-dir-lower="left" data-anchor-dir-connection="up" data-anchor-dir-drain="down">
+  <title>Level displacer in external cage</title>
+  <desc>Displacer hanging in a cage bridled to the vessel. The buoyancy change gives level
+        or interface. Good for interface service; affected by density changes. Root valves
+        on both bridle connections, plus a vent and a drain on the cage.</desc>
+  <style>
+    /* Standalone preview only. scripts/symbols.py strips this on load; the sheet
+       supplies one copy for the whole drawing. */
+    .pid-bg     { fill: #ffffff; }
+    .pid-fill   { fill: #f7f8fa; }
+    .pid-aid    { opacity: 0.7; }
+    .pid-flange { stroke: currentColor; }
+  </style>
+
+  <line x1="4" y1="20" x2="12" y2="20"/>
+  <line x1="4" y1="68" x2="12" y2="68"/>
+  <line x1="20" y1="4" x2="20" y2="12"/>
+  <line x1="20" y1="76" x2="20" y2="84"/>
+  <rect x="12" y="12" width="16" height="64" class="pid-bg" fill="#ffffff"/>
+  <line x1="20" y1="12" x2="20" y2="30" stroke-width="1"/>
+  <rect x="16.5" y="30" width="7" height="30" rx="2" class="pid-fill" fill="#f7f8fa" stroke-width="1.2"/>
+</svg>

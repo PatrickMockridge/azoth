@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 48" width="40" height="48"
+     color="#343a46" fill="none" stroke="currentColor" stroke-width="1.6"
+     data-symbol="fittings/hose-connection"
+     data-anchor-inlet="4,32">
+  <title>Hose connection</title>
+  <desc>Valved connection ending in a hose coupling, for intermittent utilities: purge,
+        steam-out, wash-down, and nitrogen for maintenance. It keeps an occasional utility
+        from being hard-piped into the process. Cap it when not in use, and give each
+        utility a different coupling type so the wrong hose cannot fit.</desc>
+  <style>
+    /* Standalone preview only. scripts/symbols.py strips this on load; the sheet
+       supplies one copy for the whole drawing. */
+    .pid-bg     { fill: #ffffff; }
+    .pid-fill   { fill: #f7f8fa; }
+    .pid-aid    { opacity: 0.7; }
+    .pid-flange { stroke: currentColor; }
+  </style>
+
+  <line x1="4" y1="32" x2="18" y2="32"/>
+  <rect x="18" y="26" width="8" height="12" class="pid-bg" fill="#ffffff"/>
+  <line x1="26" y1="32" x2="34" y2="32"/>
+  <line x1="34" y1="27" x2="34" y2="37"/>
+</svg>

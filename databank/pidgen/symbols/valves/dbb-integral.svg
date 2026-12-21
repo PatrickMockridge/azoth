@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 56" width="72" height="56"
+     color="#343a46" fill="none" stroke="currentColor" stroke-width="1.6"
+     data-symbol="valves/dbb-integral"
+     data-anchor-inlet="4,32" data-anchor-outlet="68,32" data-anchor-bleed="36,52" data-anchor-stem-a="20,18" data-anchor-stem-b="52,18" data-anchor-dir-stem-a="up" data-anchor-dir-stem-b="up">
+  <title>Double block and bleed valve, single body</title>
+  <desc>Two ball seats and a bleed between them in one forged body, inside a chain-line
+        outline that marks it as one valve. Saves space and leak paths at instrument and
+        sampling tie-ins on hazardous lines. It counts as double block and bleed only where
+        the owner's isolation standard accepts an integral valve; many require two separate
+        valves for maintenance isolation.</desc>
+  <style>
+    /* Standalone preview only. scripts/symbols.py strips this on load; the sheet
+       supplies one copy for the whole drawing. */
+    .pid-bg     { fill: #ffffff; }
+    .pid-fill   { fill: #f7f8fa; }
+    .pid-aid    { opacity: 0.7; }
+    .pid-flange { stroke: currentColor; }
+  </style>
+
+  <rect x="2" y="13" width="68" height="35" stroke-width="1" stroke-dasharray="6,2,1.5,2"/>
+  <path d="M4,21 L4,43 L20,32 Z" class="pid-bg" fill="#ffffff"/>
+  <path d="M36,21 L36,43 L20,32 Z" class="pid-bg" fill="#ffffff"/>
+  <path d="M36,21 L36,43 L52,32 Z" class="pid-bg" fill="#ffffff"/>
+  <path d="M68,21 L68,43 L52,32 Z" class="pid-bg" fill="#ffffff"/>
+  <circle cx="20" cy="32" r="5" class="pid-bg" fill="#ffffff"/>
+  <circle cx="52" cy="32" r="5" class="pid-bg" fill="#ffffff"/>
+  <line x1="15" y1="32" x2="25" y2="32" stroke-width="1.2"/>
+  <line x1="47" y1="32" x2="57" y2="32" stroke-width="1.2"/>
+  <line x1="20" y1="27" x2="20" y2="18"/>
+  <line x1="52" y1="27" x2="52" y2="18"/>
+  <line x1="36" y1="43" x2="36" y2="52"/>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 48" width="24" height="48"
+     color="#343a46" fill="none" stroke="currentColor" stroke-width="1.6"
+     data-symbol="fittings/cap"
+     data-anchor-inlet="4,32">
+  <title>Pipe cap</title>
+  <desc>Welded or threaded cap closing the end of a pipe: the end of a header, a dead leg,
+        or a vent or drain valve outlet. Drawn as a small closed D sitting right on the pipe
+        end, so it cannot be mistaken for an actuator dome. Removing it is a deliberate act,
+        which is the point.</desc>
+  <style>
+    /* Standalone preview only. scripts/symbols.py strips this on load; the sheet
+       supplies one copy for the whole drawing. */
+    .pid-bg     { fill: #ffffff; }
+    .pid-fill   { fill: #f7f8fa; }
+    .pid-aid    { opacity: 0.7; }
+    .pid-flange { stroke: currentColor; }
+  </style>
+
+  <line x1="4" y1="32" x2="9" y2="32"/>
+  <path d="M9,26 A6,6 0 0 1 9,38 Z" fill="currentColor" stroke="none"/>
+</svg>

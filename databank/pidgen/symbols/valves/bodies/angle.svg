@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 56" width="48" height="56"
+     color="#343a46" fill="none" stroke="currentColor" stroke-width="1.6"
+     data-symbol="valves/bodies/angle"
+     data-anchor-inlet="24,52" data-anchor-outlet="44,32" data-anchor-stem="24,20" data-anchor-dir-inlet="down">
+  <title>Angle valve body</title>
+  <desc>A globe valve turned through 90 degrees: inlet from below, outlet to the side. Used
+        where the valve also replaces an elbow, and for severe-service and letdown duty
+        where the turn keeps flashing flow off the body wall. Shares the valve frame, so any
+        actuator stacks on its stem.</desc>
+  <style>
+    /* Standalone preview only. scripts/symbols.py strips this on load; the sheet
+       supplies one copy for the whole drawing. */
+    .pid-bg     { fill: #ffffff; }
+    .pid-fill   { fill: #f7f8fa; }
+    .pid-aid    { opacity: 0.7; }
+    .pid-flange { stroke: currentColor; }
+  </style>
+
+  <path d="M13,52 L35,52 L24,32 Z" class="pid-bg" fill="#ffffff"/>
+  <path d="M44,21 L44,43 L24,32 Z" class="pid-bg" fill="#ffffff"/>
+</svg>

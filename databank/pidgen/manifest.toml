@@ -1,0 +1,1615 @@
+schema_version = 1
+
+[upstream]
+repository = "https://github.com/ScottDuncanAI/AI-PID-Generator"
+commit = "758c26caaf34462b3e79640b3771fe61bd506e89"
+licence = "MIT"
+retrieved = "2026-12-21"
+
+[counts]
+files = 178
+symbols = 131
+practices = 16
+engine_files = 13
+
+[[file]]
+azoth = "python/src/azoth/pnid/design/__main__.py"
+upstream = "skills/pid-generator/scripts/pidgen/__main__.py"
+kind = "engine"
+licence = "MIT"
+modified = true
+sha256 = "1c2dbe207feb22f97023aad4fe4455f4830921a183f7a9fc214ec683a10abdc4"
+upstream_sha256 = "6f6b9637cb7e15bcb246ecdafff3341c7043ba1740e7f1df914e9f5e99c3fcd3"
+
+[[file]]
+azoth = "python/src/azoth/pnid/design/check_model.py"
+upstream = "skills/pid-generator/scripts/pidgen/check_model.py"
+kind = "engine"
+licence = "MIT"
+modified = true
+sha256 = "3c0e678e829952d03994f23744bc4c57b6facf4e0ff9f944c254ebc15dbd8c32"
+upstream_sha256 = "e9c991674efae2ae74e8c8b1a25e4aedb1431f8a00e8f1e4d92c849295ed39ba"
+
+[[file]]
+azoth = "python/src/azoth/pnid/design/cli.py"
+upstream = "skills/pid-generator/scripts/pidgen/cli.py"
+kind = "engine"
+licence = "MIT"
+modified = true
+sha256 = "b2d1d8b666f6806be1e1ab9e5ee7eddf9ba3e9a5882f09b84b165c03e1bd0705"
+upstream_sha256 = "0eb7e917413c5430910a5575f35143e3f0ad7147496b567428d21cfc8d316283"
+
+[[file]]
+azoth = "python/src/azoth/pnid/design/elaborate.py"
+upstream = "skills/pid-generator/scripts/pidgen/elaborate.py"
+kind = "engine"
+licence = "MIT"
+modified = true
+sha256 = "58cc2f214ffdb7f016a5d3da0bbec0cc785197c56eaeb5c2213b385f5bfbadec"
+upstream_sha256 = "861a2a8d303357cc50658bf7f2403648e56a2efbdf3b4ae9ca01eddf4099108c"
+
+[[file]]
+azoth = "python/src/azoth/pnid/design/families.py"
+upstream = "skills/pid-generator/scripts/pidgen/families.py"
+kind = "engine"
+licence = "MIT"
+modified = true
+sha256 = "53556477180bf6ad16a19dca77696c14c68928d9af7da64273ea62d60fafcb35"
+upstream_sha256 = "26b2c38a4fb649e1873acd8f027f91d076ac6456d4a4622d421e2afce4ad269e"
+
+[[file]]
+azoth = "python/src/azoth/pnid/design/isa.py"
+upstream = "skills/pid-generator/scripts/pidgen/isa.py"
+kind = "engine"
+licence = "MIT"
+modified = true
+sha256 = "d0fff7ab4cffc473d0b04ac893359a1bc3b9cac21c9f3d8ad05549ab51bb0980"
+upstream_sha256 = "31f9ac19c4af251cee8932f580ae32d51b0838dd28ef5118c85d36bca0db2837"
+
+[[file]]
+azoth = "python/src/azoth/pnid/design/model.py"
+upstream = "skills/pid-generator/scripts/pidgen/model.py"
+kind = "engine"
+licence = "MIT"
+modified = true
+sha256 = "054c80dc89a859f1bd361d5cb5756c0bb610ca25e8bf052ca254c52274abf5e9"
+upstream_sha256 = "31555f2b041170bb226fc85f3c689d230dd9c5170e73e82d311fabeb8c85261c"
+
+[[file]]
+azoth = "python/src/azoth/pnid/design/profile.py"
+upstream = "skills/pid-generator/scripts/pidgen/profile.py"
+kind = "engine"
+licence = "MIT"
+modified = true
+sha256 = "893eafe41ae7beef172dbd1bdff51551b5f8deb2162ec623c05d18ad4ce4e160"
+upstream_sha256 = "ff401d171abf3b6649e435c68fb197d60b04bf6c64fff676069c268cdc7f9f07"
+
+[[file]]
+azoth = "python/src/azoth/pnid/design/symbol_map.py"
+upstream = "skills/pid-generator/scripts/pidgen/symbol_map.py"
+kind = "engine"
+licence = "MIT"
+modified = true
+sha256 = "73667709a03e5017d7d10f5afab4f7a1edaeb1f1a4065e0e06e520ddb0ba97ae"
+upstream_sha256 = "0d26dfcdc3f3e4c4789e1aacbd2676e5542eedd35dfaec287b27368e1548c963"
+
+[[file]]
+azoth = "python/src/azoth/pnid/design/templates.py"
+upstream = "skills/pid-generator/scripts/pidgen/templates.py"
+kind = "engine"
+licence = "MIT"
+modified = true
+sha256 = "5da4a70d464be4748e8c9d05318f9c0c34209e2ed6ba18250706da55fa0940ab"
+upstream_sha256 = "fa3a3beaea029cb6f08af12e06c8111f8d5e238b3a72c4cab87a401e7aa508a0"
+
+[[file]]
+azoth = "python/src/azoth/pnid/design/rules/__init__.py"
+upstream = "skills/pid-generator/scripts/pidgen/rules/__init__.py"
+kind = "engine"
+licence = "MIT"
+modified = true
+sha256 = "24732ff9888ec23d7ba874729ddd53f50a7b76b4f6498c36722714d1102688ae"
+upstream_sha256 = "3424c90585fe991c6222c1264d65e0bcbe9aa8b13cd6dff0013e3d7e2079f713"
+
+[[file]]
+azoth = "python/src/azoth/pnid/design/rules/checks.py"
+upstream = "skills/pid-generator/scripts/pidgen/rules/checks.py"
+kind = "engine"
+licence = "MIT"
+modified = true
+sha256 = "f5fcc680d9aa9551d78df8f5b2e41c9f6a7601b6df19a98f5107d5ebb0677613"
+upstream_sha256 = "b9b7611b53420b0027c35e3f42d297c8f08b1aaee03f24b6971757f9be7a4a03"
+
+[[file]]
+azoth = "python/src/azoth/pnid/design/rules/process.py"
+upstream = "skills/pid-generator/scripts/pidgen/rules/process.py"
+kind = "engine"
+licence = "MIT"
+modified = true
+sha256 = "65d6d856f3a0a8c03f205f40d4720a6991b6aff515d12b948ebcb7819c351b21"
+upstream_sha256 = "cbd0f74f419b7c5633d00ae90054d6dabbda8c84cb7444b43d7abfe2f4fa19b0"
+
+[[file]]
+azoth = "databank/pidgen/templates.md"
+upstream = "skills/pid-generator/references/templates.md"
+kind = "reference"
+licence = "MIT"
+modified = false
+sha256 = "8d4c8add539eea074acbe1f28c509be2771fd9910737991b670b857e854f88dd"
+upstream_sha256 = "8d4c8add539eea074acbe1f28c509be2771fd9910737991b670b857e854f88dd"
+
+[[file]]
+azoth = "databank/pidgen/review-checklist.md"
+upstream = "skills/pid-generator/references/review-checklist.md"
+kind = "reference"
+licence = "MIT"
+modified = false
+sha256 = "1fa52684d6ce16fa0138b0487657e4f242c0e0bc14a6d3e63dbbb48a3c50791a"
+upstream_sha256 = "1fa52684d6ce16fa0138b0487657e4f242c0e0bc14a6d3e63dbbb48a3c50791a"
+
+[[file]]
+azoth = "databank/pidgen/isa-conventions.md"
+upstream = "skills/pid-generator/references/isa-conventions.md"
+kind = "reference"
+licence = "MIT"
+modified = false
+sha256 = "4160543245856058925d93af61906384863e4c942e0de29b004ecef88d8edfc8"
+upstream_sha256 = "4160543245856058925d93af61906384863e4c942e0de29b004ecef88d8edfc8"
+
+[[file]]
+azoth = "databank/pidgen/layout-rules.md"
+upstream = "skills/pid-generator/references/layout-rules.md"
+kind = "reference"
+licence = "MIT"
+modified = false
+sha256 = "b0115958838915b856e8470fe5cc6dee8f32d940b8f95095d5a06f7a75f35478"
+upstream_sha256 = "b0115958838915b856e8470fe5cc6dee8f32d940b8f95095d5a06f7a75f35478"
+
+[[file]]
+azoth = "databank/pidgen/symbol-index.md"
+upstream = "skills/pid-generator/references/symbol-index.md"
+kind = "reference"
+licence = "MIT"
+modified = false
+sha256 = "17035831aeb4e4a4552901e77034e5d85b0d64849bb6bc9d890ed915efc2908d"
+upstream_sha256 = "17035831aeb4e4a4552901e77034e5d85b0d64849bb6bc9d890ed915efc2908d"
+
+[[file]]
+azoth = "databank/pidgen/practices/README.md"
+upstream = "skills/pid-generator/references/practices/README.md"
+kind = "practice"
+licence = "MIT"
+modified = false
+sha256 = "f97c13870c1e928ec56c21a9e6b303d5c9a0f6e164f1f4639f6e8fb137e65525"
+upstream_sha256 = "f97c13870c1e928ec56c21a9e6b303d5c9a0f6e164f1f4639f6e8fb137e65525"
+
+[[file]]
+azoth = "databank/pidgen/practices/columns.md"
+upstream = "skills/pid-generator/references/practices/columns.md"
+kind = "practice"
+licence = "MIT"
+modified = false
+sha256 = "c3a54a8e3a42206c232116dab4619249ba685bbe8dd3e3d8c7b3a90855d3cfe1"
+upstream_sha256 = "c3a54a8e3a42206c232116dab4619249ba685bbe8dd3e3d8c7b3a90855d3cfe1"
+
+[[file]]
+azoth = "databank/pidgen/practices/control-valves.md"
+upstream = "skills/pid-generator/references/practices/control-valves.md"
+kind = "practice"
+licence = "MIT"
+modified = false
+sha256 = "6110bf843cb743c8c967ab30fab09f310fdfaaaaa935775258552aa781662adb"
+upstream_sha256 = "6110bf843cb743c8c967ab30fab09f310fdfaaaaa935775258552aa781662adb"
+
+[[file]]
+azoth = "databank/pidgen/practices/exchangers.md"
+upstream = "skills/pid-generator/references/practices/exchangers.md"
+kind = "practice"
+licence = "MIT"
+modified = false
+sha256 = "8ffe64465cf9798289ec72e66bf0f39303d3265b9e0cba20b3a57f23b90001b4"
+upstream_sha256 = "8ffe64465cf9798289ec72e66bf0f39303d3265b9e0cba20b3a57f23b90001b4"
+
+[[file]]
+azoth = "databank/pidgen/practices/instruments.md"
+upstream = "skills/pid-generator/references/practices/instruments.md"
+kind = "practice"
+licence = "MIT"
+modified = false
+sha256 = "114ecea61ef39ff0f9d02abc0fd63264385f9f1a30f956293812616c68b61def"
+upstream_sha256 = "114ecea61ef39ff0f9d02abc0fd63264385f9f1a30f956293812616c68b61def"
+
+[[file]]
+azoth = "databank/pidgen/practices/isolation.md"
+upstream = "skills/pid-generator/references/practices/isolation.md"
+kind = "practice"
+licence = "MIT"
+modified = false
+sha256 = "aa90e34ec2ae04124dfdfe75f55b9a9cd3b75ece144692880b7593da66602740"
+upstream_sha256 = "aa90e34ec2ae04124dfdfe75f55b9a9cd3b75ece144692880b7593da66602740"
+
+[[file]]
+azoth = "databank/pidgen/practices/lines.md"
+upstream = "skills/pid-generator/references/practices/lines.md"
+kind = "practice"
+licence = "MIT"
+modified = false
+sha256 = "7d84d6424e8c64e28e1c381a0f329532d2c8b9de03490741a63c46016a157dfe"
+upstream_sha256 = "7d84d6424e8c64e28e1c381a0f329532d2c8b9de03490741a63c46016a157dfe"
+
+[[file]]
+azoth = "databank/pidgen/practices/process-system.md"
+upstream = "skills/pid-generator/references/practices/process-system.md"
+kind = "practice"
+licence = "MIT"
+modified = false
+sha256 = "2d129039b31e1822d871cdc6307f6e53fc4499fe87277946be20e4a908277e0b"
+upstream_sha256 = "2d129039b31e1822d871cdc6307f6e53fc4499fe87277946be20e4a908277e0b"
+
+[[file]]
+azoth = "databank/pidgen/practices/pumps.md"
+upstream = "skills/pid-generator/references/practices/pumps.md"
+kind = "practice"
+licence = "MIT"
+modified = false
+sha256 = "d0e7d41835a98cb1b79808568a447255b9407b37b8a20a1777f1226a5e048247"
+upstream_sha256 = "d0e7d41835a98cb1b79808568a447255b9407b37b8a20a1777f1226a5e048247"
+
+[[file]]
+azoth = "databank/pidgen/practices/relief.md"
+upstream = "skills/pid-generator/references/practices/relief.md"
+kind = "practice"
+licence = "MIT"
+modified = false
+sha256 = "c3400faff77753be66d9d4f9910eb91160cc785624d9b023438525718853c96c"
+upstream_sha256 = "c3400faff77753be66d9d4f9910eb91160cc785624d9b023438525718853c96c"
+
+[[file]]
+azoth = "databank/pidgen/practices/steam-condensate.md"
+upstream = "skills/pid-generator/references/practices/steam-condensate.md"
+kind = "practice"
+licence = "MIT"
+modified = false
+sha256 = "a229a6551f0ad055a48a01adcc88060ea079b6836a6894dd27f9d6621f731d57"
+upstream_sha256 = "a229a6551f0ad055a48a01adcc88060ea079b6836a6894dd27f9d6621f731d57"
+
+[[file]]
+azoth = "databank/pidgen/practices/traits.md"
+upstream = "skills/pid-generator/references/practices/traits.md"
+kind = "practice"
+licence = "MIT"
+modified = false
+sha256 = "1c7c9ef113960cbbbc1b365995bcc9d9ed3206181dd523a31489f076218e19de"
+upstream_sha256 = "1c7c9ef113960cbbbc1b365995bcc9d9ed3206181dd523a31489f076218e19de"
+
+[[file]]
+azoth = "databank/pidgen/practices/utilities.md"
+upstream = "skills/pid-generator/references/practices/utilities.md"
+kind = "practice"
+licence = "MIT"
+modified = false
+sha256 = "05e51bedea4f349d8624ec56a7bb03f2f9af5e901056ce0817245b935e833251"
+upstream_sha256 = "05e51bedea4f349d8624ec56a7bb03f2f9af5e901056ce0817245b935e833251"
+
+[[file]]
+azoth = "databank/pidgen/practices/valve-selection.md"
+upstream = "skills/pid-generator/references/practices/valve-selection.md"
+kind = "practice"
+licence = "MIT"
+modified = false
+sha256 = "7f12a2c9302f72e5c1c562e7746ade934de869bcff5ff0d51956fcef95279272"
+upstream_sha256 = "7f12a2c9302f72e5c1c562e7746ade934de869bcff5ff0d51956fcef95279272"
+
+[[file]]
+azoth = "databank/pidgen/practices/vents-drains.md"
+upstream = "skills/pid-generator/references/practices/vents-drains.md"
+kind = "practice"
+licence = "MIT"
+modified = false
+sha256 = "2176dd666d47828ae7a444db1f2742329f7f2c156682f704ae62e02cc930ba58"
+upstream_sha256 = "2176dd666d47828ae7a444db1f2742329f7f2c156682f704ae62e02cc930ba58"
+
+[[file]]
+azoth = "databank/pidgen/practices/vessels.md"
+upstream = "skills/pid-generator/references/practices/vessels.md"
+kind = "practice"
+licence = "MIT"
+modified = false
+sha256 = "3e87397cd5b964fa114f1ef1023dd003343e5b9d7427a434d5a7f4583dbaf53a"
+upstream_sha256 = "3e87397cd5b964fa114f1ef1023dd003343e5b9d7427a434d5a7f4583dbaf53a"
+
+[[file]]
+azoth = "databank/pidgen/profiles/isa-ansi-d.toml"
+upstream = "skills/pid-generator/assets/profiles/isa-ansi-d.json"
+kind = "profile"
+licence = "MIT"
+modified = true
+sha256 = "4d566f2923f1c577f8f0efe18cf2116512b3430f058018bdf5f9d4127a613057"
+upstream_sha256 = "d8a2a17703bbe2089a58cab5f6e2b5e3e1ff33ab011b4cd49e20d910ada91680"
+
+[[file]]
+azoth = "databank/pidgen/symbols/PROVENANCE.md"
+upstream = "skills/pid-generator/assets/symbols/PROVENANCE.md"
+kind = "symbol-provenance"
+licence = "MIT"
+modified = false
+sha256 = "ece15fd8560f0c30ba0fc2601784c3f4a63a2eb0bb1cf2b88a28a19796e518b8"
+upstream_sha256 = "ece15fd8560f0c30ba0fc2601784c3f4a63a2eb0bb1cf2b88a28a19796e518b8"
+
+[[file]]
+azoth = "databank/pidgen/symbols/equipment/air-cooler.svg"
+upstream = "skills/pid-generator/assets/symbols/equipment/air-cooler.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "870968bdee041d62a9439185d10dc5d729b93eb39298a1cf2f52923b5b703d99"
+upstream_sha256 = "870968bdee041d62a9439185d10dc5d729b93eb39298a1cf2f52923b5b703d99"
+
+[[file]]
+azoth = "databank/pidgen/symbols/equipment/bag-filter.svg"
+upstream = "skills/pid-generator/assets/symbols/equipment/bag-filter.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "0eeb02390a587f9000c98cad24e859c783e57b64682877d6195472c34e4c43ee"
+upstream_sha256 = "0eeb02390a587f9000c98cad24e859c783e57b64682877d6195472c34e4c43ee"
+
+[[file]]
+azoth = "databank/pidgen/symbols/equipment/bin.svg"
+upstream = "skills/pid-generator/assets/symbols/equipment/bin.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "9ba373af83d948e47614d5b3c95b8ddf938c3e446209c1447d17e24ae06cf489"
+upstream_sha256 = "9ba373af83d948e47614d5b3c95b8ddf938c3e446209c1447d17e24ae06cf489"
+
+[[file]]
+azoth = "databank/pidgen/symbols/equipment/blower-fan.svg"
+upstream = "skills/pid-generator/assets/symbols/equipment/blower-fan.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "e93dbd2173f4dbcddaacd987ba9a65e557b16dc4287ea602dca270be6c73e740"
+upstream_sha256 = "e93dbd2173f4dbcddaacd987ba9a65e557b16dc4287ea602dca270be6c73e740"
+
+[[file]]
+azoth = "databank/pidgen/symbols/equipment/boiler-watertube.svg"
+upstream = "skills/pid-generator/assets/symbols/equipment/boiler-watertube.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "5bf87e0f0e94db663a2b1285fe58ee993c054b21feaa5cd0cec106865031d649"
+upstream_sha256 = "5bf87e0f0e94db663a2b1285fe58ee993c054b21feaa5cd0cec106865031d649"
+
+[[file]]
+azoth = "databank/pidgen/symbols/equipment/centrifuge.svg"
+upstream = "skills/pid-generator/assets/symbols/equipment/centrifuge.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "e71f40fd5554fb4054fcddb50ccdda133b45057ef19473c912657af33e3242e7"
+upstream_sha256 = "e71f40fd5554fb4054fcddb50ccdda133b45057ef19473c912657af33e3242e7"
+
+[[file]]
+azoth = "databank/pidgen/symbols/equipment/clarifier.svg"
+upstream = "skills/pid-generator/assets/symbols/equipment/clarifier.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "8adc62eba1439cddc2e43fc2996a90172e4cbd7663befa84df4d860c30eba005"
+upstream_sha256 = "8adc62eba1439cddc2e43fc2996a90172e4cbd7663befa84df4d860c30eba005"
+
+[[file]]
+azoth = "databank/pidgen/symbols/equipment/column-packed.svg"
+upstream = "skills/pid-generator/assets/symbols/equipment/column-packed.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "a8229c350e391aea87c92be0758cbfdfaae06e04b916206c0af7db4aff315126"
+upstream_sha256 = "a8229c350e391aea87c92be0758cbfdfaae06e04b916206c0af7db4aff315126"
+
+[[file]]
+azoth = "databank/pidgen/symbols/equipment/column-trayed.svg"
+upstream = "skills/pid-generator/assets/symbols/equipment/column-trayed.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "b58d880eb5fbf79ddaee3130302c118e69061d1a84f902a80e184b09ca5e6bd8"
+upstream_sha256 = "b58d880eb5fbf79ddaee3130302c118e69061d1a84f902a80e184b09ca5e6bd8"
+
+[[file]]
+azoth = "databank/pidgen/symbols/equipment/compressor-centrifugal.svg"
+upstream = "skills/pid-generator/assets/symbols/equipment/compressor-centrifugal.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "eb4972258ea6d1dea601eeb2dbf161c09c9214d8d3b962315ad2ad7821a96522"
+upstream_sha256 = "eb4972258ea6d1dea601eeb2dbf161c09c9214d8d3b962315ad2ad7821a96522"
+
+[[file]]
+azoth = "databank/pidgen/symbols/equipment/compressor-reciprocating.svg"
+upstream = "skills/pid-generator/assets/symbols/equipment/compressor-reciprocating.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "ea7d3d8c66102e0047f1fc6e7edb1af5198f8a1e9c8116d48824a7d0fa53859c"
+upstream_sha256 = "ea7d3d8c66102e0047f1fc6e7edb1af5198f8a1e9c8116d48824a7d0fa53859c"
+
+[[file]]
+azoth = "databank/pidgen/symbols/equipment/compressor-screw.svg"
+upstream = "skills/pid-generator/assets/symbols/equipment/compressor-screw.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "7ead1c739c12ace76869c96646f7d38bd609a44d4e5256c168d2fb62ab0e7a5f"
+upstream_sha256 = "7ead1c739c12ace76869c96646f7d38bd609a44d4e5256c168d2fb62ab0e7a5f"
+
+[[file]]
+azoth = "databank/pidgen/symbols/equipment/conveyor-belt.svg"
+upstream = "skills/pid-generator/assets/symbols/equipment/conveyor-belt.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "419d8bf1c965557f6d6039cd5265cb34f350aa5271dd1b4eced8f475a5e42779"
+upstream_sha256 = "419d8bf1c965557f6d6039cd5265cb34f350aa5271dd1b4eced8f475a5e42779"
+
+[[file]]
+azoth = "databank/pidgen/symbols/equipment/cooling-tower.svg"
+upstream = "skills/pid-generator/assets/symbols/equipment/cooling-tower.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "9efb78c174a276ed1b75b9581c646eb8c7b196d2c29d4e78ea485195a84a842b"
+upstream_sha256 = "9efb78c174a276ed1b75b9581c646eb8c7b196d2c29d4e78ea485195a84a842b"
+
+[[file]]
+azoth = "databank/pidgen/symbols/equipment/cyclone.svg"
+upstream = "skills/pid-generator/assets/symbols/equipment/cyclone.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "71e5e02bbc5bf8aa0f5dda1a49f0c63252588a3e283dd01dc2df5c3108db97d7"
+upstream_sha256 = "71e5e02bbc5bf8aa0f5dda1a49f0c63252588a3e283dd01dc2df5c3108db97d7"
+
+[[file]]
+azoth = "databank/pidgen/symbols/equipment/deaerator.svg"
+upstream = "skills/pid-generator/assets/symbols/equipment/deaerator.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "8f6b69853e5b9480bac3ec1df570599cea921d82e41641f86f33e494ebc16a60"
+upstream_sha256 = "8f6b69853e5b9480bac3ec1df570599cea921d82e41641f86f33e494ebc16a60"
+
+[[file]]
+azoth = "databank/pidgen/symbols/equipment/driver-motor.svg"
+upstream = "skills/pid-generator/assets/symbols/equipment/driver-motor.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "422b4a9088bdbeecd681bb03ec63d016be5b0a4aa1899870f54152d5605f0676"
+upstream_sha256 = "422b4a9088bdbeecd681bb03ec63d016be5b0a4aa1899870f54152d5605f0676"
+
+[[file]]
+azoth = "databank/pidgen/symbols/equipment/driver-steam-turbine.svg"
+upstream = "skills/pid-generator/assets/symbols/equipment/driver-steam-turbine.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "02bb12b2ad61f5897d4cd2cc6b5f24fe39002c61dc6c88c3b39529348f97e7f4"
+upstream_sha256 = "02bb12b2ad61f5897d4cd2cc6b5f24fe39002c61dc6c88c3b39529348f97e7f4"
+
+[[file]]
+azoth = "databank/pidgen/symbols/equipment/drum-knockout-boot.svg"
+upstream = "skills/pid-generator/assets/symbols/equipment/drum-knockout-boot.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "a824c0ac6a1cd4b202245a68bef795137032ecd1718fda7ed732ddda16d5770d"
+upstream_sha256 = "a824c0ac6a1cd4b202245a68bef795137032ecd1718fda7ed732ddda16d5770d"
+
+[[file]]
+azoth = "databank/pidgen/symbols/equipment/dryer-rotary.svg"
+upstream = "skills/pid-generator/assets/symbols/equipment/dryer-rotary.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "f6940c609f2e7c333451275182b836a270894c6318f50ce89c8faaf7282c9e4b"
+upstream_sha256 = "f6940c609f2e7c333451275182b836a270894c6318f50ce89c8faaf7282c9e4b"
+
+[[file]]
+azoth = "databank/pidgen/symbols/equipment/economizer.svg"
+upstream = "skills/pid-generator/assets/symbols/equipment/economizer.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "eaa575802fca4f97e2ca7d44d9df1acc7d7106666abc5d309c6e078727512f9b"
+upstream_sha256 = "eaa575802fca4f97e2ca7d44d9df1acc7d7106666abc5d309c6e078727512f9b"
+
+[[file]]
+azoth = "databank/pidgen/symbols/equipment/ejector.svg"
+upstream = "skills/pid-generator/assets/symbols/equipment/ejector.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "542026b7c006c6a46dc3b35528038b070b0ec05f80ff93838bcce552491915df"
+upstream_sha256 = "542026b7c006c6a46dc3b35528038b070b0ec05f80ff93838bcce552491915df"
+
+[[file]]
+azoth = "databank/pidgen/symbols/equipment/exchanger-double-pipe.svg"
+upstream = "skills/pid-generator/assets/symbols/equipment/exchanger-double-pipe.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "2bb4e2bf8748f363205569e456be7f35d2b7089f76285a944cc6903afc706d3d"
+upstream_sha256 = "2bb4e2bf8748f363205569e456be7f35d2b7089f76285a944cc6903afc706d3d"
+
+[[file]]
+azoth = "databank/pidgen/symbols/equipment/exchanger-hairpin.svg"
+upstream = "skills/pid-generator/assets/symbols/equipment/exchanger-hairpin.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "0427a9333e8c8e31e3f484c8da1d3955ca407de50b949d10b32c40489e83d2de"
+upstream_sha256 = "0427a9333e8c8e31e3f484c8da1d3955ca407de50b949d10b32c40489e83d2de"
+
+[[file]]
+azoth = "databank/pidgen/symbols/equipment/exchanger-plate.svg"
+upstream = "skills/pid-generator/assets/symbols/equipment/exchanger-plate.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "81a5bf11e22f799f886219d746e70ed1facf987f8e18ccaa513afb35c9bcf9b0"
+upstream_sha256 = "81a5bf11e22f799f886219d746e70ed1facf987f8e18ccaa513afb35c9bcf9b0"
+
+[[file]]
+azoth = "databank/pidgen/symbols/equipment/exchanger-shell-tube.svg"
+upstream = "skills/pid-generator/assets/symbols/equipment/exchanger-shell-tube.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "9d06d8cfceaf83994e9a705592cd579366bd804c29cf90a1883db8840806020e"
+upstream_sha256 = "9d06d8cfceaf83994e9a705592cd579366bd804c29cf90a1883db8840806020e"
+
+[[file]]
+azoth = "databank/pidgen/symbols/equipment/filter.svg"
+upstream = "skills/pid-generator/assets/symbols/equipment/filter.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "98ab784898fbed45296c6747cc8641213ce0b72c727c6e9387c6dc6d4060c525"
+upstream_sha256 = "98ab784898fbed45296c6747cc8641213ce0b72c727c6e9387c6dc6d4060c525"
+
+[[file]]
+azoth = "databank/pidgen/symbols/equipment/fired-heater.svg"
+upstream = "skills/pid-generator/assets/symbols/equipment/fired-heater.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "6def74d4ecd1f3a8d52ad97d7d533f15c771b82df96b82a53f1ecaf2daaa8d65"
+upstream_sha256 = "6def74d4ecd1f3a8d52ad97d7d533f15c771b82df96b82a53f1ecaf2daaa8d65"
+
+[[file]]
+azoth = "databank/pidgen/symbols/equipment/flare-elevated.svg"
+upstream = "skills/pid-generator/assets/symbols/equipment/flare-elevated.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "0c2a8c10c1b4b75a655553208d9da1c534ad522aea280fc9d29f8d7a07fecd4c"
+upstream_sha256 = "0c2a8c10c1b4b75a655553208d9da1c534ad522aea280fc9d29f8d7a07fecd4c"
+
+[[file]]
+azoth = "databank/pidgen/symbols/equipment/pump-centrifugal.svg"
+upstream = "skills/pid-generator/assets/symbols/equipment/pump-centrifugal.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "f1ba9b65bfcc9f69100eb90c9cfd8951d1f21d00c56d56eac889ed2e53ce6624"
+upstream_sha256 = "f1ba9b65bfcc9f69100eb90c9cfd8951d1f21d00c56d56eac889ed2e53ce6624"
+
+[[file]]
+azoth = "databank/pidgen/symbols/equipment/pump-diaphragm.svg"
+upstream = "skills/pid-generator/assets/symbols/equipment/pump-diaphragm.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "9b192c13371b8358582d30ac223b4c5df3d9b7679d37aee268a62eafed665361"
+upstream_sha256 = "9b192c13371b8358582d30ac223b4c5df3d9b7679d37aee268a62eafed665361"
+
+[[file]]
+azoth = "databank/pidgen/symbols/equipment/pump-gear.svg"
+upstream = "skills/pid-generator/assets/symbols/equipment/pump-gear.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "f3dd9bd4c9f60fb7d892ea4343a393d2c85cc3ab94a5b829c633003a8cf4e8f3"
+upstream_sha256 = "f3dd9bd4c9f60fb7d892ea4343a393d2c85cc3ab94a5b829c633003a8cf4e8f3"
+
+[[file]]
+azoth = "databank/pidgen/symbols/equipment/pump-metering.svg"
+upstream = "skills/pid-generator/assets/symbols/equipment/pump-metering.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "527e1a423afcc8d0480062aa2cfdd1e67c77d3b2136b432a0a1029557525dccb"
+upstream_sha256 = "527e1a423afcc8d0480062aa2cfdd1e67c77d3b2136b432a0a1029557525dccb"
+
+[[file]]
+azoth = "databank/pidgen/symbols/equipment/pump-positive-displacement.svg"
+upstream = "skills/pid-generator/assets/symbols/equipment/pump-positive-displacement.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "2956eaa4004f6922d608490e827f83423c6e53d608192ab08360cb0ac78727f2"
+upstream_sha256 = "2956eaa4004f6922d608490e827f83423c6e53d608192ab08360cb0ac78727f2"
+
+[[file]]
+azoth = "databank/pidgen/symbols/equipment/pump-screw.svg"
+upstream = "skills/pid-generator/assets/symbols/equipment/pump-screw.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "dea82f0c3ab143f24277421aa864c62396e8fb3ad0299970b924f5b6cd30d23e"
+upstream_sha256 = "dea82f0c3ab143f24277421aa864c62396e8fb3ad0299970b924f5b6cd30d23e"
+
+[[file]]
+azoth = "databank/pidgen/symbols/equipment/pump-submersible.svg"
+upstream = "skills/pid-generator/assets/symbols/equipment/pump-submersible.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "9f7e191c5850f25d6af8fe4832596b1b588789e0f3c87628befcad34258b740f"
+upstream_sha256 = "9f7e191c5850f25d6af8fe4832596b1b588789e0f3c87628befcad34258b740f"
+
+[[file]]
+azoth = "databank/pidgen/symbols/equipment/pump-vertical-inline.svg"
+upstream = "skills/pid-generator/assets/symbols/equipment/pump-vertical-inline.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "488e9b8dfd7ed67073c95733675b4f07ce89a9cc0ae877c6d7bdb3e75378b0b4"
+upstream_sha256 = "488e9b8dfd7ed67073c95733675b4f07ce89a9cc0ae877c6d7bdb3e75378b0b4"
+
+[[file]]
+azoth = "databank/pidgen/symbols/equipment/reactor-jacketed.svg"
+upstream = "skills/pid-generator/assets/symbols/equipment/reactor-jacketed.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "aab7979b0314dd520213236439570cb357a5017ebc064a93ac1ec73478c20147"
+upstream_sha256 = "aab7979b0314dd520213236439570cb357a5017ebc064a93ac1ec73478c20147"
+
+[[file]]
+azoth = "databank/pidgen/symbols/equipment/reboiler-kettle.svg"
+upstream = "skills/pid-generator/assets/symbols/equipment/reboiler-kettle.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "69a6054deeb805a40c5b5564bad73db30480b9049fb6826c211187b6f105a7b0"
+upstream_sha256 = "69a6054deeb805a40c5b5564bad73db30480b9049fb6826c211187b6f105a7b0"
+
+[[file]]
+azoth = "databank/pidgen/symbols/equipment/scrubber.svg"
+upstream = "skills/pid-generator/assets/symbols/equipment/scrubber.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "59691a6d1207c11247bc16698e518662e0f85e1170094a895a73e3cb25d3fc17"
+upstream_sha256 = "59691a6d1207c11247bc16698e518662e0f85e1170094a895a73e3cb25d3fc17"
+
+[[file]]
+azoth = "databank/pidgen/symbols/equipment/silo.svg"
+upstream = "skills/pid-generator/assets/symbols/equipment/silo.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "beaeeda4cbcc96cd69dc77cfbc25f5753a00a5b38a21933e28e6a1ee80b06379"
+upstream_sha256 = "beaeeda4cbcc96cd69dc77cfbc25f5753a00a5b38a21933e28e6a1ee80b06379"
+
+[[file]]
+azoth = "databank/pidgen/symbols/equipment/sphere.svg"
+upstream = "skills/pid-generator/assets/symbols/equipment/sphere.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "e93b8f3cedf3290969485a49feec05474f0d4871dafaffdb625bb59ce88ad0b8"
+upstream_sha256 = "e93b8f3cedf3290969485a49feec05474f0d4871dafaffdb625bb59ce88ad0b8"
+
+[[file]]
+azoth = "databank/pidgen/symbols/equipment/stack.svg"
+upstream = "skills/pid-generator/assets/symbols/equipment/stack.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "54003eae25eb65f230978e2c8dba017160f793bc74307600fa89ba2461e1f28e"
+upstream_sha256 = "54003eae25eb65f230978e2c8dba017160f793bc74307600fa89ba2461e1f28e"
+
+[[file]]
+azoth = "databank/pidgen/symbols/equipment/tank-agitated.svg"
+upstream = "skills/pid-generator/assets/symbols/equipment/tank-agitated.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "8b9a595b2f06ee208fde3a55625545ca7a37a04a2ee071a8c8a7a46e17dcfe6a"
+upstream_sha256 = "8b9a595b2f06ee208fde3a55625545ca7a37a04a2ee071a8c8a7a46e17dcfe6a"
+
+[[file]]
+azoth = "databank/pidgen/symbols/equipment/tank-atmospheric.svg"
+upstream = "skills/pid-generator/assets/symbols/equipment/tank-atmospheric.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "9541e4be09031d5359f481704425eccb7b11bb3cae7c5bf10653fd5c1c0c815b"
+upstream_sha256 = "9541e4be09031d5359f481704425eccb7b11bb3cae7c5bf10653fd5c1c0c815b"
+
+[[file]]
+azoth = "databank/pidgen/symbols/equipment/tank-dome-roof.svg"
+upstream = "skills/pid-generator/assets/symbols/equipment/tank-dome-roof.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "35bf266545ce62d5d76c4f73bd2d72ad64481347c15e93e6c740ff1bcda155e6"
+upstream_sha256 = "35bf266545ce62d5d76c4f73bd2d72ad64481347c15e93e6c740ff1bcda155e6"
+
+[[file]]
+azoth = "databank/pidgen/symbols/equipment/tank-floating-roof.svg"
+upstream = "skills/pid-generator/assets/symbols/equipment/tank-floating-roof.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "582be6c7045338ebef48b96dfca53d4933486279c2572984401a63a4d01ba262"
+upstream_sha256 = "582be6c7045338ebef48b96dfca53d4933486279c2572984401a63a4d01ba262"
+
+[[file]]
+azoth = "databank/pidgen/symbols/equipment/vacuum-pump.svg"
+upstream = "skills/pid-generator/assets/symbols/equipment/vacuum-pump.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "df964aa1fc37c588cbf4136008fd0c16b53145596f3adbd1fa5d79c7ed953634"
+upstream_sha256 = "df964aa1fc37c588cbf4136008fd0c16b53145596f3adbd1fa5d79c7ed953634"
+
+[[file]]
+azoth = "databank/pidgen/symbols/equipment/vessel-horizontal.svg"
+upstream = "skills/pid-generator/assets/symbols/equipment/vessel-horizontal.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "5a04a473893aba17742ae9fb06fb1b4c62c1fbde98a48a487d10e5ed61455a01"
+upstream_sha256 = "5a04a473893aba17742ae9fb06fb1b4c62c1fbde98a48a487d10e5ed61455a01"
+
+[[file]]
+azoth = "databank/pidgen/symbols/equipment/vessel-vertical.svg"
+upstream = "skills/pid-generator/assets/symbols/equipment/vessel-vertical.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "2e1db9aa26923cf6a3c163c007022c77d1658043f2709868e7ae407541b2f3e5"
+upstream_sha256 = "2e1db9aa26923cf6a3c163c007022c77d1658043f2709868e7ae407541b2f3e5"
+
+[[file]]
+azoth = "databank/pidgen/symbols/fittings/blind-flange.svg"
+upstream = "skills/pid-generator/assets/symbols/fittings/blind-flange.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "e7ad9fb94704b83ec6e8707d47971a023d7298b342bb6e1096564837619d4b16"
+upstream_sha256 = "e7ad9fb94704b83ec6e8707d47971a023d7298b342bb6e1096564837619d4b16"
+
+[[file]]
+azoth = "databank/pidgen/symbols/fittings/cap.svg"
+upstream = "skills/pid-generator/assets/symbols/fittings/cap.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "f36fdd2ac6efeced10cf98559be6ded68512dd3e8e8da3a5dd948b8783774393"
+upstream_sha256 = "f36fdd2ac6efeced10cf98559be6ded68512dd3e8e8da3a5dd948b8783774393"
+
+[[file]]
+azoth = "databank/pidgen/symbols/fittings/desuperheater.svg"
+upstream = "skills/pid-generator/assets/symbols/fittings/desuperheater.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "b26297224620a7ffd391c807ea00751297e97fd4e54931ac5b1d3a95587538e4"
+upstream_sha256 = "b26297224620a7ffd391c807ea00751297e97fd4e54931ac5b1d3a95587538e4"
+
+[[file]]
+azoth = "databank/pidgen/symbols/fittings/drain-funnel.svg"
+upstream = "skills/pid-generator/assets/symbols/fittings/drain-funnel.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "104897f0437d600a7e8957dae3ea1998a97a5e42b14477664e5422e9ef6a6555"
+upstream_sha256 = "104897f0437d600a7e8957dae3ea1998a97a5e42b14477664e5422e9ef6a6555"
+
+[[file]]
+azoth = "databank/pidgen/symbols/fittings/expansion-joint.svg"
+upstream = "skills/pid-generator/assets/symbols/fittings/expansion-joint.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "a96d533478d9981ce3bd92a5be4f24b836676703244c0fc49d8593f51d29d272"
+upstream_sha256 = "a96d533478d9981ce3bd92a5be4f24b836676703244c0fc49d8593f51d29d272"
+
+[[file]]
+azoth = "databank/pidgen/symbols/fittings/flame-arrester.svg"
+upstream = "skills/pid-generator/assets/symbols/fittings/flame-arrester.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "4923c097602007e1cf445189f2f8ae7f80e717574ebff04fe58038e83eb8786e"
+upstream_sha256 = "4923c097602007e1cf445189f2f8ae7f80e717574ebff04fe58038e83eb8786e"
+
+[[file]]
+azoth = "databank/pidgen/symbols/fittings/flange-pair.svg"
+upstream = "skills/pid-generator/assets/symbols/fittings/flange-pair.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "a2a49b6e04cdf2c929cc7b7f488101456c184e5d567e7fea263c5eb4e12ac236"
+upstream_sha256 = "a2a49b6e04cdf2c929cc7b7f488101456c184e5d567e7fea263c5eb4e12ac236"
+
+[[file]]
+azoth = "databank/pidgen/symbols/fittings/flexible-hose.svg"
+upstream = "skills/pid-generator/assets/symbols/fittings/flexible-hose.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "1faf0e45960f2a7fc5f5ac868748bdde23b3cdf13f431d92e967c7050f443a87"
+upstream_sha256 = "1faf0e45960f2a7fc5f5ac868748bdde23b3cdf13f431d92e967c7050f443a87"
+
+[[file]]
+azoth = "databank/pidgen/symbols/fittings/hose-connection.svg"
+upstream = "skills/pid-generator/assets/symbols/fittings/hose-connection.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "3af39d73060e5244bce56cf8d3872001fcb4e3515696384001e831eff0cbde6d"
+upstream_sha256 = "3af39d73060e5244bce56cf8d3872001fcb4e3515696384001e831eff0cbde6d"
+
+[[file]]
+azoth = "databank/pidgen/symbols/fittings/plug.svg"
+upstream = "skills/pid-generator/assets/symbols/fittings/plug.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "da46d792b06686dd4f0f8213022074e245e84aa14f1369734f6bc84428b904da"
+upstream_sha256 = "da46d792b06686dd4f0f8213022074e245e84aa14f1369734f6bc84428b904da"
+
+[[file]]
+azoth = "databank/pidgen/symbols/fittings/reducer-concentric.svg"
+upstream = "skills/pid-generator/assets/symbols/fittings/reducer-concentric.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "bbb03ece9bef4e950657ec7672739591813a44b2f74016451242e913e3a19cca"
+upstream_sha256 = "bbb03ece9bef4e950657ec7672739591813a44b2f74016451242e913e3a19cca"
+
+[[file]]
+azoth = "databank/pidgen/symbols/fittings/reducer-eccentric-fob.svg"
+upstream = "skills/pid-generator/assets/symbols/fittings/reducer-eccentric-fob.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "7ed0a80f55a084a46f96f72b232006c82f05002fc17acffc1dfcb4f6c12048d8"
+upstream_sha256 = "7ed0a80f55a084a46f96f72b232006c82f05002fc17acffc1dfcb4f6c12048d8"
+
+[[file]]
+azoth = "databank/pidgen/symbols/fittings/reducer-eccentric.svg"
+upstream = "skills/pid-generator/assets/symbols/fittings/reducer-eccentric.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "b575155d5b06f703374374c8b0d0b49bfe248cb6ee0ea62c498b4deb3385278c"
+upstream_sha256 = "b575155d5b06f703374374c8b0d0b49bfe248cb6ee0ea62c498b4deb3385278c"
+
+[[file]]
+azoth = "databank/pidgen/symbols/fittings/restriction-orifice.svg"
+upstream = "skills/pid-generator/assets/symbols/fittings/restriction-orifice.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "b65d54c991480a315c246e36f9776410ec8186e0e8cf99a4c5582360edbf99b8"
+upstream_sha256 = "b65d54c991480a315c246e36f9776410ec8186e0e8cf99a4c5582360edbf99b8"
+
+[[file]]
+azoth = "databank/pidgen/symbols/fittings/rotary-valve.svg"
+upstream = "skills/pid-generator/assets/symbols/fittings/rotary-valve.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "70dd5eb01be1b36190ed21bd63951104bbfddf5f7454df3b46d1dd926c956884"
+upstream_sha256 = "70dd5eb01be1b36190ed21bd63951104bbfddf5f7454df3b46d1dd926c956884"
+
+[[file]]
+azoth = "databank/pidgen/symbols/fittings/sample-point.svg"
+upstream = "skills/pid-generator/assets/symbols/fittings/sample-point.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "9eccc76f7a8e1209aa994fd3593ff8765291e4d5163286a9ae073d156d4a9040"
+upstream_sha256 = "9eccc76f7a8e1209aa994fd3593ff8765291e4d5163286a9ae073d156d4a9040"
+
+[[file]]
+azoth = "databank/pidgen/symbols/fittings/sight-glass.svg"
+upstream = "skills/pid-generator/assets/symbols/fittings/sight-glass.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "6b6820f7f22c15f174f609e2b418ac31b47a8d14ca9a8cd9be583bf6c7f25836"
+upstream_sha256 = "6b6820f7f22c15f174f609e2b418ac31b47a8d14ca9a8cd9be583bf6c7f25836"
+
+[[file]]
+azoth = "databank/pidgen/symbols/fittings/silencer.svg"
+upstream = "skills/pid-generator/assets/symbols/fittings/silencer.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "e65545b833fa24cb5382bc99431c54c9940a3926edc4605a526cb3c2b3c11f6f"
+upstream_sha256 = "e65545b833fa24cb5382bc99431c54c9940a3926edc4605a526cb3c2b3c11f6f"
+
+[[file]]
+azoth = "databank/pidgen/symbols/fittings/spec-break.svg"
+upstream = "skills/pid-generator/assets/symbols/fittings/spec-break.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "4e3cced05f2a8a209f8b2f65170ae9ccd4532b67338eb7c60961073dd284fbef"
+upstream_sha256 = "4e3cced05f2a8a209f8b2f65170ae9ccd4532b67338eb7c60961073dd284fbef"
+
+[[file]]
+azoth = "databank/pidgen/symbols/fittings/spectacle-blind.svg"
+upstream = "skills/pid-generator/assets/symbols/fittings/spectacle-blind.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "8ad2ce1a6996e087b7839fb3d512669a79362746a32791e854ea3984ed2956b9"
+upstream_sha256 = "8ad2ce1a6996e087b7839fb3d512669a79362746a32791e854ea3984ed2956b9"
+
+[[file]]
+azoth = "databank/pidgen/symbols/fittings/static-mixer.svg"
+upstream = "skills/pid-generator/assets/symbols/fittings/static-mixer.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "f38d6e571129b81aa4f65c8f65b185b382b8314cf109e3437f68bfd34cf85655"
+upstream_sha256 = "f38d6e571129b81aa4f65c8f65b185b382b8314cf109e3437f68bfd34cf85655"
+
+[[file]]
+azoth = "databank/pidgen/symbols/fittings/steam-trap.svg"
+upstream = "skills/pid-generator/assets/symbols/fittings/steam-trap.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "93998621452aa1be8ab5f989e122022a6e2ecc5269402a355e9dbf6c8a8a050d"
+upstream_sha256 = "93998621452aa1be8ab5f989e122022a6e2ecc5269402a355e9dbf6c8a8a050d"
+
+[[file]]
+azoth = "databank/pidgen/symbols/fittings/strainer-basket.svg"
+upstream = "skills/pid-generator/assets/symbols/fittings/strainer-basket.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "f2afccbc51dc4182007038de1f7ec7a391edff074f199cb13ffbe2d8c348d2f2"
+upstream_sha256 = "f2afccbc51dc4182007038de1f7ec7a391edff074f199cb13ffbe2d8c348d2f2"
+
+[[file]]
+azoth = "databank/pidgen/symbols/fittings/strainer-temporary.svg"
+upstream = "skills/pid-generator/assets/symbols/fittings/strainer-temporary.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "570e2c4f26b147ed637543ef9b9299ae4f96fae69c7ed1f1cd082b40b3497557"
+upstream_sha256 = "570e2c4f26b147ed637543ef9b9299ae4f96fae69c7ed1f1cd082b40b3497557"
+
+[[file]]
+azoth = "databank/pidgen/symbols/fittings/strainer.svg"
+upstream = "skills/pid-generator/assets/symbols/fittings/strainer.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "839b316ee83e58c149b006d667bbd7e4894bfd9308dd0ac82d6f61980b3ab316"
+upstream_sha256 = "839b316ee83e58c149b006d667bbd7e4894bfd9308dd0ac82d6f61980b3ab316"
+
+[[file]]
+azoth = "databank/pidgen/symbols/fittings/union.svg"
+upstream = "skills/pid-generator/assets/symbols/fittings/union.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "66a75884ebfd5f838dbd264d0edaa93577c51dbc74bae70da723fd1217c98c5f"
+upstream_sha256 = "66a75884ebfd5f838dbd264d0edaa93577c51dbc74bae70da723fd1217c98c5f"
+
+[[file]]
+azoth = "databank/pidgen/symbols/fittings/vent-gooseneck.svg"
+upstream = "skills/pid-generator/assets/symbols/fittings/vent-gooseneck.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "948ea61a91dd1cae4cb03e1c09fe7841468f32752e659e52c4e3e476d161d6c3"
+upstream_sha256 = "948ea61a91dd1cae4cb03e1c09fe7841468f32752e659e52c4e3e476d161d6c3"
+
+[[file]]
+azoth = "databank/pidgen/symbols/instruments/bubble-aux-panel.svg"
+upstream = "skills/pid-generator/assets/symbols/instruments/bubble-aux-panel.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "e2b30cabedaf954b913021011806cf4d1c9487cbb2a4d1b6225037131a91c857"
+upstream_sha256 = "e2b30cabedaf954b913021011806cf4d1c9487cbb2a4d1b6225037131a91c857"
+
+[[file]]
+azoth = "databank/pidgen/symbols/instruments/bubble-dcs.svg"
+upstream = "skills/pid-generator/assets/symbols/instruments/bubble-dcs.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "81f06210c46b2f3f56b9e418e8e85be8e176a8a280d5af0fff042bd8f2074047"
+upstream_sha256 = "81f06210c46b2f3f56b9e418e8e85be8e176a8a280d5af0fff042bd8f2074047"
+
+[[file]]
+azoth = "databank/pidgen/symbols/instruments/bubble-field.svg"
+upstream = "skills/pid-generator/assets/symbols/instruments/bubble-field.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "5eb9c16d829e020835f8e71fd84a81b772b9db72f4e37db695aa2132acaf3280"
+upstream_sha256 = "5eb9c16d829e020835f8e71fd84a81b772b9db72f4e37db695aa2132acaf3280"
+
+[[file]]
+azoth = "databank/pidgen/symbols/instruments/bubble-panel.svg"
+upstream = "skills/pid-generator/assets/symbols/instruments/bubble-panel.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "9f11cefc76a792e9fbcab4b4c77fb5fcc0e6ef028a68708d6e0b3ef960078bbc"
+upstream_sha256 = "9f11cefc76a792e9fbcab4b4c77fb5fcc0e6ef028a68708d6e0b3ef960078bbc"
+
+[[file]]
+azoth = "databank/pidgen/symbols/instruments/bubble-plc.svg"
+upstream = "skills/pid-generator/assets/symbols/instruments/bubble-plc.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "ab283c5fc36fefa53970bb01d0d2c7fc90018e21ad950bf95f92e4ec05daf48a"
+upstream_sha256 = "ab283c5fc36fefa53970bb01d0d2c7fc90018e21ad950bf95f92e4ec05daf48a"
+
+[[file]]
+azoth = "databank/pidgen/symbols/instruments/bubble-sis.svg"
+upstream = "skills/pid-generator/assets/symbols/instruments/bubble-sis.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "02644b22d3523ff27b7375e8f36f922df41d39bce76cfeb8c03b31b16113848b"
+upstream_sha256 = "02644b22d3523ff27b7375e8f36f922df41d39bce76cfeb8c03b31b16113848b"
+
+[[file]]
+azoth = "databank/pidgen/symbols/instruments/diaphragm-seal.svg"
+upstream = "skills/pid-generator/assets/symbols/instruments/diaphragm-seal.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "33d5a53337a3a17c631562750a0e691603b0844d7c8242f29738e8a892176243"
+upstream_sha256 = "33d5a53337a3a17c631562750a0e691603b0844d7c8242f29738e8a892176243"
+
+[[file]]
+azoth = "databank/pidgen/symbols/instruments/flowmeter-coriolis.svg"
+upstream = "skills/pid-generator/assets/symbols/instruments/flowmeter-coriolis.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "a94dc5588fca00e82a361dff422397973d0adea598b768a668c5e393e2f06712"
+upstream_sha256 = "a94dc5588fca00e82a361dff422397973d0adea598b768a668c5e393e2f06712"
+
+[[file]]
+azoth = "databank/pidgen/symbols/instruments/flowmeter-magnetic.svg"
+upstream = "skills/pid-generator/assets/symbols/instruments/flowmeter-magnetic.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "6ab262b1df2ed463e81d9483be8f92d0a9afb3c8055ba61b2b83787ef55edd4e"
+upstream_sha256 = "6ab262b1df2ed463e81d9483be8f92d0a9afb3c8055ba61b2b83787ef55edd4e"
+
+[[file]]
+azoth = "databank/pidgen/symbols/instruments/flowmeter-thermal.svg"
+upstream = "skills/pid-generator/assets/symbols/instruments/flowmeter-thermal.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "dbd1babcaff525b2b126fcd49ece0f93621642c048576f1e5365c326e307fb89"
+upstream_sha256 = "dbd1babcaff525b2b126fcd49ece0f93621642c048576f1e5365c326e307fb89"
+
+[[file]]
+azoth = "databank/pidgen/symbols/instruments/flowmeter-turbine.svg"
+upstream = "skills/pid-generator/assets/symbols/instruments/flowmeter-turbine.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "aa4b5496a9d2732fb8ba7514d48cd804d4275be836a40f029d4c0666b106e032"
+upstream_sha256 = "aa4b5496a9d2732fb8ba7514d48cd804d4275be836a40f029d4c0666b106e032"
+
+[[file]]
+azoth = "databank/pidgen/symbols/instruments/flowmeter-ultrasonic.svg"
+upstream = "skills/pid-generator/assets/symbols/instruments/flowmeter-ultrasonic.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "c54636398f87358b4f04f88495f6fd9fa5b5c3b5c4cb540f48ad90be6d7d8323"
+upstream_sha256 = "c54636398f87358b4f04f88495f6fd9fa5b5c3b5c4cb540f48ad90be6d7d8323"
+
+[[file]]
+azoth = "databank/pidgen/symbols/instruments/flowmeter-venturi.svg"
+upstream = "skills/pid-generator/assets/symbols/instruments/flowmeter-venturi.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "4ea03ab1f5a3957d29b30acc9aa7dc6f2abf9877994a06b862de7056a33bd946"
+upstream_sha256 = "4ea03ab1f5a3957d29b30acc9aa7dc6f2abf9877994a06b862de7056a33bd946"
+
+[[file]]
+azoth = "databank/pidgen/symbols/instruments/flowmeter-vortex.svg"
+upstream = "skills/pid-generator/assets/symbols/instruments/flowmeter-vortex.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "90e8d7627a994483af2e453b5f5862474de47ae4b71de367ed9e7495fcd7ccd1"
+upstream_sha256 = "90e8d7627a994483af2e453b5f5862474de47ae4b71de367ed9e7495fcd7ccd1"
+
+[[file]]
+azoth = "databank/pidgen/symbols/instruments/interlock.svg"
+upstream = "skills/pid-generator/assets/symbols/instruments/interlock.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "20b0bc56168826b237969961f9e9395025d8f909457a2ad71255c1c454ed3423"
+upstream_sha256 = "20b0bc56168826b237969961f9e9395025d8f909457a2ad71255c1c454ed3423"
+
+[[file]]
+azoth = "databank/pidgen/symbols/instruments/level-displacer.svg"
+upstream = "skills/pid-generator/assets/symbols/instruments/level-displacer.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "abfdd61613d8aa4ead81c3894da497bac48e629f2359830c696ae9ba1897388d"
+upstream_sha256 = "abfdd61613d8aa4ead81c3894da497bac48e629f2359830c696ae9ba1897388d"
+
+[[file]]
+azoth = "databank/pidgen/symbols/instruments/level-gauge-glass.svg"
+upstream = "skills/pid-generator/assets/symbols/instruments/level-gauge-glass.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "66e3a6ab693327da9d235b0b7ed56fe26482975e7f6435a056cef76c6702609b"
+upstream_sha256 = "66e3a6ab693327da9d235b0b7ed56fe26482975e7f6435a056cef76c6702609b"
+
+[[file]]
+azoth = "databank/pidgen/symbols/instruments/level-radar.svg"
+upstream = "skills/pid-generator/assets/symbols/instruments/level-radar.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "5ae70b9f65f8762eb1a3a440c8a568e64ddb2afbcd7eb24145537a2c411eb9e7"
+upstream_sha256 = "5ae70b9f65f8762eb1a3a440c8a568e64ddb2afbcd7eb24145537a2c411eb9e7"
+
+[[file]]
+azoth = "databank/pidgen/symbols/instruments/orifice-plate.svg"
+upstream = "skills/pid-generator/assets/symbols/instruments/orifice-plate.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "c5ea5078d8c8f86bfe174664371302f284251370223a5f325bd80067f64e5c49"
+upstream_sha256 = "c5ea5078d8c8f86bfe174664371302f284251370223a5f325bd80067f64e5c49"
+
+[[file]]
+azoth = "databank/pidgen/symbols/instruments/pressure-gauge.svg"
+upstream = "skills/pid-generator/assets/symbols/instruments/pressure-gauge.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "108b48b4bf06fbce862cac7a1651c1c3c108d753d5e370032049fa5c0fac8d8d"
+upstream_sha256 = "108b48b4bf06fbce862cac7a1651c1c3c108d753d5e370032049fa5c0fac8d8d"
+
+[[file]]
+azoth = "databank/pidgen/symbols/instruments/rotameter.svg"
+upstream = "skills/pid-generator/assets/symbols/instruments/rotameter.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "a91b0fb008356420db4ab62e63388e0f2c9cf933eda5ccdcd124cedbddced7b8"
+upstream_sha256 = "a91b0fb008356420db4ab62e63388e0f2c9cf933eda5ccdcd124cedbddced7b8"
+
+[[file]]
+azoth = "databank/pidgen/symbols/instruments/thermowell.svg"
+upstream = "skills/pid-generator/assets/symbols/instruments/thermowell.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "2cf349efb59a2a1053a1a671e43f40564c11810d9421622145c6f28c8a244451"
+upstream_sha256 = "2cf349efb59a2a1053a1a671e43f40564c11810d9421622145c6f28c8a244451"
+
+[[file]]
+azoth = "databank/pidgen/symbols/manifest.toml"
+upstream = "skills/pid-generator/assets/symbols/manifest.json"
+kind = "symbol-manifest"
+licence = "CC0-1.0"
+modified = true
+sha256 = "ad9eee0c9d6bb6715b85e6492d6ac29f0e9f03367eddc52d5094b05c2826b82c"
+upstream_sha256 = "f3c7496b91613db924cc502abb3c36d95c3a023474a10344c4f420f4b7a277c0"
+
+[[file]]
+azoth = "databank/pidgen/symbols/sheet/battery-limit.svg"
+upstream = "skills/pid-generator/assets/symbols/sheet/battery-limit.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "9fa6e7653541eb44d1c5246b473191ef79f02b9a7f81f84ff839efd1768ffca5"
+upstream_sha256 = "9fa6e7653541eb44d1c5246b473191ef79f02b9a7f81f84ff839efd1768ffca5"
+
+[[file]]
+azoth = "databank/pidgen/symbols/sheet/offpage-signal.svg"
+upstream = "skills/pid-generator/assets/symbols/sheet/offpage-signal.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "0695119d8a00bf26ca24cc731367fd1a86a2ed5528bad3e542a529b33f3164c4"
+upstream_sha256 = "0695119d8a00bf26ca24cc731367fd1a86a2ed5528bad3e542a529b33f3164c4"
+
+[[file]]
+azoth = "databank/pidgen/symbols/sheet/offpage-utility.svg"
+upstream = "skills/pid-generator/assets/symbols/sheet/offpage-utility.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "7c947a3baf353878dfcd706eb6267397b255ac2d1efc4847bb21497bab63570f"
+upstream_sha256 = "7c947a3baf353878dfcd706eb6267397b255ac2d1efc4847bb21497bab63570f"
+
+[[file]]
+azoth = "databank/pidgen/symbols/sheet/offpage.svg"
+upstream = "skills/pid-generator/assets/symbols/sheet/offpage.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "0c7209f5305e46f88ff0b675aaaf7e0dea5be10f93462dada1c95b91d9923b32"
+upstream_sha256 = "0c7209f5305e46f88ff0b675aaaf7e0dea5be10f93462dada1c95b91d9923b32"
+
+[[file]]
+azoth = "databank/pidgen/symbols/sheet/tie-in.svg"
+upstream = "skills/pid-generator/assets/symbols/sheet/tie-in.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "5413c2dc21b350a70d3c1f0c722bba4387c32938938a6c367a764991e073a1b3"
+upstream_sha256 = "5413c2dc21b350a70d3c1f0c722bba4387c32938938a6c367a764991e073a1b3"
+
+[[file]]
+azoth = "databank/pidgen/symbols/valves/accessories/positioner.svg"
+upstream = "skills/pid-generator/assets/symbols/valves/accessories/positioner.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "933b6aca7ee3bc4139fccd3aae5411edb22c51fec9f08137b9c0d8c89e8fca88"
+upstream_sha256 = "933b6aca7ee3bc4139fccd3aae5411edb22c51fec9f08137b9c0d8c89e8fca88"
+
+[[file]]
+azoth = "databank/pidgen/symbols/valves/actuators/diaphragm.svg"
+upstream = "skills/pid-generator/assets/symbols/valves/actuators/diaphragm.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "4db74ce4656002d58f3575979bcaa94afef8bc44827fc9f2d03a9ce3cfde6290"
+upstream_sha256 = "4db74ce4656002d58f3575979bcaa94afef8bc44827fc9f2d03a9ce3cfde6290"
+
+[[file]]
+azoth = "databank/pidgen/symbols/valves/actuators/handwheel.svg"
+upstream = "skills/pid-generator/assets/symbols/valves/actuators/handwheel.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "bad1e19fba69de0946278136167513863fa151705f0b38607c83705f04d6ddcf"
+upstream_sha256 = "bad1e19fba69de0946278136167513863fa151705f0b38607c83705f04d6ddcf"
+
+[[file]]
+azoth = "databank/pidgen/symbols/valves/actuators/lever.svg"
+upstream = "skills/pid-generator/assets/symbols/valves/actuators/lever.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "473d4550a12b34a9fac4e23785b7a83029255b3726b415aab0a7754a9153aaee"
+upstream_sha256 = "473d4550a12b34a9fac4e23785b7a83029255b3726b415aab0a7754a9153aaee"
+
+[[file]]
+azoth = "databank/pidgen/symbols/valves/actuators/motor.svg"
+upstream = "skills/pid-generator/assets/symbols/valves/actuators/motor.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "33fd8857257a857c6b1effac0f590f73b3221108f624097edef8000a8d4d3898"
+upstream_sha256 = "33fd8857257a857c6b1effac0f590f73b3221108f624097edef8000a8d4d3898"
+
+[[file]]
+azoth = "databank/pidgen/symbols/valves/actuators/piston.svg"
+upstream = "skills/pid-generator/assets/symbols/valves/actuators/piston.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "851b29892e76c68fc37a52b2ff96c1346bf632ec296604a81f606cd1fdf332a2"
+upstream_sha256 = "851b29892e76c68fc37a52b2ff96c1346bf632ec296604a81f606cd1fdf332a2"
+
+[[file]]
+azoth = "databank/pidgen/symbols/valves/actuators/solenoid.svg"
+upstream = "skills/pid-generator/assets/symbols/valves/actuators/solenoid.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "ae85afbef06e7a29894152b38240459a17fecb79a0aa20c9b1808d00a3e81eef"
+upstream_sha256 = "ae85afbef06e7a29894152b38240459a17fecb79a0aa20c9b1808d00a3e81eef"
+
+[[file]]
+azoth = "databank/pidgen/symbols/valves/bodies/angle.svg"
+upstream = "skills/pid-generator/assets/symbols/valves/bodies/angle.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "15fb3071b5f571f5618db23bafec6137912cb02c1b4e3e7f6779170e79113ee3"
+upstream_sha256 = "15fb3071b5f571f5618db23bafec6137912cb02c1b4e3e7f6779170e79113ee3"
+
+[[file]]
+azoth = "databank/pidgen/symbols/valves/bodies/ball.svg"
+upstream = "skills/pid-generator/assets/symbols/valves/bodies/ball.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "be7dc076e317adbbf18c4c02bf34c71b674d75037ab0803916b537c5128ee97e"
+upstream_sha256 = "be7dc076e317adbbf18c4c02bf34c71b674d75037ab0803916b537c5128ee97e"
+
+[[file]]
+azoth = "databank/pidgen/symbols/valves/bodies/butterfly.svg"
+upstream = "skills/pid-generator/assets/symbols/valves/bodies/butterfly.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "d9e349bd49ec56ef183ecec3177eb2e531e823389fd309923a8320e1858a33ae"
+upstream_sha256 = "d9e349bd49ec56ef183ecec3177eb2e531e823389fd309923a8320e1858a33ae"
+
+[[file]]
+azoth = "databank/pidgen/symbols/valves/bodies/diaphragm.svg"
+upstream = "skills/pid-generator/assets/symbols/valves/bodies/diaphragm.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "d1e181a70815e766e5b61ea330fdf59bcc6e45c8beb8e9f3f9695ee682664d28"
+upstream_sha256 = "d1e181a70815e766e5b61ea330fdf59bcc6e45c8beb8e9f3f9695ee682664d28"
+
+[[file]]
+azoth = "databank/pidgen/symbols/valves/bodies/gate.svg"
+upstream = "skills/pid-generator/assets/symbols/valves/bodies/gate.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "de3c60fa86f46e3154a52179472ea84987dd3fb97b0547fd62f9d196c1c3c67d"
+upstream_sha256 = "de3c60fa86f46e3154a52179472ea84987dd3fb97b0547fd62f9d196c1c3c67d"
+
+[[file]]
+azoth = "databank/pidgen/symbols/valves/bodies/globe.svg"
+upstream = "skills/pid-generator/assets/symbols/valves/bodies/globe.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "254d74b22c66d4f64ba235145b6b99288841c18c5d234feeff45dfb31b574d7b"
+upstream_sha256 = "254d74b22c66d4f64ba235145b6b99288841c18c5d234feeff45dfb31b574d7b"
+
+[[file]]
+azoth = "databank/pidgen/symbols/valves/bodies/knife-gate.svg"
+upstream = "skills/pid-generator/assets/symbols/valves/bodies/knife-gate.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "1a6330bc3c41244ded4b3e5a6c681d4c079249ec36856dadf2001f7d68299dab"
+upstream_sha256 = "1a6330bc3c41244ded4b3e5a6c681d4c079249ec36856dadf2001f7d68299dab"
+
+[[file]]
+azoth = "databank/pidgen/symbols/valves/bodies/needle.svg"
+upstream = "skills/pid-generator/assets/symbols/valves/bodies/needle.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "89aa7e102696ac7f1b6af1ea5984da3c7de48b54bfbaa5db39c811390eb5c554"
+upstream_sha256 = "89aa7e102696ac7f1b6af1ea5984da3c7de48b54bfbaa5db39c811390eb5c554"
+
+[[file]]
+azoth = "databank/pidgen/symbols/valves/bodies/pinch.svg"
+upstream = "skills/pid-generator/assets/symbols/valves/bodies/pinch.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "d6a66b0d727b62e917e2babf84c0b617cd6199265948901d44f427734a91d440"
+upstream_sha256 = "d6a66b0d727b62e917e2babf84c0b617cd6199265948901d44f427734a91d440"
+
+[[file]]
+azoth = "databank/pidgen/symbols/valves/bodies/plug.svg"
+upstream = "skills/pid-generator/assets/symbols/valves/bodies/plug.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "4ad7a48b4ecf042172a1cc12ca36c4a4a0da573a781b44a7ffe5fc145e5df504"
+upstream_sha256 = "4ad7a48b4ecf042172a1cc12ca36c4a4a0da573a781b44a7ffe5fc145e5df504"
+
+[[file]]
+azoth = "databank/pidgen/symbols/valves/bodies/three-way.svg"
+upstream = "skills/pid-generator/assets/symbols/valves/bodies/three-way.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "8aa09e9d295db654fda8642290c1c52dc3c6ec0aca26bcfb754271778b650a64"
+upstream_sha256 = "8aa09e9d295db654fda8642290c1c52dc3c6ec0aca26bcfb754271778b650a64"
+
+[[file]]
+azoth = "databank/pidgen/symbols/valves/check-lift.svg"
+upstream = "skills/pid-generator/assets/symbols/valves/check-lift.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "4b9d2674c584a6a01efc70a3ecf36eed80d3b40a3c23461726568bef7c539206"
+upstream_sha256 = "4b9d2674c584a6a01efc70a3ecf36eed80d3b40a3c23461726568bef7c539206"
+
+[[file]]
+azoth = "databank/pidgen/symbols/valves/check.svg"
+upstream = "skills/pid-generator/assets/symbols/valves/check.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "47f8936b30496c436582f024ca8646ec7fa1dadea6ce4e0f49dbf3c2d9a3f86e"
+upstream_sha256 = "47f8936b30496c436582f024ca8646ec7fa1dadea6ce4e0f49dbf3c2d9a3f86e"
+
+[[file]]
+azoth = "databank/pidgen/symbols/valves/dbb-integral.svg"
+upstream = "skills/pid-generator/assets/symbols/valves/dbb-integral.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "0c33fe73297993e0e7f1e4e2ec85d6ba5e84b94ab9c2f130693e5dbeb6c08701"
+upstream_sha256 = "0c33fe73297993e0e7f1e4e2ec85d6ba5e84b94ab9c2f130693e5dbeb6c08701"
+
+[[file]]
+azoth = "databank/pidgen/symbols/valves/pvrv.svg"
+upstream = "skills/pid-generator/assets/symbols/valves/pvrv.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "e3916e4a00cfe01a09a70453e0d0cf245363a85a2a643a79b1c6e71b0104da41"
+upstream_sha256 = "e3916e4a00cfe01a09a70453e0d0cf245363a85a2a643a79b1c6e71b0104da41"
+
+[[file]]
+azoth = "databank/pidgen/symbols/valves/regulator-self-contained.svg"
+upstream = "skills/pid-generator/assets/symbols/valves/regulator-self-contained.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "df284f35708541aec3e8c1782ceb69a453fa2b8f5f04493dd750831cc9492b96"
+upstream_sha256 = "df284f35708541aec3e8c1782ceb69a453fa2b8f5f04493dd750831cc9492b96"
+
+[[file]]
+azoth = "databank/pidgen/symbols/valves/relief-psv.svg"
+upstream = "skills/pid-generator/assets/symbols/valves/relief-psv.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "68393b4e35e9750ae3e575bda411f86fbcab9fa067599dfa9f9240b2f4f06763"
+upstream_sha256 = "68393b4e35e9750ae3e575bda411f86fbcab9fa067599dfa9f9240b2f4f06763"
+
+[[file]]
+azoth = "databank/pidgen/symbols/valves/rupture-disc.svg"
+upstream = "skills/pid-generator/assets/symbols/valves/rupture-disc.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "4bada77f22113275dfec445f5d55bea36141c60e981764f64e69154bf8a7aafe"
+upstream_sha256 = "4bada77f22113275dfec445f5d55bea36141c60e981764f64e69154bf8a7aafe"
+
+[[file]]
+azoth = "databank/pidgen/symbols/valves/stop-check.svg"
+upstream = "skills/pid-generator/assets/symbols/valves/stop-check.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "2741aac1aac096e6740e10292ea19d029ab9010d4c9afb16726311d508b76ee5"
+upstream_sha256 = "2741aac1aac096e6740e10292ea19d029ab9010d4c9afb16726311d508b76ee5"
+
+[[file]]
+azoth = "databank/pidgen/symbols/valves/vacuum-breaker.svg"
+upstream = "skills/pid-generator/assets/symbols/valves/vacuum-breaker.svg"
+kind = "symbol"
+licence = "CC0-1.0"
+modified = false
+sha256 = "60f266203ae25e91d543f1c4dd9a9abcb2a52f21e51b58411df4452239327347"
+upstream_sha256 = "60f266203ae25e91d543f1c4dd9a9abcb2a52f21e51b58411df4452239327347"
+
+[[file]]
+azoth = "databank/pidgen/dexpi/2.0.1/DEXPI_XML_Schema.xsd"
+upstream = "skills/pid-generator/references/dexpi/2.0.1/DEXPI_XML_Schema.xsd"
+kind = "dexpi-schema"
+licence = "CC-BY-4.0"
+modified = false
+sha256 = "0bd6568b7c52fd59ac4ef6d8547ab2b2aa890c009a3a1bfbc5d7cc18c53b36e6"
+upstream_sha256 = "0bd6568b7c52fd59ac4ef6d8547ab2b2aa890c009a3a1bfbc5d7cc18c53b36e6"
+
+[[file]]
+azoth = "databank/pidgen/dexpi/2.0.1/Core.xml"
+upstream = "skills/pid-generator/references/dexpi/2.0.1/Core.xml"
+kind = "dexpi-schema"
+licence = "CC-BY-4.0"
+modified = false
+sha256 = "7136f8440c08c8bf7759c4e9eb614b046cc3196f2f45695122629a2020e61e4a"
+upstream_sha256 = "7136f8440c08c8bf7759c4e9eb614b046cc3196f2f45695122629a2020e61e4a"
+
+[[file]]
+azoth = "databank/pidgen/dexpi/2.0.1/Plant.xml"
+upstream = "skills/pid-generator/references/dexpi/2.0.1/Plant.xml"
+kind = "dexpi-schema"
+licence = "CC-BY-4.0"
+modified = false
+sha256 = "0a5175535c1263464fee653c7b99f38eb810c15824f84155748eac165f50edbf"
+upstream_sha256 = "0a5175535c1263464fee653c7b99f38eb810c15824f84155748eac165f50edbf"
+
+[[file]]
+azoth = "databank/pidgen/dexpi/2.0.1/Builtin.xml"
+upstream = "skills/pid-generator/references/dexpi/2.0.1/Builtin.xml"
+kind = "dexpi-schema"
+licence = "CC-BY-4.0"
+modified = false
+sha256 = "75bb247a5f1ddcd12e5df74b6acf6877496b8962d1332ec4184e0aaabdfa485e"
+upstream_sha256 = "75bb247a5f1ddcd12e5df74b6acf6877496b8962d1332ec4184e0aaabdfa485e"
+
+[[file]]
+azoth = "databank/pidgen/dexpi/2.0.1/SOURCE.md"
+upstream = "skills/pid-generator/references/dexpi/2.0.1/SOURCE.md"
+kind = "dexpi-source"
+licence = "MIT"
+modified = false
+sha256 = "9cea1994e2759c6bc4ce2be12fe85eacb35247d73b8af010ceb2471c1200a3dd"
+upstream_sha256 = "9cea1994e2759c6bc4ce2be12fe85eacb35247d73b8af010ceb2471c1200a3dd"
+
+[[file]]
+azoth = "databank/pidgen/examples/tk101/model.toml"
+upstream = "example outputs/tk101/model.json"
+kind = "example"
+licence = "MIT"
+modified = true
+sha256 = "9de6c67fd7263060ce3ad085ec212fdfe00200dac743605dd1c73681e9f9027b"
+upstream_sha256 = "f18d438253606e7e8dab07e2aad284294c21315a6bacda9c3e386ede201c496c"
+
+[[file]]
+azoth = "databank/pidgen/examples/c201/model.toml"
+upstream = "example outputs/c201/model.json"
+kind = "example"
+licence = "MIT"
+modified = true
+sha256 = "6e28be3726255509ea0f567a7eea4eebc783007d47153971a18102cd3c3e0af1"
+upstream_sha256 = "4c66958ac3ea298787d0094900bf0092e72e5e708f4068fb15245028788bab80"
+
+[[file]]
+azoth = "databank/pidgen/examples/b503/model.toml"
+upstream = "example outputs/b503/model.json"
+kind = "example"
+licence = "MIT"
+modified = true
+sha256 = "64de296e2df5580f2a3bbb2ba79a48975286cf5e1308a0c8558812437c7ad492"
+upstream_sha256 = "211a1b07a14f7f0a564fa0f5e8bb1add0deb725702c8f8c46381f72aa0c1f5da"
+
+[[file]]
+azoth = "databank/pidgen/examples/ct601/model.toml"
+upstream = "example outputs/ct601/model.json"
+kind = "example"
+licence = "MIT"
+modified = true
+sha256 = "92ae12c2364633c8997f740ae646a9b7f6fcefb2861377bbc9541c4f6cff0f62"
+upstream_sha256 = "4c4cd2a489a43fd4010ccf0ea3d8ef4ae96f2357f4193b8e1e28747a6da0a1fc"
+
+[[file]]
+azoth = "databank/pidgen/LICENSE-MIT"
+upstream = "LICENSE"
+kind = "licence"
+licence = "MIT"
+modified = false
+sha256 = "2096fc990e8bc4c341745acfee0b8da031f26dd55542c7c46c12d3e0fe8543a9"
+upstream_sha256 = "2096fc990e8bc4c341745acfee0b8da031f26dd55542c7c46c12d3e0fe8543a9"

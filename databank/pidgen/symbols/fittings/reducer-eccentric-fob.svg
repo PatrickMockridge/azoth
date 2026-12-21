@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48"
+     color="#343a46" fill="none" stroke="currentColor" stroke-width="1.6"
+     data-symbol="fittings/reducer-eccentric-fob"
+     data-anchor-large="4,32" data-anchor-small="44,32">
+  <title>Eccentric reducer, flat on bottom (FOB)</title>
+  <desc>One side stays flat, on the bottom. Used where a horizontal line must drain
+        completely and nothing must hold up in the bottom of the taper. Never on a pump
+        suction, where the high pocket collects vapour. The sheet labels it FOB.</desc>
+  <style>
+    /* Standalone preview only. scripts/symbols.py strips this on load; the sheet
+       supplies one copy for the whole drawing. */
+    .pid-bg     { fill: #ffffff; }
+    .pid-fill   { fill: #f7f8fa; }
+    .pid-aid    { opacity: 0.7; }
+    .pid-flange { stroke: currentColor; }
+  </style>
+
+  <line x1="4" y1="32" x2="16" y2="32"/>
+  <line x1="32" y1="32" x2="44" y2="32"/>
+  <path d="M16,22 L32,28 L32,42 L16,42 Z" class="pid-bg" fill="#ffffff"/>
+</svg>

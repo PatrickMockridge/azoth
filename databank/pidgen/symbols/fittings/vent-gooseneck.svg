@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 48" width="40" height="48"
+     color="#343a46" fill="none" stroke="currentColor" stroke-width="1.6"
+     data-symbol="fittings/vent-gooseneck"
+     data-anchor-inlet="12,44" data-anchor-dir-inlet="down">
+  <title>Vent to atmosphere (gooseneck)</title>
+  <desc>Vent pipe turned back down so rain and debris cannot enter. Only for non-hazardous
+        vents such as atmospheric water tanks, steam and air. Write the discharge height or
+        the 'safe location' note on the sheet.</desc>
+  <style>
+    /* Standalone preview only. scripts/symbols.py strips this on load; the sheet
+       supplies one copy for the whole drawing. */
+    .pid-bg     { fill: #ffffff; }
+    .pid-fill   { fill: #f7f8fa; }
+    .pid-aid    { opacity: 0.7; }
+    .pid-flange { stroke: currentColor; }
+  </style>
+
+  <path d="M12,44 L12,16 A8,8 0 0 1 28,16 L28,26"/>
+</svg>

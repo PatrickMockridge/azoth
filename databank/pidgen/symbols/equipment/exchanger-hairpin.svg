@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 72" width="128" height="72"
+     color="#343a46" fill="none" stroke="currentColor" stroke-width="2"
+     data-symbol="equipment/exchanger-hairpin"
+     data-anchor-tube-in="4,22" data-anchor-tube-out="4,50" data-anchor-shell-in="36,4" data-anchor-shell-out="36,68" data-shell="16,12,124,60">
+  <title>Hairpin exchanger</title>
+  <desc>A double-pipe or multi-tube exchanger bent into a U so both ends of each fluid are
+        at one end. True counter-current; the U-bend end is free to expand.</desc>
+  <style>
+    /* Standalone preview only. scripts/symbols.py strips this on load; the sheet
+       supplies one copy for the whole drawing. */
+    .pid-bg     { fill: #ffffff; }
+    .pid-fill   { fill: #f7f8fa; }
+    .pid-aid    { opacity: 0.7; }
+    .pid-flange { stroke: currentColor; }
+  </style>
+
+  <path d="M16,12 L100,12 A24,24 0 0 1 100,60 L16,60" class="pid-bg" fill="#ffffff"/>
+  <path d="M16,32 L100,32 A4,4 0 0 1 100,40 L16,40" stroke-width="1.2"/>
+  <path d="M12,22 L100,22 A14,14 0 0 1 100,50 L12,50" stroke-width="1.4"/>
+  <g data-nozzle="tube-in">
+    <line x1="12" y1="22" x2="4" y2="22"/>
+    <line class="pid-flange" x1="4" y1="17" x2="4" y2="27" stroke-width="2"/>
+  </g>
+  <g data-nozzle="tube-out">
+    <line x1="12" y1="50" x2="4" y2="50"/>
+    <line class="pid-flange" x1="4" y1="45" x2="4" y2="55" stroke-width="2"/>
+  </g>
+  <g data-nozzle="shell-in">
+    <line x1="36" y1="12" x2="36" y2="4"/>
+    <line class="pid-flange" x1="31" y1="4" x2="41" y2="4" stroke-width="2"/>
+  </g>
+  <g data-nozzle="shell-out">
+    <line x1="36" y1="60" x2="36" y2="68"/>
+    <line class="pid-flange" x1="31" y1="68" x2="41" y2="68" stroke-width="2"/>
+  </g>
+</svg>

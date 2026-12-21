@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 58" width="48" height="58"
+     color="#343a46" fill="none" stroke="currentColor" stroke-width="1.6"
+     data-symbol="fittings/strainer-basket"
+     data-anchor-inlet="4,32" data-anchor-outlet="44,32" data-anchor-drain="24,54">
+  <title>Basket strainer</title>
+  <desc>Pot strainer with a removable basket. It holds more debris than a Y-type with less
+        pressure drop. Permanent protection for PD pumps, meters and burners. Draw it in
+        duplicate, with a changeover, where it must be cleaned online.</desc>
+  <style>
+    /* Standalone preview only. scripts/symbols.py strips this on load; the sheet
+       supplies one copy for the whole drawing. */
+    .pid-bg     { fill: #ffffff; }
+    .pid-fill   { fill: #f7f8fa; }
+    .pid-aid    { opacity: 0.7; }
+    .pid-flange { stroke: currentColor; }
+  </style>
+
+  <line x1="4" y1="32" x2="16" y2="32"/>
+  <line x1="32" y1="32" x2="44" y2="32"/>
+  <line x1="24" y1="50" x2="24" y2="54"/>
+  <rect x="16" y="24" width="16" height="26" class="pid-bg" fill="#ffffff"/>
+  <path d="M19,30 L19,46 L29,46 L29,30" stroke-width="1.1" stroke-dasharray="2,1.6"/>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48"
+     color="#343a46" fill="none" stroke="currentColor" stroke-width="1.6"
+     data-symbol="fittings/static-mixer"
+     data-anchor-inlet="4,32" data-anchor-outlet="44,32">
+  <title>Static mixer</title>
+  <desc>Fixed elements in the pipe mix two streams by splitting and turning the flow, with
+        no moving parts. Note the pressure drop; it is drawn where the streams join.</desc>
+  <style>
+    /* Standalone preview only. scripts/symbols.py strips this on load; the sheet
+       supplies one copy for the whole drawing. */
+    .pid-bg     { fill: #ffffff; }
+    .pid-fill   { fill: #f7f8fa; }
+    .pid-aid    { opacity: 0.7; }
+    .pid-flange { stroke: currentColor; }
+  </style>
+
+  <line x1="4" y1="32" x2="12" y2="32"/>
+  <line x1="36" y1="32" x2="44" y2="32"/>
+  <rect x="12" y="22" width="24" height="20" class="pid-bg" fill="#ffffff"/>
+  <path d="M14,24 L22,40 L26,24 L34,40" stroke-width="1.2"/>
+</svg>

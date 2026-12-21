@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 72" width="112" height="72"
+     color="#343a46" fill="none" stroke="currentColor" stroke-width="2"
+     data-symbol="equipment/compressor-screw"
+     data-anchor-suction="4,36" data-anchor-discharge="108,36" data-shell="16,14,96,58">
+  <title>Screw compressor</title>
+  <desc>Two meshing rotors compress gas continuously. Positive displacement: it needs a
+        relief valve on the discharge and a check valve to stop reverse rotation at shutdown.
+        An oil-flooded machine also needs its oil separator, cooler and filter, usually
+        drawn as part of the vendor package.</desc>
+  <style>
+    /* Standalone preview only. scripts/symbols.py strips this on load; the sheet
+       supplies one copy for the whole drawing. */
+    .pid-bg     { fill: #ffffff; }
+    .pid-fill   { fill: #f7f8fa; }
+    .pid-aid    { opacity: 0.7; }
+    .pid-flange { stroke: currentColor; }
+  </style>
+
+  <path d="M16,14 L96,24 L96,48 L16,58 Z" class="pid-bg" fill="#ffffff"/>
+  <path d="M24,28 Q32,22 40,28 T56,28 T72,30 T88,32" stroke-width="1.2"/>
+  <path d="M24,44 Q32,50 40,44 T56,44 T72,42 T88,40" stroke-width="1.2"/>
+  <g data-nozzle="suction">
+    <line x1="16" y1="36" x2="4" y2="36"/>
+    <line class="pid-flange" x1="4" y1="31" x2="4" y2="41" stroke-width="2"/>
+  </g>
+  <g data-nozzle="discharge">
+    <line x1="96" y1="36" x2="108" y2="36"/>
+    <line class="pid-flange" x1="108" y1="31" x2="108" y2="41" stroke-width="2"/>
+  </g>
+</svg>

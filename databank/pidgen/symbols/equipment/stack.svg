@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 220" width="60" height="220"
+     color="#343a46" fill="none" stroke="currentColor" stroke-width="2.2"
+     data-symbol="equipment/stack"
+     data-anchor-inlet="4,180"
+     data-shell="14,10,46,200">
+  <title>Stack</title>
+  <desc>Self-supported flue gas stack, open at the top. Flue gas enters near the base from the
+        economizer or the boiler outlet. Show the sample connections for the oxygen (and carbon
+        monoxide) analyzers and the stack temperature, and a drain at the base for condensate.
+        Emissions monitoring ports, where the permit requires them, are noted on the stack.</desc>
+  <style>
+    /* Standalone preview only. scripts/symbols.py strips this on load; the sheet
+       supplies one copy for the whole drawing. */
+    .pid-bg     { fill: #ffffff; }
+    .pid-fill   { fill: #f7f8fa; }
+    .pid-aid    { opacity: 0.7; }
+    .pid-flange { stroke: currentColor; }
+  </style>
+
+  <path d="M20,10 L40,10 L46,200 L14,200 Z" class="pid-fill" fill="#f7f8fa"/>
+  <line x1="8" y1="206" x2="52" y2="206" stroke-width="1.6"/>
+  <line x1="14" y1="200" x2="14" y2="206" stroke-width="1.6"/>
+  <line x1="46" y1="200" x2="46" y2="206" stroke-width="1.6"/>
+  <g data-nozzle="inlet">
+    <line x1="15" y1="180" x2="4" y2="180"/>
+    <line class="pid-flange" x1="4" y1="175" x2="4" y2="185" stroke-width="2.2"/>
+  </g>
+</svg>

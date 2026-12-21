@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24"
+     color="#343a46" fill="none" stroke="currentColor" stroke-width="1.6"
+     data-symbol="valves/accessories/positioner"
+     data-anchor-mount="4,12" data-anchor-signal="20,12" data-anchor-dir-mount="left" data-anchor-dir-signal="right">
+  <title>Valve positioner</title>
+  <desc>Small box on the side of the actuator. It compares the controller signal with the
+        measured stem position and drives the actuator until they agree, which overcomes
+        packing friction and gives accurate throttling. Draw it on every throttling control
+        valve, and leave it off on/off valves.</desc>
+  <style>
+    /* Standalone preview only. scripts/symbols.py strips this on load; the sheet
+       supplies one copy for the whole drawing. */
+    .pid-bg     { fill: #ffffff; }
+    .pid-fill   { fill: #f7f8fa; }
+    .pid-aid    { opacity: 0.7; }
+    .pid-flange { stroke: currentColor; }
+  </style>
+
+  <rect x="4" y="4" width="16" height="16" class="pid-bg" fill="#ffffff"/>
+</svg>
