@@ -241,8 +241,10 @@ def test_the_block_exists_for_every_registered_id() -> None:
     # databank-backed pure-component heat of vaporization; 595: the ISO 6976:2016 revision;
     # 596: the pipe schedule lookup; 599: the power-generation tables; 600: the
     # production-chemical compatibility assessor; 601: the classic-T phase state; 602: the
-    # mercury process analysis; 603: the LNG heat exchanger.
-    assert len(registered) == 603
+    # mercury process analysis; 603: the LNG heat exchanger. 604-619: the ports added since
+    # the mercury, amine and glycol tranche, through the reactive PS flash; the count is the
+    # generated table's own.
+    assert len(registered) == 619
 
 
 def test_the_rust_table_carries_exactly_the_same_ids() -> None:
