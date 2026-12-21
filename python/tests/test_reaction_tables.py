@@ -36,10 +36,10 @@ def test_a_zero_formation_property_is_returned_as_a_value() -> None:
     assert (oxygen.gibbs_energy_of_formation, oxygen.enthalpy_of_formation) == (0.0, 0.0)
     assert oxygen.absolute_entropy == 205.1
 
-    # The same column carries a zero that is *not* an answer: formic acid's fitted
-    # enthalpy of formation is a number while its Gibbs energy of formation is zero, and
-    # nothing in the value says which kind of zero it is.
-    formic_acid = _tables.formation_properties("formic acid")
-    assert formic_acid is not None
-    assert formic_acid.gibbs_energy_of_formation == 0.0
-    assert formic_acid.enthalpy_of_formation == -378_700.0
+    # The same columns carry a zero that is *not* an answer: ethylene's absolute
+    # entropy is zero against a Gibbs energy of formation that is populated, and nothing
+    # in the value says which kind of zero it is.
+    ethylene = _tables.formation_properties("ethylene")
+    assert ethylene is not None
+    assert ethylene.gibbs_energy_of_formation == 68_460.0
+    assert ethylene.absolute_entropy == 0.0
