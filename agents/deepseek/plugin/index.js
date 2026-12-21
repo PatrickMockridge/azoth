@@ -1,5 +1,5 @@
-// The DSH plugin: seven tools over `python -m azoth.harness`, `python -m azoth.feed`
-// and `python -m azoth.pnid.design.bridge`.
+// The DSH plugin: eight tools over `python -m azoth.harness`, `python -m azoth.feed`,
+// `python -m azoth.pnid.design.bridge` and `python -m azoth.plant_data.bridge`.
 //
 // It imports nothing from @deepseek-ai/*. `ToolsService.register` accepts a plain
 // ToolDefinition (`output.schema`, `output.render`, `execute`), so the plugin mounts by
@@ -7,7 +7,7 @@
 // `defineTool` compiles. All engineering logic lives in the Python bridge; this file only
 // validates the model's arguments and renders the envelope.
 
-import { runBridge, runFeedBridge, runPidBridge } from './bridge.js'
+import { runBridge, runFeedBridge, runPidBridge, runPlantBridge } from './bridge.js'
 
 export const name = 'azoth-calc'
 export const inject = ['tools']
@@ -43,6 +43,8 @@ const HELP = {
       'a user-granted, recorded departure from the requested method or scope; not a waiver of a failed result.',
     'p&id design':
       'the P&ID design engine (azoth_pid): a TOML design model checked against a practice rulebook and projected to native editable sheets; conceptual, advisory, not a construction issue.',
+    'plant data':
+      'plant historian and drawing data tools (azoth_plant): mass-balance reconciliation, boiler audit and the P&ID knowledge graph; findings are statistical signatures to confirm in the field, not proven causes.',
   },
   order: [
     'azoth_catalogue finds a calculation from plant words, an id, a namespace or a group.',
@@ -50,7 +52,8 @@ const HELP = {
     'azoth_spec reads its inputs, units, valid range, assumptions, verification and skills.',
     'azoth_intake reviews the supplied evidence before a calculation runs.',
     'azoth_calc runs it and returns warnings, provenance and any intake block.',
-    'azoth_pid designs, checks and projects a P&ID model: rules, symbol, check, elaborate, expand, project, lists.',
+    'azoth_pid designs, checks and projects a P&ID model: rules, symbol, check, elaborate, expand, project, lists, seed, review, signoff, gold.',
+    'azoth_plant reconciles a mass balance, audits a boiler or builds/queries a P&ID knowledge graph: streams, draft, check, run, note, boiler, kg-build, kg-native, kg-query, kg-eval.',
   ],
   choose: {
     procedure:
@@ -491,15 +494,31 @@ export function apply(ctx, config = {}) {
         '`elaborate` applies the mechanical practice fixes; `expand` expands template calls; ' +
         '`project` writes the native editable sheet (or `set: true` projects every sheet ' +
         'with a legend, set.toml, lists and paired off-page connectors into `out`); `lists` ' +
-        'writes the equipment, line, instrument, valve and connector lists. Inputs are TOML ' +
-        'design models. This is a conceptual advisory design; the projected sheet still goes ' +
-        'through the native `azoth pnid check`/render/DEXPI commands.',
+        'writes the equipment, line, instrument, valve and connector lists; `seed` seeds a ' +
+        'design model from an azoth flowsheet (derived, never inventing control philosophy); ' +
+        '`review` cuts vector close-ups of native SVG sheets and writes the sign-off file; ' +
+        '`signoff` passes only when there are no blocking findings and every close-up is clean; ' +
+        '`gold` writes a knowledge-graph gold TOML. Inputs are TOML design models. This is a ' +
+        'conceptual advisory design; the projected sheet still goes through the native ' +
+        '`azoth pnid check`/render/DEXPI commands.',
       parameters: {
         type: 'object',
         properties: {
           action: {
             type: 'string',
-            enum: ['rules', 'symbol', 'check', 'elaborate', 'expand', 'project', 'lists'],
+            enum: [
+              'rules',
+              'symbol',
+              'check',
+              'elaborate',
+              'expand',
+              'project',
+              'lists',
+              'seed',
+              'review',
+              'signoff',
+              'gold',
+            ],
           },
           model: { type: 'string', description: 'path to a design TOML under the working directory' },
           out: { type: 'string', description: 'write the output here (directory for set projection)' },
@@ -513,6 +532,10 @@ export function apply(ctx, config = {}) {
           type: { type: 'string', description: 'item type for symbol lookup' },
           role: { type: 'string', description: 'item role for symbol lookup' },
           csv: { type: 'string', description: 'also write the lists CSV tables in this directory' },
+          flowsheet: { type: 'string', description: 'flowsheet TOML for action seed' },
+          svgs: { type: 'string', description: 'directory of native SVG sheets for action review' },
+          azoth: { type: 'string', description: 'azoth CLI path for native sheet checks in review' },
+          grid: { type: 'string', description: 'review close-up grid COLUMNSxROWS (default 3x2)' },
         },
         required: ['action'],
         additionalProperties: false,
@@ -522,10 +545,25 @@ export function apply(ctx, config = {}) {
         const action = args?.action
         if (!action) throw new Error('azoth_pid: `action` is required')
         if (
-          ['check', 'elaborate', 'expand', 'project', 'lists'].includes(action) &&
+          ['check', 'elaborate', 'expand', 'project', 'lists', 'gold'].includes(action) &&
           (typeof args.model !== 'string' || args.model.length === 0)
         ) {
           throw new Error(`azoth_pid: \`model\` is required for ${action}`)
+        }
+        if (action === 'seed' && (typeof args.flowsheet !== 'string' || args.flowsheet.length === 0)) {
+          throw new Error('azoth_pid: `flowsheet` is required for seed')
+        }
+        if (
+          action === 'review' &&
+          (typeof args.svgs !== 'string' ||
+            args.svgs.length === 0 ||
+            typeof args.out !== 'string' ||
+            args.out.length === 0)
+        ) {
+          throw new Error('azoth_pid: `svgs` and `out` are required for review')
+        }
+        if (action === 'signoff' && (typeof args.out !== 'string' || args.out.length === 0)) {
+          throw new Error('azoth_pid: `out` is required for signoff')
         }
         if (args.model !== undefined && (typeof args.model !== 'string' || !args.model)) {
           throw new Error('azoth_pid: `model` must be a path')
@@ -534,6 +572,128 @@ export function apply(ctx, config = {}) {
           throw new Error('azoth_pid: `out` must be a path')
         }
         return runPidBridge(args ?? {}, cfg, exec)
+      },
+      render: renderJson,
+    }),
+  )
+
+  ctx.tools.register(
+    tool({
+      name: 'azoth_plant',
+      description:
+        'Plant-data tools. Mass balance: `streams` lists streams from a knowledge graph ' +
+        'or topology TOML; `draft` drafts a balance model from the graph, tag dictionary ' +
+        'and historian; `check` checks a model file; `run` reconciles and writes results.toml ' +
+        'plus the HTML report; `note` adds an engineer note. Boiler audit: `boiler` audits ' +
+        'a historian CSV/XLSX against a TOML config and writes the report. Knowledge graph: ' +
+        '`kg-build` builds graph.toml and graph.sqlite from TOML page extractions; ' +
+        '`kg-native` builds it from a native .pnid.toml or set.toml; `kg-query` queries ' +
+        'traversal/SQL; `kg-eval` scores against a gold TOML. Canonical outputs are TOML. ' +
+        'Findings are statistical signatures to confirm in the field, not proven causes.',
+      parameters: {
+        type: 'object',
+        properties: {
+          action: {
+            type: 'string',
+            enum: [
+              'streams',
+              'draft',
+              'check',
+              'run',
+              'note',
+              'boiler',
+              'kg-build',
+              'kg-native',
+              'kg-query',
+              'kg-eval',
+            ],
+          },
+          kg: { type: 'string', description: 'knowledge graph TOML or directory' },
+          tags: { type: 'string', description: 'historian tag dictionary CSV/XLSX' },
+          data: { type: 'string', description: 'historian export CSV/XLSX/parquet' },
+          model: { type: 'string', description: 'mass-balance model TOML' },
+          out: { type: 'string', description: 'output file or directory' },
+          results: { type: 'string', description: 'results folder written by run' },
+          text: { type: 'string', description: 'engineer note text' },
+          clear: { type: 'boolean', description: 'clear engineer notes' },
+          export: { type: 'string', description: 'boiler historian CSV/XLSX export' },
+          config: { type: 'string', description: 'boiler audit TOML config' },
+          work: { type: 'string', description: 'knowledge-graph work folder with extract/' },
+          drawing: { type: 'string', description: 'native .pnid.toml or set.toml' },
+          plant_name: { type: 'string', description: 'plant name for the knowledge graph' },
+          plant_id: { type: 'string', description: 'plant id for the knowledge graph' },
+          pages: { type: 'string', description: 'page selection, e.g. 1-3' },
+          command: {
+            type: 'string',
+            enum: [
+              'stats',
+              'describe',
+              'upstream',
+              'downstream',
+              'path',
+              'loops',
+              'loop',
+              'instruments',
+              'sql',
+            ],
+          },
+          args: {
+            type: 'array',
+            items: { type: 'string' },
+            description: 'query arguments (references or SQL)',
+          },
+          equipment: { type: 'boolean', description: 'restrict query to equipment terminals' },
+          include_pfd: { type: 'boolean', description: 'include PFD flow in traversal' },
+          json: { type: 'boolean', description: 'return structured query output' },
+          depth: { type: 'number', description: 'traversal depth limit' },
+          type: { type: 'string', description: 'query filter type' },
+          on: { type: 'string', description: 'query item reference' },
+          variable: { type: 'string', description: 'query variable filter' },
+          gold: { type: 'string', description: 'gold TOML annotation for kg-eval' },
+        },
+        required: ['action'],
+        additionalProperties: false,
+      },
+      timeoutMs: cfg.timeoutMs,
+      execute: (args, exec) => {
+        const action = args?.action
+        if (!action) throw new Error('azoth_plant: `action` is required')
+        const need = (field) => {
+          if (typeof args[field] !== 'string' || args[field].length === 0) {
+            throw new Error(`azoth_plant: \`${field}\` is required for ${action}`)
+          }
+        }
+        if (action === 'streams') need('kg')
+        if (action === 'draft') {
+          need('kg')
+          need('tags')
+          need('data')
+        }
+        if (action === 'check') need('model')
+        if (action === 'run') {
+          need('model')
+          need('out')
+        }
+        if (action === 'note') need('results')
+        if (action === 'boiler') {
+          need('export')
+          need('config')
+          need('out')
+        }
+        if (action === 'kg-build') need('work')
+        if (action === 'kg-native') {
+          need('drawing')
+          need('out')
+        }
+        if (action === 'kg-query') {
+          need('kg')
+          need('command')
+        }
+        if (action === 'kg-eval') {
+          need('kg')
+          need('gold')
+        }
+        return runPlantBridge(args ?? {}, cfg, exec)
       },
       render: renderJson,
     }),

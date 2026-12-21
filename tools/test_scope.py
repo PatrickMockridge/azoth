@@ -214,6 +214,11 @@ CLOSE_OUT: tuple[Command, ...] = (
         SCRIPT,
         "python tools/check_pidgen_manifest.py",
     ),
+    Command(
+        "the plant-data provenance manifest and NOTICE",
+        SCRIPT,
+        "python tools/check_plantdata_manifest.py",
+    ),
     Command("the guard theorems' ownership", SCRIPT, "python tools/check_guards.py"),
     Command("the pages against the Lean tree", SCRIPT, "python tools/audit_lean_claims.py --check"),
     # `.venv/bin/` is rewritten to this box's venv by `render`, so the command reads as CI
@@ -594,6 +599,9 @@ NAMESPACE_TESTS: dict[str, tuple[str, ...]] = {
     # The P&ID design engine is an authoring tool over the native drawing model, not
     # a calculation namespace; its tests are the only thing a change to it reaches.
     "pnid": (f"{TESTS}/pnid_design",),
+    # Plant data (knowledge graph, mass balance, boiler audit) is a tool namespace too:
+    # no spec id, so its tests are what a change to it reaches.
+    "plant_data": (f"{TESTS}/plant_data",),
 }
 
 #: module directly under `python/src/azoth/` (not a namespace) -> the tests that name it.
@@ -1298,6 +1306,15 @@ def claims(path: str) -> Claim:
                 ),
             ),
             files=(f"{TESTS}/pnid_design",),
+            data=True,
+            jobs=("wheel-data",),
+        )
+    if path.startswith("databank/plantdata/"):
+        # The plant-data provenance manifest holds the adapted code and NOTICE to
+        # the upstream pins; it is wheel data.
+        return Claim(
+            tools=("check_plantdata_manifest",),
+            files=(f"{TESTS}/plant_data",),
             data=True,
             jobs=("wheel-data",),
         )

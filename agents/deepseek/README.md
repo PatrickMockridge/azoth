@@ -110,8 +110,14 @@ be changed in the composer's model menu.
 - **`azoth_pid`** — the P&ID design tool over
   `python -m azoth.pnid.design.bridge`: `rules`, `symbol`, `check`, `elaborate`, `expand`,
   `project` (single sheet or `set: true` for a legend, set manifest, paired off-page
-  connectors and lists) and `lists` against a TOML design model. The projected sheets and
-  combined DEXPI package are checked and rendered by `azoth pnid set ...`.
+  connectors and lists), `lists`, `seed`, `review`, `signoff` and `gold` against a TOML
+  design model or flowsheet. The projected sheets and combined DEXPI package are checked
+  and rendered by `azoth pnid set ...`; opening a projected sheet in the Drawing window is
+  a one-way snapshot.
+- **`azoth_plant`** — the plant-data tool over `python -m azoth.plant_data.bridge`:
+  mass balance (`streams`, `draft`, `check`, `run`, `note`), boiler audit (`boiler`) and
+  the P&ID knowledge graph (`kg-build`, `kg-native`, `kg-query`, `kg-eval`). Canonical
+  outputs are TOML; SQLite, CSV, XLSX, charts and HTML are derived.
 - **`azoth_plan`** — the planning guard in [`plugin/guard.js`](plugin/guard.js). It records
   a decision tree: `open` requires at least two candidate paths, each with a cost, an
   estimate, a fallback and assumptions; `choose` fixes the path; `add` attaches a

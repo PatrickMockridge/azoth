@@ -4,8 +4,9 @@
 
 It writes one ``azoth.pid/1`` envelope on stdout. The action is one of
 ``rules``, ``symbol``, ``check``, ``elaborate``, ``expand``, ``project``,
-``lists`` or ``version``. Inputs are the same document and paths the command
-line takes; the plugin validates the argument shape before spawning.
+``lists``, ``seed``, ``review``, ``signoff``, ``gold`` or ``version``. Inputs
+are the same document and paths the command line takes; the plugin validates
+the argument shape before spawning.
 """
 
 from __future__ import annotations
@@ -304,6 +305,126 @@ def action_lists(args: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def action_seed(args: dict[str, Any]) -> dict[str, Any]:
+    from .model import to_toml
+    from .profile import Profile
+    from .seed import seed_model
+
+    path = args.get("flowsheet")
+    if not path:
+        raise BridgeError("UsageError", "seed needs `flowsheet`")
+    try:
+        model, report = seed_model(
+            str(path),
+            Profile.load(args.get("profile")) if args.get("profile") else None,
+            args.get("sheet"),
+        )
+    except (ValueError, FileNotFoundError, tomllib.TOMLDecodeError) as error:
+        raise BridgeError("ModelInvalid", f"cannot seed: {error}") from error
+    text = to_toml(model)
+    wrote = None
+    if args.get("out"):
+        out = Path(str(args["out"]))
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(text, encoding="utf-8", newline="\n")
+        wrote = str(out)
+    return {
+        "kind": "seed",
+        "ok": True,
+        "toml": text,
+        "wrote": wrote,
+        "equipment": report.equipment,
+        "lines": report.lines,
+        "junctions": report.junctions,
+        "skipped_instruments": report.skipped_instruments,
+        "skipped_signals": report.skipped_signals,
+        "unmapped_units": report.unmapped_units,
+        "notes": report.notes,
+    }
+
+
+def action_review(args: dict[str, Any]) -> dict[str, Any]:
+    from .review import review
+
+    svgs = args.get("svgs")
+    out = args.get("out")
+    if not svgs or not out:
+        raise BridgeError("UsageError", "review needs `svgs` and `out`")
+    grid = str(args.get("grid", "3x2")).lower()
+    try:
+        cols, rows = (int(part) for part in grid.split("x", 1))
+        if cols < 1 or rows < 1:
+            raise ValueError
+    except ValueError as error:
+        raise BridgeError("UsageError", f"bad grid {grid!r}; use COLUMNSxROWS") from error
+    try:
+        document = review(
+            str(svgs),
+            str(out),
+            model_path=args.get("model"),
+            set_path=args.get("set"),
+            azoth=args.get("azoth"),
+            grid=(cols, rows),
+        )
+    except (ValueError, FileNotFoundError, tomllib.TOMLDecodeError) as error:
+        raise BridgeError("ModelInvalid", f"cannot review: {error}") from error
+    signoff = tomllib.loads((Path(str(out)) / "visual-review.toml").read_text(encoding="utf-8"))
+    errors = [finding for finding in document["finding"] if finding["severity"] == "error"]
+    pending = [row for row in signoff.get("crop", []) if row.get("verdict") != "clean"]
+    return {
+        "kind": "review",
+        "ok": not errors,
+        "crops": len(document["crop"]),
+        "sheets": len(document["sheet"]),
+        "blocking": len(errors),
+        "pending": len(pending),
+        "findings": document["finding"],
+        "rendering": document["rendering"],
+        "review": str(Path(str(out)) / "review.toml"),
+        "signoff": str(Path(str(out)) / "visual-review.toml"),
+        "summary": str(Path(str(out)) / "summary.md"),
+    }
+
+
+def action_signoff(args: dict[str, Any]) -> dict[str, Any]:
+    from .review import refresh_summary, signoff_problems
+
+    out = args.get("out")
+    if not out:
+        raise BridgeError("UsageError", "signoff needs `out`")
+    try:
+        refresh_summary(str(out))
+        problems = signoff_problems(str(out))
+    except (ValueError, FileNotFoundError, tomllib.TOMLDecodeError) as error:
+        raise BridgeError("ModelInvalid", f"cannot sign off: {error}") from error
+    return {"kind": "signoff", "ok": not problems, "problems": problems}
+
+
+def action_gold(args: dict[str, Any]) -> dict[str, Any]:
+    from .gold import gold_document, gold_toml
+    from .legend import LEGEND_NUMBER
+
+    path = args.get("model")
+    if not path:
+        raise BridgeError("UsageError", "gold needs `model`")
+    model, _profile = _load(str(path), args.get("profile"))
+    document = gold_document(model, legend=LEGEND_NUMBER)
+    text = gold_toml(model, legend=LEGEND_NUMBER)
+    wrote = None
+    if args.get("out"):
+        out = Path(str(args["out"]))
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(text, encoding="utf-8", newline="\n")
+        wrote = str(out)
+    return {
+        "kind": "gold",
+        "ok": True,
+        "document": document,
+        "toml": text,
+        "wrote": wrote,
+    }
+
+
 ACTIONS = {
     "rules": action_rules,
     "symbol": action_symbol,
@@ -312,6 +433,10 @@ ACTIONS = {
     "expand": action_expand,
     "project": action_project,
     "lists": action_lists,
+    "seed": action_seed,
+    "review": action_review,
+    "signoff": action_signoff,
+    "gold": action_gold,
     "version": lambda _args: {
         "kind": "version",
         "schema": SCHEMA,

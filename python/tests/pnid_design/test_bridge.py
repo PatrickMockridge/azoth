@@ -75,3 +75,44 @@ def test_bridge_main_writes_one_json_envelope(capsys):
     assert bridge.main(["--action", "bogus", "--args-json", "{}"]) == 2
     error = json.loads(capsys.readouterr().out)
     assert error["kind"] == "error" and error["error"]["type"] == "UsageError"
+
+
+def test_seed_gold_review_and_signoff_actions(tmp_path):
+    from _pidgen_fixtures import ROOT
+
+    flowsheet = ROOT / "specs" / "flowsheets" / "demo.toml"
+    out = tmp_path / "model.design.toml"
+    seeded = bridge.run("seed", {"flowsheet": str(flowsheet), "out": str(out)})
+    assert seeded["kind"] == "seed" and seeded["ok"] is True
+    assert seeded["equipment"] == 3 and out.is_file()
+    assert 'status = "derived"' in seeded["toml"]
+    missing = bridge.run("seed", {"flowsheet": str(tmp_path / "nope.toml")})
+    assert missing["kind"] == "error" and missing["error"]["type"] == "ModelInvalid"
+    gold = bridge.run(
+        "gold",
+        {"model": str(EXAMPLES / "tk101" / "model.toml"), "out": str(tmp_path / "gold.toml")},
+    )
+    assert gold["kind"] == "gold" and gold["wrote"] and gold["document"]["tag"]
+    assert bridge.run("gold", {})["error"]["type"] == "UsageError"
+
+    svgs = tmp_path / "svgs"
+    svgs.mkdir()
+    (svgs / "PID-101.svg").write_text(
+        '<svg xmlns="http://www.w3.org/2000/svg" width="420mm" height="297mm" '
+        'viewBox="0 0 420 297"><rect width="420" height="297" fill="white"/></svg>',
+        encoding="utf-8",
+    )
+    reviewed = bridge.run(
+        "review",
+        {
+            "svgs": str(svgs),
+            "out": str(tmp_path / "review"),
+            "model": str(EXAMPLES / "tk101" / "model.toml"),
+        },
+    )
+    assert reviewed["kind"] == "review" and reviewed["ok"] is True
+    assert reviewed["crops"] == 6 and reviewed["pending"] == 6
+    assert bridge.run("review", {"svgs": str(svgs)})["error"]["type"] == "UsageError"
+    signoff = bridge.run("signoff", {"out": str(tmp_path / "review")})
+    assert signoff["kind"] == "signoff" and signoff["ok"] is False
+    assert len(signoff["problems"]) == 6

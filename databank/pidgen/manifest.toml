@@ -36,7 +36,7 @@ upstream = "skills/pid-generator/scripts/pidgen/cli.py"
 kind = "engine"
 licence = "MIT"
 modified = true
-sha256 = "cd8a417cd63ff93740f0133f2a9922e3025d5f4ae9eeb0f0c874e496e77107f1"
+sha256 = "73b9035fc76074c6b4c2cb0b0c3eaa444f9d684fee936f507f357a4d8e277e49"
 upstream_sha256 = "0eb7e917413c5430910a5575f35143e3f0ad7147496b567428d21cfc8d316283"
 
 [[file]]
@@ -45,7 +45,7 @@ upstream = "skills/pid-generator/scripts/pidgen/elaborate.py"
 kind = "engine"
 licence = "MIT"
 modified = true
-sha256 = "58cc2f214ffdb7f016a5d3da0bbec0cc785197c56eaeb5c2213b385f5bfbadec"
+sha256 = "d8fd2a78acbb9b4543a9fa58b7072d2962fd5868ba20a9d2f216da98f4849d6a"
 upstream_sha256 = "861a2a8d303357cc50658bf7f2403648e56a2efbdf3b4ae9ca01eddf4099108c"
 
 [[file]]
@@ -72,7 +72,7 @@ upstream = "skills/pid-generator/scripts/pidgen/model.py"
 kind = "engine"
 licence = "MIT"
 modified = true
-sha256 = "054c80dc89a859f1bd361d5cb5756c0bb610ca25e8bf052ca254c52274abf5e9"
+sha256 = "aa1cbfda81d2eb5ac70da0674bb7e40d4f94bae4295a5a3a115dd849d25de9e4"
 upstream_sha256 = "31555f2b041170bb226fc85f3c689d230dd9c5170e73e82d311fabeb8c85261c"
 
 [[file]]

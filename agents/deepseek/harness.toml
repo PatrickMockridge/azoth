@@ -172,6 +172,10 @@ domains = ["engineering-data", "reporting"]
 label = "draughting office: DEXPI, PFD, P&ID and drawing checking"
 domains = ["draughting"]
 
+[hierarchy.groups.plant-data]
+label = "plant data: P&ID knowledge graph, historian mass balance and boiler audit"
+domains = ["plant-data"]
+
 # The provider routes the startup dialog and headless launches configure. A web
 # launch mounts the base adapters with no default; `--provider` is the headless
 # route and `--model` overrides its id.

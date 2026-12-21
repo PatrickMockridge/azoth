@@ -68,6 +68,13 @@ dev = [
   "nbformat>=5.10",
   "nbclient>=0.10",
   "ipykernel>=6.29",
+  # The plant-data skills (mass balance, boiler audit, knowledge graph) are
+  # tested here and notebook already pulls numpy/pandas/matplotlib; openpyxl is
+  # the derived XLSX workbook and is dev-added so the report test writes it.
+  "numpy>=1.26",
+  "pandas>=2.2",
+  "matplotlib>=3.9",
+  "openpyxl>=3.1",
 ]
 pid-design = [
   # The P&ID design model validation. The design path is optional so the base
@@ -90,6 +97,33 @@ notebook = [
   "matplotlib>=3.9",
   "numpy>=1.26",
   "pandas>=2.2",
+]
+plant-data = [
+  # Historian reconciliation and boiler audit. numpy/pandas do the numeric work,
+  # matplotlib draws the report charts and openpyxl writes the derived workbook.
+  "numpy>=1.26",
+  "pandas>=2.2",
+  "matplotlib>=3.9",
+  "openpyxl>=3.1",
+]
+plant-data-parquet = [
+  # Optional Parquet historian exports; CSV and XLSX need nothing beyond plant-data.
+  "pyarrow>=15",
+]
+pid-kg = [
+  # The P&ID knowledge graph models and typings.
+  "pydantic>=2.6",
+]
+pid-kg-pdf = [
+  # Optional PDF probe/render for the knowledge graph.
+  "pydantic>=2.6",
+  "pypdfium2>=4.30",
+  "pillow>=10",
+]
+pid-kg-ocr = [
+  # Optional OCR hints for scanned or outlined P&IDs.
+  "pydantic>=2.6",
+  "rapidocr-onnxruntime>=1.3",
 ]
 
 [project.urls]
@@ -133,6 +167,7 @@ include = [
   "data/scale/*.csv",
   "specs/unit_ops/**/*.toml",
   "databank/pidgen/**/*",
+  "databank/plantdata/**/*",
 ]
 
 [tool.pytest.ini_options]
@@ -240,6 +275,45 @@ exclude = [
 "python/src/azoth/pnid/design/rules/process.py" = ["E501"]
 "python/src/azoth/pnid/design/symbol_map.py" = ["E501"]
 "python/src/azoth/pnid/design/templates.py" = ["E501"]
+# The plant-data package keeps the upstream MIT sources' line breaks in the
+# adapted knowledge-graph, mass-balance and boiler modules; the new modules
+# around them (bridge, CLI entry, steam properties, native reader, stats) wrap normally.
+"python/src/azoth/plant_data/kg/__init__.py" = ["E501"]
+"python/src/azoth/plant_data/kg/build.py" = ["E501"]
+"python/src/azoth/plant_data/kg/isa.py" = ["E501"]
+"python/src/azoth/plant_data/kg/loops.py" = ["E501"]
+"python/src/azoth/plant_data/kg/models.py" = ["E501"]
+"python/src/azoth/plant_data/kg/ocr.py" = ["E501"]
+"python/src/azoth/plant_data/kg/ontology.py" = ["E501"]
+"python/src/azoth/plant_data/kg/pdf.py" = ["E501"]
+"python/src/azoth/plant_data/kg/qa.py" = ["E501"]
+"python/src/azoth/plant_data/kg/store.py" = ["E501"]
+"python/src/azoth/plant_data/kg/summary.py" = ["E501"]
+"python/src/azoth/plant_data/balance/__init__.py" = ["E501"]
+"python/src/azoth/plant_data/balance/data.py" = ["E501"]
+"python/src/azoth/plant_data/balance/diagnose.py" = ["E501"]
+"python/src/azoth/plant_data/balance/engine.py" = ["E501"]
+"python/src/azoth/plant_data/balance/kg.py" = ["E501"]
+"python/src/azoth/plant_data/balance/model.py" = ["E501"]
+"python/src/azoth/plant_data/balance/pipeline.py" = ["E501"]
+"python/src/azoth/plant_data/balance/properties.py" = ["E501"]
+"python/src/azoth/plant_data/balance/reconcile.py" = ["E501"]
+"python/src/azoth/plant_data/balance/report.py" = ["E501"]
+"python/src/azoth/plant_data/balance/result.py" = ["E501"]
+"python/src/azoth/plant_data/balance/units.py" = ["E501"]
+"python/src/azoth/plant_data/boiler/__init__.py" = ["E501"]
+"python/src/azoth/plant_data/boiler/analysis.py" = ["E501"]
+"python/src/azoth/plant_data/boiler/capital.py" = ["E501"]
+"python/src/azoth/plant_data/boiler/cli.py" = ["E501"]
+"python/src/azoth/plant_data/boiler/report.py" = ["E501"]
+"python/src/azoth/plant_data/boiler/simulation.py" = ["E501"]
+"python/src/azoth/plant_data/boiler/wording.py" = ["E501"]
+"python/src/azoth/plant_data/boiler/_historiansim/__init__.py" = ["E501"]
+"python/src/azoth/plant_data/boiler/_historiansim/instrument.py" = ["E501"]
+"python/src/azoth/plant_data/boiler/_historiansim/noise.py" = ["E501"]
+"python/src/azoth/plant_data/boiler/_historiansim/pathology.py" = ["E501"]
+"python/src/azoth/plant_data/boiler/_historiansim/swinging_door.py" = ["E501"]
+"python/src/azoth/plant_data/balance/takeaways.py" = ["E501", "RUF001"]
 # Lean source is emitted from here, and its operators are the characters Lean reads -
 # `ℝ`, `≠`, `∧`, `≤`. Rewriting them to ASCII would emit source Lean refuses.
 "tools/guards.py" = ["RUF001"]
@@ -292,6 +366,7 @@ exclude = [
   "python/src/azoth/_rust_bridge_gen\\.py",
   "python/src/azoth/core/_units_gen\\.py",
   "python/tests/pnid_design/",
+  "python/tests/plant_data/",
 ]
 
 [[tool.mypy.overrides]]
@@ -300,6 +375,14 @@ exclude = [
 # and outputs are TOML and the native document schema; the tests exercise the
 # behaviour and the TOML codec.
 module = ["azoth.pnid.design", "azoth.pnid.design.*"]
+ignore_errors = true
+
+[[tool.mypy.overrides]]
+# The plant-data package is adapted from three MIT upstream Python packages
+# (knowledge graph, mass balance, boiler audit); their functions are not
+# annotated for mypy strict. The public surfaces are TOML documents and
+# command lines, and the tests exercise the behaviour and the codecs.
+module = ["azoth.plant_data", "azoth.plant_data.*"]
 ignore_errors = true
 
 [[tool.mypy.overrides]]

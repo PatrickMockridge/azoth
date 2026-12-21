@@ -172,6 +172,7 @@ PUMP_KINDS = frozenset({"pump-centrifugal", "pump-pd"})
 
 Direction = Literal["left", "right", "up", "down"]
 Point = tuple[float, float]
+Status = Literal["confirmed", "derived", "proposed"]
 
 
 def _point_from_toml(value: Any) -> Any:
@@ -311,6 +312,9 @@ class Item(_M):
     origin: str | None = Field(
         None, description="Set by code: the template or elaborate rule that added it"
     )
+    status: Status | None = Field(
+        None, description="Provenance: derived from a flowsheet, proposed by a rule, or confirmed"
+    )
 
     @property
     def in_path(self) -> bool:
@@ -350,6 +354,9 @@ class Nozzle(_M):
     items: list[Item] = []
     origin: str | None = Field(
         None, description="Set by code: the template or elaborate rule that added it"
+    )
+    status: Status | None = Field(
+        None, description="Provenance: derived from a flowsheet, proposed by a rule, or confirmed"
     )
 
 
@@ -401,6 +408,9 @@ class Equipment(_M):
     notes: list[str] = []
     basis: list[Basis] = []
     origin: str | None = Field(None, description="Set by code: the template that added it")
+    status: Status | None = Field(
+        None, description="Provenance: derived from a flowsheet, proposed by a rule, or confirmed"
+    )
 
     def nozzle(self, nid: str) -> Nozzle | None:
         return next((n for n in self.nozzles if n.id == nid), None)
@@ -454,6 +464,9 @@ class Line(_M):
     notes: list[str] = []
     basis: list[Basis] = []
     origin: str | None = Field(None, description="Set by code: the template that added it")
+    status: Status | None = Field(
+        None, description="Provenance: derived from a flowsheet, proposed by a rule, or confirmed"
+    )
 
 
 class Instrument(_M):
@@ -486,6 +499,9 @@ class Instrument(_M):
     origin: str | None = Field(
         None, description="Set by code: the template or elaborate rule that added it"
     )
+    status: Status | None = Field(
+        None, description="Provenance: derived from a flowsheet, proposed by a rule, or confirmed"
+    )
 
 
 class Loop(_M):
@@ -505,6 +521,9 @@ class Loop(_M):
     )
     note: str | None = None
     basis: list[Basis] = []
+    status: Status | None = Field(
+        None, description="Provenance: derived from a flowsheet, proposed by a rule, or confirmed"
+    )
 
 
 class Interlock(_M):
@@ -521,6 +540,9 @@ class Interlock(_M):
         {},
         description="Layout: signal off-page connector positions by local tag, "
         "or by connector name ('CAUSE>I-1:from', 'I-1>EFFECT:to') for one connector alone",
+    )
+    status: Status | None = Field(
+        None, description="Provenance: derived from a flowsheet, proposed by a rule, or confirmed"
     )
 
 
@@ -579,6 +601,38 @@ def load(path, profile=None) -> PidModel:
     from .templates import expand
 
     return expand(load_raw(path), profile)
+
+
+def status_of(obj: Any) -> str:
+    """The provenance of one design object: explicit, or inferred from its origin."""
+    explicit = getattr(obj, "status", None)
+    if explicit:
+        return explicit
+    origin = getattr(obj, "origin", None) or ""
+    if origin.startswith("flowsheet:"):
+        return "derived"
+    if origin.startswith("elaborate:"):
+        return "proposed"
+    return "confirmed"
+
+
+def mark_proposed(model: PidModel) -> None:
+    """Mark every rule-added object without an explicit status as proposed."""
+    for equipment in model.equipment:
+        objects = [equipment, *equipment.nozzles]
+        for nozzle in equipment.nozzles:
+            objects.extend(nozzle.items)
+        for obj in objects:
+            if (obj.origin or "").startswith("elaborate:") and obj.status is None:
+                obj.status = "proposed"
+    for line in model.lines:
+        objects = [line, *[it for it in line.items if isinstance(it, Item)]]
+        for obj in objects:
+            if (obj.origin or "").startswith("elaborate:") and obj.status is None:
+                obj.status = "proposed"
+    for instrument in model.instruments:
+        if (instrument.origin or "").startswith("elaborate:") and instrument.status is None:
+            instrument.status = "proposed"
 
 
 def to_toml(model: PidModel) -> str:

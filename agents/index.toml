@@ -24,6 +24,10 @@ lead = "azoth-lead-field"
 label = "flow assurance, pipelines and subsea"
 lead = "azoth-lead-flow"
 
+[groups.plant-data]
+label = "plant data: P&ID knowledge graph, historian mass balance and boiler audit"
+lead = "azoth-lead-plant-data"
+
 [groups.process]
 label = "process equipment and unit operations"
 lead = "azoth-lead-process"

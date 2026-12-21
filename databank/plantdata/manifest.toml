@@ -1,0 +1,529 @@
+schema_version = 1
+
+[counts]
+files = 49
+adapted = 39
+new = 9
+licence_files = 1
+
+[[source]]
+id = "pidkg"
+project = "PID-to-Knowledge-Graph"
+repository = "https://github.com/ScottDuncanAI/PID-to-Knowledge-Graph"
+commit = "97e27f66ec3a4cfc62e5415b4b36d92ccb7d5b78"
+licence = "MIT"
+retrieved = "2026-12-21"
+
+[[source]]
+id = "mass-balance"
+project = "mass-balance-skill"
+repository = "https://github.com/ScottDuncanAI/mass-balance-skill"
+commit = "29a028839d5ce588ba3a2fe249166fa16769bf98"
+licence = "MIT"
+retrieved = "2026-12-21"
+
+[[source]]
+id = "boiler-audit"
+project = "Boiler-Energy-Efficiency-Audit"
+repository = "https://github.com/ScottDuncanAI/Boiler-Energy-Efficiency-Audit"
+commit = "0cac2dd61e70dacca4fd2052359e265ef4816f4d"
+licence = "MIT"
+retrieved = "2026-12-21"
+
+[[source]]
+id = "historiansim"
+project = "HistorianSim"
+repository = "https://github.com/ScottDuncanAI/HistorianSim"
+commit = "14e616c382a9db8026cbb4ab86bdd803d56ca72e"
+licence = "MIT"
+retrieved = "2026-12-21"
+note = "measurement primitives embedded in boiler-audit; the simulation records this commit"
+
+[[reference]]
+project = "HistorianRCA"
+repository = "https://github.com/ScottDuncanAI/HistorianRCA"
+commit = "4194293ba969f90200dc927540f42288f4e764e4"
+licence = "CC-BY-4.0"
+use = "root-cause-analysis benchmark material reviewed; datasets are not vendored"
+
+[[reference]]
+project = "Public-Chemical-Manufacturing-Datasets"
+repository = "https://github.com/ScottDuncanAI/Public-Chemical-Manufacturing-Datasets"
+licence = "CC-BY-4.0"
+use = "benchmark datasets reviewed; datasets are not vendored"
+
+[[reference]]
+project = "industrial-ai-troubleshooting-agent"
+repository = "https://github.com/ScottDuncanAI/industrial-ai-troubleshooting-agent"
+licence = "Apache-2.0"
+use = "architecture reference only; no code vendored"
+
+[[reference]]
+project = "AI-PFD-Generator"
+repository = "https://github.com/ScottDuncanAI/AI-PFD-Generator"
+commit = "758c26caaf34462b3e79640b3771fe61bd506e89"
+licence = "MIT"
+use = "reference only; no renderer or DEXPI writer borrowed"
+
+[[file]]
+azoth = "python/src/azoth/plant_data/kg/__init__.py"
+source = "pidkg"
+upstream = "skills/pid-to-kg/scripts/pidkg/__init__.py"
+kind = "adapted"
+licence = "MIT"
+modified = false
+sha256 = "5b60e9ca980c1e94a5065dbc96964e24004afb3097feb30aba9408efd3851ee5"
+upstream_sha256 = "5b60e9ca980c1e94a5065dbc96964e24004afb3097feb30aba9408efd3851ee5"
+
+[[file]]
+azoth = "python/src/azoth/plant_data/kg/build.py"
+source = "pidkg"
+upstream = "skills/pid-to-kg/scripts/pidkg/build.py"
+kind = "adapted"
+licence = "MIT"
+modified = true
+sha256 = "0abb7dc1502cd3eb2137602aa9d3b11064aa32bad7421d189ca9993828635078"
+upstream_sha256 = "349dde2268f963d16a4566cf1565a3aa8edfc570234d01bcf50e64fb774bbad7"
+
+[[file]]
+azoth = "python/src/azoth/plant_data/kg/isa.py"
+source = "pidkg"
+upstream = "skills/pid-to-kg/scripts/pidkg/isa.py"
+kind = "adapted"
+licence = "MIT"
+modified = true
+sha256 = "d30e5e30ec8dba3e631c7964c1d22f203161a3ff3e2ea16907db76720dd89c7d"
+upstream_sha256 = "73ba4c4d1544afab8722e5e7bd99c055c524344dea9739520b047aeb8a707f33"
+
+[[file]]
+azoth = "python/src/azoth/plant_data/kg/loops.py"
+source = "pidkg"
+upstream = "skills/pid-to-kg/scripts/pidkg/loops.py"
+kind = "adapted"
+licence = "MIT"
+modified = false
+sha256 = "1f43c711f5ab16fc4d497d50bd830309cd2512d4bbb3808857c67ea3af0c0b4a"
+upstream_sha256 = "12bc6d4bb916b57234d0336525bd7faf4de6497e7022fe001262df191319ec9b"
+
+[[file]]
+azoth = "python/src/azoth/plant_data/kg/models.py"
+source = "pidkg"
+upstream = "skills/pid-to-kg/scripts/pidkg/models.py"
+kind = "adapted"
+licence = "MIT"
+modified = true
+sha256 = "bea059519937496042468e6cc1e08a236b390ff903504c312fc2ade44f270473"
+upstream_sha256 = "c00ce9e0ac5a275164bcc8f8362c59fa4450596e62f253bec499712bfbadc4ad"
+
+[[file]]
+azoth = "python/src/azoth/plant_data/kg/ocr.py"
+source = "pidkg"
+upstream = "skills/pid-to-kg/scripts/pidkg/ocr.py"
+kind = "adapted"
+licence = "MIT"
+modified = false
+sha256 = "cf3b4fbc42438b7a60fdb95d43e4f5c81c05a74f1b4fd0216c691002f9328a3b"
+upstream_sha256 = "4f2d1652aa83c1e10f4333890e2e88b3a011d1a44ccb98102f8857cbf8cd360b"
+
+[[file]]
+azoth = "python/src/azoth/plant_data/kg/ontology.py"
+source = "pidkg"
+upstream = "skills/pid-to-kg/scripts/pidkg/ontology.py"
+kind = "adapted"
+licence = "MIT"
+modified = true
+sha256 = "09c4f5f51e2b3b80ea8c95fe928123f01538be9388ad783a31250abf899d6f59"
+upstream_sha256 = "2a8c123f6fa5a4205552f821c0b176746d40e6dcdb3f3a8a23f947c81491ca7e"
+
+[[file]]
+azoth = "python/src/azoth/plant_data/kg/pdf.py"
+source = "pidkg"
+upstream = "skills/pid-to-kg/scripts/pidkg/pdf.py"
+kind = "adapted"
+licence = "MIT"
+modified = true
+sha256 = "413e062e61e15ef77c418085f88393a3dee9c6060c0c2abe495ff96ddf98611b"
+upstream_sha256 = "1a864334f179dc1aa57eb12368fe8d7444dcac55fcc6b47e79f71b26bcee097a"
+
+[[file]]
+azoth = "python/src/azoth/plant_data/kg/qa.py"
+source = "pidkg"
+upstream = "skills/pid-to-kg/scripts/pidkg/qa.py"
+kind = "adapted"
+licence = "MIT"
+modified = true
+sha256 = "d8aef6bdd607e7374364d9874fa8b62673a46827dbe2dc215c0d32b38aeb8147"
+upstream_sha256 = "c7e818d5f18a438bfb811f406bd3d8c513685ca672169cb329efc3b57e038bb2"
+
+[[file]]
+azoth = "python/src/azoth/plant_data/kg/store.py"
+source = "pidkg"
+upstream = "skills/pid-to-kg/scripts/pidkg/store.py"
+kind = "adapted"
+licence = "MIT"
+modified = true
+sha256 = "0384674c4dd53a72899309802d7ed5b3f245a3be60d814d422661f518221bca1"
+upstream_sha256 = "b25af746f18e9da4cb4d816824774d6b7306669afd4e4b1394a2103d8f7556e9"
+
+[[file]]
+azoth = "python/src/azoth/plant_data/kg/summary.py"
+source = "pidkg"
+upstream = "skills/pid-to-kg/scripts/pidkg/summary.py"
+kind = "adapted"
+licence = "MIT"
+modified = true
+sha256 = "12d8c72541292528b5d18aca37bbbf9db85bcafeed55a4a54887b754a9d10210"
+upstream_sha256 = "67cde8a4c88835e016d984381a68edc52b4a97ea3baf0fa361359b1fb27e354f"
+
+[[file]]
+azoth = "python/src/azoth/plant_data/kg/__main__.py"
+kind = "new"
+licence = "AGPL-3.0-or-later"
+modified = true
+sha256 = "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d"
+
+[[file]]
+azoth = "python/src/azoth/plant_data/kg/cli.py"
+kind = "new"
+licence = "AGPL-3.0-or-later"
+modified = true
+sha256 = "2522cb805dbe0f4f0f9e175189d1b4d25aa5ebaedfe39b1423626eae1cccee27"
+
+[[file]]
+azoth = "python/src/azoth/plant_data/kg/native.py"
+kind = "new"
+licence = "AGPL-3.0-or-later"
+modified = true
+sha256 = "82584fd0e204985548fed6319974c32becc4b180e47f23ffed615798898cbdd5"
+
+[[file]]
+azoth = "python/src/azoth/plant_data/balance/__init__.py"
+source = "mass-balance"
+upstream = "skills/mass-balance/scripts/massbal/__init__.py"
+kind = "adapted"
+licence = "MIT"
+modified = true
+sha256 = "f29a45d19dad57a30822eb3bbdf5982e3dfc6101bab65b0defe6698683168e61"
+upstream_sha256 = "56b5e91c3bb77ab933c25fd65eba883419bdc5691cc94cb9dc840e8f4e3674eb"
+
+[[file]]
+azoth = "python/src/azoth/plant_data/balance/data.py"
+source = "mass-balance"
+upstream = "skills/mass-balance/scripts/massbal/data.py"
+kind = "adapted"
+licence = "MIT"
+modified = false
+sha256 = "b79afbdaaf1101a5b3de146706375ef3670b3714207568fdec567d2e1edb0fb6"
+upstream_sha256 = "8cae38e706c9038f5008efb87af3ce3d502f2ba4810181f4b027cc9fd77b4491"
+
+[[file]]
+azoth = "python/src/azoth/plant_data/balance/diagnose.py"
+source = "mass-balance"
+upstream = "skills/mass-balance/scripts/massbal/diagnose.py"
+kind = "adapted"
+licence = "MIT"
+modified = true
+sha256 = "6cb73fb37b849ad53c88e23619ed6dc0e6f67a2a9381312a1e764e61a6ab9405"
+upstream_sha256 = "e860caf99e748803caf7417d6d051cafc5a8e9f9293f9820d1415d3f28fea3b8"
+
+[[file]]
+azoth = "python/src/azoth/plant_data/balance/engine.py"
+source = "mass-balance"
+upstream = "skills/mass-balance/scripts/massbal/engine.py"
+kind = "adapted"
+licence = "MIT"
+modified = false
+sha256 = "7acde80e98728edece64009bc81b8f868c58b067a636b5e672f0a0e064e65923"
+upstream_sha256 = "230bf8a71baff70886a3fc8f396bb081510ee2660a435878c1af8fb356ac3ae9"
+
+[[file]]
+azoth = "python/src/azoth/plant_data/balance/kg.py"
+source = "mass-balance"
+upstream = "skills/mass-balance/scripts/massbal/kg.py"
+kind = "adapted"
+licence = "MIT"
+modified = true
+sha256 = "1ef81d55b49958889676ff09dddc16e4f588c77b0145b7bc81b80520ae344501"
+upstream_sha256 = "cc7cc6046856b97108662eed94035b8546f8fccb10ebc6e9ec0f41fa76bf06e0"
+
+[[file]]
+azoth = "python/src/azoth/plant_data/balance/model.py"
+source = "mass-balance"
+upstream = "skills/mass-balance/scripts/massbal/model.py"
+kind = "adapted"
+licence = "MIT"
+modified = true
+sha256 = "a32a0dbff1139fc62510d6bd6542e5827654e12ec69fcfe9a63d659aa455147f"
+upstream_sha256 = "58a9b94891f08f1febe01f85c6dd62e46c40907262867ec205abcf5b015d9998"
+
+[[file]]
+azoth = "python/src/azoth/plant_data/balance/pipeline.py"
+source = "mass-balance"
+upstream = "skills/mass-balance/scripts/massbal/pipeline.py"
+kind = "adapted"
+licence = "MIT"
+modified = false
+sha256 = "3c44aefe9de4eda4db96208af04ee125230d44200e0488d81f28a5261bb845c8"
+upstream_sha256 = "367358f08688fccd8c6fdaf1c67b3f20c1ca47a82062bdcd1e9d2b61fad19bac"
+
+[[file]]
+azoth = "python/src/azoth/plant_data/balance/properties.py"
+source = "mass-balance"
+upstream = "skills/mass-balance/scripts/massbal/properties.py"
+kind = "adapted"
+licence = "MIT"
+modified = true
+sha256 = "1686611007fe5836b2b8e2187921edf8dcd1e9a1a4bff9e0f22fb7a55c2e484a"
+upstream_sha256 = "0125c74b7d30fb8fa0f5882b07faa04e6f722ceed49ee112c944f4af0bad2eb1"
+
+[[file]]
+azoth = "python/src/azoth/plant_data/balance/reconcile.py"
+source = "mass-balance"
+upstream = "skills/mass-balance/scripts/massbal/reconcile.py"
+kind = "adapted"
+licence = "MIT"
+modified = true
+sha256 = "af6ff58f6b0e57acdba9511a4819f388caec5b3bd89e06e335d7bef102a9234b"
+upstream_sha256 = "5b7ca92960a283272e7c66189e172137072bf408545dfc01bcc08cfd334e54d9"
+
+[[file]]
+azoth = "python/src/azoth/plant_data/balance/report.py"
+source = "mass-balance"
+upstream = "skills/mass-balance/scripts/massbal/report.py"
+kind = "adapted"
+licence = "MIT"
+modified = true
+sha256 = "94a061e2137e792ac7eb75c0f94e65b07a95359c3f9eca9b54a0a5a8c2e31bdb"
+upstream_sha256 = "0acf35f8e53f18ad02f558ea72e0ee561e1178ddc260b455df5bd66d8f6ae01d"
+
+[[file]]
+azoth = "python/src/azoth/plant_data/balance/result.py"
+source = "mass-balance"
+upstream = "skills/mass-balance/scripts/massbal/result.py"
+kind = "adapted"
+licence = "MIT"
+modified = true
+sha256 = "6c30a3b5e2355c0764354fae05212527fe5e9c43c1c341cbf2ad48f488ea19b4"
+upstream_sha256 = "f8634598e545c50718c1fcec05bdda0e23d2ee190506f458b41e7562bebada86"
+
+[[file]]
+azoth = "python/src/azoth/plant_data/balance/takeaways.py"
+source = "mass-balance"
+upstream = "skills/mass-balance/scripts/massbal/takeaways.py"
+kind = "adapted"
+licence = "MIT"
+modified = false
+sha256 = "f7207ce1a387fc16bcd44db0260a0e31bd3975ef26eef5b8cbb8051441afc3dd"
+upstream_sha256 = "8548ab34b54c284273d5de3d5f8e2a601f47e2d3b45c5375f6eb67c18303fd75"
+
+[[file]]
+azoth = "python/src/azoth/plant_data/balance/units.py"
+source = "mass-balance"
+upstream = "skills/mass-balance/scripts/massbal/units.py"
+kind = "adapted"
+licence = "MIT"
+modified = true
+sha256 = "68e825f65a30d73cc23fb9fb900c7a2227de977329f8f6c456900c2bed2e3f83"
+upstream_sha256 = "de7fdc8398a2cbb9cb59f7ece9a65e42538d611fdaa42262cf44e98f4c839c0d"
+
+[[file]]
+azoth = "python/src/azoth/plant_data/balance/stats.py"
+kind = "new"
+licence = "AGPL-3.0-or-later"
+modified = true
+sha256 = "7cf9de92441426efa0cf3d7d4c582bc3dd353310942aa75cd6517c06305838b0"
+
+[[file]]
+azoth = "python/src/azoth/plant_data/boiler/__init__.py"
+source = "boiler-audit"
+upstream = "skills/boiler-audit/scripts/boiler_audit/__init__.py"
+kind = "adapted"
+licence = "MIT"
+modified = false
+sha256 = "535ac8844f83d0327c77ec5a0a59f76b75b4f99b9ad9844daa99fcf61000fb87"
+upstream_sha256 = "535ac8844f83d0327c77ec5a0a59f76b75b4f99b9ad9844daa99fcf61000fb87"
+
+[[file]]
+azoth = "python/src/azoth/plant_data/boiler/analysis.py"
+source = "boiler-audit"
+upstream = "skills/boiler-audit/scripts/boiler_audit/analysis.py"
+kind = "adapted"
+licence = "MIT"
+modified = true
+sha256 = "09044480781762bc3920812bd7ab939a6105c5a350aca5663baf40af35f03e21"
+upstream_sha256 = "c323aa9e970d84e470140d9ce654f5dd8a628f2c6218097a4c23b8631bf06a6c"
+
+[[file]]
+azoth = "python/src/azoth/plant_data/boiler/capital.py"
+source = "boiler-audit"
+upstream = "skills/boiler-audit/scripts/boiler_audit/capital.py"
+kind = "adapted"
+licence = "MIT"
+modified = true
+sha256 = "83212b6dbc7cee787ef2ea9fde9ee4d42b20bd474c7ed6f0ee6a27d2243232b1"
+upstream_sha256 = "7aaefe8d53b429b8e191d7c8085c803d53d3545f5c9ddff03c212b3198d8c758"
+
+[[file]]
+azoth = "python/src/azoth/plant_data/boiler/cli.py"
+source = "boiler-audit"
+upstream = "skills/boiler-audit/scripts/boiler_audit/cli.py"
+kind = "adapted"
+licence = "MIT"
+modified = true
+sha256 = "fc2cbc4724927089198b7c86574c130b25aed50fbd514820df18c3b96442b95f"
+upstream_sha256 = "986636474a525e26d2ff4013541c78818e53dc643d9167a7f21e380bcdfc2f0d"
+
+[[file]]
+azoth = "python/src/azoth/plant_data/boiler/report.py"
+source = "boiler-audit"
+upstream = "skills/boiler-audit/scripts/boiler_audit/report.py"
+kind = "adapted"
+licence = "MIT"
+modified = true
+sha256 = "123aedfe7659359070f7ecfa450fcb9a98c7243b3713360f9fdbc7f43063b7b1"
+upstream_sha256 = "e895a2cfe140a930dbfd2aba0c97f7f60655c84ed999c4a749bda2065c31bfc3"
+
+[[file]]
+azoth = "python/src/azoth/plant_data/boiler/simulation.py"
+source = "boiler-audit"
+upstream = "skills/boiler-audit/scripts/boiler_audit/simulation.py"
+kind = "adapted"
+licence = "MIT"
+modified = true
+sha256 = "f77e44e36577d416e9bc2c7966e22d0f16c81e85c3b340da8c126e53b7946b5e"
+upstream_sha256 = "3618ce580f1dc97aa2917a924458850d9be8d0a6dea9f5e31d442133e19bcbab"
+
+[[file]]
+azoth = "python/src/azoth/plant_data/boiler/wording.py"
+source = "boiler-audit"
+upstream = "skills/boiler-audit/scripts/boiler_audit/wording.py"
+kind = "adapted"
+licence = "MIT"
+modified = false
+sha256 = "a4a1067851bf2e457ef86408024181ff72cd4fe3843dc5388bfdddda274affd1"
+upstream_sha256 = "63d44e3aeb4883a65d83715082c559fd918456fc26ddfc6797931219c75ece03"
+
+[[file]]
+azoth = "python/src/azoth/plant_data/boiler/_historiansim/__init__.py"
+source = "boiler-audit"
+upstream = "skills/boiler-audit/scripts/boiler_audit/_historiansim/__init__.py"
+kind = "adapted"
+licence = "MIT"
+modified = false
+sha256 = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+upstream_sha256 = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+
+[[file]]
+azoth = "python/src/azoth/plant_data/boiler/_historiansim/instrument.py"
+source = "boiler-audit"
+upstream = "skills/boiler-audit/scripts/boiler_audit/_historiansim/instrument.py"
+kind = "adapted"
+licence = "MIT"
+modified = false
+sha256 = "26899c0cfff1bb01c8daa5a86b0f6f1d665ae51778cfd438cedf6e5f0bcd3188"
+upstream_sha256 = "276d84a12895f9bdd4066a0e8828e42bf2e15b706c98aaa3fc10668b425abf2f"
+
+[[file]]
+azoth = "python/src/azoth/plant_data/boiler/_historiansim/noise.py"
+source = "boiler-audit"
+upstream = "skills/boiler-audit/scripts/boiler_audit/_historiansim/noise.py"
+kind = "adapted"
+licence = "MIT"
+modified = true
+sha256 = "8a4ba3d5a0e269a43f943d6cef12e78f34120d446e04c226e1ae08a555325cae"
+upstream_sha256 = "1f54d64982f1f392470e80f7a0d0528ffd4360ded9dbd863c861e300297c224f"
+
+[[file]]
+azoth = "python/src/azoth/plant_data/boiler/_historiansim/pathology.py"
+source = "boiler-audit"
+upstream = "skills/boiler-audit/scripts/boiler_audit/_historiansim/pathology.py"
+kind = "adapted"
+licence = "MIT"
+modified = false
+sha256 = "0d9bf00eb49c4913121a05a810008c72eeafc2b80e190f8b786ab45a080834d7"
+upstream_sha256 = "5defc8b0648973b294208563bba621ae7b603400dfb6b58ef8ff3cbdaec503a1"
+
+[[file]]
+azoth = "python/src/azoth/plant_data/boiler/_historiansim/swinging_door.py"
+source = "boiler-audit"
+upstream = "skills/boiler-audit/scripts/boiler_audit/_historiansim/swinging_door.py"
+kind = "adapted"
+licence = "MIT"
+modified = false
+sha256 = "8a4a05257d894a6a93c1520d7d4a190ea11c2138c6b12b20f497b8ebf7d97d1b"
+upstream_sha256 = "28e1a5f802d25dfa6e3896e1967d8485cb92e17129bb94772c9af20f83d566d6"
+
+[[file]]
+azoth = "python/src/azoth/plant_data/boiler/_historiansim/LICENSE"
+source = "historiansim"
+upstream = "LICENSE"
+kind = "license"
+licence = "MIT"
+modified = false
+sha256 = "2096fc990e8bc4c341745acfee0b8da031f26dd55542c7c46c12d3e0fe8543a9"
+upstream_sha256 = "2096fc990e8bc4c341745acfee0b8da031f26dd55542c7c46c12d3e0fe8543a9"
+
+[[file]]
+azoth = "python/src/azoth/plant_data/boiler/steam.py"
+kind = "new"
+licence = "AGPL-3.0-or-later"
+modified = true
+sha256 = "97a86a74c2e1e54fcee7fffb8930a1829a07fd8b65519d12e820892d09015d52"
+
+[[file]]
+azoth = "python/src/azoth/plant_data/__init__.py"
+kind = "new"
+licence = "AGPL-3.0-or-later"
+modified = true
+sha256 = "4501b148d16a3d2e9384f007b2f547030aceb5ad5f08ded1989e75e5157c31ae"
+
+[[file]]
+azoth = "python/src/azoth/plant_data/__main__.py"
+kind = "new"
+licence = "AGPL-3.0-or-later"
+modified = true
+sha256 = "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d"
+
+[[file]]
+azoth = "python/src/azoth/plant_data/cli.py"
+kind = "new"
+licence = "AGPL-3.0-or-later"
+modified = true
+sha256 = "5f9f9815224028436fbaa9c88da2d77916e39c655d3b7d1ce91a100a394ffe0e"
+
+[[file]]
+azoth = "python/src/azoth/plant_data/bridge.py"
+kind = "new"
+licence = "AGPL-3.0-or-later"
+modified = true
+sha256 = "4819202c641cd8ab5d5e5c70415c71b6b7cc7364f66a4882413b12ec10469fce"
+
+[[file]]
+azoth = "skills/plant-data/pid-to-knowledge-graph/SKILL.md"
+source = "pidkg"
+upstream = "skills/pid-to-kg/SKILL.md"
+kind = "skill"
+licence = "MIT"
+modified = true
+sha256 = "95ae03a6fb4fd764cbe5639d5cacb8a099b74f6405de2a71df4c7e59494d36b3"
+upstream_sha256 = "45969bd22918260cc438b19a1d6d960638c7d7a722f35b67a952da8cad5dd2b4"
+
+[[file]]
+azoth = "skills/plant-data/mass-balance/SKILL.md"
+source = "mass-balance"
+upstream = "skills/mass-balance/SKILL.md"
+kind = "skill"
+licence = "MIT"
+modified = true
+sha256 = "43282f776341e4c6ac8c86c540cc7549760fbbdb530e90be4aff25198c1b5a4b"
+upstream_sha256 = "e89408456c856cc2eec7854f6c90153b9bda5dd2cb720d2eb62bc1df4086d40c"
+
+[[file]]
+azoth = "skills/plant-data/boiler-audit/SKILL.md"
+source = "boiler-audit"
+upstream = "skills/boiler-audit/SKILL.md"
+kind = "skill"
+licence = "MIT"
+modified = true
+sha256 = "629e862ec6d02d6fb3a599478e82d8bee5804f41a8f07ba49101a4a676889665"
+upstream_sha256 = "44c0c3e6c2181b0d7d45a809cac63740d7c014c20f5d9806b8f7a33bbf8cf1ba"

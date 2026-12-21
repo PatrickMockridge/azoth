@@ -636,6 +636,7 @@ GROUPS: Final[dict[str, dict[str, Any]]] = {
     'draughting': {'label': 'draughting office: DEXPI, PFD, P&ID and drawing checking', 'lead': 'azoth-lead-draughting'},
     'field': {'label': 'field development and environment', 'lead': 'azoth-lead-field'},
     'flow': {'label': 'flow assurance, pipelines and subsea', 'lead': 'azoth-lead-flow'},
+    'plant-data': {'label': 'plant data: P&ID knowledge graph, historian mass balance and boiler audit', 'lead': 'azoth-lead-plant-data'},
     'process': {'label': 'process equipment and unit operations', 'lead': 'azoth-lead-process'},
     'pvt': {'label': 'PVT and subsurface', 'lead': 'azoth-lead-pvt'},
     'safety': {'label': 'safety, relief and consequence', 'lead': 'azoth-lead-safety'},

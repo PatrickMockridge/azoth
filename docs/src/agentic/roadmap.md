@@ -16,7 +16,7 @@ two under `hydraulics/`, five under `process/`, nine under `safety/`, one under 
 and one under `thermal/`, driving the 164 calculations and 455 models the library
 implements.
 
-The remaining 71 are placeholders — 31 `screening`, 30 `advisory` and 10
+The remaining 72 are placeholders — 31 `screening`, 31 `advisory` and 10
 `data-retrieval` — and each `screening` one names **what would back it**,
 which is a tranche where a tranche covers the physics and a named family where none does:
 
@@ -118,6 +118,7 @@ a P-number, or one of the beyond-P12 families the specification names. A domain'
 | `field-development` | `advisory` | none needed |
 | `reporting` | `advisory` | none needed |
 | `engineering-data` | `data-retrieval` | none needed |
+| `plant-data` | `advisory`, `hybrid` | none needed |
 
 The P-numbers are the P0–P12 order in
 [The specification](../architecture/specification.md), mapped one-to-one to NeqSim's

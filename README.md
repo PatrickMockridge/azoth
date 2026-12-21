@@ -80,7 +80,7 @@ them different.
   assumption that azoth is the one that is wrong. "A divergence is a finding, never a
   failure" reads the other way round, and that reading cost a session: a probe that
   subtracted the wrong quantity reported a NeqSim defect that was azoth's own.
-- **An agentic layer.** 107 skills under `skills/` teach an agent to call the library,
+- **An agentic layer.** 110 skills under `skills/` teach an agent to call the library,
   and the HAZOP and intake teams chain them; a planning hierarchy and a paired engineer
   compose the rest. `python tools/launch_dsh.py` starts DeepSeek
   Harness with an engineering persona, a welcome card, the skills, a calculation plugin
@@ -109,7 +109,7 @@ The task-oriented manual is [Running the Azoth app](https://patrickmockridge.git
 and the normative contract is [the integration contract](docs/src/agentic/harness.md).
 
 The default experience mounts the planning hierarchy: a planner root, the group leads,
-one specialist per catalog skill, and a reviewer, with the `AGENTS.md` instructions, the 107
+one specialist per catalog skill, and a reviewer, with the `AGENTS.md` instructions, the 110
 skills and the demo flowsheet. It also registers the solo `azoth-engineer` and the paired
 `azoth-engineer-checker` presets, and the new-session agent-preset chip selects the mode per
 session. It shows a welcome card that distinguishes FEED from a browser front end.

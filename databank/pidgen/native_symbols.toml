@@ -5,6 +5,7 @@ key = "Agitator"
 kind = "equipment"
 dexpi_class = "Agitator"
 ports = []
+tag_letter = "M"
 
 [symbol.bbox]
 min_x = -5.0
@@ -16,6 +17,7 @@ max_y = 0.0
 key = "AirCoolingSystem"
 kind = "equipment"
 dexpi_class = "AirCoolingSystem"
+tag_letter = "E"
 
 [symbol.bbox]
 min_x = -10.0
@@ -39,6 +41,7 @@ dy = -6.25
 key = "AirEjector"
 kind = "equipment"
 dexpi_class = "AirEjector"
+tag_letter = "C"
 
 [symbol.bbox]
 min_x = -8.508600000000001
@@ -68,6 +71,7 @@ dy = 0.0
 key = "AlternatingCurrentGenerator"
 kind = "equipment"
 dexpi_class = "AlternatingCurrentGenerator"
+tag_letter = "X"
 
 [symbol.bbox]
 min_x = -5.0
@@ -85,6 +89,7 @@ dy = 0.0
 key = "AlternatingCurrentMotor"
 kind = "equipment"
 dexpi_class = "AlternatingCurrentMotor"
+tag_letter = "X"
 
 [symbol.bbox]
 min_x = -5.0
@@ -102,6 +107,7 @@ dy = 0.0
 key = "AngleBallValve"
 kind = "piping_component"
 dexpi_class = "AngleBallValve"
+tag_letter = "X"
 
 [symbol.bbox]
 min_x = -5.0
@@ -125,6 +131,7 @@ dy = -5.0
 key = "AngleGlobeValve"
 kind = "piping_component"
 dexpi_class = "AngleGlobeValve"
+tag_letter = "X"
 
 [symbol.bbox]
 min_x = -5.0
@@ -148,6 +155,7 @@ dy = -5.0
 key = "AnglePlugValve"
 kind = "piping_component"
 dexpi_class = "AnglePlugValve"
+tag_letter = "X"
 
 [symbol.bbox]
 min_x = -5.0
@@ -171,6 +179,7 @@ dy = 5.0
 key = "AngleValve"
 kind = "piping_component"
 dexpi_class = "AngleValve"
+tag_letter = "X"
 
 [symbol.bbox]
 min_x = -5.0
@@ -194,6 +203,7 @@ dy = -5.0
 key = "AxialBlower"
 kind = "equipment"
 dexpi_class = "AxialBlower"
+tag_letter = "C"
 
 [symbol.bbox]
 min_x = -9.075399999999998
@@ -217,6 +227,7 @@ dy = 0.0
 key = "AxialCompressor"
 kind = "equipment"
 dexpi_class = "AxialCompressor"
+tag_letter = "C"
 
 [symbol.bbox]
 min_x = -7.5
@@ -240,6 +251,7 @@ dy = 0.0
 key = "AxialFan"
 kind = "equipment"
 dexpi_class = "AxialFan"
+tag_letter = "C"
 
 [symbol.bbox]
 min_x = -9.075399999999998
@@ -263,6 +275,7 @@ dy = 0.0
 key = "BallValve"
 kind = "piping_component"
 dexpi_class = "BallValve"
+tag_letter = "X"
 
 [symbol.bbox]
 min_x = -5.0
@@ -286,6 +299,7 @@ dy = 0.0
 key = "BatchWeigher"
 kind = "equipment"
 dexpi_class = "BatchWeigher"
+tag_letter = "X"
 
 [symbol.bbox]
 min_x = -12.5
@@ -309,6 +323,7 @@ dy = -10.0
 key = "BlindFlange"
 kind = "piping_component"
 dexpi_class = "BlindFlange"
+tag_letter = "X"
 
 [symbol.bbox]
 min_x = 0.0
@@ -326,6 +341,7 @@ dy = 0.0
 key = "Boiler"
 kind = "equipment"
 dexpi_class = "Boiler"
+tag_letter = "F"
 
 [symbol.bbox]
 min_x = -10.0
@@ -355,6 +371,7 @@ dy = -10.0
 key = "BreatherValve"
 kind = "piping_component"
 dexpi_class = "BreatherValve"
+tag_letter = "X"
 
 [symbol.bbox]
 min_x = -6.25
@@ -372,6 +389,7 @@ dy = 0.0
 key = "Burner"
 kind = "equipment"
 dexpi_class = "Burner"
+tag_letter = "X"
 
 [symbol.bbox]
 min_x = -10.0
@@ -395,6 +413,7 @@ dy = -2.5
 key = "ButterflyValve"
 kind = "piping_component"
 dexpi_class = "ButterflyValve"
+tag_letter = "X"
 
 [symbol.bbox]
 min_x = -5.0
@@ -418,6 +437,7 @@ dy = 0.0
 key = "CentrifugalBlower"
 kind = "equipment"
 dexpi_class = "CentrifugalBlower"
+tag_letter = "C"
 
 [symbol.bbox]
 min_x = -9.075399999999998
@@ -441,6 +461,7 @@ dy = 0.0
 key = "CentrifugalCompressor"
 kind = "equipment"
 dexpi_class = "CentrifugalCompressor"
+tag_letter = "C"
 
 [symbol.bbox]
 min_x = -7.5
@@ -464,6 +485,7 @@ dy = 0.0
 key = "CentrifugalPump"
 kind = "equipment"
 dexpi_class = "CentrifugalPump"
+tag_letter = "P"
 
 [symbol.bbox]
 min_x = -7.5
@@ -493,6 +515,7 @@ dy = -7.5
 key = "Chimney"
 kind = "equipment"
 dexpi_class = "Chimney"
+tag_letter = "X"
 
 [symbol.bbox]
 min_x = -7.5
@@ -510,6 +533,7 @@ dy = -10.0
 key = "ClampedFlangeCoupling"
 kind = "piping_component"
 dexpi_class = "ClampedFlangeCoupling"
+tag_letter = "X"
 
 [symbol.bbox]
 min_x = -2.5
@@ -533,6 +557,7 @@ dy = 0.0
 key = "CombustionEngine"
 kind = "equipment"
 dexpi_class = "CombustionEngine"
+tag_letter = "X"
 
 [symbol.bbox]
 min_x = -9.0
@@ -556,6 +581,7 @@ dy = 0.0
 key = "Compensator"
 kind = "piping_component"
 dexpi_class = "Compensator"
+tag_letter = "X"
 
 [symbol.bbox]
 min_x = -10.0
@@ -579,6 +605,7 @@ dy = 0.0
 key = "ConicalStrainer"
 kind = "piping_component"
 dexpi_class = "ConicalStrainer"
+tag_letter = "X"
 
 [symbol.bbox]
 min_x = -2.5
@@ -602,6 +629,7 @@ dy = 0.0
 key = "ContinuousWeigher"
 kind = "equipment"
 dexpi_class = "ContinuousWeigher"
+tag_letter = "X"
 
 [symbol.bbox]
 min_x = -12.5
@@ -626,6 +654,7 @@ key = "ControlledActuator"
 kind = "actuator"
 dexpi_class = "ControlledActuator"
 ports = []
+tag_letter = "X"
 
 [symbol.bbox]
 min_x = -4.5
@@ -637,6 +666,7 @@ max_y = 4.5
 key = "ConvectionDryer"
 kind = "equipment"
 dexpi_class = "ConvectionDryer"
+tag_letter = "X"
 
 [symbol.bbox]
 min_x = -10.0
@@ -672,6 +702,7 @@ dy = 15.0
 key = "Conveyor"
 kind = "equipment"
 dexpi_class = "Conveyor"
+tag_letter = "X"
 
 [symbol.bbox]
 min_x = -15.0
@@ -695,6 +726,7 @@ dy = -5.0
 key = "Crusher"
 kind = "equipment"
 dexpi_class = "Crusher"
+tag_letter = "X"
 
 [symbol.bbox]
 min_x = -12.5
@@ -718,6 +750,7 @@ dy = -7.5
 key = "DirectCurrentGenerator"
 kind = "equipment"
 dexpi_class = "DirectCurrentGenerator"
+tag_letter = "X"
 
 [symbol.bbox]
 min_x = -5.0
@@ -735,6 +768,7 @@ dy = 0.0
 key = "DirectCurrentMotor"
 kind = "equipment"
 dexpi_class = "DirectCurrentMotor"
+tag_letter = "X"
 
 [symbol.bbox]
 min_x = -5.0
@@ -752,6 +786,7 @@ dy = 0.0
 key = "DryCoolingTower"
 kind = "equipment"
 dexpi_class = "DryCoolingTower"
+tag_letter = "E"
 
 [symbol.bbox]
 min_x = -10.0
@@ -775,6 +810,7 @@ dy = -10.0
 key = "EjectorPump"
 kind = "equipment"
 dexpi_class = "EjectorPump"
+tag_letter = "P"
 
 [symbol.bbox]
 min_x = -9.1105
@@ -804,6 +840,7 @@ dy = 7.5
 key = "ElectricHeater"
 kind = "equipment"
 dexpi_class = "ElectricHeater"
+tag_letter = "F"
 
 [symbol.bbox]
 min_x = -15.0
@@ -827,6 +864,7 @@ dy = -10.0
 key = "ElectricalSeparator"
 kind = "equipment"
 dexpi_class = "ElectricalSeparator"
+tag_letter = "S"
 
 [symbol.bbox]
 min_x = -7.5
@@ -856,6 +894,7 @@ dy = -15.0
 key = "ElectromagneticFlowMeter"
 kind = "piping_component"
 dexpi_class = "ElectromagneticFlowMeter"
+tag_letter = "X"
 
 [symbol.bbox]
 min_x = -5.0
@@ -879,6 +918,7 @@ dy = 0.0
 key = "Feeder"
 kind = "equipment"
 dexpi_class = "Feeder"
+tag_letter = "X"
 
 [symbol.bbox]
 min_x = -5.0
@@ -902,6 +942,7 @@ dy = -5.0
 key = "FilteringCentrifuge"
 kind = "equipment"
 dexpi_class = "FilteringCentrifuge"
+tag_letter = "S"
 
 [symbol.bbox]
 min_x = -10.0
@@ -931,6 +972,7 @@ dy = 7.5
 key = "FlameArrestor"
 kind = "piping_component"
 dexpi_class = "FlameArrestor"
+tag_letter = "X"
 
 [symbol.bbox]
 min_x = -2.5
@@ -954,6 +996,7 @@ dy = 0.0
 key = "Flange"
 kind = "piping_component"
 dexpi_class = "Flange"
+tag_letter = "X"
 
 [symbol.bbox]
 min_x = 0.0
@@ -977,6 +1020,7 @@ dy = 0.0
 key = "FlangedConnection"
 kind = "piping_component"
 dexpi_class = "FlangedConnection"
+tag_letter = "X"
 
 [symbol.bbox]
 min_x = -1.25
@@ -1000,6 +1044,7 @@ dy = 0.0
 key = "Flare"
 kind = "equipment"
 dexpi_class = "Flare"
+tag_letter = "X"
 
 [symbol.bbox]
 min_x = -9.0054
@@ -1017,6 +1062,7 @@ dy = -12.5
 key = "FlowInPipeOffPageConnector"
 kind = "off_page"
 dexpi_class = "FlowInPipeOffPageConnector"
+tag_letter = "X"
 
 [symbol.bbox]
 min_x = -10.0
@@ -1035,6 +1081,7 @@ key = "FlowInSignalOffPageConnector"
 kind = "off_page"
 dexpi_class = "FlowInSignalOffPageConnector"
 ports = []
+tag_letter = "X"
 
 [symbol.bbox]
 min_x = -7.0
@@ -1046,6 +1093,7 @@ max_y = 3.5
 key = "FlowMeasuringElement"
 kind = "piping_component"
 dexpi_class = "FlowMeasuringElement"
+tag_letter = "X"
 
 [symbol.bbox]
 min_x = -2.5
@@ -1069,6 +1117,7 @@ dy = 0.0
 key = "FlowNozzle"
 kind = "piping_component"
 dexpi_class = "FlowNozzle"
+tag_letter = "X"
 
 [symbol.bbox]
 min_x = -5.0
@@ -1092,6 +1141,7 @@ dy = 0.0
 key = "FlowOutPipeOffPageConnector"
 kind = "off_page"
 dexpi_class = "FlowOutPipeOffPageConnector"
+tag_letter = "X"
 
 [symbol.bbox]
 min_x = 0.0
@@ -1110,6 +1160,7 @@ key = "FlowOutSignalOffPageConnector"
 kind = "off_page"
 dexpi_class = "FlowOutSignalOffPageConnector"
 ports = []
+tag_letter = "X"
 
 [symbol.bbox]
 min_x = 0.0
@@ -1121,6 +1172,7 @@ max_y = 3.5
 key = "ForkliftTruck"
 kind = "equipment"
 dexpi_class = "ForkliftTruck"
+tag_letter = "X"
 
 [symbol.bbox]
 min_x = -15.0
@@ -1138,6 +1190,7 @@ dy = 0.0
 key = "Funnel"
 kind = "piping_component"
 dexpi_class = "Funnel"
+tag_letter = "X"
 
 [symbol.bbox]
 min_x = -5.0
@@ -1161,6 +1214,7 @@ dy = -7.5
 key = "Furnace"
 kind = "equipment"
 dexpi_class = "Furnace"
+tag_letter = "F"
 
 [symbol.bbox]
 min_x = -10.0
@@ -1196,6 +1250,7 @@ dy = 10.0
 key = "GasFilter"
 kind = "equipment"
 dexpi_class = "GasFilter"
+tag_letter = "S"
 
 [symbol.bbox]
 min_x = -7.5
@@ -1219,6 +1274,7 @@ dy = 12.5
 key = "GasTurbine"
 kind = "equipment"
 dexpi_class = "GasTurbine"
+tag_letter = "X"
 
 [symbol.bbox]
 min_x = -5.0
@@ -1248,6 +1304,7 @@ dy = 0.0
 key = "GateValve"
 kind = "piping_component"
 dexpi_class = "GateValve"
+tag_letter = "X"
 
 [symbol.bbox]
 min_x = -5.0
@@ -1271,6 +1328,7 @@ dy = 0.0
 key = "GlobeCheckValve"
 kind = "piping_component"
 dexpi_class = "GlobeCheckValve"
+tag_letter = "X"
 
 [symbol.bbox]
 min_x = -6.25
@@ -1294,6 +1352,7 @@ dy = 0.0
 key = "GlobeValve"
 kind = "piping_component"
 dexpi_class = "GlobeValve"
+tag_letter = "X"
 
 [symbol.bbox]
 min_x = -5.0
@@ -1317,6 +1376,7 @@ dy = 0.0
 key = "GravitationalSeparator"
 kind = "equipment"
 dexpi_class = "GravitationalSeparator"
+tag_letter = "S"
 
 [symbol.bbox]
 min_x = -7.5
@@ -1346,6 +1406,7 @@ dy = -15.0
 key = "Grinder"
 kind = "equipment"
 dexpi_class = "Grinder"
+tag_letter = "X"
 
 [symbol.bbox]
 min_x = -12.5
@@ -1369,6 +1430,7 @@ dy = -7.5
 key = "HeatedSurfaceDryer"
 kind = "equipment"
 dexpi_class = "HeatedSurfaceDryer"
+tag_letter = "X"
 
 [symbol.bbox]
 min_x = -10.0
@@ -1398,6 +1460,7 @@ dy = -15.0
 key = "Hose"
 kind = "piping_component"
 dexpi_class = "Hose"
+tag_letter = "X"
 
 [symbol.bbox]
 min_x = -15.0
@@ -1421,6 +1484,7 @@ dy = 0.0
 key = "IlluminatedSightGlass"
 kind = "piping_component"
 dexpi_class = "IlluminatedSightGlass"
+tag_letter = "X"
 
 [symbol.bbox]
 min_x = -5.0
@@ -1444,6 +1508,7 @@ dy = 0.0
 key = "InLineMixer"
 kind = "piping_component"
 dexpi_class = "InLineMixer"
+tag_letter = "X"
 
 [symbol.bbox]
 min_x = -7.5
@@ -1467,6 +1532,7 @@ dy = 0.0
 key = "Kneader"
 kind = "equipment"
 dexpi_class = "Kneader"
+tag_letter = "M"
 
 [symbol.bbox]
 min_x = -15.0
@@ -1490,6 +1556,7 @@ dy = -7.5
 key = "Lift"
 kind = "equipment"
 dexpi_class = "Lift"
+tag_letter = "X"
 
 [symbol.bbox]
 min_x = -12.5
@@ -1513,6 +1580,7 @@ dy = 12.5
 key = "LineBlind"
 kind = "piping_component"
 dexpi_class = "LineBlind"
+tag_letter = "X"
 
 [symbol.bbox]
 min_x = -5.5
@@ -1536,6 +1604,7 @@ dy = 0.0
 key = "LiquidFilter"
 kind = "equipment"
 dexpi_class = "LiquidFilter"
+tag_letter = "S"
 
 [symbol.bbox]
 min_x = -7.5
@@ -1559,6 +1628,7 @@ dy = -12.5
 key = "LoadingUnloadingSystem"
 kind = "equipment"
 dexpi_class = "LoadingUnloadingSystem"
+tag_letter = "X"
 
 [symbol.bbox]
 min_x = -15.0
@@ -1582,6 +1652,7 @@ dy = -2.5
 key = "MassFlowMeasuringElement"
 kind = "piping_component"
 dexpi_class = "MassFlowMeasuringElement"
+tag_letter = "X"
 
 [symbol.bbox]
 min_x = -3.75
@@ -1605,6 +1676,7 @@ dy = 0.0
 key = "MechanicalSeparator"
 kind = "equipment"
 dexpi_class = "MechanicalSeparator"
+tag_letter = "S"
 
 [symbol.bbox]
 min_x = -12.5
@@ -1634,6 +1706,7 @@ dy = -10.0
 key = "NeedleValve"
 kind = "piping_component"
 dexpi_class = "NeedleValve"
+tag_letter = "X"
 
 [symbol.bbox]
 min_x = -5.0
@@ -1657,6 +1730,7 @@ dy = 0.0
 key = "PackagingSystem"
 kind = "equipment"
 dexpi_class = "PackagingSystem"
+tag_letter = "X"
 
 [symbol.bbox]
 min_x = -15.0
@@ -1680,6 +1754,7 @@ dy = 5.0
 key = "Penetration"
 kind = "piping_component"
 dexpi_class = "Penetration"
+tag_letter = "X"
 
 [symbol.bbox]
 min_x = -2.0
@@ -1703,6 +1778,7 @@ dy = 0.0
 key = "PipeCoupling"
 kind = "piping_component"
 dexpi_class = "PipeCoupling"
+tag_letter = "X"
 
 [symbol.bbox]
 min_x = -2.5
@@ -1726,6 +1802,7 @@ dy = 0.0
 key = "PipeFlangeSpacer"
 kind = "piping_component"
 dexpi_class = "PipeFlangeSpacer"
+tag_letter = "X"
 
 [symbol.bbox]
 min_x = -2.5
@@ -1749,6 +1826,7 @@ dy = 0.0
 key = "PipeFlangeSpade"
 kind = "piping_component"
 dexpi_class = "PipeFlangeSpade"
+tag_letter = "X"
 
 [symbol.bbox]
 min_x = -2.5
@@ -1772,6 +1850,7 @@ dy = 0.0
 key = "PipeReducer"
 kind = "piping_component"
 dexpi_class = "PipeReducer"
+tag_letter = "X"
 
 [symbol.bbox]
 min_x = -5.0
@@ -1795,6 +1874,7 @@ dy = 0.0
 key = "PipeTee"
 kind = "piping_component"
 dexpi_class = "PipeTee"
+tag_letter = "X"
 
 [[symbol.ports]]
 name = "a"
@@ -1824,6 +1904,7 @@ dy = -8.0
 key = "PlateHeatExchanger"
 kind = "equipment"
 dexpi_class = "PlateHeatExchanger"
+tag_letter = "E"
 
 [symbol.bbox]
 min_x = -15.0
@@ -1859,6 +1940,7 @@ dy = -2.5
 key = "PlugValve"
 kind = "piping_component"
 dexpi_class = "PlugValve"
+tag_letter = "X"
 
 [symbol.bbox]
 min_x = -5.0
@@ -1882,6 +1964,7 @@ dy = 0.0
 key = "PositiveDisplacementFlowMeter"
 kind = "piping_component"
 dexpi_class = "PositiveDisplacementFlowMeter"
+tag_letter = "X"
 
 [symbol.bbox]
 min_x = -5.0
@@ -1905,6 +1988,7 @@ dy = 0.0
 key = "PressureVessel"
 kind = "equipment"
 dexpi_class = "PressureVessel"
+tag_letter = "V"
 
 [symbol.bbox]
 min_x = -22.5
@@ -1940,6 +2024,7 @@ dy = -10.0
 key = "ProcessColumn"
 kind = "equipment"
 dexpi_class = "ProcessColumn"
+tag_letter = "T"
 
 [symbol.bbox]
 min_x = -21.25
@@ -1981,6 +2066,7 @@ dy = -37.5
 key = "PropertyBreak"
 kind = "piping_component"
 dexpi_class = "PropertyBreak"
+tag_letter = "X"
 
 [symbol.bbox]
 min_x = -5.0
@@ -2004,6 +2090,7 @@ dy = 0.0
 key = "RadialFan"
 kind = "equipment"
 dexpi_class = "RadialFan"
+tag_letter = "C"
 
 [symbol.bbox]
 min_x = -9.075399999999998
@@ -2027,6 +2114,7 @@ dy = 0.0
 key = "RailWaggon"
 kind = "equipment"
 dexpi_class = "RailWaggon"
+tag_letter = "X"
 
 [symbol.bbox]
 min_x = -15.0
@@ -2044,6 +2132,7 @@ dy = 0.0
 key = "ReciprocatingCompressor"
 kind = "equipment"
 dexpi_class = "ReciprocatingCompressor"
+tag_letter = "C"
 
 [symbol.bbox]
 min_x = -7.5
@@ -2067,6 +2156,7 @@ dy = 0.0
 key = "ReciprocatingExtruder"
 kind = "equipment"
 dexpi_class = "ReciprocatingExtruder"
+tag_letter = "X"
 
 [symbol.bbox]
 min_x = -17.5
@@ -2090,6 +2180,7 @@ dy = 0.0
 key = "ReciprocatingPressureAgglomerator"
 kind = "equipment"
 dexpi_class = "ReciprocatingPressureAgglomerator"
+tag_letter = "X"
 
 [symbol.bbox]
 min_x = -12.5
@@ -2113,6 +2204,7 @@ dy = -7.5
 key = "ReciprocatingPump"
 kind = "equipment"
 dexpi_class = "ReciprocatingPump"
+tag_letter = "P"
 
 [symbol.bbox]
 min_x = -7.5
@@ -2136,6 +2228,7 @@ dy = 0.0
 key = "RestrictionOrifice"
 kind = "piping_component"
 dexpi_class = "RestrictionOrifice"
+tag_letter = "X"
 
 [symbol.bbox]
 min_x = -2.5
@@ -2159,6 +2252,7 @@ dy = 0.0
 key = "RevolvingSieve"
 kind = "equipment"
 dexpi_class = "RevolvingSieve"
+tag_letter = "X"
 
 [symbol.bbox]
 min_x = -7.5
@@ -2188,6 +2282,7 @@ dy = -15.0
 key = "RotaryCompressor"
 kind = "equipment"
 dexpi_class = "RotaryCompressor"
+tag_letter = "C"
 
 [symbol.bbox]
 min_x = -7.5
@@ -2211,6 +2306,7 @@ dy = 0.0
 key = "RotaryMixer"
 kind = "equipment"
 dexpi_class = "RotaryMixer"
+tag_letter = "M"
 
 [symbol.bbox]
 min_x = -17.5
@@ -2234,6 +2330,7 @@ dy = -7.5
 key = "RotaryPump"
 kind = "equipment"
 dexpi_class = "RotaryPump"
+tag_letter = "P"
 
 [symbol.bbox]
 min_x = -7.5
@@ -2257,6 +2354,7 @@ dy = 0.0
 key = "RotatingExtruder"
 kind = "equipment"
 dexpi_class = "RotatingExtruder"
+tag_letter = "X"
 
 [symbol.bbox]
 min_x = -17.5
@@ -2280,6 +2378,7 @@ dy = 0.0
 key = "RotatingGrowthAgglomerator"
 kind = "equipment"
 dexpi_class = "RotatingGrowthAgglomerator"
+tag_letter = "X"
 
 [symbol.bbox]
 min_x = -12.5
@@ -2303,6 +2402,7 @@ dy = -7.5
 key = "RotatingPressureAgglomerator"
 kind = "equipment"
 dexpi_class = "RotatingPressureAgglomerator"
+tag_letter = "X"
 
 [symbol.bbox]
 min_x = -12.5
@@ -2326,6 +2426,7 @@ dy = -7.5
 key = "RuptureDisc"
 kind = "piping_component"
 dexpi_class = "RuptureDisc"
+tag_letter = "X"
 
 [symbol.bbox]
 min_x = -3.75
@@ -2349,6 +2450,7 @@ dy = 0.0
 key = "ScrubbingSeparator"
 kind = "equipment"
 dexpi_class = "ScrubbingSeparator"
+tag_letter = "S"
 
 [symbol.bbox]
 min_x = -7.5
@@ -2384,6 +2486,7 @@ dy = -15.0
 key = "SedimentalCentrifuge"
 kind = "equipment"
 dexpi_class = "SedimentalCentrifuge"
+tag_letter = "S"
 
 [symbol.bbox]
 min_x = -10.0
@@ -2413,6 +2516,7 @@ dy = -10.0
 key = "Sensorwell"
 kind = "piping_component"
 dexpi_class = "Sensorwell"
+tag_letter = "X"
 
 [symbol.bbox]
 min_x = -1.25
@@ -2436,6 +2540,7 @@ dy = 0.0
 key = "Ship"
 kind = "equipment"
 dexpi_class = "Ship"
+tag_letter = "X"
 
 [symbol.bbox]
 min_x = -15.0
@@ -2453,6 +2558,7 @@ dy = 0.0
 key = "SightGlass"
 kind = "piping_component"
 dexpi_class = "SightGlass"
+tag_letter = "X"
 
 [symbol.bbox]
 min_x = -5.0
@@ -2476,6 +2582,7 @@ dy = 0.0
 key = "Silencer"
 kind = "piping_component"
 dexpi_class = "Silencer"
+tag_letter = "X"
 
 [symbol.bbox]
 min_x = -7.5
@@ -2499,6 +2606,7 @@ dy = 0.0
 key = "Silo"
 kind = "equipment"
 dexpi_class = "Silo"
+tag_letter = "V"
 
 [symbol.bbox]
 min_x = -7.5
@@ -2522,6 +2630,7 @@ dy = -15.0
 key = "SpiralHeatExchanger"
 kind = "equipment"
 dexpi_class = "SpiralHeatExchanger"
+tag_letter = "E"
 
 [symbol.bbox]
 min_x = -10.0
@@ -2557,6 +2666,7 @@ dy = -10.0
 key = "SprayCooler"
 kind = "equipment"
 dexpi_class = "SprayCooler"
+tag_letter = "E"
 
 [symbol.bbox]
 min_x = -10.0
@@ -2592,6 +2702,7 @@ dy = -15.0
 key = "SpringLoadedAngleGlobeSafetyValve"
 kind = "piping_component"
 dexpi_class = "SpringLoadedAngleGlobeSafetyValve"
+tag_letter = "X"
 
 [symbol.bbox]
 min_x = -2.5
@@ -2615,6 +2726,7 @@ dy = 0.0
 key = "SpringLoadedGlobeSafetyValve"
 kind = "piping_component"
 dexpi_class = "SpringLoadedGlobeSafetyValve"
+tag_letter = "X"
 
 [symbol.bbox]
 min_x = -5.0
@@ -2638,6 +2750,7 @@ dy = 0.0
 key = "StaticMixer"
 kind = "equipment"
 dexpi_class = "StaticMixer"
+tag_letter = "M"
 
 [symbol.bbox]
 min_x = -7.5
@@ -2661,6 +2774,7 @@ dy = 0.0
 key = "StationarySieve"
 kind = "equipment"
 dexpi_class = "StationarySieve"
+tag_letter = "X"
 
 [symbol.bbox]
 min_x = -7.5
@@ -2690,6 +2804,7 @@ dy = -15.0
 key = "SteamGenerator"
 kind = "equipment"
 dexpi_class = "SteamGenerator"
+tag_letter = "F"
 
 [symbol.bbox]
 min_x = -10.0
@@ -2725,6 +2840,7 @@ dy = -10.0
 key = "SteamTrap"
 kind = "piping_component"
 dexpi_class = "SteamTrap"
+tag_letter = "X"
 
 [symbol.bbox]
 min_x = -5.0
@@ -2748,6 +2864,7 @@ dy = 0.0
 key = "SteamTurbine"
 kind = "equipment"
 dexpi_class = "SteamTurbine"
+tag_letter = "X"
 
 [symbol.bbox]
 min_x = -5.0
@@ -2777,6 +2894,7 @@ dy = 0.0
 key = "StorageTank"
 kind = "equipment"
 dexpi_class = "Tank"
+tag_letter = "V"
 
 [symbol.bbox]
 min_x = -21.25
@@ -2824,6 +2942,7 @@ dy = -15.0
 key = "StraightwayValve"
 kind = "piping_component"
 dexpi_class = "StraightwayValve"
+tag_letter = "X"
 
 [symbol.bbox]
 min_x = -5.0
@@ -2847,6 +2966,7 @@ dy = 0.0
 key = "Strainer"
 kind = "piping_component"
 dexpi_class = "Strainer"
+tag_letter = "X"
 
 [symbol.bbox]
 min_x = -2.5
@@ -2870,6 +2990,7 @@ dy = 0.0
 key = "SwingCheckValve"
 kind = "piping_component"
 dexpi_class = "SwingCheckValve"
+tag_letter = "X"
 
 [symbol.bbox]
 min_x = -6.25
@@ -2893,6 +3014,7 @@ dy = 0.0
 key = "Tank"
 kind = "equipment"
 dexpi_class = "Tank"
+tag_letter = "V"
 
 [symbol.bbox]
 min_x = -21.25
@@ -2916,6 +3038,7 @@ dy = -7.5
 key = "ThinFilmEvaporator"
 kind = "equipment"
 dexpi_class = "ThinFilmEvaporator"
+tag_letter = "E"
 
 [symbol.bbox]
 min_x = -7.5
@@ -2951,6 +3074,7 @@ dy = 0.0
 key = "TransportableContainer"
 kind = "equipment"
 dexpi_class = "TransportableContainer"
+tag_letter = "X"
 
 [symbol.bbox]
 min_x = -15.0
@@ -2974,6 +3098,7 @@ dy = -7.5
 key = "Truck"
 kind = "equipment"
 dexpi_class = "Truck"
+tag_letter = "X"
 
 [symbol.bbox]
 min_x = -15.0
@@ -2991,6 +3116,7 @@ dy = 2.5
 key = "TubularHeatExchanger"
 kind = "equipment"
 dexpi_class = "TubularHeatExchanger"
+tag_letter = "E"
 
 [symbol.bbox]
 min_x = -17.5
@@ -3026,6 +3152,7 @@ dy = 5.0
 key = "TurbineFlowMeter"
 kind = "piping_component"
 dexpi_class = "TurbineFlowMeter"
+tag_letter = "X"
 
 [symbol.bbox]
 min_x = -5.0
@@ -3049,6 +3176,7 @@ dy = 0.0
 key = "VariableAreaFlowMeter"
 kind = "piping_component"
 dexpi_class = "VariableAreaFlowMeter"
+tag_letter = "X"
 
 [symbol.bbox]
 min_x = -3.75
@@ -3072,6 +3200,7 @@ dy = 5.0
 key = "VentLine"
 kind = "piping_component"
 dexpi_class = "VentLine"
+tag_letter = "X"
 
 [symbol.bbox]
 min_x = -5.0
@@ -3089,6 +3218,7 @@ dy = -7.5
 key = "VenturiTube"
 kind = "piping_component"
 dexpi_class = "VenturiTube"
+tag_letter = "X"
 
 [symbol.bbox]
 min_x = -5.0
@@ -3112,6 +3242,7 @@ dy = 0.0
 key = "VibratingSieve"
 kind = "equipment"
 dexpi_class = "VibratingSieve"
+tag_letter = "X"
 
 [symbol.bbox]
 min_x = -7.5
@@ -3141,6 +3272,7 @@ dy = -15.0
 key = "VolumeFlowMeasuringElement"
 kind = "piping_component"
 dexpi_class = "VolumeFlowMeasuringElement"
+tag_letter = "X"
 
 [symbol.bbox]
 min_x = -5.0
@@ -3164,6 +3296,7 @@ dy = 0.0
 key = "WetCoolingTower"
 kind = "equipment"
 dexpi_class = "WetCoolingTower"
+tag_letter = "E"
 
 [symbol.bbox]
 min_x = -10.0

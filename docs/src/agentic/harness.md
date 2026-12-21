@@ -262,10 +262,10 @@ id (`deepseek-official`, `openai`, `anthropic`, `moonshotai`, `minimax`).
 
 ## The model's tool surface
 
-The calculation plugin registers seven tools. Five are calls to the bridge, one of which
+The calculation plugin registers eight tools. Five are calls to the bridge, one of which
 reviews the supplied evidence; one is the orientation the model reads when the user
-asks what azoth can do; `azoth_feed` and `azoth_pid` call their own Python modules. The
-planning guard adds an eighth:
+asks what azoth can do; `azoth_feed`, `azoth_pid` and `azoth_plant` call their own Python
+modules. The planning guard adds a ninth:
 
 | tool | arguments | bridge command |
 |---|---|---|
@@ -275,7 +275,8 @@ planning guard adds an eighth:
 | `azoth_intake` | `dossier` or `dossier_path`, optional `id` | `review` |
 | `azoth_calc` | `id`, `inputs` or `dossier`/`dossier_path`, `keycard`, `backend` | `run` |
 | `azoth_feed` | `action` = `sheet`, `risk`, `economics` or `package`, with its arguments | `azoth.feed` (a second Python module) |
-| `azoth_pid` | `action` = `rules`, `symbol`, `check`, `elaborate`, `expand`, `project` or `lists`, with `model` and its arguments | `azoth.pnid.design.bridge` (a third Python module) |
+| `azoth_pid` | `action` = `rules`, `symbol`, `check`, `elaborate`, `expand`, `project`, `lists`, `seed`, `review`, `signoff` or `gold`, with its arguments | `azoth.pnid.design.bridge` (a third Python module) |
+| `azoth_plant` | `action` = `streams`, `draft`, `check`, `run`, `note`, `boiler`, `kg-build`, `kg-native`, `kg-query` or `kg-eval`, with its arguments | `azoth.plant_data.bridge` (a fourth Python module) |
 | `azoth_plan` | `action` and its arguments; see the planning guard | none; records the decision tree |
 
 `azoth_feed` is the delivery surface: it renders calculation sheets from harness records,
@@ -283,11 +284,16 @@ builds and checks the risk register, bands the economics, and scaffolds, checks 
 FEED package. `azoth_pid` is the P&ID design surface: it reads the TOML design model,
 resolves the practice rulebook and semantic symbol map, runs `check`, `elaborate` and
 `expand`, projects one sheet or a whole set (`set: true`) into native drawing documents
-with legend, set manifest, paired off-page connectors and lists, and writes the five set
-lists. The native `azoth pnid` and `azoth dexpi` commands the draughting skills call still
-check, render and validate the projected sheets and the combined DEXPI package; the FEED
-package check is what refuses an unvalidated DEXPI file, an unlisted artefact, a
-point-value headline or a blocking open risk.
+with legend, set manifest, paired off-page connectors and lists, writes the five set
+lists, seeds a design model from a flowsheet (`seed`), cuts and records the visual review
+and sign-off (`review`, `signoff`) and writes a knowledge-graph gold TOML (`gold`).
+`azoth_plant` is the plant-data surface over `azoth.plant_data.bridge`: historian mass
+balance (`streams`, `draft`, `check`, `run`, `note`), boiler audit (`boiler`) and P&ID
+knowledge graph (`kg-build`, `kg-native`, `kg-query`, `kg-eval`), with canonical TOML data
+and derived SQLite, CSV, XLSX, charts and HTML. The native `azoth pnid` and `azoth dexpi`
+commands the draughting skills call still check, render and validate the projected sheets
+and the combined DEXPI package; the FEED package check is what refuses an unvalidated
+DEXPI file, an unlisted artefact, a point-value headline or a blocking open risk.
 
 Each `catalogue` item carries a purpose `summary`, its `summary_source` (`spec` or `name`),
 its `verification` status, the `group` and `lead` that own it, and the `skills` that cover
@@ -472,11 +478,19 @@ an output above 8 MB. The catalogue pages at most 500 rows.
 `python -m azoth.pnid.design.bridge --action ACTION --args-json JSON|-` is the P&ID
 design bridge behind `azoth_pid`. It writes one `azoth.pid/1` envelope on stdout: the
 action's result object (`kind` = `rules`, `symbol`, `check`, `elaborate`, `expand`,
-`project`, `lists` or `version`) or `{"kind":"error","error":{"type":…,"message":…}}`.
-Exit status `0` is success, `2` a usage error, unknown rule or symbol, `3` an invalid
-model or path. The action contract and argument names are declared in
+`project`, `lists`, `seed`, `review`, `signoff`, `gold` or `version`) or
+`{"kind":"error","error":{"type":…,"message":…}}`. Exit status `0` is success, `2` a usage
+error, unknown rule or symbol, `3` an invalid model or path. The action contract and
+argument names are declared in
 [`plugin/index.js`](../../../agents/deepseek/plugin/index.js) and exercised by
 `python/tests/pnid_design/test_bridge.py`.
+
+`python -m azoth.plant_data.bridge --action ACTION --args-json JSON|-` is the plant-data
+bridge behind `azoth_plant`, with one `azoth.plant/1` envelope carrying the same success
+and error shapes. Its actions are `streams`, `draft`, `check`, `run`, `note`, `boiler`,
+`kg-build`, `kg-native`, `kg-query`, `kg-eval` and `version`; canonical TOML stays in the
+workspace and queries may return structured JSON. The tests are
+`python/tests/plant_data/test_plant_bridge.py`.
 
 The plugin imports no `@deepseek-ai/*` package: the DSH tool registry accepts a plain tool
 definition, so an absolute-path mount needs no `node_modules`. The engineering logic stays

@@ -41,6 +41,7 @@ export function PnidWorkspace({
   const [pending, setPending] = useState<string | null>(null);
   const [sideCollapsed, setSideCollapsed] = useState(false);
   const [fault, setFault] = useState<string | null>(null);
+  const [projected, setProjected] = useState(false);
   const opening = useRef<HTMLInputElement>(null);
   const importing = useRef<HTMLInputElement>(null);
 
@@ -102,6 +103,9 @@ export function PnidWorkspace({
       setEnvelope(opened.envelope);
       setSelected(null);
       setPending(null);
+      // A sheet projected by the design engine is one-way: edits in this window
+      // change this snapshot, never the design model that produced it.
+      setProjected(text.includes("azoth.design."));
     } catch (error) {
       setFault(String(error));
     }
@@ -118,6 +122,7 @@ export function PnidWorkspace({
       setEnvelope(opened.envelope);
       setSelected(null);
       setPending(null);
+      setProjected(false);
     } catch (error) {
       setFault(String(error));
     }
@@ -133,6 +138,7 @@ export function PnidWorkspace({
       setEnvelope(opened.envelope);
       setSelected(null);
       setPending(null);
+      setProjected(false);
     } catch (error) {
       setFault(String(error));
     }
@@ -243,7 +249,7 @@ export function PnidWorkspace({
       menu: "case",
       run: () => opening.current?.click(),
       enabled: door !== null,
-      hint: "open a native .pnid.toml",
+      hint: "open a native .pnid.toml, including a sheet projected from the design engine",
     },
     {
       id: "pnid-save",
@@ -481,6 +487,11 @@ export function PnidWorkspace({
           {fault}
         </p>
       )}
+      {projected ? (
+        <p className="pnid-snapshot" role="status">
+          Projected design snapshot — edits here do not write back to the design model.
+        </p>
+      ) : null}
       <div className={`pnid-body${sideCollapsed ? " side-collapsed" : ""}`}>
         {envelope === null ? (
           <p className="pnid-hint">The P&ID editor needs the browser module.</p>
