@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 136" width="120" height="136"
+     color="#343a46" fill="none" stroke="currentColor" stroke-width="2.2"
+     data-symbol="equipment/sphere"
+     data-anchor-top="60,4" data-anchor-bottom="60,132" data-anchor-side="116,60" data-shell="16,16,104,104">
+  <title>Pressure sphere</title>
+  <desc>Pressurized storage for liquefied gases (LPG, butane). Needs relief valves sized for
+        fire, a fire-safe emergency shut-off valve on the bottom outlet, water deluge, and
+        independent high-high level. Legs are drawn to show it is elevated.</desc>
+  <style>
+    /* Standalone preview only. scripts/symbols.py strips this on load; the sheet
+       supplies one copy for the whole drawing. */
+    .pid-bg     { fill: #ffffff; }
+    .pid-fill   { fill: #f7f8fa; }
+    .pid-aid    { opacity: 0.7; }
+    .pid-flange { stroke: currentColor; }
+  </style>
+
+  <circle cx="60" cy="60" r="44" class="pid-fill" fill="#f7f8fa" stroke-width="2.2"/>
+  <path d="M28,90 L22,124 M92,90 L98,124 M44,100 L42,124 M76,100 L78,124" stroke-width="1.4"/>
+  <g data-nozzle="top">
+    <line x1="60" y1="16" x2="60" y2="4"/>
+    <line class="pid-flange" x1="55" y1="4" x2="65" y2="4" stroke-width="2"/>
+  </g>
+  <g data-nozzle="bottom">
+    <line x1="60" y1="104" x2="60" y2="132"/>
+    <line class="pid-flange" x1="55" y1="132" x2="65" y2="132" stroke-width="2"/>
+  </g>
+  <g data-nozzle="side">
+    <line x1="104" y1="60" x2="116" y2="60"/>
+    <line class="pid-flange" x1="116" y1="55" x2="116" y2="65" stroke-width="2"/>
+  </g>
+</svg>

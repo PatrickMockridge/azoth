@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 112" width="96" height="112"
+     color="#343a46" fill="none" stroke="currentColor" stroke-width="2.2"
+     data-symbol="equipment/bin"
+     data-anchor-top="48,4" data-anchor-discharge="48,108" data-shell="12,16,84,88">
+  <title>Bin or hopper</title>
+  <desc>Short-term solids hold-up, usually above a feeder. The cone angle sets whether it
+        flows; a vibrator or air pad helps it. Show the high and low level switches.</desc>
+  <style>
+    /* Standalone preview only. scripts/symbols.py strips this on load; the sheet
+       supplies one copy for the whole drawing. */
+    .pid-bg     { fill: #ffffff; }
+    .pid-fill   { fill: #f7f8fa; }
+    .pid-aid    { opacity: 0.7; }
+    .pid-flange { stroke: currentColor; }
+  </style>
+
+  <path d="M12,16 L84,16 L84,52 L56,88 L40,88 L12,52 Z" class="pid-fill" fill="#f7f8fa" stroke-width="2.2"/>
+  <g data-nozzle="top">
+    <line x1="48" y1="16" x2="48" y2="4"/>
+    <line class="pid-flange" x1="43" y1="4" x2="53" y2="4" stroke-width="2"/>
+  </g>
+  <g data-nozzle="discharge">
+    <line x1="48" y1="88" x2="48" y2="108"/>
+    <line class="pid-flange" x1="43" y1="108" x2="53" y2="108" stroke-width="2"/>
+  </g>
+</svg>

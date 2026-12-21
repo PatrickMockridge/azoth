@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 104 56" width="104" height="56"
+     color="#343a46" fill="none" stroke="currentColor" stroke-width="2"
+     data-symbol="equipment/pump-screw"
+     data-anchor-suction="4,28" data-anchor-discharge="100,28" data-shell="16,12,88,44">
+  <title>Screw pump, progressing cavity</title>
+  <desc>A rotor turning in an elastomer stator moves cavities of liquid from suction to
+        discharge. Handles viscous liquids and slurries gently. Positive displacement: give
+        it a relief path, and protect it from running dry, which destroys the stator in
+        seconds (a dry-run trip on low suction level or no flow).</desc>
+  <style>
+    /* Standalone preview only. scripts/symbols.py strips this on load; the sheet
+       supplies one copy for the whole drawing. */
+    .pid-bg     { fill: #ffffff; }
+    .pid-fill   { fill: #f7f8fa; }
+    .pid-aid    { opacity: 0.7; }
+    .pid-flange { stroke: currentColor; }
+  </style>
+
+  <rect x="16" y="12" width="72" height="32" rx="6" class="pid-bg" fill="#ffffff"/>
+  <path d="M22,28 Q28,18 34,28 T46,28 T58,28 T70,28 T82,28" stroke-width="1.4"/>
+  <g data-nozzle="suction">
+    <line x1="16" y1="28" x2="4" y2="28"/>
+    <line class="pid-flange" x1="4" y1="23" x2="4" y2="33" stroke-width="2"/>
+  </g>
+  <g data-nozzle="discharge">
+    <line x1="88" y1="28" x2="100" y2="28"/>
+    <line class="pid-flange" x1="100" y1="23" x2="100" y2="33" stroke-width="2"/>
+  </g>
+</svg>

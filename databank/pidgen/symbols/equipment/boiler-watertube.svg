@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 170" width="220" height="170"
+     color="#343a46" fill="none" stroke="currentColor" stroke-width="2.2"
+     data-symbol="equipment/boiler-watertube"
+     data-anchor-air-in="28,96" data-anchor-fuel-in="28,122" data-anchor-pilot-in="28,144" data-anchor-flue-out="218,92"
+     data-shell="10,6,206,160" data-liquid-level="24">
+  <title>Water-tube package boiler (D-type), steam drum and mud drum</title>
+  <desc>Side view of a shop-assembled water-tube boiler. The furnace (firebox) is on the left with
+        the burner on its front wall, under the overhanging drum head: combustion air enters the windbox at air-in and fuel gas the
+        burner at fuel-in, and the pilot gas at pilot-in. Hot gas crosses the generating tube bank on the right and leaves at
+        flue-out for the economizer and stack. The steam drum on top holds the water level and
+        carries the feedwater inlet, steam outlet, safety valves, continuous blowdown, chemical
+        feed and level connections on its heads; the mud drum below takes the bottom blowdown.
+        Draw the steam drum connections as nozzles on its top and heads, and the bottom blowdown
+        on the casing below the mud drum.</desc>
+  <style>
+    /* Standalone preview only. scripts/symbols.py strips this on load; the sheet
+       supplies one copy for the whole drawing. */
+    .pid-bg     { fill: #ffffff; }
+    .pid-fill   { fill: #f7f8fa; }
+    .pid-aid    { opacity: 0.7; }
+    .pid-flange { stroke: currentColor; }
+  </style>
+
+  <rect x="36" y="36" width="164" height="124" class="pid-fill" fill="#f7f8fa"/>
+  <path d="M22,8 L192,8 A12,16 0 0 1 192,40 L22,40 A12,16 0 0 1 22,8 Z" class="pid-fill" fill="#f7f8fa"/>
+  <path d="M136,128 L184,128 A9,11 0 0 1 184,150 L136,150 A9,11 0 0 1 136,128 Z" fill="#ffffff" class="pid-bg"/>
+  <line x1="114" y1="40" x2="114" y2="144" stroke-width="1.6"/>
+  <g stroke-width="1.1">
+    <line x1="132" y1="40" x2="132" y2="128"/>
+    <line x1="141" y1="40" x2="141" y2="128"/>
+    <line x1="150" y1="40" x2="150" y2="128"/>
+    <line x1="159" y1="40" x2="159" y2="128"/>
+    <line x1="168" y1="40" x2="168" y2="128"/>
+    <line x1="177" y1="40" x2="177" y2="128"/>
+    <line x1="186" y1="40" x2="186" y2="128"/>
+  </g>
+  <g stroke-width="0.9" stroke-dasharray="5,4" class="pid-aid">
+    <line x1="18" y1="24" x2="196" y2="24"/>
+  </g>
+  <path d="M44,112 C60,100 84,101 108,112 C84,123 60,124 44,112 Z" stroke-width="1.4"/>
+  <path d="M44,112 C56,107 70,107 86,112 C70,117 56,117 44,112 Z" stroke-width="1"/>
+  <rect x="36" y="88" width="8" height="62" stroke-width="1.6" class="pid-bg" fill="#ffffff"/>
+  <g data-nozzle="air-in">
+    <line x1="36" y1="96" x2="28" y2="96"/>
+    <line class="pid-flange" x1="28" y1="91" x2="28" y2="101" stroke-width="2.2"/>
+  </g>
+  <g data-nozzle="fuel-in">
+    <line x1="36" y1="122" x2="28" y2="122"/>
+    <line class="pid-flange" x1="28" y1="117" x2="28" y2="127" stroke-width="2.2"/>
+  </g>
+  <g data-nozzle="pilot-in">
+    <line x1="36" y1="144" x2="28" y2="144"/>
+    <line class="pid-flange" x1="28" y1="139" x2="28" y2="149" stroke-width="2.2"/>
+  </g>
+  <g data-nozzle="flue-out">
+    <line x1="200" y1="92" x2="218" y2="92"/>
+    <line class="pid-flange" x1="218" y1="87" x2="218" y2="97" stroke-width="2.2"/>
+  </g>
+</svg>

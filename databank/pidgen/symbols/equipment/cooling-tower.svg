@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 212" width="200" height="212"
+     color="#343a46" fill="none" stroke="currentColor" stroke-width="2"
+     data-symbol="equipment/cooling-tower"
+     data-anchor-water-in="196,86" data-anchor-water-out="196,190" data-anchor-makeup="4,180"
+     data-anchor-blowdown="100,208" data-anchor-signal="161,37" data-shell="14,62,186,200">
+  <title>Cooling tower, induced draft, counterflow</title>
+  <desc>Warm water enters the spray header, falls through the fill against air drawn up by the
+        fan, and collects in the basin. Drawn as P&amp;IDs show it: fan stack with the fan, gearbox
+        and a motor outside the stack on a drive shaft; drift eliminators above the spray header;
+        fill; air inlet louvres on both sides; and the cold water basin. The basin needs makeup on
+        level control, blowdown to hold the cycles of concentration, an overflow, a drain and
+        chemical treatment. Show the fan's vibration trip. The signal anchor is the fan motor.</desc>
+  <style>
+    /* Standalone preview only. scripts/symbols.py strips this on load; the sheet
+       supplies one copy for the whole drawing. */
+    .pid-bg     { fill: #ffffff; }
+    .pid-fill   { fill: #f7f8fa; }
+    .pid-aid    { opacity: 0.7; }
+    .pid-flange { stroke: currentColor; }
+  </style>
+
+  <!-- casing and cold water basin -->
+  <rect x="20" y="62" width="160" height="106" class="pid-bg" fill="#ffffff"/>
+  <rect x="14" y="168" width="172" height="32" class="pid-bg" fill="#ffffff"/>
+  <line x1="18" y1="176" x2="182" y2="176" stroke-width="1" stroke-dasharray="6 4"/>
+  <!-- fan stack, fan, gearbox, drive shaft and motor -->
+  <path d="M62,62 L68,24 L132,24 L138,62" class="pid-bg" fill="#ffffff"/>
+  <line x1="76" y1="40" x2="124" y2="40" stroke-width="2.6"/>
+  <circle cx="100" cy="40" r="3" fill="currentColor" stroke="none"/>
+  <rect x="95" y="44" width="10" height="8" stroke-width="1.4"/>
+  <line x1="105" y1="48" x2="152" y2="48" stroke-width="1.4"/>
+  <circle cx="161" cy="48" r="11" class="pid-bg" fill="#ffffff" stroke-width="1.6"/>
+  <text x="161" y="53" font-size="13" text-anchor="middle" fill="currentColor" stroke="none" font-family="Arial">M</text>
+  <!-- drift eliminators -->
+  <path d="M24,70 L32,76 L40,70 L48,76 L56,70 L64,76 L72,70 L80,76 L88,70 L96,76 L104,70 L112,76 L120,70 L128,76 L136,70 L144,76 L152,70 L160,76 L168,70 L176,76" stroke-width="1"/>
+  <!-- spray header and nozzles -->
+  <line x1="28" y1="86" x2="180" y2="86" stroke-width="1.6"/>
+  <path d="M44,86 L40,94 L48,94 Z M76,86 L72,94 L80,94 Z M108,86 L104,94 L112,94 Z M140,86 L136,94 L144,94 Z M168,86 L164,94 L172,94 Z" stroke-width="1"/>
+  <!-- fill -->
+  <path d="M28,104 L172,104 L172,140 L28,140 Z" stroke-width="1"/>
+  <path d="M28,104 L64,140 M64,104 L100,140 M100,104 L136,140 M136,104 L172,140 M64,104 L28,140 M100,104 L64,140 M136,104 L100,140 M172,104 L136,140" stroke-width="0.8"/>
+  <!-- air inlet louvres -->
+  <path d="M20,146 L30,152 M20,154 L30,160 M20,162 L30,168 M180,146 L170,152 M180,154 L170,160 M180,162 L170,168" stroke-width="1"/>
+  <!-- nozzles -->
+  <g data-nozzle="water-in">
+    <line x1="180" y1="86" x2="196" y2="86"/>
+    <line class="pid-flange" x1="196" y1="81" x2="196" y2="91" stroke-width="2"/>
+  </g>
+  <g data-nozzle="water-out">
+    <line x1="186" y1="190" x2="196" y2="190"/>
+    <line class="pid-flange" x1="196" y1="185" x2="196" y2="195" stroke-width="2"/>
+  </g>
+  <g data-nozzle="makeup">
+    <line x1="14" y1="180" x2="4" y2="180"/>
+    <line class="pid-flange" x1="4" y1="175" x2="4" y2="185" stroke-width="2"/>
+  </g>
+  <g data-nozzle="blowdown">
+    <line x1="100" y1="200" x2="100" y2="208"/>
+    <line class="pid-flange" x1="95" y1="208" x2="105" y2="208" stroke-width="2"/>
+  </g>
+</svg>

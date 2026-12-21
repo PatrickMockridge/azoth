@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 56" width="48" height="56"
+     color="#343a46" fill="none" stroke="currentColor" stroke-width="1.6"
+     data-symbol="valves/vacuum-breaker"
+     data-anchor-inlet="24,4" data-anchor-outlet="24,52" data-anchor-dir-inlet="up" data-anchor-dir-outlet="down">
+  <title>Vacuum breaker</title>
+  <desc>A check valve that opens to atmosphere, or to blanket gas, when the system pressure
+        falls below it. It stops steam-heated exchangers stalling and flooding when the
+        steam condenses, and stops vessels collapsing when they cool down after steam-out.
+        Air enters from the top.</desc>
+  <style>
+    /* Standalone preview only. scripts/symbols.py strips this on load; the sheet
+       supplies one copy for the whole drawing. */
+    .pid-bg     { fill: #ffffff; }
+    .pid-fill   { fill: #f7f8fa; }
+    .pid-aid    { opacity: 0.7; }
+    .pid-flange { stroke: currentColor; }
+  </style>
+
+  <line x1="24" y1="4" x2="24" y2="8"/>
+  <line x1="24" y1="48" x2="24" y2="52"/>
+  <path d="M13,8 L35,8 L24,28 Z" class="pid-bg" fill="#ffffff"/>
+  <path d="M13,48 L35,48 L24,28 Z" class="pid-bg" fill="#ffffff"/>
+  <line x1="24" y1="28" x2="28" y2="35" stroke-width="2.6"/>
+</svg>

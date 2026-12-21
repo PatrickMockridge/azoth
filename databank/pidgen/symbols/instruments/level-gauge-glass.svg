@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 88" width="32" height="88"
+     color="#343a46" fill="none" stroke="currentColor" stroke-width="1.6"
+     data-symbol="instruments/level-gauge-glass"
+     data-anchor-upper="4,20" data-anchor-lower="4,68" data-anchor-drain="16,84" data-anchor-dir-upper="left" data-anchor-dir-lower="left" data-anchor-dir-drain="down">
+  <title>Level gauge (glass)</title>
+  <desc>Gauge glass across two vessel connections, for a local reading independent of the
+        transmitter. Each connection gets a root valve (often with ball checks that close if
+        the glass breaks), and the gauge gets a drain. Make it cover the full range between
+        the alarm and trip levels.</desc>
+  <style>
+    /* Standalone preview only. scripts/symbols.py strips this on load; the sheet
+       supplies one copy for the whole drawing. */
+    .pid-bg     { fill: #ffffff; }
+    .pid-fill   { fill: #f7f8fa; }
+    .pid-aid    { opacity: 0.7; }
+    .pid-flange { stroke: currentColor; }
+  </style>
+
+  <line x1="4" y1="20" x2="12" y2="20"/>
+  <line x1="4" y1="68" x2="12" y2="68"/>
+  <line x1="16" y1="76" x2="16" y2="84"/>
+  <rect x="12" y="12" width="8" height="64" class="pid-bg" fill="#ffffff"/>
+  <line x1="16" y1="16" x2="16" y2="72" stroke-width="1"/>
+</svg>

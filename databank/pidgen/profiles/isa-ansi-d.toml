@@ -1,0 +1,128 @@
+name = "isa-ansi-d"
+description = "Generic US practice: ISA-5.1 instrumentation on ANSI D sheets. Service codes, piping classes and insulation codes are generic placeholders; replace them with the owner's line designation and piping class index."
+hazardous = ["flammable", "toxic", "corrosive"]
+
+[units]
+size = "in"
+pressure = "barg"
+temperature = "C"
+
+[sheet]
+size = "ANSI D"
+width_in = 34
+height_in = 22
+zone_rows = "DCBA"
+zone_cols = 8
+legend_number = "P&ID-000"
+
+[line_number]
+format = "{size}\"-{service}-{seq}-{spec}"
+insulation_suffix = "-{insulation}"
+
+[services]
+P = "Process"
+PL = "Process liquid"
+PG = "Process gas"
+LS = "Low-pressure steam"
+MS = "Medium-pressure steam"
+HS = "High-pressure steam"
+SC = "Steam condensate"
+CWS = "Cooling water supply"
+CWR = "Cooling water return"
+BFW = "Boiler feed water"
+PW = "Process water"
+DW = "Demineralized water"
+N = "Nitrogen"
+IA = "Instrument air"
+PA = "Plant air"
+FG = "Fuel gas"
+FL = "Flare"
+VT = "Vent"
+CD = "Closed drain"
+OD = "Open drain"
+CH = "Chemical"
+BD = "Boiler blowdown"
+CA = "Combustion air"
+FLG = "Flue gas"
+RW = "Raw water"
+CBD = "Cooling tower blowdown"
+
+[specs]
+
+[specs.A1A]
+description = "Carbon steel, Class 150, 1.5 mm CA"
+material = "CS"
+class = 150
+
+[specs.A3A]
+description = "Carbon steel, Class 300, 1.5 mm CA"
+material = "CS"
+class = 300
+
+[specs.A6A]
+description = "Carbon steel, Class 600, 1.5 mm CA"
+material = "CS"
+class = 600
+
+[specs.B1A]
+description = "316L stainless steel, Class 150"
+material = "SS316L"
+class = 150
+
+[specs.B3A]
+description = "316L stainless steel, Class 300"
+material = "SS316L"
+class = 300
+
+[specs.S1A]
+description = "Carbon steel, Class 150, steam and condensate"
+material = "CS"
+class = 150
+
+[specs.S3A]
+description = "Carbon steel, Class 300, steam and condensate"
+material = "CS"
+class = 300
+
+[specs.W1A]
+description = "Carbon steel, Class 150, water services"
+material = "CS"
+class = 150
+
+[specs.G1A]
+description = "Stainless steel, Class 150, gas utilities (N2, air)"
+material = "SS304"
+class = 150
+
+[specs.D1A]
+description = "Carbon steel ductwork, combustion air and flue gas, near atmospheric"
+material = "CS"
+class = 150
+
+[specs.V1A]
+description = "PVC-U Schedule 80, solvent welded, chemical service (hypochlorite, inhibitors)"
+material = "PVC"
+class = 150
+
+[insulation]
+IH = "Heat conservation"
+IP = "Personnel protection"
+IC = "Cold insulation"
+ET = "Electric traced and insulated"
+ST = "Steam traced and insulated"
+J = "Jacketed"
+
+[policy]
+cv_station = "full"
+cv_bypass_max_size_in = 6
+dbb_hazards = ["flammable", "toxic", "corrosive"]
+dbb_min_class = 600
+
+[policy.block_valve]
+default = "gate"
+small_bore = "ball"
+small_bore_max_in = 1.5
+
+[policy.vent_drain_end]
+line = "cap"
+equipment = "blind"

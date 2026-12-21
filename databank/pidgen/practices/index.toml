@@ -1,0 +1,783 @@
+schema_version = 1
+
+[[topic]]
+file = "columns.md"
+title = "Columns (COL)"
+rules = ["COL-01", "COL-02", "COL-03", "COL-04", "COL-05"]
+
+[[topic]]
+file = "control-valves.md"
+title = "Control valves (CV)"
+rules = ["CV-01", "CV-02", "CV-03", "CV-04", "CV-05", "CV-06"]
+
+[[topic]]
+file = "exchangers.md"
+title = "Heat exchangers (HX)"
+rules = ["HX-01", "HX-02", "HX-03", "HX-04", "HX-05"]
+
+[[topic]]
+file = "instruments.md"
+title = "Instruments (INS)"
+rules = ["INS-01", "INS-02", "INS-03", "INS-04", "INS-05", "INS-06", "INS-07"]
+
+[[topic]]
+file = "isolation.md"
+title = "Isolation (ISO)"
+rules = ["ISO-01", "ISO-02", "ISO-03", "ISO-04", "ISO-05"]
+
+[[topic]]
+file = "lines.md"
+title = "Lines (LIN)"
+rules = ["LIN-01", "LIN-02", "LIN-03", "LIN-04", "LIN-05", "LIN-06"]
+
+[[topic]]
+file = "process-system.md"
+title = "Process system rules (SYS)"
+rules = ["SYS-01", "SYS-02", "SYS-03", "SYS-04", "SYS-05", "SYS-06", "SYS-07"]
+
+[[topic]]
+file = "pumps.md"
+title = "Pumps (PMP)"
+rules = ["PMP-01", "PMP-02", "PMP-03", "PMP-04", "PMP-05", "PMP-06", "PMP-07"]
+
+[[topic]]
+file = "relief.md"
+title = "Pressure relief (REL)"
+rules = ["REL-01", "REL-02", "REL-03", "REL-04", "REL-05", "REL-06"]
+
+[[topic]]
+file = "steam-condensate.md"
+title = "Steam and condensate (STM)"
+rules = ["STM-01", "STM-02", "STM-03", "STM-04", "STM-05", "STM-06"]
+
+[[topic]]
+file = "traits.md"
+title = "Trait rules (TR)"
+rules = ["TR-01", "TR-02", "TR-03", "TR-04", "TR-05", "TR-06", "TR-07", "TR-08", "TR-09", "TR-10", "TR-11", "TR-12", "TR-13", "TR-14", "TR-21", "TR-15", "TR-16", "TR-17", "TR-18", "TR-19", "TR-20"]
+
+[[topic]]
+file = "utilities.md"
+title = "Utility connections (UTL)"
+rules = ["UTL-01", "UTL-02", "UTL-03"]
+
+[[topic]]
+file = "valve-selection.md"
+title = "Valve selection (VLV)"
+rules = ["VLV-01", "VLV-02", "VLV-03", "VLV-04", "VLV-05", "VLV-06", "VLV-07", "VLV-08", "VLV-09"]
+
+[[topic]]
+file = "vents-drains.md"
+title = "Vents and drains (VD)"
+rules = ["VD-01", "VD-02", "VD-03", "VD-04"]
+
+[[topic]]
+file = "vessels.md"
+title = "Vessels and drums (VSL)"
+rules = ["VSL-01", "VSL-02", "VSL-03", "VSL-04"]
+
+[[rule]]
+id = "COL-01"
+topic = "columns.md"
+title = "Column pressure is controlled by a named scheme"
+check = "review"
+why = "Pressure sets every tray's temperature and the relative volatility, so a column whose pressure wanders cannot hold either product on spec. Each scheme has known failure modes. Naming it tells the reviewer which ones to check."
+
+[[rule]]
+id = "COL-02"
+topic = "columns.md"
+title = "Column nozzles name their trays"
+check = "auto"
+why = "Feed tray location decides separation. A reviewer checks it against the simulation, and the piping designer needs it to place the nozzle."
+
+[[rule]]
+id = "COL-03"
+topic = "columns.md"
+title = "Differential pressure across the column"
+check = "auto"
+why = "Rising differential pressure is the first sign of flooding or fouling, well before the products go off spec."
+
+[[rule]]
+id = "COL-04"
+topic = "columns.md"
+title = "A temperature profile"
+check = "auto"
+why = "The temperature profile is how operators see where the separation is happening. A single control tray thermowell cannot show a profile that has moved."
+
+[[rule]]
+id = "COL-05"
+topic = "columns.md"
+title = "The column, condenser, drum and reboiler are one relief system"
+check = "review"
+why = "The governing relief cases (loss of cooling, loss of reflux, reboiler failure) act on the whole loop at once. Relief devices scattered across it make the sizing harder to check and may not see the case that governs."
+
+[[rule]]
+id = "CV-01"
+topic = "control-valves.md"
+title = "Every control valve has a fail position, chosen from the safe state"
+check = "auto"
+why = "Instrument air, power and signals all fail eventually, and the fail position is the valve's last command. A wrong choice can turn a utility outage into a release."
+
+[[rule]]
+id = "CV-02"
+topic = "control-valves.md"
+title = "Block valves, and a bypass where the process must keep running"
+check = "auto"
+why = "A control valve without isolation can only be maintained by shutting the unit down. But a bypass is also a path for uncontrolled flow, so it must exist only where an operator can control the process safely by hand."
+
+[[rule]]
+id = "CV-03"
+topic = "control-valves.md"
+title = "Bleed or drain between the block valves"
+check = "auto"
+why = "Once the station is blocked in, liquid and pressure are still trapped in the control valve body and the spool. Without a bleed, the first loosened flange is how the station gets depressurized, toward the fitter. The bleed also proves both blocks are holding."
+
+[[rule]]
+id = "CV-04"
+topic = "control-valves.md"
+title = "Never bypass a safety-instrumented valve without a car seal"
+check = "auto"
+why = "An open bypass silently removes the protection layer that the hazard analysis took credit for. IEC 61511 requires bypassing to be controlled and visible."
+
+[[rule]]
+id = "CV-05"
+topic = "control-valves.md"
+title = "Show the accessories the loop depends on"
+check = "review"
+why = "These accessories change how the valve fails and how it is tested, so operators and the SIS designer need to see them."
+
+[[rule]]
+id = "CV-06"
+topic = "control-valves.md"
+title = "The bypass is sized and rated like the control valve"
+check = "review"
+why = "An undersized bypass cannot carry the process while the control valve is out. A bypass rated for the downstream class can be overpressured from upstream."
+
+[[rule]]
+id = "HX-01"
+topic = "exchangers.md"
+title = "Each side states its fluid and design conditions"
+check = "review"
+why = "Tube rupture, thermal relief and material selection all depend on which fluid is where. A reviewer cannot check them from a symbol."
+
+[[rule]]
+id = "HX-02"
+topic = "exchangers.md"
+title = "A kettle reboiler controls its level on the overflow side"
+check = "review"
+why = "The weir keeps the bundle covered whatever the product rate. Controlling the column sump level instead leaves the overflow compartment uncontrolled: it can drain the bottoms pumps or back up over the weir."
+
+[[rule]]
+id = "HX-03"
+topic = "exchangers.md"
+title = "Large steam users drain condensate through a level-controlled pot"
+check = "review"
+why = "At low duty the steam pressure in the exchanger falls below the condensate back-pressure, a trap cannot discharge, and condensate backs up into the bundle (stall, STM-05). A controlled pot keeps the bundle drained at every load."
+
+[[rule]]
+id = "HX-04"
+topic = "exchangers.md"
+title = "Condensers vent what does not condense"
+check = "review"
+why = "Non-condensables collect on the condensing surface and blanket it. Duty falls and column pressure rises with no obvious cause."
+
+[[rule]]
+id = "HX-05"
+topic = "exchangers.md"
+title = "Air coolers show fan control and status"
+check = "review"
+why = "Air coolers lose a large part of their duty on a hot day and over-cool on a cold one. The duty control is part of the process control scheme."
+
+[[rule]]
+id = "INS-01"
+topic = "instruments.md"
+title = "Every instrument tag is a valid ISA-5.1 identification"
+check = "auto"
+why = "- The letters tell an operator what the device does before they read anything else. - Every downstream list relies on parsing them: the instrument index, the loop drawings and the DEXPI file."
+
+[[rule]]
+id = "INS-02"
+topic = "instruments.md"
+title = "Tags are unique across the set"
+check = "auto"
+why = "If two devices share a tag, then work permits, calibration records and alarm responses all go to the wrong device half the time."
+
+[[rule]]
+id = "INS-03"
+topic = "instruments.md"
+title = "Root valve at every pressure, level, analyzer and DP process connection"
+check = "auto"
+why = "The instrument must come out for calibration or replacement while the line stays full and pressurized."
+
+[[rule]]
+id = "INS-04"
+topic = "instruments.md"
+title = "Temperature elements go in thermowells"
+check = "auto"
+why = "The well is the pressure barrier. Without one, the element cannot be removed from a live line, and a broken element opens a leak."
+
+[[rule]]
+id = "INS-05"
+topic = "instruments.md"
+title = "Control loops are complete"
+check = "auto"
+why = "A loop missing any part either doesn't work or isn't drawn the way it works. Either way, the operator is misled."
+
+[[rule]]
+id = "INS-06"
+topic = "instruments.md"
+title = "Safety instrumented functions are independent of the control system"
+check = "auto"
+why = "If one transmitter feeds both the control loop and the trip, its failure causes the upset and also disables the protection against it. This is a common-cause failure, and the hazard analysis did not allow for it."
+
+[[rule]]
+id = "INS-07"
+topic = "instruments.md"
+title = "Show alarms and trips with their action"
+check = "review"
+why = "The P&ID is where operators and the hazard review see what protects what."
+
+[[rule]]
+id = "ISO-01"
+topic = "isolation.md"
+title = "Provide isolation for everything maintained while the plant runs"
+check = "review"
+why = "Without its own isolation, the item can only be maintained by shutting down and draining the system around it. Shutdowns cost money, and people work around them unsafely."
+
+[[rule]]
+id = "ISO-02"
+topic = "isolation.md"
+title = "Positive isolation for vessel entry and hot work"
+check = "review"
+why = "Valves are not a barrier for confined-space entry: they leak. A blind is a solid plate that cannot leak through."
+
+[[rule]]
+id = "ISO-03"
+topic = "isolation.md"
+title = "Double block and bleed where one valve is not enough"
+check = "review"
+why = "A single valve fails silently. With DBB, an upstream leak drains through the open bleed instead of reaching the work. The bleed also shows whether isolation is holding before anyone breaks a flange."
+
+[[rule]]
+id = "ISO-04"
+topic = "isolation.md"
+title = "Block valve and blind at every battery limit"
+check = "auto"
+why = "The battery limit is where responsibility changes hands, and where the unit is cut off from the rest of the site for a turnaround. The blind gives positive isolation without draining the header."
+
+[[rule]]
+id = "ISO-05"
+topic = "isolation.md"
+title = "Show the normal position of valves that matter"
+check = "review"
+why = "Operators read the P&ID for the line-up. An unmarked valve is assumed open, and a wrong line-up is a leading cause of releases."
+
+[[rule]]
+id = "LIN-01"
+topic = "lines.md"
+title = "Every line has complete, valid data"
+check = "auto"
+why = "Many documents take the line number from the P&ID: - the line list - the isometrics - the material take-off - the hydrotest packs A gap or an unknown class on the P&ID becomes a gap or an unknown class in all of them."
+
+[[rule]]
+id = "LIN-02"
+topic = "lines.md"
+title = "Every line starts and ends somewhere real"
+check = "auto"
+why = "A dangling line is either a drafting error or a process connection that nobody has designed."
+
+[[rule]]
+id = "LIN-03"
+topic = "lines.md"
+title = "Line numbers are unique"
+check = "auto"
+why = "The line list holds one row per number, so two lines with one number make that row wrong."
+
+[[rule]]
+id = "LIN-04"
+topic = "lines.md"
+title = "A spec break wherever the piping class changes"
+check = "auto"
+why = "The class change has to sit at a definite flange or valve. If it does not, nobody knows which flange rating, gasket or bolting goes where. The higher-rated side also has to extend through the isolation valve that holds it back."
+
+[[rule]]
+id = "LIN-05"
+topic = "lines.md"
+title = "A reducer wherever the size changes"
+check = "auto"
+why = "The reducer is real pipe. The material take-off and the pressure drop both depend on it. At pump suctions, its type also matters (PMP-06)."
+
+[[rule]]
+id = "LIN-06"
+topic = "lines.md"
+title = "Flow direction and routing notes"
+check = "review"
+why = "Piping designers lay out the pipe from the P&ID, and the P&ID is the only place these requirements are written down."
+
+[[rule]]
+id = "SYS-01"
+topic = "process-system.md"
+title = "Every inventory is controlled"
+check = "auto"
+why = "An uncontrolled level drifts until a vessel overfills into a vapour line or drains a pump dry. An uncontrolled pressure drifts until the relief valve lifts. Each inventory is a degree of freedom; leaving one free means the process runs away from its design point."
+
+[[rule]]
+id = "SYS-02"
+topic = "process-system.md"
+title = "Every overpressure cause has a safeguard"
+check = "review"
+why = "A relief valve is sized for one case. A set that shows a PSV but never asked which case it serves gives false comfort: the governing case is often not the obvious one."
+
+[[rule]]
+id = "SYS-03"
+topic = "process-system.md"
+title = "Fail positions agree with each other"
+check = "review"
+why = "Each fail position is chosen valve by valve (CV-01), but a unit is safe only if the choices agree. Steam that fails open while feed fails closed boils the column dry and lifts the relief valve."
+
+[[rule]]
+id = "SYS-04"
+topic = "process-system.md"
+title = "Start-up, shutdown and maintenance connections"
+check = "review"
+why = "A plant spends hours being made safe for every hour of maintenance. Connections that are not on the P&ID are made later with hoses and temporary pipe, which is where many releases happen."
+
+[[rule]]
+id = "SYS-05"
+topic = "process-system.md"
+title = "Each safety trip is complete and independent"
+check = "auto"
+why = "A trip that shares its transmitter with the control loop fails with it: the failure that causes the hazard also blinds the protection."
+
+[[rule]]
+id = "SYS-06"
+topic = "process-system.md"
+title = "Every product can be sampled"
+check = "auto"
+why = "Off-spec product is found by sampling. A product line with no sample point is sampled at the tank, after the damage is done."
+
+[[rule]]
+id = "SYS-07"
+topic = "process-system.md"
+title = "Every equipment item belongs to a family"
+check = "auto"
+why = "The family gives the item its rules. An item the rulebook does not know passes every family check by default, which looks like a clean bill of health when it is no check at all."
+
+[[rule]]
+id = "PMP-01"
+topic = "pumps.md"
+title = "Suction block valve on every pump"
+check = "auto"
+why = "You cannot take a pump out for maintenance while its suction is open to a vessel that is full of liquid and still running."
+
+[[rule]]
+id = "PMP-02"
+topic = "pumps.md"
+title = "Discharge check valve, then block valve"
+check = "auto"
+why = "- The check valve stops reverse flow from the header or the running spare. Reverse flow spins the idle pump backward and can drain the system. - Putting the check valve inside the block valve lets you isolate and service the check valve itself without shutting down the header."
+
+[[rule]]
+id = "PMP-03"
+topic = "pumps.md"
+title = "Suction strainer"
+check = "auto"
+why = "- New piping is full of weld slag and debris, and the first run through a centrifugal impeller destroys the impeller and the seals. - PD pumps have close running clearances and are damaged by solids at any time, not only at startup."
+
+[[rule]]
+id = "PMP-04"
+topic = "pumps.md"
+title = "Relief on every PD pump discharge"
+check = "auto"
+why = "A PD pump moves a fixed volume per stroke whatever the pressure. Against a closed valve, the pressure rises until the pump, its driver or the piping fails. Returning to the source instead of the suction line keeps the recirculating liquid from heating up in a closed loop."
+
+[[rule]]
+id = "PMP-05"
+topic = "pumps.md"
+title = "Minimum-flow protection where the pump can run below its minimum flow"
+check = "auto"
+why = "At low flow, the pump's energy turns into heat in the casing. The liquid flashes, the pump recirculates internally, and the bearings and seals fail."
+
+[[rule]]
+id = "PMP-06"
+topic = "pumps.md"
+title = "Eccentric reducer flat-on-top at the pump suction"
+check = "auto"
+why = "A concentric reducer leaves a high pocket at the top of the larger pipe. Vapor collects there and is drawn into the eye of the impeller as a slug, which causes cavitation and vapor lock."
+
+[[rule]]
+id = "PMP-07"
+topic = "pumps.md"
+title = "Discharge pressure gauge between the pump and the check valve"
+check = "auto"
+why = "This is the only reading that tells an operator whether the pump is actually making head: - a dead-headed pump - a pump running backward - a pump that has lost its prime Downstream of the check valve, the header pressure from other pumps hides it."
+
+[[rule]]
+id = "REL-01"
+topic = "relief.md"
+title = "Every pressure-containing item has a stated relief path"
+check = "auto"
+why = "Credible overpressure scenarios include: - a blocked outlet - a control valve failing open - fire - thermal expansion - exchanger tube rupture - loss of cooling or reflux Code requires protection against every credible scenario, and a blank on the drawing is how a scenario gets missed."
+
+[[rule]]
+id = "REL-02"
+topic = "relief.md"
+title = "Nothing can close between a relief valve and what it protects, or on its outlet, unless locked open"
+check = "auto"
+why = "A closed inlet block turns the relief valve into decoration. A closed outlet block creates back pressure that stops the relief valve opening. The car seal or lock makes opening the valve a deliberate, recorded act."
+
+[[rule]]
+id = "REL-03"
+topic = "relief.md"
+title = "Discharge to a safe location"
+check = "auto"
+why = "A relief event releases the full contents at the worst possible moment, and an open discharge of a hazardous fluid puts it where people are."
+
+[[rule]]
+id = "REL-04"
+topic = "relief.md"
+title = "Thermal relief on liquid-full sections that can be blocked in and heated"
+check = "review"
+why = "A trapped liquid gains pressure very quickly with temperature, often several bar per \u00b0C, and splits flanges and valve bodies."
+
+[[rule]]
+id = "REL-05"
+topic = "relief.md"
+title = "Telltale between a rupture disc and its relief valve"
+check = "auto"
+why = "A pinhole or a burst disc lets pressure build up behind it, unseen. That pressure raises the effective burst pressure of the disc, and the PSV no longer protects at its set pressure. The telltale shows the leak."
+
+[[rule]]
+id = "REL-06"
+topic = "relief.md"
+title = "Keep inlet losses low, and spare where the relief valve must be maintained online"
+check = "review"
+why = "A high inlet loss makes the valve chatter, which destroys its seat. Taking the only relief valve out leaves the equipment unprotected."
+
+[[rule]]
+id = "STM-01"
+topic = "steam-condensate.md"
+title = "Drain the steam mains at every place condensate collects"
+check = "review"
+why = "Condensate runs along the bottom of the pipe and collects at low points and closed valves. A small tee at the bottom of the pipe lets most of it run past, and a pocket catches it."
+
+[[rule]]
+id = "STM-02"
+topic = "steam-condensate.md"
+title = "Trap each steam user on its own"
+check = "auto"
+why = "Two users never have exactly the same pressure drop. The one with the lower drop sends steam through to the shared trap and holds its condensate back from the other, which then floods and loses capacity. This is called short circuiting."
+
+[[rule]]
+id = "STM-03"
+topic = "steam-condensate.md"
+title = "Trap station: isolate, protect, and make it testable"
+check = "auto"
+why = "- The block valves let the trap be replaced without shutting off the steam to the user. - The strainer stops pipe scale from holding the trap's seat open. - The test point is how you find a failed trap."
+
+[[rule]]
+id = "STM-04"
+topic = "steam-condensate.md"
+title = "Choose the trap type for the duty"
+check = "review"
+why = "Traps differ in how they react to changing load and pressure, to air and to water hammer. The wrong type either holds water in the user or lets steam through."
+
+[[rule]]
+id = "STM-05"
+topic = "steam-condensate.md"
+title = "Prevent stall on temperature-controlled exchangers"
+check = "review"
+why = "A trap only discharges when the pressure upstream is higher than the pressure downstream. A stalled exchanger loses heat transfer, hammers and corrodes."
+
+[[rule]]
+id = "STM-06"
+topic = "steam-condensate.md"
+title = "Check valve after traps that lift or join a common return"
+check = "review"
+why = "When the steam to the user is shut off, condensate in the header drains back through the trap and floods the user."
+
+[[rule]]
+id = "TR-01"
+topic = "traits.md"
+title = "A liquid level has alarms and a local gauge"
+check = "auto"
+why = "The alarm gives the operator time to act before the level reaches a trip or a relief. The gauge is the independent check on the transmitter, used every time the transmitter is in doubt."
+
+[[rule]]
+id = "TR-02"
+topic = "traits.md"
+title = "A vessel that feeds a pump trips the pump on low-low level"
+check = "auto"
+why = "A centrifugal pump that loses suction runs dry in seconds. The mechanical seal overheats and fails, and the vessel inventory leaks out of the failed seal, often as a flammable spray. The level controller cannot prevent this: its own failure is a common cause."
+
+[[rule]]
+id = "TR-03"
+topic = "traits.md"
+title = "A gas space shows its pressure locally"
+check = "review"
+why = "The operator walking the plant reads the gauge to confirm the control room. The high alarm comes before the relief valve lifts."
+
+[[rule]]
+id = "TR-04"
+topic = "traits.md"
+title = "Heat input is controlled from a process variable"
+check = "auto"
+why = "The duty a process needs changes with feed rate and composition. A fixed steam flow over-boils at low rates, flooding the column, and under-boils at high rates, putting product off spec."
+
+[[rule]]
+id = "TR-05"
+topic = "traits.md"
+title = "Heat input is cut off on high pressure or temperature"
+check = "auto"
+why = "Abnormal heat input is one of the commonest relief cases, and the relief valve then discharges a large flammable load to flare. Cutting the heat removes the cause; the relief valve becomes the last line rather than the first."
+
+[[rule]]
+id = "TR-06"
+topic = "traits.md"
+title = "A cooled item shows its coolant return temperature"
+check = "auto"
+why = "Return temperature shows the duty and the approach to fouling, and a cooling water return that is too hot scales the tubes and breaks the cooling tower's limits."
+
+[[rule]]
+id = "TR-07"
+topic = "traits.md"
+title = "Tube rupture is covered on the low-pressure side"
+check = "auto"
+why = "A ruptured tube puts the high-pressure fluid straight into the low-pressure side. Relief is needed when the low side's corrected hydrotest pressure is below the high side's design pressure. With a hydrotest at 1.3 times design, this means the high side's design pressure is above 1.3 times the low side's (the \"10/13\" rule). A hydrocarbon in a cooling water system also reaches the cooling tower, where it is released."
+
+[[rule]]
+id = "TR-08"
+topic = "traits.md"
+title = "The coolant side of an exchanger has thermal relief if it can be blocked in"
+check = "auto"
+why = "Trapped liquid that is heated expands far more than the pipe; the pressure rises until a gasket or a tube joint fails. Closing both cooling water valves on a condenser in service is an ordinary maintenance step."
+
+[[rule]]
+id = "TR-09"
+topic = "traits.md"
+title = "A rotating machine in hazardous service states its seal system"
+check = "auto"
+why = "The seal is the most frequent leak point in a pumping system. The plan decides whether a single seal failure releases to atmosphere or to a contained barrier."
+
+[[rule]]
+id = "TR-10"
+topic = "traits.md"
+title = "A positive displacement machine relieves its discharge"
+check = "review"
+why = "It delivers its flow against any pressure. Against a closed valve the pressure rises until something breaks."
+
+[[rule]]
+id = "TR-11"
+topic = "traits.md"
+title = "A reacting inventory has independent ways to stop the reaction"
+check = "review"
+why = "A runaway can outpace any relief valve sized for a non-reacting case. The reaction must be stopped, not just vented."
+
+[[rule]]
+id = "TR-12"
+topic = "traits.md"
+title = "A large hazardous inventory can be isolated remotely"
+check = "review"
+why = "In a fire or a leak, nobody can walk up to the manual valve. The inventory then feeds the fire for as long as it lasts."
+
+[[rule]]
+id = "TR-13"
+topic = "traits.md"
+title = "Drains in light-ends service have two valves"
+check = "auto"
+why = "Light ends flash and auto-refrigerate as they leave the valve. Water and hydrates in the drain freeze the valve open, and a single valve cannot then be closed. The second valve, opened first and closed last, is the one that can still be shut."
+
+[[rule]]
+id = "TR-14"
+topic = "traits.md"
+title = "Combustion equipment has a burner management system"
+check = "review"
+why = "Most fired equipment explosions happen at light-off, when fuel accumulates in a firebox with no flame."
+
+[[rule]]
+id = "TR-21"
+topic = "traits.md"
+title = "Fired equipment controls fuel and air together, cross-limited"
+check = "auto"
+why = "Air and fuel move at different speeds. Without the cross-limit, a load increase opens the fuel valve before the air damper catches up and the burner runs fuel-rich, making CO and soot and risking a firebox explosion when air then arrives. An O2 trim alone is far too slow to keep up, and a failed analyzer would set the air flow wrong."
+
+[[rule]]
+id = "TR-15"
+topic = "traits.md"
+title = "Atmospheric storage breathes and cannot overfill"
+check = "review"
+why = "A tank is a thin-walled vessel. It is damaged by a small pressure or vacuum, and overfilling is the leading cause of large tank fires."
+
+[[rule]]
+id = "TR-16"
+topic = "traits.md"
+title = "Vacuum equipment is designed for it"
+check = "review"
+why = "A vessel not designed for vacuum collapses. Air leaking in is also a load on the vacuum system and can make the vapour space flammable."
+
+[[rule]]
+id = "TR-17"
+topic = "traits.md"
+title = "Solids handling is protected against dust explosions and bridging"
+check = "review"
+why = "Combustible dust in an enclosure is an explosion hazard, and solids that bridge stop flow without any instrument showing why."
+
+[[rule]]
+id = "TR-18"
+topic = "traits.md"
+title = "Fouling equipment shows its differential pressure"
+check = "review"
+why = "Differential pressure tells the operator when to clean before flow is lost."
+
+[[rule]]
+id = "TR-19"
+topic = "traits.md"
+title = "Two liquid phases have their own interface control"
+check = "review"
+why = "Water carried with a hydrocarbon product freezes, corrodes and puts product off spec; hydrocarbon carried with water goes to the sewer."
+
+[[rule]]
+id = "TR-20"
+topic = "traits.md"
+title = "Lines that can freeze are traced"
+check = "review"
+why = "A frozen line bursts, and a frozen instrument lead reads a false value."
+
+[[rule]]
+id = "UTL-01"
+topic = "utilities.md"
+title = "Permanent utility connections have a check valve and a block valve"
+check = "auto"
+why = "The block valve isolates the connection. The check valve is the first barrier against backflow when the process pressure rises above the utility pressure."
+
+[[rule]]
+id = "UTL-02"
+topic = "utilities.md"
+title = "Double block and bleed, or a blind, where backflow would be hazardous"
+check = "auto"
+why = "If one check valve fails, the whole utility network is contaminated. With DBB, a leak is visible at the bleed and drains away before it reaches the header."
+
+[[rule]]
+id = "UTL-03"
+topic = "utilities.md"
+title = "Intermittent utilities use hose connections, not hard piping"
+check = "review"
+why = "A hard-piped connection is always available to fail. A hose that is disconnected between uses is a positive break."
+
+[[rule]]
+id = "VLV-01"
+topic = "valve-selection.md"
+title = "Never throttle with a gate valve"
+check = "auto"
+why = "When a gate is partly open, the disc sits in a high-velocity stream. The flow wire-draws the seats and makes the disc vibrate, so the valve no longer shuts off tightly when it is needed."
+
+[[rule]]
+id = "VLV-02"
+topic = "valve-selection.md"
+title = "Throttling valves are globe, or needle in small sizes"
+check = "auto"
+why = "A globe valve's plug moves perpendicular to its seat, so flow changes gradually with stroke and the seat is not cut by flow along its face. A gate or ball valve passes almost all of its flow in the first few percent of opening and gets damaged throttling."
+
+[[rule]]
+id = "VLV-03"
+topic = "valve-selection.md"
+title = "Ball valves: tight quick shutoff, with care about the cavity"
+check = "review"
+why = "A quarter turn closes the valve, and soft seats seal tightly. But the cavity holds liquid when the valve is closed, and liquid expanding with heat can over-pressurize the body."
+
+[[rule]]
+id = "VLV-04"
+topic = "valve-selection.md"
+title = "Butterfly valves for large, low-pressure, clean services"
+check = "review"
+why = "They are compact, light and cheap at large sizes. But the disc stays in the flow path, which raises \u0394P and blocks pigs. A concentric rubber-lined butterfly also does not tolerate heat or hydrocarbons."
+
+[[rule]]
+id = "VLV-05"
+topic = "valve-selection.md"
+title = "Plug valves for dirty, sticky and diverting services"
+check = "review"
+why = "The plug wipes its seat as it turns, so solids cannot pack the seat closed, and there is no pocket for them to collect in."
+
+[[rule]]
+id = "VLV-06"
+topic = "valve-selection.md"
+title = "Diaphragm and pinch valves for corrosive and slurry services"
+check = "review"
+why = "Only the elastomer or lined body touches the fluid. There are no crevices or metal sealing surfaces to erode."
+
+[[rule]]
+id = "VLV-07"
+topic = "valve-selection.md"
+title = "Needle valves 1 in. and smaller"
+check = "auto"
+why = "The long tapered stem gives fine control. But the flow path is tiny, and larger needle valves are neither made nor practical."
+
+[[rule]]
+id = "VLV-08"
+topic = "valve-selection.md"
+title = "Choose the check valve type for the flow and the hazard"
+check = "review"
+why = "A check valve closes only when the flow reverses. How fast and how hard it closes determines whether you get water hammer."
+
+[[rule]]
+id = "VLV-09"
+topic = "valve-selection.md"
+title = "Full-bore isolation where flow or maintenance needs it"
+check = "review"
+why = "A reduced bore adds pressure drop, and gives solids a place to collect."
+
+[[rule]]
+id = "VD-01"
+topic = "vents-drains.md"
+title = "Every vessel-type item has a vent and a drain"
+check = "auto"
+why = "You cannot hydrotest, drain, steam out or purge a vessel that has no top and bottom openings. Doing it through a process nozzle means breaking a process line."
+
+[[rule]]
+id = "VD-02"
+topic = "vents-drains.md"
+title = "High-point vents and low-point drains on lines"
+check = "review"
+why = "Hydrotest needs the air out. Maintenance needs the liquid out."
+
+[[rule]]
+id = "VD-03"
+topic = "vents-drains.md"
+title = "A second barrier on vents and drains in hazardous service"
+check = "auto"
+why = "- The valve is one barrier, and it gets knocked open, vibrates loose or passes when it fails. - The plug turns an operating error into a non-event. - Opening it is also a deliberate step that makes the operator check the line-up."
+
+[[rule]]
+id = "VD-04"
+topic = "vents-drains.md"
+title = "Drains go to the right drain system"
+check = "review"
+why = "Open drains release vapours into the area where people work, and can carry flammables into the sewer, where they can ignite."
+
+[[rule]]
+id = "VSL-01"
+topic = "vessels.md"
+title = "A pump suction nozzle has a vortex breaker"
+check = "review"
+why = "A vortex at the outlet draws vapour into the pump suction long before the level is low, which cavitates the pump and misleads the operator about how much liquid is left."
+
+[[rule]]
+id = "VSL-02"
+topic = "vessels.md"
+title = "A drum that feeds a pump states its elevation"
+check = "review"
+why = "NPSH available comes mostly from static head. A drum set too low is the most expensive mistake in a pumping system to fix after construction."
+
+[[rule]]
+id = "VSL-03"
+topic = "vessels.md"
+title = "A knock-out drum before a compressor trips it on high-high level"
+check = "review"
+why = "Liquid carried into a compressor destroys it, and the casing failure releases the gas inventory."
+
+[[rule]]
+id = "VSL-04"
+topic = "vessels.md"
+title = "Free water has a boot and a draw-off"
+check = "review"
+why = "Water carried with a light hydrocarbon product freezes in valves and puts product off spec; water in a reflux drum returns to the column and upsets it."

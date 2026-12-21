@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 56" width="48" height="56"
+     color="#343a46" fill="none" stroke="currentColor" stroke-width="1.6"
+     data-symbol="fittings/desuperheater"
+     data-anchor-inlet="4,32" data-anchor-outlet="44,32" data-anchor-water="24,4">
+  <title>Desuperheater</title>
+  <desc>Sprays water into superheated steam to bring it near saturation. Needs a straight
+        run after it before the temperature element, and a drain pot: the spray water that
+        does not evaporate collects there.</desc>
+  <style>
+    /* Standalone preview only. scripts/symbols.py strips this on load; the sheet
+       supplies one copy for the whole drawing. */
+    .pid-bg     { fill: #ffffff; }
+    .pid-fill   { fill: #f7f8fa; }
+    .pid-aid    { opacity: 0.7; }
+    .pid-flange { stroke: currentColor; }
+  </style>
+
+  <line x1="4" y1="32" x2="12" y2="32"/>
+  <line x1="36" y1="32" x2="44" y2="32"/>
+  <rect x="12" y="22" width="24" height="20" class="pid-bg" fill="#ffffff"/>
+  <line x1="24" y1="4" x2="24" y2="26"/>
+  <path d="M20,30 L24,26 L28,30 M18,36 L24,30 L30,36" stroke-width="1.2"/>
+</svg>

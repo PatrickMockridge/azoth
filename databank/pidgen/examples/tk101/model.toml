@@ -1,0 +1,551 @@
+schema_version = "0.1"
+project = "Example plant"
+title = "TK-101 Hydrolysate hold tank and transfer pumps"
+profile = "isa-ansi-d"
+notes = ["HPV and LPD per piping specification."]
+holds = ["PSV-101 set pressure and size pending relief study."]
+
+[[fluids]]
+id = "HYD"
+name = "Hydrolysate"
+phase = "liquid"
+hazards = ["corrosive", "hot"]
+
+[[fluids]]
+id = "HYDV"
+name = "Hydrolysate vapour"
+phase = "vapor"
+hazards = ["corrosive", "hot"]
+
+[[fluids]]
+id = "LPS"
+name = "Low-pressure steam, 3.5 barg"
+phase = "steam"
+hazards = ["hot"]
+utility = true
+
+[[fluids]]
+id = "SC"
+name = "Steam condensate"
+phase = "condensate"
+hazards = ["hot"]
+utility = true
+
+[[fluids]]
+id = "N2"
+name = "Nitrogen"
+phase = "gas"
+hazards = ["asphyxiant"]
+utility = true
+
+[[sheets]]
+number = "P&ID-101"
+title = "TK-101 Hold tank and P-101A/B transfer pumps"
+
+[[sheets.revisions]]
+rev = "A"
+date = "2026-12-06"
+description = "Issued for review"
+by = "Claude"
+
+[[equipment]]
+tag = "TK-101"
+kind = "vessel"
+name = "Hydrolysate hold tank"
+contents = "HYD"
+design_p_barg = 3.5
+design_t_c = 150
+material = "SS316L"
+size = "2.4 m ID x 4.0 m T/T"
+relief = "PSV-101"
+sheet = "P&ID-101"
+at = [1200, 1150]
+box = [380, 650]
+
+[[equipment.nozzles]]
+id = "N1"
+side = "up"
+pos = 0.0
+service = "inlet"
+size = 3
+
+[[equipment.nozzles]]
+id = "N2"
+side = "down"
+pos = 0.4
+service = "outlet"
+size = 4
+
+[[equipment.nozzles]]
+id = "N3"
+side = "left"
+pos = 0.75
+service = "coil inlet"
+size = 2
+fluid = "LPS"
+
+[[equipment.nozzles]]
+id = "N4"
+side = "left"
+pos = 1.0
+service = "coil outlet"
+size = 1
+fluid = "SC"
+
+[[equipment.nozzles]]
+id = "N5"
+side = "up"
+pos = 0.55
+service = "relief"
+size = 2
+
+[[equipment.nozzles]]
+id = "N6"
+side = "right"
+pos = 0.1
+service = "recycle return"
+size = 1
+
+[[equipment.nozzles]]
+id = "N7"
+side = "up"
+pos = 0.3
+service = "blanket gas"
+size = 1
+
+[[equipment.nozzles]]
+id = "N10"
+side = "right"
+pos = 0.7
+service = "instrument"
+size = 2
+
+[[equipment.nozzles.items]]
+kind = "tap"
+tag = "LT-101"
+root = "ball"
+
+[[equipment.nozzles]]
+id = "N11"
+side = "left"
+pos = 0.35
+service = "instrument"
+size = 1
+
+[[equipment.nozzles.items]]
+kind = "thermowell"
+tag = "TT-101"
+
+[[equipment.nozzles]]
+id = "N12"
+side = "right"
+pos = 0.25
+service = "instrument"
+size = 1
+
+[[equipment.nozzles.items]]
+kind = "tap"
+tag = "PT-102"
+root = "ball"
+
+[[equipment.nozzles]]
+id = "N13"
+side = "right"
+pos = 0.45
+service = "instrument"
+size = 2
+
+[[equipment.nozzles.items]]
+kind = "tap"
+tag = "LSHH-103"
+root = "ball"
+
+[[equipment.nozzles]]
+id = "M1"
+side = "left"
+pos = 0.6
+service = "manway"
+size = 24
+
+[[equipment.nozzles]]
+id = "N14"
+side = "right"
+pos = 0.9
+service = "instrument"
+size = 2
+
+[[equipment.nozzles.items]]
+kind = "tap"
+tag = "LSLL-104"
+root = "ball"
+
+[[equipment.nozzles]]
+id = "N15"
+side = "down"
+pos = 0.0
+service = "instrument"
+size = 1
+
+[[equipment.nozzles.items]]
+kind = "tap"
+tag = "LG-105"
+root = "ball"
+
+[[equipment.basis]]
+rule = "SYS-01"
+reason = "The vapour space floats on the nitrogen blanket: blanket pressure is set by the regulator at the nitrogen header, PT-102 alarms high, and PSV-101 relieves"
+
+[[equipment.basis]]
+rule = "TR-05"
+reason = "Coil steam is 3.5 barg saturated (about 148 \u00b0C), below the 150 \u00b0C design temperature, so the coil cannot overheat the tank; TIC-101 alarms high and PSV-101 covers overpressure"
+
+[[lines]]
+seq = "1001"
+size = 3
+service = "PL"
+spec = "B1A"
+insulation = "IH"
+fluid = "HYD"
+from = "bl:Feed from hydrolysis reactor R-100"
+to = "TK-101:N1"
+
+[lines.layout]
+start_dir = "right"
+
+[lines.layout.start]
+x = 200
+y = 640
+
+[lines.layout.pin]
+XV-103 = 760
+
+[[lines.items]]
+use = "battery_limit"
+
+[[lines.items]]
+kind = "control_valve"
+tag = "XV-103"
+type = "ball"
+fail = "FC"
+sis = true
+
+[[lines.items.basis]]
+rule = "CV-02"
+reason = "On/off SIS trip valve; tested and maintained at shutdown, so no block valves or bypass"
+
+[[lines]]
+seq = "1009"
+size = 2
+service = "FL"
+spec = "B1A"
+fluid = "HYDV"
+from = "TK-101:N5"
+to = "utility:Flare header"
+
+[lines.layout]
+end_dir = "right"
+
+[lines.layout.end]
+x = 2560
+y = 560
+
+[lines.layout.pin]
+PSV-101 = 190
+
+[[lines.items]]
+use = "psv_station"
+tag = "PSV-101"
+set_pressure_barg = 3.5
+outlet_size = 3
+
+[[lines]]
+seq = "2001"
+size = 2
+service = "LS"
+spec = "S1A"
+insulation = "IP"
+fluid = "LPS"
+from = "utility:LP steam header"
+to = "TK-101:N3"
+
+[lines.layout]
+start_dir = "right"
+
+[lines.layout.start]
+x = 200
+
+[[lines.items]]
+kind = "valve"
+type = "gate"
+role = "block"
+
+[[lines.items]]
+use = "orifice_run"
+fe = "FE-201"
+
+[[lines.items]]
+use = "cv_station"
+tag = "FV-201"
+fail = "FC"
+size = 1
+bypass_seq = "2002"
+
+[[lines]]
+seq = "2003"
+size = 1
+service = "SC"
+spec = "S1A"
+insulation = "IP"
+fluid = "SC"
+from = "TK-101:N4"
+to = "utility:LP condensate return"
+
+[lines.layout]
+end_dir = "left"
+
+[lines.layout.end]
+x = 200
+y = 1560
+
+[[lines.layout.via]]
+x = 985
+
+[[lines.items]]
+use = "trap_station"
+
+[[lines]]
+seq = "3001"
+size = 1
+service = "N"
+spec = "G1A"
+fluid = "N2"
+from = "utility:Nitrogen header"
+to = "TK-101:N7"
+
+[lines.layout]
+start_dir = "right"
+
+[lines.layout.start]
+x = 200
+y = 520
+
+[lines.layout.pin]
+label = 300
+
+[[lines.items]]
+use = "utility_connection"
+
+[[instruments]]
+tag = "LT-101"
+location = "field"
+
+[[instruments]]
+tag = "LIC-101"
+location = "dcs"
+alarms = ["H", "L"]
+at = [1740, 1060]
+
+[[instruments]]
+tag = "TT-101"
+location = "field"
+
+[[instruments]]
+tag = "TIC-101"
+location = "dcs"
+alarms = ["H"]
+at = [800, 900]
+
+[[instruments]]
+tag = "FIC-201"
+location = "dcs"
+at = [600, 1020]
+
+[[instruments]]
+tag = "PT-102"
+location = "field"
+alarms = ["H"]
+
+[[instruments]]
+tag = "LSHH-103"
+location = "sis"
+sis = true
+
+[[instruments]]
+tag = "LSLL-104"
+location = "sis"
+sis = true
+
+[[instruments]]
+tag = "LG-105"
+location = "field"
+
+[[loops]]
+id = "L-101"
+measurement = "LT-101"
+controller = "LIC-101"
+final = ["LV-101"]
+
+[[loops]]
+id = "T-101"
+kind = "cascade"
+measurement = "TT-101"
+controller = "TIC-101"
+final = ["FIC-201"]
+
+[[loops]]
+id = "F-201"
+kind = "cascade"
+measurement = "FT-201"
+controller = "FIC-201"
+final = ["FV-201"]
+master = "T-101"
+
+[[interlocks]]
+id = "I-101"
+causes = ["LSHH-103"]
+effects = ["XV-103"]
+sis = true
+note = "High-high level closes the feed"
+at = [1610, 745]
+
+[[interlocks]]
+id = "I-102"
+causes = ["LSLL-104"]
+effects = ["P-101A", "P-101B"]
+sis = true
+note = "Low-low level stops the transfer pumps"
+at = [1452, 1880]
+
+[[assemblies]]
+use = "vessel_basics"
+equipment = "TK-101"
+
+[assemblies.vent]
+side = "up"
+pos = 1.0
+size = 1
+type = "ball"
+
+[assemblies.drain]
+side = "down"
+pos = 0.8
+size = 2
+type = "ball"
+
+[[assemblies]]
+use = "pump_set"
+tags = ["P-101A", "P-101B"]
+name = "Hydrolysate transfer pump"
+contents = "HYD"
+driver = "motor 7.5 kW"
+size = "20 m3/h @ 35 m"
+min_flow_risk = true
+sheet = "P&ID-101"
+at = [[1620, 1960], [1960, 1960]]
+from = "TK-101:N2"
+to = "bl:Product to storage tank TK-200"
+suction_nozzle = 3
+discharge_nozzle = 2
+gauges = ["PI-104A", "PI-104B"]
+seal_plan = "API 682 Plan 11"
+
+[assemblies.suction]
+seq = "1002"
+size = 4
+service = "PL"
+spec = "B1A"
+insulation = "IH"
+fluid = "HYD"
+
+[assemblies.suction.layout]
+
+[assemblies.suction.layout.pin]
+P-101A-S = 360
+label = 330
+
+[[assemblies.suction.layout.via]]
+y = 1640
+
+[[assemblies.suction.layout.via]]
+x = 1760
+
+[assemblies.discharge]
+seq = "1005"
+size = 3
+service = "PL"
+spec = "B1A"
+insulation = "IH"
+fluid = "HYD"
+
+[assemblies.discharge.layout]
+end_dir = "right"
+flip = "vertical"
+
+[assemblies.discharge.layout.end]
+x = 2585
+y = 1200
+
+[assemblies.discharge.layout.pin]
+PI-104B = 140
+P-101A-D = 435
+P-101B-MF = 560
+LV-101-T1 = 705
+
+[[assemblies.discharge.layout.via]]
+y = 1200
+
+[[assemblies.discharge.items]]
+use = "sample_point"
+
+[[assemblies.discharge.items]]
+use = "cv_station"
+tag = "LV-101"
+fail = "FC"
+size = 2
+bypass_seq = "1007"
+
+[[assemblies.discharge.items.basis]]
+reason = "Fail closed holds inventory; on air failure the tank cannot drain the pumps dry, and LSHH-103 trips the feed on high level"
+
+[[assemblies.discharge.items]]
+use = "battery_limit"
+
+[assemblies.min_flow]
+to = "TK-101:N6"
+seq = "1008"
+size = 1
+ro = "RO-101"
+
+[assemblies.min_flow.layout]
+
+[assemblies.min_flow.layout.pin]
+label = 120
+
+[[assemblies.min_flow.layout.via]]
+x = 1540
+
+[[assemblies.suction_branches]]
+seq = "1003"
+size = 4
+service = "PL"
+spec = "B1A"
+insulation = "IH"
+fluid = "HYD"
+
+[assemblies.suction_branches.layout]
+
+[assemblies.suction_branches.layout.pin]
+label = 110
+
+[[assemblies.discharge_branches]]
+seq = "1004"
+size = 3
+service = "PL"
+spec = "B1A"
+insulation = "IH"
+fluid = "HYD"
+
+[assemblies.discharge_branches.layout]
+
+[assemblies.discharge_branches.layout.pin]
+PI-104A = 140

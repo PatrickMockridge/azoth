@@ -71,6 +71,16 @@ and a sheet with no piping.
   in XDATA. Handles and timestamps are fixed, so the same view writes the same bytes.
 - **PDF** is the browser's print path on the rendered sheet; no PDF writer is bundled.
 
+## Design layer
+
+`python -m azoth.pnid.design` is the Python design engine over the native document: it
+validates a TOML design model, applies the practice rulebook, expands templates, reports
+the assumptions register and projects a single-sheet design into a native `PnidDocument`.
+The design model is intent (equipment, lines, instruments, loops, interlocks); the native
+document is the editable drawing. The projection is one-way and the single sheet's SVG,
+DXF and DEXPI leave through the doors below, so there is no second renderer or DEXPI
+writer. Multi-sheet sets and editor reconciliation are later tranches.
+
 ## Doors
 
 `azoth pnid` has `catalogue`, `check`, `drawing`, `edit`, `export` and `import`, plus the

@@ -1,0 +1,3790 @@
+schema_version = "0.1"
+project = "Example plant"
+title = "B-503 Package boiler and feedwater system"
+profile = "isa-ansi-d"
+notes = ["Boiler, economizer, burner and burner management system are a vendor package; the P&ID shows the interfaces and the trips.", "Boiler water chemistry: phosphate internal treatment, catalysed sulfite oxygen scavenger and neutralising amine for the condensate system.", "HPV and LPD per piping specification."]
+holds = ["Steam drum safety valve set pressures and capacities per the boiler vendor (ASME I).", "Burner management logic, purge, light-off and proving per NFPA 85 to be supplied by the burner vendor.", "Boiler feedwater pump minimum flow and seal flush plan to be confirmed with the vendor.", "Water chemistry limits (conductivity, pH, phosphate, oxygen) to be set by the water treatment supplier.", "Safety trips I-503 and I-504 are proposals for the safety review; SIL by LOPA."]
+
+[[fluids]]
+id = "CON"
+name = "Condensate return"
+phase = "liquid"
+hazards = ["hot"]
+
+[[fluids]]
+id = "DMW"
+name = "Softened makeup water"
+phase = "liquid"
+
+[[fluids]]
+id = "BFW"
+name = "Boiler feedwater, deaerated"
+phase = "liquid"
+hazards = ["hot"]
+
+[[fluids]]
+id = "BW"
+name = "Boiler water"
+phase = "liquid"
+hazards = ["hot", "high-pressure"]
+
+[[fluids]]
+id = "MPS"
+name = "Saturated steam, 17 barg"
+phase = "steam"
+hazards = ["hot", "high-pressure"]
+
+[[fluids]]
+id = "LPS"
+name = "Low-pressure steam, 3.5 barg"
+phase = "steam"
+hazards = ["hot"]
+
+[[fluids]]
+id = "BD"
+name = "Boiler blowdown"
+phase = "liquid"
+hazards = ["hot"]
+
+[[fluids]]
+id = "NG"
+name = "Natural gas"
+phase = "gas"
+hazards = ["flammable"]
+
+[[fluids]]
+id = "AIR"
+name = "Combustion air"
+phase = "gas"
+
+[[fluids]]
+id = "FLUE"
+name = "Flue gas"
+phase = "gas"
+hazards = ["hot"]
+
+[[fluids]]
+id = "CW"
+name = "Cooling water"
+phase = "liquid"
+utility = true
+
+[[fluids]]
+id = "SULF"
+name = "Oxygen scavenger (catalysed sodium sulfite)"
+phase = "liquid"
+hazards = ["corrosive"]
+
+[[fluids]]
+id = "PHOS"
+name = "Phosphate internal treatment"
+phase = "liquid"
+hazards = ["corrosive"]
+
+[[fluids]]
+id = "AMN"
+name = "Neutralising amine"
+phase = "liquid"
+hazards = ["corrosive", "flammable"]
+
+[[sheets]]
+number = "P&ID-501"
+title = "Condensate return, TK-501 condensate receiver and P-501A/B condensate pumps"
+
+[[sheets.revisions]]
+rev = "A"
+date = "2026-12-08"
+description = "Issued for review"
+by = "Claude"
+
+[[sheets]]
+number = "P&ID-502"
+title = "D-502 Deaerator and P-502A/B boiler feedwater pumps"
+
+[[sheets.revisions]]
+rev = "A"
+date = "2026-12-08"
+description = "Issued for review"
+by = "Claude"
+
+[[sheets]]
+number = "P&ID-503"
+title = "B-503 Boiler steam and water side and E-503 economizer"
+
+[[sheets.revisions]]
+rev = "A"
+date = "2026-12-08"
+description = "Issued for review"
+by = "Claude"
+
+[[sheets]]
+number = "P&ID-504"
+title = "B-503 Combustion air, fuel gas, burner management and ST-504 stack"
+
+[[sheets.revisions]]
+rev = "A"
+date = "2026-12-08"
+description = "Issued for review"
+by = "Claude"
+
+[[sheets]]
+number = "P&ID-505"
+title = "Blowdown: V-505 flash tank, E-505 blowdown heat exchanger and TK-505 blowdown tank"
+
+[[sheets.revisions]]
+rev = "A"
+date = "2026-12-08"
+description = "Issued for review"
+by = "Claude"
+
+[[sheets]]
+number = "P&ID-506"
+title = "Chemical injection: TK-506 oxygen scavenger day tank and P-506A/B metering pumps"
+
+[[sheets.revisions]]
+rev = "A"
+date = "2026-12-08"
+description = "Issued for review"
+by = "Claude"
+
+[[sheets]]
+number = "P&ID-507"
+title = "Chemical injection: TK-507 phosphate day tank and P-507A/B metering pumps"
+
+[[sheets.revisions]]
+rev = "A"
+date = "2026-12-08"
+description = "Issued for review"
+by = "Claude"
+
+[[sheets]]
+number = "P&ID-508"
+title = "Chemical injection: TK-508 neutralising amine day tank and P-508A/B metering pumps"
+
+[[sheets.revisions]]
+rev = "A"
+date = "2026-12-08"
+description = "Issued for review"
+by = "Claude"
+
+[[equipment]]
+tag = "TK-501"
+kind = "tank"
+name = "Condensate receiver"
+contents = "CON"
+design_p_barg = 0
+design_t_c = 120
+material = "SS304"
+size = "15 m3, 2.4 m dia x 3.6 m"
+relief = "none: open vent N2 to atmosphere"
+sheet = "P&ID-501"
+at = [900, 1180]
+box = [560, 860]
+notes = ["Elevated for condensate pump NPSH"]
+
+[[equipment.nozzles]]
+id = "N1"
+side = "up"
+pos = 0.2
+service = "inlet"
+size = 4
+
+[[equipment.nozzles]]
+id = "N2"
+side = "up"
+pos = 0.8
+service = "vent"
+size = 4
+
+[[equipment.nozzles]]
+id = "N3"
+side = "right"
+pos = 0.05
+service = "overflow"
+size = 4
+
+[[equipment.nozzles]]
+id = "N4"
+side = "down"
+pos = 0.5
+service = "outlet"
+size = 6
+
+[[equipment.nozzles]]
+id = "N5"
+side = "right"
+pos = 0.55
+service = "recycle"
+size = 2
+
+[[equipment.nozzles]]
+id = "N6"
+side = "right"
+pos = 0.85
+service = "instrument"
+size = 2
+
+[[equipment.nozzles.items]]
+kind = "tap"
+tag = "LSLL-506"
+root = "ball"
+
+[[equipment.nozzles]]
+id = "N7"
+side = "right"
+pos = 0.3
+service = "instrument"
+size = 1
+
+[[equipment.nozzles.items]]
+kind = "thermowell"
+tag = "TI-507"
+
+[[equipment.basis]]
+rule = "VD-01"
+reason = "Atmospheric tank with an open vent; no valve may block it"
+
+[[equipment.basis]]
+rule = "TR-15"
+reason = "Condensate is not flammable; the open vent is the pressure and vacuum relief and the overflow prevents overfilling"
+
+[[equipment]]
+tag = "D-502"
+kind = "vessel"
+symbol = "equipment/deaerator"
+name = "Deaerator"
+contents = "BFW"
+design_p_barg = 3.5
+design_t_c = 150
+material = "CS"
+size = "Tray type, 50 t/h; storage 35 m3 (15 min at MCR); 0.35 barg / 108 C operating; full vacuum"
+relief = "PSV-517"
+sheet = "P&ID-502"
+at = [1250, 1020]
+box = [720, 600]
+notes = ["Elevated for boiler feed pump NPSH", "Designed for full vacuum: no vacuum breaker"]
+
+[[equipment.nozzles]]
+id = "vent"
+size = 2
+
+[[equipment.nozzles]]
+id = "outlet"
+size = 8
+
+[[equipment.nozzles]]
+id = "N9"
+side = "left"
+pos = 0.02
+service = "instrument"
+size = 1
+
+[[equipment.nozzles.items]]
+kind = "tap"
+tag = "PT-510"
+root = "ball"
+
+[[equipment.nozzles]]
+id = "N1"
+side = "left"
+pos = 0.3
+service = "inlet"
+size = 3
+
+[[equipment.nozzles]]
+id = "N2"
+side = "up"
+pos = 0.05
+service = "inlet"
+size = 4
+
+[[equipment.nozzles]]
+id = "N7"
+side = "up"
+pos = 0.55
+service = "relief"
+size = 4
+
+[[equipment.nozzles]]
+id = "N4"
+side = "up"
+pos = 0.99
+entry_anchor = "tray-steam-entry"
+service = "steam"
+size = 6
+
+[[equipment.nozzles]]
+id = "N5"
+side = "right"
+pos = 0.5
+service = "chemical"
+size = 0.5
+
+[[equipment.nozzles]]
+id = "N6"
+side = "right"
+pos = 0.7
+service = "overflow"
+size = 4
+
+[[equipment.nozzles]]
+id = "N8"
+side = "right"
+pos = 0.9
+service = "recycle"
+size = 3
+
+[[equipment.nozzles]]
+id = "N10"
+side = "down"
+pos = 0.15
+service = "instrument"
+size = 1
+
+[[equipment.nozzles.items]]
+kind = "thermowell"
+tag = "TI-514"
+
+[[equipment.nozzles]]
+id = "N11"
+side = "down"
+pos = 0.4
+service = "instrument"
+size = 2
+
+[[equipment.nozzles.items]]
+kind = "tap"
+tag = "LSLL-513"
+root = "ball"
+
+[[equipment]]
+tag = "B-503"
+kind = "boiler"
+name = "Package boiler"
+contents = "BW"
+design_p_barg = 20.7
+design_t_c = 220
+material = "CS"
+size = "D-type water tube, 45 t/h MCR, 17 barg saturated, natural gas, 31 MW fired"
+relief = "PSV-529A"
+sheet = "P&ID-503"
+at = [1230, 1450]
+box = [800, 680]
+notes = ["One gauge glass on water column V-503 (ASME I below 400 psig); primary low-water cutoff LSLL-526 on the column, auxiliary probe-type cutoff LSLL-525 on the drum (ASME CSD-1)"]
+
+[[equipment.nozzles]]
+id = "air-in"
+size = 40
+name = "combustion air"
+
+[[equipment.nozzles]]
+id = "fuel-in"
+size = 4
+name = "main burner gas"
+
+[[equipment.nozzles]]
+id = "pilot-in"
+size = 1
+name = "pilot (igniter) gas"
+
+[[equipment.nozzles]]
+id = "flue-out"
+size = 48
+
+[[equipment.nozzles]]
+id = "N4"
+side = "up"
+pos = 0.12
+service = "vent"
+size = 1
+
+[[equipment.nozzles]]
+id = "N2"
+side = "up"
+pos = 0.24
+service = "relief"
+size = 4
+
+[[equipment.nozzles]]
+id = "N3"
+side = "up"
+pos = 0.46
+service = "relief"
+size = 4
+
+[[equipment.nozzles]]
+id = "N1"
+side = "up"
+pos = 0.66
+service = "steam"
+size = 10
+
+[[equipment.nozzles]]
+id = "N6"
+side = "up"
+pos = 0.77
+service = "chemical"
+size = 0.5
+
+[[equipment.nozzles]]
+id = "N7"
+side = "up"
+pos = 0.88
+service = "blowdown"
+size = 1
+
+[[equipment.nozzles]]
+id = "N5"
+side = "up"
+pos = 0.99
+service = "feedwater"
+size = 4
+
+[[equipment.nozzles]]
+id = "N8"
+side = "down"
+pos = 0.82
+service = "blowdown"
+size = 1.5
+
+[[equipment.nozzles]]
+id = "L1"
+side = "up"
+pos = 0.03
+service = "instrument"
+size = 1
+
+[[equipment.nozzles]]
+id = "L2"
+side = "left"
+pos = 0.1736
+service = "instrument"
+size = 1
+
+[[equipment.nozzles]]
+id = "N13"
+side = "right"
+pos = 0.06
+service = "instrument"
+size = 1
+
+[[equipment.nozzles.items]]
+kind = "tap"
+tag = "LSLL-525"
+root = "ball"
+
+[[equipment.nozzles]]
+id = "N11"
+side = "left"
+pos = 0.38
+service = "instrument"
+size = 1
+
+[[equipment.nozzles.items]]
+kind = "tap"
+tag = "BSL-533"
+
+[[equipment.basis]]
+rule = "TR-01"
+reason = "Gauge glass LG-523 is on the water column V-503"
+
+[[equipment.basis]]
+rule = "SYS-01"
+reason = "Steam drum pressure is the steam header pressure, held by the firing rate master PIC-532"
+
+[[equipment]]
+tag = "E-503"
+kind = "exchanger"
+symbol = "equipment/economizer"
+name = "Economizer"
+contents = "BFW"
+design_p_barg = 30
+design_t_c = 200
+design_p2_barg = 0.05
+material = "CS, finned tubes"
+size = "2.1 MW, feedwater 105 to 150 C, flue gas 300 to 150 C"
+relief = "PSV-530"
+sheet = "P&ID-503"
+at = [2420, 1150]
+box = [180, 340]
+
+[[equipment.nozzles]]
+id = "water-in"
+size = 4
+
+[[equipment.nozzles]]
+id = "water-out"
+size = 4
+
+[[equipment.nozzles]]
+id = "gas-in"
+size = 48
+fluid = "FLUE"
+
+[[equipment.nozzles]]
+id = "gas-out"
+size = 48
+fluid = "FLUE"
+
+[[equipment.basis]]
+rule = "TR-07"
+reason = "The flue gas side is open to atmosphere through ST-504; a tube leak cannot pressurise it"
+
+[[equipment]]
+tag = "V-503"
+kind = "other"
+symbol = "equipment/vessel-vertical"
+name = "Water column"
+contents = "BW"
+design_p_barg = 20.7
+design_t_c = 220
+material = "CS"
+size = "100 mm dia"
+relief = "via B-503"
+sheet = "P&ID-503"
+at = [380, 1195]
+box = [215, 370]
+
+[[equipment.nozzles]]
+id = "N1"
+side = "right"
+pos = 0.0
+service = "inlet"
+size = 1
+
+[[equipment.nozzles]]
+id = "N2"
+side = "right"
+pos = 1.0
+service = "inlet"
+size = 1
+
+[[equipment.nozzles]]
+id = "N3"
+side = "left"
+pos = 0.1
+service = "instrument"
+size = 1
+
+[[equipment.nozzles.items]]
+kind = "tap"
+tag = "LG-523"
+root = "ball"
+
+[[equipment.nozzles]]
+id = "N4"
+side = "left"
+pos = 0.9
+service = "instrument"
+size = 1
+
+[[equipment.nozzles.items]]
+kind = "tap"
+tag = "LSLL-526"
+root = "ball"
+
+[[equipment.nozzles]]
+id = "top"
+service = "vent"
+size = 0.75
+
+[[equipment.nozzles.items]]
+kind = "valve"
+type = "globe"
+role = "vent"
+end = "plug"
+
+[[equipment.nozzles]]
+id = "bottom"
+service = "drain"
+size = 0.75
+
+[[equipment.nozzles.items]]
+kind = "valve"
+type = "globe"
+role = "drain"
+end = "open"
+note = "Column blowdown to the drain hub"
+
+[[equipment.basis]]
+rule = "SYS-07"
+reason = "Water column: an instrument standpipe on the steam drum, part of the drum system"
+
+[[equipment]]
+tag = "K-504"
+kind = "blower"
+name = "Forced draft fan"
+contents = "AIR"
+driver = "motor 110 kW, constant speed"
+size = "13 Nm3/s @ 6 kPa"
+relief = "none: fan cannot exceed the duct design pressure"
+sheet = "P&ID-504"
+at = [700, 1600]
+box = [260, 280]
+
+[[equipment.basis]]
+reason = "Air flow is trimmed by the discharge damper FV-540, the usual arrangement on a package boiler; a variable speed drive saves fan power and can replace the damper as the final element if the vendor offers it"
+
+[[equipment.nozzles]]
+id = "inlet"
+size = 40
+
+[[equipment.nozzles]]
+id = "discharge"
+size = 40
+
+[[equipment]]
+tag = "ST-504"
+kind = "stack"
+name = "Stack"
+contents = "FLUE"
+size = "1.4 m dia x 25 m"
+relief = "none: open to atmosphere"
+sheet = "P&ID-504"
+at = [2300, 1700]
+box = [150, 600]
+notes = ["Emissions test ports at N3 per the air permit"]
+
+[[equipment.nozzles]]
+id = "inlet"
+size = 48
+
+[[equipment.nozzles]]
+id = "N1"
+side = "right"
+pos = 0.55
+service = "instrument"
+size = 2
+
+[[equipment.nozzles.items]]
+kind = "tap"
+tag = "AIT-541"
+root = "gate"
+
+[[equipment.nozzles]]
+id = "N2"
+side = "right"
+pos = 0.7
+service = "instrument"
+size = 1
+
+[[equipment.nozzles.items]]
+kind = "thermowell"
+tag = "TI-551"
+
+[[equipment.nozzles]]
+id = "N3"
+side = "right"
+pos = 0.4
+service = "sample"
+size = 4
+
+[[equipment.nozzles]]
+id = "N4"
+side = "down"
+pos = 0.5
+service = "drain"
+size = 1
+
+[[equipment]]
+tag = "V-505"
+kind = "vessel"
+symbol = "equipment/vessel-vertical"
+name = "Continuous blowdown flash tank"
+contents = "BD"
+design_p_barg = 3.5
+design_t_c = 150
+material = "CS"
+size = "0.6 m dia x 1.8 m"
+relief = "PSV-562"
+sheet = "P&ID-505"
+at = [550, 1040]
+box = [380, 680]
+
+[[equipment.nozzles]]
+id = "N1"
+side = "left"
+pos = 0.15
+service = "inlet"
+size = 1
+
+[[equipment.nozzles]]
+id = "top"
+size = 3
+
+[[equipment.nozzles]]
+id = "bottom"
+size = 1
+
+[[equipment.nozzles]]
+id = "N2"
+side = "up"
+pos = 1.0
+service = "relief"
+size = 1.5
+
+[[equipment.basis]]
+rule = "SYS-01"
+reason = "Flash tank pressure floats on the deaerator through the flash steam line; PIC-510 holds it"
+
+[[equipment]]
+tag = "E-505"
+kind = "exchanger"
+name = "Blowdown heat exchanger"
+contents = "BD"
+design_p_barg = 10
+design_p2_barg = 10
+design_t_c = 150
+material = "SS316 tubes"
+size = "150 kW, blowdown 108 to 35 C"
+relief = "PSV-567"
+sheet = "P&ID-505"
+at = [1250, 1510]
+box = [320, 250]
+
+[[equipment.nozzles]]
+id = "tube-in"
+size = 1
+
+[[equipment.nozzles]]
+id = "tube-out"
+size = 1
+
+[[equipment.nozzles]]
+id = "shell-in"
+size = 3
+fluid = "DMW"
+
+[[equipment.nozzles]]
+id = "shell-out"
+size = 3
+fluid = "DMW"
+
+[[equipment]]
+tag = "TK-505"
+kind = "tank"
+symbol = "equipment/vessel-vertical"
+name = "Blowdown tank"
+contents = "BD"
+design_p_barg = 1
+design_t_c = 200
+material = "CS"
+size = "1.5 m dia x 2.5 m, ASME, vented"
+relief = "none: open vent at the top, sized for the bottom blowdown flash"
+sheet = "P&ID-505"
+at = [1800, 1400]
+box = [260, 440]
+
+[[equipment.nozzles]]
+id = "top"
+size = 8
+
+[[equipment.nozzles]]
+id = "bottom"
+size = 4
+
+[[equipment.nozzles]]
+id = "N1"
+side = "left"
+pos = 0.85
+service = "inlet"
+size = 1
+
+[[equipment.nozzles]]
+id = "N2"
+side = "right"
+pos = 0.0
+service = "inlet"
+size = 1.5
+
+[[equipment.nozzles]]
+id = "N3"
+side = "right"
+pos = 0.5
+service = "inlet"
+size = 4
+
+[[equipment.nozzles]]
+id = "N4"
+side = "right"
+pos = 1.0
+service = "inlet"
+size = 2
+
+[[equipment.basis]]
+rule = "VD-01"
+reason = "Atmospheric tank with an open vent; no valve may block it"
+
+[[equipment.basis]]
+rule = "SYS-01"
+reason = "Level is fixed by the internal outlet seal; the tank is not a controlled inventory"
+
+[[equipment.basis]]
+rule = "TR-01"
+reason = "Level is fixed by the outlet seal; no level instrument needed"
+
+[[equipment.basis]]
+rule = "TR-15"
+reason = "Pressure-rated blowdown tank with an open vent; it cannot overfill past its outlet seal"
+
+[[equipment]]
+tag = "TK-506"
+kind = "tank"
+name = "Oxygen scavenger day tank"
+contents = "SULF"
+design_p_barg = 0
+design_t_c = 50
+material = "HDPE"
+size = "1 m3"
+relief = "none: open vent to atmosphere"
+sheet = "P&ID-506"
+at = [1850, 1000]
+box = [260, 330]
+
+[[equipment.nozzles]]
+id = "top"
+size = 2
+
+[[equipment.nozzles]]
+id = "bottom"
+size = 1
+
+[[equipment.nozzles]]
+id = "N1"
+side = "up"
+pos = 0.15
+service = "vent"
+size = 2
+
+[[equipment.nozzles]]
+id = "N2"
+side = "left"
+pos = 0.25
+service = "recycle"
+size = 1
+
+[[equipment.nozzles]]
+id = "N6"
+side = "left"
+pos = 0.7
+service = "recycle"
+size = 1
+
+[[equipment.nozzles]]
+id = "N3"
+side = "right"
+pos = 0.7
+service = "instrument"
+size = 1
+
+[[equipment.nozzles.items]]
+kind = "tap"
+tag = "LT-570"
+root = "ball"
+
+[[equipment.nozzles]]
+id = "N4"
+side = "right"
+pos = 0.3
+service = "instrument"
+size = 1
+
+[[equipment.nozzles.items]]
+kind = "tap"
+tag = "LG-571"
+root = "ball"
+
+[[equipment.basis]]
+rule = "VD-01"
+reason = "Atmospheric tank with an open vent; no valve may block it"
+
+[[equipment.basis]]
+rule = "SYS-01"
+reason = "Day tank filled by the operator from totes; level is watched, not controlled"
+
+[[equipment.basis]]
+rule = "TR-02"
+reason = "Diaphragm metering pumps run dry without damage; the low level alarm warns the operator to refill"
+
+[[equipment]]
+tag = "TK-507"
+kind = "tank"
+name = "Phosphate day tank"
+contents = "PHOS"
+design_p_barg = 0
+design_t_c = 50
+material = "HDPE"
+size = "1 m3"
+relief = "none: open vent to atmosphere"
+sheet = "P&ID-507"
+at = [1850, 1000]
+box = [260, 330]
+
+[[equipment.nozzles]]
+id = "top"
+size = 2
+
+[[equipment.nozzles]]
+id = "bottom"
+size = 1
+
+[[equipment.nozzles]]
+id = "N1"
+side = "up"
+pos = 0.15
+service = "vent"
+size = 2
+
+[[equipment.nozzles]]
+id = "N2"
+side = "left"
+pos = 0.25
+service = "recycle"
+size = 1
+
+[[equipment.nozzles]]
+id = "N6"
+side = "left"
+pos = 0.7
+service = "recycle"
+size = 1
+
+[[equipment.nozzles]]
+id = "N3"
+side = "right"
+pos = 0.7
+service = "instrument"
+size = 1
+
+[[equipment.nozzles.items]]
+kind = "tap"
+tag = "LT-572"
+root = "ball"
+
+[[equipment.nozzles]]
+id = "N4"
+side = "right"
+pos = 0.3
+service = "instrument"
+size = 1
+
+[[equipment.nozzles.items]]
+kind = "tap"
+tag = "LG-573"
+root = "ball"
+
+[[equipment.basis]]
+rule = "VD-01"
+reason = "Atmospheric tank with an open vent; no valve may block it"
+
+[[equipment.basis]]
+rule = "SYS-01"
+reason = "Day tank filled by the operator from totes; level is watched, not controlled"
+
+[[equipment.basis]]
+rule = "TR-02"
+reason = "Diaphragm metering pumps run dry without damage; the low level alarm warns the operator to refill"
+
+[[equipment]]
+tag = "TK-508"
+kind = "tank"
+name = "Neutralising amine day tank"
+contents = "AMN"
+design_p_barg = 0
+design_t_c = 50
+material = "SS316"
+size = "1 m3"
+relief = "none: open vent to atmosphere"
+sheet = "P&ID-508"
+at = [1850, 1000]
+box = [260, 330]
+
+[[equipment.nozzles]]
+id = "top"
+size = 2
+
+[[equipment.nozzles]]
+id = "bottom"
+size = 1
+
+[[equipment.nozzles]]
+id = "N1"
+side = "up"
+pos = 0.15
+service = "vent"
+size = 2
+
+[[equipment.nozzles]]
+id = "N2"
+side = "left"
+pos = 0.25
+service = "recycle"
+size = 1
+
+[[equipment.nozzles]]
+id = "N6"
+side = "left"
+pos = 0.7
+service = "recycle"
+size = 1
+
+[[equipment.nozzles]]
+id = "N3"
+side = "right"
+pos = 0.7
+service = "instrument"
+size = 1
+
+[[equipment.nozzles.items]]
+kind = "tap"
+tag = "LT-574"
+root = "ball"
+
+[[equipment.nozzles]]
+id = "N4"
+side = "right"
+pos = 0.3
+service = "instrument"
+size = 1
+
+[[equipment.nozzles.items]]
+kind = "tap"
+tag = "LG-575"
+root = "ball"
+
+[[equipment.basis]]
+rule = "VD-01"
+reason = "Atmospheric tank with an open vent; no valve may block it"
+
+[[equipment.basis]]
+rule = "SYS-01"
+reason = "Day tank filled by the operator from totes; level is watched, not controlled"
+
+[[equipment.basis]]
+rule = "TR-02"
+reason = "Diaphragm metering pumps run dry without damage; the low level alarm warns the operator to refill"
+
+[[assemblies]]
+use = "vessel_basics"
+equipment = "TK-501"
+vent = false
+
+[assemblies.drain]
+side = "down"
+pos = 0.1
+
+[[assemblies]]
+use = "level_bridle"
+equipment = "TK-501"
+side = "left"
+top = "L1"
+bottom = "L2"
+top_pos = 0.04
+bottom_pos = 0.97
+lt = "LT-504"
+lg = "LG-505"
+spec = "A1A"
+service = "SC"
+seq = "5105"
+
+[assemblies.layout]
+start_dir = "left"
+end_dir = "right"
+
+[[assemblies.layout.via]]
+x = 470
+
+[[assemblies]]
+use = "pump_set"
+tags = ["P-501A", "P-501B"]
+name = "Condensate pump"
+contents = "CON"
+driver = "motor 11 kW"
+size = "40 m3/h @ 40 m"
+min_flow_risk = true
+sheet = "P&ID-501"
+seal_plan = "API 682 Plan 11"
+at = [[1550, 1850], [2050, 1850]]
+from = "TK-501:N4"
+to = "D-502:N2"
+suction_nozzle = 4
+discharge_nozzle = 3
+
+[assemblies.suction]
+seq = "5110"
+size = 6
+service = "SC"
+spec = "S1A"
+insulation = "IP"
+
+[assemblies.suction.layout]
+
+[assemblies.suction.layout.pin]
+P-501A-S = 352.3
+
+[[assemblies.suction.layout.via]]
+y = 2030
+
+[[assemblies.suction.layout.via]]
+x = 1680
+
+[assemblies.discharge]
+seq = "5111"
+size = 4
+service = "SC"
+spec = "S1A"
+insulation = "IP"
+
+[assemblies.discharge.layout]
+end_dir = "right"
+
+[assemblies.discharge.layout.end]
+x = 2560
+y = 1150
+
+[assemblies.discharge.layout.pin]
+P-501A-D = 380
+P-501B-MF = 500
+LV-504-T1 = 700
+LV-504 = 900
+LV-504-T2 = 1100
+
+[[assemblies.discharge.layout.via]]
+y = 1150
+
+[assemblies.discharge.continued]
+start_dir = "right"
+
+[assemblies.discharge.continued.start]
+x = 200
+y = 680
+
+[[assemblies.discharge.items]]
+use = "orifice_run"
+fe = "FE-508"
+
+[[assemblies.discharge.items]]
+use = "cv_station"
+tag = "LV-504"
+fail = "FO"
+size = 3
+
+[[assemblies.discharge.items.basis]]
+reason = "Fail open: on air failure the receiver keeps feeding the deaerator, which has its own overflow"
+
+[assemblies.min_flow]
+to = "TK-501:N5"
+seq = "5112"
+size = 2
+ro = "RO-509"
+
+[assemblies.min_flow.layout]
+start_dir = "left"
+
+[assemblies.min_flow.layout.pin]
+RO-509 = 300
+
+[[assemblies.min_flow.layout.via]]
+x = 1330
+
+[[assemblies.suction_branches]]
+seq = "5110B"
+size = 6
+service = "SC"
+spec = "S1A"
+
+[assemblies.suction_branches.layout]
+start_dir = "right"
+
+[[assemblies]]
+use = "vessel_basics"
+equipment = "D-502"
+vent = false
+
+[assemblies.drain]
+side = "down"
+pos = 0.95
+
+[[assemblies]]
+use = "level_bridle"
+equipment = "D-502"
+side = "left"
+top = "L1"
+bottom = "L2"
+top_pos = 0.64
+bottom_pos = 0.97
+lt = "LG-512"
+lg = "LT-511"
+spec = "A3A"
+service = "BFW"
+seq = "5208"
+
+[assemblies.layout]
+start_dir = "left"
+end_dir = "right"
+
+[assemblies.layout.pin]
+LG-512 = 180
+LT-511 = 280
+label = 620
+
+[assemblies.layout.branch]
+LT-511 = "down"
+LG-512 = "down"
+
+[[assemblies.layout.via]]
+x = 620
+
+[[assemblies]]
+use = "pump_set"
+tags = ["P-502A", "P-502B"]
+name = "Boiler feedwater pump"
+contents = "BFW"
+driver = "motor 75 kW"
+size = "55 m3/h @ 260 m, multistage"
+min_flow_risk = true
+sheet = "P&ID-502"
+seal_plan = "API 682 Plan 23"
+at = [[1760, 1880], [2200, 1880]]
+from = "D-502:outlet"
+to = "E-503:water-in"
+suction_nozzle = 6
+discharge_nozzle = 4
+
+[assemblies.suction]
+seq = "5210"
+size = 8
+service = "BFW"
+spec = "A1A"
+insulation = "IP"
+
+[assemblies.suction.layout]
+
+[assemblies.suction.layout.pin]
+P-502A-S = 593.7
+
+[[assemblies.suction.layout.via]]
+y = 2030
+
+[[assemblies.suction.layout.via]]
+x = 1850
+
+[assemblies.discharge]
+seq = "5211"
+size = 4
+service = "BFW"
+spec = "A6A"
+insulation = "IP"
+sheet_break = "AIT-515"
+
+[assemblies.discharge.layout]
+end_dir = "right"
+
+[assemblies.discharge.layout.end]
+x = 2560
+y = 1500
+
+[[assemblies.discharge.layout.via]]
+y = 1500
+
+[assemblies.discharge.continued]
+start_dir = "right"
+
+[assemblies.discharge.continued.start]
+x = 200
+y = 1910
+
+[assemblies.discharge.continued.pin]
+FV-521-T1 = 650
+FV-521 = 1000
+FV-521-T2 = 1350
+NRV-521 = 1520
+SV-521 = 1680
+
+[assemblies.discharge.continued.branch]
+FT-521 = "down"
+
+[[assemblies.discharge.continued.via]]
+x = 2090
+
+[[assemblies.discharge.items]]
+use = "sample_point"
+id = "SP-502"
+
+[[assemblies.discharge.items]]
+kind = "tap"
+tag = "AIT-515"
+root = "ball"
+
+[[assemblies.discharge.items]]
+use = "orifice_run"
+fe = "FE-521"
+
+[[assemblies.discharge.items]]
+use = "cv_station"
+tag = "FV-521"
+fail = "FO"
+size = 3
+
+[[assemblies.discharge.items.basis]]
+reason = "Fail open: on air failure the drum keeps its water; the burner management trips the fuel on high steam pressure or low water, never the feed"
+
+[[assemblies.discharge.items]]
+kind = "check_valve"
+type = "swing"
+id = "NRV-521"
+
+[[assemblies.discharge.items]]
+kind = "valve"
+type = "gate"
+role = "block"
+note = "Feedwater stop valve"
+id = "SV-521"
+
+[assemblies.min_flow]
+to = "D-502:N8"
+seq = "5212"
+size = 3
+ro = "RO-518"
+
+[[assemblies.suction_branches]]
+seq = "5210B"
+size = 8
+service = "BFW"
+spec = "A1A"
+insulation = "IP"
+
+[assemblies.suction_branches.layout]
+start_dir = "right"
+
+[assemblies.suction_branches.layout.pin]
+label = 110
+
+[[assemblies]]
+use = "vessel_basics"
+equipment = "B-503"
+vent = false
+
+[assemblies.drain]
+side = "down"
+pos = 0.6
+
+[[assemblies]]
+use = "vessel_basics"
+equipment = "E-503"
+
+[assemblies.vent]
+side = "up"
+pos = 0.1
+
+[assemblies.drain]
+side = "down"
+pos = 0.9
+
+[[assemblies]]
+use = "vessel_basics"
+equipment = "V-505"
+
+[assemblies.vent]
+pos = 0.0
+
+[assemblies.drain]
+pos = 0.1
+
+[[assemblies]]
+use = "vessel_basics"
+equipment = "E-505"
+
+[assemblies.drain]
+pos = 0.35
+
+[[assemblies]]
+use = "vessel_basics"
+equipment = "TK-505"
+vent = false
+
+[assemblies.drain]
+pos = 0.1
+
+[[assemblies]]
+use = "level_bridle"
+equipment = "V-505"
+side = "right"
+top = "L1"
+bottom = "L2"
+top_pos = 0.08
+bottom_pos = 0.95
+lt = "LT-560"
+lg = "LG-561"
+spec = "A1A"
+service = "BD"
+seq = "5508"
+
+[assemblies.layout]
+start_dir = "right"
+end_dir = "left"
+
+[assemblies.layout.branch]
+LG-561 = "right"
+LT-560 = "right"
+
+[assemblies.layout.pin]
+LT-560 = 370
+LG-561 = 480
+label = 200
+
+[[assemblies.layout.via]]
+x = 940
+
+[[assemblies]]
+use = "vessel_basics"
+equipment = "TK-506"
+vent = false
+
+[assemblies.drain]
+pos = 0.1
+
+[[assemblies]]
+use = "pump_set"
+tags = ["P-506A", "P-506B"]
+name = "Oxygen scavenger metering pump"
+kind = "pump-pd"
+symbol = "equipment/pump-metering"
+contents = "SULF"
+driver = "motor 0.25 kW, stroke adjust"
+size = "0-20 L/h @ 25 bar"
+sheet = "P&ID-506"
+at = [[1350, 1500], [950, 1500]]
+seal_plan = "Sealless diaphragm"
+from = "TK-506:bottom"
+to = "D-502:N5"
+suction_nozzle = 0.5
+discharge_nozzle = 0.5
+
+[assemblies.suction]
+seq = "5631"
+size = 1
+service = "CH"
+spec = "B1A"
+
+[assemblies.suction.layout]
+end_dir = "up"
+
+[assemblies.suction.layout.pin]
+P-506A-S = 1342.5
+
+[[assemblies.suction.layout.via]]
+y = 1990
+
+[assemblies.discharge]
+seq = "5601"
+size = 0.5
+service = "CH"
+spec = "B1A"
+
+[assemblies.discharge.layout]
+end_dir = "left"
+
+[assemblies.discharge.layout.end]
+x = 200
+y = 1040
+
+[assemblies.discharge.layout.pin]
+P-506B-RV = 200
+P-506A-D = 339
+label = 640
+CK-5601 = 830
+SB-5601 = 930
+
+[[assemblies.discharge.layout.via]]
+y = 1040
+
+[assemblies.discharge.continued]
+start_dir = "left"
+
+[assemblies.discharge.continued.start]
+x = 2560
+
+[[assemblies.discharge.items]]
+kind = "check_valve"
+type = "lift"
+note = "Injection quill with check valve at the injection point"
+id = "CK-5601"
+
+[assemblies.relief]
+to = ["TK-506:N2", "TK-506:N6"]
+tags = ["PSV-576A", "PSV-576B"]
+set_pressure_barg = 25
+
+[[assemblies.relief.layouts]]
+start_dir = "right"
+end_dir = "right"
+
+[[assemblies.relief.layouts.via]]
+x = 1600
+
+[[assemblies.relief.layouts]]
+start_dir = "right"
+end_dir = "right"
+
+[assemblies.relief.layouts.pin]
+label = 450
+
+[[assemblies.relief.layouts.via]]
+x = 1660
+
+[[assemblies.suction_branches]]
+size = 1
+service = "CH"
+spec = "B1A"
+
+[assemblies.suction_branches.layout]
+start_dir = "up"
+end_dir = "up"
+
+[assemblies.suction_branches.layout.pin]
+label = 160
+
+[[assemblies.discharge_branches]]
+size = 0.5
+service = "CH"
+spec = "B1A"
+
+[assemblies.discharge_branches.layout]
+end_dir = "left"
+
+[assemblies.discharge_branches.layout.pin]
+P-506A-RV = 280
+label = 600
+
+[[assemblies.discharge_branches.layout.via]]
+y = 1100
+
+[[assemblies]]
+use = "vessel_basics"
+equipment = "TK-507"
+vent = false
+
+[assemblies.drain]
+pos = 0.1
+
+[[assemblies]]
+use = "pump_set"
+tags = ["P-507A", "P-507B"]
+name = "Phosphate metering pump"
+kind = "pump-pd"
+symbol = "equipment/pump-metering"
+contents = "PHOS"
+driver = "motor 0.25 kW, stroke adjust"
+size = "0-20 L/h @ 25 bar"
+sheet = "P&ID-507"
+at = [[1350, 1500], [950, 1500]]
+seal_plan = "Sealless diaphragm"
+from = "TK-507:bottom"
+to = "B-503:N6"
+suction_nozzle = 0.5
+discharge_nozzle = 0.5
+
+[assemblies.suction]
+seq = "5632"
+size = 1
+service = "CH"
+spec = "B1A"
+
+[assemblies.suction.layout]
+end_dir = "up"
+
+[assemblies.suction.layout.pin]
+P-507A-S = 1342.5
+
+[[assemblies.suction.layout.via]]
+y = 1990
+
+[assemblies.discharge]
+seq = "5602"
+size = 0.5
+service = "CH"
+spec = "B1A"
+
+[assemblies.discharge.layout]
+end_dir = "left"
+
+[assemblies.discharge.layout.end]
+x = 200
+y = 1040
+
+[assemblies.discharge.layout.pin]
+P-507B-RV = 200
+P-507A-D = 339
+label = 640
+CK-5602 = 830
+SB-5602 = 930
+
+[[assemblies.discharge.layout.via]]
+y = 1040
+
+[assemblies.discharge.continued]
+start_dir = "down"
+
+[assemblies.discharge.continued.start]
+y = 470
+
+[[assemblies.discharge.items]]
+kind = "check_valve"
+type = "lift"
+note = "Injection quill with check valve at the injection point"
+id = "CK-5602"
+
+[assemblies.relief]
+to = ["TK-507:N2", "TK-507:N6"]
+tags = ["PSV-577A", "PSV-577B"]
+set_pressure_barg = 25
+
+[[assemblies.relief.layouts]]
+start_dir = "right"
+end_dir = "right"
+
+[[assemblies.relief.layouts.via]]
+x = 1600
+
+[[assemblies.relief.layouts]]
+start_dir = "right"
+end_dir = "right"
+
+[assemblies.relief.layouts.pin]
+label = 450
+
+[[assemblies.relief.layouts.via]]
+x = 1660
+
+[[assemblies.suction_branches]]
+size = 1
+service = "CH"
+spec = "B1A"
+
+[assemblies.suction_branches.layout]
+start_dir = "up"
+end_dir = "up"
+
+[assemblies.suction_branches.layout.pin]
+label = 160
+
+[[assemblies.discharge_branches]]
+size = 0.5
+service = "CH"
+spec = "B1A"
+
+[assemblies.discharge_branches.layout]
+end_dir = "left"
+
+[assemblies.discharge_branches.layout.pin]
+P-507A-RV = 280
+label = 600
+
+[[assemblies.discharge_branches.layout.via]]
+y = 1100
+
+[[assemblies]]
+use = "vessel_basics"
+equipment = "TK-508"
+vent = false
+
+[assemblies.drain]
+pos = 0.1
+
+[[assemblies]]
+use = "pump_set"
+tags = ["P-508A", "P-508B"]
+name = "Neutralising amine metering pump"
+kind = "pump-pd"
+symbol = "equipment/pump-metering"
+contents = "AMN"
+driver = "motor 0.25 kW, stroke adjust"
+size = "0-20 L/h @ 25 bar"
+sheet = "P&ID-508"
+at = [[1350, 1500], [950, 1500]]
+seal_plan = "Sealless diaphragm"
+from = "TK-508:bottom"
+to = "tee:T-AMN"
+suction_nozzle = 0.5
+discharge_nozzle = 0.5
+
+[assemblies.suction]
+seq = "5633"
+size = 1
+service = "CH"
+spec = "B1A"
+
+[assemblies.suction.layout]
+end_dir = "up"
+
+[assemblies.suction.layout.pin]
+P-508A-S = 1342.5
+
+[[assemblies.suction.layout.via]]
+y = 1990
+
+[assemblies.discharge]
+seq = "5603"
+size = 0.5
+service = "CH"
+spec = "B1A"
+
+[assemblies.discharge.layout]
+end_dir = "left"
+
+[assemblies.discharge.layout.end]
+x = 200
+y = 1040
+
+[assemblies.discharge.layout.pin]
+P-508B-RV = 200
+P-508A-D = 339
+label = 640
+CK-5603 = 830
+SB-5603 = 930
+
+[[assemblies.discharge.layout.via]]
+y = 1040
+
+[assemblies.discharge.continued]
+start_dir = "left"
+
+[assemblies.discharge.continued.start]
+x = 2470
+y = 420
+
+[assemblies.discharge.continued.pin]
+label = 120
+
+[[assemblies.discharge.items]]
+kind = "check_valve"
+type = "lift"
+note = "Injection quill with check valve at the injection point"
+id = "CK-5603"
+
+[[assemblies.discharge.items]]
+kind = "spec_break"
+spec = "S3A"
+id = "SB-5603"
+
+[assemblies.relief]
+to = ["TK-508:N2", "TK-508:N6"]
+tags = ["PSV-578A", "PSV-578B"]
+set_pressure_barg = 25
+
+[[assemblies.relief.layouts]]
+start_dir = "right"
+end_dir = "right"
+
+[[assemblies.relief.layouts.via]]
+x = 1600
+
+[[assemblies.relief.layouts]]
+start_dir = "right"
+end_dir = "right"
+
+[assemblies.relief.layouts.pin]
+label = 450
+
+[[assemblies.relief.layouts.via]]
+x = 1660
+
+[[assemblies.suction_branches]]
+size = 1
+service = "CH"
+spec = "B1A"
+
+[assemblies.suction_branches.layout]
+start_dir = "up"
+end_dir = "up"
+
+[assemblies.suction_branches.layout.pin]
+label = 160
+
+[[assemblies.discharge_branches]]
+size = 0.5
+service = "CH"
+spec = "B1A"
+
+[assemblies.discharge_branches.layout]
+end_dir = "left"
+
+[assemblies.discharge_branches.layout.pin]
+P-508A-RV = 280
+label = 600
+
+[[assemblies.discharge_branches.layout.via]]
+y = 1100
+
+[[lines]]
+seq = "5101"
+size = 4
+service = "SC"
+spec = "S1A"
+insulation = "IP"
+fluid = "CON"
+from = "bl:Condensate return from plant"
+to = "TK-501:N1"
+
+[lines.layout]
+start_dir = "right"
+flip = "vertical"
+
+[lines.layout.start]
+x = 200
+y = 450
+
+[lines.layout.pin]
+SP-501 = 450
+AIT-501 = 670
+T-DUMP = 710
+XV-502 = 760
+label = 870
+
+[lines.layout.branch]
+AIT-501 = "right"
+
+[[lines.items]]
+use = "battery_limit"
+
+[[lines.items]]
+use = "sample_point"
+id = "SP-501"
+
+[[lines.items]]
+kind = "tap"
+tag = "AIT-501"
+root = "ball"
+
+[[lines.items]]
+kind = "tee"
+id = "T-DUMP"
+
+[[lines.items]]
+kind = "control_valve"
+tag = "XV-502"
+type = "ball"
+fail = "FO"
+
+[[lines.items.basis]]
+rule = "CV-02"
+reason = "On/off diverting valve; condensate can be dumped through XV-503 while it is maintained"
+
+[[lines.items.basis]]
+reason = "Fail open keeps condensate going to the deaerator on air failure; quality is then watched on AIT-501"
+
+[[lines]]
+seq = "5102"
+size = 4
+service = "SC"
+spec = "S1A"
+insulation = "IP"
+fluid = "CON"
+from = "tee:T-DUMP"
+to = "bl:Contaminated condensate to sewer"
+
+[lines.layout]
+start_dir = "right"
+end_dir = "right"
+flip = true
+
+[lines.layout.end]
+x = 2560
+y = 545.9
+
+[lines.layout.pin]
+XV-503 = 600
+
+[[lines.items]]
+kind = "control_valve"
+tag = "XV-503"
+type = "ball"
+fail = "FC"
+
+[[lines.items.basis]]
+rule = "CV-02"
+reason = "On/off dump valve, normally closed"
+
+[[lines.items.basis]]
+reason = "Fail closed: on air failure condensate is kept, not dumped"
+
+[[lines.items]]
+use = "battery_limit"
+
+[[lines.basis]]
+rule = "SYS-06"
+reason = "Rejected condensate is sampled upstream at SP-501 on line 5101"
+
+[[lines]]
+seq = "5103"
+size = 4
+service = "VT"
+spec = "S1A"
+fluid = "CON"
+from = "TK-501:N2"
+to = "open:Atmosphere"
+notes = ["Open vent, no valve; discharge above the tank roof away from platforms"]
+
+[lines.layout]
+end_dir = "right"
+
+[lines.layout.end]
+x = 1200
+y = 690
+
+[[lines.layout.via]]
+y = 690
+
+[[lines]]
+seq = "5104"
+size = 4
+service = "OD"
+spec = "S1A"
+fluid = "CON"
+from = "TK-501:N3"
+to = "open:Drain hub"
+notes = ["Overflow through a loop seal to the drain hub"]
+
+[lines.layout]
+end_dir = "down"
+
+[lines.layout.end]
+x = 1400
+y = 1580
+
+[[lines.layout.via]]
+x = 1400
+
+[[lines]]
+seq = "5201"
+size = 2
+service = "VT"
+spec = "S1A"
+fluid = "LPS"
+from = "D-502:vent"
+to = "open:Atmosphere"
+notes = ["Continuous vent: non-condensable gas and a small steam plume"]
+
+[lines.layout]
+end_dir = "left"
+
+[lines.layout.end]
+x = 900
+y = 420
+
+[lines.layout.pin]
+RO-516 = 50
+V-5201 = 130
+label = 300
+
+[[lines.layout.via]]
+y = 420
+
+[[lines.items]]
+kind = "restriction_orifice"
+tag = "RO-516"
+
+[[lines.items]]
+kind = "valve"
+type = "globe"
+role = "throttle"
+position = "LO"
+note = "Vent throttle, set at commissioning"
+id = "V-5201"
+
+[[lines]]
+seq = "5202"
+size = 6
+service = "LS"
+spec = "S1A"
+insulation = "IH"
+fluid = "LPS"
+from = "bl:LP steam header"
+to = "D-502:N4"
+
+[lines.layout]
+start_dir = "left"
+
+[lines.layout.start]
+x = 2560
+y = 470
+
+[lines.layout.pin]
+PV-510-T1 = 340
+PV-510-T2 = 960
+T-FLS = 1020
+
+[[lines.items]]
+use = "battery_limit"
+
+[[lines.items]]
+use = "cv_station"
+tag = "PV-510"
+fail = "FO"
+size = 4
+
+[lines.items.bypass_layout]
+start_dir = "down"
+end_dir = "up"
+
+[[lines.items.bypass_layout.via]]
+y = 545
+
+[[lines.items.basis]]
+reason = "Fail open: on air failure the deaerator keeps its steam, so it keeps stripping oxygen; PSV-517 covers the full valve flow"
+
+[[lines.items]]
+kind = "tee"
+id = "T-FLS"
+
+[[lines.items]]
+kind = "check_valve"
+type = "nozzle"
+
+[[lines]]
+seq = "5205"
+size = 4
+service = "OD"
+spec = "A1A"
+insulation = "IP"
+fluid = "BFW"
+from = "D-502:N6"
+to = "TK-505:N3"
+notes = ["Overflow through a loop seal sized for the deaerator pressure"]
+
+[lines.layout]
+end_dir = "right"
+
+[lines.layout.end]
+x = 2560
+
+[lines.continued]
+start_dir = "left"
+
+[lines.continued.start]
+x = 2560
+
+[[lines.items]]
+kind = "valve"
+type = "gate"
+role = "block"
+position = "LO"
+
+[[lines]]
+seq = "5206"
+size = 4
+service = "VT"
+spec = "S1A"
+fluid = "LPS"
+from = "D-502:N7"
+to = "open:Atmosphere"
+
+[lines.layout]
+end_dir = "up"
+
+[lines.layout.end]
+x = 1385
+y = 400
+
+[[lines.items]]
+use = "psv_station"
+tag = "PSV-517"
+set_pressure_barg = 3.5
+outlet_size = 6
+
+[[lines]]
+seq = "5308"
+size = 1
+service = "MS"
+spec = "A3A"
+insulation = "IP"
+fluid = "MPS"
+from = "B-503:L1"
+to = "V-503:N1"
+flow_arrow = false
+notes = ["Water column steam-side connection"]
+
+[lines.layout]
+
+[lines.layout.pin]
+V-503-V1 = 413.2
+LT-520 = 468.2
+label = 243.2
+
+[lines.layout.branch]
+LT-520 = "down"
+
+[[lines.items]]
+kind = "valve"
+type = "gate"
+role = "block"
+id = "V-503-V1"
+position = "LO"
+
+[[lines.items.basis]]
+reason = "ASME I: water column isolation valves are locked open"
+
+[[lines.items]]
+kind = "tap"
+tag = "LT-520"
+root = "ball"
+
+[[lines]]
+seq = "5311"
+size = 1
+service = "BFW"
+spec = "A3A"
+insulation = "IP"
+fluid = "BW"
+from = "B-503:L2"
+to = "V-503:N2"
+flow_arrow = false
+notes = ["Water column water-side connection"]
+
+[lines.layout]
+
+[lines.layout.pin]
+V-503-V2 = 242.36
+LT-520 = 297.36
+label = 132.36
+
+[lines.layout.branch]
+LT-520 = "up"
+
+[[lines.items]]
+kind = "valve"
+type = "gate"
+role = "block"
+id = "V-503-V2"
+position = "LO"
+
+[[lines.items.basis]]
+reason = "ASME I: water column isolation valves are locked open"
+
+[[lines.items]]
+kind = "tap"
+tag = "LT-520"
+root = "ball"
+second_tap = true
+
+[[lines]]
+seq = "5301"
+size = 10
+service = "MS"
+spec = "S3A"
+insulation = "IH"
+fluid = "MPS"
+from = "B-503:N1"
+to = "bl:MP steam header"
+
+[lines.layout]
+end_dir = "right"
+
+[lines.layout.end]
+x = 2560
+y = 580
+
+[lines.layout.pin]
+PSHH-528 = 790
+FE-522 = 940
+PT-532 = 1310
+SP-503 = 1400
+T-AMN = 1520
+
+[lines.layout.branch]
+SP-503 = "up"
+
+[[lines.layout.via]]
+y = 580
+
+[[lines.items]]
+kind = "tap"
+tag = "PSHH-528"
+root = "ball"
+
+[[lines.items]]
+use = "orifice_run"
+fe = "FE-522"
+
+[[lines.items]]
+kind = "check_valve"
+type = "stop-check"
+note = "Non-return valve"
+
+[[lines.items]]
+kind = "valve"
+type = "gate"
+role = "drain"
+end = "open"
+note = "Free-blow drain"
+
+[[lines.items]]
+kind = "valve"
+type = "gate"
+role = "block"
+note = "Main steam stop valve"
+
+[[lines.items]]
+kind = "tap"
+tag = "PT-532"
+root = "ball"
+
+[[lines.items]]
+use = "sample_point"
+id = "SP-503"
+
+[[lines.items]]
+kind = "tee"
+id = "T-AMN"
+
+[[lines.items]]
+use = "battery_limit"
+
+[[lines]]
+seq = "5302"
+size = 4
+service = "BFW"
+spec = "A6A"
+insulation = "IP"
+fluid = "BFW"
+from = "E-503:water-out"
+to = "B-503:N5"
+
+[lines.layout]
+
+[lines.layout.pin]
+T-ECO = 960
+TI-534 = 1080
+label = 640
+
+[[lines.layout.via]]
+x = 2190
+
+[[lines.layout.via]]
+y = 960
+
+[[lines.items]]
+kind = "tee"
+id = "T-ECO"
+
+[[lines.items]]
+kind = "thermowell"
+tag = "TI-534"
+
+[[lines.items]]
+kind = "valve"
+type = "gate"
+role = "block"
+note = "Feedwater stop valve at the drum"
+
+[[lines.items]]
+kind = "check_valve"
+type = "swing"
+
+[[lines]]
+seq = "5303"
+size = 2
+service = "BFW"
+spec = "A6A"
+fluid = "BFW"
+from = "tee:T-ECO"
+to = "open:Safe location"
+
+[lines.layout]
+start_dir = "up"
+end_dir = "up"
+
+[lines.layout.end]
+x = 1745
+y = 700
+
+[[lines.items]]
+use = "psv_station"
+tag = "PSV-530"
+set_pressure_barg = 30
+inlet_block = false
+
+[[lines]]
+seq = "5304"
+size = 4
+service = "VT"
+spec = "S3A"
+fluid = "MPS"
+from = "B-503:N2"
+to = "open:Atmosphere"
+
+[lines.layout]
+end_dir = "up"
+
+[lines.layout.end]
+y = 440
+
+[[lines.items]]
+use = "psv_station"
+tag = "PSV-529A"
+set_pressure_barg = 20.7
+outlet_size = 6
+inlet_block = false
+
+[[lines]]
+seq = "5305"
+size = 4
+service = "VT"
+spec = "S3A"
+fluid = "MPS"
+from = "B-503:N3"
+to = "open:Atmosphere"
+
+[lines.layout]
+end_dir = "up"
+
+[lines.layout.end]
+y = 400
+
+[[lines.items]]
+use = "psv_station"
+tag = "PSV-529B"
+set_pressure_barg = 21.3
+outlet_size = 6
+inlet_block = false
+
+[[lines]]
+seq = "5306"
+size = 1
+service = "VT"
+spec = "S3A"
+fluid = "MPS"
+from = "B-503:N4"
+to = "open:Atmosphere"
+notes = ["Drum vent, open during start-up until steam blows"]
+
+[lines.layout]
+end_dir = "up"
+
+[lines.layout.end]
+y = 560
+
+[lines.layout.pin]
+DV-1 = 230
+DV-2 = 400
+
+[[lines.items]]
+kind = "valve"
+type = "globe"
+role = "block"
+position = "LC"
+id = "DV-1"
+
+[[lines.items]]
+kind = "valve"
+type = "globe"
+role = "block"
+position = "LC"
+id = "DV-2"
+
+[[lines]]
+seq = "5307"
+size = 1
+service = "BD"
+spec = "A3A"
+insulation = "IP"
+fluid = "BW"
+from = "B-503:N7"
+to = "V-505:N1"
+notes = ["Continuous blowdown from an internal collector pipe below the low water level"]
+
+[lines.layout]
+end_dir = "right"
+flip = true
+
+[lines.layout.end]
+x = 2560
+y = 650
+
+[lines.layout.branch]
+AIT-531 = "down"
+
+[lines.layout.pin]
+label = 640
+
+[[lines.layout.via]]
+y = 650
+
+[lines.continued]
+start_dir = "right"
+
+[lines.continued.start]
+x = 200
+
+[[lines.items]]
+kind = "valve"
+type = "globe"
+role = "block"
+
+[[lines.items]]
+use = "sample_point"
+id = "SP-504"
+
+[[lines.items]]
+kind = "tap"
+tag = "AIT-531"
+root = "ball"
+
+[[lines.items]]
+kind = "control_valve"
+tag = "AV-531"
+type = "globe"
+fail = "FC"
+
+[[lines.items.basis]]
+rule = "CV-02"
+reason = "Continuous blowdown valve; the manual globe upstream isolates it and sets the minimum blowdown"
+
+[[lines.items.basis]]
+reason = "Fail closed: on air failure blowdown stops; boiler water quality drifts slowly and is sampled at SP-504"
+
+[[lines.items]]
+kind = "check_valve"
+type = "lift"
+
+[[lines]]
+seq = "5310"
+size = 1.5
+service = "BD"
+spec = "A6A"
+insulation = "IP"
+fluid = "BW"
+from = "B-503:N8"
+to = "TK-505:N2"
+notes = ["Intermittent bottom blowdown: two valves in series per ASME I"]
+
+[lines.layout]
+end_dir = "right"
+
+[lines.layout.end]
+x = 2560
+y = 1845
+
+[[lines.layout.via]]
+y = 1845
+
+[lines.continued]
+start_dir = "left"
+
+[lines.continued.start]
+x = 2560
+
+[[lines.items]]
+kind = "valve"
+type = "plug"
+note = "Quick-opening blowdown valve"
+
+[[lines.items]]
+kind = "valve"
+type = "globe"
+note = "Slow-opening blowdown valve, opened last"
+
+[[lines]]
+seq = "5401"
+size = 40
+service = "CA"
+spec = "D1A"
+fluid = "AIR"
+from = "open:Atmosphere"
+to = "K-504:inlet"
+notes = ["Inlet screen and silencer at the fan inlet"]
+
+[lines.layout]
+start_dir = "right"
+
+[lines.layout.start]
+x = 250
+
+[[lines]]
+seq = "5402"
+size = 40
+service = "CA"
+spec = "D1A"
+fluid = "AIR"
+from = "K-504:discharge"
+to = "B-503:air-in"
+sheet_break = "FV-540"
+
+[lines.layout]
+end_dir = "right"
+
+[lines.layout.end]
+x = 2560
+y = 1300
+
+[lines.layout.pin]
+FE-540 = 410
+FSLL-550 = 940
+FT-540 = 1460
+FV-540 = 1820
+
+[[lines.layout.via]]
+y = 1300
+
+[lines.continued]
+start_dir = "right"
+
+[lines.continued.start]
+x = 200
+
+[[lines.items]]
+kind = "flow_element"
+tag = "FE-540"
+type = "venturi"
+
+[[lines.items]]
+kind = "tap"
+tag = "FSLL-550"
+
+[[lines.items]]
+kind = "tap"
+tag = "FT-540"
+
+[[lines.items]]
+kind = "control_valve"
+tag = "FV-540"
+type = "butterfly"
+fail = "FO"
+note = "Discharge damper, the air flow final element"
+
+[[lines.items.basis]]
+rule = "CV-02"
+reason = "Combustion air damper; no isolation on an air duct"
+
+[[lines.items.basis]]
+reason = "Fail open: on air failure the burner never goes fuel-rich"
+
+[[lines]]
+seq = "5403"
+size = 4
+service = "FG"
+spec = "A1A"
+fluid = "NG"
+from = "bl:Natural gas supply"
+to = "B-503:fuel-in"
+sheet = "P&ID-504"
+notes = ["Main gas train per NFPA 85: safety shutoff valves XV-547A/B, each with a proof-of-closure switch, and the automatic vent valve XV-547C between them (double block and vent). FV-542 is the only control valve"]
+sheet_break = "FV-542"
+
+[lines.layout]
+start_dir = "right"
+end_dir = "right"
+flip = "horizontal"
+
+[lines.layout.start]
+x = 200
+y = 700
+
+[lines.layout.end]
+x = 2560
+y = 700
+
+[lines.layout.pin]
+PCV-543 = 600
+T-PSV = 720
+T-PIL = 840
+PSLL-545 = 1000
+PSHH-546 = 1120
+XV-547A = 1380
+T-VNT = 1560
+XV-547B = 1780
+FE-542 = 1950
+FV-542 = 2200
+
+[lines.continued]
+start_dir = "right"
+
+[lines.continued.start]
+x = 200
+
+[[lines.items]]
+use = "battery_limit"
+
+[[lines.items]]
+kind = "strainer"
+type = "y"
+
+[[lines.items]]
+kind = "valve"
+type = "regulator"
+tag = "PCV-543"
+
+[[lines.items]]
+kind = "tee"
+id = "T-PSV"
+
+[[lines.items]]
+kind = "tee"
+id = "T-PIL"
+
+[[lines.items]]
+kind = "tap"
+tag = "PSLL-545"
+root = "ball"
+
+[[lines.items]]
+kind = "tap"
+tag = "PSHH-546"
+root = "ball"
+
+[[lines.items]]
+kind = "control_valve"
+tag = "XV-547A"
+type = "ball"
+fail = "FC"
+sis = true
+
+[[lines.items.basis]]
+rule = "CV-02"
+reason = "Safety shutoff valve (NFPA 85): no bypass"
+
+[[lines.items]]
+kind = "tee"
+id = "T-VNT"
+
+[[lines.items]]
+kind = "control_valve"
+tag = "XV-547B"
+type = "ball"
+fail = "FC"
+sis = true
+
+[[lines.items.basis]]
+rule = "CV-02"
+reason = "Safety shutoff valve (NFPA 85): no bypass"
+
+[[lines.items.basis]]
+rule = "CV-03"
+reason = "Vent valve XV-547C between the two shutoff valves is the bleed"
+
+[[lines.items]]
+use = "orifice_run"
+fe = "FE-542"
+
+[[lines.items]]
+kind = "control_valve"
+tag = "FV-542"
+fail = "FC"
+
+[[lines.items.basis]]
+rule = "CV-02"
+reason = "Fuel control valve inside the burner management boundary: isolated by the safety shutoff valves, no bypass allowed"
+
+[[lines.items.basis]]
+reason = "Fail closed: no fuel without air and control"
+
+[[lines]]
+seq = "5404"
+size = 1
+service = "FG"
+spec = "A1A"
+fluid = "NG"
+from = "tee:T-PSV"
+to = "open:Safe location"
+
+[lines.layout]
+start_dir = "up"
+end_dir = "up"
+
+[lines.layout.end]
+x = 970
+y = 400
+
+[[lines.items]]
+use = "psv_station"
+tag = "PSV-544"
+set_pressure_barg = 1.0
+inlet_block = false
+
+[[lines.basis]]
+rule = "REL-03"
+reason = "Gas regulator relief vents outdoors to a safe location per NFPA 54; the release is small and lighter than air"
+
+[[lines]]
+seq = "5405"
+size = 1
+service = "VT"
+spec = "A1A"
+fluid = "NG"
+from = "tee:T-VNT"
+to = "open:Safe location"
+
+[lines.layout]
+start_dir = "up"
+end_dir = "up"
+
+[lines.layout.end]
+x = 1760
+y = 400
+
+[lines.layout.pin]
+label = 230
+
+[[lines.items]]
+kind = "control_valve"
+tag = "XV-547C"
+type = "ball"
+fail = "FO"
+sis = true
+
+[[lines.items.basis]]
+rule = "CV-02"
+reason = "Vent valve of the double block and vent (NFPA 85)"
+
+[[lines]]
+seq = "5406"
+size = 1
+service = "FG"
+spec = "A1A"
+fluid = "NG"
+from = "tee:T-PIL"
+to = "B-503:pilot-in"
+notes = ["Pilot (igniter) gas train per NFPA 85: regulator PCV-548, safety shutoff valves XV-549A/B and the automatic vent valve XV-549C between them"]
+sheet_break = "XV-549B"
+
+[lines.layout]
+start_dir = "down"
+end_dir = "right"
+
+[lines.layout.end]
+x = 2560
+y = 1000
+
+[lines.layout.pin]
+PCV-548 = 370
+label = 520
+XV-549A = 1000
+T-PVN = 1090
+XV-549B = 1340
+
+[[lines.layout.via]]
+y = 1000
+
+[lines.continued]
+start_dir = "right"
+
+[lines.continued.start]
+x = 200
+y = 1720
+
+[[lines.continued.via]]
+x = 760
+
+[[lines.items]]
+kind = "valve"
+type = "regulator"
+tag = "PCV-548"
+
+[[lines.items]]
+kind = "control_valve"
+tag = "XV-549A"
+type = "ball"
+fail = "FC"
+sis = true
+
+[[lines.items.basis]]
+rule = "CV-02"
+reason = "Pilot safety shutoff valve (NFPA 85)"
+
+[[lines.items]]
+kind = "tee"
+id = "T-PVN"
+
+[[lines.items]]
+kind = "control_valve"
+tag = "XV-549B"
+type = "ball"
+fail = "FC"
+sis = true
+
+[[lines.items.basis]]
+rule = "CV-02"
+reason = "Pilot safety shutoff valve (NFPA 85)"
+
+[[lines.items.basis]]
+rule = "CV-03"
+reason = "Vent valve XV-549C between the two shutoff valves is the bleed"
+
+[[lines]]
+seq = "5407"
+size = 0.75
+service = "VT"
+spec = "A1A"
+fluid = "NG"
+from = "tee:T-PVN"
+to = "open:Safe location"
+
+[lines.layout]
+start_dir = "down"
+end_dir = "down"
+flip = true
+
+[lines.layout.end]
+x = 1830
+y = 1260
+
+[lines.layout.pin]
+XV-549C = 45
+label = 175
+
+[[lines.items]]
+kind = "control_valve"
+tag = "XV-549C"
+type = "ball"
+fail = "FO"
+sis = true
+
+[[lines.items.basis]]
+rule = "CV-02"
+reason = "Pilot vent valve (NFPA 85)"
+
+[[lines]]
+seq = "5408"
+size = 48
+service = "FLG"
+spec = "D1A"
+fluid = "FLUE"
+from = "B-503:flue-out"
+to = "E-503:gas-in"
+
+[lines.layout]
+
+[lines.layout.pin]
+label = 120
+
+[[lines]]
+seq = "5409"
+size = 48
+service = "FLG"
+spec = "D1A"
+fluid = "FLUE"
+from = "E-503:gas-out"
+to = "ST-504:inlet"
+
+[lines.layout]
+end_dir = "right"
+
+[lines.layout.end]
+x = 2560
+y = 760
+
+[[lines.layout.via]]
+y = 760
+
+[lines.continued]
+start_dir = "right"
+
+[lines.continued.start]
+x = 200
+
+[[lines.items]]
+kind = "thermowell"
+tag = "TI-535"
+
+[[lines]]
+seq = "5501"
+size = 3
+service = "LS"
+spec = "S1A"
+insulation = "IH"
+fluid = "LPS"
+from = "V-505:top"
+to = "tee:T-FLS"
+notes = ["Flash steam to the deaerator"]
+
+[lines.layout]
+end_dir = "left"
+
+[lines.layout.end]
+x = 200
+y = 450
+
+[[lines.layout.via]]
+y = 450
+
+[lines.continued]
+start_dir = "left"
+
+[lines.continued.start]
+x = 2560
+y = 650
+
+[[lines.items]]
+kind = "valve"
+type = "gate"
+role = "block"
+
+[[lines.items]]
+kind = "check_valve"
+type = "swing"
+
+[[lines]]
+seq = "5502"
+size = 1
+service = "BD"
+spec = "A1A"
+insulation = "IP"
+fluid = "BD"
+from = "V-505:bottom"
+to = "E-505:tube-in"
+
+[lines.layout]
+
+[lines.layout.pin]
+V-5502 = 90
+LV-560-T1 = 330
+label = 240
+
+[[lines.items]]
+kind = "valve"
+type = "gate"
+role = "block"
+id = "V-5502"
+
+[[lines.items]]
+use = "cv_station"
+tag = "LV-560"
+fail = "FC"
+size = 1
+
+[lines.items.bypass_layout]
+start_dir = "down"
+end_dir = "up"
+
+[lines.items.bypass_layout.pin]
+label = 150
+
+[[lines.items.bypass_layout.via]]
+y = 1560
+
+[[lines.items.basis]]
+reason = "Fail closed keeps the flash tank seal; the level then rises to the high alarm and PSV-562"
+
+[[lines]]
+seq = "5503"
+size = 1
+service = "BD"
+spec = "A1A"
+fluid = "BD"
+from = "E-505:tube-out"
+to = "TK-505:N1"
+
+[lines.layout]
+end_dir = "right"
+
+[[lines.layout.via]]
+x = 1050
+
+[[lines.layout.via]]
+y = 1780
+
+[[lines.layout.via]]
+x = 1600
+
+[[lines.items]]
+kind = "thermowell"
+tag = "TI-565"
+
+[[lines]]
+seq = "5504"
+size = 1.5
+service = "VT"
+spec = "A1A"
+fluid = "LPS"
+from = "V-505:N2"
+to = "open:Atmosphere"
+
+[lines.layout]
+end_dir = "up"
+
+[lines.layout.end]
+x = 790
+y = 520
+
+[[lines.items]]
+use = "psv_station"
+tag = "PSV-562"
+set_pressure_barg = 3.5
+outlet_size = 2
+
+[[lines]]
+seq = "5505"
+size = 3
+service = "DW"
+spec = "W1A"
+fluid = "DMW"
+from = "bl:Softened makeup water"
+to = "E-505:shell-in"
+
+[lines.layout]
+start_dir = "left"
+end_dir = "down"
+
+[lines.layout.start]
+x = 2560
+y = 450
+
+[lines.layout.pin]
+FE-566 = 1600
+FT-566 = 1670
+
+[[lines.items]]
+use = "battery_limit"
+
+[[lines.items]]
+use = "orifice_run"
+fe = "FE-566"
+type = "magnetic"
+
+[[lines]]
+seq = "5506"
+size = 3
+service = "DW"
+spec = "W1A"
+insulation = "IP"
+fluid = "DMW"
+from = "E-505:shell-out"
+to = "D-502:N1"
+sheet_break = "T-TSV"
+
+[lines.layout]
+end_dir = "right"
+
+[lines.layout.end]
+x = 2560
+y = 760
+
+[lines.layout.pin]
+T-TSV = 1875
+
+[[lines.layout.via]]
+y = 1710
+
+[[lines.layout.via]]
+x = 1500
+
+[[lines.layout.via]]
+y = 760
+
+[lines.continued]
+start_dir = "right"
+
+[lines.continued.start]
+x = 200
+
+[[lines.items]]
+kind = "tee"
+id = "T-TSV"
+
+[[lines.items]]
+use = "cv_station"
+tag = "LV-511"
+fail = "FC"
+size = 2
+
+[lines.items.bypass_layout]
+start_dir = "down"
+end_dir = "up"
+
+[[lines.items.bypass_layout.via]]
+y = 985
+
+[[lines.items.basis]]
+reason = "Fail closed: on air failure the deaerator is not flooded with cold water; the low level alarm and trip protect the pumps"
+
+[[lines.items]]
+kind = "check_valve"
+type = "lift"
+
+[[lines]]
+seq = "5507"
+size = 1
+service = "DW"
+spec = "W1A"
+fluid = "DMW"
+from = "tee:T-TSV"
+to = "open:Drain hub"
+notes = ["Thermal relief: makeup side blocked in while blowdown flows"]
+
+[lines.layout]
+start_dir = "up"
+end_dir = "up"
+
+[lines.layout.end]
+x = 2230
+y = 540
+
+[[lines.items]]
+use = "psv_station"
+tag = "PSV-567"
+set_pressure_barg = 10
+
+[[lines]]
+seq = "5509"
+size = 8
+service = "VT"
+spec = "A1A"
+fluid = "BD"
+from = "TK-505:top"
+to = "open:Atmosphere"
+notes = ["Open vent with no valve, terminating above the roof"]
+
+[lines.layout]
+end_dir = "up"
+
+[lines.layout.end]
+y = 920
+
+[[lines]]
+seq = "5510"
+size = 4
+service = "OD"
+spec = "A1A"
+fluid = "BD"
+from = "TK-505:bottom"
+to = "bl:Plant sewer"
+notes = ["Discharge below 60 C to the sewer"]
+
+[lines.layout]
+end_dir = "right"
+
+[lines.layout.end]
+x = 2560
+y = 1950
+
+[lines.layout.pin]
+TT-564 = 612
+SP-505 = 790
+
+[[lines.layout.via]]
+y = 1950
+
+[[lines.items]]
+kind = "thermowell"
+tag = "TT-564"
+
+[[lines.items]]
+use = "sample_point"
+id = "SP-505"
+
+[[lines.items]]
+use = "battery_limit"
+
+[[lines]]
+seq = "5511"
+size = 2
+service = "CWS"
+spec = "W1A"
+fluid = "CW"
+from = "utility:Cooling water supply"
+to = "TK-505:N4"
+
+[lines.layout]
+start_dir = "left"
+
+[lines.layout.start]
+x = 2560
+
+[lines.layout.pin]
+TV-564-T1 = 110
+TV-564 = 330
+TV-564-T2 = 540
+
+[[lines.items]]
+kind = "valve"
+type = "gate"
+role = "block"
+
+[[lines.items]]
+use = "cv_station"
+tag = "TV-564"
+fail = "FO"
+
+[lines.items.bypass_layout]
+start_dir = "down"
+end_dir = "up"
+
+[[lines.items.bypass_layout.via]]
+y = 1650
+
+[[lines.items.basis]]
+reason = "Fail open: quench water keeps the sewer discharge cool"
+
+[[lines.items]]
+kind = "check_valve"
+type = "lift"
+
+[[lines]]
+seq = "5611"
+size = 2
+service = "VT"
+spec = "B1A"
+fluid = "SULF"
+from = "TK-506:N1"
+to = "open:Atmosphere"
+
+[lines.layout]
+end_dir = "up"
+
+[lines.layout.end]
+y = 700
+
+[[lines]]
+seq = "5621"
+size = 2
+service = "CH"
+spec = "B1A"
+fluid = "SULF"
+from = "open:Chemical tote hose connection"
+to = "TK-506:top"
+
+[lines.layout]
+start_dir = "left"
+end_dir = "down"
+
+[lines.layout.start]
+x = 2380
+y = 740
+
+[[lines.items]]
+kind = "valve"
+type = "ball"
+role = "block"
+
+[[lines]]
+seq = "5612"
+size = 2
+service = "VT"
+spec = "B1A"
+fluid = "PHOS"
+from = "TK-507:N1"
+to = "open:Atmosphere"
+
+[lines.layout]
+end_dir = "up"
+
+[lines.layout.end]
+y = 700
+
+[[lines]]
+seq = "5622"
+size = 2
+service = "CH"
+spec = "B1A"
+fluid = "PHOS"
+from = "open:Chemical tote hose connection"
+to = "TK-507:top"
+
+[lines.layout]
+start_dir = "left"
+end_dir = "down"
+
+[lines.layout.start]
+x = 2380
+y = 740
+
+[[lines.items]]
+kind = "valve"
+type = "ball"
+role = "block"
+
+[[lines]]
+seq = "5613"
+size = 2
+service = "VT"
+spec = "B1A"
+fluid = "AMN"
+from = "TK-508:N1"
+to = "open:Atmosphere"
+
+[lines.layout]
+end_dir = "up"
+
+[lines.layout.end]
+y = 700
+
+[[lines]]
+seq = "5623"
+size = 2
+service = "CH"
+spec = "B1A"
+fluid = "AMN"
+from = "open:Chemical tote hose connection"
+to = "TK-508:top"
+
+[lines.layout]
+start_dir = "left"
+end_dir = "down"
+
+[lines.layout.start]
+x = 2380
+y = 740
+
+[[lines.items]]
+kind = "valve"
+type = "ball"
+role = "block"
+
+[[instruments]]
+tag = "AIT-501"
+location = "field"
+alarms = ["H", "HH"]
+note = "Conductivity"
+
+[[instruments]]
+tag = "LT-504"
+location = "field"
+
+[[instruments]]
+tag = "LIC-504"
+location = "dcs"
+alarms = ["H", "L"]
+at = [370, 815]
+
+[[instruments]]
+tag = "LG-505"
+location = "field"
+
+[[instruments]]
+tag = "LSLL-506"
+location = "field"
+
+[[instruments]]
+tag = "TI-507"
+location = "field"
+
+[[instruments]]
+tag = "PT-510"
+location = "field"
+
+[[instruments]]
+tag = "PIC-510"
+location = "dcs"
+alarms = ["H", "L"]
+at = [800, 560]
+
+[[instruments]]
+tag = "LT-511"
+location = "field"
+
+[[instruments]]
+tag = "LIC-511"
+location = "dcs"
+alarms = ["H", "L"]
+at = [380, 560]
+
+[[instruments]]
+tag = "LG-512"
+location = "field"
+
+[[instruments]]
+tag = "LSLL-513"
+location = "field"
+
+[[instruments]]
+tag = "TI-514"
+location = "field"
+
+[[instruments]]
+tag = "AIT-515"
+location = "field"
+alarms = ["H"]
+note = "Dissolved oxygen"
+
+[[instruments]]
+tag = "LT-520"
+location = "field"
+note = "Drum level, differential pressure: steam leg on line 5308, water leg on line 5311"
+
+[[instruments]]
+tag = "LIC-520"
+location = "dcs"
+alarms = ["H", "L"]
+at = [640, 975]
+
+[[instruments]]
+tag = "FT-521"
+location = "field"
+
+[[instruments]]
+tag = "FIC-521"
+location = "dcs"
+at = [2250, 1700]
+
+[[instruments]]
+tag = "FT-522"
+location = "field"
+
+[[instruments]]
+tag = "FY-522"
+location = "dcs"
+note = "Steam flow feedforward"
+at = [1760, 400]
+
+[[instruments]]
+tag = "LG-523"
+location = "field"
+
+[[instruments]]
+tag = "LSLL-525"
+location = "sis"
+sis = true
+note = "Auxiliary low-water cutoff, probe type"
+
+[[instruments]]
+tag = "LSLL-526"
+location = "sis"
+sis = true
+
+[[instruments]]
+tag = "PSHH-528"
+location = "sis"
+sis = true
+note = "High steam pressure limit"
+
+[[instruments]]
+tag = "AIT-531"
+location = "field"
+note = "Boiler water conductivity"
+
+[[instruments]]
+tag = "AIC-531"
+location = "dcs"
+alarms = ["H"]
+at = [2060, 770]
+
+[[instruments]]
+tag = "PT-532"
+location = "field"
+
+[[instruments]]
+tag = "PIC-532"
+location = "dcs"
+alarms = ["H", "L"]
+at = [1900, 400]
+
+[[instruments]]
+tag = "BSL-533"
+location = "sis"
+sis = true
+note = "Flame scanner"
+
+[[instruments]]
+tag = "TI-534"
+location = "field"
+
+[[instruments]]
+tag = "FT-540"
+location = "field"
+
+[[instruments]]
+tag = "FIC-540"
+location = "dcs"
+alarms = ["L"]
+at = [2273, 1222]
+
+[[instruments]]
+tag = "AIT-541"
+location = "field"
+alarms = ["L", "H"]
+note = "Flue gas oxygen"
+
+[[instruments]]
+tag = "AIC-541"
+location = "dcs"
+at = [2478, 1597]
+
+[[instruments]]
+tag = "FT-542"
+location = "field"
+
+[[instruments]]
+tag = "FIC-542"
+location = "dcs"
+at = [2480, 900]
+
+[[instruments]]
+tag = "PY-532"
+location = "dcs"
+at = [1700, 900]
+sheet = "P&ID-504"
+note = "Boiler master: firing rate demand with auto/manual station"
+
+[[instruments]]
+tag = "FY-542"
+location = "dcs"
+function = "<"
+at = [2000, 900]
+note = "Fuel low select: the lower of the firing demand and the measured air flow divided by the air/fuel ratio"
+
+[[instruments]]
+tag = "FY-540"
+location = "dcs"
+function = ">"
+at = [2273, 1110]
+note = "Air high select: the higher of the firing demand and the measured fuel flow, times the air/fuel ratio trimmed by AIC-541"
+
+[[instruments]]
+tag = "ZSC-547A"
+location = "sis"
+sis = true
+at = [1580, 610]
+sheet = "P&ID-504"
+mounted_on = "XV-547A"
+note = "Proof of closure: XV-547A proven closed is a light-off permissive"
+
+[[instruments]]
+tag = "ZSC-547B"
+location = "sis"
+sis = true
+at = [1980, 610]
+sheet = "P&ID-504"
+mounted_on = "XV-547B"
+note = "Proof of closure: XV-547B proven closed is a light-off permissive"
+
+[[instruments]]
+tag = "PSLL-545"
+location = "sis"
+sis = true
+
+[[instruments]]
+tag = "PSHH-546"
+location = "sis"
+sis = true
+
+[[instruments]]
+tag = "FSLL-550"
+location = "sis"
+sis = true
+
+[[instruments]]
+tag = "TI-551"
+location = "field"
+alarms = ["H"]
+
+[[instruments]]
+tag = "TI-535"
+location = "field"
+
+[[instruments]]
+tag = "LT-560"
+location = "field"
+
+[[instruments]]
+tag = "LIC-560"
+location = "dcs"
+alarms = ["H", "L"]
+at = [1020, 1200]
+
+[[instruments]]
+tag = "LG-561"
+location = "field"
+
+[[instruments]]
+tag = "TT-564"
+location = "field"
+
+[[instruments]]
+tag = "TIC-564"
+location = "dcs"
+alarms = ["H"]
+at = [2050, 1760]
+
+[[instruments]]
+tag = "TI-565"
+location = "field"
+
+[[instruments]]
+tag = "LT-570"
+location = "field"
+alarms = ["H", "L"]
+
+[[instruments]]
+tag = "LG-571"
+location = "field"
+
+[[instruments]]
+tag = "LT-572"
+location = "field"
+alarms = ["H", "L"]
+
+[[instruments]]
+tag = "LG-573"
+location = "field"
+
+[[instruments]]
+tag = "LT-574"
+location = "field"
+alarms = ["H", "L"]
+
+[[instruments]]
+tag = "LG-575"
+location = "field"
+
+[[loops]]
+id = "L-504"
+measurement = "LT-504"
+controller = "LIC-504"
+final = ["LV-504"]
+
+[[loops]]
+id = "P-510"
+measurement = "PT-510"
+controller = "PIC-510"
+final = ["PV-510"]
+
+[[loops]]
+id = "L-511"
+measurement = "LT-511"
+controller = "LIC-511"
+final = ["LV-511"]
+
+[[loops]]
+id = "L-520"
+kind = "cascade"
+measurement = "LT-520"
+controller = "LIC-520"
+final = ["FIC-521"]
+note = "Three-element drum level: level resets feedwater flow, steam flow FY-522 feeds forward"
+
+[[loops]]
+id = "F-521"
+kind = "cascade"
+measurement = "FT-521"
+controller = "FIC-521"
+final = ["FV-521"]
+master = "L-520"
+
+[[loops]]
+id = "F-522"
+kind = "feedforward"
+measurement = "FT-522"
+controller = "FY-522"
+final = ["FIC-521"]
+
+[[loops]]
+id = "A-531"
+measurement = "AIT-531"
+controller = "AIC-531"
+final = ["AV-531"]
+
+[[loops]]
+id = "P-532"
+kind = "cascade"
+measurement = "PT-532"
+controller = "PIC-532"
+final = ["PY-532"]
+note = "Steam pressure master: its output goes to the boiler master PY-532 (loop Y-532)"
+
+[loops.offpage]
+PIC-532 = [2130, 400]
+PY-532 = [1580, 900]
+
+[[loops]]
+id = "F-540"
+kind = "cascade"
+measurement = "FT-540"
+controller = "FIC-540"
+final = ["FV-540"]
+master = "Y-540"
+
+[[loops]]
+id = "Y-540"
+kind = "selector"
+measurement = "FT-542"
+controller = "FY-540"
+final = ["FIC-540"]
+master = "Y-532"
+note = "Air cross-limit: air flow setpoint = max(firing demand, fuel flow) x ratio"
+
+[[loops]]
+id = "Y-542"
+kind = "selector"
+measurement = "FT-540"
+controller = "FY-542"
+final = ["FIC-542"]
+master = "Y-532"
+note = "Fuel cross-limit: fuel flow setpoint = min(firing demand, air flow / ratio)"
+
+[[loops]]
+id = "Y-532"
+kind = "cascade"
+measurement = "PIC-532"
+controller = "PY-532"
+final = ["FY-542", "FY-540"]
+master = "P-532"
+note = "Boiler master: the firing rate demand, with its auto/manual station, sent in parallel to the fuel and the air loops through the cross-limiting selectors FY-542 and FY-540"
+
+[[loops]]
+id = "F-542"
+kind = "cascade"
+measurement = "FT-542"
+controller = "FIC-542"
+final = ["FV-542"]
+master = "Y-542"
+
+[[loops]]
+id = "A-541"
+kind = "ratio"
+measurement = "AIT-541"
+controller = "AIC-541"
+final = ["FY-540"]
+note = "Oxygen trim adjusts the air/fuel ratio in FY-540 within a clamped band (typically +/-10 to 15%); its setpoint follows load. It never sets the air flow on its own"
+
+[[loops]]
+id = "L-560"
+measurement = "LT-560"
+controller = "LIC-560"
+final = ["LV-560"]
+
+[[loops]]
+id = "T-564"
+measurement = "TT-564"
+controller = "TIC-564"
+final = ["TV-564"]
+
+[[interlocks]]
+id = "I-501"
+at = [1360, 640]
+causes = ["AIT-501"]
+effects = ["XV-502", "XV-503"]
+note = "High-high conductivity: close XV-502 and open XV-503 to dump contaminated condensate"
+
+[[interlocks]]
+id = "I-502"
+at = [1250, 1760]
+causes = ["LSLL-506"]
+effects = ["P-501A", "P-501B"]
+note = "Low-low level in TK-501 stops the condensate pumps"
+
+[[interlocks]]
+id = "I-503"
+at = [1950, 1700]
+causes = ["LSLL-513"]
+effects = ["P-502A", "P-502B"]
+note = "Low-low level in D-502 stops the boiler feedwater pumps"
+
+[[interlocks]]
+id = "I-504"
+sheet = "P&ID-504"
+sis = true
+at = [1480, 850]
+causes = ["LSLL-525", "LSLL-526", "PSHH-528", "BSL-533", "PSLL-545", "PSHH-546", "FSLL-550", "ZSC-547A", "ZSC-547B"]
+effects = ["XV-547A", "XV-547B", "XV-547C", "XV-549A", "XV-549B", "XV-549C"]
+note = "Burner management system: the master fuel trip closes the safety shutoff valves and opens the vents; XV-547A/B proven closed (ZSC-547A/B) is a permissive for purge and light-off"
+
+[interlocks.offpage]
+BSL-533 = [640, 1440]
+LSLL-526 = [240, 1410]
+LSLL-525 = [1950, 1238]
+PSHH-528 = [1632, 476]
+"LSLL-526>I-504:from" = [1300, 420]
+"LSLL-525>I-504:from" = [1300, 500]
+"PSHH-528>I-504:from" = [1560, 420]
+"BSL-533>I-504:from" = [1560, 500]

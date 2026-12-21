@@ -209,6 +209,11 @@ CLOSE_OUT: tuple[Command, ...] = (
         SCRIPT,
         "python tools/check_pnid_manifest.py",
     ),
+    Command(
+        "the P&ID design engine's vendored manifest and NOTICE",
+        SCRIPT,
+        "python tools/check_pidgen_manifest.py",
+    ),
     Command("the guard theorems' ownership", SCRIPT, "python tools/check_guards.py"),
     Command("the pages against the Lean tree", SCRIPT, "python tools/audit_lean_claims.py --check"),
     # `.venv/bin/` is rewritten to this box's venv by `render`, so the command reads as CI
@@ -482,7 +487,14 @@ RUST_GENERATORS = SPEC_GENERATORS
 #: emits; nothing else generated reads it.
 PYTHON_GENERATORS = frozenset({"gen_registry"})
 DATA_GENERATORS = frozenset(
-    {"gen_databank", "gen_keycard", "gen_port_checklist", "gen_pnid_symbols"}
+    {
+        "gen_databank",
+        "gen_keycard",
+        "gen_port_checklist",
+        "gen_pnid_symbols",
+        "gen_pidgen_native_symbols",
+        "gen_pidgen_practice_index",
+    }
 )
 CAPTURE_GENERATORS = frozenset({"gen_neqsim_cases"})
 
@@ -579,6 +591,9 @@ NAMESPACE_TESTS: dict[str, tuple[str, ...]] = {
     # The intake review is a consumer of the public result surface too: it constructs
     # inputs and never computes a calculation of its own.
     "intake": (f"{TESTS}/intake",),
+    # The P&ID design engine is an authoring tool over the native drawing model, not
+    # a calculation namespace; its tests are the only thing a change to it reaches.
+    "pnid": (f"{TESTS}/pnid_design",),
 }
 
 #: module directly under `python/src/azoth/` (not a namespace) -> the tests that name it.
@@ -590,6 +605,7 @@ MODULE_TESTS: dict[str, tuple[str, ...]] = {
         f"{TESTS}/test_keycard_schema.py",
     ),
     "_data": (f"{TESTS}/test_data.py", f"{TESTS}/test_data_agreement.py"),
+    "_toml": (f"{TESTS}/pnid_design", f"{TESTS}/feed/test_package.py"),
     "_dispatch": (f"{TESTS}/test_dispatch.py", f"{TESTS}/test_cross_impl.py"),
     "_rust_bridge": (f"{TESTS}/test_registration_completeness.py",),
     "dexpi": (f"{TESTS}/test_dexpi.py",),
@@ -1260,6 +1276,31 @@ def claims(path: str) -> Claim:
             jobs=("wheel-data",),
         )
 
+    if path.startswith("databank/pidgen/"):
+        # The P&ID design engine's vendored rulebook, symbols and profile are
+        # wheel data; the manifest and index generators hold the tree to the pin.
+        return Claim(
+            commands=(
+                Command(
+                    "the P&ID design vendored manifest",
+                    SCRIPT,
+                    "python tools/check_pidgen_manifest.py",
+                ),
+                Command(
+                    "the generated practice index",
+                    SCRIPT,
+                    "python tools/gen_pidgen_practice_index.py --check",
+                ),
+                Command(
+                    "the generated native symbol view",
+                    SCRIPT,
+                    "python tools/gen_pidgen_native_symbols.py --check",
+                ),
+            ),
+            files=(f"{TESTS}/pnid_design",),
+            data=True,
+            jobs=("wheel-data",),
+        )
     if path.startswith("databank/openpnid/"):
         # The OpenPnID symbol manifest is not wheel data; the checker holds it
         # to the vendored bytes and to NOTICE.

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 24" width="72" height="24"
+     color="#343a46" fill="none" stroke="currentColor" stroke-width="1.2"
+     data-symbol="sheet/offpage-signal"
+     data-anchor-back="4,12" data-anchor-tip="68,12">
+  <title>Off-page connector, instrument signal</title>
+  <desc>A smaller, lighter pentagon for a signal that continues on another sheet, such as a
+        controller output to a valve drawn elsewhere or an interlock input. Keep it visibly
+        smaller than the process connector so the two are never confused.</desc>
+  <style>
+    /* Standalone preview only. scripts/symbols.py strips this on load; the sheet
+       supplies one copy for the whole drawing. */
+    .pid-bg     { fill: #ffffff; }
+    .pid-fill   { fill: #f7f8fa; }
+    .pid-aid    { opacity: 0.7; }
+    .pid-flange { stroke: currentColor; }
+  </style>
+
+  <path d="M4,4 L56,4 L68,12 L56,20 L4,20 Z" class="pid-bg" fill="#ffffff"/>
+</svg>

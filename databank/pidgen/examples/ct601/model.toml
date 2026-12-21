@@ -1,0 +1,1925 @@
+schema_version = "0.1"
+project = "Example plant"
+title = "CT-601 Cooling water system"
+profile = "isa-ansi-d"
+notes = ["Open recirculating cooling water: tower basin -> P-601A/B -> users on P&ID-603 -> spray header.", "Water treatment by the 3D TRASAR program: inhibitor fed on the fluorescent tracer, hypochlorite on ORP, non-oxidising biocide slug-fed weekly on the controller's timer, blowdown on conductivity.", "Chemical totes on spill containment pallets; safety shower and eyewash within 10 s of the skid.", "Each metering pump has a calibration column and a pulsation damper on the vendor skid.", "HPV and LPD per piping specification."]
+holds = ["Cycles of concentration, inhibitor dose and biocide program to be set by the water treatment supplier from the makeup water analysis.", "Freeze protection (basin heater, tower bypass to the basin) if the site sees freezing; not shown.", "Exchanger cooling water flows and balancing valve settings from the hydraulic balance."]
+
+[[fluids]]
+id = "CW"
+name = "Cooling water, treated"
+phase = "liquid"
+utility = true
+
+[[fluids]]
+id = "RW"
+name = "Raw water makeup"
+phase = "liquid"
+utility = true
+
+[[fluids]]
+id = "INH"
+name = "Scale and corrosion inhibitor with fluorescent tracer (3D TRASAR program)"
+phase = "liquid"
+hazards = ["corrosive"]
+
+[[fluids]]
+id = "HYP"
+name = "Sodium hypochlorite 12.5%"
+phase = "liquid"
+hazards = ["corrosive", "toxic"]
+
+[[fluids]]
+id = "NOX"
+name = "Non-oxidising biocide (isothiazolinone)"
+phase = "liquid"
+hazards = ["corrosive", "toxic"]
+
+[[fluids]]
+id = "PRD"
+name = "Product, aqueous"
+phase = "liquid"
+hazards = ["hot"]
+
+[[fluids]]
+id = "LO"
+name = "Compressor lube oil"
+phase = "liquid"
+hazards = ["hot"]
+
+[[fluids]]
+id = "PAIR"
+name = "Compressed plant air"
+phase = "gas"
+hazards = ["hot", "high-pressure"]
+
+[[sheets]]
+number = "P&ID-601"
+title = "CT-601 Cooling tower, P-601A/B circulating pumps and F-601 side-stream filter"
+
+[[sheets.revisions]]
+rev = "A"
+date = "2026-12-09"
+description = "Issued for review"
+by = "Claude"
+
+[[sheets]]
+number = "P&ID-602"
+title = "Cooling water treatment: chemical totes, metering pumps and 3D TRASAR controller"
+
+[[sheets.revisions]]
+rev = "A"
+date = "2026-12-09"
+description = "Issued for review"
+by = "Claude"
+
+[[sheets]]
+number = "P&ID-603"
+title = "Cooling water users: E-631 product cooler, E-632 lube oil cooler and E-633 air aftercooler"
+
+[[sheets.revisions]]
+rev = "A"
+date = "2026-12-09"
+description = "Issued for review"
+by = "Claude"
+
+[[equipment]]
+tag = "CT-601"
+kind = "cooling-tower"
+name = "Cooling tower"
+contents = "CW"
+design_p_barg = 0
+design_t_c = 60
+material = "FRP casing, PVC film fill"
+size = "1 cell, 1,500 m3/h, 42 to 32 C at 26 C wet bulb, fan 90 kW VFD"
+relief = "none: open to atmosphere"
+sheet = "P&ID-601"
+at = [950, 1120]
+box = [640, 678]
+notes = ["Drift eliminators 0.001% of circulation"]
+
+[[equipment.nozzles]]
+id = "water-in"
+size = 18
+
+[[equipment.nozzles]]
+id = "water-out"
+size = 20
+
+[[equipment.nozzles]]
+id = "blowdown"
+size = 4
+
+[[equipment.nozzles]]
+id = "N1"
+side = "left"
+pos = 0.72
+service = "overflow"
+size = 6
+
+[[equipment.nozzles]]
+id = "N2"
+side = "left"
+pos = 0.97
+service = "inlet"
+size = 4
+
+[[equipment.nozzles]]
+id = "N3"
+side = "down"
+pos = 0.06
+service = "inlet"
+size = 0.5
+
+[[equipment.nozzles]]
+id = "N4"
+side = "down"
+pos = 0.15
+service = "inlet"
+size = 0.5
+
+[[equipment.nozzles]]
+id = "N5"
+side = "down"
+pos = 0.24
+service = "inlet"
+size = 0.5
+
+[[equipment.nozzles]]
+id = "N6"
+side = "down"
+pos = 0.62
+service = "inlet"
+size = 0.75
+
+[[equipment.nozzles]]
+id = "N7"
+side = "down"
+pos = 0.76
+service = "instrument"
+size = 2
+
+[[equipment.nozzles.items]]
+kind = "tap"
+tag = "LT-610"
+root = "ball"
+
+[[equipment.nozzles]]
+id = "N8"
+side = "down"
+pos = 0.9
+service = "instrument"
+size = 2
+
+[[equipment.nozzles.items]]
+kind = "tap"
+tag = "LSLL-611"
+root = "ball"
+
+[[equipment.basis]]
+rule = "VD-01"
+reason = "Open to atmosphere through the fan stack; no relief device"
+
+[[equipment.basis]]
+rule = "TR-01"
+reason = "Basin level controlled by makeup, LIC-610 on LV-610"
+
+[[equipment]]
+tag = "F-601"
+kind = "filter"
+name = "Side-stream filter"
+contents = "CW"
+design_p_barg = 7
+design_t_c = 60
+material = "CS, epoxy lined"
+size = "45 m3/h, automatic backwash on differential pressure"
+relief = "none: pump shut-off below design"
+sheet = "P&ID-601"
+at = [2500, 850]
+box = [140, 140]
+
+[[equipment.nozzles]]
+id = "N1"
+side = "left"
+pos = 0.15
+service = "inlet"
+size = 4
+
+[[equipment.nozzles]]
+id = "N2"
+side = "up"
+pos = 0.3
+service = "outlet"
+size = 4
+
+[[equipment.nozzles]]
+id = "N3"
+side = "down"
+pos = 0.5
+service = "drain"
+size = 3
+
+[[equipment.basis]]
+rule = "TR-01"
+reason = "A pressure filter holds no controlled inventory"
+
+[[equipment]]
+tag = "TK-621"
+kind = "tank"
+name = "Biocide tote"
+contents = "NOX"
+design_p_barg = 0
+design_t_c = 40
+material = "HDPE"
+size = "1 m3 returnable IBC"
+relief = "none: vented cap"
+sheet = "P&ID-602"
+at = [740, 1120]
+box = [220, 280]
+notes = ["On a spill containment pallet"]
+
+[[equipment.nozzles]]
+id = "bottom"
+size = 1
+
+[[equipment.nozzles]]
+id = "N1"
+side = "up"
+pos = 0.8
+service = "vent"
+size = 2
+
+[[equipment.nozzles]]
+id = "N2"
+side = "left"
+pos = 0.3
+service = "recycle"
+size = 1
+
+[[equipment.nozzles]]
+id = "N3"
+side = "up"
+pos = 0.2
+service = "instrument"
+size = 2
+
+[[equipment.nozzles.items]]
+kind = "tap"
+tag = "LT-651"
+root = "ball"
+
+[[equipment.basis]]
+rule = "VD-01"
+reason = "Tote vented to atmosphere through its cap; no valve may block it"
+
+[[equipment.basis]]
+rule = "SYS-01"
+reason = "Supplier-filled returnable tote, swapped when empty; level is watched, not controlled"
+
+[[equipment.basis]]
+rule = "TR-02"
+reason = "Diaphragm metering pump runs dry without damage; the low level alarm calls for a tote change"
+
+[[equipment.basis]]
+rule = "TR-01"
+reason = "Supplier fills the tote off site and it is never filled in place, so it has no high level; the translucent tote's moulded graduations are the local gauge"
+
+[[equipment.basis]]
+rule = "VD-02"
+reason = "Tote is drained through its own bottom valve when it is returned"
+
+[[equipment]]
+tag = "TK-622"
+kind = "tank"
+name = "Hypochlorite tote"
+contents = "HYP"
+design_p_barg = 0
+design_t_c = 40
+material = "HDPE"
+size = "1 m3 returnable IBC"
+relief = "none: vented cap"
+sheet = "P&ID-602"
+at = [1290, 1120]
+box = [220, 280]
+notes = ["On a spill containment pallet"]
+
+[[equipment.nozzles]]
+id = "bottom"
+size = 1
+
+[[equipment.nozzles]]
+id = "N1"
+side = "up"
+pos = 0.8
+service = "vent"
+size = 2
+
+[[equipment.nozzles]]
+id = "N2"
+side = "left"
+pos = 0.3
+service = "recycle"
+size = 1
+
+[[equipment.nozzles]]
+id = "N3"
+side = "up"
+pos = 0.2
+service = "instrument"
+size = 2
+
+[[equipment.nozzles.items]]
+kind = "tap"
+tag = "LT-652"
+root = "ball"
+
+[[equipment.basis]]
+rule = "VD-01"
+reason = "Tote vented to atmosphere through its cap; no valve may block it"
+
+[[equipment.basis]]
+rule = "SYS-01"
+reason = "Supplier-filled returnable tote, swapped when empty; level is watched, not controlled"
+
+[[equipment.basis]]
+rule = "TR-02"
+reason = "Diaphragm metering pump runs dry without damage; the low level alarm calls for a tote change"
+
+[[equipment.basis]]
+rule = "TR-01"
+reason = "Supplier fills the tote off site and it is never filled in place, so it has no high level; the translucent tote's moulded graduations are the local gauge"
+
+[[equipment.basis]]
+rule = "VD-02"
+reason = "Tote is drained through its own bottom valve when it is returned"
+
+[[equipment]]
+tag = "TK-623"
+kind = "tank"
+name = "Inhibitor tote"
+contents = "INH"
+design_p_barg = 0
+design_t_c = 40
+material = "HDPE"
+size = "1 m3 returnable IBC"
+relief = "none: vented cap"
+sheet = "P&ID-602"
+at = [1840, 1120]
+box = [220, 280]
+notes = ["On a spill containment pallet"]
+
+[[equipment.nozzles]]
+id = "bottom"
+size = 1
+
+[[equipment.nozzles]]
+id = "N1"
+side = "up"
+pos = 0.8
+service = "vent"
+size = 2
+
+[[equipment.nozzles]]
+id = "N2"
+side = "left"
+pos = 0.3
+service = "recycle"
+size = 1
+
+[[equipment.nozzles]]
+id = "N3"
+side = "up"
+pos = 0.2
+service = "instrument"
+size = 2
+
+[[equipment.nozzles.items]]
+kind = "tap"
+tag = "LT-653"
+root = "ball"
+
+[[equipment.basis]]
+rule = "VD-01"
+reason = "Tote vented to atmosphere through its cap; no valve may block it"
+
+[[equipment.basis]]
+rule = "SYS-01"
+reason = "Supplier-filled returnable tote, swapped when empty; level is watched, not controlled"
+
+[[equipment.basis]]
+rule = "TR-02"
+reason = "Diaphragm metering pump runs dry without damage; the low level alarm calls for a tote change"
+
+[[equipment.basis]]
+rule = "TR-01"
+reason = "Supplier fills the tote off site and it is never filled in place, so it has no high level; the translucent tote's moulded graduations are the local gauge"
+
+[[equipment.basis]]
+rule = "VD-02"
+reason = "Tote is drained through its own bottom valve when it is returned"
+
+[[equipment]]
+tag = "CR-641"
+kind = "package"
+name = "Corrosion coupon rack"
+contents = "CW"
+design_p_barg = 7
+design_t_c = 60
+material = "PVC"
+size = "MS and Cu coupons"
+relief = "none: on the supply header"
+sheet = "P&ID-602"
+at = [2300, 705]
+box = [300, 110]
+
+[[equipment.nozzles]]
+id = "N1"
+side = "up"
+pos = 0.7
+service = "inlet"
+size = 0.75
+
+[[equipment.nozzles]]
+id = "N2"
+side = "down"
+pos = 0.5
+service = "outlet"
+size = 0.75
+
+[[equipment.basis]]
+rule = "TR-01"
+reason = "A flow-through rack holds no inventory"
+
+[[equipment]]
+tag = "PK-640"
+kind = "package"
+name = "3D TRASAR controller"
+contents = "CW"
+design_p_barg = 7
+design_t_c = 60
+material = "Vendor package"
+size = "Cond., pH, ORP, fluorometer"
+relief = "none: on the supply header"
+sheet = "P&ID-602"
+at = [2300, 1150]
+box = [300, 240]
+
+[[equipment.nozzles]]
+id = "N1"
+side = "up"
+pos = 0.5
+service = "inlet"
+size = 0.75
+
+[[equipment.nozzles]]
+id = "N2"
+side = "down"
+pos = 0.5
+service = "outlet"
+size = 0.75
+
+[[equipment.nozzles]]
+id = "N3"
+side = "left"
+pos = 0.3
+service = "instrument"
+size = 0.5
+
+[[equipment.nozzles.items]]
+kind = "tap"
+tag = "AIT-641"
+root = "ball"
+
+[[equipment.nozzles]]
+id = "N4"
+side = "left"
+pos = 0.7
+service = "instrument"
+size = 0.5
+
+[[equipment.nozzles.items]]
+kind = "tap"
+tag = "AIT-642"
+root = "ball"
+
+[[equipment.nozzles]]
+id = "N5"
+side = "down"
+pos = 0.2
+service = "instrument"
+size = 0.5
+
+[[equipment.nozzles.items]]
+kind = "tap"
+tag = "AIT-643"
+root = "ball"
+
+[[equipment.nozzles]]
+id = "N6"
+side = "down"
+pos = 0.8
+service = "instrument"
+size = 0.5
+
+[[equipment.nozzles.items]]
+kind = "tap"
+tag = "AIT-644"
+root = "ball"
+
+[[equipment.basis]]
+rule = "TR-01"
+reason = "A flow cell holds no inventory"
+
+[[equipment]]
+tag = "E-631"
+kind = "exchanger"
+name = "Product cooler"
+contents = "PRD"
+design_p_barg = 10
+design_p2_barg = 10
+design_t_c = 160
+material = "CS shell, SS316 tubes"
+size = "2.4 MW, product 90 to 40 C"
+relief = "PSV-635"
+sheet = "P&ID-603"
+at = [1750, 760]
+box = [300, 232]
+
+[[equipment.basis]]
+rule = "VD-01"
+reason = "High-point vents and low-point drains on both sides per the piping specification (HPV/LPD)"
+
+[[equipment.nozzles]]
+id = "tube-in"
+size = 8
+fluid = "CW"
+
+[[equipment.nozzles]]
+id = "tube-out"
+size = 8
+fluid = "CW"
+
+[[equipment.nozzles]]
+id = "shell-in"
+size = 6
+
+[[equipment.nozzles]]
+id = "shell-out"
+size = 6
+
+[[equipment.nozzles]]
+id = "N1"
+side = "down"
+pos = 0.06
+service = "relief"
+size = 0.75
+fluid = "CW"
+
+[[equipment]]
+tag = "E-632"
+kind = "exchanger"
+name = "Compressor lube oil cooler"
+contents = "LO"
+design_p_barg = 10
+design_p2_barg = 10
+design_t_c = 160
+material = "SS316 plates"
+size = "180 kW, oil 70 to 50 C"
+relief = "PSV-636"
+sheet = "P&ID-603"
+at = [1750, 1300]
+box = [230, 230]
+symbol = "equipment/exchanger-plate"
+
+[[equipment.basis]]
+rule = "VD-01"
+reason = "High-point vents and low-point drains on both sides per the piping specification (HPV/LPD)"
+
+[[equipment.nozzles]]
+id = "N2"
+side = "left"
+pos = 0.3
+size = 3
+fluid = "CW"
+
+[[equipment.nozzles]]
+id = "N3"
+side = "left"
+pos = 0.7
+size = 3
+fluid = "CW"
+
+[[equipment.nozzles]]
+id = "N4"
+side = "right"
+pos = 0.3
+size = 3
+
+[[equipment.nozzles]]
+id = "N5"
+side = "right"
+pos = 0.7
+size = 3
+
+[[equipment.nozzles]]
+id = "N1"
+side = "down"
+pos = 0.06
+service = "relief"
+size = 0.75
+fluid = "CW"
+
+[[equipment]]
+tag = "E-633"
+kind = "exchanger"
+name = "Air compressor aftercooler"
+contents = "PAIR"
+design_p_barg = 10
+design_p2_barg = 10
+design_t_c = 160
+material = "CS shell, SS316 tubes"
+size = "420 kW, air 150 to 40 C"
+relief = "PSV-637"
+sheet = "P&ID-603"
+at = [1750, 1780]
+box = [300, 232]
+
+[[equipment.basis]]
+rule = "VD-01"
+reason = "High-point vents and low-point drains on both sides per the piping specification (HPV/LPD)"
+
+[[equipment.nozzles]]
+id = "tube-in"
+size = 8
+fluid = "CW"
+
+[[equipment.nozzles]]
+id = "tube-out"
+size = 8
+fluid = "CW"
+
+[[equipment.nozzles]]
+id = "shell-in"
+size = 6
+
+[[equipment.nozzles]]
+id = "shell-out"
+size = 6
+
+[[equipment.nozzles]]
+id = "N1"
+side = "down"
+pos = 0.06
+service = "relief"
+size = 0.75
+fluid = "CW"
+
+[[assemblies]]
+use = "pump_set"
+tags = ["P-601A", "P-601B"]
+name = "Cooling water circulating pump"
+contents = "CW"
+driver = "motor 250 kW"
+size = "1,500 m3/h @ 45 m"
+sheet = "P&ID-601"
+at = [[1760, 1830], [2160, 1830]]
+from = "CT-601:water-out"
+to = "E-631:tube-in"
+suction_nozzle = 20
+discharge_nozzle = 16
+
+[assemblies.suction]
+seq = "6110"
+size = 20
+service = "CWS"
+spec = "W1A"
+
+[assemblies.suction.layout]
+
+[[assemblies.suction.layout.via]]
+x = 1310
+
+[[assemblies.suction.layout.via]]
+y = 2020
+
+[assemblies.discharge]
+seq = "6111"
+size = 18
+service = "CWS"
+spec = "W1A"
+sheet_break = "T-SSF"
+
+[assemblies.discharge.layout]
+end_dir = "right"
+
+[assemblies.discharge.layout.end]
+x = 2560
+y = 1080
+
+[assemblies.discharge.layout.pin]
+TT-613 = 700
+T-BD = 770
+T-SSF = 840
+
+[[assemblies.discharge.layout.via]]
+y = 1080
+
+[assemblies.discharge.continued]
+start_dir = "right"
+end_dir = "right"
+
+[assemblies.discharge.continued.start]
+x = 200
+y = 1900
+
+[assemblies.discharge.continued.pin]
+PI-616 = 200
+T-SMP = 400
+T-E633 = 801
+T-E632 = 1278
+
+[[assemblies.discharge.continued.via]]
+x = 850
+
+[[assemblies.discharge.items]]
+use = "orifice_run"
+fe = "FE-614"
+type = "magnetic"
+
+[[assemblies.discharge.items]]
+kind = "thermowell"
+tag = "TT-613"
+
+[[assemblies.discharge.items]]
+kind = "tee"
+id = "T-BD"
+
+[[assemblies.discharge.items]]
+kind = "tee"
+id = "T-SSF"
+
+[[assemblies.discharge.items]]
+kind = "tap"
+tag = "PI-616"
+root = "ball"
+
+[[assemblies.discharge.items]]
+kind = "tee"
+id = "T-SMP"
+
+[[assemblies.discharge.items]]
+kind = "tee"
+id = "T-E633"
+
+[[assemblies.discharge.items]]
+kind = "tee"
+id = "T-E632"
+
+[[assemblies.discharge.items]]
+kind = "reducer"
+size = 8
+
+[[assemblies.discharge.items]]
+kind = "valve"
+type = "butterfly"
+role = "block"
+id = "V-6111"
+
+[[assemblies.suction_branches]]
+seq = "6110B"
+size = 20
+service = "CWS"
+spec = "W1A"
+
+[assemblies.suction_branches.layout]
+
+[assemblies.suction_branches.layout.pin]
+label = 200
+
+[[assemblies.discharge_branches]]
+seq = "6111B"
+size = 18
+service = "CWS"
+spec = "W1A"
+
+[[assemblies]]
+use = "pump_set"
+tags = ["P-621"]
+name = "Biocide dosing pump"
+kind = "pump-pd"
+symbol = "equipment/pump-metering"
+contents = "NOX"
+driver = "0.37 kW, 4-20 mA"
+size = "0-30 L/h @ 7 bar"
+material = "PVDF / PTFE"
+sheet = "P&ID-602"
+at = [[360, 1600]]
+from = "TK-621:bottom"
+to = "CT-601:N3"
+suction_nozzle = 0.5
+discharge_nozzle = 0.5
+
+[assemblies.suction]
+seq = "6221"
+size = 1
+service = "CH"
+spec = "V1A"
+
+[assemblies.suction.layout]
+end_dir = "up"
+
+[[assemblies.suction.layout.via]]
+y = 1980
+
+[assemblies.discharge]
+seq = "6201"
+size = 0.5
+service = "CH"
+spec = "V1A"
+
+[assemblies.discharge.layout]
+end_dir = "left"
+
+[assemblies.discharge.layout.end]
+x = 200
+y = 720
+
+[assemblies.discharge.layout.pin]
+P-621-RV = 160
+label = 520
+
+[[assemblies.discharge.layout.via]]
+y = 720
+
+[assemblies.discharge.continued]
+start_dir = "right"
+end_dir = "up"
+
+[assemblies.discharge.continued.start]
+x = 200
+y = 1680
+
+[[assemblies.discharge.items]]
+kind = "check_valve"
+type = "lift"
+note = "Injection quill with check valve at the basin"
+id = "CK-6201"
+
+[assemblies.relief]
+to = "TK-621:N2"
+tags = ["PSV-621"]
+set_pressure_barg = 10
+
+[[assemblies.relief.layouts]]
+start_dir = "right"
+end_dir = "right"
+
+[[assemblies.relief.layouts.via]]
+x = 600
+
+[[assemblies]]
+use = "pump_set"
+tags = ["P-622"]
+name = "Hypochlorite dosing pump"
+kind = "pump-pd"
+symbol = "equipment/pump-metering"
+contents = "HYP"
+driver = "0.37 kW, 4-20 mA"
+size = "0-30 L/h @ 7 bar"
+material = "PVDF / PTFE"
+sheet = "P&ID-602"
+at = [[910, 1600]]
+from = "TK-622:bottom"
+to = "CT-601:N4"
+suction_nozzle = 0.5
+discharge_nozzle = 0.5
+
+[assemblies.suction]
+seq = "6222"
+size = 1
+service = "CH"
+spec = "V1A"
+
+[assemblies.suction.layout]
+end_dir = "up"
+
+[[assemblies.suction.layout.via]]
+y = 1980
+
+[assemblies.discharge]
+seq = "6202"
+size = 0.5
+service = "CH"
+spec = "V1A"
+
+[assemblies.discharge.layout]
+end_dir = "left"
+
+[assemblies.discharge.layout.end]
+x = 200
+y = 600
+
+[assemblies.discharge.layout.pin]
+P-622-RV = 160
+label = 520
+
+[[assemblies.discharge.layout.via]]
+y = 600
+
+[assemblies.discharge.continued]
+start_dir = "right"
+end_dir = "up"
+
+[assemblies.discharge.continued.start]
+x = 200
+y = 1800
+
+[[assemblies.discharge.items]]
+kind = "check_valve"
+type = "lift"
+note = "Injection quill with check valve at the basin"
+id = "CK-6202"
+
+[assemblies.relief]
+to = "TK-622:N2"
+tags = ["PSV-622"]
+set_pressure_barg = 10
+
+[[assemblies.relief.layouts]]
+start_dir = "right"
+end_dir = "right"
+
+[[assemblies.relief.layouts.via]]
+x = 1150
+
+[[assemblies]]
+use = "pump_set"
+tags = ["P-623"]
+name = "Inhibitor dosing pump"
+kind = "pump-pd"
+symbol = "equipment/pump-metering"
+contents = "INH"
+driver = "0.37 kW, 4-20 mA"
+size = "0-30 L/h @ 7 bar"
+material = "PVDF / PTFE"
+sheet = "P&ID-602"
+at = [[1460, 1600]]
+from = "TK-623:bottom"
+to = "CT-601:N5"
+suction_nozzle = 0.5
+discharge_nozzle = 0.5
+
+[assemblies.suction]
+seq = "6223"
+size = 1
+service = "CH"
+spec = "V1A"
+
+[assemblies.suction.layout]
+end_dir = "up"
+
+[[assemblies.suction.layout.via]]
+y = 1980
+
+[assemblies.discharge]
+seq = "6203"
+size = 0.5
+service = "CH"
+spec = "V1A"
+
+[assemblies.discharge.layout]
+end_dir = "left"
+
+[assemblies.discharge.layout.end]
+x = 200
+y = 480
+
+[assemblies.discharge.layout.pin]
+P-623-RV = 160
+label = 520
+
+[[assemblies.discharge.layout.via]]
+y = 480
+
+[assemblies.discharge.continued]
+start_dir = "right"
+end_dir = "up"
+
+[assemblies.discharge.continued.start]
+x = 200
+y = 1920
+
+[[assemblies.discharge.items]]
+kind = "check_valve"
+type = "lift"
+note = "Injection quill with check valve at the basin"
+id = "CK-6203"
+
+[assemblies.relief]
+to = "TK-623:N2"
+tags = ["PSV-623"]
+set_pressure_barg = 10
+
+[[assemblies.relief.layouts]]
+start_dir = "right"
+end_dir = "right"
+
+[[assemblies.relief.layouts.via]]
+x = 1700
+
+[[lines]]
+seq = "6102"
+size = 6
+service = "OD"
+spec = "W1A"
+fluid = "CW"
+from = "CT-601:N1"
+to = "open:Drain hub"
+notes = ["Basin overflow, no valve"]
+
+[lines.layout]
+end_dir = "left"
+
+[lines.layout.end]
+x = 510
+
+[lines.layout.pin]
+label = 60
+
+[[lines]]
+seq = "6103"
+size = 4
+service = "RW"
+spec = "W1A"
+fluid = "RW"
+from = "bl:Raw water makeup"
+to = "CT-601:N2"
+
+[lines.layout]
+start_dir = "right"
+end_dir = "right"
+
+[lines.layout.start]
+x = 200
+y = 420
+
+[[lines.layout.via]]
+x = 420
+
+[[lines.items]]
+use = "battery_limit"
+
+[[lines.items]]
+use = "orifice_run"
+fe = "FE-619"
+type = "magnetic"
+
+[[lines.items]]
+use = "cv_station"
+tag = "LV-610"
+fail = "FO"
+size = 3
+
+[lines.items.bypass_layout]
+start_dir = "left"
+end_dir = "up"
+
+[[lines.items.bypass_layout.via]]
+x = 250
+
+[[lines.items.bypass_layout.via]]
+y = 1440
+
+[[lines.items.basis]]
+reason = "Fail open: on air failure the basin keeps its water; the overflow takes any excess"
+
+[[lines]]
+seq = "6104"
+size = 4
+service = "OD"
+spec = "W1A"
+fluid = "CW"
+from = "CT-601:blowdown"
+to = "open:Sewer"
+notes = ["Basin drain, closed in service"]
+
+[lines.layout]
+end_dir = "down"
+
+[lines.layout.end]
+y = 1880
+
+[[lines.items]]
+kind = "valve"
+type = "gate"
+role = "block"
+position = "NC"
+
+[[lines]]
+seq = "6112"
+size = 4
+service = "CWS"
+spec = "W1A"
+fluid = "CW"
+from = "tee:T-SSF"
+to = "F-601:N1"
+
+[lines.layout]
+start_dir = "up"
+end_dir = "right"
+
+[lines.layout.pin]
+V-6112 = 30
+label = 175
+
+[[lines.items]]
+kind = "valve"
+type = "gate"
+role = "block"
+id = "V-6112"
+
+[[lines]]
+seq = "6113"
+size = 4
+service = "CWR"
+spec = "W1A"
+fluid = "CW"
+from = "F-601:N2"
+to = "tee:T-SSR"
+
+[lines.layout]
+start_dir = "up"
+end_dir = "up"
+
+[lines.layout.pin]
+V-6113 = 30
+label = 140
+
+[[lines.items]]
+kind = "valve"
+type = "gate"
+role = "block"
+id = "V-6113"
+
+[[lines]]
+seq = "6114"
+size = 3
+service = "OD"
+spec = "W1A"
+fluid = "CW"
+from = "F-601:N3"
+to = "open:Sewer"
+notes = ["Backwash to sewer"]
+
+[lines.layout]
+end_dir = "down"
+
+[lines.layout.end]
+y = 1020
+
+[[lines]]
+seq = "6115"
+size = 2
+service = "CBD"
+spec = "W1A"
+fluid = "CW"
+from = "tee:T-BD"
+to = "bl:Blowdown"
+notes = ["Blowdown holds 5 to 6 cycles of concentration"]
+
+[lines.layout]
+start_dir = "down"
+end_dir = "right"
+
+[lines.layout.end]
+x = 2560
+y = 1450
+
+[lines.layout.pin]
+FE-617 = 180
+XV-617 = 440
+
+[[lines.layout.via]]
+y = 1450
+
+[[lines.items]]
+use = "orifice_run"
+fe = "FE-617"
+type = "magnetic"
+
+[[lines.items]]
+kind = "control_valve"
+tag = "XV-617"
+type = "ball"
+fail = "FC"
+
+[[lines.items.basis]]
+rule = "CV-02"
+reason = "On/off blowdown valve opened by the 3D TRASAR on conductivity"
+
+[[lines.items.basis]]
+reason = "Fail closed: on air failure water is kept; cycles rise slowly and are alarmed"
+
+[[lines.items]]
+use = "battery_limit"
+
+[[lines]]
+seq = "6211"
+size = 2
+service = "VT"
+spec = "V1A"
+fluid = "NOX"
+from = "TK-621:N1"
+to = "open:Atmosphere"
+
+[lines.layout]
+end_dir = "up"
+
+[lines.layout.end]
+y = 760
+
+[[lines]]
+seq = "6212"
+size = 2
+service = "VT"
+spec = "V1A"
+fluid = "HYP"
+from = "TK-622:N1"
+to = "open:Atmosphere"
+
+[lines.layout]
+end_dir = "up"
+
+[lines.layout.end]
+y = 760
+
+[[lines]]
+seq = "6213"
+size = 2
+service = "VT"
+spec = "V1A"
+fluid = "INH"
+from = "TK-623:N1"
+to = "open:Atmosphere"
+
+[lines.layout]
+end_dir = "up"
+
+[lines.layout.end]
+y = 760
+
+[[lines]]
+seq = "6230"
+size = 0.75
+service = "CWS"
+spec = "W1A"
+fluid = "CW"
+from = "tee:T-SMP"
+to = "CR-641:N1"
+sheet_break = "SB-6230"
+notes = ["Sample flow 4 to 8 L/min, driven by the supply-to-basin head"]
+
+[lines.layout]
+start_dir = "up"
+end_dir = "left"
+
+[lines.layout.end]
+x = 200
+y = 1700
+
+[lines.layout.pin]
+SB-6230 = 260
+
+[[lines.layout.via]]
+y = 1700
+
+[lines.continued]
+start_dir = "left"
+end_dir = "down"
+
+[lines.continued.start]
+x = 2560
+y = 480
+
+[[lines.items]]
+kind = "spec_break"
+spec = "V1A"
+id = "SB-6230"
+
+[[lines.items]]
+kind = "valve"
+type = "ball"
+role = "block"
+
+[[lines.items]]
+kind = "strainer"
+type = "y"
+
+[[lines]]
+seq = "6231"
+size = 0.75
+service = "CWS"
+spec = "V1A"
+fluid = "CW"
+from = "CR-641:N2"
+to = "PK-640:N1"
+
+[[lines]]
+seq = "6232"
+size = 0.75
+service = "CWR"
+spec = "V1A"
+fluid = "CW"
+from = "PK-640:N2"
+to = "CT-601:N6"
+
+[lines.layout]
+end_dir = "right"
+
+[lines.layout.end]
+x = 2560
+y = 1880
+
+[[lines.layout.via]]
+y = 1880
+
+[lines.continued]
+start_dir = "right"
+end_dir = "up"
+
+[lines.continued.start]
+x = 200
+y = 2040
+
+[[lines.items]]
+kind = "valve"
+type = "ball"
+role = "block"
+
+[[lines]]
+seq = "6302"
+size = 8
+service = "CWR"
+spec = "W1A"
+fluid = "CW"
+from = "E-631:tube-out"
+to = "CT-601:water-in"
+sheet_break = "T-R2"
+notes = ["Return header: warm water back to the tower spray header"]
+
+[lines.layout]
+start_dir = "left"
+end_dir = "left"
+
+[lines.layout.end]
+x = 200
+y = 2050
+
+[lines.layout.pin]
+TI-632 = 80
+TV-631 = 220
+T-R1 = 944
+T-R2 = 1431
+
+[[lines.layout.via]]
+x = 1200
+
+[[lines.layout.via]]
+y = 2050
+
+[lines.continued]
+start_dir = "left"
+end_dir = "left"
+
+[lines.continued.start]
+x = 2560
+y = 520
+
+[lines.continued.pin]
+T-SSR = 74
+TI-618 = 260
+label = 480
+V-6101 = 720
+
+[[lines.continued.via]]
+x = 1400
+
+[[lines.items]]
+kind = "thermowell"
+tag = "TI-632"
+
+[[lines.items]]
+use = "cv_station"
+tag = "TV-631"
+fail = "FO"
+type = "butterfly"
+style = "none"
+
+[[lines.items.basis]]
+reason = "Fail open: full cooling water on air failure keeps the product cool"
+
+[[lines.items]]
+kind = "reducer"
+size = 18
+
+[[lines.items]]
+kind = "tee"
+id = "T-R1"
+
+[[lines.items]]
+kind = "tee"
+id = "T-R2"
+
+[[lines.items]]
+kind = "tee"
+id = "T-SSR"
+
+[[lines.items]]
+kind = "thermowell"
+tag = "TI-618"
+
+[[lines.items]]
+kind = "valve"
+type = "butterfly"
+role = "block"
+id = "V-6101"
+
+[[lines]]
+seq = "6303"
+size = 0.75
+service = "OD"
+spec = "W1A"
+fluid = "CW"
+from = "E-631:N1"
+to = "open:Drain hub"
+notes = ["Thermal relief: cooling water side blocked in with the process hot"]
+
+[lines.layout]
+end_dir = "down"
+
+[lines.layout.end]
+y = 1010
+
+[[lines.items]]
+use = "psv_station"
+tag = "PSV-635"
+set_pressure_barg = 10
+inlet_block = false
+
+[[lines]]
+seq = "6304"
+size = 6
+service = "PL"
+spec = "B1A"
+fluid = "PRD"
+from = "bl:Product cooler inlet"
+to = "E-631:shell-in"
+
+[lines.layout]
+start_dir = "left"
+end_dir = "down"
+
+[lines.layout.start]
+x = 2560
+y = 560
+
+[[lines.items]]
+use = "battery_limit"
+
+[[lines]]
+seq = "6305"
+size = 6
+service = "PL"
+spec = "B1A"
+fluid = "PRD"
+from = "E-631:shell-out"
+to = "bl:Product cooler outlet"
+
+[lines.layout]
+end_dir = "right"
+
+[lines.layout.end]
+x = 2560
+y = 930
+
+[[lines.items]]
+kind = "thermowell"
+tag = "TT-631"
+
+[[lines.items]]
+use = "battery_limit"
+
+[[lines.basis]]
+rule = "SYS-06"
+reason = "Not a product of this unit: the stream returns to the unit it came from, which samples it"
+
+[[lines]]
+seq = "6311"
+size = 3
+service = "CWS"
+spec = "W1A"
+fluid = "CW"
+from = "tee:T-E632"
+to = "E-632:N2"
+
+[lines.layout]
+start_dir = "right"
+end_dir = "right"
+
+[[lines.items]]
+kind = "valve"
+type = "butterfly"
+role = "block"
+
+[[lines]]
+seq = "6312"
+size = 3
+service = "CWR"
+spec = "W1A"
+fluid = "CW"
+from = "E-632:N3"
+to = "tee:T-R1"
+
+[lines.layout]
+start_dir = "left"
+end_dir = "left"
+
+[lines.layout.pin]
+TI-633 = 80
+
+[[lines.items]]
+kind = "thermowell"
+tag = "TI-633"
+
+[[lines.items]]
+kind = "valve"
+type = "globe"
+role = "throttle"
+note = "Balancing valve, set at commissioning"
+
+[[lines]]
+seq = "6313"
+size = 0.75
+service = "OD"
+spec = "W1A"
+fluid = "CW"
+from = "E-632:N1"
+to = "open:Drain hub"
+notes = ["Thermal relief: cooling water side blocked in with the process hot"]
+
+[lines.layout]
+end_dir = "down"
+
+[lines.layout.end]
+y = 1575
+
+[[lines.items]]
+use = "psv_station"
+tag = "PSV-636"
+set_pressure_barg = 10
+inlet_block = false
+
+[[lines]]
+seq = "6314"
+size = 3
+service = "PL"
+spec = "A1A"
+fluid = "LO"
+from = "bl:Compressor lube oil cooler inlet"
+to = "E-632:N4"
+
+[lines.layout]
+start_dir = "left"
+end_dir = "left"
+
+[lines.layout.start]
+x = 2560
+y = 1170
+
+[[lines.items]]
+use = "battery_limit"
+
+[[lines]]
+seq = "6315"
+size = 3
+service = "PL"
+spec = "A1A"
+fluid = "LO"
+from = "E-632:N5"
+to = "bl:Compressor lube oil cooler outlet"
+
+[lines.layout]
+end_dir = "right"
+
+[lines.layout.end]
+x = 2560
+y = 1430
+
+[[lines.layout.via]]
+x = 1950
+
+[[lines.items]]
+kind = "thermowell"
+tag = "TI-638"
+
+[[lines.items]]
+use = "battery_limit"
+
+[[lines.basis]]
+rule = "SYS-06"
+reason = "Not a product of this unit: the stream returns to the unit it came from, which samples it"
+
+[[lines]]
+seq = "6321"
+size = 8
+service = "CWS"
+spec = "W1A"
+fluid = "CW"
+from = "tee:T-E633"
+to = "E-633:tube-in"
+
+[lines.layout]
+start_dir = "right"
+end_dir = "right"
+
+[[lines.items]]
+kind = "valve"
+type = "butterfly"
+role = "block"
+
+[[lines]]
+seq = "6322"
+size = 8
+service = "CWR"
+spec = "W1A"
+fluid = "CW"
+from = "E-633:tube-out"
+to = "tee:T-R2"
+
+[lines.layout]
+start_dir = "left"
+end_dir = "left"
+
+[lines.layout.pin]
+TI-634 = 80
+
+[[lines.items]]
+kind = "thermowell"
+tag = "TI-634"
+
+[[lines.items]]
+kind = "valve"
+type = "globe"
+role = "throttle"
+note = "Balancing valve, set at commissioning"
+
+[[lines]]
+seq = "6323"
+size = 0.75
+service = "OD"
+spec = "W1A"
+fluid = "CW"
+from = "E-633:N1"
+to = "open:Drain hub"
+notes = ["Thermal relief: cooling water side blocked in with the process hot"]
+
+[lines.layout]
+end_dir = "down"
+
+[lines.layout.end]
+y = 2110
+
+[[lines.items]]
+use = "psv_station"
+tag = "PSV-637"
+set_pressure_barg = 10
+inlet_block = false
+
+[[lines]]
+seq = "6324"
+size = 6
+service = "PA"
+spec = "G1A"
+fluid = "PAIR"
+from = "bl:Air compressor aftercooler inlet"
+to = "E-633:shell-in"
+
+[lines.layout]
+start_dir = "left"
+end_dir = "down"
+
+[lines.layout.start]
+x = 2560
+y = 1580
+
+[[lines.items]]
+use = "battery_limit"
+
+[[lines]]
+seq = "6325"
+size = 6
+service = "PA"
+spec = "G1A"
+fluid = "PAIR"
+from = "E-633:shell-out"
+to = "bl:Air compressor aftercooler outlet"
+
+[lines.layout]
+end_dir = "right"
+
+[lines.layout.end]
+x = 2560
+y = 1950
+
+[[lines.items]]
+kind = "thermowell"
+tag = "TI-639"
+
+[[lines.items]]
+use = "battery_limit"
+
+[[lines.basis]]
+rule = "SYS-06"
+reason = "Not a product of this unit: the stream returns to the unit it came from, which samples it"
+
+[[instruments]]
+tag = "LT-610"
+location = "field"
+
+[[instruments]]
+tag = "LIC-610"
+location = "dcs"
+alarms = ["H", "L"]
+at = [560, 1520]
+
+[[instruments]]
+tag = "LSLL-611"
+location = "plc"
+
+[[instruments]]
+tag = "VSHH-612"
+location = "field"
+note = "Fan vibration"
+at = [1300, 860]
+
+[[instruments]]
+tag = "TT-613"
+location = "field"
+
+[[instruments]]
+tag = "TIC-613"
+location = "dcs"
+alarms = ["H"]
+at = [1300, 680]
+
+[[instruments]]
+tag = "PI-616"
+location = "field"
+
+[[instruments]]
+tag = "TI-618"
+location = "field"
+
+[[instruments]]
+tag = "LT-651"
+location = "field"
+alarms = ["L", "LL"]
+
+[[instruments]]
+tag = "LT-652"
+location = "field"
+alarms = ["L", "LL"]
+
+[[instruments]]
+tag = "LT-653"
+location = "field"
+alarms = ["L", "LL"]
+
+[[instruments]]
+tag = "AIT-641"
+location = "field"
+note = "Conductivity"
+
+[[instruments]]
+tag = "AIC-641"
+location = "panel"
+alarms = ["H"]
+at = [1960, 1340]
+
+[[instruments]]
+tag = "AIT-642"
+location = "field"
+alarms = ["H", "L"]
+note = "pH"
+
+[[instruments]]
+tag = "AIT-643"
+location = "field"
+note = "ORP"
+
+[[instruments]]
+tag = "AIC-643"
+location = "panel"
+alarms = ["H", "L"]
+at = [2150, 1800]
+
+[[instruments]]
+tag = "AIT-644"
+location = "field"
+note = "3D TRASAR fluorometer, inhibitor by tracer"
+
+[[instruments]]
+tag = "AIC-644"
+location = "panel"
+alarms = ["L"]
+at = [2010, 1460]
+
+[[instruments]]
+tag = "TT-631"
+location = "field"
+
+[[instruments]]
+tag = "TIC-631"
+location = "dcs"
+alarms = ["H"]
+at = [1500, 600]
+
+[[instruments]]
+tag = "TI-632"
+location = "field"
+
+[[instruments]]
+tag = "TI-633"
+location = "field"
+
+[[instruments]]
+tag = "TI-634"
+location = "field"
+
+[[instruments]]
+tag = "TI-638"
+location = "field"
+
+[[instruments]]
+tag = "TI-639"
+location = "field"
+
+[[loops]]
+id = "L-610"
+measurement = "LT-610"
+controller = "LIC-610"
+final = ["LV-610"]
+
+[[loops]]
+id = "T-613"
+measurement = "TT-613"
+controller = "TIC-613"
+final = ["CT-601"]
+note = "Cold water temperature sets the fan speed"
+
+[[loops]]
+id = "A-641"
+kind = "on-off"
+measurement = "AIT-641"
+controller = "AIC-641"
+final = ["XV-617"]
+note = "Conductivity opens the blowdown valve to hold the cycles of concentration"
+
+[loops.offpage]
+AIC-641 = [2070, 1340]
+XV-617 = [2420, 1300]
+
+[[loops]]
+id = "A-643"
+measurement = "AIT-643"
+controller = "AIC-643"
+final = ["P-622"]
+note = "ORP sets the hypochlorite pump stroke"
+
+[[loops]]
+id = "A-644"
+measurement = "AIT-644"
+controller = "AIC-644"
+final = ["P-623"]
+note = "Fluorometer reads the inhibitor tracer and sets the inhibitor pump"
+
+[[loops]]
+id = "T-631"
+measurement = "TT-631"
+controller = "TIC-631"
+final = ["TV-631"]
+note = "Product outlet temperature throttles the cooling water return"
+
+[[interlocks]]
+id = "I-601"
+causes = ["LSLL-611"]
+effects = ["P-601A", "P-601B"]
+at = [1960, 1690]
+note = "Low-low basin level stops the circulating pumps"
+
+[[interlocks]]
+id = "I-602"
+causes = ["VSHH-612"]
+effects = ["CT-601"]
+at = [1450, 860]
+note = "High-high fan vibration stops the fan"

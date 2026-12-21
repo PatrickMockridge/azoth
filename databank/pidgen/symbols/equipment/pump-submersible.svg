@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 104" width="56" height="104"
+     color="#343a46" fill="none" stroke="currentColor" stroke-width="2"
+     data-symbol="equipment/pump-submersible"
+     data-anchor-discharge="28,4" data-anchor-suction="28,100" data-shell="14,4,42,100">
+  <title>Submersible pump</title>
+  <desc>Motor and pump sealed together and run under the liquid, in a sump or tank. No
+        suction line and no suction valve: the strainer is the intake. Show the sump or
+        tank it sits in, and a check and block valve on the discharge riser.</desc>
+  <style>
+    /* Standalone preview only. scripts/symbols.py strips this on load; the sheet
+       supplies one copy for the whole drawing. */
+    .pid-bg     { fill: #ffffff; }
+    .pid-fill   { fill: #f7f8fa; }
+    .pid-aid    { opacity: 0.7; }
+    .pid-flange { stroke: currentColor; }
+  </style>
+
+  <rect x="14" y="26" width="28" height="36" rx="4" class="pid-bg" fill="#ffffff"/>
+  <rect x="16" y="62" width="24" height="26" rx="3" class="pid-bg" fill="#ffffff"/>
+  <text x="28" y="49" font-size="13" text-anchor="middle" fill="currentColor" stroke="none" font-family="Arial">M</text>
+  <path d="M18,88 L18,96 L38,96 L38,88" stroke-width="1.2" stroke-dasharray="2 2"/>
+  <line x1="28" y1="96" x2="28" y2="100" stroke-width="1.2"/>
+  <g data-nozzle="discharge">
+    <line x1="28" y1="26" x2="28" y2="4"/>
+    <line class="pid-flange" x1="23" y1="4" x2="33" y2="4" stroke-width="2"/>
+  </g>
+</svg>

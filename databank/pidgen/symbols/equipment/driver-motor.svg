@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 48" width="64" height="48"
+     color="#343a46" fill="none" stroke="currentColor" stroke-width="2"
+     data-symbol="equipment/driver-motor"
+     data-anchor-shaft="60,24" data-shell="4,4,44,44">
+  <title>Electric motor</title>
+  <desc>Drawn beside the machine it drives when the driver needs its own tag or its own
+        controls: a VFD, a motor space heater, a separate start/stop. Otherwise the motor is
+        part of the pump or compressor symbol. Note the rating (kW) beside it.</desc>
+  <style>
+    /* Standalone preview only. scripts/symbols.py strips this on load; the sheet
+       supplies one copy for the whole drawing. */
+    .pid-bg     { fill: #ffffff; }
+    .pid-fill   { fill: #f7f8fa; }
+    .pid-aid    { opacity: 0.7; }
+    .pid-flange { stroke: currentColor; }
+  </style>
+
+  <circle cx="24" cy="24" r="20" class="pid-bg" fill="#ffffff"/>
+  <text x="24" y="29" font-size="15" text-anchor="middle" fill="currentColor" stroke="none" font-family="Arial">M</text>
+  <line x1="44" y1="24" x2="60" y2="24" stroke-width="2.4"/>
+</svg>

@@ -32,6 +32,9 @@ dependencies = [
 [project.optional-dependencies]
 dev = [
   "pytest>=8",
+  # The P&ID design model validation. It is also available as the optional
+  # `pid-design` extra; the base package imports nothing from the design path.
+  "pydantic>=2.6",
   # **Process parallelism, because the suite is CPU-bound and the box has 24 cores.** The
   # sweeps are parametrized with stable ids and there are no session-scoped fixtures except
   # three module-scoped ones, which carry `xdist_group`; `tools/test_scope.py` renders
@@ -65,6 +68,11 @@ dev = [
   "nbformat>=5.10",
   "nbclient>=0.10",
   "ipykernel>=6.29",
+]
+pid-design = [
+  # The P&ID design model validation. The design path is optional so the base
+  # calculation package does not pull in an authoring dependency.
+  "pydantic>=2.6",
 ]
 agent = [
   # The DeepSeek Harness runtime, when the npm `dsh` is not already on PATH. Exporting
@@ -124,6 +132,7 @@ include = [
   "data/characterization/*.csv",
   "data/scale/*.csv",
   "specs/unit_ops/**/*.toml",
+  "databank/pidgen/**/*",
 ]
 
 [tool.pytest.ini_options]
@@ -177,6 +186,9 @@ extend-exclude = [
     "python/src/azoth/_core.pyi",
     "python/src/azoth/_rust_bridge_gen.py",
     "python/src/azoth/eos/reference/_aga8_detail_data.py",
+    # Vendored upstream rulebook and reference pages; their code fences are the
+    # upstream text, not Python this package formats.
+    "databank/pidgen",
 ]
 
 [tool.ruff.lint]
@@ -217,6 +229,17 @@ exclude = [
 ]
 
 [tool.ruff.lint.per-file-ignores]
+# The adapted P&ID design engine keeps the upstream MIT source's line breaks in its
+# Field descriptions, rule text and table literals. The new modules around it
+# (projection, CLI, TOML codec) are wrapped normally.
+"python/src/azoth/pnid/design/check_model.py" = ["E501"]
+"python/src/azoth/pnid/design/elaborate.py" = ["E501"]
+"python/src/azoth/pnid/design/families.py" = ["E501"]
+"python/src/azoth/pnid/design/model.py" = ["E501"]
+"python/src/azoth/pnid/design/rules/checks.py" = ["E501"]
+"python/src/azoth/pnid/design/rules/process.py" = ["E501"]
+"python/src/azoth/pnid/design/symbol_map.py" = ["E501"]
+"python/src/azoth/pnid/design/templates.py" = ["E501"]
 # Lean source is emitted from here, and its operators are the characters Lean reads -
 # `ℝ`, `≠`, `∧`, `≤`. Rewriting them to ASCII would emit source Lean refuses.
 "tools/guards.py" = ["RUF001"]
@@ -268,7 +291,16 @@ exclude = [
   "python/src/azoth/_agent_index_gen\\.py",
   "python/src/azoth/_rust_bridge_gen\\.py",
   "python/src/azoth/core/_units_gen\\.py",
+  "python/tests/pnid_design/",
 ]
+
+[[tool.mypy.overrides]]
+# The P&ID design engine is adapted from the MIT upstream Python source, whose
+# model and rule modules are not annotated for mypy strict. Its public inputs
+# and outputs are TOML and the native document schema; the tests exercise the
+# behaviour and the TOML codec.
+module = ["azoth.pnid.design", "azoth.pnid.design.*"]
+ignore_errors = true
 
 [[tool.mypy.overrides]]
 # pint ships type information that does not survive `--strict` cleanly: its

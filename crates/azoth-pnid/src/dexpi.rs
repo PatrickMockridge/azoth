@@ -1107,6 +1107,9 @@ fn diagram(
     let mut shape_ids: BTreeMap<&'static str, String> = BTreeMap::new();
     let mut shape_rows = Vec::new();
     for item in &document.items {
+        if item.dexpi_class == "PipeTee" {
+            continue;
+        }
         let Some(spec) = symbol::get(&item.dexpi_class) else {
             continue;
         };
@@ -1137,6 +1140,7 @@ fn diagram(
     let mut groups: Vec<Object> = document
         .items
         .iter()
+        .filter(|item| item.dexpi_class != "PipeTee")
         .map(|item| {
             item_group(
                 document, ids, item, item_ids, port_ids, plant_ids, &shape_ids,
@@ -1629,7 +1633,15 @@ fn shape_catalogue(shapes: Vec<(&'static str, String, String)>) -> Object {
         .into_iter()
         .map(|(key, id, number)| {
             let spec = symbol::get(key).expect("a used symbol");
-            let primitives: Vec<Object> = spec.geometry.iter().map(primitive).collect();
+            let primitives: Vec<Object> = if spec.geometry.is_empty() {
+                vec![primitive(&SymbolPrimitive::Polyline {
+                    points: &[(-2.5, 0.0), (2.5, 0.0)],
+                    width: 0.25,
+                    fill: None,
+                })]
+            } else {
+                spec.geometry.iter().map(primitive).collect()
+            };
             Object {
                 id: Some(id),
                 name: None,

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 44" width="36" height="44"
+     color="#343a46" fill="none" stroke="currentColor" stroke-width="1.6"
+     data-symbol="sheet/tie-in"
+     data-anchor-center="18,16" data-anchor-point="18,40">
+  <title>Tie-in point</title>
+  <desc>Hexagon on a leader to the exact point where new piping joins existing piping. The
+        tie-in number (TP-01) is drawn inside on the sheet and listed in the tie-in schedule
+        with its type: hot tap, shutdown weld, or flanged.</desc>
+  <style>
+    /* Standalone preview only. scripts/symbols.py strips this on load; the sheet
+       supplies one copy for the whole drawing. */
+    .pid-bg     { fill: #ffffff; }
+    .pid-fill   { fill: #f7f8fa; }
+    .pid-aid    { opacity: 0.7; }
+    .pid-flange { stroke: currentColor; }
+  </style>
+
+  <line x1="18" y1="26.4" x2="18" y2="40"/>
+  <path d="M6,16 L12,5.6 L24,5.6 L30,16 L24,26.4 L12,26.4 Z" class="pid-bg" fill="#ffffff"/>
+</svg>

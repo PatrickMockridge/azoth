@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 48" width="32" height="48"
+     color="#343a46" fill="none" stroke="currentColor" stroke-width="1.6"
+     data-symbol="fittings/blind-flange"
+     data-anchor-inlet="4,32">
+  <title>Blind flange</title>
+  <desc>Flange closed by a solid plate. It ends a line, a nozzle or a vent or drain valve so
+        that an open valve cannot release anything. This is the second barrier that
+        hazardous-service vents and drains need.</desc>
+  <style>
+    /* Standalone preview only. scripts/symbols.py strips this on load; the sheet
+       supplies one copy for the whole drawing. */
+    .pid-bg     { fill: #ffffff; }
+    .pid-fill   { fill: #f7f8fa; }
+    .pid-aid    { opacity: 0.7; }
+    .pid-flange { stroke: currentColor; }
+  </style>
+
+  <line x1="4" y1="32" x2="18" y2="32"/>
+  <line x1="18" y1="22" x2="18" y2="42"/>
+  <line x1="22" y1="22" x2="22" y2="42" stroke-width="3"/>
+</svg>

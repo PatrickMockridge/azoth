@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48"
+     color="#343a46" fill="none" stroke="currentColor" stroke-width="1.6"
+     data-symbol="fittings/sight-glass"
+     data-anchor-inlet="4,32" data-anchor-outlet="44,32">
+  <title>Sight glass (flow indicator)</title>
+  <desc>In-line window to confirm flow, colour or clarity, such as on a reflux line, a
+        condensate outlet or a bypass. Glass is a weak point. On hazardous or high-pressure
+        service, prefer an instrument or specify an armoured glass.</desc>
+  <style>
+    /* Standalone preview only. scripts/symbols.py strips this on load; the sheet
+       supplies one copy for the whole drawing. */
+    .pid-bg     { fill: #ffffff; }
+    .pid-fill   { fill: #f7f8fa; }
+    .pid-aid    { opacity: 0.7; }
+    .pid-flange { stroke: currentColor; }
+  </style>
+
+  <line x1="4" y1="32" x2="14" y2="32"/>
+  <line x1="34" y1="32" x2="44" y2="32"/>
+  <rect x="14" y="24" width="20" height="16" class="pid-bg" fill="#ffffff"/>
+  <circle cx="24" cy="32" r="5"/>
+</svg>

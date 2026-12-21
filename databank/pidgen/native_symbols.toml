@@ -1,0 +1,3304 @@
+schema_version = 1
+
+[[symbol]]
+key = "Agitator"
+kind = "equipment"
+dexpi_class = "Agitator"
+ports = []
+
+[symbol.bbox]
+min_x = -5.0
+min_y = -15.0
+max_x = 5.0
+max_y = 0.0
+
+[[symbol]]
+key = "AirCoolingSystem"
+kind = "equipment"
+dexpi_class = "AirCoolingSystem"
+
+[symbol.bbox]
+min_x = -10.0
+min_y = -11.25
+max_x = 10.0
+max_y = 11.25
+
+[[symbol.ports]]
+name = "in"
+side = "west"
+dx = -10.0
+dy = -6.25
+
+[[symbol.ports]]
+name = "out"
+side = "east"
+dx = 10.0
+dy = -6.25
+
+[[symbol]]
+key = "AirEjector"
+kind = "equipment"
+dexpi_class = "AirEjector"
+
+[symbol.bbox]
+min_x = -8.508600000000001
+min_y = -15.7661
+max_x = 7.5
+max_y = 15.7661
+
+[[symbol.ports]]
+name = "suction"
+side = "west"
+dx = -7.5
+dy = 0.0
+
+[[symbol.ports]]
+name = "motive"
+side = "north"
+dx = 0.0
+dy = 7.5
+
+[[symbol.ports]]
+name = "out"
+side = "east"
+dx = 7.5
+dy = 0.0
+
+[[symbol]]
+key = "AlternatingCurrentGenerator"
+kind = "equipment"
+dexpi_class = "AlternatingCurrentGenerator"
+
+[symbol.bbox]
+min_x = -5.0
+min_y = -5.0
+max_x = 5.0
+max_y = 5.0
+
+[[symbol.ports]]
+name = "shaft"
+side = "east"
+dx = 5.0
+dy = 0.0
+
+[[symbol]]
+key = "AlternatingCurrentMotor"
+kind = "equipment"
+dexpi_class = "AlternatingCurrentMotor"
+
+[symbol.bbox]
+min_x = -5.0
+min_y = -5.0
+max_x = 5.0
+max_y = 5.0
+
+[[symbol.ports]]
+name = "shaft"
+side = "east"
+dx = 5.0
+dy = 0.0
+
+[[symbol]]
+key = "AngleBallValve"
+kind = "piping_component"
+dexpi_class = "AngleBallValve"
+
+[symbol.bbox]
+min_x = -5.0
+min_y = -5.0
+max_x = 2.5
+max_y = 2.5
+
+[[symbol.ports]]
+name = "in"
+side = "west"
+dx = -5.0
+dy = 0.0
+
+[[symbol.ports]]
+name = "out"
+side = "south"
+dx = 0.0
+dy = -5.0
+
+[[symbol]]
+key = "AngleGlobeValve"
+kind = "piping_component"
+dexpi_class = "AngleGlobeValve"
+
+[symbol.bbox]
+min_x = -5.0
+min_y = -5.0
+max_x = 2.5
+max_y = 2.5
+
+[[symbol.ports]]
+name = "in"
+side = "west"
+dx = -5.0
+dy = 0.0
+
+[[symbol.ports]]
+name = "out"
+side = "south"
+dx = 0.0
+dy = -5.0
+
+[[symbol]]
+key = "AnglePlugValve"
+kind = "piping_component"
+dexpi_class = "AnglePlugValve"
+
+[symbol.bbox]
+min_x = -5.0
+min_y = -2.5
+max_x = 2.5
+max_y = 5.0
+
+[[symbol.ports]]
+name = "in"
+side = "west"
+dx = -5.0
+dy = 0.0
+
+[[symbol.ports]]
+name = "out"
+side = "north"
+dx = 0.0
+dy = 5.0
+
+[[symbol]]
+key = "AngleValve"
+kind = "piping_component"
+dexpi_class = "AngleValve"
+
+[symbol.bbox]
+min_x = -5.0
+min_y = -5.0
+max_x = 2.5
+max_y = 2.5
+
+[[symbol.ports]]
+name = "in"
+side = "west"
+dx = -5.0
+dy = 0.0
+
+[[symbol.ports]]
+name = "out"
+side = "south"
+dx = 0.0
+dy = -5.0
+
+[[symbol]]
+key = "AxialBlower"
+kind = "equipment"
+dexpi_class = "AxialBlower"
+
+[symbol.bbox]
+min_x = -9.075399999999998
+min_y = -8.602599999999999
+max_x = 7.5
+max_y = 8.602599999999999
+
+[[symbol.ports]]
+name = "in"
+side = "west"
+dx = -7.5
+dy = 0.0
+
+[[symbol.ports]]
+name = "out"
+side = "east"
+dx = 7.5
+dy = 0.0
+
+[[symbol]]
+key = "AxialCompressor"
+kind = "equipment"
+dexpi_class = "AxialCompressor"
+
+[symbol.bbox]
+min_x = -7.5
+min_y = -7.5
+max_x = 7.5
+max_y = 7.5
+
+[[symbol.ports]]
+name = "in"
+side = "west"
+dx = -7.5
+dy = 0.0
+
+[[symbol.ports]]
+name = "out"
+side = "east"
+dx = 7.5
+dy = 0.0
+
+[[symbol]]
+key = "AxialFan"
+kind = "equipment"
+dexpi_class = "AxialFan"
+
+[symbol.bbox]
+min_x = -9.075399999999998
+min_y = -8.602599999999999
+max_x = 7.5
+max_y = 8.602599999999999
+
+[[symbol.ports]]
+name = "in"
+side = "west"
+dx = -7.5
+dy = 0.0
+
+[[symbol.ports]]
+name = "out"
+side = "east"
+dx = 7.5
+dy = 0.0
+
+[[symbol]]
+key = "BallValve"
+kind = "piping_component"
+dexpi_class = "BallValve"
+
+[symbol.bbox]
+min_x = -5.0
+min_y = -2.5
+max_x = 5.0
+max_y = 2.5
+
+[[symbol.ports]]
+name = "in"
+side = "west"
+dx = -5.0
+dy = 0.0
+
+[[symbol.ports]]
+name = "out"
+side = "east"
+dx = 5.0
+dy = 0.0
+
+[[symbol]]
+key = "BatchWeigher"
+kind = "equipment"
+dexpi_class = "BatchWeigher"
+
+[symbol.bbox]
+min_x = -12.5
+min_y = -12.5
+max_x = 12.5
+max_y = 10.0
+
+[[symbol.ports]]
+name = "in"
+side = "north"
+dx = 0.0
+dy = 10.0
+
+[[symbol.ports]]
+name = "out"
+side = "south"
+dx = 0.0
+dy = -10.0
+
+[[symbol]]
+key = "BlindFlange"
+kind = "piping_component"
+dexpi_class = "BlindFlange"
+
+[symbol.bbox]
+min_x = 0.0
+min_y = -2.5
+max_x = 0.0
+max_y = 2.5
+
+[[symbol.ports]]
+name = "in"
+side = "west"
+dx = 0.0
+dy = 0.0
+
+[[symbol]]
+key = "Boiler"
+kind = "equipment"
+dexpi_class = "Boiler"
+
+[symbol.bbox]
+min_x = -10.0
+min_y = -10.0
+max_x = 10.0
+max_y = 15.0
+
+[[symbol.ports]]
+name = "feedwater"
+side = "west"
+dx = -10.0
+dy = 5.0
+
+[[symbol.ports]]
+name = "steam"
+side = "north"
+dx = 0.0
+dy = 15.0
+
+[[symbol.ports]]
+name = "fuel"
+side = "south"
+dx = 0.0
+dy = -10.0
+
+[[symbol]]
+key = "BreatherValve"
+kind = "piping_component"
+dexpi_class = "BreatherValve"
+
+[symbol.bbox]
+min_x = -6.25
+min_y = -3.75
+max_x = 6.25
+max_y = 3.75
+
+[[symbol.ports]]
+name = "in"
+side = "west"
+dx = -5.0
+dy = 0.0
+
+[[symbol]]
+key = "Burner"
+kind = "equipment"
+dexpi_class = "Burner"
+
+[symbol.bbox]
+min_x = -10.0
+min_y = -2.5
+max_x = 10.0
+max_y = 15.0
+
+[[symbol.ports]]
+name = "fuel"
+side = "west"
+dx = -10.0
+dy = 0.0
+
+[[symbol.ports]]
+name = "air"
+side = "south"
+dx = 0.0
+dy = -2.5
+
+[[symbol]]
+key = "ButterflyValve"
+kind = "piping_component"
+dexpi_class = "ButterflyValve"
+
+[symbol.bbox]
+min_x = -5.0
+min_y = -2.5
+max_x = 5.0
+max_y = 2.5
+
+[[symbol.ports]]
+name = "in"
+side = "west"
+dx = -5.0
+dy = 0.0
+
+[[symbol.ports]]
+name = "out"
+side = "east"
+dx = 5.0
+dy = 0.0
+
+[[symbol]]
+key = "CentrifugalBlower"
+kind = "equipment"
+dexpi_class = "CentrifugalBlower"
+
+[symbol.bbox]
+min_x = -9.075399999999998
+min_y = -8.602599999999999
+max_x = 7.5
+max_y = 8.602599999999999
+
+[[symbol.ports]]
+name = "in"
+side = "west"
+dx = -7.5
+dy = 0.0
+
+[[symbol.ports]]
+name = "out"
+side = "east"
+dx = 7.5
+dy = 0.0
+
+[[symbol]]
+key = "CentrifugalCompressor"
+kind = "equipment"
+dexpi_class = "CentrifugalCompressor"
+
+[symbol.bbox]
+min_x = -7.5
+min_y = -7.5
+max_x = 7.5
+max_y = 7.5
+
+[[symbol.ports]]
+name = "in"
+side = "west"
+dx = -7.5
+dy = 0.0
+
+[[symbol.ports]]
+name = "out"
+side = "east"
+dx = 7.5
+dy = 0.0
+
+[[symbol]]
+key = "CentrifugalPump"
+kind = "equipment"
+dexpi_class = "CentrifugalPump"
+
+[symbol.bbox]
+min_x = -7.5
+min_y = -7.5
+max_x = 7.5
+max_y = 7.5
+
+[[symbol.ports]]
+name = "suction"
+side = "west"
+dx = -7.5
+dy = 0.0
+
+[[symbol.ports]]
+name = "discharge"
+side = "east"
+dx = 7.5
+dy = 0.0
+
+[[symbol.ports]]
+name = "drain"
+side = "south"
+dx = 0.0
+dy = -7.5
+
+[[symbol]]
+key = "Chimney"
+kind = "equipment"
+dexpi_class = "Chimney"
+
+[symbol.bbox]
+min_x = -7.5
+min_y = -12.5
+max_x = 7.5
+max_y = 12.5
+
+[[symbol.ports]]
+name = "in"
+side = "west"
+dx = -4.75
+dy = -10.0
+
+[[symbol]]
+key = "ClampedFlangeCoupling"
+kind = "piping_component"
+dexpi_class = "ClampedFlangeCoupling"
+
+[symbol.bbox]
+min_x = -2.5
+min_y = -6.25
+max_x = 2.5
+max_y = 6.25
+
+[[symbol.ports]]
+name = "in"
+side = "west"
+dx = -2.5
+dy = 0.0
+
+[[symbol.ports]]
+name = "out"
+side = "east"
+dx = 2.5
+dy = 0.0
+
+[[symbol]]
+key = "CombustionEngine"
+kind = "equipment"
+dexpi_class = "CombustionEngine"
+
+[symbol.bbox]
+min_x = -9.0
+min_y = -9.0
+max_x = 9.0
+max_y = 9.0
+
+[[symbol.ports]]
+name = "shaft"
+side = "east"
+dx = 9.0
+dy = 0.0
+
+[[symbol.ports]]
+name = "fuel"
+side = "west"
+dx = -9.0
+dy = 0.0
+
+[[symbol]]
+key = "Compensator"
+kind = "piping_component"
+dexpi_class = "Compensator"
+
+[symbol.bbox]
+min_x = -10.0
+min_y = -6.25
+max_x = 10.0
+max_y = 6.25
+
+[[symbol.ports]]
+name = "in"
+side = "west"
+dx = -2.5
+dy = 0.0
+
+[[symbol.ports]]
+name = "out"
+side = "east"
+dx = 2.5
+dy = 0.0
+
+[[symbol]]
+key = "ConicalStrainer"
+kind = "piping_component"
+dexpi_class = "ConicalStrainer"
+
+[symbol.bbox]
+min_x = -2.5
+min_y = -5.0
+max_x = 2.5
+max_y = 5.0
+
+[[symbol.ports]]
+name = "in"
+side = "west"
+dx = -2.5
+dy = 0.0
+
+[[symbol.ports]]
+name = "out"
+side = "east"
+dx = 2.5
+dy = 0.0
+
+[[symbol]]
+key = "ContinuousWeigher"
+kind = "equipment"
+dexpi_class = "ContinuousWeigher"
+
+[symbol.bbox]
+min_x = -12.5
+min_y = -12.5
+max_x = 12.5
+max_y = 10.0
+
+[[symbol.ports]]
+name = "in"
+side = "north"
+dx = 0.0
+dy = 10.0
+
+[[symbol.ports]]
+name = "out"
+side = "south"
+dx = 0.0
+dy = -10.0
+
+[[symbol]]
+key = "ControlledActuator"
+kind = "actuator"
+dexpi_class = "ControlledActuator"
+ports = []
+
+[symbol.bbox]
+min_x = -4.5
+min_y = -13.5
+max_x = 4.5
+max_y = 4.5
+
+[[symbol]]
+key = "ConvectionDryer"
+kind = "equipment"
+dexpi_class = "ConvectionDryer"
+
+[symbol.bbox]
+min_x = -10.0
+min_y = -15.0
+max_x = 10.0
+max_y = 15.0
+
+[[symbol.ports]]
+name = "in"
+side = "west"
+dx = -10.0
+dy = 0.0
+
+[[symbol.ports]]
+name = "out"
+side = "east"
+dx = 10.0
+dy = 0.0
+
+[[symbol.ports]]
+name = "air"
+side = "south"
+dx = 0.0
+dy = -15.0
+
+[[symbol.ports]]
+name = "vent"
+side = "north"
+dx = 0.0
+dy = 15.0
+
+[[symbol]]
+key = "Conveyor"
+kind = "equipment"
+dexpi_class = "Conveyor"
+
+[symbol.bbox]
+min_x = -15.0
+min_y = -5.0
+max_x = 15.0
+max_y = 5.0
+
+[[symbol.ports]]
+name = "in"
+side = "north"
+dx = -12.5
+dy = 5.0
+
+[[symbol.ports]]
+name = "out"
+side = "south"
+dx = 12.5
+dy = -5.0
+
+[[symbol]]
+key = "Crusher"
+kind = "equipment"
+dexpi_class = "Crusher"
+
+[symbol.bbox]
+min_x = -12.5
+min_y = -7.5
+max_x = 12.5
+max_y = 7.5
+
+[[symbol.ports]]
+name = "in"
+side = "north"
+dx = 0.0
+dy = 7.5
+
+[[symbol.ports]]
+name = "out"
+side = "south"
+dx = 0.0
+dy = -7.5
+
+[[symbol]]
+key = "DirectCurrentGenerator"
+kind = "equipment"
+dexpi_class = "DirectCurrentGenerator"
+
+[symbol.bbox]
+min_x = -5.0
+min_y = -5.0
+max_x = 5.0
+max_y = 5.0
+
+[[symbol.ports]]
+name = "shaft"
+side = "east"
+dx = 5.0
+dy = 0.0
+
+[[symbol]]
+key = "DirectCurrentMotor"
+kind = "equipment"
+dexpi_class = "DirectCurrentMotor"
+
+[symbol.bbox]
+min_x = -5.0
+min_y = -5.0
+max_x = 5.0
+max_y = 5.0
+
+[[symbol.ports]]
+name = "shaft"
+side = "east"
+dx = 5.0
+dy = 0.0
+
+[[symbol]]
+key = "DryCoolingTower"
+kind = "equipment"
+dexpi_class = "DryCoolingTower"
+
+[symbol.bbox]
+min_x = -10.0
+min_y = -12.5
+max_x = 10.0
+max_y = 12.5
+
+[[symbol.ports]]
+name = "in"
+side = "west"
+dx = -10.0
+dy = -10.0
+
+[[symbol.ports]]
+name = "out"
+side = "east"
+dx = 10.0
+dy = -10.0
+
+[[symbol]]
+key = "EjectorPump"
+kind = "equipment"
+dexpi_class = "EjectorPump"
+
+[symbol.bbox]
+min_x = -9.1105
+min_y = -17.7087
+max_x = 7.5
+max_y = 17.7087
+
+[[symbol.ports]]
+name = "suction"
+side = "west"
+dx = -7.5
+dy = 0.0
+
+[[symbol.ports]]
+name = "discharge"
+side = "east"
+dx = 7.5
+dy = 0.0
+
+[[symbol.ports]]
+name = "motive"
+side = "north"
+dx = 0.0
+dy = 7.5
+
+[[symbol]]
+key = "ElectricHeater"
+kind = "equipment"
+dexpi_class = "ElectricHeater"
+
+[symbol.bbox]
+min_x = -15.0
+min_y = -10.0
+max_x = 15.0
+max_y = 10.0
+
+[[symbol.ports]]
+name = "in"
+side = "north"
+dx = 7.5
+dy = 10.0
+
+[[symbol.ports]]
+name = "out"
+side = "south"
+dx = 7.5
+dy = -10.0
+
+[[symbol]]
+key = "ElectricalSeparator"
+kind = "equipment"
+dexpi_class = "ElectricalSeparator"
+
+[symbol.bbox]
+min_x = -7.5
+min_y = -15.0
+max_x = 7.5
+max_y = 7.5
+
+[[symbol.ports]]
+name = "in"
+side = "west"
+dx = -7.5
+dy = 5.0
+
+[[symbol.ports]]
+name = "out"
+side = "east"
+dx = 7.5
+dy = 5.0
+
+[[symbol.ports]]
+name = "dust"
+side = "south"
+dx = 0.0
+dy = -15.0
+
+[[symbol]]
+key = "ElectromagneticFlowMeter"
+kind = "piping_component"
+dexpi_class = "ElectromagneticFlowMeter"
+
+[symbol.bbox]
+min_x = -5.0
+min_y = -3.5
+max_x = 5.0
+max_y = 3.5
+
+[[symbol.ports]]
+name = "in"
+side = "west"
+dx = -5.0
+dy = 0.0
+
+[[symbol.ports]]
+name = "out"
+side = "east"
+dx = 5.0
+dy = 0.0
+
+[[symbol]]
+key = "Feeder"
+kind = "equipment"
+dexpi_class = "Feeder"
+
+[symbol.bbox]
+min_x = -5.0
+min_y = -5.0
+max_x = 5.0
+max_y = 5.0
+
+[[symbol.ports]]
+name = "in"
+side = "north"
+dx = 0.0
+dy = 5.0
+
+[[symbol.ports]]
+name = "out"
+side = "south"
+dx = 0.0
+dy = -5.0
+
+[[symbol]]
+key = "FilteringCentrifuge"
+kind = "equipment"
+dexpi_class = "FilteringCentrifuge"
+
+[symbol.bbox]
+min_x = -10.0
+min_y = -12.5
+max_x = 10.0
+max_y = 10.0
+
+[[symbol.ports]]
+name = "in"
+side = "north"
+dx = 0.0
+dy = 10.0
+
+[[symbol.ports]]
+name = "liquid"
+side = "east"
+dx = 10.0
+dy = -5.0
+
+[[symbol.ports]]
+name = "solids"
+side = "east"
+dx = 10.0
+dy = 7.5
+
+[[symbol]]
+key = "FlameArrestor"
+kind = "piping_component"
+dexpi_class = "FlameArrestor"
+
+[symbol.bbox]
+min_x = -2.5
+min_y = -5.0
+max_x = 2.5
+max_y = 5.0
+
+[[symbol.ports]]
+name = "in"
+side = "west"
+dx = -2.5
+dy = 0.0
+
+[[symbol.ports]]
+name = "out"
+side = "east"
+dx = 2.5
+dy = 0.0
+
+[[symbol]]
+key = "Flange"
+kind = "piping_component"
+dexpi_class = "Flange"
+
+[symbol.bbox]
+min_x = 0.0
+min_y = -2.5
+max_x = 0.0
+max_y = 2.5
+
+[[symbol.ports]]
+name = "in"
+side = "west"
+dx = 0.0
+dy = 0.0
+
+[[symbol.ports]]
+name = "out"
+side = "east"
+dx = 0.0
+dy = 0.0
+
+[[symbol]]
+key = "FlangedConnection"
+kind = "piping_component"
+dexpi_class = "FlangedConnection"
+
+[symbol.bbox]
+min_x = -1.25
+min_y = -2.5
+max_x = 1.25
+max_y = 2.5
+
+[[symbol.ports]]
+name = "in"
+side = "west"
+dx = -1.25
+dy = 0.0
+
+[[symbol.ports]]
+name = "out"
+side = "east"
+dx = 1.25
+dy = 0.0
+
+[[symbol]]
+key = "Flare"
+kind = "equipment"
+dexpi_class = "Flare"
+
+[symbol.bbox]
+min_x = -9.0054
+min_y = -15.0
+max_x = 9.0054
+max_y = 16.0054
+
+[[symbol.ports]]
+name = "in"
+side = "west"
+dx = -2.5
+dy = -12.5
+
+[[symbol]]
+key = "FlowInPipeOffPageConnector"
+kind = "off_page"
+dexpi_class = "FlowInPipeOffPageConnector"
+
+[symbol.bbox]
+min_x = -10.0
+min_y = -5.0
+max_x = 0.0
+max_y = 5.0
+
+[[symbol.ports]]
+name = "out"
+side = "east"
+dx = 0.0
+dy = 0.0
+
+[[symbol]]
+key = "FlowInSignalOffPageConnector"
+kind = "off_page"
+dexpi_class = "FlowInSignalOffPageConnector"
+ports = []
+
+[symbol.bbox]
+min_x = -7.0
+min_y = -3.5
+max_x = 0.0
+max_y = 3.5
+
+[[symbol]]
+key = "FlowMeasuringElement"
+kind = "piping_component"
+dexpi_class = "FlowMeasuringElement"
+
+[symbol.bbox]
+min_x = -2.5
+min_y = -5.0
+max_x = 2.5
+max_y = 5.0
+
+[[symbol.ports]]
+name = "in"
+side = "west"
+dx = -2.5
+dy = 0.0
+
+[[symbol.ports]]
+name = "out"
+side = "east"
+dx = 2.5
+dy = 0.0
+
+[[symbol]]
+key = "FlowNozzle"
+kind = "piping_component"
+dexpi_class = "FlowNozzle"
+
+[symbol.bbox]
+min_x = -5.0
+min_y = -2.5
+max_x = 5.0
+max_y = 2.5
+
+[[symbol.ports]]
+name = "in"
+side = "west"
+dx = -5.0
+dy = 0.0
+
+[[symbol.ports]]
+name = "out"
+side = "east"
+dx = 5.0
+dy = 0.0
+
+[[symbol]]
+key = "FlowOutPipeOffPageConnector"
+kind = "off_page"
+dexpi_class = "FlowOutPipeOffPageConnector"
+
+[symbol.bbox]
+min_x = 0.0
+min_y = -5.0
+max_x = 10.0
+max_y = 5.0
+
+[[symbol.ports]]
+name = "in"
+side = "west"
+dx = 0.0
+dy = 0.0
+
+[[symbol]]
+key = "FlowOutSignalOffPageConnector"
+kind = "off_page"
+dexpi_class = "FlowOutSignalOffPageConnector"
+ports = []
+
+[symbol.bbox]
+min_x = 0.0
+min_y = -3.5
+max_x = 7.0
+max_y = 3.5
+
+[[symbol]]
+key = "ForkliftTruck"
+kind = "equipment"
+dexpi_class = "ForkliftTruck"
+
+[symbol.bbox]
+min_x = -15.0
+min_y = -12.5
+max_x = 17.5
+max_y = 12.5
+
+[[symbol.ports]]
+name = "load"
+side = "east"
+dx = 17.5
+dy = 0.0
+
+[[symbol]]
+key = "Funnel"
+kind = "piping_component"
+dexpi_class = "Funnel"
+
+[symbol.bbox]
+min_x = -5.0
+min_y = -7.5
+max_x = 5.0
+max_y = 7.5
+
+[[symbol.ports]]
+name = "in"
+side = "north"
+dx = 0.0
+dy = 2.5
+
+[[symbol.ports]]
+name = "out"
+side = "south"
+dx = 0.0
+dy = -7.5
+
+[[symbol]]
+key = "Furnace"
+kind = "equipment"
+dexpi_class = "Furnace"
+
+[symbol.bbox]
+min_x = -10.0
+min_y = -10.0
+max_x = 10.0
+max_y = 10.0
+
+[[symbol.ports]]
+name = "in"
+side = "west"
+dx = -10.0
+dy = 5.0
+
+[[symbol.ports]]
+name = "out"
+side = "east"
+dx = 10.0
+dy = 5.0
+
+[[symbol.ports]]
+name = "fuel"
+side = "south"
+dx = 0.0
+dy = -10.0
+
+[[symbol.ports]]
+name = "flue"
+side = "north"
+dx = 0.0
+dy = 10.0
+
+[[symbol]]
+key = "GasFilter"
+kind = "equipment"
+dexpi_class = "GasFilter"
+
+[symbol.bbox]
+min_x = -7.5
+min_y = -12.5
+max_x = 7.5
+max_y = 12.5
+
+[[symbol.ports]]
+name = "in"
+side = "west"
+dx = -7.5
+dy = 0.0
+
+[[symbol.ports]]
+name = "out"
+side = "north"
+dx = 0.0
+dy = 12.5
+
+[[symbol]]
+key = "GasTurbine"
+kind = "equipment"
+dexpi_class = "GasTurbine"
+
+[symbol.bbox]
+min_x = -5.0
+min_y = -7.5
+max_x = 7.5
+max_y = 7.5
+
+[[symbol.ports]]
+name = "in"
+side = "north"
+dx = -5.0
+dy = 2.5
+
+[[symbol.ports]]
+name = "out"
+side = "south"
+dx = 5.0
+dy = -7.5
+
+[[symbol.ports]]
+name = "shaft"
+side = "east"
+dx = 7.5
+dy = 0.0
+
+[[symbol]]
+key = "GateValve"
+kind = "piping_component"
+dexpi_class = "GateValve"
+
+[symbol.bbox]
+min_x = -5.0
+min_y = -2.5
+max_x = 5.0
+max_y = 2.5
+
+[[symbol.ports]]
+name = "in"
+side = "west"
+dx = -5.0
+dy = 0.0
+
+[[symbol.ports]]
+name = "out"
+side = "east"
+dx = 5.0
+dy = 0.0
+
+[[symbol]]
+key = "GlobeCheckValve"
+kind = "piping_component"
+dexpi_class = "GlobeCheckValve"
+
+[symbol.bbox]
+min_x = -6.25
+min_y = -2.5
+max_x = 5.0
+max_y = 3.75
+
+[[symbol.ports]]
+name = "in"
+side = "west"
+dx = -5.0
+dy = 0.0
+
+[[symbol.ports]]
+name = "out"
+side = "east"
+dx = 5.0
+dy = 0.0
+
+[[symbol]]
+key = "GlobeValve"
+kind = "piping_component"
+dexpi_class = "GlobeValve"
+
+[symbol.bbox]
+min_x = -5.0
+min_y = -2.5
+max_x = 5.0
+max_y = 2.5
+
+[[symbol.ports]]
+name = "in"
+side = "west"
+dx = -5.0
+dy = 0.0
+
+[[symbol.ports]]
+name = "out"
+side = "east"
+dx = 5.0
+dy = 0.0
+
+[[symbol]]
+key = "GravitationalSeparator"
+kind = "equipment"
+dexpi_class = "GravitationalSeparator"
+
+[symbol.bbox]
+min_x = -7.5
+min_y = -15.0
+max_x = 7.5
+max_y = 7.5
+
+[[symbol.ports]]
+name = "in"
+side = "west"
+dx = -7.5
+dy = 5.0
+
+[[symbol.ports]]
+name = "light"
+side = "east"
+dx = 7.5
+dy = 5.0
+
+[[symbol.ports]]
+name = "heavy"
+side = "south"
+dx = 0.0
+dy = -15.0
+
+[[symbol]]
+key = "Grinder"
+kind = "equipment"
+dexpi_class = "Grinder"
+
+[symbol.bbox]
+min_x = -12.5
+min_y = -7.5
+max_x = 12.5
+max_y = 7.5
+
+[[symbol.ports]]
+name = "in"
+side = "north"
+dx = 0.0
+dy = 7.5
+
+[[symbol.ports]]
+name = "out"
+side = "south"
+dx = 0.0
+dy = -7.5
+
+[[symbol]]
+key = "HeatedSurfaceDryer"
+kind = "equipment"
+dexpi_class = "HeatedSurfaceDryer"
+
+[symbol.bbox]
+min_x = -10.0
+min_y = -15.0
+max_x = 10.0
+max_y = 15.0
+
+[[symbol.ports]]
+name = "in"
+side = "west"
+dx = -10.0
+dy = 0.0
+
+[[symbol.ports]]
+name = "out"
+side = "east"
+dx = 10.0
+dy = 0.0
+
+[[symbol.ports]]
+name = "heat"
+side = "south"
+dx = 0.0
+dy = -15.0
+
+[[symbol]]
+key = "Hose"
+kind = "piping_component"
+dexpi_class = "Hose"
+
+[symbol.bbox]
+min_x = -15.0
+min_y = -2.5
+max_x = 15.0
+max_y = 2.5
+
+[[symbol.ports]]
+name = "in"
+side = "west"
+dx = -15.0
+dy = 0.0
+
+[[symbol.ports]]
+name = "out"
+side = "east"
+dx = 15.0
+dy = 0.0
+
+[[symbol]]
+key = "IlluminatedSightGlass"
+kind = "piping_component"
+dexpi_class = "IlluminatedSightGlass"
+
+[symbol.bbox]
+min_x = -5.0
+min_y = -7.5
+max_x = 5.0
+max_y = 2.5
+
+[[symbol.ports]]
+name = "in"
+side = "west"
+dx = -5.0
+dy = 0.0
+
+[[symbol.ports]]
+name = "out"
+side = "east"
+dx = 5.0
+dy = 0.0
+
+[[symbol]]
+key = "InLineMixer"
+kind = "piping_component"
+dexpi_class = "InLineMixer"
+
+[symbol.bbox]
+min_x = -7.5
+min_y = -7.5
+max_x = 7.5
+max_y = 7.5
+
+[[symbol.ports]]
+name = "in"
+side = "west"
+dx = -7.5
+dy = 0.0
+
+[[symbol.ports]]
+name = "out"
+side = "east"
+dx = 7.5
+dy = 0.0
+
+[[symbol]]
+key = "Kneader"
+kind = "equipment"
+dexpi_class = "Kneader"
+
+[symbol.bbox]
+min_x = -15.0
+min_y = -7.5
+max_x = 12.5
+max_y = 7.5
+
+[[symbol.ports]]
+name = "in"
+side = "north"
+dx = -10.0
+dy = 7.5
+
+[[symbol.ports]]
+name = "out"
+side = "south"
+dx = 10.0
+dy = -7.5
+
+[[symbol]]
+key = "Lift"
+kind = "equipment"
+dexpi_class = "Lift"
+
+[symbol.bbox]
+min_x = -12.5
+min_y = -12.5
+max_x = 12.5
+max_y = 12.5
+
+[[symbol.ports]]
+name = "in"
+side = "south"
+dx = 0.0
+dy = -12.5
+
+[[symbol.ports]]
+name = "out"
+side = "north"
+dx = 0.0
+dy = 12.5
+
+[[symbol]]
+key = "LineBlind"
+kind = "piping_component"
+dexpi_class = "LineBlind"
+
+[symbol.bbox]
+min_x = -5.5
+min_y = -2.5
+max_x = 5.5
+max_y = 2.5
+
+[[symbol.ports]]
+name = "in"
+side = "west"
+dx = -5.5
+dy = 0.0
+
+[[symbol.ports]]
+name = "out"
+side = "east"
+dx = 5.5
+dy = 0.0
+
+[[symbol]]
+key = "LiquidFilter"
+kind = "equipment"
+dexpi_class = "LiquidFilter"
+
+[symbol.bbox]
+min_x = -7.5
+min_y = -12.5
+max_x = 7.5
+max_y = 12.5
+
+[[symbol.ports]]
+name = "in"
+side = "north"
+dx = 0.0
+dy = 12.5
+
+[[symbol.ports]]
+name = "out"
+side = "south"
+dx = 0.0
+dy = -12.5
+
+[[symbol]]
+key = "LoadingUnloadingSystem"
+kind = "equipment"
+dexpi_class = "LoadingUnloadingSystem"
+
+[symbol.bbox]
+min_x = -15.0
+min_y = -2.5
+max_x = 15.0
+max_y = 15.0
+
+[[symbol.ports]]
+name = "in"
+side = "west"
+dx = -15.0
+dy = 0.0
+
+[[symbol.ports]]
+name = "out"
+side = "south"
+dx = 12.5
+dy = -2.5
+
+[[symbol]]
+key = "MassFlowMeasuringElement"
+kind = "piping_component"
+dexpi_class = "MassFlowMeasuringElement"
+
+[symbol.bbox]
+min_x = -3.75
+min_y = -6.25
+max_x = 3.75
+max_y = 1.25
+
+[[symbol.ports]]
+name = "in"
+side = "west"
+dx = -3.75
+dy = 0.0
+
+[[symbol.ports]]
+name = "out"
+side = "east"
+dx = 3.75
+dy = 0.0
+
+[[symbol]]
+key = "MechanicalSeparator"
+kind = "equipment"
+dexpi_class = "MechanicalSeparator"
+
+[symbol.bbox]
+min_x = -12.5
+min_y = -10.0
+max_x = 12.5
+max_y = 10.0
+
+[[symbol.ports]]
+name = "in"
+side = "west"
+dx = -12.5
+dy = 5.0
+
+[[symbol.ports]]
+name = "out"
+side = "east"
+dx = 12.5
+dy = 5.0
+
+[[symbol.ports]]
+name = "solids"
+side = "south"
+dx = 0.0
+dy = -10.0
+
+[[symbol]]
+key = "NeedleValve"
+kind = "piping_component"
+dexpi_class = "NeedleValve"
+
+[symbol.bbox]
+min_x = -5.0
+min_y = -2.5
+max_x = 5.0
+max_y = 2.75
+
+[[symbol.ports]]
+name = "in"
+side = "west"
+dx = -5.0
+dy = 0.0
+
+[[symbol.ports]]
+name = "out"
+side = "east"
+dx = 5.0
+dy = 0.0
+
+[[symbol]]
+key = "PackagingSystem"
+kind = "equipment"
+dexpi_class = "PackagingSystem"
+
+[symbol.bbox]
+min_x = -15.0
+min_y = -10.0
+max_x = 15.0
+max_y = 10.0
+
+[[symbol.ports]]
+name = "in"
+side = "west"
+dx = -15.0
+dy = 5.0
+
+[[symbol.ports]]
+name = "out"
+side = "east"
+dx = 15.0
+dy = 5.0
+
+[[symbol]]
+key = "Penetration"
+kind = "piping_component"
+dexpi_class = "Penetration"
+
+[symbol.bbox]
+min_x = -2.0
+min_y = -5.0
+max_x = 2.0
+max_y = 5.0
+
+[[symbol.ports]]
+name = "in"
+side = "west"
+dx = -2.5
+dy = 0.0
+
+[[symbol.ports]]
+name = "out"
+side = "east"
+dx = 2.5
+dy = 0.0
+
+[[symbol]]
+key = "PipeCoupling"
+kind = "piping_component"
+dexpi_class = "PipeCoupling"
+
+[symbol.bbox]
+min_x = -2.5
+min_y = -5.0
+max_x = 2.5
+max_y = 5.0
+
+[[symbol.ports]]
+name = "in"
+side = "west"
+dx = -2.5
+dy = 0.0
+
+[[symbol.ports]]
+name = "out"
+side = "east"
+dx = 2.5
+dy = 0.0
+
+[[symbol]]
+key = "PipeFlangeSpacer"
+kind = "piping_component"
+dexpi_class = "PipeFlangeSpacer"
+
+[symbol.bbox]
+min_x = -2.5
+min_y = -3.75
+max_x = 2.5
+max_y = 6.25
+
+[[symbol.ports]]
+name = "in"
+side = "west"
+dx = -2.5
+dy = 0.0
+
+[[symbol.ports]]
+name = "out"
+side = "east"
+dx = 2.5
+dy = 0.0
+
+[[symbol]]
+key = "PipeFlangeSpade"
+kind = "piping_component"
+dexpi_class = "PipeFlangeSpade"
+
+[symbol.bbox]
+min_x = -2.5
+min_y = -3.75
+max_x = 2.5
+max_y = 6.25
+
+[[symbol.ports]]
+name = "in"
+side = "west"
+dx = -2.5
+dy = 0.0
+
+[[symbol.ports]]
+name = "out"
+side = "east"
+dx = 2.5
+dy = 0.0
+
+[[symbol]]
+key = "PipeReducer"
+kind = "piping_component"
+dexpi_class = "PipeReducer"
+
+[symbol.bbox]
+min_x = -5.0
+min_y = -2.5
+max_x = 5.0
+max_y = 2.5
+
+[[symbol.ports]]
+name = "in"
+side = "west"
+dx = -5.0
+dy = 0.0
+
+[[symbol.ports]]
+name = "out"
+side = "east"
+dx = 5.0
+dy = 0.0
+
+[[symbol]]
+key = "PipeTee"
+kind = "piping_component"
+dexpi_class = "PipeTee"
+
+[[symbol.ports]]
+name = "a"
+side = "west"
+dx = -8.0
+dy = 0.0
+
+[[symbol.ports]]
+name = "b"
+side = "east"
+dx = 8.0
+dy = 0.0
+
+[[symbol.ports]]
+name = "c"
+side = "north"
+dx = 0.0
+dy = 8.0
+
+[[symbol.ports]]
+name = "d"
+side = "south"
+dx = 0.0
+dy = -8.0
+
+[[symbol]]
+key = "PlateHeatExchanger"
+kind = "equipment"
+dexpi_class = "PlateHeatExchanger"
+
+[symbol.bbox]
+min_x = -15.0
+min_y = -5.0
+max_x = 15.0
+max_y = 5.0
+
+[[symbol.ports]]
+name = "hot_in"
+side = "west"
+dx = -15.0
+dy = 2.5
+
+[[symbol.ports]]
+name = "hot_out"
+side = "east"
+dx = 15.0
+dy = 2.5
+
+[[symbol.ports]]
+name = "cold_in"
+side = "east"
+dx = 15.0
+dy = -2.5
+
+[[symbol.ports]]
+name = "cold_out"
+side = "west"
+dx = -15.0
+dy = -2.5
+
+[[symbol]]
+key = "PlugValve"
+kind = "piping_component"
+dexpi_class = "PlugValve"
+
+[symbol.bbox]
+min_x = -5.0
+min_y = -2.5
+max_x = 5.0
+max_y = 2.5
+
+[[symbol.ports]]
+name = "in"
+side = "west"
+dx = -5.0
+dy = 0.0
+
+[[symbol.ports]]
+name = "out"
+side = "east"
+dx = 5.0
+dy = 0.0
+
+[[symbol]]
+key = "PositiveDisplacementFlowMeter"
+kind = "piping_component"
+dexpi_class = "PositiveDisplacementFlowMeter"
+
+[symbol.bbox]
+min_x = -5.0
+min_y = -2.5
+max_x = 5.0
+max_y = 2.5
+
+[[symbol.ports]]
+name = "in"
+side = "west"
+dx = -5.0
+dy = 0.0
+
+[[symbol.ports]]
+name = "out"
+side = "east"
+dx = 5.0
+dy = 0.0
+
+[[symbol]]
+key = "PressureVessel"
+kind = "equipment"
+dexpi_class = "PressureVessel"
+
+[symbol.bbox]
+min_x = -22.5
+min_y = -21.25
+max_x = 22.5
+max_y = 21.25
+
+[[symbol.ports]]
+name = "in"
+side = "north"
+dx = -10.0
+dy = 10.0
+
+[[symbol.ports]]
+name = "out"
+side = "south"
+dx = 0.0
+dy = -10.0
+
+[[symbol.ports]]
+name = "vent"
+side = "north"
+dx = 10.0
+dy = 10.0
+
+[[symbol.ports]]
+name = "drain"
+side = "south"
+dx = -15.0
+dy = -10.0
+
+[[symbol]]
+key = "ProcessColumn"
+kind = "equipment"
+dexpi_class = "ProcessColumn"
+
+[symbol.bbox]
+min_x = -21.25
+min_y = -50.0
+max_x = 21.25
+max_y = 50.0
+
+[[symbol.ports]]
+name = "feed"
+side = "west"
+dx = -10.0
+dy = 0.0
+
+[[symbol.ports]]
+name = "reflux"
+side = "west"
+dx = -10.0
+dy = 37.5
+
+[[symbol.ports]]
+name = "overhead"
+side = "north"
+dx = 0.0
+dy = 50.0
+
+[[symbol.ports]]
+name = "bottoms"
+side = "south"
+dx = 0.0
+dy = -50.0
+
+[[symbol.ports]]
+name = "reboiler_return"
+side = "east"
+dx = 10.0
+dy = -37.5
+
+[[symbol]]
+key = "PropertyBreak"
+kind = "piping_component"
+dexpi_class = "PropertyBreak"
+
+[symbol.bbox]
+min_x = -5.0
+min_y = 0.0
+max_x = 5.0
+max_y = 22.5
+
+[[symbol.ports]]
+name = "in"
+side = "west"
+dx = 0.0
+dy = 0.0
+
+[[symbol.ports]]
+name = "out"
+side = "east"
+dx = 0.0
+dy = 0.0
+
+[[symbol]]
+key = "RadialFan"
+kind = "equipment"
+dexpi_class = "RadialFan"
+
+[symbol.bbox]
+min_x = -9.075399999999998
+min_y = -8.602599999999999
+max_x = 7.5
+max_y = 8.602599999999999
+
+[[symbol.ports]]
+name = "in"
+side = "west"
+dx = -7.5
+dy = 0.0
+
+[[symbol.ports]]
+name = "out"
+side = "east"
+dx = 7.5
+dy = 0.0
+
+[[symbol]]
+key = "RailWaggon"
+kind = "equipment"
+dexpi_class = "RailWaggon"
+
+[symbol.bbox]
+min_x = -15.0
+min_y = -12.5
+max_x = 15.0
+max_y = 12.5
+
+[[symbol.ports]]
+name = "out"
+side = "east"
+dx = 15.0
+dy = 0.0
+
+[[symbol]]
+key = "ReciprocatingCompressor"
+kind = "equipment"
+dexpi_class = "ReciprocatingCompressor"
+
+[symbol.bbox]
+min_x = -7.5
+min_y = -7.5
+max_x = 7.5
+max_y = 7.5
+
+[[symbol.ports]]
+name = "in"
+side = "west"
+dx = -7.5
+dy = 0.0
+
+[[symbol.ports]]
+name = "out"
+side = "east"
+dx = 7.5
+dy = 0.0
+
+[[symbol]]
+key = "ReciprocatingExtruder"
+kind = "equipment"
+dexpi_class = "ReciprocatingExtruder"
+
+[symbol.bbox]
+min_x = -17.5
+min_y = -7.5
+max_x = 10.0
+max_y = 7.5
+
+[[symbol.ports]]
+name = "in"
+side = "north"
+dx = -12.5
+dy = 7.5
+
+[[symbol.ports]]
+name = "out"
+side = "east"
+dx = 10.0
+dy = 0.0
+
+[[symbol]]
+key = "ReciprocatingPressureAgglomerator"
+kind = "equipment"
+dexpi_class = "ReciprocatingPressureAgglomerator"
+
+[symbol.bbox]
+min_x = -12.5
+min_y = -7.5
+max_x = 12.5
+max_y = 7.5
+
+[[symbol.ports]]
+name = "in"
+side = "north"
+dx = 0.0
+dy = 7.5
+
+[[symbol.ports]]
+name = "out"
+side = "south"
+dx = 0.0
+dy = -7.5
+
+[[symbol]]
+key = "ReciprocatingPump"
+kind = "equipment"
+dexpi_class = "ReciprocatingPump"
+
+[symbol.bbox]
+min_x = -7.5
+min_y = -7.5
+max_x = 7.5
+max_y = 7.5
+
+[[symbol.ports]]
+name = "suction"
+side = "west"
+dx = -7.5
+dy = 0.0
+
+[[symbol.ports]]
+name = "discharge"
+side = "east"
+dx = 7.5
+dy = 0.0
+
+[[symbol]]
+key = "RestrictionOrifice"
+kind = "piping_component"
+dexpi_class = "RestrictionOrifice"
+
+[symbol.bbox]
+min_x = -2.5
+min_y = -5.0
+max_x = 2.5
+max_y = 5.0
+
+[[symbol.ports]]
+name = "in"
+side = "west"
+dx = -2.5
+dy = 0.0
+
+[[symbol.ports]]
+name = "out"
+side = "east"
+dx = 2.5
+dy = 0.0
+
+[[symbol]]
+key = "RevolvingSieve"
+kind = "equipment"
+dexpi_class = "RevolvingSieve"
+
+[symbol.bbox]
+min_x = -7.5
+min_y = -15.0
+max_x = 7.5
+max_y = 7.5
+
+[[symbol.ports]]
+name = "in"
+side = "north"
+dx = 0.0
+dy = 7.5
+
+[[symbol.ports]]
+name = "over"
+side = "east"
+dx = 7.5
+dy = -5.0
+
+[[symbol.ports]]
+name = "under"
+side = "south"
+dx = 0.0
+dy = -15.0
+
+[[symbol]]
+key = "RotaryCompressor"
+kind = "equipment"
+dexpi_class = "RotaryCompressor"
+
+[symbol.bbox]
+min_x = -7.5
+min_y = -7.5
+max_x = 7.5
+max_y = 7.5
+
+[[symbol.ports]]
+name = "in"
+side = "west"
+dx = -7.5
+dy = 0.0
+
+[[symbol.ports]]
+name = "out"
+side = "east"
+dx = 7.5
+dy = 0.0
+
+[[symbol]]
+key = "RotaryMixer"
+kind = "equipment"
+dexpi_class = "RotaryMixer"
+
+[symbol.bbox]
+min_x = -17.5
+min_y = -7.5
+max_x = 15.0
+max_y = 7.5
+
+[[symbol.ports]]
+name = "in"
+side = "north"
+dx = -12.5
+dy = 7.5
+
+[[symbol.ports]]
+name = "out"
+side = "south"
+dx = 7.5
+dy = -7.5
+
+[[symbol]]
+key = "RotaryPump"
+kind = "equipment"
+dexpi_class = "RotaryPump"
+
+[symbol.bbox]
+min_x = -7.5
+min_y = -7.5
+max_x = 7.5
+max_y = 7.5
+
+[[symbol.ports]]
+name = "in"
+side = "west"
+dx = -7.5
+dy = 0.0
+
+[[symbol.ports]]
+name = "out"
+side = "east"
+dx = 7.5
+dy = 0.0
+
+[[symbol]]
+key = "RotatingExtruder"
+kind = "equipment"
+dexpi_class = "RotatingExtruder"
+
+[symbol.bbox]
+min_x = -17.5
+min_y = -7.5
+max_x = 10.0
+max_y = 7.5
+
+[[symbol.ports]]
+name = "in"
+side = "north"
+dx = -12.5
+dy = 7.5
+
+[[symbol.ports]]
+name = "out"
+side = "east"
+dx = 10.0
+dy = 0.0
+
+[[symbol]]
+key = "RotatingGrowthAgglomerator"
+kind = "equipment"
+dexpi_class = "RotatingGrowthAgglomerator"
+
+[symbol.bbox]
+min_x = -12.5
+min_y = -7.5
+max_x = 12.5
+max_y = 7.5
+
+[[symbol.ports]]
+name = "in"
+side = "north"
+dx = 0.0
+dy = 7.5
+
+[[symbol.ports]]
+name = "out"
+side = "south"
+dx = 0.0
+dy = -7.5
+
+[[symbol]]
+key = "RotatingPressureAgglomerator"
+kind = "equipment"
+dexpi_class = "RotatingPressureAgglomerator"
+
+[symbol.bbox]
+min_x = -12.5
+min_y = -7.5
+max_x = 12.5
+max_y = 7.5
+
+[[symbol.ports]]
+name = "in"
+side = "north"
+dx = 0.0
+dy = 7.5
+
+[[symbol.ports]]
+name = "out"
+side = "south"
+dx = 0.0
+dy = -7.5
+
+[[symbol]]
+key = "RuptureDisc"
+kind = "piping_component"
+dexpi_class = "RuptureDisc"
+
+[symbol.bbox]
+min_x = -3.75
+min_y = -5.0
+max_x = 2.5
+max_y = 5.0
+
+[[symbol.ports]]
+name = "in"
+side = "west"
+dx = -2.5
+dy = 0.0
+
+[[symbol.ports]]
+name = "out"
+side = "east"
+dx = 2.5
+dy = 0.0
+
+[[symbol]]
+key = "ScrubbingSeparator"
+kind = "equipment"
+dexpi_class = "ScrubbingSeparator"
+
+[symbol.bbox]
+min_x = -7.5
+min_y = -15.0
+max_x = 7.5
+max_y = 7.5
+
+[[symbol.ports]]
+name = "gas_in"
+side = "west"
+dx = -7.5
+dy = 5.0
+
+[[symbol.ports]]
+name = "gas_out"
+side = "north"
+dx = 0.0
+dy = 7.5
+
+[[symbol.ports]]
+name = "wash"
+side = "east"
+dx = 7.5
+dy = 5.0
+
+[[symbol.ports]]
+name = "drain"
+side = "south"
+dx = 0.0
+dy = -15.0
+
+[[symbol]]
+key = "SedimentalCentrifuge"
+kind = "equipment"
+dexpi_class = "SedimentalCentrifuge"
+
+[symbol.bbox]
+min_x = -10.0
+min_y = -12.5
+max_x = 10.0
+max_y = 10.0
+
+[[symbol.ports]]
+name = "in"
+side = "north"
+dx = 0.0
+dy = 10.0
+
+[[symbol.ports]]
+name = "liquid"
+side = "east"
+dx = 10.0
+dy = 5.0
+
+[[symbol.ports]]
+name = "solids"
+side = "east"
+dx = 10.0
+dy = -10.0
+
+[[symbol]]
+key = "Sensorwell"
+kind = "piping_component"
+dexpi_class = "Sensorwell"
+
+[symbol.bbox]
+min_x = -1.25
+min_y = 0.0
+max_x = 1.25
+max_y = 5.0
+
+[[symbol.ports]]
+name = "in"
+side = "west"
+dx = -1.25
+dy = 0.0
+
+[[symbol.ports]]
+name = "out"
+side = "east"
+dx = 1.25
+dy = 0.0
+
+[[symbol]]
+key = "Ship"
+kind = "equipment"
+dexpi_class = "Ship"
+
+[symbol.bbox]
+min_x = -15.0
+min_y = -7.5
+max_x = 10.0
+max_y = 7.5
+
+[[symbol.ports]]
+name = "out"
+side = "east"
+dx = 10.0
+dy = 0.0
+
+[[symbol]]
+key = "SightGlass"
+kind = "piping_component"
+dexpi_class = "SightGlass"
+
+[symbol.bbox]
+min_x = -5.0
+min_y = -2.5
+max_x = 5.0
+max_y = 2.5
+
+[[symbol.ports]]
+name = "in"
+side = "west"
+dx = -5.0
+dy = 0.0
+
+[[symbol.ports]]
+name = "out"
+side = "east"
+dx = 5.0
+dy = 0.0
+
+[[symbol]]
+key = "Silencer"
+kind = "piping_component"
+dexpi_class = "Silencer"
+
+[symbol.bbox]
+min_x = -7.5
+min_y = -5.0
+max_x = 7.5
+max_y = 5.0
+
+[[symbol.ports]]
+name = "in"
+side = "west"
+dx = -7.5
+dy = 0.0
+
+[[symbol.ports]]
+name = "out"
+side = "east"
+dx = 7.5
+dy = 0.0
+
+[[symbol]]
+key = "Silo"
+kind = "equipment"
+dexpi_class = "Silo"
+
+[symbol.bbox]
+min_x = -7.5
+min_y = -15.0
+max_x = 7.5
+max_y = 7.5
+
+[[symbol.ports]]
+name = "in"
+side = "north"
+dx = 0.0
+dy = 7.5
+
+[[symbol.ports]]
+name = "out"
+side = "south"
+dx = 0.0
+dy = -15.0
+
+[[symbol]]
+key = "SpiralHeatExchanger"
+kind = "equipment"
+dexpi_class = "SpiralHeatExchanger"
+
+[symbol.bbox]
+min_x = -10.0
+min_y = -10.0
+max_x = 10.0
+max_y = 10.0
+
+[[symbol.ports]]
+name = "hot_in"
+side = "west"
+dx = -10.0
+dy = 0.0
+
+[[symbol.ports]]
+name = "hot_out"
+side = "east"
+dx = 10.0
+dy = 0.0
+
+[[symbol.ports]]
+name = "cold_in"
+side = "north"
+dx = 0.0
+dy = 10.0
+
+[[symbol.ports]]
+name = "cold_out"
+side = "south"
+dx = 0.0
+dy = -10.0
+
+[[symbol]]
+key = "SprayCooler"
+kind = "equipment"
+dexpi_class = "SprayCooler"
+
+[symbol.bbox]
+min_x = -10.0
+min_y = -15.0
+max_x = 10.0
+max_y = 12.5
+
+[[symbol.ports]]
+name = "gas_in"
+side = "west"
+dx = -10.0
+dy = -10.0
+
+[[symbol.ports]]
+name = "gas_out"
+side = "north"
+dx = 0.0
+dy = 12.5
+
+[[symbol.ports]]
+name = "water"
+side = "west"
+dx = -10.0
+dy = 7.5
+
+[[symbol.ports]]
+name = "drain"
+side = "south"
+dx = 0.0
+dy = -15.0
+
+[[symbol]]
+key = "SpringLoadedAngleGlobeSafetyValve"
+kind = "piping_component"
+dexpi_class = "SpringLoadedAngleGlobeSafetyValve"
+
+[symbol.bbox]
+min_x = -2.5
+min_y = -5.0
+max_x = 5.0
+max_y = 12.5
+
+[[symbol.ports]]
+name = "in"
+side = "south"
+dx = 0.0
+dy = -5.0
+
+[[symbol.ports]]
+name = "out"
+side = "east"
+dx = 5.0
+dy = 0.0
+
+[[symbol]]
+key = "SpringLoadedGlobeSafetyValve"
+kind = "piping_component"
+dexpi_class = "SpringLoadedGlobeSafetyValve"
+
+[symbol.bbox]
+min_x = -5.0
+min_y = -2.5
+max_x = 5.0
+max_y = 12.5
+
+[[symbol.ports]]
+name = "in"
+side = "west"
+dx = -5.0
+dy = 0.0
+
+[[symbol.ports]]
+name = "out"
+side = "east"
+dx = 5.0
+dy = 0.0
+
+[[symbol]]
+key = "StaticMixer"
+kind = "equipment"
+dexpi_class = "StaticMixer"
+
+[symbol.bbox]
+min_x = -7.5
+min_y = -7.5
+max_x = 7.5
+max_y = 7.5
+
+[[symbol.ports]]
+name = "in"
+side = "west"
+dx = -7.5
+dy = 0.0
+
+[[symbol.ports]]
+name = "out"
+side = "east"
+dx = 7.5
+dy = 0.0
+
+[[symbol]]
+key = "StationarySieve"
+kind = "equipment"
+dexpi_class = "StationarySieve"
+
+[symbol.bbox]
+min_x = -7.5
+min_y = -15.0
+max_x = 7.5
+max_y = 7.5
+
+[[symbol.ports]]
+name = "in"
+side = "north"
+dx = 0.0
+dy = 7.5
+
+[[symbol.ports]]
+name = "over"
+side = "east"
+dx = 7.5
+dy = -5.0
+
+[[symbol.ports]]
+name = "under"
+side = "south"
+dx = 0.0
+dy = -15.0
+
+[[symbol]]
+key = "SteamGenerator"
+kind = "equipment"
+dexpi_class = "SteamGenerator"
+
+[symbol.bbox]
+min_x = -10.0
+min_y = -10.0
+max_x = 10.0
+max_y = 15.0
+
+[[symbol.ports]]
+name = "feedwater"
+side = "west"
+dx = -10.0
+dy = 0.0
+
+[[symbol.ports]]
+name = "steam"
+side = "north"
+dx = 0.0
+dy = 15.0
+
+[[symbol.ports]]
+name = "hot_in"
+side = "east"
+dx = 10.0
+dy = 0.0
+
+[[symbol.ports]]
+name = "hot_out"
+side = "south"
+dx = 0.0
+dy = -10.0
+
+[[symbol]]
+key = "SteamTrap"
+kind = "piping_component"
+dexpi_class = "SteamTrap"
+
+[symbol.bbox]
+min_x = -5.0
+min_y = -5.0
+max_x = 5.0
+max_y = 5.0
+
+[[symbol.ports]]
+name = "in"
+side = "west"
+dx = -5.0
+dy = 0.0
+
+[[symbol.ports]]
+name = "out"
+side = "east"
+dx = 5.0
+dy = 0.0
+
+[[symbol]]
+key = "SteamTurbine"
+kind = "equipment"
+dexpi_class = "SteamTurbine"
+
+[symbol.bbox]
+min_x = -5.0
+min_y = -7.5
+max_x = 7.5
+max_y = 7.5
+
+[[symbol.ports]]
+name = "steam"
+side = "north"
+dx = -5.0
+dy = 2.5
+
+[[symbol.ports]]
+name = "exhaust"
+side = "south"
+dx = 5.0
+dy = -7.5
+
+[[symbol.ports]]
+name = "shaft"
+side = "east"
+dx = 7.5
+dy = 0.0
+
+[[symbol]]
+key = "StorageTank"
+kind = "equipment"
+dexpi_class = "Tank"
+
+[symbol.bbox]
+min_x = -21.25
+min_y = -27.5
+max_x = 21.25
+max_y = 27.5
+
+[[symbol.ports]]
+name = "in"
+side = "west"
+dx = -10.0
+dy = 7.5
+
+[[symbol.ports]]
+name = "out"
+side = "east"
+dx = 10.0
+dy = -7.5
+
+[[symbol.ports]]
+name = "n2"
+side = "north"
+dx = -7.5
+dy = 15.0
+
+[[symbol.ports]]
+name = "vent"
+side = "north"
+dx = 7.5
+dy = 15.0
+
+[[symbol.ports]]
+name = "manhole"
+side = "north"
+dx = 0.0
+dy = 15.0
+
+[[symbol.ports]]
+name = "drain"
+side = "south"
+dx = 0.0
+dy = -15.0
+
+[[symbol]]
+key = "StraightwayValve"
+kind = "piping_component"
+dexpi_class = "StraightwayValve"
+
+[symbol.bbox]
+min_x = -5.0
+min_y = -2.5
+max_x = 5.0
+max_y = 2.5
+
+[[symbol.ports]]
+name = "in"
+side = "west"
+dx = -5.0
+dy = 0.0
+
+[[symbol.ports]]
+name = "out"
+side = "east"
+dx = 5.0
+dy = 0.0
+
+[[symbol]]
+key = "Strainer"
+kind = "piping_component"
+dexpi_class = "Strainer"
+
+[symbol.bbox]
+min_x = -2.5
+min_y = -5.0
+max_x = 2.5
+max_y = 5.0
+
+[[symbol.ports]]
+name = "in"
+side = "west"
+dx = -2.5
+dy = 0.0
+
+[[symbol.ports]]
+name = "out"
+side = "east"
+dx = 2.5
+dy = 0.0
+
+[[symbol]]
+key = "SwingCheckValve"
+kind = "piping_component"
+dexpi_class = "SwingCheckValve"
+
+[symbol.bbox]
+min_x = -6.25
+min_y = -2.5
+max_x = 5.0
+max_y = 3.75
+
+[[symbol.ports]]
+name = "in"
+side = "west"
+dx = -5.0
+dy = 0.0
+
+[[symbol.ports]]
+name = "out"
+side = "east"
+dx = 5.0
+dy = 0.0
+
+[[symbol]]
+key = "Tank"
+kind = "equipment"
+dexpi_class = "Tank"
+
+[symbol.bbox]
+min_x = -21.25
+min_y = -27.5
+max_x = 21.25
+max_y = 27.5
+
+[[symbol.ports]]
+name = "in"
+side = "west"
+dx = -10.0
+dy = 7.5
+
+[[symbol.ports]]
+name = "out"
+side = "east"
+dx = 10.0
+dy = -7.5
+
+[[symbol]]
+key = "ThinFilmEvaporator"
+kind = "equipment"
+dexpi_class = "ThinFilmEvaporator"
+
+[symbol.bbox]
+min_x = -7.5
+min_y = -12.5
+max_x = 7.5
+max_y = 12.5
+
+[[symbol.ports]]
+name = "in"
+side = "north"
+dx = -5.0
+dy = 10.0
+
+[[symbol.ports]]
+name = "vapour"
+side = "east"
+dx = 7.5
+dy = 7.5
+
+[[symbol.ports]]
+name = "out"
+side = "south"
+dx = 0.0
+dy = -12.5
+
+[[symbol.ports]]
+name = "heat"
+side = "west"
+dx = -7.5
+dy = 0.0
+
+[[symbol]]
+key = "TransportableContainer"
+kind = "equipment"
+dexpi_class = "TransportableContainer"
+
+[symbol.bbox]
+min_x = -15.0
+min_y = -7.5
+max_x = 15.0
+max_y = 7.5
+
+[[symbol.ports]]
+name = "in"
+side = "north"
+dx = 0.0
+dy = 7.5
+
+[[symbol.ports]]
+name = "out"
+side = "south"
+dx = 0.0
+dy = -7.5
+
+[[symbol]]
+key = "Truck"
+kind = "equipment"
+dexpi_class = "Truck"
+
+[symbol.bbox]
+min_x = -15.0
+min_y = -2.5
+max_x = 15.0
+max_y = 2.5
+
+[[symbol.ports]]
+name = "out"
+side = "east"
+dx = 15.0
+dy = 2.5
+
+[[symbol]]
+key = "TubularHeatExchanger"
+kind = "equipment"
+dexpi_class = "TubularHeatExchanger"
+
+[symbol.bbox]
+min_x = -17.5
+min_y = -5.0
+max_x = 17.5
+max_y = 5.0
+
+[[symbol.ports]]
+name = "tube_in"
+side = "west"
+dx = -17.5
+dy = 0.0
+
+[[symbol.ports]]
+name = "tube_out"
+side = "east"
+dx = 17.5
+dy = 0.0
+
+[[symbol.ports]]
+name = "shell_in"
+side = "south"
+dx = 0.0
+dy = -5.0
+
+[[symbol.ports]]
+name = "shell_out"
+side = "north"
+dx = 0.0
+dy = 5.0
+
+[[symbol]]
+key = "TurbineFlowMeter"
+kind = "piping_component"
+dexpi_class = "TurbineFlowMeter"
+
+[symbol.bbox]
+min_x = -5.0
+min_y = -2.5
+max_x = 5.0
+max_y = 2.5
+
+[[symbol.ports]]
+name = "in"
+side = "west"
+dx = -5.0
+dy = 0.0
+
+[[symbol.ports]]
+name = "out"
+side = "east"
+dx = 5.0
+dy = 0.0
+
+[[symbol]]
+key = "VariableAreaFlowMeter"
+kind = "piping_component"
+dexpi_class = "VariableAreaFlowMeter"
+
+[symbol.bbox]
+min_x = -3.75
+min_y = -5.0
+max_x = 3.75
+max_y = 5.0
+
+[[symbol.ports]]
+name = "in"
+side = "south"
+dx = 0.0
+dy = -5.0
+
+[[symbol.ports]]
+name = "out"
+side = "north"
+dx = 0.0
+dy = 5.0
+
+[[symbol]]
+key = "VentLine"
+kind = "piping_component"
+dexpi_class = "VentLine"
+
+[symbol.bbox]
+min_x = -5.0
+min_y = -7.5
+max_x = 5.0
+max_y = 7.5
+
+[[symbol.ports]]
+name = "in"
+side = "south"
+dx = 0.0
+dy = -7.5
+
+[[symbol]]
+key = "VenturiTube"
+kind = "piping_component"
+dexpi_class = "VenturiTube"
+
+[symbol.bbox]
+min_x = -5.0
+min_y = -2.5
+max_x = 5.0
+max_y = 2.5
+
+[[symbol.ports]]
+name = "in"
+side = "west"
+dx = -5.0
+dy = 0.0
+
+[[symbol.ports]]
+name = "out"
+side = "east"
+dx = 5.0
+dy = 0.0
+
+[[symbol]]
+key = "VibratingSieve"
+kind = "equipment"
+dexpi_class = "VibratingSieve"
+
+[symbol.bbox]
+min_x = -7.5
+min_y = -15.0
+max_x = 7.5
+max_y = 7.5
+
+[[symbol.ports]]
+name = "in"
+side = "north"
+dx = 0.0
+dy = 7.5
+
+[[symbol.ports]]
+name = "over"
+side = "east"
+dx = 7.5
+dy = -5.0
+
+[[symbol.ports]]
+name = "under"
+side = "south"
+dx = 0.0
+dy = -15.0
+
+[[symbol]]
+key = "VolumeFlowMeasuringElement"
+kind = "piping_component"
+dexpi_class = "VolumeFlowMeasuringElement"
+
+[symbol.bbox]
+min_x = -5.0
+min_y = -2.5
+max_x = 5.0
+max_y = 2.5
+
+[[symbol.ports]]
+name = "in"
+side = "west"
+dx = -5.0
+dy = 0.0
+
+[[symbol.ports]]
+name = "out"
+side = "east"
+dx = 5.0
+dy = 0.0
+
+[[symbol]]
+key = "WetCoolingTower"
+kind = "equipment"
+dexpi_class = "WetCoolingTower"
+
+[symbol.bbox]
+min_x = -10.0
+min_y = -12.5
+max_x = 10.0
+max_y = 12.5
+
+[[symbol.ports]]
+name = "in"
+side = "west"
+dx = -10.0
+dy = -10.0
+
+[[symbol.ports]]
+name = "out"
+side = "east"
+dx = 10.0
+dy = -10.0
+
+[[symbol]]
+key = "direction_of_flow_shape_for_primary_segment"
+kind = "annotation"
+dexpi_class = "direction_of_flow_shape_for_primary_segment"
+ports = []
+
+[symbol.bbox]
+min_x = -2.5
+min_y = -2.5
+max_x = 0.0
+max_y = 2.5
+
+[[symbol]]
+key = "direction_of_flow_shape_for_secondary_segment"
+kind = "annotation"
+dexpi_class = "direction_of_flow_shape_for_secondary_segment"
+ports = []
+
+[symbol.bbox]
+min_x = -2.5
+min_y = -2.5
+max_x = 0.0
+max_y = 2.5
+
+[[symbol]]
+key = "instrumentation_bubble_shape_central"
+kind = "annotation"
+dexpi_class = "instrumentation_bubble_shape_central"
+ports = []
+
+[symbol.bbox]
+min_x = -5.0
+min_y = -5.0
+max_x = 5.0
+max_y = 5.0
+
+[[symbol]]
+key = "instrumentation_bubble_shape_field"
+kind = "annotation"
+dexpi_class = "instrumentation_bubble_shape_field"
+ports = []
+
+[symbol.bbox]
+min_x = -5.0
+min_y = -5.0
+max_x = 5.0
+max_y = 5.0
+
+[[symbol]]
+key = "instrumentation_interlock_shape"
+kind = "annotation"
+dexpi_class = "instrumentation_interlock_shape"
+ports = []
+
+[symbol.bbox]
+min_x = -6.5
+min_y = -6.5
+max_x = 6.5
+max_y = 6.5
+
+[[symbol]]
+key = "manhole"
+kind = "annotation"
+dexpi_class = "manhole"
+ports = []
+
+[symbol.bbox]
+min_x = 0.0
+min_y = -7.5
+max_x = 13.5
+max_y = 7.5
+
+[[symbol]]
+key = "nozzle"
+kind = "annotation"
+dexpi_class = "nozzle"
+ports = []
+
+[symbol.bbox]
+min_x = 0.0
+min_y = -2.5
+max_x = 5.0
+max_y = 2.5
+
+[[symbol]]
+key = "piping_insulated"
+kind = "annotation"
+dexpi_class = "piping_insulated"
+ports = []
+
+[symbol.bbox]
+min_x = -15.0
+min_y = -2.5
+max_x = 15.0
+max_y = 2.5
+
+[[symbol]]
+key = "slope"
+kind = "annotation"
+dexpi_class = "slope"
+ports = []
+
+[symbol.bbox]
+min_x = -5.0
+min_y = -1.25
+max_x = 5.0
+max_y = 1.25
+
+[[symbol]]
+key = "t_type_connection"
+kind = "annotation"
+dexpi_class = "t_type_connection"
+ports = []
+
+[symbol.bbox]
+min_x = -10.0
+min_y = 0.0
+max_x = 10.0
+max_y = 10.0

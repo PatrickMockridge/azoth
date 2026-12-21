@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48"
+     color="#343a46" fill="none" stroke="currentColor" stroke-width="1.6"
+     data-symbol="fittings/strainer-temporary"
+     data-anchor-inlet="4,32" data-anchor-outlet="44,32">
+  <title>Temporary (cone) strainer</title>
+  <desc>Cone screen clamped between two flanges. It catches weld slag and construction
+        debris during commissioning, and is removed before normal operation. Every
+        centrifugal pump suction gets one. Note it as TEMPORARY, and fit a pressure gauge or
+        a DP across it so a blocked screen is seen.</desc>
+  <style>
+    /* Standalone preview only. scripts/symbols.py strips this on load; the sheet
+       supplies one copy for the whole drawing. */
+    .pid-bg     { fill: #ffffff; }
+    .pid-fill   { fill: #f7f8fa; }
+    .pid-aid    { opacity: 0.7; }
+    .pid-flange { stroke: currentColor; }
+  </style>
+
+  <line x1="4" y1="32" x2="44" y2="32"/>
+  <line x1="14" y1="24" x2="14" y2="40"/>
+  <line x1="34" y1="24" x2="34" y2="40"/>
+  <path d="M14,25 L30,32 L14,39" stroke-width="1.2" stroke-dasharray="2.6,1.8"/>
+</svg>

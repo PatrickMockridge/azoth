@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 90 150" width="90" height="150"
+     color="#343a46" fill="none" stroke="currentColor" stroke-width="2.2"
+     data-symbol="equipment/economizer"
+     data-anchor-gas-in="45,146" data-anchor-gas-out="45,4" data-anchor-water-in="4,32" data-anchor-water-out="4,116"
+     data-shell="15,18,75,132">
+  <title>Economizer: finned-tube coil in the flue gas duct</title>
+  <desc>Feedwater heater in the boiler flue gas, between the boiler outlet and the stack. Gas
+        flows up through the duct (gas-in at the bottom, gas-out at the top); feedwater enters
+        the top of the coil and leaves at the bottom, counter to the gas, then goes to the steam
+        drum. The water side is at full feed pump pressure; the gas side is at stack draught, so
+        a tube leak shows as water in the stack, not as overpressure. Keep the feedwater
+        temperature above the flue gas dew point or the cold end corrodes.</desc>
+  <style>
+    /* Standalone preview only. scripts/symbols.py strips this on load; the sheet
+       supplies one copy for the whole drawing. */
+    .pid-bg     { fill: #ffffff; }
+    .pid-fill   { fill: #f7f8fa; }
+    .pid-aid    { opacity: 0.7; }
+    .pid-flange { stroke: currentColor; }
+  </style>
+
+  <rect x="15" y="18" width="60" height="114" class="pid-fill" fill="#f7f8fa"/>
+  <path d="M15,32 L64,32 A6,6 0 0 1 64,44 L26,44 A6,6 0 0 0 26,56 L64,56 A6,6 0 0 1 64,68 L26,68 A6,6 0 0 0 26,80 L64,80 A6,6 0 0 1 64,92 L26,92 A6,6 0 0 0 26,104 L64,104 A6,6 0 0 1 64,116 L15,116"
+        stroke-width="1.4"/>
+  <g data-nozzle="gas-in">
+    <line x1="45" y1="132" x2="45" y2="146"/>
+    <line class="pid-flange" x1="40" y1="146" x2="50" y2="146" stroke-width="2.2"/>
+  </g>
+  <g data-nozzle="gas-out">
+    <line x1="45" y1="18" x2="45" y2="4"/>
+    <line class="pid-flange" x1="40" y1="4" x2="50" y2="4" stroke-width="2.2"/>
+  </g>
+  <g data-nozzle="water-in">
+    <line x1="15" y1="32" x2="4" y2="32"/>
+    <line class="pid-flange" x1="4" y1="27" x2="4" y2="37" stroke-width="2.2"/>
+  </g>
+  <g data-nozzle="water-out">
+    <line x1="15" y1="116" x2="4" y2="116"/>
+    <line class="pid-flange" x1="4" y1="111" x2="4" y2="121" stroke-width="2.2"/>
+  </g>
+</svg>

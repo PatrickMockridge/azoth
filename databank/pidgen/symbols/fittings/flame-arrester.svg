@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48"
+     color="#343a46" fill="none" stroke="currentColor" stroke-width="1.6"
+     data-symbol="fittings/flame-arrester"
+     data-anchor-inlet="4,32" data-anchor-outlet="44,32">
+  <title>Flame arrester</title>
+  <desc>Element of narrow passages that quenches a flame front before it can pass. Used on
+        tank vents and vapour lines that can carry a flammable mixture. It must be rated for
+        the gas group and for the installation: end-of-line or in-line, deflagration or
+        detonation. Note which. It also needs inspection access, because it fouls.</desc>
+  <style>
+    /* Standalone preview only. scripts/symbols.py strips this on load; the sheet
+       supplies one copy for the whole drawing. */
+    .pid-bg     { fill: #ffffff; }
+    .pid-fill   { fill: #f7f8fa; }
+    .pid-aid    { opacity: 0.7; }
+    .pid-flange { stroke: currentColor; }
+  </style>
+
+  <line x1="4" y1="32" x2="14" y2="32"/>
+  <line x1="34" y1="32" x2="44" y2="32"/>
+  <rect x="14" y="22" width="20" height="20" class="pid-bg" fill="#ffffff"/>
+  <g stroke-width="1">
+    <line x1="14" y1="30" x2="22" y2="22"/>
+    <line x1="14" y1="38" x2="30" y2="22"/>
+    <line x1="18" y1="42" x2="34" y2="26"/>
+    <line x1="26" y1="42" x2="34" y2="34"/>
+  </g>
+</svg>

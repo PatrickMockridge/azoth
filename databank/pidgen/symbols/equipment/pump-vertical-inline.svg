@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 96" width="64" height="96"
+     color="#343a46" fill="none" stroke="currentColor" stroke-width="2"
+     data-symbol="equipment/pump-vertical-inline"
+     data-anchor-suction="4,74" data-anchor-discharge="60,74" data-shell="14,4,50,92">
+  <title>Vertical in-line pump</title>
+  <desc>Motor stacked on the casing, suction and discharge on one axis. Saves plot space and
+        piping, but the motor must come off for seal work. Same protection as any centrifugal
+        pump: suction block, discharge check and block, and a minimum-flow path.</desc>
+  <style>
+    /* Standalone preview only. scripts/symbols.py strips this on load; the sheet
+       supplies one copy for the whole drawing. */
+    .pid-bg     { fill: #ffffff; }
+    .pid-fill   { fill: #f7f8fa; }
+    .pid-aid    { opacity: 0.7; }
+    .pid-flange { stroke: currentColor; }
+  </style>
+
+  <rect x="18" y="4" width="28" height="28" class="pid-bg" fill="#ffffff"/>
+  <line x1="32" y1="32" x2="32" y2="52" stroke-width="1.6"/>
+  <circle cx="32" cy="74" r="18" class="pid-bg" fill="#ffffff"/>
+  <path d="M22,74 L42,74 M32,64 L32,84" stroke-width="1.2" class="pid-aid"/>
+  <text x="32" y="23" font-size="13" text-anchor="middle" fill="currentColor" stroke="none" font-family="Arial">M</text>
+  <g data-nozzle="suction">
+    <line x1="14" y1="74" x2="4" y2="74"/>
+    <line class="pid-flange" x1="4" y1="69" x2="4" y2="79" stroke-width="2"/>
+  </g>
+  <g data-nozzle="discharge">
+    <line x1="50" y1="74" x2="60" y2="74"/>
+    <line class="pid-flange" x1="60" y1="69" x2="60" y2="79" stroke-width="2"/>
+  </g>
+</svg>
