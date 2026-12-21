@@ -129,7 +129,9 @@ BINDING = REPO_ROOT / "crates" / "azoth-python" / "src"
 #: component lists before the record fields, an order the spec does not declare, so the
 #: generated wrapper would emit the wrong places; its regenerator sibling derives. 87 -> 88 for
 #: `process.co2_capture_template`: its optional feed component list has the same boundary shape.
-KNOWN_HAND_WRITTEN = 88
+#: 88 -> 89 for `reactions.reactive_ps_flash`: the entropy-specified sibling of the hand-written
+#: `reactions.reactive_ph_flash` wrapper, whose optional `cubic` stays last in the public order.
+KNOWN_HAND_WRITTEN = 89
 
 
 def _tools_module(name: str) -> ModuleType:

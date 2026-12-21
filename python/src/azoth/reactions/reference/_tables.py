@@ -165,11 +165,10 @@ def formation_properties(component: str) -> FormationProperties | None:
     ``argon`` - has a zero Gibbs energy of formation and a zero enthalpy of formation
     because that is the definition. ``H+`` is zero in all three columns, which is the
     aqueous standard state's own convention. The same columns also carry zeros that *are*
-    missing data, and a value alone cannot tell the two apart: ``formic acid``'s Gibbs
-    energy of formation is ``0.0`` against a fitted ``-378700`` enthalpy, and ``ethylene``'s
-    absolute entropy is ``0.0`` against a Gibbs energy of formation that is right. NeqSim
-    reads all of them as numbers and so does this, which is why the ambiguity is recorded
-    here instead of being resolved by a rule the data does not support.
+    missing data, and a value alone cannot tell the two apart: ``ethylene``'s absolute
+    entropy is ``0.0`` against a Gibbs energy of formation that is right. NeqSim reads all
+    of them as numbers and so does this, which is why the ambiguity is recorded here
+    instead of being resolved by a rule the data does not support.
 
     Names are matched as the component databank spells them - lowercased and trimmed -
     which is how :func:`ionic_charge` settles the same difference between the two tables.

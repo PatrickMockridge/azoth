@@ -19287,6 +19287,28 @@ class ReactivePhaseEquilibriumResult(_HasWarnings):
 
 
 @dataclass(frozen=True, slots=True, eq=False)
+class ReactivePsFlashResult(_HasWarnings):
+    """Result of ``reactions.reactive_ps_flash``."""
+
+    CALC_ID: ClassVar[str] = "reactions.reactive_ps_flash"
+
+    #: `getEquilibriumTemperature`: the temperature the loop stopped at.
+    temperature: Q
+
+    #: `isConverged`. **Also true where the *bracket* closed rather than the residual**, which the flag does not distinguish.
+    converged: bool
+
+    #: `getOuterIterations`: the temperature steps taken. **A path quantity**, reported rather than pinned.
+    outer_iterations: int
+
+    #: `getTotalInnerIterations`: every inner flash's passes, summed over the outer loop. A path quantity too.
+    total_inner_iterations: int
+
+    #: Caveats.
+    warnings: tuple[Warning, ...]
+
+
+@dataclass(frozen=True, slots=True, eq=False)
 class ReactiveTpFlashResult(_HasWarnings):
     """Result of ``reactions.reactive_tp_flash``."""
 

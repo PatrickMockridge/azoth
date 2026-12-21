@@ -213,3 +213,135 @@ pub fn solve_enthalpy_spec(
         total_inner_iterations,
     })
 }
+
+/// What one pass of the entropy-specified inner flash answers with.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct PsState {
+    /// The flash's own passes at this temperature.
+    pub iterations: u32,
+    /// The state's total entropy, J/K.
+    pub entropy: f64,
+    /// The state's heat capacity at constant pressure, J/K.
+    pub cp: f64,
+}
+
+/// The inner entropy flash: a temperature in, the solved state's own numbers out.
+pub type PsInnerFlash<'a> = &'a mut dyn FnMut(f64) -> Result<PsState>;
+
+/// `ReactiveMultiphasePHflash.solveEntropySpec`: the same secant/bisection loop on `T`, with
+/// the entropy residual and a `Cp/T` first step.
+///
+/// # Errors
+/// Whatever `inner` raises.
+pub fn solve_entropy_spec(
+    initial_temperature: f64,
+    entropy_spec: f64,
+    inner: PsInnerFlash<'_>,
+) -> Result<PhFlashOutcome> {
+    let mut absolute_spec = entropy_spec.abs();
+    if absolute_spec < 1.0e-10 {
+        absolute_spec = 1.0;
+    }
+
+    let first = inner(initial_temperature)?;
+    let mut total_inner_iterations = first.iterations;
+    let mut temperature = initial_temperature;
+    let mut error = (first.entropy - entropy_spec) / absolute_spec;
+    let mut state = first;
+
+    if error.abs() < TOL {
+        return Ok(PhFlashOutcome {
+            temperature,
+            converged: true,
+            outer_iterations: 0,
+            total_inner_iterations,
+        });
+    }
+
+    let mut low = T_MIN;
+    let mut high = T_MAX;
+    if error > 0.0 {
+        high = temperature;
+    } else {
+        low = temperature;
+    }
+
+    let mut previous_temperature = temperature;
+    let mut previous_error = f64::NAN;
+    let mut converged = false;
+    let mut outer_iterations = 0_u32;
+
+    for iteration in 0..MAX_OUTER_ITERATIONS {
+        outer_iterations = iteration as u32 + 1;
+
+        let has_bracket = low > T_MIN && high < T_MAX;
+        let newton = |state: &PsState, temperature: f64| {
+            let mut cp_over_t = state.cp / temperature;
+            if cp_over_t.abs() < 1.0e-20 {
+                cp_over_t = 1.0;
+            }
+            temperature - (state.entropy - entropy_spec) / cp_over_t
+        };
+
+        let mut next = if iteration == 0
+            || previous_error.is_nan()
+            || (temperature - previous_temperature).abs() < 1.0e-12
+        {
+            newton(&state, temperature)
+        } else {
+            let slope = (error - previous_error) / (temperature - previous_temperature);
+            if slope.abs() > 1.0e-30 {
+                temperature - error / slope
+            } else {
+                newton(&state, temperature)
+            }
+        };
+
+        if (next - temperature).abs() > MAX_TEMPERATURE_STEP {
+            next = temperature + (next - temperature).signum() * MAX_TEMPERATURE_STEP;
+        }
+        if has_bracket && (next <= low || next >= high) {
+            next = 0.5 * (low + high);
+        }
+        next = next.clamp(T_MIN, T_MAX);
+
+        if (next - temperature).abs() < 1.0e-12 {
+            next = if has_bracket {
+                0.5 * (low + high)
+            } else {
+                temperature + if error < 0.0 { 1.0 } else { -1.0 }
+            };
+        }
+
+        previous_temperature = temperature;
+        previous_error = error;
+
+        state = inner(next)?;
+        total_inner_iterations += state.iterations;
+        temperature = next;
+        error = (state.entropy - entropy_spec) / absolute_spec;
+
+        if error > 0.0 && temperature < high {
+            high = temperature;
+        } else if error < 0.0 && temperature > low {
+            low = temperature;
+        }
+
+        if error.abs() < TOL {
+            converged = true;
+            break;
+        }
+        let has_bracket = low > T_MIN && high < T_MAX;
+        if has_bracket && (high - low) < BRACKET_TOLERANCE {
+            converged = true;
+            break;
+        }
+    }
+
+    Ok(PhFlashOutcome {
+        temperature,
+        converged,
+        outer_iterations,
+        total_inner_iterations,
+    })
+}

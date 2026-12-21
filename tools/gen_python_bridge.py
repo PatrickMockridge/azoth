@@ -99,6 +99,7 @@ ENUMS_THAT_STAY_STRINGS = {"PitzerDataset", "String"}
 #: this shape and no entry here is refused rather than sent a `None` the extension will reject.
 ARGUMENT_DEFAULTS: dict[tuple[str, str], str] = {
     ("reactions.reactive_ph_flash", "cubic"): '"srk"',
+    ("reactions.reactive_ps_flash", "cubic"): '"srk"',
     ("reactions.reactive_tp_flash", "cubic"): '"srk"',
     # "Transfer none of the components" is the empty list rather than an absent argument: the
     # extension takes an owned `Vec<String>`, and it cannot tell a `None` from a list it never got.

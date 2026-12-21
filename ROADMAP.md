@@ -1443,13 +1443,17 @@ a claim nothing holds.
   study's input groups rather than ids, and `FireExposureScenario`'s heat flux is that
   scenario's own.
 - **The reactions family's**: the **ionic branch** of `reactions.reactive_tp_flash` and
-  `reactions.reactive_ph_flash`, which is why a charged substance is refused at all;
-  `reactions.reactive_ph_flash`'s **entropy-specified variant** and its `NR = 0` delegation to
-  a standard PH flash; **`useAdaptiveDerivatives`** on `reactions.chemical_equilibrium`, which
-  `solveChemEq` sets from the second refinement onward — azoth has that derivative, and a
-  procedure over vectors has no phase to reach it through; and **`SimplexSolver`**, whose
-  estimated vertex `LinearProgrammingChemicalEquilibrium` seeds through, where this port solves
-  the program exactly.
+  `reactions.reactive_ph_flash` remains refused: a captured reactive electrolyte run reports
+  a phase state that differs from a fresh phase state at the same composition and moves on
+  re-initialisation, filed upstream as
+  [NeqSim #6216](https://github.com/equinor/neqsim/issues/6216). The **entropy-specified
+  variant** is `reactions.reactive_ps_flash`, and both reactive PH and PS delegate `NR = 0`
+  to the conventional `PHflash`/`PSFlash`. **`useAdaptiveDerivatives`** on
+  `reactions.chemical_equilibrium`, which `solveChemEq` sets from the second refinement
+  onward — azoth has that derivative, and a procedure over vectors has no phase to reach it
+  through; and **`SimplexSolver`**, whose estimated vertex
+  `LinearProgrammingChemicalEquilibrium` seeds through, where this port solves the program
+  exactly.
 - **The steady-state entries, and the transient and design surface beside each.** Every
   `process.*` class NeqSim carries also carries a `runTransient`, and most carry a mechanical
   design and a performance or control surface the steady `run` never reads. Owed entry by

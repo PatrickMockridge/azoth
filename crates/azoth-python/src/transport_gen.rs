@@ -48030,6 +48030,60 @@ impl From<&azoth_reactions::reactive_phase_equilibrium::ReactivePhaseEquilibrium
         }
     }
 }
+/// Result of `reactions.reactive_ps_flash`, transported.
+#[pyclass(
+    frozen,
+    skip_from_py_object,
+    module = "azoth._core",
+    name = "ReactivePsFlashResult"
+)]
+#[derive(Debug, Clone, PartialEq)]
+pub struct PyReactivePsFlashResult {
+    /// `getEquilibriumTemperature`: the temperature the loop stopped at.
+    #[pyo3(get)]
+    pub temperature: PyQty,
+    /// `isConverged`. **Also true where the *bracket* closed rather than the residual**, which the flag does not distinguish.
+    #[pyo3(get)]
+    pub converged: bool,
+    /// `getOuterIterations`: the temperature steps taken. **A path quantity**, reported rather than pinned.
+    #[pyo3(get)]
+    pub outer_iterations: u32,
+    /// `getTotalInnerIterations`: every inner flash's passes, summed over the outer loop. A path quantity too.
+    #[pyo3(get)]
+    pub total_inner_iterations: u32,
+    /// Caveats, deduplicated.
+    #[pyo3(get)]
+    pub warnings: Vec<PyWarning>,
+}
+
+#[pymethods]
+impl PyReactivePsFlashResult {
+    fn __repr__(&self) -> String {
+        format!(
+            "ReactivePsFlashResult(temperature={:?}, converged={:?}, outer_iterations={:?}, total_inner_iterations={:?}, {} warning(s))",
+            self.temperature,
+            self.converged,
+            self.outer_iterations,
+            self.total_inner_iterations,
+            self.warnings.len()
+        )
+    }
+}
+
+impl From<&azoth_reactions::reactive_ps_flash::ReactivePsFlashResult> for PyReactivePsFlashResult {
+    fn from(r: &azoth_reactions::reactive_ps_flash::ReactivePsFlashResult) -> Self {
+        Self {
+            temperature: PyQty {
+                magnitude_si: r.temperature,
+                unit: "K".to_string(),
+            },
+            converged: r.converged,
+            outer_iterations: r.outer_iterations,
+            total_inner_iterations: r.total_inner_iterations,
+            warnings: transport(&r.warnings),
+        }
+    }
+}
 /// Result of `reactions.reactive_tp_flash`, transported.
 #[pyclass(
     frozen,

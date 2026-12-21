@@ -28,3 +28,17 @@ cubic = "pr"
 [cases.expected]
 temperature = 600.0
 converged = true
+[[cases]]
+id = "nr0_ph_methane_water"
+tolerance = 1e-04
+source = "`ReactiveFamilyProbe`'s `nr0-ph-methane-water`: a reactionless methane/water fluid at 280 K and 50 bar whose class delegates to the conventional PH flash because the maximum critical temperature exceeds the starting temperature. The thermochemical specification is the capture's `-181245.62248283735 J`; its formation inventory is `-158349.75 J`, leaving the sensible enthalpy the conventional flash receives. The delegation returns the starting state's equilibrium temperature with one outer iteration and no inner iterations. The `1e-4 K` tolerance is the delegated `eos.ph_flash`'s own tolerance, not the reactive loop's."
+[cases.inputs]
+components = ["methane", "water"]
+T = 280.0
+P = 5000000.0
+moles = [0.5, 0.5]
+enthalpy = -181245.62248283735
+max_phases = 2
+[cases.expected]
+temperature = 300.0
+converged = true

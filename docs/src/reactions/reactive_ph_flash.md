@@ -8,7 +8,7 @@
 
 **NeqSim master `ReactiveMultiphasePHflash`**
 
-`solveEnthalpySpec` ported as the loop, with the inner step left to `reactions.reactive_tp_flash` and the enthalpy to `azoth-eos`' `molar_enthalpy_entropy`. The entropy-specified variant and the `NR = 0` delegation to a standard PH flash are owed, and `ROADMAP.md` names both.
+`solveEnthalpySpec` ported as the loop, with the inner step left to `reactions.reactive_tp_flash` and the enthalpy to `azoth-eos`' `molar_enthalpy_entropy`. `NR = 0` delegates to `eos.ph_flash`; the entropy-specified variant is `reactions.reactive_ps_flash`.
 
 
 ## Algorithm
@@ -28,7 +28,7 @@ not an equation, and both implementations read it from here.
 
 | Name | Unit | Description |
 |---|---|---|
-| `components` | - | the substances the fluid is made of, by name. **A charged one is refused**: the inner flash's phases are neutral, and `ROADMAP.md` names the ionic branch it owes. |
+| `components` | - | the substances the fluid is made of, by name. **A charged one is refused**: the inner flash's phases are neutral. |
 | `cubic` | srk / pr | *Optional.* the cubic the fluid is flashed with, and the one its inner `reactions.reactive_tp_flash` is called with. **Omitted means `srk`**, which is what every captured row is and what the class flashes; `pr` is the cubic the process layer's streams carry. |
 | `T` | K | the temperature the search starts from. It is not a bound and not a guess at the answer: the loop is a secant, and where the enthalpy curve is not monotone the path decides which of its crossings is found. |
 | `P` | Pa | absolute pressure, held fixed while the temperature moves. It sets the standard state the potentials are reduced against and it is the state the cubic is evaluated at. |
@@ -65,6 +65,7 @@ not an equation, and both implementations read it from here.
 - **the outer pass count is a path quantity.** The capture takes 3 passes where this port takes 2 on the water-gas shift, and 8 against 11 at 1000 K - the same temperature either way, arrived at along a different path. It is reported and not pinned.
 - **the inner flash is `reactions.reactive_tp_flash`**, whose own relaxations apply: a multiphase answer stops at `1e-4` rather than `1e-9`, so the enthalpy curve the outer loop walks is only as smooth as that tolerance.
 - **the convergence test is a bracket as well as a residual.** A bracket narrower than `1e-6 K` is accepted with the residual still above `1e-8`, so `converged` is true in a second way that the flag does not distinguish.
+- **`NR = 0` delegates to the conventional PH flash.** A reactionless, non-ionic fluid with `max(Tc) > T` calls `PHflash` with the sensible enthalpy and returns its temperature with one outer pass and no inner pass.
 
 ## Cases
 
@@ -72,11 +73,12 @@ not an equation, and both implementations read it from here.
 |---|---|---|
 | `wgs_600k_the_capture_specification` | components = ['CO', 'water', 'CO2', 'hydrogen'], T = 500.0, P = 100000.0, moles = [0.25, 0.25, 0.25, 0.25], enthalpy = -182019.03654417783, max_phases = 2 | temperature = 600.0, converged = True |
 | `wgs_600k_the_round_trip_on_pr` | components = ['CO', 'water', 'CO2', 'hydrogen'], T = 500.0, P = 100000.0, moles = [0.25, 0.25, 0.25, 0.25], enthalpy = -182020.28397794135, max_phases = 2, cubic = pr | temperature = 600.0, converged = True |
+| `nr0_ph_methane_water` | components = ['methane', 'water'], T = 280.0, P = 5000000.0, moles = [0.5, 0.5], enthalpy = -181245.62248283735, max_phases = 2 | temperature = 300.0, converged = True |
 
 ## How far this is checked
 **`partially_verified`** — exercised against expectations pinned in its own spec, with no independent oracle recorded for it - **the normal case rather than a defect**.
 
-- Tests: 2 declared, every one run
+- Tests: 3 declared, every one run
 - External check: no external validation case names it
 
 The same account travels with every result this returns: `result.provenance`
@@ -89,4 +91,4 @@ declared checks *that call* could not evaluate.
 - White, W. B.; Johnson, S. M.; Dantzig, G. B. (1958). "Chemical Equilibrium in Complex Mixtures." The Journal of Chemical Physics 28(5), 751-755. DOI 10.1063/1.1744264. The non-stoichiometric solve the inner flash runs.
 - Smith, W. R.; Missen, R. W. (1982). "Chemical Reaction Equilibrium Analysis: Theory and Algorithms." Wiley, New York.
 - NeqSim - https://github.com/equinor/neqsim - Apache-2.0. `flashops/reactiveflash/ReactiveMultiphasePHflash`: `solveEnthalpySpec` is the loop, `runInnerTPflash` the inner step, and the two enthalpy readers the thermochemical convention.
-- `validation/neqsim/ReactivePhFlashProbe.java` and `captures/reactive_ph_flash_probe.tsv` - the oracle: three round trips, the recovered temperatures, and the class's own formation inventory.
+- `validation/neqsim/ReactivePhFlashProbe.java` and `captures/reactive_ph_flash_probe.tsv` - the oracle: three round trips, the recovered temperatures, and the class's own formation inventory. `ReactiveFamilyProbe.java` and `captures/reactive_family_probe.tsv` add the `NR = 0` delegation row.

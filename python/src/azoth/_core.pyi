@@ -9996,6 +9996,14 @@ class ReactivePhaseEquilibriumResult:
     warnings: list[Warning]
 
 @final
+class ReactivePsFlashResult:
+    temperature: Qty
+    converged: bool
+    outer_iterations: int
+    total_inner_iterations: int
+    warnings: list[Warning]
+
+@final
 class ReactiveTpFlashResult:
     phase_count: int
     phase_type: list[str]
@@ -16033,6 +16041,15 @@ def reactive_phase_equilibrium(
     concentration_basis: str,
     seed: str,
 ) -> ReactivePhaseEquilibriumResult: ...
+def reactive_ps_flash(
+    components: list[str],
+    T: float,
+    P: float,
+    moles: list[float],
+    entropy: float,
+    max_phases: float,
+    cubic: str | None = None,
+) -> ReactivePsFlashResult: ...
 def reactive_tp_flash(
     components: list[str],
     T: float,

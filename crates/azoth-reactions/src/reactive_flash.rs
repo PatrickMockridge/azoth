@@ -215,6 +215,22 @@ pub const TRIAL_PHASE_BETA: f64 = 0.01;
 /// The residual `run` accepts a *non-converged* multiphase solve at, from `5.0e-3`.
 pub const NEAR_CONVERGED_RESIDUAL: f64 = 5.0e-3;
 
+/// The element residual the same acceptance requires, from the pinned class's `1.0e-8`.
+pub const NEAR_CONVERGED_ELEMENT_RESIDUAL: f64 = 1.0e-8;
+
+/// Whether a multiphase solve that did not converge is accepted as near-converged.
+fn accepts_near_converged(
+    rand_converged: bool,
+    phase_count: usize,
+    residual: f64,
+    element_residual: f64,
+) -> bool {
+    !rand_converged
+        && phase_count > 1
+        && residual < NEAR_CONVERGED_RESIDUAL
+        && element_residual < NEAR_CONVERGED_ELEMENT_RESIDUAL
+}
+
 fn normalise(values: &[f64]) -> Vec<f64> {
     let total: f64 = values.iter().sum();
     if total <= 0.0 {
@@ -449,8 +465,8 @@ pub struct OuterLoopOutcome {
 /// list already at the maximum is done; otherwise the stability analysis is asked again, and
 /// either it finds nothing, or its trials cannot be added, or a phase is added and the loop
 /// goes round. A solve that did not converge is accepted only at
-/// [`NEAR_CONVERGED_RESIDUAL`] - and the class's ionic guard on that acceptance is not ported,
-/// because the callers of this crate refuse an ionic fluid before reaching here.
+/// [`NEAR_CONVERGED_RESIDUAL`] and with the element residual under
+/// [`NEAR_CONVERGED_ELEMENT_RESIDUAL`], which is what the pinned class requires.
 ///
 /// `stability` answers the *unstable trial compositions*, empty where the analysis found
 /// nothing - which is `ReactiveStabilityAnalysis.run` and `getUnstableTrialCompositions` in
@@ -485,7 +501,12 @@ pub fn outer_loop(
         outcome = Some(solution);
 
         let solved = outcome.as_ref().expect("just assigned");
-        if !rand_converged && phases.len() > 1 && solved.final_residual < NEAR_CONVERGED_RESIDUAL {
+        if accepts_near_converged(
+            rand_converged,
+            phases.len(),
+            solved.final_residual,
+            solved.element_residual,
+        ) {
             converged = true;
             break;
         }
@@ -1048,4 +1069,18 @@ fn phase_gibbs(phases: &[PhaseFeed], ln_phi: PhaseLogPhi<'_>) -> Result<Vec<Phas
 /// `hasIonicSpecies`: whether any component carries a charge.
 fn has_ionic_species(charges: &[f64]) -> bool {
     charges.iter().any(|charge| *charge != 0.0)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn near_converged_acceptance_requires_the_element_residual() {
+        assert!(accepts_near_converged(false, 2, 1.0e-3, 1.0e-9));
+        assert!(!accepts_near_converged(false, 2, 1.0e-3, 1.0e-7));
+        assert!(!accepts_near_converged(true, 2, 1.0e-3, 1.0e-9));
+        assert!(!accepts_near_converged(false, 1, 1.0e-3, 1.0e-9));
+        assert!(!accepts_near_converged(false, 2, 1.0e-2, 1.0e-9));
+    }
 }
