@@ -410,7 +410,7 @@ upstream = "skills/boiler-audit/scripts/boiler_audit/_historiansim/__init__.py"
 kind = "adapted"
 licence = "MIT"
 modified = false
-sha256 = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+sha256 = "85be2893c62e02b9fd7db9c973364128105e50449f71da47418e5608ba72cbc9"
 upstream_sha256 = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
 
 [[file]]

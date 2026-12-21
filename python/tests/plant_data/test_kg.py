@@ -557,3 +557,23 @@ def test_native_set_reads_every_process_sheet(tmp_path):
     assert pages and all(p.sheet.drawing_type == "pid" for p in pages)
     kg = build_graph(pages, "c201", "C-201", str(out / "set.toml"))
     assert not [i for i in kg.issues if i["severity"] == "error"]
+
+
+def test_pdf_module_states_its_optional_dependency(monkeypatch):
+    from azoth.plant_data.kg import pdf
+
+    assert "vector_text" in pdf.ROUTES
+    monkeypatch.setattr(pdf, "pdfium", None)
+    monkeypatch.setattr(pdf, "pdfium_c", None)
+    with pytest.raises(ImportError, match="pypdfium2"):
+        pdf._require_pdfium()
+
+
+def test_module_entry_points(tmp_path, monkeypatch):
+    import runpy
+
+    for module in ("azoth.plant_data", "azoth.plant_data.kg"):
+        monkeypatch.setattr(sys, "argv", [module, "--help"])
+        with pytest.raises(SystemExit) as exc:
+            runpy.run_module(module, run_name="__main__")
+        assert exc.value.code == 0
