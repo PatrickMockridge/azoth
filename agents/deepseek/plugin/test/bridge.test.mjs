@@ -7,6 +7,7 @@ import test from 'node:test'
 import {
   buildFeedInvocation,
   buildInvocation,
+  buildPidInvocation,
   parseBridgeStdout,
   runBridge,
   runProcess,
@@ -235,5 +236,41 @@ test('the feed bridge refuses an unknown action', () => {
   assert.throws(
     () => buildFeedInvocation({ action: 'publish' }, CONFIG),
     /action must be/,
+  )
+})
+
+test('the pid bridge names the action and sends the arguments on stdin', () => {
+  const invocation = buildPidInvocation(
+    { action: 'check', model: 'process.design.toml', basis: true },
+    CONFIG,
+  )
+  assert.equal(invocation.command, '/usr/bin/python3')
+  assert.deepEqual(invocation.args, [
+    '-B',
+    '-m',
+    'azoth.pnid.design.bridge',
+    '--action',
+    'check',
+    '--args-json',
+    '-',
+  ])
+  assert.deepEqual(JSON.parse(invocation.stdin), {
+    model: 'process.design.toml',
+    basis: true,
+  })
+  assert.throws(() => buildPidInvocation({}, CONFIG), /`action` is required/)
+})
+
+test('a pid error envelope becomes a refusal with install guidance', () => {
+  assert.throws(
+    () =>
+      parseBridgeStdout(
+        JSON.stringify({
+          schema: 'azoth.pid/1',
+          kind: 'error',
+          error: { type: 'MissingExtra', message: 'pydantic missing' },
+        }),
+      ),
+    /optional extra/,
   )
 })

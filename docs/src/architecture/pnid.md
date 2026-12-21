@@ -75,15 +75,24 @@ and a sheet with no piping.
 
 `python -m azoth.pnid.design` is the Python design engine over the native document: it
 validates a TOML design model, applies the practice rulebook, expands templates, reports
-the assumptions register and projects a single-sheet design into a native `PnidDocument`.
-The design model is intent (equipment, lines, instruments, loops, interlocks); the native
-document is the editable drawing. The projection is one-way and the single sheet's SVG,
-DXF and DEXPI leave through the doors below, so there is no second renderer or DEXPI
-writer. Multi-sheet sets and editor reconciliation are later tranches.
+the assumptions register and projects a design into native `PnidDocument` sheets. The
+design model is intent (equipment, lines, instruments, loops, interlocks); the native
+document is the editable drawing. A multi-sheet design splits at sheet breaks, pairs
+`FlowIn`/`FlowOut` off-page line and signal connectors with each partner's drawing and
+zone, writes a legend when there is more than one sheet, and emits a `set.toml` manifest
+plus the equipment, line, instrument, valve and connector lists. The projection is
+one-way; the sheets, SVG, DXF and DEXPI leave through the doors below, so there is no
+second renderer or DEXPI writer. Editor reconciliation is a later tranche.
+
+`azoth-pnid`'s set layer reads `set.toml`, checks connector pairs, single-sheet tags, line
+numbers and `X OF Y` numbering (`SET-01` to `SET-06`), renders every sheet and exports the
+set as one DEXPI Plant model with one combined Diagram. The DeepSeek Harness app exposes
+the same design engine through the `azoth_pid` tool.
 
 ## Doors
 
-`azoth pnid` has `catalogue`, `check`, `drawing`, `edit`, `export` and `import`, plus the
+`azoth pnid` has `catalogue`, `check`, `drawing`, `edit`, `export`, `import`, `render`,
+`reconcile` and `set` (`check`, `render`, `export`), plus the
 first-cut door: `from-flowsheet` places one ISO symbol per palette unit at the flowsheet's
 layout, tags it and connects the lines; `render` writes the projection as SVG; `reconcile`
 compares the drawing's tags and line numbers with the flowsheet.

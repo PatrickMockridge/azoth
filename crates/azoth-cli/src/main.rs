@@ -75,6 +75,7 @@ fn run_pnid(args: PnidArgs) -> std::process::ExitCode {
         PnidCommand::FromFlowsheet(from) => pnid::from_flowsheet(&from),
         PnidCommand::Render(render) => pnid::render(&render),
         PnidCommand::Reconcile(reconcile) => pnid::reconcile(&reconcile),
+        PnidCommand::Set(set) => pnid::set(&set),
     };
     match outcome {
         Ok(outcome) => {

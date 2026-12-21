@@ -78,6 +78,8 @@ pub enum PnidError {
     Dexpi(#[from] azoth_dexpi::writer::WriteError),
     #[error("reading the document: {0}")]
     TomlRead(#[from] toml::de::Error),
+    #[error("reading the set: {0}")]
+    SetFile(String),
     #[error("writing the document: {0}")]
     TomlWrite(#[from] toml::ser::Error),
 }

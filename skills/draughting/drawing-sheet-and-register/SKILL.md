@@ -51,8 +51,12 @@ open_items = []
 
 No calculation runs. `azoth pnid from-flowsheet` takes the sheet size and title-block
 options; `azoth pnid render` draws the frame and title block from the projection;
-`azoth pnid check` reports the sheet's findings. A PDF is converted from the SVG with the
-office converter when one is available.
+`azoth pnid check` reports the sheet's findings. A multi-sheet set has a manifest
+(`set.toml`) written by the P&ID design projection; `azoth pnid set check` checks the
+connector pairs, the single-sheet tags, the line numbers and the `X OF Y` title-block
+numbering across the set, `azoth pnid set render` writes one SVG per sheet, and
+`azoth pnid set export --format dexpi` writes the combined Plant/Diagram package. A PDF is
+converted from the SVG with the office converter when one is available.
 
 ## Python usage pattern
 

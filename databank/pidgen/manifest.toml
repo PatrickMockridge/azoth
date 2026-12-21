@@ -36,7 +36,7 @@ upstream = "skills/pid-generator/scripts/pidgen/cli.py"
 kind = "engine"
 licence = "MIT"
 modified = true
-sha256 = "b2d1d8b666f6806be1e1ab9e5ee7eddf9ba3e9a5882f09b84b165c03e1bd0705"
+sha256 = "cd8a417cd63ff93740f0133f2a9922e3025d5f4ae9eeb0f0c874e496e77107f1"
 upstream_sha256 = "0eb7e917413c5430910a5575f35143e3f0ad7147496b567428d21cfc8d316283"
 
 [[file]]

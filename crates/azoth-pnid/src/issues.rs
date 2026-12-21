@@ -85,13 +85,14 @@ pub fn issues(document: &PnidDocument) -> Vec<Issue> {
         }
     }
 
+    let legend = document.meta_attrs.get("azoth.legend").map(String::as_str) == Some("true");
     let attached: BTreeSet<&str> = document
         .actuations
         .iter()
         .map(|actuation| actuation.actuator.as_str())
         .collect();
     for item in &document.items {
-        if item.kind == SymbolKind::Actuator && !attached.contains(item.id.as_str()) {
+        if !legend && item.kind == SymbolKind::Actuator && !attached.contains(item.id.as_str()) {
             out.push(issue(
                 "actuator_unattached",
                 Some(item.id.clone()),
@@ -119,8 +120,9 @@ pub fn issues(document: &PnidDocument) -> Vec<Issue> {
         signalled.insert(signal.target.as_str());
     }
     for item in &document.items {
-        if (item.dexpi_class == "FlowInSignalOffPageConnector"
-            || item.dexpi_class == "FlowOutSignalOffPageConnector")
+        if !legend
+            && (item.dexpi_class == "FlowInSignalOffPageConnector"
+                || item.dexpi_class == "FlowOutSignalOffPageConnector")
             && !signalled.contains(item.id.as_str())
         {
             out.push(issue(
@@ -281,7 +283,7 @@ pub fn issues(document: &PnidDocument) -> Vec<Issue> {
         ));
     }
 
-    if document.pipes.is_empty() {
+    if !legend && document.pipes.is_empty() {
         out.push(issue(
             "no_piping",
             None,
