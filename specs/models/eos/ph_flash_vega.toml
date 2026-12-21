@@ -30,6 +30,7 @@ commit = "1c7032b2a4e9c9494b2bd131f116dc0f424300c7"
 
 [algorithm]
 scheme = "single_phase_ph_flash_reciprocal_newton"
+initialisation = "caller_supplied"
 convergence = "relative"
 tolerance = 1e-08
 max_iterations = 200
@@ -88,6 +89,9 @@ rust = "azoth_eos::ph_flash_vega"
 
 [provenance.algorithm.scheme]
 source = "NeqSim PHflashVega.solveQ"
+
+[provenance.algorithm.initialisation]
+source = "caller"
 
 [provenance.algorithm.convergence]
 source = "NeqSim PHflashVega.solveQ"

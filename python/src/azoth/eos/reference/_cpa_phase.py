@@ -22,6 +22,7 @@ reading the wrong family is a different fluid.
 
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass, replace
 from typing import Any
 
@@ -94,6 +95,11 @@ def cpa_phase(
     if len(components) != len(z):
         raise InvalidInputError(
             "z", f"{len(components)} components but {len(z)} fractions; the two must match"
+        )
+    if not all(math.isfinite(value) for value in z):
+        raise InvalidInputError(
+            "z",
+            "every mole fraction must be finite; a NaN or infinite fraction is not a composition",
         )
     total = sum(z)
     if abs(total - 1.0) > 1.0e-9:

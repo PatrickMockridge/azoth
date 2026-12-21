@@ -98,8 +98,9 @@ not an equation, and both implementations read it from here.
 | `mercury_risk_message` | - | `getMercuryRiskMessage()`. |
 | `exchanger_type` | - | `getExchangerType()`. |
 
-No input is bounded. This model declares no range, so nothing here is
-checked against one.
+| Bound | On violation | Why |
+|---|---|---|
+| `temperature_approach > 0` | raises | a specified approach must be positive: at zero the LMTD vanishes and the required UA diverges, and a negative approach is infeasible |
 
 ## Assumptions
 

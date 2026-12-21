@@ -27,6 +27,7 @@ from typing import Any
 import pint
 
 from azoth.core.errors import InvalidInputError, PropertyUnavailableError
+from azoth.core.range import apply_checks, checks_for
 from azoth.core.result import (
     LngHeatExchangerResult,
     LngStreamRow,
@@ -35,6 +36,7 @@ from azoth.core.result import (
     Phase,
 )
 from azoth.core.units import Q, from_si, input_records_to_si, input_to_si
+from azoth.core.warnings import Warning
 from azoth.eos.components import mixture_of
 from azoth.eos.reference._entropy_state import molar_mass_of
 from azoth.eos.reference._mixture_state import phase_state, reduced_parameters
@@ -1242,6 +1244,8 @@ def lng_heat_exchanger(
 ) -> LngHeatExchangerResult:
     """The LNG exchanger's run: zone pass, sizing, cool-down and mercury screen."""
     spec = _spec()
+    checks = checks_for(spec)
+    warnings: list[Warning] = []
     if eos not in {"srk", "pr"}:
         raise InvalidInputError("eos", f"{eos!r} is not a cubic this model has")
     settings = Settings(eos=eos)
@@ -1250,10 +1254,18 @@ def lng_heat_exchanger(
         if zones < 1:
             raise InvalidInputError("number_of_zones", "the zone count is at least one")
         settings.number_of_zones = zones
-    if temperature_approach is not None:
-        settings.temperature_approach = float(
-            input_to_si(spec, "temperature_approach", temperature_approach)
-        )
+    approach_si = (
+        None
+        if temperature_approach is None
+        else float(input_to_si(spec, "temperature_approach", temperature_approach))
+    )
+    apply_checks(
+        checks.on_input,
+        {"temperature_approach": approach_si}.get,
+        warnings,
+    )
+    if approach_si is not None:
+        settings.temperature_approach = approach_si
     if reference_temperature is not None:
         settings.reference_temperature = float(
             input_to_si(spec, "reference_temperature", reference_temperature)
@@ -1569,7 +1581,7 @@ def lng_heat_exchanger(
         mercury_risk_present=mercury_risk,
         mercury_risk_message=mercury_message,
         exchanger_type=settings.exchanger_type,
-        warnings=(),
+        warnings=tuple(warnings),
     )
 
 

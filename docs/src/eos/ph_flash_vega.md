@@ -22,6 +22,7 @@ not an equation, and both implementations read it from here.
 | Convergence | `relative` |
 | Tolerance | `1e-08` |
 | Max iterations | `200` |
+| Initialisation | `caller_supplied` |
 
 ## Inputs
 
