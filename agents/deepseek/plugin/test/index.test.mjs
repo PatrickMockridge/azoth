@@ -11,7 +11,7 @@ function harness() {
   }
 }
 
-test('apply registers the six azoth tools', () => {
+test('apply registers the seven azoth tools', () => {
   const { ctx, tools } = harness()
   apply(ctx, { python: '/usr/bin/python3' })
   assert.deepEqual([...tools.keys()], [
@@ -21,6 +21,7 @@ test('apply registers the six azoth tools', () => {
     'azoth_intake',
     'azoth_calc',
     'azoth_feed',
+    'azoth_pid',
   ])
   const calc = tools.get('azoth_calc')
   assert.deepEqual(calc.parameters.required, ['id'])
@@ -59,6 +60,28 @@ test('the help tool defines the ambiguous engineering terms', () => {
 test('apply refuses a missing interpreter', () => {
   const { ctx } = harness()
   assert.throws(() => apply(ctx, {}), /config.python is required/)
+})
+
+test('the pid tool validates action and model before spawning', async () => {
+  const { ctx, tools } = harness()
+  apply(ctx, { python: '/usr/bin/python3' })
+  const pid = tools.get('azoth_pid')
+  assert.deepEqual(pid.parameters.required, ['action'])
+  assert.deepEqual(pid.parameters.properties.action.enum, [
+    'rules',
+    'symbol',
+    'check',
+    'elaborate',
+    'expand',
+    'project',
+    'lists',
+  ])
+  await assert.rejects(pid.execute({ model: 'm.toml' }, {}), /`action` is required/)
+  await assert.rejects(pid.execute({ action: 'check' }, {}), /`model` is required for check/)
+  await assert.rejects(
+    pid.execute({ action: 'project', model: '' }, {}),
+    /`model` is required for project/,
+  )
 })
 
 test('the calc tool validates before spawning', async () => {

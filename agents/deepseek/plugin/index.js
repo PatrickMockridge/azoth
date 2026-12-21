@@ -1,4 +1,5 @@
-// The DSH plugin: six tools over `python -m azoth.harness` and `python -m azoth.feed`.
+// The DSH plugin: seven tools over `python -m azoth.harness`, `python -m azoth.feed`
+// and `python -m azoth.pnid.design.bridge`.
 //
 // It imports nothing from @deepseek-ai/*. `ToolsService.register` accepts a plain
 // ToolDefinition (`output.schema`, `output.render`, `execute`), so the plugin mounts by
@@ -6,7 +7,7 @@
 // `defineTool` compiles. All engineering logic lives in the Python bridge; this file only
 // validates the model's arguments and renders the envelope.
 
-import { runBridge, runFeedBridge } from './bridge.js'
+import { runBridge, runFeedBridge, runPidBridge } from './bridge.js'
 
 export const name = 'azoth-calc'
 export const inject = ['tools']
@@ -40,6 +41,8 @@ const HELP = {
     'soft gap': 'an input constructed by a licensed inference or a lower source rung; flagged.',
     dispensation:
       'a user-granted, recorded departure from the requested method or scope; not a waiver of a failed result.',
+    'p&id design':
+      'the P&ID design engine (azoth_pid): a TOML design model checked against a practice rulebook and projected to native editable sheets; conceptual, advisory, not a construction issue.',
   },
   order: [
     'azoth_catalogue finds a calculation from plant words, an id, a namespace or a group.',
@@ -47,6 +50,7 @@ const HELP = {
     'azoth_spec reads its inputs, units, valid range, assumptions, verification and skills.',
     'azoth_intake reviews the supplied evidence before a calculation runs.',
     'azoth_calc runs it and returns warnings, provenance and any intake block.',
+    'azoth_pid designs, checks and projects a P&ID model: rules, symbol, check, elaborate, expand, project, lists.',
   ],
   choose: {
     procedure:
@@ -71,6 +75,7 @@ const HELP = {
     'What is the pressure drop in 100 m of 0.1 m pipe at 1.5 m/s?',
     'Check the demo separator at its current conditions.',
     'What can azoth calculate for relief and fire cases?',
+    'Design a P&ID for the demo separator and check it against the rulebook.',
   ],
   flowsheet:
     'The flowsheet tools hold one document in memory and never write it. Export ' +
@@ -473,6 +478,64 @@ export function apply(ctx, config = {}) {
       },
       timeoutMs: cfg.timeoutMs,
       execute: (args, exec) => runFeedBridge(args ?? {}, cfg, exec),
+    }),
+  )
+
+  ctx.tools.register(
+    tool({
+      name: 'azoth_pid',
+      description:
+        'The P&ID design engine. `rules` lists the practice rulebook or prints one rule; ' +
+        '`symbol` maps an item kind/type/role to its semantic symbol; `check` checks a design ' +
+        'TOML against the rulebook and returns findings and the assumptions register; ' +
+        '`elaborate` applies the mechanical practice fixes; `expand` expands template calls; ' +
+        '`project` writes the native editable sheet (or `set: true` projects every sheet ' +
+        'with a legend, set.toml, lists and paired off-page connectors into `out`); `lists` ' +
+        'writes the equipment, line, instrument, valve and connector lists. Inputs are TOML ' +
+        'design models. This is a conceptual advisory design; the projected sheet still goes ' +
+        'through the native `azoth pnid check`/render/DEXPI commands.',
+      parameters: {
+        type: 'object',
+        properties: {
+          action: {
+            type: 'string',
+            enum: ['rules', 'symbol', 'check', 'elaborate', 'expand', 'project', 'lists'],
+          },
+          model: { type: 'string', description: 'path to a design TOML under the working directory' },
+          out: { type: 'string', description: 'write the output here (directory for set projection)' },
+          sheet: { type: 'string', description: 'sheet number for a multi-sheet design' },
+          set: { type: 'boolean', description: 'project every sheet as a set with legend and lists' },
+          profile: { type: 'string', description: 'drawing-standard profile name or path' },
+          rule_id: { type: 'string', description: 'one practice rule id, e.g. CV-02' },
+          topic: { type: 'string', description: 'one practice topic file' },
+          list: { type: 'boolean', description: 'list every rule or symbol' },
+          kind: { type: 'string', description: 'item kind for symbol lookup' },
+          type: { type: 'string', description: 'item type for symbol lookup' },
+          role: { type: 'string', description: 'item role for symbol lookup' },
+          csv: { type: 'string', description: 'also write the lists CSV tables in this directory' },
+        },
+        required: ['action'],
+        additionalProperties: false,
+      },
+      timeoutMs: cfg.timeoutMs,
+      execute: (args, exec) => {
+        const action = args?.action
+        if (!action) throw new Error('azoth_pid: `action` is required')
+        if (
+          ['check', 'elaborate', 'expand', 'project', 'lists'].includes(action) &&
+          (typeof args.model !== 'string' || args.model.length === 0)
+        ) {
+          throw new Error(`azoth_pid: \`model\` is required for ${action}`)
+        }
+        if (args.model !== undefined && (typeof args.model !== 'string' || !args.model)) {
+          throw new Error('azoth_pid: `model` must be a path')
+        }
+        if (args.out !== undefined && (typeof args.out !== 'string' || !args.out)) {
+          throw new Error('azoth_pid: `out` must be a path')
+        }
+        return runPidBridge(args ?? {}, cfg, exec)
+      },
+      render: renderJson,
     }),
   )
 }

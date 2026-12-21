@@ -35,6 +35,7 @@ pub mod projection;
 pub mod proteus_import;
 pub mod reconcile;
 pub mod routing;
+pub mod set;
 pub mod sheet;
 pub mod svg;
 pub mod symbol;

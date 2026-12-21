@@ -17,11 +17,15 @@ from pathlib import Path
 
 from pydantic import ValidationError
 
+from azoth._toml import dumps as toml_dumps
+
 from . import elaborate as elaborate_mod
 from . import templates
 from .check_model import basis_register, check
+from .lists import build_lists, lists_document, write_csv
 from .model import load, load_raw, to_toml
 from .profile import Profile
+from .project import project_model, project_set
 from .symbol_map import UnmappedItem, all_symbol_ids, symbol_for
 
 
@@ -152,18 +156,60 @@ def symbol_command(args: argparse.Namespace) -> int:
     return 0
 
 
-def project_command(args: argparse.Namespace) -> int:
-    from .project import project_model
+def _write_set(model, args: argparse.Namespace) -> int:
+    if not args.out:
+        print("projection of a multi-sheet set needs -o OUTDIR", file=sys.stderr)
+        return 1
+    try:
+        projected = project_set(model, Profile.load(args.profile or model.profile))
+    except (ValueError, FileNotFoundError) as error:
+        print(f"cannot project: {error}", file=sys.stderr)
+        return 1
+    out = Path(args.out)
+    out.mkdir(parents=True, exist_ok=True)
+    for number, text in projected.documents.items():
+        stem = "".join(ch if ch.isalnum() or ch in "._-" else "" for ch in number) or "sheet"
+        (out / f"{stem}.pnid.toml").write_text(text, encoding="utf-8", newline="\n")
+    (out / "set.toml").write_text(projected.set_toml, encoding="utf-8", newline="\n")
+    tables = build_lists(model, Profile.load(args.profile or model.profile), projected.views)
+    (out / "lists.toml").write_text(
+        toml_dumps(lists_document(model, tables)), encoding="utf-8", newline="\n"
+    )
+    write_csv(tables, out / "lists")
+    print(f"wrote {len(projected.documents)} sheets, set.toml, lists.toml and lists/ in {out}")
+    return 0
 
+
+def project_command(args: argparse.Namespace) -> int:
     try:
         model = _model(args.model, args.profile)
     except (ValidationError, templates.TemplateError, FileNotFoundError) as error:
         print(f"model does not validate:\n{error}")
         return 1
+    if args.set:
+        return _write_set(model, args)
+    if args.sheet and len(model.sheets) > 1:
+        try:
+            projected = project_set(model, Profile.load(args.profile or model.profile))
+        except (ValueError, FileNotFoundError) as error:
+            print(f"cannot project: {error}", file=sys.stderr)
+            return 1
+        if args.sheet not in projected.documents:
+            print(f"sheet {args.sheet!r} is not in the design", file=sys.stderr)
+            return 1
+        text = projected.documents[args.sheet]
+        if args.out:
+            Path(args.out).write_text(text, encoding="utf-8", newline="\n")
+            print(f"wrote {args.out}")
+        else:
+            print(text, end="")
+        return 0
     try:
         text = project_model(model, sheet=args.sheet)
     except (ValueError, FileNotFoundError) as error:
         print(f"cannot project: {error}", file=sys.stderr)
+        if "multi-sheet" in str(error) or "project_set" in str(error):
+            print("use `project --set -o OUTDIR` for a multi-sheet design", file=sys.stderr)
         return 1
     if args.out:
         with Path(args.out).open("w", encoding="utf-8", newline="\n") as handle:
@@ -171,6 +217,27 @@ def project_command(args: argparse.Namespace) -> int:
         print(f"wrote {args.out}")
     else:
         print(text, end="")
+    return 0
+
+
+def lists_command(args: argparse.Namespace) -> int:
+    try:
+        model = _model(args.model, args.profile)
+    except (ValidationError, templates.TemplateError, FileNotFoundError) as error:
+        print(f"model does not validate:\n{error}")
+        return 1
+    profile = Profile.load(args.profile or model.profile)
+    tables = build_lists(model, profile)
+    document = lists_document(model, tables)
+    text = toml_dumps(document)
+    if args.out:
+        Path(args.out).write_text(text, encoding="utf-8", newline="\n")
+        print(f"wrote {args.out}")
+    else:
+        print(text, end="")
+    if args.csv:
+        written = write_csv(tables, Path(args.csv))
+        print(f"wrote {len(written)} CSV files in {args.csv}")
     return 0
 
 
@@ -208,12 +275,26 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--role")
     p.set_defaults(func=symbol_command)
 
-    p = sub.add_parser("project", help="project a design model to a native P&ID sheet")
+    p = sub.add_parser("project", help="project a design model to native P&ID sheets")
     p.add_argument("model")
-    p.add_argument("-o", "--out", help="write the native .pnid.toml here")
+    p.add_argument("-o", "--out", help="write the native .pnid.toml or set directory here")
     p.add_argument("--profile")
     p.add_argument("--sheet", help="sheet number for a multi-sheet design")
+    p.add_argument(
+        "--set",
+        action="store_true",
+        help="project every sheet into a set directory with set.toml, legend and lists",
+    )
     p.set_defaults(func=project_command)
+
+    p = sub.add_parser(
+        "lists", help="write the equipment, line, instrument, valve and connector lists"
+    )
+    p.add_argument("model")
+    p.add_argument("-o", "--out", help="write the canonical lists TOML here")
+    p.add_argument("--csv", help="also write the CSV tables in this directory")
+    p.add_argument("--profile")
+    p.set_defaults(func=lists_command)
     return parser
 
 

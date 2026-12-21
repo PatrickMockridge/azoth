@@ -262,9 +262,10 @@ id (`deepseek-official`, `openai`, `anthropic`, `moonshotai`, `minimax`).
 
 ## The model's tool surface
 
-The calculation plugin registers six tools. Five are calls to the bridge, one of which
-reviews the supplied evidence; the sixth is the orientation the model reads when the user
-asks what azoth can do. The planning guard adds a seventh:
+The calculation plugin registers seven tools. Five are calls to the bridge, one of which
+reviews the supplied evidence; one is the orientation the model reads when the user
+asks what azoth can do; `azoth_feed` and `azoth_pid` call their own Python modules. The
+planning guard adds an eighth:
 
 | tool | arguments | bridge command |
 |---|---|---|
@@ -274,13 +275,19 @@ asks what azoth can do. The planning guard adds a seventh:
 | `azoth_intake` | `dossier` or `dossier_path`, optional `id` | `review` |
 | `azoth_calc` | `id`, `inputs` or `dossier`/`dossier_path`, `keycard`, `backend` | `run` |
 | `azoth_feed` | `action` = `sheet`, `risk`, `economics` or `package`, with its arguments | `azoth.feed` (a second Python module) |
+| `azoth_pid` | `action` = `rules`, `symbol`, `check`, `elaborate`, `expand`, `project` or `lists`, with `model` and its arguments | `azoth.pnid.design.bridge` (a third Python module) |
 | `azoth_plan` | `action` and its arguments; see the planning guard | none; records the decision tree |
 
 `azoth_feed` is the delivery surface: it renders calculation sheets from harness records,
 builds and checks the risk register, bands the economics, and scaffolds, checks or seals the
-FEED package. The drawings are produced by the `azoth pnid` and `azoth dexpi` commands the
-draughting skills call; the package check is what refuses an unvalidated DEXPI file, an
-unlisted artefact, a point-value headline or a blocking open risk.
+FEED package. `azoth_pid` is the P&ID design surface: it reads the TOML design model,
+resolves the practice rulebook and semantic symbol map, runs `check`, `elaborate` and
+`expand`, projects one sheet or a whole set (`set: true`) into native drawing documents
+with legend, set manifest, paired off-page connectors and lists, and writes the five set
+lists. The native `azoth pnid` and `azoth dexpi` commands the draughting skills call still
+check, render and validate the projected sheets and the combined DEXPI package; the FEED
+package check is what refuses an unvalidated DEXPI file, an unlisted artefact, a
+point-value headline or a blocking open risk.
 
 Each `catalogue` item carries a purpose `summary`, its `summary_source` (`spec` or `name`),
 its `verification` status, the `group` and `lead` that own it, and the `skills` that cover
@@ -461,6 +468,15 @@ and any skipped checks travel with the number. The exit status is `0` for succes
 an unknown id or a usage error, `3` for an invalid input, a malformed dossier or one above
 1 MB, `4` for an `AzothError` raised by the calculation, and `5` for an internal failure or
 an output above 8 MB. The catalogue pages at most 500 rows.
+
+`python -m azoth.pnid.design.bridge --action ACTION --args-json JSON|-` is the P&ID
+design bridge behind `azoth_pid`. It writes one `azoth.pid/1` envelope on stdout: the
+action's result object (`kind` = `rules`, `symbol`, `check`, `elaborate`, `expand`,
+`project`, `lists` or `version`) or `{"kind":"error","error":{"type":…,"message":…}}`.
+Exit status `0` is success, `2` a usage error, unknown rule or symbol, `3` an invalid
+model or path. The action contract and argument names are declared in
+[`plugin/index.js`](../../../agents/deepseek/plugin/index.js) and exercised by
+`python/tests/pnid_design/test_bridge.py`.
 
 The plugin imports no `@deepseek-ai/*` package: the DSH tool registry accepts a plain tool
 definition, so an absolute-path mount needs no `node_modules`. The engineering logic stays

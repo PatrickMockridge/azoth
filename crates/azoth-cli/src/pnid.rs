@@ -10,11 +10,12 @@ use std::path::Path;
 use azoth_pnid::editor::Editor;
 use azoth_pnid::generate::{FromFlowsheetOptions, SheetSize, from_flowsheet as generate_sheet};
 use azoth_pnid::model::PnidDocument;
-use azoth_pnid::{catalogue, dexpi, dxf, projection, proteus_import, reconcile, svg};
+use azoth_pnid::set::DrawingSet;
+use azoth_pnid::{catalogue, dexpi, dxf, projection, proteus_import, reconcile, set, svg};
 
 use crate::cli::{
     PnidCatalogueArgs, PnidEditArgs, PnidExportArgs, PnidFromFlowsheetArgs, PnidImportArgs,
-    PnidInputArgs, PnidReconcileArgs, PnidRenderArgs,
+    PnidInputArgs, PnidReconcileArgs, PnidRenderArgs, PnidSetArgs, PnidSetCommand,
 };
 
 /// What a verb produced: whether it succeeded, and the text to print.
@@ -330,4 +331,103 @@ pub fn reconcile(args: &PnidReconcileArgs) -> Result<Outcome, String> {
         ok: report.is_clean(),
         text,
     })
+}
+
+fn stem(number: &str) -> String {
+    let out: String = number
+        .chars()
+        .filter(|ch| ch.is_ascii_alphanumeric() || matches!(ch, '.' | '_' | '-'))
+        .collect();
+    if out.is_empty() {
+        "sheet".to_string()
+    } else {
+        out
+    }
+}
+
+/// `set`: check, render or exchange a multi-sheet drawing set.
+///
+/// # Errors
+/// A manifest or sheet that does not read, or a writer failure.
+pub fn set(args: &PnidSetArgs) -> Result<Outcome, String> {
+    match &args.command {
+        PnidSetCommand::Check { input, json } => {
+            let loaded = DrawingSet::open(input).map_err(|error| error.to_string())?;
+            let findings = set::issues(&loaded);
+            if *json {
+                let text = serde_json::to_string_pretty(&serde_json::json!({
+                    "ok": findings.is_empty(),
+                    "issues": findings,
+                    "sheets": loaded.members.len(),
+                }))
+                .map_err(|error| error.to_string())?
+                    + "\n";
+                return Ok(Outcome {
+                    ok: findings.is_empty(),
+                    text,
+                });
+            }
+            let mut text = String::new();
+            for finding in &findings {
+                text.push_str(&format!(
+                    "{:<8} {}: {}\n",
+                    finding.code, finding.at, finding.message
+                ));
+            }
+            if text.is_empty() {
+                text.push_str("no findings\n");
+            } else {
+                text.push_str(&format!("\n{} findings\n", findings.len()));
+            }
+            Ok(Outcome {
+                ok: findings.is_empty(),
+                text,
+            })
+        }
+        PnidSetCommand::Export {
+            input,
+            format,
+            out,
+            json,
+        } => {
+            if format != "dexpi" {
+                return Err(format!("unknown set export format `{format}`; use dexpi"));
+            }
+            let loaded = DrawingSet::open(input).map_err(|error| error.to_string())?;
+            let export = set::export_dexpi(&loaded).map_err(|error| error.to_string())?;
+            write_out(out, &export.xml)?;
+            let text = if *json {
+                serde_json::to_string_pretty(&serde_json::json!({
+                    "format": "dexpi",
+                    "sheets": loaded
+                        .members
+                        .iter()
+                        .filter(|member| member.entry.kind != "legend")
+                        .count(),
+                    "written": export.written,
+                    "dropped": export.dropped,
+                    "stand_ins": export.stand_ins,
+                }))
+                .map_err(|error| error.to_string())?
+                    + "\n"
+            } else {
+                String::new()
+            };
+            Ok(Outcome { ok: true, text })
+        }
+        PnidSetCommand::Render { input, out } => {
+            let loaded = DrawingSet::open(input).map_err(|error| error.to_string())?;
+            std::fs::create_dir_all(out).map_err(|error| format!("{}: {error}", out.display()))?;
+            let mut text = String::new();
+            for member in &loaded.members {
+                let view = projection::project(&member.document);
+                let sheet = svg::svg(&view);
+                let path = out.join(format!("{}.svg", stem(&member.entry.number)));
+                std::fs::write(&path, sheet)
+                    .map_err(|error| format!("{}: {error}", path.display()))?;
+                text.push_str(&format!("wrote {}\n", path.display()));
+            }
+            Ok(Outcome { ok: true, text })
+        }
+    }
 }

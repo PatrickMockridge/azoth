@@ -26,10 +26,30 @@ from .model import (
     PidModel,
 )
 from .profile import Profile, format_size
+from .sheets import Connector, SheetView
 from .symbol_map import UnmappedItem, symbol_for
 
 SCALE = 0.254  # design sheet units (100 per inch) to native millimetres
 MARGIN = 18.0
+
+#: Native ISO 5457 sheet geometry (`crates/azoth-pnid/src/sheet.rs`).
+FILING_MARGIN = 20.0
+EDGE_MARGIN = 10.0
+ZONE_TARGET = 50.0
+
+
+def zone_of(x: float, y: float, width: float, height: float) -> str:
+    """Which native sheet zone a millimetre point falls in, e.g. ``D4``."""
+    fx, fy = FILING_MARGIN, EDGE_MARGIN
+    fw, fh = width - FILING_MARGIN - EDGE_MARGIN, height - 2.0 * EDGE_MARGIN
+    cols = max(2, round(fw / ZONE_TARGET))
+    rows = max(2, round(fh / ZONE_TARGET))
+    col = int((x - fx) / (fw / cols)) + 1
+    row = int((fy + fh - y) / (fh / rows))
+    col = max(1, min(cols, col))
+    row = max(0, min(rows - 1, row))
+    return f"{chr(ord('A') + row)}{col}"
+
 
 EQUIPMENT_SYMBOLS: dict[str, str] = {
     "vessel": "PressureVessel",
@@ -250,10 +270,26 @@ class _Node:
 
 
 class _Projector:
-    def __init__(self, model: PidModel, profile: Profile, sheet: str | None):
+    def __init__(
+        self,
+        model: PidModel,
+        profile: Profile,
+        sheet: str | None,
+        view: SheetView | None = None,
+        sheet_index: int | None = None,
+        sheet_total: int | None = None,
+    ):
         self.model = model
         self.profile = profile
         self.sheet = sheet
+        self.view = view
+        self.sheet_index = sheet_index
+        self.sheet_total = sheet_total
+        self.connectors: dict[tuple[str, str], Connector] = (
+            {(c.id, c.which): c for c in view.connectors} if view else {}
+        )
+        self.connector_positions: dict[tuple[str, str], tuple[float, float]] = {}
+        self.signal_items: dict[str, str] = {}
         self.native = _native_symbols()
         self.items: list[dict] = []
         self.pipes: list[dict] = []
@@ -285,11 +321,16 @@ class _Projector:
         if not sheets:
             return {"number": "PID-101", "title": self.model.title, "revisions": []}
         if len(sheets) > 1:
-            numbers = ", ".join(sheet.number for sheet in sheets)
-            raise ValueError(
-                f"design has {len(sheets)} sheets ({numbers}); "
-                "multi-sheet projection is not yet available"
-            )
+            if self.sheet is None:
+                numbers = ", ".join(sheet.number for sheet in sheets)
+                raise ValueError(
+                    f"design has {len(sheets)} sheets ({numbers}); "
+                    "multi-sheet designs need a sheet or project_set"
+                )
+            match = next((s for s in sheets if s.number == self.sheet), None)
+            if match is None:
+                raise ValueError(f"sheet {self.sheet!r} is not in the design")
+            return match.model_dump()
         if self.sheet is not None and self.sheet != sheets[0].number:
             raise ValueError(f"sheet {self.sheet!r} is not in the design")
         return sheets[0].model_dump()
@@ -327,7 +368,7 @@ class _Projector:
             ]
         item = {
             "id": item_id,
-            "dexpi_class": key,
+            "dexpi_class": symbol.get("dexpi_class", key),
             "kind": symbol["kind"],
             "x": round(float(x), 3),
             "y": round(float(y), 3),
@@ -477,7 +518,7 @@ class _Projector:
 
     @staticmethod
     def _endpoint(endpoint: str) -> tuple[str, str, str | None]:
-        for prefix in ("tee", "bl", "utility", "open"):
+        for prefix in ("tee", "bl", "utility", "open", "offpage"):
             if endpoint.startswith(prefix + ":"):
                 return prefix, endpoint[len(prefix) + 1 :].strip(), None
         if ":" in endpoint:
@@ -499,7 +540,15 @@ class _Projector:
     def _downstream_x(self, equipment: Equipment) -> float:
         item = self.equipment[equipment.tag]
         _side_for_nozzle(equipment.nozzles[0]) if equipment.nozzles else "east"
-        return item["x"] + self.native[item["dexpi_class"]].get("bbox", {}).get("max_x", 10.0)
+        symbol = next(
+            (
+                row
+                for row in self.native.values()
+                if row.get("dexpi_class", row.get("key")) == item["dexpi_class"]
+            ),
+            {},
+        )
+        return item["x"] + symbol.get("bbox", {}).get("max_x", 10.0)
 
     def place_lines(self, selected: set[str]) -> None:
         lines = [line for line in self.model.lines if self._line_selected(line, selected)]
@@ -565,27 +614,45 @@ class _Projector:
             else:
                 endpoint_node.in_port = port
             return endpoint_node, None
-        if kind in ("bl", "utility", "open"):
+        if kind in ("bl", "utility", "open", "offpage"):
             key = "FlowInPipeOffPageConnector" if start else "FlowOutPipeOffPageConnector"
             port_name = "out" if start else "in"
             layout = line.layout.start if start else line.layout.end
-            hint = None
-            if layout is not None:
-                hint = layout
+            hint = layout if layout is not None else None
             xy = None
             if hint is not None:
                 x, y = hint
                 xy = (None if x is None else x * SCALE, None if y is None else y * SCALE)
-            item = self.item(
-                key, 0.0, 0.0, tag=f"{line.seq}-{'FROM' if start else 'TO'}", attrs={"Service": tag}
-            )
+            attrs: dict[str, str] = {"Service": tag}
+            tag_value = f"{line.seq}-{'FROM' if start else 'TO'}"
+            off_page = None
+            connector = None
+            if kind == "offpage":
+                which = "from" if start else "to"
+                connector = self.connectors.get((tag, which))
+                if connector is None:
+                    raise ValueError(
+                        f"line {line.seq}: off-page end {which!r} has no connector pair"
+                    )
+                attrs.update(self._connector_attrs(connector, self.profile.line_number(line)))
+                tag_value = connector.number or tag
+                off_page = {
+                    "number": connector.number or tag,
+                    "ref_drawing": connector.partner_sheet,
+                    "ref_connector": connector.partner_number,
+                }
+            item = self.item(key, 0.0, 0.0, tag=tag_value, attrs=attrs)
+            if off_page is not None:
+                item["off_page"] = {k: v for k, v in off_page.items() if v is not None}
             node = _Node(item["id"], item, boundary=True)
             if start:
                 node.out_port = port_name
             else:
                 node.in_port = port_name
             node.x, node.y = xy if xy else (None, None)
-            return node, _BoundaryHint(node, hint)
+            if connector is not None:
+                self.connector_positions[(connector.id, connector.which)] = (0.0, 0.0)
+            return node, _BoundaryHint(node, hint, kind)
         raise ValueError(f"line {line.seq}: unknown endpoint {endpoint!r}")
 
     def _free_tee_port(self, tee_id: str) -> str:
@@ -656,17 +723,23 @@ class _Projector:
 
         # Resolve boundary hints against the opposite end's coordinates.
         if isinstance(start_hint, _BoundaryHint) and start_hint.node is start_node:
-            if (start_node.x is None or start_node.y is None) and end_node.x is not None:
-                start_node.x = start_node.x if start_node.x is not None else end_node.x
-                start_node.y = start_node.y if start_node.y is not None else end_node.y
-            elif start_node.x is None:
-                start_node.x, start_node.y = MARGIN, self.height / 2
+            if start_hint.hint is None:
+                start_node.x = MARGIN
+                start_node.y = end_node.y if end_node.y is not None else self.height / 2
+            else:
+                if start_node.x is None:
+                    start_node.x = end_node.x if end_node.x is not None else MARGIN
+                if start_node.y is None:
+                    start_node.y = end_node.y if end_node.y is not None else self.height / 2
         if isinstance(end_hint, _BoundaryHint) and end_hint.node is end_node:
-            if (end_node.x is None or end_node.y is None) and start_node.x is not None:
-                end_node.x = end_node.x if end_node.x is not None else start_node.x
-                end_node.y = end_node.y if end_node.y is not None else start_node.y
-            elif end_node.x is None:
-                end_node.x, end_node.y = self.width - MARGIN, self.height / 2
+            if end_hint.hint is None:
+                end_node.x = self.width - MARGIN
+                end_node.y = start_node.y if start_node.y is not None else self.height / 2
+            else:
+                if end_node.x is None:
+                    end_node.x = start_node.x if start_node.x is not None else self.width - MARGIN
+                if end_node.y is None:
+                    end_node.y = start_node.y if start_node.y is not None else self.height / 2
         if start_node.x is None or start_node.y is None or end_node.x is None or end_node.y is None:
             raise ValueError(f"line {line.seq}: endpoint layout is unresolved")
         start_node.x, start_node.y = self._clamp(start_node.x, start_node.y)
@@ -676,8 +749,10 @@ class _Projector:
                 round(start_node.x, 3),
                 round(start_node.y, 3),
             )
+            self._record_connector(start_node)
         if end_node.boundary:
             end_node.item["x"], end_node.item["y"] = round(end_node.x, 3), round(end_node.y, 3)
+            self._record_connector(end_node)
 
         polyline = self._polyline(start_node, end_node)
         intermediates = chain[1:-1]
@@ -784,6 +859,25 @@ class _Projector:
             attrs["AzothBasis"] = "; ".join(
                 f"{basis.rule or '-'}: {basis.reason}" for basis in item.basis
             )
+        return attrs
+
+    @staticmethod
+    def _connector_attrs(connector: Connector, line_number: str | None = None) -> dict[str, str]:
+        attrs = {
+            "ConnectorId": connector.id,
+            "ConnectorKind": connector.kind,
+            "ConnectorDirection": connector.which,
+            "PartnerDrawing": connector.partner_sheet,
+            "Remote": connector.remote,
+        }
+        if line_number:
+            attrs["LineNumber"] = line_number
+        if connector.local:
+            attrs["Local"] = connector.local
+        if connector.zone:
+            attrs["Zone"] = connector.zone
+        if connector.partner_zone:
+            attrs["PartnerZone"] = connector.partner_zone
         return attrs
 
     @staticmethod
@@ -1037,6 +1131,66 @@ class _Projector:
         # Approximate from the placed node positions rather than the original polyline.
         return self._point_on(points, fraction)
 
+    def _record_connector(self, node: _Node) -> None:
+        attrs = node.item.get("attrs") or {}
+        cid = attrs.get("ConnectorId")
+        direction = attrs.get("ConnectorDirection")
+        if cid and direction:
+            self.connector_positions[(cid, direction)] = (node.item["x"], node.item["y"])
+
+    def place_signal_connectors(self) -> None:
+        signal_connectors = [
+            c for c in (self.view.connectors if self.view else []) if c.kind == "signal"
+        ]
+        for index, connector in enumerate(signal_connectors):
+            local_xy = None
+            if connector.local:
+                if connector.local in self.bubble_xy:
+                    local_xy = self.bubble_xy[connector.local]
+                else:
+                    item_id = self.tag_item.get(connector.local)
+                    item = next((it for it in self.items if it["id"] == item_id), None)
+                    if item is not None:
+                        local_xy = (item["x"], item["y"])
+            if connector.at is not None:
+                ax, ay = connector.at
+                x = (ax * SCALE) if ax is not None else None
+                y = (ay * SCALE) if ay is not None else None
+            else:
+                x = y = None
+            if x is None or y is None:
+                if local_xy is not None:
+                    dx = 34.0 if connector.which == "to" else -34.0
+                    x = local_xy[0] + dx if x is None else x
+                    y = local_xy[1] + 16.0 if y is None else y
+                else:
+                    x = self.width * 0.15 + 45.0 * index if x is None else x
+                    y = self.height - 45.0 if y is None else y
+            x, y = self._clamp(x, y)
+            key = (
+                "FlowOutSignalOffPageConnector"
+                if connector.which == "to"
+                else "FlowInSignalOffPageConnector"
+            )
+            item = self.item(
+                key,
+                x,
+                y,
+                tag=connector.number or connector.id,
+                attrs=self._connector_attrs(connector),
+            )
+            item["off_page"] = {
+                k: v
+                for k, v in {
+                    "number": connector.number or connector.id,
+                    "ref_drawing": connector.partner_sheet,
+                    "ref_connector": connector.partner_number,
+                }.items()
+                if v is not None
+            }
+            self.signal_items[f"SIG:{connector.id}:{connector.which}"] = item["id"]
+            self.connector_positions[(connector.id, connector.which)] = (item["x"], item["y"])
+
     def place_signals(self) -> None:
         seen: set[tuple[str, str]] = set()
 
@@ -1051,6 +1205,8 @@ class _Projector:
         def resolve(tag: str) -> str | None:
             if tag in self.bubble_xy or any(b["id"] == tag for b in self.bubbles):
                 return tag
+            if tag in self.signal_items:
+                return self.signal_items[tag]
             return self.tag_item.get(tag)
 
         def actuated(tag: str) -> bool:
@@ -1060,6 +1216,8 @@ class _Projector:
             return any(actuation["valve"] == item_id for actuation in self.actuations)
 
         def effect_target(tag: str, interlock: Interlock) -> str | None:
+            if tag.startswith("SIG:"):
+                return self.signal_items.get(tag)
             if tag in self.bubble_xy:
                 return tag
             item_id = self.tag_item.get(tag)
@@ -1081,9 +1239,11 @@ class _Projector:
             return None
 
         for loop in self.model.loops:
-            signal(loop.measurement, loop.controller)
+            source = resolve(loop.measurement) or loop.measurement
+            target = resolve(loop.controller) or loop.controller
+            signal(source, target)
             for final in loop.final:
-                signal(loop.controller, resolve(final))
+                signal(target, resolve(final) or final)
         for interlock in self.model.interlocks:
             for cause in interlock.causes:
                 signal(resolve(cause) or cause, interlock.id)
@@ -1096,6 +1256,7 @@ class _Projector:
         self.place_lines(selected)
         self.place_nozzle_items()
         self.place_instruments(selected)
+        self.place_signal_connectors()
         self.place_signals()
         sheet = self.sheet_info
         revisions = []
@@ -1125,6 +1286,8 @@ class _Projector:
                             f"{basis.rule or '-'} line {line.seq} "
                             f"{item.tag or item.kind}: {basis.reason}"
                         )
+        sheet_index = self.sheet_index or 1
+        sheet_total = self.sheet_total or 1
         title_block = {
             "project": self.model.project,
             "title": sheet.get("title", self.model.title),
@@ -1132,7 +1295,7 @@ class _Projector:
             "revision": latest.get("rev", "0"),
             "scale": "NTS",
             "date": latest.get("date", ""),
-            "sheet": "1/1",
+            "sheet": f"{sheet_index} OF {sheet_total}",
             "designer": latest.get("by", ""),
             "checker": latest.get("checked", ""),
             "reviewer": "",
@@ -1182,10 +1345,109 @@ class _Projector:
 class _BoundaryHint:
     node: _Node
     hint: Any
+    kind: str = "bl"
 
 
 def project_model(model: PidModel, sheet: str | None = None, profile: Profile | None = None) -> str:
     """Return the native ``PnidDocument`` TOML for one sheet of a design."""
     profile = profile or Profile.load(model.profile)
-    projector = _Projector(model, profile, sheet)
+    projector = _Projector(model, profile, sheet, sheet_index=1, sheet_total=1)
     return toml_dumps(projector.document())
+
+
+@dataclass
+class ProjectedSet:
+    """A design projected to one native document per sheet plus its set manifest."""
+
+    set_toml: str
+    documents: dict[str, str]
+    views: list[SheetView]
+    legend_number: str | None = None
+
+
+def _safe_stem(number: str) -> str:
+    return "".join(ch if ch.isalnum() or ch in "._-" else "" for ch in number) or "sheet"
+
+
+def fill_connector_zones(views: list[SheetView], profile: Profile) -> None:
+    """Record each connector's own zone and its partner's zone, in two passes."""
+    from .sheets import fill_zones
+
+    width = float(profile.data.get("sheet", {}).get("width_in", 34)) * 25.4
+    height = float(profile.data.get("sheet", {}).get("height_in", 22)) * 25.4
+    positions: dict[tuple[str, str, str], str] = {}
+    for view in views:
+        projector = _Projector(
+            view.model,
+            profile,
+            view.number,
+            view=view,
+            sheet_index=view.index,
+            sheet_total=len(views),
+        )
+        projector.document()
+        for (cid, which), (x, y) in projector.connector_positions.items():
+            positions[(view.number, cid, which)] = zone_of(x, y, width, height)
+    fill_zones(views, positions)
+
+
+def project_set(model: PidModel, profile: Profile | None = None) -> ProjectedSet:
+    """Project every sheet of a design into native documents and a set manifest."""
+    from . import legend as legend_mod
+    from .sheets import split
+
+    profile = profile or Profile.load(model.profile)
+    views = split(model, profile)
+    legend_wanted = legend_mod.wanted(model)
+    legend_number = legend_mod.legend_number(profile) if legend_wanted else None
+    total = len(views) + (1 if legend_wanted else 0)
+    offset = 1 if legend_wanted else 0
+    fill_connector_zones(views, profile)
+
+    documents: dict[str, str] = {}
+    manifest_sheets: list[dict[str, Any]] = []
+    if legend_wanted and legend_number is not None:
+        legend_doc = legend_mod.build_legend_document(
+            model, profile, views, legend_number, 1, total
+        )
+        documents[legend_number] = toml_dumps(legend_doc)
+        manifest_sheets.append(
+            {
+                "number": legend_number,
+                "title": "Legend and drawing index",
+                "file": f"{_safe_stem(legend_number)}.pnid.toml",
+                "kind": "legend",
+            }
+        )
+    for view in views:
+        projector = _Projector(
+            view.model,
+            profile,
+            view.number,
+            view=view,
+            sheet_index=view.index + offset,
+            sheet_total=total,
+        )
+        document = projector.document()
+        documents[view.number] = toml_dumps(document)
+        manifest_sheets.append(
+            {
+                "number": view.number,
+                "title": view.sheet.title if view.sheet else view.number,
+                "file": f"{_safe_stem(view.number)}.pnid.toml",
+                "kind": "process",
+            }
+        )
+    manifest = {
+        "schema_version": 1,
+        "project": model.project,
+        "title": model.title,
+        "lines": [profile.line_number(line) for line in model.lines],
+        "sheet": manifest_sheets,
+    }
+    return ProjectedSet(
+        set_toml=toml_dumps(manifest),
+        documents=documents,
+        views=views,
+        legend_number=legend_number,
+    )

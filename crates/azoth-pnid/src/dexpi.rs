@@ -38,6 +38,17 @@ pub struct DexpiExport {
 /// # Errors
 /// A non-finite quantity, which the writer refuses, or a writer failure.
 pub fn export(document: &PnidDocument) -> Result<DexpiExport, PnidError> {
+    let (model, dropped) = compile(document)?;
+    let xml = azoth_dexpi::writer::write(&model)?;
+    Ok(DexpiExport {
+        written: count_objects(&model.model.children),
+        xml,
+        dropped,
+        stand_ins: Vec::new(),
+    })
+}
+
+fn compile(document: &PnidDocument) -> Result<(Document, Vec<String>), PnidError> {
     let mut ids = Ids::default();
     let mut item_ids = BTreeMap::new();
     let mut port_ids = BTreeMap::new();
@@ -89,6 +100,324 @@ pub fn export(document: &PnidDocument) -> Result<DexpiExport, PnidError> {
         &plant_ids,
         &mut dropped,
     )?;
+    Ok((model, dropped))
+}
+
+/// Write a set of sheets as one DEXPI Plant model and one combined Diagram
+/// that lays the sheets side by side.
+///
+/// # Errors
+/// A sheet that cannot be compiled into the DEXPI model, or a writer failure.
+pub fn export_set(documents: &[&PnidDocument]) -> Result<DexpiExport, PnidError> {
+    if documents.len() == 1 {
+        return export(documents[0]);
+    }
+    if documents.is_empty() {
+        return Err(PnidError::SetFile(
+            "a DEXPI set needs at least one sheet".to_string(),
+        ));
+    }
+    struct Part {
+        plant: Object,
+        diagram: Object,
+        shapes: Vec<Object>,
+        dropped: Vec<String>,
+    }
+    let mut parts = Vec::new();
+    let mut map_by_part: Vec<BTreeMap<String, String>> = Vec::new();
+    for (index, document) in documents.iter().enumerate() {
+        let (compiled, dropped) = compile(document)?;
+        let engineering = match compiled.model.children.into_iter().next() {
+            Some(Child::Object(object)) => object,
+            _ => {
+                return Err(PnidError::SetFile(format!(
+                    "{}: the export has no engineering model",
+                    document.id
+                )));
+            }
+        };
+        let mut plant = None;
+        let mut diagram = None;
+        let mut shapes = Vec::new();
+        for child in engineering.children {
+            let Child::Components(components) = child else {
+                continue;
+            };
+            match components.property.as_str() {
+                "ConceptualModel" => {
+                    for entry in components.children {
+                        if let ComponentChild::Object(object) = entry {
+                            if object.ty == "Plant/PlantModel" {
+                                plant = Some(object);
+                            }
+                        }
+                    }
+                }
+                "Diagram" => {
+                    for entry in components.children {
+                        if let ComponentChild::Object(object) = entry {
+                            diagram = Some(object);
+                        }
+                    }
+                }
+                "ShapeCatalogues" => {
+                    for entry in components.children {
+                        if let ComponentChild::Object(catalogue) = entry {
+                            for inner in catalogue.children {
+                                if let Child::Components(group) = inner {
+                                    if group.property == "Shapes" {
+                                        for shape in group.children {
+                                            if let ComponentChild::Object(object) = shape {
+                                                shapes.push(object);
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+                _ => {}
+            }
+        }
+        let Some(plant) = plant else {
+            return Err(PnidError::SetFile(format!(
+                "{}: the export has no plant model",
+                document.id
+            )));
+        };
+        let Some(diagram) = diagram else {
+            return Err(PnidError::SetFile(format!(
+                "{}: the export has no diagram",
+                document.id
+            )));
+        };
+        let prefix = format!("S{}_", index + 1);
+        // The per-document compiler numbers each document independently; prefix every id
+        // so the merged Plant and the Shape catalogue stay collision-free.
+        let mut ids = Vec::new();
+        collect_ids(&plant, &mut ids);
+        collect_ids(&diagram, &mut ids);
+        for shape in &shapes {
+            collect_ids(shape, &mut ids);
+        }
+        let mut map: BTreeMap<String, String> = ids
+            .iter()
+            .map(|id| (id.clone(), format!("{prefix}{id}")))
+            .collect();
+        let plant_id = plant.id.clone().unwrap_or_else(|| "PlantModel".to_string());
+        if index == 0 {
+            // keep the first plant id unchanged for readability, after mapping
+            let first = map
+                .get(&plant_id)
+                .cloned()
+                .unwrap_or_else(|| format!("{prefix}{plant_id}"));
+            map.insert(plant_id.clone(), first);
+        }
+        parts.push(Part {
+            plant,
+            diagram,
+            shapes,
+            dropped,
+        });
+        // Temporarily park the maps on the parts by reusing a side table below.
+        map_by_part.push(map);
+    }
+    // Merge the plants, diagrams and shapes.
+    let base_plant_id = parts[0]
+        .plant
+        .id
+        .clone()
+        .unwrap_or_else(|| "PlantModel".to_string());
+    let merged_plant_id = map_by_part[0]
+        .get(&base_plant_id)
+        .cloned()
+        .unwrap_or(base_plant_id.clone());
+    let mut shape_ids: BTreeMap<(String, String), String> = BTreeMap::new();
+    let mut merged_shapes: Vec<Object> = Vec::new();
+    let mut merged_groups: Vec<ComponentChild> = Vec::new();
+    let mut sheet_offset: f64 = 0.0;
+    let mut sheet_height: f64 = 0.0;
+    const SHEET_GAP: f64 = 100.0;
+    let mut plant_children: Vec<(String, Vec<ComponentChild>)> = Vec::new();
+    let mut dropped = Vec::new();
+    for (index, part) in parts.iter().enumerate() {
+        let map = &map_by_part[index];
+        let mut local = map.clone();
+        let old_plant = part
+            .plant
+            .id
+            .clone()
+            .unwrap_or_else(|| "PlantModel".to_string());
+        local.insert(old_plant, merged_plant_id.clone());
+        // Shapes: keep one per Name/RegistrationNumber, and point later refs at it.
+        for shape in &part.shapes {
+            let name = shape.data_string("Name").unwrap_or("").to_string();
+            let number = shape
+                .data_string("SymbolRegistrationNumber")
+                .unwrap_or("")
+                .to_string();
+            let key = (name, number);
+            let old_id = shape.id.clone().unwrap_or_default();
+            let canonical = local
+                .get(&old_id)
+                .cloned()
+                .unwrap_or_else(|| old_id.clone());
+            if let Some(existing) = shape_ids.get(&key) {
+                local.insert(old_id, existing.clone());
+            } else {
+                shape_ids.insert(key, canonical.clone());
+                let mut rewritten = shape.clone();
+                rewrite_object(&mut rewritten, &local);
+                merged_shapes.push(rewritten);
+            }
+        }
+        let mut plant = part.plant.clone();
+        rewrite_object(&mut plant, &local);
+        for child in plant.children {
+            if let Child::Components(components) = child {
+                if components.children.is_empty() {
+                    continue;
+                }
+                if let Some((_, existing)) = plant_children
+                    .iter_mut()
+                    .find(|(property, _)| property == &components.property)
+                {
+                    existing.extend(components.children);
+                } else {
+                    plant_children.push((components.property, components.children));
+                }
+            }
+        }
+        let mut diagram = part.diagram.clone();
+        rewrite_object(&mut diagram, &local);
+        for child in diagram.children {
+            let Child::Components(components) = child else {
+                continue;
+            };
+            if components.property != "Groups" {
+                continue;
+            }
+            for entry in components.children {
+                let ComponentChild::Object(mut group) = entry else {
+                    continue;
+                };
+                if sheet_offset != 0.0 {
+                    shift_points(&mut group, sheet_offset);
+                }
+                merged_groups.push(ComponentChild::Object(group));
+            }
+        }
+        sheet_height = sheet_height.max(documents[index].height);
+        sheet_offset += documents[index].width + SHEET_GAP;
+        dropped.extend(
+            part.dropped
+                .iter()
+                .map(|entry| format!("{}:{entry}", documents[index].id)),
+        );
+    }
+    let total_width = (sheet_offset - SHEET_GAP).max(0.0);
+    let order = [
+        "PipingNetworkSystems",
+        "TaggedPlantItems",
+        "ActuatingSystems",
+        "ProcessInstrumentationFunctions",
+        "InstrumentationLoopFunctions",
+        "Notes",
+    ];
+    let mut plant_children_ordered: Vec<Child> = Vec::new();
+    for property in order {
+        if let Some((_, children)) = plant_children.iter().find(|(name, _)| name == property) {
+            plant_children_ordered.push(Child::Components(Components {
+                property: property.to_string(),
+                children: children.clone(),
+            }));
+        }
+    }
+    for (property, children) in &plant_children {
+        if !order.contains(&property.as_str()) {
+            plant_children_ordered.push(Child::Components(Components {
+                property: property.clone(),
+                children: children.clone(),
+            }));
+        }
+    }
+    let merged_plant = Object {
+        id: Some(merged_plant_id.clone()),
+        name: None,
+        ty: "Plant/PlantModel".to_string(),
+        children: plant_children_ordered,
+    };
+    let catalogue = Object {
+        id: None,
+        name: None,
+        ty: "Core/Diagram.ShapeCatalogue".to_string(),
+        children: vec![
+            data("Name", DataValue::String("azoth".to_string())),
+            components("Shapes", merged_shapes),
+        ],
+    };
+    let diagram = Object {
+        id: None,
+        name: None,
+        ty: "Core/Diagram.Diagram".to_string(),
+        children: vec![
+            data("Name", DataValue::String("P&ID set".to_string())),
+            data("MinX", DataValue::Double(0.0)),
+            data("MinY", DataValue::Double(0.0)),
+            data("MaxX", DataValue::Double(total_width)),
+            data("MaxY", DataValue::Double(sheet_height)),
+            data("BackgroundColor", color_rgb(255, 255, 255)),
+            references("Represents", std::slice::from_ref(&merged_plant_id)),
+            Child::Components(Components {
+                property: "Groups".to_string(),
+                children: merged_groups,
+            }),
+        ],
+    };
+    let engineering = Object {
+        id: None,
+        name: None,
+        ty: "Core/EngineeringModel".to_string(),
+        children: vec![
+            components("ConceptualModel", vec![merged_plant]),
+            components("Diagram", vec![diagram]),
+            data(
+                "ExportDateTime",
+                DataValue::DateTime("1970-01-01T00:00:00".to_string()),
+            ),
+            data(
+                "OriginatingSystemName",
+                DataValue::String("azoth".to_string()),
+            ),
+            data(
+                "OriginatingSystemVendorName",
+                DataValue::String("azoth".to_string()),
+            ),
+            data(
+                "OriginatingSystemVersion",
+                DataValue::String(env!("CARGO_PKG_VERSION").to_string()),
+            ),
+            components("ShapeCatalogues", vec![catalogue]),
+        ],
+    };
+    let model = Document {
+        model: Model {
+            name: "azoth".to_string(),
+            uri: "https://azoth.invalid/pnid".to_string(),
+            imports: vec![
+                Import {
+                    prefix: "Core".to_string(),
+                    source: CORE.to_string(),
+                },
+                Import {
+                    prefix: "Plant".to_string(),
+                    source: PLANT.to_string(),
+                },
+            ],
+            children: vec![Child::Object(engineering)],
+        },
+    };
     let xml = azoth_dexpi::writer::write(&model)?;
     Ok(DexpiExport {
         written: count_objects(&model.model.children),
@@ -96,6 +425,107 @@ pub fn export(document: &PnidDocument) -> Result<DexpiExport, PnidError> {
         dropped,
         stand_ins: Vec::new(),
     })
+}
+
+fn collect_ids(object: &Object, out: &mut Vec<String>) {
+    if let Some(id) = &object.id {
+        out.push(id.clone());
+    }
+    for child in &object.children {
+        match child {
+            Child::Object(object) => collect_ids(object, out),
+            Child::Components(components) => {
+                for entry in &components.children {
+                    if let ComponentChild::Object(object) = entry {
+                        collect_ids(object, out);
+                    }
+                }
+            }
+            Child::Data(_) | Child::References(_) => {}
+        }
+    }
+}
+
+fn remap_reference(text: &str, map: &BTreeMap<String, String>) -> String {
+    if let Some(rest) = text.strip_prefix('#') {
+        format!(
+            "#{}",
+            map.get(rest).cloned().unwrap_or_else(|| rest.to_string())
+        )
+    } else {
+        map.get(text).cloned().unwrap_or_else(|| text.to_string())
+    }
+}
+
+fn shift_points(object: &mut Object, dx: f64) {
+    for child in &mut object.children {
+        match child {
+            Child::Data(data) => {
+                for value in &mut data.values {
+                    shift_value(value, dx);
+                }
+            }
+            Child::Object(inner) => shift_points(inner, dx),
+            Child::Components(components) => {
+                for entry in &mut components.children {
+                    if let ComponentChild::Object(inner) = entry {
+                        shift_points(inner, dx);
+                    }
+                }
+            }
+            Child::References(_) => {}
+        }
+    }
+}
+
+fn shift_value(value: &mut DataValue, dx: f64) {
+    let DataValue::Aggregated { ty, data } = value else {
+        return;
+    };
+    if ty == "Core/Diagram.Point" {
+        for item in data.iter_mut() {
+            if item.property == "X" {
+                for entry in &mut item.values {
+                    if let DataValue::Double(x) = entry {
+                        *x += dx;
+                    }
+                }
+            }
+        }
+        return;
+    }
+    for item in data.iter_mut() {
+        for entry in &mut item.values {
+            shift_value(entry, dx);
+        }
+    }
+}
+
+fn rewrite_object(object: &mut Object, map: &BTreeMap<String, String>) {
+    if let Some(id) = &object.id {
+        object.id = Some(map.get(id).cloned().unwrap_or_else(|| id.clone()));
+    }
+    for child in &mut object.children {
+        match child {
+            Child::Object(inner) => rewrite_object(inner, map),
+            Child::Components(components) => {
+                for entry in &mut components.children {
+                    match entry {
+                        ComponentChild::Object(inner) => rewrite_object(inner, map),
+                        ComponentChild::Reference { object } => {
+                            *object = remap_reference(object, map);
+                        }
+                    }
+                }
+            }
+            Child::References(references) => {
+                for target in &mut references.objects {
+                    *target = remap_reference(target, map);
+                }
+            }
+            Child::Data(_) => {}
+        }
+    }
 }
 
 #[allow(clippy::too_many_arguments)]
@@ -201,6 +631,7 @@ fn plant_model(
             .unwrap_or_else(|| pipe.id.clone());
         lines.entry(key).or_default().push(pipe);
     }
+    let mut emitted: BTreeSet<String> = BTreeSet::new();
     let systems: Vec<Object> = lines
         .into_iter()
         .map(|(line, pipes)| {
@@ -214,6 +645,7 @@ fn plant_model(
                 connection_ids,
                 &line,
                 &pipes,
+                &mut emitted,
                 dropped,
             )
         })
@@ -831,6 +1263,7 @@ fn line_system(
     connection_ids: &BTreeMap<String, String>,
     line: &str,
     pipes: &[&Pipe],
+    emitted: &mut BTreeSet<String>,
     dropped: &mut Vec<String>,
 ) -> Object {
     let first = pipes.first().expect("a line has a segment");
@@ -850,6 +1283,7 @@ fn line_system(
                 pipe_ids,
                 connection_ids,
                 pipe,
+                emitted,
                 dropped,
             )
         })
@@ -943,29 +1377,35 @@ fn segment(
     pipe_ids: &BTreeMap<String, String>,
     connection_ids: &BTreeMap<String, String>,
     pipe: &Pipe,
+    emitted: &mut BTreeSet<String>,
     dropped: &mut Vec<String>,
 ) -> Object {
     let id = pipe_ids.get(&pipe.id).cloned().unwrap_or_default();
     let connection_id = connection_ids.get(&pipe.id).cloned().unwrap_or_default();
     let inline_from = document
         .get(&pipe.from_item)
-        .filter(|item| item.kind == SymbolKind::OffPage);
+        .filter(|item| item.kind == SymbolKind::OffPage || item.dexpi_class == "PipeTee");
     let inline_to = document.get(&pipe.to_item).filter(|item| {
         item.kind == SymbolKind::OffPage
-            || (item.kind == SymbolKind::PipingComponent && item.dexpi_class != "PipeTee")
+            || (item.kind == SymbolKind::PipingComponent)
+            || item.dexpi_class == "PipeTee"
     });
     let mut inline_items = Vec::new();
     if let Some(item) = inline_from {
-        inline_items.push(inline_item(item, item_ids, port_ids));
+        if emitted.insert(item.id.clone()) {
+            inline_items.push(inline_item(document, item, item_ids, port_ids));
+        }
     }
     if let Some(item) = inline_to {
-        inline_items.push(inline_item(item, item_ids, port_ids));
+        if emitted.insert(item.id.clone()) {
+            inline_items.push(inline_item(document, item, item_ids, port_ids));
+        }
     }
     let mut children = line_fields(pipe, true, dropped);
     if !inline_items.is_empty() {
         children.push(components("Items", inline_items));
     }
-    let inline = inline_to.is_some();
+    let inline = inline_to.is_some_and(|item| item.dexpi_class != "PipeTee");
     let source_item = endpoint_item(
         document,
         item_ids,
@@ -1003,6 +1443,7 @@ fn segment(
 }
 
 fn inline_item(
+    document: &PnidDocument,
     item: &Item,
     item_ids: &BTreeMap<String, String>,
     port_ids: &BTreeMap<(String, String), String>,
@@ -1017,9 +1458,16 @@ fn inline_item(
         };
         children.push(data(property, DataValue::String(tag.clone())));
     }
+    let connected = |port: &str| {
+        document.pipes.iter().any(|pipe| {
+            (pipe.from_item == item.id && pipe.from_port == port)
+                || (pipe.to_item == item.id && pipe.to_port == port)
+        })
+    };
     let nodes: Vec<Object> = item
         .ports
         .iter()
+        .filter(|port| item.dexpi_class != "PipeTee" || connected(&port.name))
         .map(|port| Object {
             id: port_ids.get(&(item.id.clone(), port.name.clone())).cloned(),
             name: None,
@@ -1082,7 +1530,9 @@ fn equipment(
             }
         })
         .collect();
-    children.push(components("Nozzles", nozzles));
+    if !nozzles.is_empty() {
+        children.push(components("Nozzles", nozzles));
+    }
     Object {
         id: Some(id),
         name: None,
@@ -1107,9 +1557,6 @@ fn diagram(
     let mut shape_ids: BTreeMap<&'static str, String> = BTreeMap::new();
     let mut shape_rows = Vec::new();
     for item in &document.items {
-        if item.dexpi_class == "PipeTee" {
-            continue;
-        }
         let Some(spec) = symbol::get(&item.dexpi_class) else {
             continue;
         };
@@ -1140,7 +1587,7 @@ fn diagram(
     let mut groups: Vec<Object> = document
         .items
         .iter()
-        .filter(|item| item.dexpi_class != "PipeTee")
+        .filter(|item| !is_signal_connector(item) || signal_connector_emitted(document, &item.id))
         .map(|item| {
             item_group(
                 document, ids, item, item_ids, port_ids, plant_ids, &shape_ids,
@@ -1163,6 +1610,13 @@ fn diagram(
         groups.push(note_group(document, plant_ids, note));
     }
     for line in crate::layout::signal_lines(document) {
+        if let Some(link) = &line.link {
+            if let Some(signal) = document.signals.iter().find(|signal| &signal.id == link) {
+                if !signal_is_emitted(document, plant_ids, signal) {
+                    continue;
+                }
+            }
+        }
         if let Some(group) = signal_group(document, plant_ids, &line) {
             groups.push(group);
         }
@@ -1273,6 +1727,13 @@ fn item_group(
     let node_positions: Vec<Object> = item
         .ports
         .iter()
+        .filter(|port| {
+            item.dexpi_class != "PipeTee"
+                || document.pipes.iter().any(|pipe| {
+                    (pipe.from_item == item.id && pipe.from_port == port.name)
+                        || (pipe.to_item == item.id && pipe.to_port == port.name)
+                })
+        })
         .filter_map(|port| {
             let node = port_ids
                 .get(&(item.id.clone(), port.name.clone()))
@@ -1771,6 +2232,51 @@ fn slope_percent(text: &str) -> Option<(f64, String)> {
         }
     }
     None
+}
+
+fn is_signal_connector(item: &Item) -> bool {
+    item.dexpi_class == "FlowInSignalOffPageConnector"
+        || item.dexpi_class == "FlowOutSignalOffPageConnector"
+}
+
+/// A signal line is written only when its source or target is a bubble and the
+/// other end resolves to a written plant object.
+fn signal_is_emitted(
+    document: &PnidDocument,
+    plant_ids: &PlantIds,
+    signal: &crate::model::Signal,
+) -> bool {
+    let is_bubble = |id: &str| document.bubbles.iter().any(|bubble| bubble.id == id);
+    if !is_bubble(&signal.source) && !is_bubble(&signal.target) {
+        return false;
+    }
+    let source = is_bubble(&signal.source) || plant_ids.connector.contains_key(&signal.source);
+    let target = is_bubble(&signal.target)
+        || document.trips.iter().any(|trip| trip.id == signal.target)
+        || plant_ids.connector.contains_key(&signal.target)
+        || actuator_of(document, &signal.target)
+            .is_some_and(|actuator| plant_ids.system.contains_key(&actuator));
+    source && target
+}
+
+/// A signal connector is only written into the plant when a bubble carries it.
+fn signal_connector_emitted(document: &PnidDocument, item_id: &str) -> bool {
+    if document.bubbles.iter().any(|bubble| {
+        bubble.attached_to.as_deref() == Some(item_id)
+            || bubble.signal_to.as_deref() == Some(item_id)
+    }) {
+        return true;
+    }
+    document.signals.iter().any(|signal| {
+        let other = if signal.source == item_id {
+            &signal.target
+        } else if signal.target == item_id {
+            &signal.source
+        } else {
+            return false;
+        };
+        document.bubbles.iter().any(|bubble| &bubble.id == other)
+    })
 }
 
 fn endpoint_item(

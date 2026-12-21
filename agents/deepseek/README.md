@@ -105,6 +105,13 @@ be changed in the composer's model menu.
   replaces `inputs` and adds a sibling `intake` block. The result is the library's
   `to_dict()` with warnings and the provenance block, rendered with what its verification
   means.
+- **`azoth_feed`** — the FEED deliverable tool: calculation sheets, risk register,
+  economics and package check/seal over `python -m azoth.feed`.
+- **`azoth_pid`** — the P&ID design tool over
+  `python -m azoth.pnid.design.bridge`: `rules`, `symbol`, `check`, `elaborate`, `expand`,
+  `project` (single sheet or `set: true` for a legend, set manifest, paired off-page
+  connectors and lists) and `lists` against a TOML design model. The projected sheets and
+  combined DEXPI package are checked and rendered by `azoth pnid set ...`.
 - **`azoth_plan`** — the planning guard in [`plugin/guard.js`](plugin/guard.js). It records
   a decision tree: `open` requires at least two candidate paths, each with a cost, an
   estimate, a fallback and assumptions; `choose` fixes the path; `add` attaches a

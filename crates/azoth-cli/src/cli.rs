@@ -92,6 +92,49 @@ pub enum PnidCommand {
     Render(PnidRenderArgs),
     /// Compare a drawing with its flowsheet.
     Reconcile(PnidReconcileArgs),
+    /// Check, render or exchange a multi-sheet drawing set.
+    Set(PnidSetArgs),
+}
+
+#[derive(Debug, clap::Args)]
+pub struct PnidSetArgs {
+    #[command(subcommand)]
+    pub command: PnidSetCommand,
+}
+
+#[derive(Debug, Subcommand)]
+pub enum PnidSetCommand {
+    /// Check connector pairs, tags, lines and sheet numbering across the set.
+    Check {
+        /// The set manifest `set.toml`.
+        #[arg(long)]
+        input: std::path::PathBuf,
+        #[arg(long)]
+        json: bool,
+    },
+    /// Write the combined Plant/Diagram DEXPI package.
+    Export {
+        /// The set manifest `set.toml`.
+        #[arg(long)]
+        input: std::path::PathBuf,
+        /// `dexpi`.
+        #[arg(long, default_value = "dexpi")]
+        format: String,
+        /// The file to write; `-` is stdout.
+        #[arg(long)]
+        out: String,
+        #[arg(long)]
+        json: bool,
+    },
+    /// Write one SVG per sheet into a directory.
+    Render {
+        /// The set manifest `set.toml`.
+        #[arg(long)]
+        input: std::path::PathBuf,
+        /// The output directory.
+        #[arg(long)]
+        out: std::path::PathBuf,
+    },
 }
 
 #[derive(Debug, clap::Args)]
