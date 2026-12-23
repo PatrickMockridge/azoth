@@ -12,6 +12,8 @@ from typing import Any
 
 import pandas as pd
 
+from azoth.plant_data.provenance import provenance as provenance_record
+
 from .report import fmt, write_outputs
 
 CANONICAL = {
@@ -282,6 +284,7 @@ def _inputs(source: Path, config: dict, data: pd.DataFrame) -> dict:
     return {
         "schema_version": 1,
         "software_version": _version(),
+        "provenance": provenance_record("boiler_audit"),
         "input_name": source.name,
         "input_sha256": digest.hexdigest(),
         "input_rows": len(data),

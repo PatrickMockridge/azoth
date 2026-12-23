@@ -37,7 +37,7 @@ REFERENCES = {
     "AI-PFD-Generator": "MIT",
 }
 
-EXPECTED = {"files": 49, "adapted": 39, "new": 9, "licence_files": 1}
+EXPECTED = {"files": 50, "adapted": 39, "new": 10, "licence_files": 1}
 
 NOTICE_NEEDLES = (
     "PID-to-Knowledge-Graph",

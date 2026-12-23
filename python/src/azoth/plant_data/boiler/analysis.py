@@ -8,6 +8,8 @@ import math
 import numpy as np
 import pandas as pd
 
+from azoth.core.units import ureg
+
 from .steam import (
     liquid_anchor_btu_lb,
     saturated_liquid_btu_lb,
@@ -15,8 +17,6 @@ from .steam import (
 )
 from .wording import describe
 
-BTU_PER_LB_PER_KJ_KG = 0.429922614
-PSI_TO_MPA = 0.006894757293
 REQUIRED = ("timestamp", "gas_scfh", "steam_klb_h")
 NUMERIC = (
     "gas_scfh",
@@ -129,22 +129,16 @@ def _liquid_anchor(psia: float, temp_f: float) -> float:
     return liquid_anchor_btu_lb(float(psia), float(temp_f))
 
 
-def _prop_via_grid(absolute_pressure, temp=None, *, liquid=False):
-    """Interpolate between IF97 calls on a fine pressure/temperature grid."""
-    psia = np.asarray(absolute_pressure, dtype=float)
+def _prop_exact(absolute_pressure, temp=None, *, liquid=False):
+    """Evaluate the registered IF97 state at each finite pressure/temperature pair."""
+    psia = np.atleast_1d(np.asarray(absolute_pressure, dtype=float))
+    out = np.full(len(psia), np.nan)
     if temp is None:
         good = np.isfinite(psia) & (psia >= 1) & (psia <= 3000)
-        out = np.full(len(psia), np.nan)
-        p0 = np.floor(psia[good])
-        if not good.any():
-            return out
-        out[good] = np.interp(
-            psia[good],
-            (a := np.unique(np.r_[p0, p0 + 1])),
-            [_steam_anchor(float(p), None) for p in a],
-        )
+        for index in np.flatnonzero(good):
+            out[index] = _steam_anchor(float(psia[index]), None)
         return out
-    tf = np.asarray(temp, dtype=float)
+    tf = np.atleast_1d(np.asarray(temp, dtype=float))
     good = (
         np.isfinite(psia)
         & np.isfinite(tf)
@@ -153,25 +147,10 @@ def _prop_via_grid(absolute_pressure, temp=None, *, liquid=False):
         & (tf >= 33)
         & (tf <= 1000)
     )
-    result = np.full(len(psia), np.nan)
-    if not good.any():
-        return result
-    p, t = psia[good], tf[good]
-    dp, dt = 2, 1
-    p0, t0 = np.maximum(1, np.floor(p / dp) * dp), np.floor(t / dt) * dt
-    pw, tw = (p - p0) / dp, (t - t0) / dt
     fun = _liquid_anchor if liquid else _steam_anchor
-    ys = []
-    for pp, tt in ((p0, t0), (p0 + dp, t0), (p0, t0 + dt), (p0 + dp, t0 + dt)):
-        pts, idx = np.unique(np.column_stack((pp, tt)), axis=0, return_inverse=True)
-        ys.append(np.array([fun(float(x), float(y)) for x, y in pts])[idx])
-    result[good] = (
-        (1 - pw) * (1 - tw) * ys[0]
-        + pw * (1 - tw) * ys[1]
-        + (1 - pw) * tw * ys[2]
-        + pw * tw * ys[3]
-    )
-    return result
+    for index in np.flatnonzero(good):
+        out[index] = fun(float(psia[index]), float(tf[index]))
+    return out
 
 
 def _scale(values, floor):
@@ -396,16 +375,22 @@ def analyze(data: pd.DataFrame, config: dict) -> tuple[pd.DataFrame, pd.DataFram
         max(1.0, 0.003 * float(d.loc[health, "gas_scfh"].median())) if health.any() else 1.0,
     )
     features_diagnostic = features.copy()
-    hydro_pressure = d.steam_psig + float(config.get("atmospheric_psia", 14.696))
-    feed_p = d.feedwater_psig + float(config.get("atmospheric_psia", 14.696))
+    atmosphere_psia = float(
+        config.get(
+            "atmospheric_psia",
+            float(ureg.Quantity(1.0, "atm").to("psi").magnitude),
+        )
+    )
+    hydro_pressure = d.steam_psig + atmosphere_psia
+    feed_p = d.feedwater_psig + atmosphere_psia
     feed_p = feed_p.where(
         feed_p.notna(), hydro_pressure + float(config.get("feedwater_pressure_margin_psi", 20.0))
     )
     wet = bool(config.get("superheated", False))
     if np.isfinite(hydro_pressure).any():
-        hsteam = _prop_via_grid(hydro_pressure, d.steam_f if wet else None)
-        hfw = _prop_via_grid(feed_p, d.feedwater_f, liquid=True)
-        hw_out = _prop_via_grid(feed_p, d.econ_water_out_f, liquid=True)
+        hsteam = _prop_exact(hydro_pressure, d.steam_f if wet else None)
+        hfw = _prop_exact(feed_p, d.feedwater_f, liquid=True)
+        hw_out = _prop_exact(feed_p, d.econ_water_out_f, liquid=True)
     else:
         hsteam = hfw = hw_out = np.full(len(d), np.nan)
     # klb/h x Btu/lb divided by 1,000 = MMBtu/h.
@@ -414,7 +399,7 @@ def analyze(data: pd.DataFrame, config: dict) -> tuple[pd.DataFrame, pd.DataFram
     d["boiler_boundary_blowdown_mmbtu_h"] = np.nan
     # Saturated blowdown enthalpy uses the saturated-liquid branch, not feedwater temperature.
     if np.isfinite(hydro_pressure).any():
-        valid_h = hydro_pressure.where(hydro_pressure.between(1, 3000)).round(1)
+        valid_h = hydro_pressure.where(hydro_pressure.between(1, 3000))
         hblow = valid_h.map(
             {p: saturated_liquid_btu_lb(float(p)) for p in valid_h.dropna().unique()}
         )

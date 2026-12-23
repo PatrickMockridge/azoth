@@ -21,7 +21,7 @@ import csv
 from pathlib import Path
 
 from .isa import ISA_FUNCTIONS, ISA_MEASURED, parse_isa_tag
-from .model import Item, PidModel
+from .model import Item, PidModel, status_of
 from .profile import Profile, format_size
 from .sheets import SheetView, split
 
@@ -54,6 +54,8 @@ HEADERS: dict[str, list[str]] = {
         "Driver",
         "Contents",
         "Sheet",
+        "Status",
+        "Origin",
     ],
     "line": [
         "Line number",
@@ -70,6 +72,8 @@ HEADERS: dict[str, list[str]] = {
         "To",
         "Sheets",
         "Notes",
+        "Status",
+        "Origin",
     ],
     "instrument": [
         "Tag",
@@ -95,6 +99,7 @@ HEADERS: dict[str, list[str]] = {
         "SIS",
         "On",
         "Origin",
+        "Status",
         "Sheet",
     ],
     "connector": [
@@ -122,6 +127,8 @@ FIELDS: dict[str, list[str]] = {
         "driver",
         "contents",
         "sheet",
+        "status",
+        "origin",
     ],
     "line": [
         "line_number",
@@ -138,6 +145,8 @@ FIELDS: dict[str, list[str]] = {
         "to",
         "sheets",
         "notes",
+        "status",
+        "origin",
     ],
     "instrument": [
         "tag",
@@ -163,6 +172,7 @@ FIELDS: dict[str, list[str]] = {
         "sis",
         "on",
         "origin",
+        "status",
         "sheet",
     ],
     "connector": [
@@ -222,6 +232,8 @@ def equipment_rows(model: PidModel, eq_sheet) -> list[dict]:
             "driver": e.driver or "",
             "contents": fluids.get(e.contents, e.contents or ""),
             "sheet": eq_sheet.get(e.tag, ""),
+            "status": status_of(e),
+            "origin": e.origin or "",
         }
         for e in model.equipment
     ]
@@ -248,6 +260,8 @@ def line_rows(model: PidModel, profile: Profile, line_sheets) -> list[dict]:
                 "to": _end_text(ln.to),
                 "sheets": ", ".join(line_sheets.get(ln.seq, [])),
                 "notes": "; ".join(ln.notes),
+                "status": status_of(ln),
+                "origin": ln.origin or "",
             }
         )
     return rows
@@ -321,6 +335,7 @@ def valve_rows(model: PidModel, line_sheets) -> list[dict]:
                     "sis": "yes" if it.sis else "",
                     "on": where,
                     "origin": it.origin or "",
+                    "status": status_of(it),
                     "sheet": sheet,
                 }
             )
@@ -337,6 +352,7 @@ def valve_rows(model: PidModel, line_sheets) -> list[dict]:
                     "sis": "",
                     "on": where,
                     "origin": it.origin or "",
+                    "status": status_of(it),
                     "sheet": sheet,
                 }
             )

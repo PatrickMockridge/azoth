@@ -3,7 +3,8 @@
 Every run writes the same structure (schema SCHEMA_VERSION). Optional values
 are absent in TOML rather than null; empty lists are written as empty arrays.
 Times are ISO 8601 with the data's UTC offset; there are no NaN or infinite
-numbers. The format is described in references/output_format.md.
+numbers. The format and its provenance record are described in
+``docs/src/architecture/plant-data.md``.
 """
 
 from __future__ import annotations
@@ -18,6 +19,7 @@ import numpy as np
 import pandas as pd
 
 from azoth._toml import dumps as _toml_dumps
+from azoth.plant_data.provenance import provenance as provenance_record
 
 from . import __version__
 
@@ -48,6 +50,7 @@ TOP_KEYS = (
     "schema_version",
     "tool",
     "version",
+    "provenance",
     "plant",
     "inputs",
     "model",
@@ -277,7 +280,7 @@ README_TXT = """Supporting files for the mass balance report
 Open ../mass_balance_report.html for the results. These files are for anyone
 who wants the numbers behind it, in Excel or in their own tools.
 
-results.toml                      Everything in the report, machine-readable (format: references/output_format.md in the skill)
+results.toml                      Everything in the report, machine-readable (format: docs/src/architecture/plant-data.md)
 results.xlsx                      The supporting tables as one workbook
 mass_balance_report.md            The report as Markdown
 chart_closure.png                 Each balance over time, with incidents shaded
@@ -370,6 +373,7 @@ def header(model: dict, history, tags, model_path) -> dict:
         "schema_version": SCHEMA_VERSION,
         "tool": TOOL,
         "version": __version__,
+        "provenance": provenance_record("mass_balance"),
         "plant": model.get("plant"),
         # paths as written in the model (relative to its folder), so results do not
         # carry the machine's folder layout; the checksums identify the files

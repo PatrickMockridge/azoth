@@ -140,6 +140,7 @@ def action_run(args: dict[str, Any]) -> dict[str, Any]:
         "markdown": str(md),
         "results": str(out / "supporting_files" / "results.toml"),
         "summary": summary,
+        "provenance": summary.get("provenance"),
     }
 
 
@@ -186,6 +187,7 @@ def action_boiler(args: dict[str, Any]) -> dict[str, Any]:
         "run_record": str(record_path),
         "headlines": output,
         "summary": record.get("summary", {}),
+        "provenance": record.get("provenance"),
     }
 
 

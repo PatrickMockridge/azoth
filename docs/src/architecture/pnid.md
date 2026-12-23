@@ -84,8 +84,10 @@ plus the equipment, line, instrument, valve and connector lists. A design model 
 seeded from an azoth flowsheet TOML: derived equipment and lines are marked
 `status = "derived"` with a `flowsheet:` origin, junction units are contracted into tees or
 inline valves, and a flowsheet's declared instruments and signals are reported as skipped
-rather than inventing a control philosophy. Mechanical fixes added by `elaborate` are
-marked `status = "proposed"`. `review` cuts vector close-up crops of native SVG sheets and
+rather than inventing a control philosophy. Seeded lines carry placeholder size, service,
+piping class, fluid and phase values with a placeholder note; the line, equipment and
+valve lists carry status and origin so a derived placeholder cannot read as authored data.
+Mechanical fixes added by `elaborate` are marked `status = "proposed"`. `review` cuts vector close-up crops of native SVG sheets and
 writes `review.toml` and `visual-review.toml`; `signoff` passes only when there are no
 blocking findings and every close-up is clean at its recorded hash. `gold` writes a
 knowledge-graph annotation for scoring a native round trip. The projection is one-way; the

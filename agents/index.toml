@@ -2423,7 +2423,7 @@ verification = "partially_verified"
 source_standard = "IAPWS (2007), Region 4"
 group = "core"
 lead = "azoth-lead-core"
-skills = []
+skills = ["azoth-boiler-audit"]
 
 [[id]]
 id = "eos.ideal_gas_cp"
@@ -5231,7 +5231,7 @@ verification = "partially_verified"
 source_standard = "Wagner, W.; Kretzschmar, H.-J. (2008); IAPWS (2007)"
 group = "core"
 lead = "azoth-lead-core"
-skills = []
+skills = ["azoth-boiler-audit", "azoth-mass-balance"]
 
 [[id]]
 id = "eos.wax_appearance_temperature"

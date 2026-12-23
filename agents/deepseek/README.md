@@ -128,9 +128,9 @@ be changed in the composer's model menu.
   question to a fidelity and an answer; `basis` records the consistency checks; a solver
   step needs a feasibility record. `fail` logs a failure, and three with one signature
   trip the path; `target` and `compare` record a supplied validation value and its spread
-  across at least two models. `azoth_calc` and `azoth_intake` results are checked
-  automatically for the numerical, validity and evidence signals; `trip` records any other
-  reason. A trip holds the calculation until `reopen` returns to the decision or `resolve`
+  across at least two models. `azoth_calc`, `azoth_intake`, `azoth_plant` and `azoth_pid` results are checked
+  automatically for the numerical, validity and evidence signals and for extension
+  provenance; `trip` records any other reason. A trip holds the calculation until `reopen` returns to the decision or `resolve`
   records evidence that the assumption survived. `permit` records an external bash
   calculation — command, scope, purpose and verification — and a matching command is
   refused until the user approves it. `risk` scores the five-factor scope risk and `signoff`

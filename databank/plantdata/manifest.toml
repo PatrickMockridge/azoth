@@ -1,9 +1,9 @@
 schema_version = 1
 
 [counts]
-files = 49
+files = 50
 adapted = 39
-new = 9
+new = 10
 licence_files = 1
 
 [[source]]
@@ -112,7 +112,7 @@ upstream = "skills/pid-to-kg/scripts/pidkg/models.py"
 kind = "adapted"
 licence = "MIT"
 modified = true
-sha256 = "bea059519937496042468e6cc1e08a236b390ff903504c312fc2ade44f270473"
+sha256 = "37bdf630e1db420c4c88af2dc72a2108bd7e4a6061c924c9ff72f47d6c141ebb"
 upstream_sha256 = "c00ce9e0ac5a275164bcc8f8362c59fa4450596e62f253bec499712bfbadc4ad"
 
 [[file]]
@@ -243,7 +243,7 @@ upstream = "skills/mass-balance/scripts/massbal/kg.py"
 kind = "adapted"
 licence = "MIT"
 modified = true
-sha256 = "1ef81d55b49958889676ff09dddc16e4f588c77b0145b7bc81b80520ae344501"
+sha256 = "43df2af07947d7f6e0b1a4f6dd50f5410f50f013cc3c94e045d52d69682762f1"
 upstream_sha256 = "cc7cc6046856b97108662eed94035b8546f8fccb10ebc6e9ec0f41fa76bf06e0"
 
 [[file]]
@@ -253,7 +253,7 @@ upstream = "skills/mass-balance/scripts/massbal/model.py"
 kind = "adapted"
 licence = "MIT"
 modified = true
-sha256 = "a32a0dbff1139fc62510d6bd6542e5827654e12ec69fcfe9a63d659aa455147f"
+sha256 = "4844ea0000e18b3be420c5d3964bb53e16774ef9bc4ddc277012c7cfb3c0b728"
 upstream_sha256 = "58a9b94891f08f1febe01f85c6dd62e46c40907262867ec205abcf5b015d9998"
 
 [[file]]
@@ -273,7 +273,7 @@ upstream = "skills/mass-balance/scripts/massbal/properties.py"
 kind = "adapted"
 licence = "MIT"
 modified = true
-sha256 = "1686611007fe5836b2b8e2187921edf8dcd1e9a1a4bff9e0f22fb7a55c2e484a"
+sha256 = "419719e47de01d852447bb1424297240f365c777a74a04a9a384d09be9be86bb"
 upstream_sha256 = "0125c74b7d30fb8fa0f5882b07faa04e6f722ceed49ee112c944f4af0bad2eb1"
 
 [[file]]
@@ -283,7 +283,7 @@ upstream = "skills/mass-balance/scripts/massbal/reconcile.py"
 kind = "adapted"
 licence = "MIT"
 modified = true
-sha256 = "af6ff58f6b0e57acdba9511a4819f388caec5b3bd89e06e335d7bef102a9234b"
+sha256 = "b5c8eb7c597cab11b9b22e266a702b49b9a7d3155c90afe629aab5f97eaa2b4c"
 upstream_sha256 = "5b7ca92960a283272e7c66189e172137072bf408545dfc01bcc08cfd334e54d9"
 
 [[file]]
@@ -303,7 +303,7 @@ upstream = "skills/mass-balance/scripts/massbal/result.py"
 kind = "adapted"
 licence = "MIT"
 modified = true
-sha256 = "6c30a3b5e2355c0764354fae05212527fe5e9c43c1c341cbf2ad48f488ea19b4"
+sha256 = "b5bab1795b53b5c174e3f83d5d3f531a53be7b167f41314cd174d0245a1155f1"
 upstream_sha256 = "f8634598e545c50718c1fcec05bdda0e23d2ee190506f458b41e7562bebada86"
 
 [[file]]
@@ -350,7 +350,7 @@ upstream = "skills/boiler-audit/scripts/boiler_audit/analysis.py"
 kind = "adapted"
 licence = "MIT"
 modified = true
-sha256 = "09044480781762bc3920812bd7ab939a6105c5a350aca5663baf40af35f03e21"
+sha256 = "06ab5281a8926f8604b94d1ccdfb62e4fe8c2874ec6ef428e0003d8b118eb8c5"
 upstream_sha256 = "c323aa9e970d84e470140d9ce654f5dd8a628f2c6218097a4c23b8631bf06a6c"
 
 [[file]]
@@ -370,7 +370,7 @@ upstream = "skills/boiler-audit/scripts/boiler_audit/cli.py"
 kind = "adapted"
 licence = "MIT"
 modified = true
-sha256 = "fc2cbc4724927089198b7c86574c130b25aed50fbd514820df18c3b96442b95f"
+sha256 = "5575ca401dffa1b3470b85504f44fb6e50d41470dabedeeec4dffb5c868a3fd2"
 upstream_sha256 = "986636474a525e26d2ff4013541c78818e53dc643d9167a7f21e380bcdfc2f0d"
 
 [[file]]
@@ -468,7 +468,7 @@ azoth = "python/src/azoth/plant_data/boiler/steam.py"
 kind = "new"
 licence = "AGPL-3.0-or-later"
 modified = true
-sha256 = "97a86a74c2e1e54fcee7fffb8930a1829a07fd8b65519d12e820892d09015d52"
+sha256 = "74d25e6de5e0ca558877eff25e377584c3c1c8317562f9b0f826f086f694cb66"
 
 [[file]]
 azoth = "python/src/azoth/plant_data/__init__.py"
@@ -496,7 +496,15 @@ azoth = "python/src/azoth/plant_data/bridge.py"
 kind = "new"
 licence = "AGPL-3.0-or-later"
 modified = true
-sha256 = "4819202c641cd8ab5d5e5c70415c71b6b7cc7364f66a4882413b12ec10469fce"
+sha256 = "33fd5bc32e3a607035e7ee952fe19f999563f860eb77e4fa978aef18d6e96818"
+
+
+[[file]]
+azoth = "python/src/azoth/plant_data/provenance.py"
+kind = "new"
+licence = "AGPL-3.0-or-later"
+modified = true
+sha256 = "85682b329c93809e7a0227457f1b9512044ec0e2ee9bc98a226ebd87cef72dbc"
 
 [[file]]
 azoth = "skills/plant-data/pid-to-knowledge-graph/SKILL.md"
@@ -515,7 +523,7 @@ upstream = "skills/mass-balance/SKILL.md"
 kind = "skill"
 licence = "MIT"
 modified = true
-sha256 = "43282f776341e4c6ac8c86c540cc7549760fbbdb530e90be4aff25198c1b5a4b"
+sha256 = "4467ad4ddaf626bd40333b91325f6fcb0092ce60a2e3aeec27ba17d6367ee438"
 upstream_sha256 = "e89408456c856cc2eec7854f6c90153b9bda5dd2cb720d2eb62bc1df4086d40c"
 
 [[file]]
@@ -525,5 +533,5 @@ upstream = "skills/boiler-audit/SKILL.md"
 kind = "skill"
 licence = "MIT"
 modified = true
-sha256 = "629e862ec6d02d6fb3a599478e82d8bee5804f41a8f07ba49101a4a676889665"
+sha256 = "68a2ceac2e7e2ee5245560fbec7614ade39496aa749dd696a3c5b24ef4bb0da8"
 upstream_sha256 = "44c0c3e6c2181b0d7d45a809cac63740d7c014c20f5d9806b8f7a33bbf8cf1ba"

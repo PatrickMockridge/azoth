@@ -104,7 +104,7 @@ class _Item(_Strict):
 
 class Equipment(_Item):
     kind: str = Field(
-        description="Vocabulary in references/ontology.md, e.g. 'tank', 'centrifugal_pump'."
+        description="Vocabulary in azoth.plant_data.kg.ontology, e.g. 'tank', 'centrifugal_pump'."
     )
     part_of: str | None = Field(
         None,
@@ -114,7 +114,7 @@ class Equipment(_Item):
 
 class Component(_Item):
     kind: str = Field(
-        description="Vocabulary in references/ontology.md, e.g. 'gate_valve', 'control_valve'."
+        description="Vocabulary in azoth.plant_data.kg.ontology, e.g. 'gate_valve', 'control_valve'."
     )
     actuator: (
         Literal["manual", "pneumatic", "electric", "hydraulic", "solenoid", "self", "none"] | None

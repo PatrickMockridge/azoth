@@ -620,3 +620,8 @@ def test_cli_simulate_and_audit_end_to_end(tmp_path: Path):
 
     record = tomllib.loads((out / "run_record.toml").read_text(encoding="utf-8"))
     assert record["input_name"] == "historian.csv"
+    assert record["provenance"]["kind"] == "application-extension"
+    assert record["provenance"]["registered_calculations"] == [
+        "eos.water_phase",
+        "eos.iapws_saturation_pressure",
+    ]

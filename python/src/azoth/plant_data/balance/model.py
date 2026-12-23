@@ -7,7 +7,7 @@ accuracy when the meter type is not on the drawing) is left as ``"TODO: ..."``
 strings for Claude to fill from the process description and confirm with the
 user. ``check_model`` refuses to run while any TODO remains.
 
-The full schema is documented in ``references/input_contract.md``.
+The full schema and its provenance are documented in ``azoth.plant_data.provenance`` and ``docs/src/architecture/plant-data.md``.
 """
 
 from __future__ import annotations

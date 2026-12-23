@@ -5,9 +5,13 @@ signed fuel gap, loss mechanisms, interval evidence, annual scenario and a manag
 USE WHEN: a boiler or boiler-plus-economizer historian export must be checked for excess
 fuel, excess air, poor economizer recovery, condensate or blowdown loss, or meter bias.
 
-This is a `hybrid` skill: the audit is azoth's own ported analysis and steam/water
-enthalpies come from azoth IF97 properties; it does not replace a combustion test, a
-meter calibration or an engineer's review.
+This is an application extension, not a NeqSim port or a registered azoth calculation:
+the efficiency, baseline and loss-screen methods are adapted from
+ScottDuncanAI/Boiler-Energy-Efficiency-Audit (MIT, pinned in
+`databank/plantdata/manifest.toml`). Steam and water states use the registered
+`eos.water_phase` and `eos.iapws_saturation_pressure` (IAPWS-IF97), and every run record
+carries an `application-extension` provenance block. It does not replace a combustion
+test, a meter calibration or an engineer's review.
 
 ## When to Use
 
