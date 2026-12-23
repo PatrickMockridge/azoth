@@ -10,8 +10,6 @@ tests hold the two together.
 
 from __future__ import annotations
 
-from azoth.intake.evidence import bounded_quote
-
 import json
 import tomllib
 from collections.abc import Mapping, Sequence
@@ -20,6 +18,7 @@ from pathlib import Path
 from typing import Any
 
 from azoth.core.errors import InvalidInputError
+from azoth.intake.evidence import bounded_quote
 
 SCHEMA = "azoth.intake/1"
 

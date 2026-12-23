@@ -36,6 +36,7 @@ import sys
 import tempfile
 import tomllib
 import uuid
+from collections.abc import Sequence
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from pathlib import Path
@@ -1214,8 +1215,10 @@ def _render_prompt(path: Path, values: dict[str, str], label: str) -> str:
 #: The authority boundary every preset carries. This is guidance, not a control: the tool
 #: grants and the reader/writer split are what make an injected instruction ineffective.
 EVIDENCE_POLICY = (
-    Path(__file__).resolve().parent.parent / "agents" / "policy" / "evidence.md"
-).read_text(encoding="utf-8").rstrip("\n")
+    (Path(__file__).resolve().parent.parent / "agents" / "policy" / "evidence.md")
+    .read_text(encoding="utf-8")
+    .rstrip("\n")
+)
 
 
 def _persona_text(text: str) -> dict[str, Any]:
