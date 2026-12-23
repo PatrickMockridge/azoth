@@ -68,6 +68,7 @@ def test_check_run_note_actions(tmp_path):
     assert ran["kind"] == "run" and ran["incidents"] == 0
     assert Path(ran["report"]).is_file()
     assert Path(ran["results"]).is_file()
+    assert ran["provenance"]["kind"] == "application-extension"
     noted = bridge.run("note", {"results": str(out), "text": "Planned rate change."})
     assert noted["kind"] == "note" and noted["notes"] == ["Planned rate change."]
     cleared = bridge.run("note", {"results": str(out), "clear": True})

@@ -5,7 +5,7 @@ Two other forms are accepted:
 
 * a GraphML file (any tool that writes the same node ``type`` and edge
   ``type`` attributes);
-* a hand-written ``topology.toml`` (see ``references/input_contract.md``), for
+* a hand-written ``topology.toml`` (schema in ``docs/src/architecture/plant-data.md``), for
   plants without a drawing.
 
 What comes out is a list of **streams**: material paths from one terminal

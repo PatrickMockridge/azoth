@@ -369,11 +369,13 @@ solver step also names the question it answers and carries a feasibility record:
 `beta -> 0/1`), `estimated_minutes`, the fallback and the success test. An estimate over
 the step's time box is refused unless `accept_overrun` records it.
 
-Every `azoth_calc` and `azoth_intake` result is checked. An error, a non-finite value,
-`converged: false`, or `SOLVER_NOT_CONVERGED`/`TRIVIAL_SOLUTION`/`FALLBACK_TO_INPUT`
-trips the chosen path; `OUT_OF_VALID_RANGE`/`RANGE_CHECK_SKIPPED`/`TRANSITIONAL_FLOW`
-trip a bound `any_warning` or `out_of_range` assumption; a refused intake or a hard gap is
-an evidence trip. Anything else is an explicit `trip` with one of the nine categories. A
+Every `azoth_calc`, `azoth_intake`, `azoth_plant` and `azoth_pid` result is checked. An
+error, a non-finite value, `converged: false`, or
+`SOLVER_NOT_CONVERGED`/`TRIVIAL_SOLUTION`/`FALLBACK_TO_INPUT` trips the chosen path;
+`OUT_OF_VALID_RANGE`/`RANGE_CHECK_SKIPPED`/`TRANSITIONAL_FLOW` trip a bound `any_warning` or
+`out_of_range` assumption; a refused intake or a hard gap is an evidence trip;
+`azoth_plant` application-extension provenance and `azoth_pid` check errors are surfaced as
+evidence notices and can falsify an `any_warning` assumption. Anything else is an explicit `trip` with one of the nine categories. A
 trip holds the calculation and returns to the owning decision: `reopen` clears the choice
 and marks its descendants and dependent steps stale; `resolve` records evidence that the
 assumption survived. A root trip returns the whole plan to concept selection.

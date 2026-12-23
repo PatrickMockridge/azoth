@@ -219,6 +219,11 @@ CLOSE_OUT: tuple[Command, ...] = (
         SCRIPT,
         "python tools/check_plantdata_manifest.py",
     ),
+    Command(
+        "the plant-data numeric paths and extension provenance",
+        SCRIPT,
+        "python tools/check_plantdata_provenance.py",
+    ),
     Command("the guard theorems' ownership", SCRIPT, "python tools/check_guards.py"),
     Command("the pages against the Lean tree", SCRIPT, "python tools/audit_lean_claims.py --check"),
     # `.venv/bin/` is rewritten to this box's venv by `render`, so the command reads as CI

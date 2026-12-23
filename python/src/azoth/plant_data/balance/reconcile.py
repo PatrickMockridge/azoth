@@ -1,6 +1,6 @@
 """Data reconciliation and gross error detection.
 
-Methods (see ``references/methods.md`` for the maths and sources):
+Methods (see ``azoth.plant_data.provenance.MASS_BALANCE`` for the citations):
 
 * **Reconciliation**: weighted least squares adjustment of the measurements so that
   every constraint holds exactly, solved by successive linearisation for the

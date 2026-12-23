@@ -48,6 +48,20 @@ def test_linear_relation():
     assert float(rho) == pytest.approx(1510.9, abs=0.5)
 
 
+def test_density_relations_refuse_missing_parameters_and_out_of_domain():
+    with pytest.raises(ValueError, match="requires parameters"):
+        density("linear_wT", 0.5, 20.0, {"a": 1000, "b": 1100})
+    with pytest.raises(ValueError, match="outside"):
+        density("water", 0.0, 151.0)
+    with pytest.raises(ValueError, match="outside"):
+        density(
+            "table",
+            1.5,
+            20.0,
+            {"w": [0.0, 1.0], "T": [10.0, 30.0], "rho": [[1000.0, 999.0], [1100.0, 1098.0]]},
+        )
+
+
 def test_long_data_is_not_interpolated_across_bad_quality(tmp_path):
     t = pd.date_range("2025-01-01", periods=5, freq="10min", tz="UTC")
     df = pd.DataFrame(
@@ -198,6 +212,8 @@ def test_results_toml_has_the_fixed_format(tmp_path):
     fmt.validate(r)
     assert r["schema_version"] == fmt.SCHEMA_VERSION and r["tool"] == "mass-balance"
     assert set(fmt.TOP_KEYS) <= set(r)
+    assert r["provenance"]["kind"] == "application-extension"
+    assert r["provenance"]["registered_calculations"] == ["eos.water_phase"]
     assert r["model"]["plant"] == m["plant"] and r["inputs"]["history_sha256"]
     assert r["summary"]["incidents"] == 1
     f = r["findings"][0]

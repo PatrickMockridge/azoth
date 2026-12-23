@@ -28,6 +28,7 @@ def test_demo_seed_derives_process_equipment_and_lines():
     for line in model.lines:
         assert line.status == "derived"
         assert line.origin.startswith("flowsheet:")
+        assert any("placeholder" in note for note in line.notes)
     assert any("placeholder" in hold for hold in model.holds)
     # The seeded model is valid and projects to a native sheet.
     document = tomllib.loads(project_model(model))

@@ -48,8 +48,10 @@ assumption register.
   and sheet-numbering checks. The native DEXPI writer is the exchange path; the design
   engine has no separate renderer or DEXPI writer.
 - When seeded from a flowsheet, a design TOML whose equipment, lines and contracted
-  junctions are marked `status = "derived"` with `origin = "flowsheet:<id>"`; elapsed
-  instruments, loops and signals are reported as skipped rather than invented.
+  junctions are marked `status = "derived"` with `origin = "flowsheet:<id>"`; seeded
+  lines carry placeholder size, service, piping class, fluid and phase values and a
+  placeholder note, and are listed with their status and origin. Elapsed instruments,
+  loops and signals are reported as skipped rather than invented.
 - A visual-review folder from `review` (`review.toml`, `visual-review.toml`,
   `summary.md` and vector close-up SVGs; PNG overviews only when a rasteriser is
   installed), with `signoff` passing only when there are no blocking findings and every

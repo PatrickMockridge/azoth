@@ -386,6 +386,10 @@ class _Seed:
                     to=self._design_endpoint(str(edge["to"])),
                     items=list(edge.get("items") or []),
                     sheet=self.sheet_no,
+                    notes=[
+                        "seeded placeholder values: size, service, piping class, fluid and phase "
+                        "must be completed by the engineer"
+                    ],
                     origin=str(edge.get("origin") or "flowsheet:line"),
                     status="derived",
                 )

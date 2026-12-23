@@ -560,6 +560,115 @@ test('non-finite and converged:false are numerical signals, a declared skip is n
   assert.deepEqual(failed.map((signal) => signal.signal), ['error'])
 })
 
+test('plant extension provenance and design check errors are guarded signals', async () => {
+  const ext = internals.evaluateExtension(
+    {
+      isError: false,
+      value: {
+        kind: 'run',
+        provenance: {
+          kind: 'application-extension',
+          port_status: 'not a NeqSim port; not a registered azoth calculation',
+          registered_calculations: ['eos.water_phase'],
+        },
+      },
+    },
+    'azoth_plant',
+  )
+  assert.equal(ext.length, 1)
+  assert.equal(ext[0].signal, 'APPLICATION_EXTENSION')
+  assert.equal(ext[0].category, 'evidence')
+  assert.match(ext[0].evidence, /application extension/)
+  const failed = internals.evaluateExtension(
+    { isError: true, error: { message: 'boom' } },
+    'azoth_plant',
+  )
+  assert.equal(failed[0].kind, 'error')
+  assert.equal(failed[0].category, 'evidence')
+  const design = internals.evaluateExtension(
+    { isError: false, value: { kind: 'check', ok: false, errors: 2 } },
+    'azoth_pid',
+  )
+  assert.equal(design[0].signal, 'DESIGN_CHECK_ERRORS')
+  assert.equal(design[0].category, 'evidence')
+})
+
+test('a plant extension result is noted and falsifies an any_warning assumption', async () => {
+  const h = harness()
+  const s = session()
+  await plan(h.tools, s, {
+    action: 'open',
+    problem: 'reconcile a historian mass balance',
+    criteria: ['accuracy'],
+    candidates: [
+      {
+        id: 'C1',
+        path: 'run the plant-data extension',
+        cost: 'low',
+        assumptions: [
+          {
+            id: 'A1',
+            text: 'the plant-data result is a ported azoth calculation',
+            category: 'evidence',
+            falsifier: 'any_warning',
+            calc: '*',
+          },
+        ],
+      },
+      {
+        id: 'C2',
+        path: 'do nothing',
+        cost: 'none',
+        assumptions: [
+          {
+            id: 'A2',
+            text: 'no reconciliation is needed',
+            category: 'requirement',
+            falsifier: 'manual',
+          },
+        ],
+      },
+    ],
+  })
+  await plan(h.tools, s, {
+    action: 'choose',
+    decision: 'D1',
+    candidate: 'C1',
+    rationale: 'the plant-data extension is the available route',
+  })
+  const exec = {
+    name: 'azoth_plant',
+    arguments: { action: 'run' },
+    callId: `plant-${++callId}`,
+    agent: { session: s },
+  }
+  const result = {
+    isError: false,
+    value: {
+      kind: 'run',
+      provenance: {
+        kind: 'application-extension',
+        port_status: 'not a NeqSim port; not a registered azoth calculation',
+        registered_calculations: ['eos.water_phase'],
+      },
+    },
+    content: [{ type: 'text', text: 'plant result' }],
+  }
+  const execute = h.handlers.get('tools/execute')[0]
+  await execute(exec, async () => result)
+  const post = h.handlers.get('tools/post-execute')[0]
+  const decision = await post(exec, result, async () => ({
+    kind: 'accept',
+    content: result.content,
+  }))
+  const text = decision.content.map((block) => block.text).join('\n')
+  assert.match(text, /application extension/)
+  const trips = internals.holdingTrips(internals.planFor(s))
+  assert.equal(trips.length, 1)
+  assert.equal(trips[0].signal, 'APPLICATION_EXTENSION')
+  assert.equal(trips[0].category, 'evidence')
+})
+
 test('an intake refusal is an evidence signal on either tool', async () => {
   const h = harness()
   const s = session()

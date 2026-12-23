@@ -195,7 +195,7 @@ Every registered calculation and model, grouped by namespace, with what it is fo
 | [`eos.hydrogen_conductivity`](../eos/hydrogen_conductivity.md) | Normal-hydrogen thermal conductivity from the class's NIST-fitted cubic plus a density correction. Use it for pure hydrogen. | `partially_verified` | — |
 | [`eos.hydrogen_phase`](../eos/hydrogen_phase.md) | Hydrogen reference phase state | `partially_verified` | — |
 | [`eos.iapws_henry_law`](../eos/iapws_henry_law.md) | Henry constant of a gas in water from the IAPWS guideline. Use it for aqueous absorption and stripping screening. | `partially_verified` | — |
-| [`eos.iapws_saturation_pressure`](../eos/iapws_saturation_pressure.md) | Saturation pressure of water from the IAPWS-IF97 Region 4 formulation. Use it for steam, water and humid-gas calculations where an accurate water vapour pressure is needed. | `partially_verified` | — |
+| [`eos.iapws_saturation_pressure`](../eos/iapws_saturation_pressure.md) | Saturation pressure of water from the IAPWS-IF97 Region 4 formulation. Use it for steam, water and humid-gas calculations where an accurate water vapour pressure is needed. | `partially_verified` | `azoth-boiler-audit` |
 | [`eos.ideal_gas_cp`](../eos/ideal_gas_cp.md) | Ideal-gas heat capacity from a polynomial in temperature. Use it for gas duty and heat-exchanger screening. | `partially_verified` | `azoth-eos-enthalpy` |
 | [`eos.interface_properties`](../eos/interface_properties.md) | Interface tension by NeqSim's phase-pair dispatch | `partially_verified` | — |
 | [`eos.ionic_aqueous_phase_equilibrium`](../eos/ionic_aqueous_phase_equilibrium.md) | Ionic aqueous phase selection | `partially_verified` | — |
@@ -411,7 +411,7 @@ Every registered calculation and model, grouped by namespace, with what it is fo
 | [`eos.water_dew_point_line`](../eos/water_dew_point_line.md) | Water dew-point line against pressure | `partially_verified` | — |
 | [`eos.water_dew_point_multiphase`](../eos/water_dew_point_multiphase.md) | Water dew-point temperature, bracketed on a multiphase flash | `partially_verified` | — |
 | [`eos.water_dew_point_temperature`](../eos/water_dew_point_temperature.md) | Water dew-point temperature | `partially_verified` | — |
-| [`eos.water_phase`](../eos/water_phase.md) | Water reference phase state | `partially_verified` | — |
+| [`eos.water_phase`](../eos/water_phase.md) | Water reference phase state | `partially_verified` | `azoth-boiler-audit`, `azoth-mass-balance` |
 | [`eos.wax_appearance_temperature`](../eos/wax_appearance_temperature.md) | Wax appearance temperature from a bracket of flashes | `partially_verified` | — |
 | [`eos.wax_fraction_curve`](../eos/wax_fraction_curve.md) | Wax mass fraction against temperature | `partially_verified` | — |
 | [`eos.wax_solid_fugacity`](../eos/wax_solid_fugacity.md) | Wax solid fugacity coefficient from fusion properties and heat capacity. Use it for wax-appearance and solid-formation screening. | `partially_verified` | `azoth-wax-margin-check` |

@@ -2194,6 +2194,53 @@ function evaluateIntake(result) {
   ]
 }
 
+function evaluateExtension(result, toolName) {
+  if (!result || result.isError) {
+    return [
+      {
+        kind: 'error',
+        signal: 'error',
+        category: 'evidence',
+        hard: true,
+        evidence: result?.error?.message
+          ? String(result.error.message).slice(0, 500)
+          : `${toolName} failed`,
+        detail: { tool: toolName, type: result?.error?.type ?? 'error' },
+      },
+    ]
+  }
+  const value = result.value ?? {}
+  const signals = []
+  if (toolName === 'azoth_plant' && value.provenance?.kind === 'application-extension') {
+    const registered = Array.isArray(value.provenance.registered_calculations)
+      ? value.provenance.registered_calculations.join(', ')
+      : ''
+    signals.push({
+      kind: 'code',
+      signal: 'APPLICATION_EXTENSION',
+      category: 'evidence',
+      hard: false,
+      evidence:
+        `azoth_plant result is an application extension (${value.provenance.port_status ?? 'not a NeqSim port'})` +
+        `${registered ? `; registered calculations used: ${registered}` : ''}`,
+      codes: ['APPLICATION_EXTENSION'],
+      detail: { tool: toolName, kind: value.kind ?? null, registered: registered || null },
+    })
+  }
+  if (toolName === 'azoth_pid' && value.kind === 'check' && value.ok === false) {
+    signals.push({
+      kind: 'code',
+      signal: 'DESIGN_CHECK_ERRORS',
+      category: 'evidence',
+      hard: false,
+      evidence: `P&ID check reported ${value.errors ?? 0} error(s)`,
+      codes: ['DESIGN_CHECK_ERRORS'],
+      detail: { tool: toolName, kind: value.kind, errors: value.errors ?? null },
+    })
+  }
+  return signals
+}
+
 function walk(value, visit, state) {
   if (state.nodes <= 0 || state.depth > 32) return
   state.nodes -= 1
@@ -4915,7 +4962,11 @@ export function apply(ctx, config = {}) {
   const cfg = normalizeConfig(config)
   const bodyRan = new WeakSet()
 
-  const watched = (toolName) => toolName === 'azoth_calc' || toolName === 'azoth_intake'
+  const watched = (toolName) =>
+    toolName === 'azoth_calc' ||
+    toolName === 'azoth_intake' ||
+    toolName === 'azoth_plant' ||
+    toolName === 'azoth_pid'
 
   ctx.tools.register({
     name: 'azoth_plan',
@@ -4923,7 +4974,8 @@ export function apply(ctx, config = {}) {
       'Record a multi-step calculation plan as a decision tree. open the concept decision with ' +
       'at least two candidate paths and the assumptions each rests on; choose one; add a ' +
       'subordinate decision when a later choice matters; step records ordered work. Automatic ' +
-      'checks watch azoth_calc and azoth_intake for numerical, validity and evidence failures. ' +
+      'checks watch azoth_calc, azoth_intake, azoth_plant and azoth_pid for numerical, validity, ' +
+      'evidence failures and application-extension provenance. ' +
       'For any other reason — a model outside its physical basis, a balance that does not close, ' +
       'a changed requirement, a budget overrun, judgement — call trip with the category and ' +
       'evidence. When a missing capability or a limit blocks a primary question, call dispense ' +
@@ -5546,12 +5598,22 @@ export function apply(ctx, config = {}) {
       if (!state) return decision
       let signals = []
       try {
-        signals = exec.name === 'azoth_calc' ? evaluateCalc(result, cfg) : evaluateIntake(result)
+        signals =
+          exec.name === 'azoth_calc'
+            ? evaluateCalc(result, cfg)
+            : exec.name === 'azoth_intake'
+              ? evaluateIntake(result)
+              : evaluateExtension(result, exec.name)
       } catch (error) {
         ctx.logger?.warn?.(`azoth-plan: cannot evaluate result: ${String(error)}`)
         return decision
       }
-      const calcId = result?.value?.id ?? exec.arguments?.id ?? null
+      const calcId =
+        exec.name === 'azoth_calc'
+          ? (result?.value?.id ?? exec.arguments?.id ?? null)
+          : exec.name === 'azoth_intake'
+            ? null
+            : exec.name
       const outcome = applySignals(state, signals, {
         calcId,
         callId: exec.callId ?? null,
@@ -5572,7 +5634,11 @@ export function apply(ctx, config = {}) {
         if (state.calcLog.length > 100) state.calcLog = state.calcLog.slice(-100)
       }
       const sections = []
+      const notices = signals
+        .filter((signal) => signal.signal === 'APPLICATION_EXTENSION' || signal.signal === 'DESIGN_CHECK_ERRORS')
+        .map((signal) => signal.evidence)
       if (outcome.trips.length) sections.push(tripBanner(outcome.trips))
+      if (notices.length) sections.push(`PLAN NOTE: ${notices.join('; ')}`)
       if (active.length) sections.push(dispensationBanner(active))
       const checkpoint = exec.name === 'azoth_calc' ? checkpointBanner(state, cfg) : ''
       if (checkpoint) sections.push(checkpoint)
@@ -5718,6 +5784,7 @@ export const internals = {
   reduce,
   evaluateCalc,
   evaluateIntake,
+  evaluateExtension,
   applySignals,
   falsifierMatches,
   holdReason,

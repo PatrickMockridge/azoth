@@ -5,9 +5,14 @@ balances, detect meter bias and real losses, and write a report with actions.
 USE WHEN: historian data must be reconciled around equipment or plant envelopes, a meter
 bias or unmetered loss must be distinguished, or a mass balance report is needed.
 
-This is a `hybrid` skill: the statistical reconciliation is azoth's own implementation and
-unit and water-density conversions use azoth; it is not a substitute for field
-confirmation or a calibrated flow-meter audit.
+This is an application extension, not a NeqSim port or a registered azoth calculation:
+the statistical reconciliation and detection methods are adapted from
+ScottDuncanAI/mass-balance-skill (MIT, pinned in `databank/plantdata/manifest.toml`) and
+cite Crowe (1986), Narasimhan and Jordache (2000) and Narasimhan and Mah (1987). Unit
+conversion uses azoth's unit registry and the pure-water density table is derived from
+the registered `eos.water_phase`; every `results.toml` carries an `application-extension`
+provenance block. It is not a substitute for field confirmation or a calibrated
+flow-meter audit.
 
 ## When to Use
 

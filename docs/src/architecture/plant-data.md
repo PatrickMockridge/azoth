@@ -4,6 +4,13 @@
 historian mass-balance reconciliation and a boiler energy-efficiency audit. The canonical
 data is TOML in every case; CSV, XLSX, SQLite, charts and HTML are derived outputs.
 
+The mass-balance and boiler methods are **application extensions**, not NeqSim ports and
+not registered azoth calculations. Every result and run record carries a `provenance`
+block saying so, naming its method references and the registered calculations it uses
+(`eos.water_phase` and `eos.iapws_saturation_pressure`). See the
+[provenance review](./provenance-review-198-200.md) for the findings and the extension
+register.
+
 ## Why TOML
 
 The model, the graph, the results and the run record are read by people and by tools. A
@@ -45,7 +52,9 @@ reports) can always be rebuilt from its TOML source.
   breaks, closes the balances in a normal-operation baseline, reconciles flows by weighted
   least squares against stated meter accuracies, detects changes, compares hypotheses by
   likelihood ratio and distinguishes a meter bias from a real loss where valve and utility
-  evidence allows.
+  evidence allows. The statistical method is an application extension (Crowe 1986;
+  Narasimhan and Jordache 2000; Narasimhan and Mah 1987), not a NeqSim port; density
+  relations refuse missing parameters and out-of-domain inputs.
 - `results.toml` is canonical (`supporting_files/results.toml`); the HTML report, Markdown,
   XLSX workbook, CSV tables and charts are derived. `note` appends an engineer's note and
   re-renders the report. Unit conversion uses azoth's unit registry and water density uses
@@ -57,7 +66,9 @@ reports) can always be rebuilt from its TOML source.
 economizer historian export against a reviewed TOML configuration:
 
 - direct efficiency on the gross and net-delivery boundaries, with steam and water
-  enthalpies from azoth IF97 properties;
+  states from the registered `eos.water_phase` and `eos.iapws_saturation_pressure`
+  calculations (IAPWS-IF97); the efficiency and loss method itself is an application
+  extension, not a NeqSim port;
 - matched-load normal references from the healthy baseline and evidence screens for excess
   air, economizer recovery loss, condensate loss, blowdown and gas-meter bias;
 - findings written as CSV with interval evidence, and a canonical `run_record.toml` with
