@@ -74,7 +74,7 @@ def test_render_extra_carries_the_harness_invocation_fields() -> None:
 
 
 def test_an_export_is_verified_against_its_manifest(tmp_path: Path) -> None:
-    from export_skills import verify  # type: ignore[import-not-found]
+    from export_skills import verify
 
     subprocess.run(
         [sys.executable, str(TOOL), "--target", "claude", "--root", str(tmp_path)],
