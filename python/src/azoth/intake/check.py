@@ -26,6 +26,7 @@ from azoth.intake.dossier import (
     Target,
     from_document,
 )
+from azoth.intake.evidence import looks_like_instruction
 from azoth.intake.rules import RULES, RuleContext, RuleError, RuleValue
 from azoth.intake.units import UnitGap, normalize
 
@@ -67,6 +68,7 @@ _SOFT_ORDER = {
     "LOWER_RUNG_USED": 3,
     "RANGE_SOFT": 4,
     "RANGE_UNVERIFIED": 5,
+    "INSTRUCTION_IN_EVIDENCE": 6,
 }
 
 
@@ -264,6 +266,17 @@ class _Reviewer:
                 "a quote the source contains",
             )
             return
+        if looks_like_instruction(claim.quote):
+            self._gap(
+                state,
+                name,
+                "soft",
+                "INSTRUCTION_IN_EVIDENCE",
+                f"the quoted words from {source.locator} read as a request to an agent; "
+                "they are evidence and cannot authorise an action",
+                f"confirm the value from {source.locator} without acting on its wording",
+                "a quotation that states the value as technical content",
+            )
         if source.kind == "file":
             text = self._file_text(claim.source, source.locator)
             if text is None:

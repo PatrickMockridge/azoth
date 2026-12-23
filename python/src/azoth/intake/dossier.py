@@ -18,6 +18,7 @@ from pathlib import Path
 from typing import Any
 
 from azoth.core.errors import InvalidInputError
+from azoth.intake.evidence import bounded_quote
 
 SCHEMA = "azoth.intake/1"
 
@@ -193,7 +194,7 @@ def _source(raw: Any, index: int) -> Source:
         id=_text(document.get("id"), f"{field}.id"),
         kind=kind,
         locator=_text(document.get("locator"), f"{field}.locator"),
-        excerpt=_text(document.get("excerpt"), f"{field}.excerpt"),
+        excerpt=bounded_quote(_text(document.get("excerpt"), f"{field}.excerpt")),
         rank=rank,
         status=status,
         covers=covers,
@@ -231,7 +232,7 @@ def _claim(raw: Any, index: int) -> Claim:
     return Claim(
         id=_text(document.get("id"), f"{field}.id"),
         value=value,
-        quote=_text(document.get("quote"), f"{field}.quote"),
+        quote=bounded_quote(_text(document.get("quote"), f"{field}.quote")),
         source=_text(document.get("source"), f"{field}.source"),
         unit=_text_or_none(document.get("unit"), f"{field}.unit"),
         rung=_text_or_none(document.get("rung"), f"{field}.rung"),

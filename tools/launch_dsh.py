@@ -36,6 +36,7 @@ import sys
 import tempfile
 import tomllib
 import uuid
+from collections.abc import Sequence
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from pathlib import Path
@@ -767,6 +768,7 @@ class SkillMeta:
     basis: str
     domain: str
     path: Path
+    untrusted_inputs: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -856,7 +858,10 @@ def _skill_meta(root: Path, entry: dict[str, Any]) -> SkillMeta:
     path = root / str(entry.get("path", ""))
     if not path.is_file():
         raise SystemExit(f"launch_dsh: skill {name!r} body {path} is missing")
-    return SkillMeta(name, description, basis, _skill_domain(entry), path)
+    access = entry.get("access") or {}
+    inputs = access.get("untrusted_inputs") if isinstance(access, dict) else None
+    untrusted = tuple(str(item) for item in inputs) if isinstance(inputs, list) else ()
+    return SkillMeta(name, description, basis, _skill_domain(entry), path, untrusted)
 
 
 def _named_preset(config: dict[str, Any], slug: str) -> dict[str, Any]:
@@ -1207,11 +1212,20 @@ def _render_prompt(path: Path, values: dict[str, str], label: str) -> str:
     return rendered.rstrip("\n")
 
 
+#: The authority boundary every preset carries. This is guidance, not a control: the tool
+#: grants and the reader/writer split are what make an injected instruction ineffective.
+EVIDENCE_POLICY = (
+    (Path(__file__).resolve().parent.parent / "agents" / "policy" / "evidence.md")
+    .read_text(encoding="utf-8")
+    .rstrip("\n")
+)
+
+
 def _persona_text(text: str) -> dict[str, Any]:
     return {
         "id": "persona",
         "name": "@deepseek-ai/dsh-persona",
-        "config": {"prefix": text, "suffix": ""},
+        "config": {"prefix": f"{text.rstrip()}\n\n{EVIDENCE_POLICY}", "suffix": ""},
     }
 
 
@@ -1691,6 +1705,16 @@ def _scope_config(args: argparse.Namespace, preset_id: str) -> dict[str, Any]:
     }
 
 
+def _reads_untrusted(skills: Sequence[SkillMeta]) -> bool:
+    """A preset that loads a reader skill gets no shell, even in a writable session.
+
+    The document it parses cannot ask the role to run a command because the role has no
+    tool that runs one. File writes remain governed by the session mode; a reader is run
+    in a read-only session when the work allows it.
+    """
+    return any(skill.untrusted_inputs for skill in skills)
+
+
 def _preset_plugins(
     config: dict[str, Any],
     prompt: str,
@@ -1827,7 +1851,12 @@ def _lead_preset(
         "skills_ids": ", ".join(skill.name for skill in lead.skills),
     }
     prompt = _render_prompt(lead.prompt, values, f"[hierarchy.groups.{lead.slug}].prompt")
-    plugins = _preset_plugins(config, prompt, _scope_config(args, lead.preset_id))
+    plugins = _preset_plugins(
+        config,
+        prompt,
+        _scope_config(args, lead.preset_id),
+        read_only=_reads_untrusted(lead.skills),
+    )
     plugins.extend(
         _delegation_plugins(
             [skill.name for skill in lead.skills], lead.skills[0].name, plan.max_depth
@@ -1868,7 +1897,12 @@ def _specialist_preset(
             "order": order,
             "name": skill.name,
             "description": _capped(skill.description),
-            "plugins": _preset_plugins(config, prompt, _scope_config(args, skill.name)),
+            "plugins": _preset_plugins(
+                config,
+                prompt,
+                _scope_config(args, skill.name),
+                read_only=_reads_untrusted((skill,)),
+            ),
         },
     }
 
@@ -1886,7 +1920,12 @@ def _reviewer_preset(
             "order": plan.reviewer_order,
             "name": "Reviewer",
             "description": "Verify units, provenance and claims independently.",
-            "plugins": _preset_plugins(config, prompt, _scope_config(args, plan.reviewer_id)),
+            "plugins": _preset_plugins(
+                config,
+                prompt,
+                _scope_config(args, plan.reviewer_id),
+                read_only=_reads_untrusted(plan.reviewer_skills),
+            ),
         },
     }
 

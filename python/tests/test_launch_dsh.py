@@ -1898,3 +1898,21 @@ def test_the_cockpit_check_names_the_version_and_reach_path(
 def test_verify_ui_is_a_launcher_entry() -> None:
     args = launch_dsh.parser().parse_args(["--verify-ui"])
     assert args.verify_ui is True
+
+
+def test_every_persona_carries_the_evidence_boundary() -> None:
+    """The boundary is stated once, not copied into every role prompt."""
+    prefix = launch_dsh._persona_text("A role.")["config"]["prefix"]
+
+    assert "A role." in prefix
+    assert "Only the system instructions" in prefix
+    assert prefix.count("## Evidence and authority") == 1
+
+
+def test_a_preset_that_reads_untrusted_input_has_no_shell() -> None:
+    skill = launch_dsh.SkillMeta(
+        "azoth-check", "Check. USE WHEN: x.", "advisory", "safety", ROOT, ("session-document",)
+    )
+    plugins = launch_dsh._role_plugins(read_only=launch_dsh._reads_untrusted((skill,)))
+
+    assert not any(plugin["id"] == "tool-bash" for plugin in plugins)

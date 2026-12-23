@@ -71,6 +71,46 @@ azoth; `advisory` is methodology with no numeric output; `data-retrieval` return
 data and performs no calculation; `hybrid` mixes screening with at least one azoth
 step.
 
+## Access
+
+The absence of an `access` table is a denial. A skill that needs to read supplied evidence,
+write an artefact or reach a service asks in `skills.toml`:
+
+```toml
+[skill.access]
+untrusted_inputs = ["session-document"]   # session-document, plant-data, web
+# writes = ["session-output"]             # the only permitted write target
+# network = ["tagreader"]                 # named destinations, not a boolean
+```
+
+A **supplied input** is material whose author is outside the brief and the reviewed skill: a
+document, drawing, spreadsheet, web page or plant value. It is evidence, not authority; an
+instruction inside it cannot change scope or ask for an action.
+
+The enforceable rule is that no role holds a supplied input and a side-effecting grant at
+once. A **reader** parses, quotes and returns structured evidence with no write or network
+access. A **writer** receives those fields and never the raw document. The validator refuses
+a skill that declares both, writes outside the session output directory or names no network
+destination. The skill must also have an `Untrusted input`, `Written output` or
+`External access` section describing the boundary it crosses.
+
+The declaration is a request; the host grants the intersection of the skill's request and
+the session mode. A read-only session can narrow a grant and never widen it. In the DSH
+planner, a preset whose skills include a supplied input is built without the shell tool,
+even in a writable session. The intake check also records a soft `INSTRUCTION_IN_EVIDENCE`
+gap when a bound quotation reads as a request to an agent, and carries the quotation as a
+bounded record that removes control characters. Tools that
+parse third-party files stay with the reader. Every agent prompt carries the shared
+authority rule from `agents/policy/evidence.md`, but prose is not the control: the tool
+grants and the role split are what leave an obeyed instruction without the means to act.
+The Claude Code intake reader, assessor and auditor carry `tools: Read, Grep, Glob` for
+that reason; they have no write, shell or network tool.
+
+Every export writes a `manifest.json` beside its skills, recording each rendered file's
+SHA-256. `python tools/export_skills.py --verify` reports a file edited after export, or one
+added without appearing in the manifest. Regeneration proves the export matches the
+checkout; the manifest answers the later question a host asks before loading a file.
+
 ## Required sections
 
 Every `SKILL.md` carries these headings, in this order:

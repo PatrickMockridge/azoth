@@ -183,3 +183,68 @@ def test_the_reporting_skills_state_a_method() -> None:
         assert entry["calculation_basis"] == "advisory"
         body = (REPO_ROOT / entry["path"]).read_text(encoding="utf-8")
         assert "To be declared by the calculation" not in body, name
+
+
+# --- skill access -------------------------------------------------------------------------
+
+
+def access_problems(access: dict[str, Any], tmp_path: Path, body: str = "") -> list[str]:
+    page = tmp_path / "SKILL.md"
+    page.write_text(body, encoding="utf-8")
+    entry = {"access": access}
+    found: list[str] = validator()._access_problems(entry, page, "skills.toml skill[0]")
+    return found
+
+
+def test_a_skill_without_access_is_denied_by_default(tmp_path: Path) -> None:
+    page = tmp_path / "SKILL.md"
+    page.write_text("It reads a repository file.\n", encoding="utf-8")
+
+    assert validator()._access_problems({}, page, "skills.toml skill[0]") == []
+
+
+def test_an_untrusted_input_cannot_sit_beside_a_write(tmp_path: Path) -> None:
+    """The reader/writer split is the enforceable boundary, not a wording in the prose."""
+    found = access_problems(
+        {"untrusted_inputs": ["session-document"], "writes": ["session-output"]}, tmp_path
+    )
+
+    assert len(found) == 1, found
+    assert "split" in found[0] and "reader" in found[0]
+
+
+def test_a_network_grant_must_name_a_destination(tmp_path: Path) -> None:
+    found = access_problems({"network": ["https://example.invalid/a b"]}, tmp_path)
+
+    assert len(found) == 1, found
+    assert "kebab-case" in found[0]
+
+
+def test_an_unknown_capability_is_refused(tmp_path: Path) -> None:
+    found = access_problems({"shell": ["any"]}, tmp_path)
+
+    assert len(found) == 1, found
+    assert "unknown field" in found[0]
+
+
+def test_a_declared_boundary_must_be_written_in_the_skill(tmp_path: Path) -> None:
+    body = "## Inputs\n\nA supplier sheet.\n"
+    found = access_problems({"untrusted_inputs": ["session-document"]}, tmp_path, body)
+
+    assert len(found) == 1, found
+    assert "Untrusted input" in found[0]
+
+    found = access_problems(
+        {"untrusted_inputs": ["session-document"]},
+        tmp_path,
+        body + "\n## Untrusted input\n\nEvidence only.\n",
+    )
+    assert found == []
+
+
+def test_a_session_output_write_is_narrow_enough(tmp_path: Path) -> None:
+    found = access_problems(
+        {"writes": ["session-output"]}, tmp_path, "## Written output\n\nA sheet.\n"
+    )
+
+    assert found == []
