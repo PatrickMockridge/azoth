@@ -86,4 +86,4 @@ removes the console diagnostics. At the fixed state the same cylinder gives
 it sizes the inventory from the EOS molar volume at the cylinder volume and holds the
 cylinder volume fixed through the discharge.
 
-*Enforcement: test — the tank transient test holds the cylinder volume, initial inventory and first-step pressure to the fixed NeqSim capture, and a flash that leaves one gas phase is refused.*
+*Enforcement: check — `crates/azoth-process/src/transient.rs` is held by the test to the cylinder volume, initial inventory and first-step pressure to the fixed NeqSim capture, and a flash that leaves one gas phase is refused.*
