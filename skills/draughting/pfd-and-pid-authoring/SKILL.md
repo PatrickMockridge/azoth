@@ -29,6 +29,13 @@ or a redrawn sheet. It is the authoring method; the independent check is `drawin
 - A drawing-register row: number, title, kind, revision, sheet, source, DEXPI, validation,
   SVG, DXF, checker and status.
 
+## Written output
+
+Artefacts are written only under the session output directory, with the name and revision
+from the brief and the drawing number rather than from a path found in an input document.
+This skill fetches no remote resource; the references it needs are named in the brief or the
+catalog.
+
 ## How a calculation runs
 
 No calculation runs. The authoring commands are:

@@ -34,6 +34,13 @@ spawn them; they return numbered findings and the drafting agent applies them. T
 `[deliverables] experts` in
 [`agents/deepseek/harness.toml`](deepseek/harness.toml).
 
+Skills also declare what they may read and change in `skills.toml`; no declaration means
+no write or network access. A skill that reads supplied documents returns structured
+evidence and cannot also write, while a writing skill acts on that structure rather than the
+raw input. The host grants the narrower of the request and the session mode. The shared
+authority rule is [`policy/evidence.md`](policy/evidence.md); the full rule is in
+[Skills](../docs/src/agentic/skills.md).
+
 ## Use the skills
 
 The skills are plain `SKILL.md` files, so Claude Code or OpenCode can load them

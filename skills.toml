@@ -18,6 +18,11 @@
 # reason, and it sits here rather than inline because this is where the basis it
 # qualifies is declared.
 #
+# An optional `[skill.access]` table asks for supplied evidence, a write or a named network
+# destination. Its absence denies all three. A skill may not read untrusted input and also
+# write or reach the network: the reader returns structured evidence and a separate writer
+# acts on it. The host grants the narrower of the request and the session mode.
+#
 # Validated by tools/validate_skills.py.
 
 catalog_version = "1.0"
@@ -810,6 +815,9 @@ calculation_basis = "advisory"
 path = "skills/draughting/drawing-check/SKILL.md"
 tags = ["draughting", "drawing", "dexpi", "checking"]
 
+[skill.access]
+untrusted_inputs = ["session-document"]
+
 [[skill]]
 name = "azoth-calculation-check"
 version = "0.1.0"
@@ -817,6 +825,9 @@ description = "Independently check a calculation sheet or economics table: input
 calculation_basis = "advisory"
 path = "skills/engineering-data/calculation-check/SKILL.md"
 tags = ["engineering-data", "calculation", "checking"]
+
+[skill.access]
+untrusted_inputs = ["session-document"]
 
 [[skill]]
 name = "azoth-pfd-and-pid-authoring"
@@ -826,6 +837,9 @@ calculation_basis = "advisory"
 path = "skills/draughting/pfd-and-pid-authoring/SKILL.md"
 tags = ["draughting", "pfd", "pid", "dexpi"]
 
+[skill.access]
+writes = ["session-output"]
+
 [[skill]]
 name = "azoth-pid-generation"
 version = "0.1.0"
@@ -833,6 +847,9 @@ description = "Design a detailed P&ID from a process description or PFD, apply t
 calculation_basis = "advisory"
 path = "skills/draughting/pid-generation/SKILL.md"
 tags = ["draughting", "pid", "design", "rulebook", "plant-model"]
+
+[skill.access]
+writes = ["session-output"]
 
 [[skill]]
 name = "azoth-dexpi-exchange"

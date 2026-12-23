@@ -20,6 +20,8 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import hashlib
+import json
 import sys
 import tomllib
 from collections.abc import Iterable, Sequence
@@ -45,6 +47,49 @@ def _quote(value: str) -> str:
 def render(name: str, description: str, body: str) -> str:
     """One skill: `name` and `description` frontmatter over the azoth body."""
     return f"---\nname: {name}\ndescription: {_quote(description)}\n---\n{body}"
+
+
+def _sha256(text: str) -> str:
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+def render_manifest(records: Sequence[dict[str, str]]) -> str:
+    """The digest of each exported skill, so an installed copy can be checked against it.
+
+    Regeneration already proves the exports match the checkout. The manifest answers the
+    different question a host asks later: whether the file it is about to load is the one
+    that was exported, or was edited in the workspace since.
+    """
+    return json.dumps({"schema": "azoth-skills-1", "skills": list(records)}, indent=2) + "\n"
+
+
+def verify(root: Path = ROOT, targets: Sequence[str] = tuple(TARGETS)) -> list[str]:
+    """Files under an export root that differ from the manifest written beside them."""
+    found: list[str] = []
+    for target in targets:
+        subdir, _ = TARGETS[target]
+        out = root / subdir
+        manifest = out / "manifest.json"
+        if not manifest.is_file():
+            found.append(f"{manifest}: no export manifest")
+            continue
+        try:
+            document = json.loads(manifest.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as exc:
+            found.append(f"{manifest}: {exc}")
+            continue
+        listed = set()
+        for record in document.get("skills", []):
+            path = out / str(record.get("file", ""))
+            listed.add(path)
+            if not path.is_file():
+                found.append(f"{path}: listed but missing")
+            elif _sha256(path.read_text(encoding="utf-8")) != record.get("sha256"):
+                found.append(f"{path}: differs from its exported digest")
+        for path in sorted(out.glob("*.md") if TARGETS[target][1] else out.glob("*/SKILL.md")):
+            if path not in listed:
+                found.append(f"{path}: present but not in the manifest")
+    return found
 
 
 def render_extra(
@@ -112,6 +157,30 @@ def expected(
     return files
 
 
+def manifest_files(
+    root: Path = ROOT,
+    targets: Sequence[str] = tuple(TARGETS),
+    names: Iterable[str] | None = None,
+) -> dict[Path, str]:
+    """One digest manifest per target, over the files `expected` would render."""
+    files = expected(root, targets, names)
+    manifests: dict[Path, str] = {}
+    for target in targets:
+        subdir, _ = TARGETS[target]
+        out = root / subdir
+        records = [
+            {
+                "name": path.parent.name if path.name == "SKILL.md" else path.stem,
+                "file": path.relative_to(out).as_posix(),
+                "sha256": _sha256(text),
+            }
+            for path, text in files.items()
+            if path.is_relative_to(out)
+        ]
+        manifests[out / "manifest.json"] = render_manifest(records)
+    return manifests
+
+
 def write_expected(files: dict[Path, str]) -> int:
     """Write rendered skills, and return how many files were written."""
     for path, text in files.items():
@@ -126,7 +195,10 @@ def export_all(
     names: Iterable[str] | None = None,
 ) -> int:
     """Write the catalog for `targets`, optionally only the named skills."""
-    return write_expected(expected(root, targets, names))
+    skills = expected(root, targets, names)
+    write_expected(skills)
+    write_expected(manifest_files(root, targets, names))
+    return len(skills)
 
 
 def main() -> int:
@@ -145,7 +217,22 @@ def main() -> int:
         action="append",
         help="export only this catalog name; repeatable (default: every catalog entry)",
     )
+    parser.add_argument(
+        "--verify",
+        action="store_true",
+        help="check an existing export against its manifest without writing",
+    )
     args = parser.parse_args()
+
+    if args.verify:
+        targets = list(TARGETS) if args.target == "all" else [args.target]
+        found = verify(args.root, targets)
+        for problem in found:
+            print(f"  ERROR  {problem}", file=sys.stderr)
+        if found:
+            sys.exit(f"export_skills: {len(found)} file(s) differ from the export")
+        print(f"export_skills: {args.root} matches its manifests")
+        return 0
 
     if not CATALOG.is_file():
         sys.exit(f"export_skills: {CATALOG} does not exist")

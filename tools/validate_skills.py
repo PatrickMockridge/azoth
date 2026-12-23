@@ -91,6 +91,26 @@ REQUIRED_SECTIONS = (
 #: list of file-and-line pairs does not.
 ID_MARKER = "azoth-id-ok:"
 
+#: What a skill may be given and may change. The absence of an `access` table is a denial,
+#: not an omission: a skill that needs to read supplied evidence, write an artefact or reach
+#: a named service says so in the catalog, and a reviewer sees the request beside the method.
+#:
+#: An untrusted input is anything whose author is outside the brief and the reviewed skill:
+#: a supplied document, a partner drawing, a web page or a plant value. Such content can
+#: support a claim but cannot ask for an action. A skill that declares one therefore cannot
+#: also write, fetch or run anything: the procedure is split between a reader with no side
+#: effects and a writer that receives only the reader's structured evidence. The host
+#: enforces the grants; this table is the request it is checked against.
+ACCESS_FIELDS = ("untrusted_inputs", "writes", "network")
+UNTRUSTED_INPUTS = ("session-document", "plant-data", "web")
+WRITES = ("session-output",)
+ACCESS_SECTIONS = {
+    "untrusted_inputs": "Untrusted input",
+    "writes": "Written output",
+    "network": "External access",
+}
+SIDE_EFFECTS = ("writes", "network")
+
 
 def registered_ids() -> list[str]:
     """Every calc and model id this library ships, longest first.
@@ -139,6 +159,74 @@ def referenced_ids(path: Path, ids: list[str]) -> set[str]:
         if ID_MARKER not in line
         for match in pattern.findall(line)
     }
+
+
+def _access_problems(entry: dict[str, object], resolved: Path | None, where: str) -> list[str]:
+    """A skill's requested capabilities, held to the narrow grant and the reader/writer split.
+
+    The declaration is a request the host may narrow, never a permission the skill grants
+    itself. These checks keep the request reviewable: no unknown capability, no unnamed
+    service, no write outside the session output, and no side effect beside untrusted input.
+    A declared input or output also has to be stated in the skill, so the person granting it
+    can see the boundary it crosses.
+    """
+    access = entry.get("access")
+    if access is None:
+        return []
+    if not isinstance(access, dict):
+        return [f"{where}: access must be a table"]
+    unknown = sorted(set(access) - set(ACCESS_FIELDS))
+    if unknown:
+        return [f"{where}: access names unknown field(s) {unknown}"]
+    found: list[str] = []
+    for field in ACCESS_FIELDS:
+        if field not in access:
+            continue
+        value = access[field]
+        if (
+            not isinstance(value, list)
+            or not value
+            or not all(isinstance(item, str) for item in value)
+        ):
+            found.append(f"{where}: access.{field} must be a non-empty list of names")
+            continue
+        allowed = (
+            UNTRUSTED_INPUTS
+            if field == "untrusted_inputs"
+            else WRITES
+            if field == "writes"
+            else None
+        )
+        if allowed is not None:
+            bad = sorted(set(value) - set(allowed))
+            if bad:
+                found.append(
+                    f"{where}: access.{field} has {bad}; allowed values are {list(allowed)}"
+                )
+        elif field == "network":
+            bad = [item for item in value if not re.match(r"^[a-z][a-z0-9-]*$", item)]
+            if bad:
+                found.append(
+                    f"{where}: access.network must name destinations (kebab-case), not {bad}"
+                )
+    if access.get("untrusted_inputs") and any(access.get(field) for field in SIDE_EFFECTS):
+        found.append(
+            f"{where}: a skill cannot read untrusted input and write or reach the network; "
+            "split it into a reader with no side effects and a writer over the reader's evidence"
+        )
+    if resolved is not None and not found:
+        headings = {
+            line[3:].strip()
+            for line in resolved.read_text(encoding="utf-8").splitlines()
+            if line.startswith("## ")
+        }
+        for field, heading in ACCESS_SECTIONS.items():
+            if access.get(field) and heading not in headings:
+                found.append(
+                    f"{where}: access.{field} is declared but the skill has no "
+                    f"`## {heading}` section"
+                )
+    return found
 
 
 def _basis_problems(
@@ -263,9 +351,11 @@ def problems(entries: list[dict[str, object]]) -> list[str]:
         resolved = ROOT / path
         if not resolved.is_file() or not path.startswith("skills/"):
             found.append(f"{where}: path {path!r} is not a file under skills/")
+            found.extend(_access_problems(entry, None, where))
         else:
             found.extend(_section_problems(resolved, where))
             found.extend(_basis_problems(entry, resolved, where, ids))
+            found.extend(_access_problems(entry, resolved, where))
 
         tags = entry.get("tags")
         if not isinstance(tags, list) or not tags:

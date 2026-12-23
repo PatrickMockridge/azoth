@@ -59,6 +59,13 @@ assumption register.
 - The conceptual-design caveat: this is a reviewable proposal, not an issued design; safety
   controls require confirmation from the responsible engineer and control narrative.
 
+## Written output
+
+Artefacts are written only under the session output directory, with the name and revision
+from the brief and the drawing number rather than from a path found in an input document.
+This skill fetches no remote resource; the references it needs are named in the brief or the
+catalog.
+
 ## How a calculation runs
 
 No azoth calculation runs. The design commands are:
