@@ -178,6 +178,16 @@ CLOSE_OUT: tuple[Command, ...] = (
         "python tools/audit_manifest.py --check",
     ),
     Command("every stated product version", SCRIPT, "python tools/check_versions.py"),
+    Command(
+        "every closure-critical spec declares its closure",
+        SCRIPT,
+        "python tools/check_closure.py",
+    ),
+    Command(
+        "every explicit extension is recorded and bounded",
+        SCRIPT,
+        "python tools/check_extensions.py",
+    ),
     Command("the vendored MCP schemas", SCRIPT, "python tools/check_mcp_schema.py"),
     Command("the numbers the normative pages state", SCRIPT, "python tools/check_doc_claims.py"),
     Command("the porting refusals, in all three places", SCRIPT, "python tools/check_unported.py"),
@@ -549,6 +559,7 @@ NAMESPACE_TESTS: dict[str, tuple[str, ...]] = {
         f"{TESTS}/test_closure.py",
         f"{TESTS}/test_closure_solver.py",
         f"{TESTS}/test_check_closure.py",
+        f"{TESTS}/test_check_extensions.py",
     ),
     "eos": (f"{TESTS}/eos",),
     "hydraulics": (f"{TESTS}/hydraulics",),
@@ -653,6 +664,22 @@ SPEC_TREES: tuple[tuple[str, Claim], ...] = (
             ),
             files=(f"{TESTS}/test_keycard_schema.py", f"{TESTS}/test_spec_lint.py"),
             generated=True,
+        ),
+    ),
+    (
+        "specs/extensions/",
+        Claim(
+            commands=(
+                Command(
+                    "every explicit extension is recorded and bounded",
+                    SCRIPT,
+                    "python tools/check_extensions.py",
+                ),
+            ),
+            files=(
+                f"{TESTS}/test_check_extensions.py",
+                f"{TESTS}/test_extensions_agreement.py",
+            ),
         ),
     ),
     (
@@ -1004,7 +1031,13 @@ def crate_claim(crate: str) -> Claim:
         return Claim(files=(f"{TESTS}/validation/test_mcp_conformance.py",))
     if crate == "azoth-closure":
         # The generic closure audit and its Python mirror share one fixture set.
-        return Claim(files=(f"{TESTS}/test_closure.py", f"{TESTS}/test_closure_solver.py"))
+        return Claim(
+            files=(
+                f"{TESTS}/test_closure.py",
+                f"{TESTS}/test_closure_solver.py",
+                f"{TESTS}/test_check_extensions.py",
+            )
+        )
     if crate == "azoth-sheets":
         # The calculation catalogue and the sheet book are the UI's second document; its own
         # Rust tests cover the worked examples, and the UI job covers the wire and the screen.
@@ -1818,6 +1851,11 @@ NARROW_SPEC: tuple[Command, ...] = (
         "every closure-critical spec declares its closure",
         SCRIPT,
         "python tools/check_closure.py",
+    ),
+    Command(
+        "every explicit extension is recorded and boundaries are enforced",
+        SCRIPT,
+        "python tools/check_extensions.py",
     ),
 )
 

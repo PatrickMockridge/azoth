@@ -10,7 +10,9 @@ import math
 from collections.abc import Sequence
 from dataclasses import dataclass, field
 from enum import Enum
-from typing import Protocol
+from typing import Any, Protocol
+
+from azoth.closure.provenance import closure_provenance
 
 _MAX_SWEEPS = 60
 _JACOBI_TOLERANCE = 1.0e-15
@@ -175,6 +177,7 @@ class ClosureCertificate:
     declared_redundant: tuple[int, ...]
     domain_margins: tuple[float | None, ...]
     diagnostics: ClosureDiagnostics
+    provenance: dict[str, Any]
 
 
 class ClosureRefusal(Exception):
@@ -641,6 +644,7 @@ def certify(
         declared_redundant=declaration.declared_redundant,
         domain_margins=_domain_margins(declaration, evaluation),
         diagnostics=record,
+        provenance=closure_provenance(),
     )
 
 

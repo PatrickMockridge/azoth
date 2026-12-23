@@ -1,0 +1,55 @@
+# Formal extension record for the reactive-electrolyte contract case study.
+# Not a NeqSim port and not a registered azoth calculation.
+
+schema = "azoth.extension/1"
+id = "azoth.reactions.electrolyte_contract"
+name = "Reactive-electrolyte state contract (first closure case study)"
+kind = "explicit-extension"
+status = "accepted — first implemented slice"
+port_status = "not a NeqSim port; not a registered azoth calculation"
+summary = """
+The reference reactive-electrolyte state contract for NeqSim issue #6305: fixed-phase
+reactive TP equilibrium and trial-phase stability over the closure contract. It is a
+separate reference path and does not change the ported reactions.reactive_tp_flash or
+the registered eos.furst_electrolyte_phase result.
+"""
+method_references = [
+    "Gibbs energy minimisation at fixed T and P with element and charge balances; chemical potentials equal element potentials at equilibrium.",
+    "Tangent-plane-distance trial-phase stationarity at fixed element and charge inventory.",
+    "Furst, W.; Renon, H. (1993). AIChE Journal 39(2), 335-343; Schwartzentruber and Renon (1989); Huron and Vidal (1979) for the electrolyte phase model already ported as eos.furst_electrolyte_phase.",
+]
+registered_calculations = [
+    "eos.furst_electrolyte_phase",
+]
+implementation_rust = "azoth-reactions::electrolyte_contract"
+implementation_python = "azoth.reactions.electrolyte_contract"
+provenance_rust = "crates/azoth-reactions/src/electrolyte_contract/provenance.rs"
+provenance_python = "python/src/azoth/reactions/electrolyte_contract_provenance.py"
+reference_route_python = "python/src/azoth/reactions/electrolyte_contract_reference.py"
+allowed_reference_imports = [
+    "azoth.eos.reference._mixture_state",
+    "azoth.eos.reference.pr_molar_volume",
+    "azoth.eos.components.furst_mixture_of",
+    "azoth.reactions.reference",
+    "azoth.reactions.reference._tables",
+    "azoth.reactions.reference._rand_solver",
+]
+implementation_paths = [
+    "crates/azoth-reactions/src/electrolyte_contract",
+    "python/src/azoth/reactions/electrolyte_contract.py",
+    "python/src/azoth/reactions/electrolyte_contract_reference.py",
+]
+extension_surfaces = [
+    "crates/azoth-eos/src/furst_electrolyte_phase.rs::furst_electrolyte_full_state",
+]
+evidence = [
+    "crates/azoth-reactions/tests/electrolyte_contract.rs",
+    "python/tests/test_electrolyte_contract.py",
+    "python/tests/test_extensions_agreement.py",
+]
+limits = [
+    "The fixed-phase TP and trial-phase stability directions are the implemented slice; the other directions in docs/src/architecture/reactive-electrolyte-contract.md are stated and refused, not approximated.",
+    "The caloric departure from eos::furst_electrolyte_full_state is an extension surface from the same Helmholtz evaluation; it is not a registered calculation output and has no NeqSim capture of its own.",
+    "The Python mirror uses the declared reference route for the electrolyte phase state; it must not be presented as a registered EOS result boundary.",
+    "The full trace-brine capture is refused at its near-singular spectator-ion charge mode until the charge formulation is reformulated.",
+]

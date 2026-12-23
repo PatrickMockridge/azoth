@@ -98,6 +98,7 @@ dependencies = [
 name = "azoth-closure"
 version = "0.2.3"
 dependencies = [
+ "azoth-core",
  "thiserror",
 ]
 
@@ -190,6 +191,7 @@ name = "azoth-python"
 version = "0.2.3"
 dependencies = [
  "azoth-characterization",
+ "azoth-closure",
  "azoth-core",
  "azoth-dexpi",
  "azoth-eos",

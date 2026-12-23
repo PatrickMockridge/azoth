@@ -44,6 +44,8 @@ pub struct StabilityReport {
     pub threshold: f64,
     /// Seeds that did not converge or certify.
     pub failed_seeds: usize,
+    /// The explicit-extension provenance record.
+    pub provenance: azoth_closure::ExtensionProvenance,
 }
 
 impl StabilityReport {
@@ -389,5 +391,6 @@ pub fn reactive_stability(
         unstable: minimum < TPD_UNSTABLE_THRESHOLD,
         threshold: TPD_UNSTABLE_THRESHOLD,
         failed_seeds,
+        provenance: crate::electrolyte_contract::provenance::electrolyte_contract_provenance(),
     })
 }

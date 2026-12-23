@@ -16,6 +16,7 @@ crate-type = ["cdylib", "rlib"]
 
 [dependencies]
 azoth-core.workspace = true
+azoth-closure.workspace = true
 azoth-hydraulics.workspace = true
 azoth-thermal.workspace = true
 azoth-eos.workspace = true

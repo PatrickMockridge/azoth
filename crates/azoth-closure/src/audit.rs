@@ -4,6 +4,7 @@ use std::fmt;
 
 use crate::declaration::{ClosureDeclaration, Domain, Equation, Variable};
 use crate::linalg::{left_nullspace, nullspace, rank_from, svd_right};
+use crate::provenance::{ExtensionProvenance, closure_provenance};
 
 /// How a solver says it stopped. Only [`Termination::Converged`] can be certified.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -138,6 +139,8 @@ pub struct ClosureCertificate {
     pub domain_margins: Vec<Option<f64>>,
     /// The numerical record behind the certificate.
     pub diagnostics: ClosureDiagnostics,
+    /// The explicit-extension provenance record carried by the certificate.
+    pub provenance: ExtensionProvenance,
 }
 
 /// The reason a declaration or evaluation was refused.
@@ -797,5 +800,6 @@ pub fn certify(
         declared_redundant: declaration.declared_redundant.clone(),
         domain_margins: domain_margins(declaration, evaluation),
         diagnostics: record,
+        provenance: closure_provenance(),
     })
 }

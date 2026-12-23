@@ -485,6 +485,7 @@ impl<'a> ReactiveTpProblem<'a> {
             gibbs_energy_rt: evaluated.gibbs_energy_rt,
             certificate: solved.certificate.clone(),
             iterations: solved.iterations,
+            provenance: crate::electrolyte_contract::provenance::electrolyte_contract_provenance(),
         })
     }
 }
@@ -527,6 +528,8 @@ pub struct ReactiveTpState {
     pub certificate: azoth_closure::ClosureCertificate,
     /// Solver iterations.
     pub iterations: usize,
+    /// The explicit-extension provenance record.
+    pub provenance: azoth_closure::ExtensionProvenance,
 }
 
 fn independent_rows(matrix: &[Vec<f64>]) -> Vec<usize> {

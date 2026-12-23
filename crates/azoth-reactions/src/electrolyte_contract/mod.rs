@@ -6,6 +6,7 @@
 //! through `azoth-closure`.
 
 pub mod model;
+pub mod provenance;
 pub mod stability;
 pub mod tp;
 
@@ -13,6 +14,7 @@ pub use model::{
     ElectrolyteModel, ElectrolytePhaseState, FurstElectrolyteModel, IdealElectrolyteModel,
     PhaseKind,
 };
+pub use provenance::{ELECTROLYTE_CONTRACT_PROVENANCE, electrolyte_contract_provenance};
 pub use stability::{
     StabilityReport, StabilityTrial, TPD_UNSTABLE_THRESHOLD, reactive_stability, trial_from_seed,
 };

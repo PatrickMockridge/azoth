@@ -57,7 +57,12 @@ negative.
 
 The reference has a Rust implementation and a Python mirror in
 `azoth.reactions.electrolyte_contract`; no public calculation id is registered yet,
-because this is an explicit extension and not a port.
+because this is an explicit extension and not a port. Its record is
+[`specs/extensions/electrolyte_contract.toml`](../../../specs/extensions/electrolyte_contract.toml):
+it names the registered `eos.furst_electrolyte_phase`, the extension-only
+`furst_electrolyte_full_state` caloric surface, and the Python mirror's declared
+reference route. Every TP state and stability report carries that extension's provenance
+block.
 
 The full trace brine capture is **refused** by the audit: its spectator ions (`Na+`, `Cl-`)
 fix the bulk charge while the trace ionic species carry the charge balance, so the scaled
@@ -93,4 +98,4 @@ models enter the same contract with their own support rows.
 in Rust and Python and checked on ideal-electrolyte and Fürst fixtures; the remaining
 directions are specified and refused.*
 
-*Enforcement: check — `crates/azoth-reactions/tests/electrolyte_contract.rs` and `python/tests/test_electrolyte_contract.py` check the ideal and Fürst TP states, stability trials, property re-evaluation and the explicit trace-brine refusal.*
+*Enforcement: check — `crates/azoth-reactions/tests/electrolyte_contract.rs` and `python/tests/test_electrolyte_contract.py` check the ideal and Fürst TP states, stability trials, property re-evaluation and the explicit trace-brine refusal; `python/tests/test_extensions_agreement.py` runs both implementations on the same fixtures; `tools/check_extensions.py` holds the extension record and provenance.*

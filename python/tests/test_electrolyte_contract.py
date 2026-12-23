@@ -16,6 +16,7 @@ from azoth.reactions.electrolyte_contract import (
     reactive_stability,
     verify_reported_state,
 )
+from azoth.reactions.electrolyte_contract_reference import MOLAR_GAS_CONSTANT
 
 
 def test_an_ideal_electrolyte_single_phase_reproduces_its_feed() -> None:
@@ -76,7 +77,7 @@ def test_the_furst_phase_state_is_complete_and_consistent() -> None:
     assert state.h_departure_rt is not None
     assert state.s_departure_r is not None
     assert state.cp_departure_r is None
-    volume = state.z_factor * 8.314462 * 303.15 / 14.0e5
+    volume = state.z_factor * MOLAR_GAS_CONSTANT * 303.15 / 14.0e5
     assert state.molar_volume == pytest.approx(volume, rel=1.0e-12)
     gas = model.phase_state(
         PhaseKind.GAS,

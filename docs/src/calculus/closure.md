@@ -108,9 +108,13 @@ is a global minimum. Those are separate claims, carried by the model's own speci
 and by the stability condition for the case. The closure contract makes the local
 closure and its failure modes explicit and checkable.
 
-*Status: **specified** — the declaration, degree-of-freedom audit and certificate are
-stated; a damped Newton solver with an active-set loop, continuation and implicit
-sensitivity are checked on synthetic closure fixtures in both languages; the ionic case
-study is not built.*
+Every certificate carries the `azoth.closure` explicit-extension provenance block from
+`specs/extensions/closure.toml`; the methods, limits and implementation paths are in the
+[explicit extension register](../architecture/extensions.md).
 
-*Enforcement: check — `crates/azoth-closure/tests/closure.rs` refuses the underdetermined, redundant, hidden-clamp, unit-mismatch and non-converged fixtures, and `crates/azoth-closure/tests/solver.rs` checks the solver, fold, root and sensitivity fixtures.*
+*Status: **checked** — the declaration, degree-of-freedom audit and certificate are
+stated and checked; a damped Newton solver with an active-set loop, continuation and
+implicit sensitivity are checked on synthetic closure fixtures in both languages; the
+ionic case study is the first checked case, with its remaining directions refused.*
+
+*Enforcement: check — `crates/azoth-closure/tests/closure.rs` refuses the underdetermined, redundant, hidden-clamp, unit-mismatch and non-converged fixtures, `crates/azoth-closure/tests/solver.rs` checks the solver, fold, root and sensitivity fixtures, `python/tests/test_extensions_agreement.py` compares the two implementations, and `tools/check_extensions.py` holds the extension record and provenance.*

@@ -407,7 +407,9 @@ its Python mirror `azoth.closure`). Convergence of an iteration or a model's own
 is not a certificate. A calculation that cannot produce one is refused.
 
 The closure layer is an explicit azoth extension, not a NeqSim port. It carries its own
-provenance; it does not enter the port ledger and does not claim NeqSim verification.
-An ordinary one-line explicit formula is not closure-critical and is not affected.
+provenance in every certificate and is recorded in the
+[explicit extension register](./extensions.md); it does not enter the port ledger and
+does not claim NeqSim verification. An ordinary one-line explicit formula is not
+closure-critical and is not affected.
 
-*Enforcement: check — `tools/check_closure.py` refuses a spec that marks itself closure-critical without the declaration fields, and `tools/check_manifest.py` refuses a `not-ported` row that names no NeqSim class, which keeps the port's backlog honest, and `tools/check_doc_claims.py` holds this page's numbers to the tree, so a policy stated here cannot go stale against the code.*
+*Enforcement: check — `tools/check_extensions.py` holds the extension register, its provenance carriers and the declared reference route; `tools/check_closure.py` refuses a spec that marks itself closure-critical without the declaration fields, and `tools/check_manifest.py` refuses a `not-ported` row that names no NeqSim class, which keeps the port's backlog honest, and `tools/check_doc_claims.py` holds this page's numbers to the tree, so a policy stated here cannot go stale against the code.*

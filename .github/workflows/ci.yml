@@ -120,6 +120,8 @@ jobs:
       # A spec that marks itself closure-critical must declare its variables, equations,
       # declared free dimension, directions and certificate. See docs/src/calculus/closure.md.
       - run: python tools/check_closure.py
+      # Every explicit extension names its record, implementation surfaces, evidence and limits.
+      - run: python tools/check_extensions.py
       # The mechanism P5 names for the prose standard, which until now was named by
       # nothing that ran. It needs no dependencies beyond the standard library, and it
       # did not pass on this tree when it was first run: it was reporting its own phrase

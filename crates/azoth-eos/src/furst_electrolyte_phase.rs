@@ -36,6 +36,12 @@ use crate::results::FurstElectrolytePhaseResult;
 /// The same state as [`furst_electrolyte_phase`], with the caloric departure from the
 /// same Helmholtz evaluation.
 ///
+/// **This is an explicit azoth extension surface, not a registered calculation output.**
+/// It is declared by `specs/extensions/electrolyte_contract.toml` and exists for the
+/// reactive-electrolyte contract, which needs caloric departure alongside fugacities.
+/// The registered `eos.furst_electrolyte_phase` result remains the public ported
+/// calculation and does not carry these fields.
+///
 /// The electrolyte contribution to `cp` is not differentiated yet, so
 /// [`FurstElectrolyteState::cp_departure_r`] is `None` rather than a cubic-only number
 /// presented as the whole departure.

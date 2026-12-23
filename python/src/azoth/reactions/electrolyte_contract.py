@@ -24,12 +24,16 @@ from azoth.closure import (
     solve,
 )
 from azoth.core.errors import InvalidInputError
-from azoth.eos.components import furst_mixture_of
-from azoth.eos.reference._mixture_state import phase_state, reduced_parameters
-from azoth.reactions.reference import _tables
-from azoth.reactions.reference._rand_solver import (
+from azoth.reactions.electrolyte_contract_provenance import electrolyte_contract_provenance
+from azoth.reactions.electrolyte_contract_reference import (
+    MOLAR_GAS_CONSTANT,
     R_GAS,
     ThermoData,
+    element_composition,
+    formation_properties,
+    furst_ideal_cp,
+    furst_phase_state,
+    ionic_charge,
     standard_potentials,
 )
 
@@ -56,7 +60,7 @@ class ElectrolyteModel:
         raise NotImplementedError
 
     def admits(self, phase: PhaseKind, component: str) -> bool:
-        charge = _tables.ionic_charge(component)
+        charge = ionic_charge(component)
         if charge is None:
             raise InvalidInputError("components", f"no databank row for `{component}`")
         return not (phase is PhaseKind.GAS and charge != 0.0)
@@ -107,7 +111,7 @@ def _formation_data(
 ) -> list[ThermoData]:
     out: list[ThermoData] = []
     for index, name in enumerate(components):
-        formation = _tables.formation_properties(name)
+        formation = formation_properties(name)
         if formation is None:
             raise InvalidInputError(
                 "components",
@@ -163,20 +167,19 @@ class FurstElectrolyteModel(ElectrolyteModel):
                 "x",
                 f"the mole fractions sum to {total}, not to one",
             )
-        fluid, _ = furst_mixture_of(list(components))
-        reduced = reduced_parameters(fluid, temperature, pressure)
-        state = phase_state(
-            reduced,
-            fluid.effective_kij(reduced.t_kelvin),
-            list(x),
+        state = furst_phase_state(
+            components,
+            temperature,
+            pressure,
+            x,
             liquid=phase is PhaseKind.AQUEOUS,
         )
         return ElectrolytePhaseState(
-            ln_phi=tuple(state.ln_phi),
-            z_factor=state.z,
-            molar_volume=state.z * R_GAS * temperature / pressure,
-            h_departure_rt=state.h_dep_rt,
-            s_departure_r=state.s_dep_r,
+            ln_phi=state.ln_phi,
+            z_factor=state.z_factor,
+            molar_volume=state.z_factor * MOLAR_GAS_CONSTANT * temperature / pressure,
+            h_departure_rt=state.h_departure_rt,
+            s_departure_r=state.s_departure_r,
             cp_departure_r=None,
         )
 
@@ -214,12 +217,7 @@ class FurstElectrolyteModel(ElectrolyteModel):
         temperature: float,
         pressure: float,
     ) -> tuple[float, ...]:
-        _, ideal = furst_mixture_of(list(components))
-        cp = [
-            (ideal.cp_a[i], ideal.cp_b[i], ideal.cp_c[i], ideal.cp_d[i], ideal.cp_e[i])
-            for i in range(len(components))
-        ]
-        data = _formation_data(components, cp)
+        data = _formation_data(components, furst_ideal_cp(components))
         references = self.reference_ln_phi(components, is_ion, temperature, pressure)
         return _potentials(data, is_ion, temperature, pressure, references)
 
@@ -241,7 +239,7 @@ class IdealElectrolyteModel(ElectrolyteModel):
         return ElectrolytePhaseState(
             ln_phi=tuple(0.0 for _ in components),
             z_factor=1.0,
-            molar_volume=R_GAS * temperature / pressure,
+            molar_volume=MOLAR_GAS_CONSTANT * temperature / pressure,
             h_departure_rt=0.0,
             s_departure_r=0.0,
             cp_departure_r=None,
@@ -307,13 +305,13 @@ def _formula_matrix(
     charges: list[float] = []
     has_ions = False
     for name in components:
-        charge = _tables.ionic_charge(name)
+        charge = ionic_charge(name)
         if charge is None:
             raise InvalidInputError("components", f"the component databank has no row for `{name}`")
         charges.append(charge)
         if charge != 0.0:
             has_ions = True
-        composed = _tables.element_composition(name)
+        composed = element_composition(name)
         pairs = composed if composed is not None else ((f"Pseudo_{name}", 1.0),)
         for element, _count in pairs:
             if element not in element_names:
@@ -356,6 +354,7 @@ class ReactiveTpState:
     gibbs_energy_rt: float
     certificate: ClosureCertificate
     iterations: int
+    provenance: dict[str, object]
 
 
 @dataclass
@@ -420,7 +419,7 @@ class ReactiveTpProblem:
         element_names = [all_elements[index] for index in keep]
         b = [full_b[index] for index in keep]
         charge_row = (all_matrix[-1], full_b[-1]) if has_ions else None
-        is_ion = [(_tables.ionic_charge(name) or 0.0) != 0.0 for name in components]
+        is_ion = [(ionic_charge(name) or 0.0) != 0.0 for name in components]
         if any(is_ion) and PhaseKind.AQUEOUS not in phases:
             raise InvalidInputError(
                 "phases",
@@ -629,6 +628,7 @@ class ReactiveTpProblem:
             gibbs_energy_rt=evaluated.gibbs_energy_rt,
             certificate=solved.certificate,
             iterations=solved.iterations,
+            provenance=electrolyte_contract_provenance(),
         )
 
 
@@ -822,6 +822,7 @@ class StabilityReport:
     unstable: bool
     threshold: float
     failed_seeds: int
+    provenance: dict[str, object]
 
 
 class _TrialSystem(ClosureSystem):
@@ -1050,6 +1051,7 @@ def reactive_stability(
         unstable=minimum < TPD_UNSTABLE_THRESHOLD,
         threshold=TPD_UNSTABLE_THRESHOLD,
         failed_seeds=failed,
+        provenance=electrolyte_contract_provenance(),
     )
 
 

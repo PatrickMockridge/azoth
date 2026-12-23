@@ -18,6 +18,7 @@ pub mod audit;
 pub mod continuation;
 pub mod declaration;
 mod linalg;
+pub mod provenance;
 pub mod solver;
 
 pub use audit::{
@@ -31,6 +32,7 @@ pub use continuation::{
 pub use declaration::{
     ClosureDeclaration, Domain, Equation, Inequality, InequalityKind, Parameter, Variable,
 };
+pub use provenance::{CLOSURE_PROVENANCE, ExtensionProvenance, closure_provenance};
 pub use solver::{
     ClosureSystem, SolveError, SolveErrorKind, SolvedState, SolverOptions, SystemEvaluation, solve,
 };
