@@ -1577,25 +1577,25 @@ class CharacterizationComponent:
     name: str
     pseudo_component: bool
     moles: Qty
-    molar_mass: Qty | None
-    density: Qty | None
-    normal_boiling_point: Qty | None
-    critical_temperature: Qty | None
-    critical_pressure: Qty | None
-    acentric_factor: float | None
-    critical_volume: Qty | None
-    racket_z: float | None
-    racket_z_cpa: float | None
-    parachor: float | None
-    critical_viscosity: Qty | None
-    triple_point_temperature: Qty | None
-    heat_of_fusion: Qty | None
-    ideal_gas_enthalpy_of_formation: Qty | None
-    cp_a: Qty | None
-    cp_b: Qty | None
-    cp_c: Qty | None
-    cp_d: Qty | None
-    attractive_m: float | None
+    molar_mass: Union
+    density: Union
+    normal_boiling_point: Union
+    critical_temperature: Union
+    critical_pressure: Union
+    acentric_factor: Union
+    critical_volume: Union
+    racket_z: Union
+    racket_z_cpa: Union
+    parachor: Union
+    critical_viscosity: Union
+    triple_point_temperature: Union
+    heat_of_fusion: Union
+    ideal_gas_enthalpy_of_formation: Union
+    cp_a: Union
+    cp_b: Union
+    cp_c: Union
+    cp_d: Union
+    attractive_m: Union
 
 @final
 class SubFraction:
@@ -1604,8 +1604,8 @@ class SubFraction:
     name: str
     moles: Qty
     molar_mass: Qty
-    density: Qty | None
-    boiling_point: Qty | None
+    density: Union
+    boiling_point: Union
 
 @final
 class RefineryBatchSourceReceipt:
@@ -1614,7 +1614,7 @@ class RefineryBatchSourceReceipt:
     source_index: float
     mass_fraction: float
     mass: Qty
-    specific_gravity: float | None
+    specific_gravity: Union
     additive_volume: Qty
 
 @final
@@ -1634,7 +1634,7 @@ class RefinerySourceBlendingNumber:
     """The source blending numbers, in caller order. A zero-mass source has none."""
 
     source_index: float
-    blending_number: float | None
+    blending_number: Union
 
 @final
 class WaxFraction:
@@ -1647,8 +1647,8 @@ class WaxFraction:
     critical_pressure: Qty
     pseudo_component: bool
     wax_former: bool
-    triple_point_temperature: Qty | None
-    heat_of_fusion: Qty | None
+    triple_point_temperature: Union
+    heat_of_fusion: Union
 
 @final
 class ScaleSaltRow:
@@ -1664,10 +1664,10 @@ class BenchmarkMethodRow:
 
     method: str
     risk: str
-    onset_pressure: Qty | None
-    bubble_point_pressure: Qty | None
-    absolute_error: Qty | None
-    relative_error: float | None
+    onset_pressure: Union
+    bubble_point_pressure: Union
+    absolute_error: Union
+    relative_error: Union
 
 @final
 class BenchmarkAgreementRow:
@@ -1709,9 +1709,9 @@ class AsphalteneEnvelopeRow:
     """the precipitation envelope, one row per temperature; empty when its range was not given."""
 
     temperature: Qty
-    upper_onset: Qty | None
-    lower_onset: Qty | None
-    bubble_point: Qty | None
+    upper_onset: Union
+    lower_onset: Union
+    bubble_point: Union
 
 @final
 class BrineMixingPointRow:
@@ -1729,9 +1729,9 @@ class CpaWaterBoundaryRow:
 
     boundary: str
     status: str
-    temperature: Qty | None
-    residual: float | None
-    water_activity: float | None
+    temperature: Union
+    residual: Union
+    water_activity: Union
     diagnostic: str
     phase_reference: str
 
@@ -1744,7 +1744,7 @@ class EquilibriumSoundSpeedSample:
     density: Qty
     entropy_residual: Qty
     phase: str
-    vapour_fraction: float | None
+    vapour_fraction: Union
 
 @final
 class FlowlineScaleSegment:
@@ -1753,11 +1753,11 @@ class FlowlineScaleSegment:
     distance_fraction: float
     temperature: Qty
     pressure: Qty
-    si_caco3: float | None
-    si_baso4: float | None
-    si_srso4: float | None
-    si_caso4: float | None
-    si_feco3: float | None
+    si_caco3: Union
+    si_baso4: Union
+    si_srso4: Union
+    si_caso4: Union
+    si_feco3: Union
 
 @final
 class HydrateRiskPoint:
@@ -1766,8 +1766,8 @@ class HydrateRiskPoint:
     distance: Qty
     pressure: Qty
     actual_temperature: Qty
-    hydrate_temperature: Qty | None
-    subcooling: Qty | None
+    hydrate_temperature: Union
+    subcooling: Union
     risk_level: str
 
 @final
@@ -1815,21 +1815,21 @@ class NaphthenateFitParameterRow:
 
     parameter: str
     value: float
-    standard_error: float | None
+    standard_error: Union
 
 @final
 class ScenarioIndexRow:
     """The treated indices, in the same order."""
 
     mineral: str
-    saturation_index: float | None
+    saturation_index: Union
 
 @final
 class ScenarioChangeRow:
     """The treated minus baseline index, over the baseline's minerals."""
 
     mineral: str
-    change: float | None
+    change: Union
 
 @final
 class ChemicalWarningRow:
@@ -1843,14 +1843,14 @@ class ScaleControlRow:
     """The uninhibited indices, one row per scale in the class's order."""
 
     scale: str
-    saturation_index: float | None
+    saturation_index: Union
 
 @final
 class ScaleControlRiskRow:
     """The inhibited risk index, one row per scale in the same order."""
 
     scale: str
-    risk_index: float | None
+    risk_index: Union
 
 @final
 class DepositionSegmentRow:
@@ -1890,27 +1890,27 @@ class WaterMixingResult:
     """One row per requested percentage, in the caller's order; an index is absent where its ions are."""
 
     injection_water_percent: float
-    si_caco3: float | None
-    si_baso4: float | None
-    si_srso4: float | None
-    si_caso4: float | None
-    si_feco3: float | None
+    si_caco3: Union
+    si_baso4: Union
+    si_srso4: Union
+    si_caso4: Union
+    si_feco3: Union
 
 @final
 class WaxCurvePoint:
     """the grid's points, from the warmest to the coldest. A refused point is one with no fractions and a failure message."""
 
     temperature: Qty
-    raw_wax_fraction: float | None
-    wax_fraction: float | None
-    failure: str | None
+    raw_wax_fraction: Union
+    wax_fraction: Union
+    failure: Union
 
 @final
 class AlarpEvaluationResult:
     """one row per measure, in caller order."""
 
     description: str
-    icaf: float | None
+    icaf: Union
     verdict: str
 
 @final
@@ -1960,10 +1960,10 @@ class BubbleTransferZoneReleaseStation:
     mass_flux: Qty
     phase: str
     gas_mass_fraction: float
-    gas_density: Qty | None
-    liquid_density: Qty | None
-    gas_velocity: Qty | None
-    liquid_velocity: Qty | None
+    gas_density: Union
+    liquid_density: Union
+    gas_velocity: Union
+    liquid_velocity: Union
 
 @final
 class HemReleaseDiagnostic:
@@ -2020,10 +2020,10 @@ class ComponentSelectiveReleaseStation:
     mass_flux: Qty
     phase: str
     gas_mass_fraction: float
-    gas_density: Qty | None
-    liquid_density: Qty | None
-    gas_velocity: Qty | None
-    liquid_velocity: Qty | None
+    gas_density: Union
+    liquid_density: Union
+    gas_velocity: Union
+    liquid_velocity: Union
 
 @final
 class ConsequenceOutcomeResult:
@@ -2098,10 +2098,10 @@ class DriftFluxReleaseStation:
     mass_flux: Qty
     phase: str
     gas_mass_fraction: float
-    gas_density: Qty | None
-    liquid_density: Qty | None
-    gas_velocity: Qty | None
-    liquid_velocity: Qty | None
+    gas_density: Union
+    liquid_density: Union
+    gas_velocity: Union
+    liquid_velocity: Union
 
 @final
 class EquipmentCostResultRow:
@@ -2191,10 +2191,10 @@ class FiniteRateReleaseStation:
     mass_flux: Qty
     phase: str
     gas_mass_fraction: float
-    gas_density: Qty | None
-    liquid_density: Qty | None
-    gas_velocity: Qty | None
-    liquid_velocity: Qty | None
+    gas_density: Union
+    liquid_density: Union
+    gas_velocity: Union
+    liquid_velocity: Union
 
 @final
 class PulsationModeResult:
@@ -2219,7 +2219,7 @@ class FmeaRankedEntry:
     occurrence: float
     detection: float
     rpn: float
-    mitigation: str | None
+    mitigation: Union
 
 @final
 class HazopPopulationRow:
@@ -2230,7 +2230,7 @@ class HazopPopulationRow:
     cause: str
     consequence: str
     safeguard: str
-    recommendation: str | None
+    recommendation: Union
 
 @final
 class HazopTemplateDeviation:
@@ -2241,7 +2241,7 @@ class HazopTemplateDeviation:
     cause: str
     consequence: str
     safeguard: str
-    recommendation: str | None
+    recommendation: Union
 
 @final
 class HeatExchangerMechanicalType:
@@ -2273,7 +2273,7 @@ class HeaterInstrument:
     isa_symbol: str
     service: str
     io_type: str
-    range_unit: str | None
+    range_unit: Union
     range_min: float
     range_max: float
     sil_rating: float
@@ -2330,10 +2330,10 @@ class IdealGasFannoReleaseStation:
     mass_flux: Qty
     phase: str
     gas_mass_fraction: float
-    gas_density: Qty | None
-    liquid_density: Qty | None
-    gas_velocity: Qty | None
-    liquid_velocity: Qty | None
+    gas_density: Union
+    liquid_density: Union
+    gas_velocity: Union
+    liquid_velocity: Union
 
 @final
 class IdealGasReleaseStation:
@@ -2349,10 +2349,10 @@ class IdealGasReleaseStation:
     mass_flux: Qty
     phase: str
     gas_mass_fraction: float
-    gas_density: Qty | None
-    liquid_density: Qty | None
-    gas_velocity: Qty | None
-    liquid_velocity: Qty | None
+    gas_density: Union
+    liquid_density: Union
+    gas_velocity: Union
+    liquid_velocity: Union
 
 @final
 class LeakBlowdownPoint:
@@ -2388,10 +2388,10 @@ class LegacyScreeningReleaseStation:
     mass_flux: Qty
     phase: str
     gas_mass_fraction: float
-    gas_density: Qty | None
-    liquid_density: Qty | None
-    gas_velocity: Qty | None
-    liquid_velocity: Qty | None
+    gas_density: Union
+    liquid_density: Union
+    gas_velocity: Union
+    liquid_velocity: Union
 
 @final
 class LngStreamRow:
@@ -2406,9 +2406,9 @@ class LngStreamRow:
     computed_dp: Qty
     j_factor: float
     f_factor: float
-    fin_hydraulic_diameter: Qty | None
-    fin_sigma: float | None
-    fin_beta: Qty | None
+    fin_hydraulic_diameter: Union
+    fin_sigma: Union
+    fin_beta: Union
 
 @final
 class LngZoneRow:
@@ -2439,7 +2439,7 @@ class LopaLayerContribution:
     frequency_before_per_year: float
     frequency_after_per_year: float
     contribution_per_year: float
-    rrf: float | None
+    rrf: Union
 
 @final
 class MahThreat:
@@ -2600,10 +2600,10 @@ class PrescribedSlipReleaseStation:
     mass_flux: Qty
     phase: str
     gas_mass_fraction: float
-    gas_density: Qty | None
-    liquid_density: Qty | None
-    gas_velocity: Qty | None
-    liquid_velocity: Qty | None
+    gas_density: Union
+    liquid_density: Union
+    gas_velocity: Union
+    liquid_velocity: Union
 
 @final
 class ProcessCostEquipmentResult:
@@ -2679,10 +2679,10 @@ class RanzMarshallReleaseStation:
     mass_flux: Qty
     phase: str
     gas_mass_fraction: float
-    gas_density: Qty | None
-    liquid_density: Qty | None
-    gas_velocity: Qty | None
-    liquid_velocity: Qty | None
+    gas_density: Union
+    liquid_density: Union
+    gas_velocity: Union
+    liquid_velocity: Union
 
 @final
 class RealGasFannoReleaseStation:
@@ -2698,10 +2698,10 @@ class RealGasFannoReleaseStation:
     mass_flux: Qty
     phase: str
     gas_mass_fraction: float
-    gas_density: Qty | None
-    liquid_density: Qty | None
-    gas_velocity: Qty | None
-    liquid_velocity: Qty | None
+    gas_density: Union
+    liquid_density: Union
+    gas_velocity: Union
+    liquid_velocity: Union
 
 @final
 class ReliefDisposalRow:
@@ -2776,18 +2776,18 @@ class EnvelopePoint:
     envelope: str
     index: float
     pressure: Qty
-    temperature: Qty | None
+    temperature: Union
     margin: Qty
-    safe_temperature: Qty | None
+    safe_temperature: Union
 
 @final
 class EnvelopeQuery:
     """one row per arm when an operating point is stated, in the class's order."""
 
     envelope: str
-    temperature: Qty | None
-    safe_temperature: Qty | None
-    margin: Qty | None
+    temperature: Union
+    safe_temperature: Union
+    margin: Union
     safe: bool
 
 @final
@@ -2796,29 +2796,29 @@ class PerformanceAssessment:
 
     barrier_id: str
     barrier_name: str
-    demand_id: str | None
+    demand_id: Union
     category: str
     verdict: str
     barrier_status: str
-    barrier_pfd: float | None
-    barrier_effectiveness: float | None
+    barrier_pfd: Union
+    barrier_effectiveness: Union
     has_traceable_evidence: bool
-    performance_standard_id: str | None
-    target_pfd: float | None
-    actual_pfd: float | None
-    required_availability: float | None
-    actual_availability: float | None
-    required_response_time_seconds: Qty | None
-    actual_response_time_seconds: Qty | None
-    required_effectiveness: float | None
-    actual_effectiveness: float | None
-    scenario: str | None
-    demand_value: float | None
-    capacity_value: float | None
-    demand_unit: str | None
-    capacity_margin: float | None
+    performance_standard_id: Union
+    target_pfd: Union
+    actual_pfd: Union
+    required_availability: Union
+    actual_availability: Union
+    required_response_time_seconds: Union
+    actual_response_time_seconds: Union
+    required_effectiveness: Union
+    actual_effectiveness: Union
+    scenario: Union
+    demand_value: Union
+    capacity_value: Union
+    demand_unit: Union
+    capacity_margin: Union
     related_instrument_count: float
-    max_instrument_response_time_seconds: Qty | None
+    max_instrument_response_time_seconds: Union
     related_sif_count: float
     related_quantitative_sif_count: float
     finding_count: float
@@ -2828,7 +2828,7 @@ class PerformanceFinding:
     """every finding, assessment by assessment in the class's order."""
 
     barrier_id: str
-    demand_id: str | None
+    demand_id: Union
     rule: str
     severity: str
 
@@ -2837,7 +2837,7 @@ class PerformanceInstrument:
     """the related measurement devices, assessment by assessment."""
 
     barrier_id: str
-    demand_id: str | None
+    demand_id: Union
     tag: str
 
 @final
@@ -2845,23 +2845,23 @@ class PerformanceSif:
     """the related SIFs, assessment by assessment."""
 
     barrier_id: str
-    demand_id: str | None
+    demand_id: Union
     identifier: str
     kind: str
-    voting_notation: str | None
-    detector_count: float | None
-    bypassed_detector_count: float | None
-    faulty_detector_count: float | None
-    tripped_detector_count: float | None
-    claimed_sil: float | None
-    achieved_sil: float | None
-    sil_achieved: bool | None
-    pfd_average: float | None
-    pfd_upper: float | None
-    risk_reduction_factor: float | None
-    architecture: str | None
-    proof_test_interval_hours: float | None
-    protected_equipment_count: float | None
+    voting_notation: Union
+    detector_count: Union
+    bypassed_detector_count: Union
+    faulty_detector_count: Union
+    tripped_detector_count: Union
+    claimed_sil: Union
+    achieved_sil: Union
+    sil_achieved: Union
+    pfd_average: Union
+    pfd_upper: Union
+    risk_reduction_factor: Union
+    architecture: Union
+    proof_test_interval_hours: Union
+    protected_equipment_count: Union
 
 @final
 class SelfHeatingTimePoint:
@@ -2895,8 +2895,8 @@ class Sts0131FindingResult:
 
     check_type: str
     severity: str
-    name: str | None
-    margin: float | None
+    name: Union
+    margin: Union
 
 @final
 class TopsidesCapitalLine:
@@ -2981,8 +2981,8 @@ class TrappedInventorySegmentResult:
     gas_density: Qty
     liquid_density: Qty
     liquid_fill_fraction: float
-    internal_diameter: Qty | None
-    length: Qty | None
+    internal_diameter: Union
+    length: Union
 
 @final
 class RupturePoint:
@@ -3030,21 +3030,21 @@ class BlackOilResultRow:
     """one row per input row, in caller order; only the fields the calculation answers are present."""
 
     calculation: str
-    pressure: Qty | None
-    solution_gor: float | None
-    oil_fvf: float | None
-    compressibility: float | None
-    viscosity: Qty | None
-    gas_fvf: float | None
-    factor: float | None
-    average: Qty | None
-    minimum: Qty | None
-    maximum: Qty | None
-    std_dev: Qty | None
-    standing: Qty | None
-    vasquez_beggs: Qty | None
-    glaso: Qty | None
-    petrosky_farshad: Qty | None
+    pressure: Union
+    solution_gor: Union
+    oil_fvf: Union
+    compressibility: Union
+    viscosity: Union
+    gas_fvf: Union
+    factor: Union
+    average: Union
+    minimum: Union
+    maximum: Union
+    std_dev: Union
+    standing: Union
+    vasquez_beggs: Union
+    glaso: Union
+    petrosky_farshad: Union
 
 @final
 class CcePoint:
@@ -3058,12 +3058,12 @@ class CcePoint:
     gas_standard_volume: Qty
     bg: float
     z_gas: float
-    oil_density: Qty | None
-    oil_viscosity: Qty | None
-    liquid_relative_volume: float | None
-    y_factor: float | None
-    viscosity: Qty | None
-    isothermal_compressibility: float | None
+    oil_density: Union
+    oil_viscosity: Union
+    liquid_relative_volume: Union
+    y_factor: Union
+    viscosity: Union
+    isothermal_compressibility: Union
 
 @final
 class CvdPoint:
@@ -3073,11 +3073,11 @@ class CvdPoint:
     total_volume: Qty
     relative_volume: float
     cumulative_mole_fraction_depleted: float
-    material_balance_relative_error: float | None
+    material_balance_relative_error: Union
     zmix: float
-    z_gas: float | None
-    liquid_volume: Qty | None
-    liquid_volume_relative_to_vsat: float | None
+    z_gas: Union
+    liquid_volume: Union
+    liquid_volume_relative_to_vsat: Union
 
 @final
 class CvdStage:
@@ -3100,17 +3100,17 @@ class DlePoint:
 
     pressure: Qty
     total_volume: Qty
-    relative_volume: float | None
+    relative_volume: Union
     liquid_volume: Qty
-    liquid_volume_relative_to_vsat: float | None
+    liquid_volume_relative_to_vsat: Union
     oil_density: Qty
-    gas_volume: Qty | None
-    gas_standard_volume: Qty | None
-    z_gas: float | None
-    relative_gas_gravity: float | None
-    bo: float | None
-    bg: float | None
-    rs: float | None
+    gas_volume: Union
+    gas_standard_volume: Union
+    z_gas: Union
+    relative_gas_gravity: Union
+    bo: Union
+    bg: Union
+    rs: Union
 
 @final
 class FetkovichState:
@@ -3128,13 +3128,13 @@ class GasResultRow:
     """one row per input row, in caller order; only the fields the calculation answers are present."""
 
     calculation: str
-    temperature: Qty | None
-    pressure: Qty | None
-    factor: float | None
-    density: Qty | None
-    gas_fvf: float | None
-    pseudo_pressure: float | None
-    h2s_fraction: float | None
+    temperature: Union
+    pressure: Union
+    factor: Union
+    density: Union
+    gas_fvf: Union
+    pseudo_pressure: Union
+    h2s_fraction: Union
 
 @final
 class GasDensityRow:
@@ -3159,12 +3159,12 @@ class PropertyPoint:
 
     temperature: Qty
     pressure: Qty
-    gas_density: Qty | None
-    oil_density: Qty | None
-    aqueous_density: Qty | None
-    gas_viscosity: Qty | None
-    oil_viscosity: Qty | None
-    aqueous_viscosity: Qty | None
+    gas_density: Union
+    oil_density: Union
+    aqueous_density: Union
+    gas_viscosity: Union
+    oil_viscosity: Union
+    aqueous_viscosity: Union
     gas_phase_available: bool
     oil_phase_available: bool
     aqueous_phase_available: bool
@@ -3189,16 +3189,16 @@ class RegressionObjectiveRow:
 class RelativePermeabilityRow:
     """one row per saturation point, in the grid's order."""
 
-    sw: float | None
-    sg: float | None
-    so: float | None
-    sl: float | None
-    krw: float | None
-    krg: float | None
-    krow: float | None
-    krog: float | None
-    pcow: Qty | None
-    pcog: Qty | None
+    sw: Union
+    sg: Union
+    so: Union
+    sl: Union
+    krw: Union
+    krg: Union
+    krow: Union
+    krog: Union
+    pcow: Union
+    pcog: Union
 
 @final
 class SeparatorStageResult:
@@ -3207,16 +3207,16 @@ class SeparatorStageResult:
     stage_number: float
     pressure: Qty
     temperature: Qty
-    gas_volume: Qty | None
-    stage_gor: float | None
-    cumulative_gor: float | None
-    oil_fvf: float | None
-    gas_density: Qty | None
-    oil_density: Qty | None
-    gas_molar_mass: Qty | None
-    oil_molar_mass: Qty | None
-    gas_z_factor: float | None
-    oil_viscosity: Qty | None
+    gas_volume: Union
+    stage_gor: Union
+    cumulative_gor: Union
+    oil_fvf: Union
+    gas_density: Union
+    oil_density: Union
+    gas_molar_mass: Union
+    oil_molar_mass: Union
+    gas_z_factor: Union
+    oil_viscosity: Union
 
 @final
 class SwellingPoint:
@@ -3231,12 +3231,12 @@ class WaterResultRow:
     """one row per input row, in caller order; only the fields the calculation answers are present."""
 
     calculation: str
-    fvf: float | None
-    viscosity: Qty | None
-    compressibility: float | None
-    density: Qty | None
-    rsw: float | None
-    surface_tension: Qty | None
+    fvf: Union
+    viscosity: Union
+    compressibility: Union
+    density: Union
+    rsw: Union
+    surface_tension: Union
 
 # --- results --------------------------------------------------------------
 # Generated from the result dataclasses, so the stub and `azoth.core.result`
@@ -3246,9 +3246,9 @@ class WaterResultRow:
 class AssayMassFractionsResult:
     mass_fraction: list[float]
     total_declared_fraction: float
-    bulk_density: Qty | None
-    bulk_sulfur_mass_fraction: float | None
-    bulk_nitrogen_mass_fraction: float | None
+    bulk_density: Union
+    bulk_sulfur_mass_fraction: Union
+    bulk_nitrogen_mass_fraction: Union
     warnings: list[Warning]
 
 @final
@@ -3322,10 +3322,10 @@ class RefineryAssayBlendResult:
     api_gravity: float
     density: Qty
     qualities_available: bool
-    sulfur_mass_fraction: float | None
-    nitrogen_mass_fraction: float | None
-    sulfur_mass_percent: float | None
-    nitrogen_mass_percent: float | None
+    sulfur_mass_fraction: Union
+    nitrogen_mass_fraction: Union
+    sulfur_mass_percent: Union
+    nitrogen_mass_percent: Union
     warnings: list[Warning]
 
 @final
@@ -3345,7 +3345,7 @@ class RefineryBinaryBlendPlanResult:
     nitrogen_mass_fraction: float
     kinematic_viscosity: Qty
     has_unit_cost: bool
-    unit_cost_per_mass: float | None
+    unit_cost_per_mass: Union
     warnings: list[Warning]
 
 @final
@@ -3354,8 +3354,8 @@ class RefineryBlendBatchResult:
     total_additive_volume: Qty
     specific_gravity: float
     has_cost: bool
-    unit_cost_per_mass: float | None
-    total_cost: float | None
+    unit_cost_per_mass: Union
+    total_cost: Union
     warnings: list[Warning]
 
 @final
@@ -3436,7 +3436,7 @@ class TbpCutPropertiesResult:
     pc: Qty
     boiling_temperature: Qty
     acentric_factor: float
-    attraction_exponent: float | None
+    attraction_exponent: Union
     watson_k: float
     warnings: list[Warning]
 
@@ -3539,11 +3539,11 @@ class AmineAlkalineReserveResult:
     measured_ph_at_zero_margin: float
     free_base_fraction_as_found: float
     free_base_fraction_at_zero_margin: float
-    reserve_spent_fraction: float | None
-    reserve_remaining_fraction: float | None
-    remaining_acid_capacity: Qty | None
-    remaining_acid_capacity_molar: Qty | None
-    derived_amine_inventory: Qty | None
+    reserve_spent_fraction: Union
+    reserve_remaining_fraction: Union
+    remaining_acid_capacity: Union
+    remaining_acid_capacity_molar: Union
+    derived_amine_inventory: Union
     warnings: list[Warning]
 
 @final
@@ -3617,7 +3617,7 @@ class AmineSystemResult:
     amine_molar_mass: Qty
     has_h2s: bool
     ke_amine_type: KentEisenbergAmineType
-    co2_partial_pressure: Qty | None
+    co2_partial_pressure: Union
     heat_of_absorption_co2: Qty
     heat_of_absorption_h2s: Qty
     total_heat_released: Qty
@@ -3668,15 +3668,15 @@ class ArgonSolidPhaseResult:
 
 @final
 class AsphalteneMethodComparisonResult:
-    bubble_point_pressure: Qty | None
-    in_situ_density: Qty | None
-    api_gravity: float | None
-    de_boer_risk: AsphalteneRisk | None
-    de_boer_index: float | None
-    cii: float | None
-    resin_ratio: float | None
+    bubble_point_pressure: Union
+    in_situ_density: Union
+    api_gravity: Union
+    de_boer_risk: Union
+    de_boer_index: Union
+    cii: Union
+    resin_ratio: Union
     sara_risk: AsphalteneRisk
-    onset_pressure: Qty | None
+    onset_pressure: Union
     onset_status: AsphalteneOnsetStatus
     verdict: AsphalteneComparisonVerdict
     confidence: AsphalteneComparisonConfidence
@@ -3690,16 +3690,16 @@ class AsphalteneBenchmarkResult:
     stable_count: float
     moderate_count: float
     high_risk_count: float
-    consensus: BenchmarkConsensus | None
-    methods_with_onset: float | None
-    aad: Qty | None
-    aard: float | None
-    rmsd: Qty | None
-    max_error: Qty | None
-    best_method: BenchmarkMethod | None
-    best_method_error: Qty | None
-    worst_method: BenchmarkMethod | None
-    worst_method_error: Qty | None
+    consensus: Union
+    methods_with_onset: Union
+    aad: Union
+    aard: Union
+    rmsd: Union
+    max_error: Union
+    best_method: Union
+    best_method_error: Union
+    worst_method: Union
+    worst_method_error: Union
     literature_cases: list[LiteratureCaseRow]
     warnings: list[Warning]
 
@@ -3711,15 +3711,15 @@ class AsphalteneOnsetFunctionResult:
 
 @final
 class AsphalteneOnsetPressureResult:
-    onset_pressure: Qty | None
-    lower_onset_pressure: Qty | None
+    onset_pressure: Union
+    lower_onset_pressure: Union
     onset_found: bool
     precipitated_fraction: float
     warnings: list[Warning]
 
 @final
 class AsphalteneOnsetTemperatureResult:
-    onset_temperature: Qty | None
+    onset_temperature: Union
     onset_found: bool
     warnings: list[Warning]
 
@@ -3746,22 +3746,22 @@ class AsphalteneSolidModelResult:
 
 @final
 class AsphalteneSolidOnsetResult:
-    upper_onset_pressure: Qty | None
-    lower_onset_pressure: Qty | None
+    upper_onset_pressure: Union
+    lower_onset_pressure: Union
     unstable_at_maximum_pressure: bool
     warnings: list[Warning]
 
 @final
 class AsphalteneStabilityResult:
-    cii: float | None
-    resin_ratio: float | None
+    cii: Union
+    resin_ratio: Union
     sara_risk: AsphalteneRisk
-    de_boer_risk: AsphalteneRisk | None
-    de_boer_index: float | None
-    onset_pressure: Qty | None
-    lower_onset_pressure: Qty | None
-    onset_temperature: Qty | None
-    bubble_point_pressure: Qty | None
+    de_boer_risk: Union
+    de_boer_index: Union
+    onset_pressure: Union
+    lower_onset_pressure: Union
+    onset_temperature: Union
+    bubble_point_pressure: Union
     envelope: list[AsphalteneEnvelopeRow]
     warnings: list[Warning]
 
@@ -3769,7 +3769,7 @@ class AsphalteneStabilityResult:
 class BariteCelestiteSolidSolutionResult:
     x_baso4: float
     x_srso4: float
-    total_saturation_index: float | None
+    total_saturation_index: Union
     supersaturated: bool
     warnings: list[Warning]
 
@@ -4175,7 +4175,7 @@ class CubicComponentConstantsResult:
 class DeBoerAsphalteneScreeningResult:
     undersaturation_pressure: Qty
     critical_undersaturation_pressure: Qty
-    api_gravity: float | None
+    api_gravity: Union
     risk_index: float
     risk: DeBoerRisk
     risk_description: str
@@ -4377,11 +4377,11 @@ class EosCgVuFlashResult:
 
 @final
 class EquilibriumSoundSpeedResult:
-    sound_speed: Qty | None
+    sound_speed: Union
     status: str
     message: str
     pressure_step: Qty
-    relative_step_error: float | None
+    relative_step_error: Union
     specific_entropy: Qty
     stencil: str
     phase_boundary_encountered: bool
@@ -4426,19 +4426,19 @@ class FloryHugginsAsphalteneResult:
 
 @final
 class FloryHugginsAsphalteneOnsetResult:
-    onset_pressure: Qty | None
-    lower_onset_pressure: Qty | None
+    onset_pressure: Union
+    lower_onset_pressure: Union
     onset_found: bool
     warnings: list[Warning]
 
 @final
 class FlowlineScaleProfileResult:
     segments: list[FlowlineScaleSegment]
-    max_caco3: float | None
-    max_baso4: float | None
-    max_srso4: float | None
-    max_caso4: float | None
-    max_feco3: float | None
+    max_caco3: Union
+    max_baso4: Union
+    max_srso4: Union
+    max_caso4: Union
+    max_feco3: Union
     warnings: list[Warning]
 
 @final
@@ -4493,7 +4493,7 @@ class FurstElectrolytePhaseResult:
 
 @final
 class GeFlashResult:
-    vapour_fraction: float | None
+    vapour_fraction: Union
     x: list[float]
     y: list[float]
     k: list[float]
@@ -4508,7 +4508,7 @@ class GeFlashResult:
 
 @final
 class GeNrtlFlashResult:
-    vapour_fraction: float | None
+    vapour_fraction: Union
     x: list[float]
     y: list[float]
     k: list[float]
@@ -4829,7 +4829,7 @@ class HydrateInhibitorWtResult:
 class HydrateRiskMapResult:
     points: list[HydrateRiskPoint]
     overall_risk: str
-    minimum_subcooling: Qty | None
+    minimum_subcooling: Union
     critical_point_count: int
     unknown_point_count: int
     total_points: int
@@ -5107,9 +5107,9 @@ class MineralH2sBufferResult:
     standard_entropy: Qty
     condensed_pressure_correction: float
     ln_fugacity_quotient: float
-    ln_fugacity: float | None
-    fugacity: Qty | None
-    enthalpy_per_mole_h2s: Qty | None
+    ln_fugacity: Union
+    fugacity: Union
+    enthalpy_per_mole_h2s: Union
     gas_mole_change: float
     within_data_range: bool
     metastable_liquid_reference: bool
@@ -5198,8 +5198,8 @@ class MuznyViscosityResult:
 class NaphthenateModelFittingResult:
     fitted_parameters: list[NaphthenateFitParameterRow]
     observation_count: int
-    chi_square: float | None
-    root_mean_square_weighted_residual: float | None
+    chi_square: Union
+    root_mean_square_weighted_residual: Union
     calculated_values: list[float]
     converged: bool
     warnings: list[Warning]
@@ -5213,8 +5213,8 @@ class NaphthenatePrecipitationModelResult:
     arn_saturation_ratio: float
     equilibrium_calcium_soap_saturation_ratio: float
     equilibrium_arn_saturation_ratio: float
-    calcium_soap_onset_ph: float | None
-    arn_onset_ph: float | None
+    calcium_soap_onset_ph: Union
+    arn_onset_ph: Union
     precipitated_calcium_soap_mass: Qty
     precipitated_arn_naphthenate_mass: Qty
     precipitated_arn_fraction: float
@@ -5325,7 +5325,7 @@ class PfctMod86ViscosityResult:
 @final
 class PhFlashResult:
     T: Qty
-    vapour_fraction: float | None
+    vapour_fraction: Union
     x: list[float]
     y: list[float]
     k: list[float]
@@ -5339,7 +5339,7 @@ class PhFlashResult:
 @final
 class PhFlashSingleCompResult:
     temperature: Qty
-    vapour_fraction: float | None
+    vapour_fraction: Union
     phase: str
     iterations: int
     residual: float
@@ -5394,7 +5394,7 @@ class PipelineCooldownResult:
     time_constant: Qty
     calculated_u_value: Qty
     effective_u_value: Qty
-    time_to_reach_target: Qty | None
+    time_to_reach_target: Union
     warnings: list[Warning]
 
 @final
@@ -5610,7 +5610,7 @@ class ProductionChemicalScaleScenarioResult:
 @final
 class PsFlashResult:
     T: Qty
-    vapour_fraction: float | None
+    vapour_fraction: Union
     x: list[float]
     y: list[float]
     k: list[float]
@@ -5624,7 +5624,7 @@ class PsFlashResult:
 @final
 class PsFlashSingleCompResult:
     temperature: Qty
-    vapour_fraction: float | None
+    vapour_fraction: Union
     phase: str
     iterations: int
     residual: float
@@ -5652,7 +5652,7 @@ class PsrkPhaseResult:
 
 @final
 class PtFlashResult:
-    vapour_fraction: float | None
+    vapour_fraction: Union
     x: list[float]
     y: list[float]
     k: list[float]
@@ -5695,7 +5695,7 @@ class PtPhaseEnvelopeGridResult:
 @final
 class PuFlashResult:
     T: Qty
-    vapour_fraction: float | None
+    vapour_fraction: Union
     x: list[float]
     y: list[float]
     k: list[float]
@@ -5722,7 +5722,7 @@ class PureSaturationResult:
 @final
 class PvFlashResult:
     T: Qty
-    vapour_fraction: float | None
+    vapour_fraction: Union
     x: list[float]
     y: list[float]
     k: list[float]
@@ -5736,7 +5736,7 @@ class PvFlashResult:
 @final
 class PvRefluxFlashResult:
     T: Qty
-    vapour_fraction: float | None
+    vapour_fraction: Union
     phase: str
     x: list[float]
     y: list[float]
@@ -5788,15 +5788,15 @@ class RefractiveIndexOnsetFromSaraResult:
 
 @final
 class RefractiveIndexStabilityResult:
-    stability_margin: float | None
+    stability_margin: Union
     stability: RiStability
     stability_description: str
-    critical_dilution_ratio: float | None
+    critical_dilution_ratio: Union
     warnings: list[Warning]
 
 @final
 class ReservoirH2sEquilibrationTemperatureResult:
-    temperature: Qty | None
+    temperature: Union
     warnings: list[Warning]
 
 @final
@@ -5818,10 +5818,10 @@ class ReservoirMercuryEstimatorResult:
     limit: float
     controlling_phase: str
     has_measured: bool
-    measured: float | None
-    sulfide_saturation_index: float | None
-    liquid_saturation_index: float | None
-    apparent_hgs_activity: float | None
+    measured: Union
+    sulfide_saturation_index: Union
+    liquid_saturation_index: Union
+    apparent_hgs_activity: Union
     sulfide_mercury_fugacity: Qty
     liquid_mercury_fugacity: Qty
     mercury_fugacity_coefficient: float
@@ -5842,7 +5842,7 @@ class ReservoirMercuryEstimatorResult:
 
 @final
 class ReservoirMercurySaturationTemperatureResult:
-    temperature: Qty | None
+    temperature: Union
     warnings: list[Warning]
 
 @final
@@ -5902,7 +5902,7 @@ class SaturateWithWaterResult:
 class ScaleControlAssessorResult:
     thermodynamic_si: list[ScaleControlRow]
     kinetic_risk_index: list[ScaleControlRiskRow]
-    worst_kinetic_risk_index: float | None
+    worst_kinetic_risk_index: Union
     kinetically_controlled: bool
     warnings: list[Warning]
 
@@ -5969,11 +5969,11 @@ class ScalePredictionResult:
     log10_ksp_celestite: float
     log10_ksp_anhydrite: float
     log10_ksp_siderite: float
-    si_caco3: float | None
-    si_baso4: float | None
-    si_srso4: float | None
-    si_caso4: float | None
-    si_feco3: float | None
+    si_caco3: Union
+    si_baso4: Union
+    si_srso4: Union
+    si_caso4: Union
+    si_feco3: Union
     has_scaling_risk: bool
     scale_risk_count: int
     warnings: list[Warning]
@@ -6333,8 +6333,8 @@ class StandardStateSpeciesResult:
     pressure_integral: Qty
     formation_enthalpy_298: Qty
     entropy_298: Qty
-    formation_enthalpy_uncertainty: Qty | None
-    entropy_uncertainty: Qty | None
+    formation_enthalpy_uncertainty: Union
+    entropy_uncertainty: Union
     minimum_temperature: Qty
     maximum_temperature: Qty
     within_data_range: bool
@@ -6392,9 +6392,9 @@ class SurfCooldownResult:
     verdict: str
     water_present: bool
     water_mole_fraction: float
-    no_touch_time: Qty | None
+    no_touch_time: Union
     initial_fluid_temperature: Qty
-    hydrate_equilibrium_temperature: Qty | None
+    hydrate_equilibrium_temperature: Union
     hydrate_margin: Qty
     seabed_temperature: Qty
     overall_u_value: Qty
@@ -6417,7 +6417,7 @@ class TbpFractionPropertiesResult:
 @final
 class ThFlashResult:
     P: Qty
-    vapour_fraction: float | None
+    vapour_fraction: Union
     x: list[float]
     y: list[float]
     k: list[float]
@@ -6435,7 +6435,7 @@ class ThermalConductivityResult:
 
 @final
 class TpFlashSaftResult:
-    vapour_fraction: float | None
+    vapour_fraction: Union
     x: list[float]
     y: list[float]
     k: list[float]
@@ -6501,7 +6501,7 @@ class TransientPipeResult:
 @final
 class TsFlashResult:
     P: Qty
-    vapour_fraction: float | None
+    vapour_fraction: Union
     x: list[float]
     y: list[float]
     k: list[float]
@@ -6525,7 +6525,7 @@ class TstPhaseResult:
 @final
 class TuFlashResult:
     P: Qty
-    vapour_fraction: float | None
+    vapour_fraction: Union
     x: list[float]
     y: list[float]
     k: list[float]
@@ -6539,7 +6539,7 @@ class TuFlashResult:
 @final
 class TvFlashResult:
     P: Qty
-    vapour_fraction: float | None
+    vapour_fraction: Union
     x: list[float]
     y: list[float]
     k: list[float]
@@ -6554,7 +6554,7 @@ class TvFlashResult:
 class TvFractionFlashResult:
     P: Qty
     T: Qty
-    vapour_fraction: float | None
+    vapour_fraction: Union
     volume_fraction: float
     phase: str
     x: list[float]
@@ -6611,7 +6611,7 @@ class UmrCpaVolcorPhaseResult:
 
 @final
 class UmrPruFlashResult:
-    vapour_fraction: float | None
+    vapour_fraction: Union
     x: list[float]
     y: list[float]
     k: list[float]
@@ -6731,7 +6731,7 @@ class VegaEosPhaseResult:
 class VhFlashResult:
     P: Qty
     T: Qty
-    vapour_fraction: float | None
+    vapour_fraction: Union
     x: list[float]
     y: list[float]
     k: list[float]
@@ -6759,7 +6759,7 @@ class ViscosityResult:
 class VsFlashResult:
     P: Qty
     T: Qty
-    vapour_fraction: float | None
+    vapour_fraction: Union
     x: list[float]
     y: list[float]
     k: list[float]
@@ -6774,7 +6774,7 @@ class VsFlashResult:
 class VuFlashResult:
     P: Qty
     T: Qty
-    vapour_fraction: float | None
+    vapour_fraction: Union
     x: list[float]
     y: list[float]
     k: list[float]
@@ -6796,9 +6796,9 @@ class VuFlashSingleCompResult:
 @final
 class WaterCompatibilityResult:
     mixtures: list[WaterMixingResult]
-    worst_case_percent: float | None
-    worst_case_scale: str | None
-    worst_case_saturation_index: float | None
+    worst_case_percent: Union
+    worst_case_scale: Union
+    worst_case_saturation_index: Union
     warnings: list[Warning]
 
 @final
@@ -6852,7 +6852,7 @@ class WaxAppearanceTemperatureResult:
 @final
 class WaxFractionCurveResult:
     points: list[WaxCurvePoint]
-    wax_appearance_temperature: Qty | None
+    wax_appearance_temperature: Union
     successful_points: int
     failed_points: int
     monotonicity_corrections: int
@@ -6917,8 +6917,8 @@ class KFactorsResult:
 class DarcyWeisbachResult:
     dp: Qty
     f: float
-    re: float | None
-    regime: str | None
+    re: Union
+    regime: Union
     warnings: list[Warning]
 
 @final
@@ -7139,10 +7139,10 @@ class BasketTestRegressionResult:
     point_count: float
     slope: float
     intercept: float
-    r_squared: float | None
+    r_squared: Union
     activation_energy: Qty
-    volumetric_pre_factor: float | None
-    effective_conductivity: Qty | None
+    volumetric_pre_factor: Union
+    effective_conductivity: Union
     conductivity_provided: bool
     messages: list[str]
     warnings: list[Warning]
@@ -7152,9 +7152,9 @@ class BleveResult:
     fireball_diameter: Qty
     fireball_duration: Qty
     surface_emissive_power: Qty
-    transmissivity: float | None
-    incident_heat_flux: Qty | None
-    distance_to_flux: Qty | None
+    transmissivity: Union
+    incident_heat_flux: Union
+    distance_to_flux: Union
     warnings: list[Warning]
 
 @final
@@ -7165,7 +7165,7 @@ class BlockedOutletOverpressureResult:
     final_mass: Qty
     inlet_mass_flow: Qty
     simulated_horizon: Qty
-    time_to_relief_set: Qty | None
+    time_to_relief_set: Union
     relief_demand: bool
     warnings: list[Warning]
 
@@ -7198,9 +7198,9 @@ class BowTieResult:
 @final
 class BubbleTransferZoneReleaseResult:
     status: str
-    mass_flow_rate: Qty | None
+    mass_flow_rate: Union
     choked: bool
-    throat_sound_speed: Qty | None
+    throat_sound_speed: Union
     component_mole_fractions: list[float]
     component_mass_fractions: list[float]
     stations: list[BubbleTransferZoneReleaseStation]
@@ -7238,9 +7238,9 @@ class Co2CaptureTemplateResult:
     max_rich_loading: float
     amine_loss: Qty
     is_applicable: bool
-    co2_fraction: float | None
-    amine_circulation_rate: Qty | None
-    specific_reboiler_duty: Qty | None
+    co2_fraction: Union
+    amine_circulation_rate: Union
+    specific_reboiler_duty: Union
     warnings: list[Warning]
 
 @final
@@ -7251,9 +7251,9 @@ class Co2TaxScheduleResult:
 @final
 class ComponentSelectiveReleaseResult:
     status: str
-    mass_flow_rate: Qty | None
+    mass_flow_rate: Union
     choked: bool
-    throat_sound_speed: Qty | None
+    throat_sound_speed: Union
     component_mole_fractions: list[float]
     component_mass_fractions: list[float]
     stations: list[ComponentSelectiveReleaseStation]
@@ -7284,62 +7284,62 @@ class CompressorResult:
     outlet_h: Qty
     polytropic_head: Qty
     polytropic_efficiency: float
-    polytropic_exponent: float | None
-    total_deposit_mass: Qty | None
-    deposit_volume: Qty | None
-    film_thickness: Qty | None
-    area_blockage_fraction: float | None
-    efficiency_multiplier: float | None
-    head_multiplier: float | None
-    degradation_factor: float | None
-    fouling_factor: float | None
+    polytropic_exponent: Union
+    total_deposit_mass: Union
+    deposit_volume: Union
+    film_thickness: Union
+    area_blockage_fraction: Union
+    efficiency_multiplier: Union
+    head_multiplier: Union
+    degradation_factor: Union
+    fouling_factor: Union
     power: Qty
     shaft_speed: float
-    surge_flow_rate: Qty | None
-    surge_flow_rate_margin: Qty | None
-    surge_flow_rate_std: Qty | None
-    distance_to_surge: float | None
-    control_line_flow: Qty | None
-    distance_to_control_line: float | None
-    required_recycle_fraction: float | None
-    anti_surge_recycle_power: Qty | None
-    recycle_fraction: float | None
-    design_number_of_stages: float | None
-    design_impeller_diameter: Qty | None
-    design_shaft_diameter: Qty | None
-    design_tip_speed: Qty | None
-    design_flow_coefficient: float | None
-    design_impeller_sizing_speed: float | None
-    design_impeller_sizing_flow: Qty | None
-    design_impeller_sizing_head: float | None
-    design_impeller_sizing_ok: bool | None
-    design_driver_power: Qty | None
-    design_driver_margin: float | None
-    design_pressure: Qty | None
-    design_temperature: Qty | None
-    design_max_continuous_speed: float | None
-    design_trip_speed: float | None
-    design_first_critical_speed: float | None
-    design_casing_type: str | None
-    design_head_per_stage: float | None
-    design_bearing_span: Qty | None
-    design_casing_weight: Qty | None
-    design_bundle_weight: Qty | None
-    design_rotor_weight: Qty | None
-    design_outer_diameter: Qty | None
-    design_inner_diameter: Qty | None
-    design_wall_thickness: Qty | None
-    design_tantan_length: Qty | None
-    design_weight_vessel_shell: Qty | None
-    design_weight_internals: Qty | None
-    design_weight_nozzle: Qty | None
-    design_weight_piping: Qty | None
-    design_weight_electro_instrument: Qty | None
-    design_weight_structural_steel: Qty | None
-    design_weight_total: Qty | None
-    design_module_length: Qty | None
-    design_module_width: Qty | None
-    design_module_height: Qty | None
+    surge_flow_rate: Union
+    surge_flow_rate_margin: Union
+    surge_flow_rate_std: Union
+    distance_to_surge: Union
+    control_line_flow: Union
+    distance_to_control_line: Union
+    required_recycle_fraction: Union
+    anti_surge_recycle_power: Union
+    recycle_fraction: Union
+    design_number_of_stages: Union
+    design_impeller_diameter: Union
+    design_shaft_diameter: Union
+    design_tip_speed: Union
+    design_flow_coefficient: Union
+    design_impeller_sizing_speed: Union
+    design_impeller_sizing_flow: Union
+    design_impeller_sizing_head: Union
+    design_impeller_sizing_ok: Union
+    design_driver_power: Union
+    design_driver_margin: Union
+    design_pressure: Union
+    design_temperature: Union
+    design_max_continuous_speed: Union
+    design_trip_speed: Union
+    design_first_critical_speed: Union
+    design_casing_type: Union
+    design_head_per_stage: Union
+    design_bearing_span: Union
+    design_casing_weight: Union
+    design_bundle_weight: Union
+    design_rotor_weight: Union
+    design_outer_diameter: Union
+    design_inner_diameter: Union
+    design_wall_thickness: Union
+    design_tantan_length: Union
+    design_weight_vessel_shell: Union
+    design_weight_internals: Union
+    design_weight_nozzle: Union
+    design_weight_piping: Union
+    design_weight_electro_instrument: Union
+    design_weight_structural_steel: Union
+    design_weight_total: Union
+    design_module_length: Union
+    design_module_width: Union
+    design_module_height: Union
     warnings: list[Warning]
 
 @final
@@ -7368,8 +7368,8 @@ class CoolerResult:
     outlet_t: Qty
     outlet_h: Qty
     outlet_duty: Qty
-    cooling_valve_opening: float | None
-    equilibrium_outlet_temperature: Qty | None
+    cooling_valve_opening: Union
+    equilibrium_outlet_temperature: Union
     warnings: list[Warning]
 
 @final
@@ -7403,8 +7403,8 @@ class DepressurizationResult:
     fire_heat_routed_to_wall: bool
     vu_flash_fallback_count: float
     vapour_withdrawal_used: bool
-    time_to_half_pressure: Qty | None
-    time_to_7_barg: Qty | None
+    time_to_half_pressure: Union
+    time_to_7_barg: Union
     min_fluid_temperature: Qty
     min_wall_temperature: Qty
     max_pressure: Qty
@@ -7490,9 +7490,9 @@ class DistillationColumnResult:
 @final
 class DriftFluxReleaseResult:
     status: str
-    mass_flow_rate: Qty | None
+    mass_flow_rate: Union
     choked: bool
-    throat_sound_speed: Qty | None
+    throat_sound_speed: Union
     component_mole_fractions: list[float]
     component_mass_fractions: list[float]
     stations: list[DriftFluxReleaseStation]
@@ -7504,7 +7504,7 @@ class DriftFluxReleaseResult:
 class DynamicPsvSizingResult:
     steady_required_area: Qty
     dynamic_required_area: Qty
-    oversizing_ratio: float | None
+    oversizing_ratio: Union
     allowable_pressure: Qty
     peak_dynamic_pressure: Qty
     steady_relief_rate: Qty
@@ -7517,11 +7517,11 @@ class EjectorResult:
     outlet_p: Qty
     outlet_t: Qty
     outlet_h: Qty
-    mixing_pressure: Qty | None
-    motive_nozzle_velocity: Qty | None
-    suction_nozzle_velocity: Qty | None
-    mixing_velocity: Qty | None
-    diffuser_velocity: Qty | None
+    mixing_pressure: Union
+    motive_nozzle_velocity: Union
+    suction_nozzle_velocity: Union
+    mixing_velocity: Union
+    diffuser_velocity: Union
     motive_nozzle_throat_area: Qty
     motive_nozzle_diameter: Qty
     suction_inlet_area: Qty
@@ -7564,8 +7564,8 @@ class EsdResponseTimeResult:
     logic_time: Qty
     final_element_time: Qty
     total_response_time: Qty
-    allowable_response_time: Qty | None
-    margin: Qty | None
+    allowable_response_time: Union
+    margin: Union
     within_budget: bool
     contributions: list[EsdContribution]
     warnings: list[Warning]
@@ -7583,43 +7583,43 @@ class ExpanderResult:
     outlet_t: Qty
     outlet_h: Qty
     power: Qty
-    recovered_power_utilization: float | None
+    recovered_power_utilization: Union
     max_utilization: float
     capacity_exceeded: bool
     hard_limit_exceeded: bool
-    bottleneck_constraint: str | None
-    reported_isentropic_efficiency: float | None
-    design_expander_type: str | None
-    design_load_type: str | None
-    design_number_of_stages: float | None
-    design_wheel_diameter: Qty | None
-    design_tip_speed: Qty | None
-    design_shaft_diameter: Qty | None
-    design_rated_speed: float | None
-    design_max_continuous_speed: float | None
-    design_trip_speed: float | None
-    design_first_critical_speed: float | None
-    design_casing_pressure: Qty | None
-    design_casing_temperature: Qty | None
-    design_casing_wall_thickness: Qty | None
-    design_bearing_span: Qty | None
-    design_wheel_weight: Qty | None
-    design_shaft_weight: Qty | None
-    design_generator_weight: Qty | None
-    design_seal_type: str | None
-    design_bearing_type: str | None
-    design_inner_diameter: Qty | None
-    design_outer_diameter: Qty | None
-    design_tantan_length: Qty | None
-    design_weight_vessel: Qty | None
-    design_weight_internals: Qty | None
-    design_weight_piping: Qty | None
-    design_weight_electro_instrument: Qty | None
-    design_weight_structural_steel: Qty | None
-    design_weight_total: Qty | None
-    design_module_length: Qty | None
-    design_module_width: Qty | None
-    design_module_height: Qty | None
+    bottleneck_constraint: Union
+    reported_isentropic_efficiency: Union
+    design_expander_type: Union
+    design_load_type: Union
+    design_number_of_stages: Union
+    design_wheel_diameter: Union
+    design_tip_speed: Union
+    design_shaft_diameter: Union
+    design_rated_speed: Union
+    design_max_continuous_speed: Union
+    design_trip_speed: Union
+    design_first_critical_speed: Union
+    design_casing_pressure: Union
+    design_casing_temperature: Union
+    design_casing_wall_thickness: Union
+    design_bearing_span: Union
+    design_wheel_weight: Union
+    design_shaft_weight: Union
+    design_generator_weight: Union
+    design_seal_type: Union
+    design_bearing_type: Union
+    design_inner_diameter: Union
+    design_outer_diameter: Union
+    design_tantan_length: Union
+    design_weight_vessel: Union
+    design_weight_internals: Union
+    design_weight_piping: Union
+    design_weight_electro_instrument: Union
+    design_weight_structural_steel: Union
+    design_weight_total: Union
+    design_module_length: Union
+    design_module_width: Union
+    design_module_height: Union
     warnings: list[Warning]
 
 @final
@@ -7649,33 +7649,33 @@ class FilterResult:
     solids_loading: Qty
     differential_pressure_utilization: float
     replacement_required: bool
-    holdup_residence_time: Qty | None
-    design_pressure: Qty | None
-    design_temperature: Qty | None
-    required_elements: float | None
-    vessel_inner_diameter: Qty | None
-    vessel_outer_diameter: Qty | None
-    vessel_length: Qty | None
-    shell_thickness: Qty | None
-    head_thickness: Qty | None
-    effective_element_area: Qty | None
-    calculated_face_velocity: Qty | None
-    required_nozzle_diameter: Qty | None
-    selected_nozzle_diameter: Qty | None
-    calculated_nozzle_velocity: Qty | None
-    empty_vessel_weight: Qty | None
-    total_equipped_weight: Qty | None
-    collapse_pressure_utilization: float | None
-    differential_pressure_design_acceptable: bool | None
-    design_media_area: Qty | None
+    holdup_residence_time: Union
+    design_pressure: Union
+    design_temperature: Union
+    required_elements: Union
+    vessel_inner_diameter: Union
+    vessel_outer_diameter: Union
+    vessel_length: Union
+    shell_thickness: Union
+    head_thickness: Union
+    effective_element_area: Union
+    calculated_face_velocity: Union
+    required_nozzle_diameter: Union
+    selected_nozzle_diameter: Union
+    calculated_nozzle_velocity: Union
+    empty_vessel_weight: Union
+    total_equipped_weight: Union
+    collapse_pressure_utilization: Union
+    differential_pressure_design_acceptable: Union
+    design_media_area: Union
     warnings: list[Warning]
 
 @final
 class FiniteRateReleaseResult:
     status: str
-    mass_flow_rate: Qty | None
+    mass_flow_rate: Union
     choked: bool
-    throat_sound_speed: Qty | None
+    throat_sound_speed: Union
     component_mole_fractions: list[float]
     component_mass_fractions: list[float]
     stations: list[FiniteRateReleaseStation]
@@ -7688,7 +7688,7 @@ class FireCaseReliefResult:
     latent_heat: float
     relief_rate: Qty
     relief_rate_kg_per_hr: Qty
-    relieving_temperature: Qty | None
+    relieving_temperature: Union
     warnings: list[Warning]
 
 @final
@@ -7701,7 +7701,7 @@ class FireMonitorCoverageResult:
     effective_density: float
     meets_density_still_air: bool
     meets_density_in_wind: bool
-    flow_needed_for_compliance: Qty | None
+    flow_needed_for_compliance: Union
     verdict: str
     warnings: list[Warning]
 
@@ -7723,7 +7723,7 @@ class FireWaterDemandResult:
     total_demand_m3_per_hour: Qty
     water_volume: Qty
     foam_concentrate_volume: Qty
-    object_to_area_demand_ratio: float | None
+    object_to_area_demand_ratio: Union
     warnings: list[Warning]
 
 @final
@@ -7735,15 +7735,15 @@ class FlareResult:
     product_h: Qty
     heat_duty: Qty
     co2_emission: Qty
-    radiation_flux: Qty | None
-    radiation_distance: Qty | None
+    radiation_flux: Union
+    radiation_distance: Union
     exit_velocity: Qty
     momentum_flux: Qty
     standard_volume_rate: Qty
-    heat_utilization: float | None
-    mass_utilization: float | None
-    molar_utilization: float | None
-    overloaded: bool | None
+    heat_utilization: Union
+    mass_utilization: Union
+    molar_utilization: Union
+    overloaded: Union
     warnings: list[Warning]
 
 @final
@@ -7766,7 +7766,7 @@ class FlowInducedPulsationResult:
 class FmeaWorksheetResult:
     ranked_entries: list[FmeaRankedEntry]
     entries_above_threshold: list[FmeaRankedEntry]
-    highest_rpn: float | None
+    highest_rpn: Union
     entry_count: float
     warnings: list[Warning]
 
@@ -7777,7 +7777,7 @@ class GasBlowbyResult:
     actual_pressure_ratio: float
     blowby_mass_rate: Qty
     blowby_std_vol_rate: Qty
-    relief_margin: Qty | None
+    relief_margin: Union
     relief_adequate: bool
     verdict: str
     warnings: list[Warning]
@@ -7791,15 +7791,15 @@ class GasDispersionResult:
     air_density: Qty
     fuel_mole_fraction: float
     fuel_mass_fraction: float
-    lower_flammable_limit: float | None
+    lower_flammable_limit: Union
     flammable_endpoint_fraction: float
-    distance_to_flammable_endpoint: Qty | None
-    distance_to_half_lfl: Qty | None
-    distance_to_lfl: Qty | None
+    distance_to_flammable_endpoint: Union
+    distance_to_half_lfl: Union
+    distance_to_lfl: Union
     flammable_cloud_volume: Qty
     toxic_component: str
-    toxic_threshold: float | None
-    toxic_distance: Qty | None
+    toxic_threshold: Union
+    toxic_distance: Union
     wind_speed: Qty
     stability_class: str
     screening_basis: str
@@ -7819,44 +7819,44 @@ class GasScrubberResult:
     liquid_p: Qty
     liquid_t: Qty
     liquid_h: Qty
-    capacity_utilization: float | None
-    required_diameter: Qty | None
-    has_mesh_pad: bool | None
-    mesh_pad_area: Qty | None
-    mesh_pad_thickness: Qty | None
-    mesh_pad_elevation: Qty | None
-    has_inlet_cyclones: bool | None
-    has_demisting_cyclones: bool | None
-    design_inner_diameter: Qty | None
-    design_tantan_length: Qty | None
-    design_outer_diameter: Qty | None
-    design_wall_thickness: Qty | None
-    max_design_gas_volume_flow: Qty | None
-    vessel_shell_weight: Qty | None
-    piping_weight: Qty | None
-    structural_weight: Qty | None
-    electrical_weight: Qty | None
-    internals_weight: Qty | None
-    total_weight: Qty | None
-    module_width: Qty | None
-    module_length: Qty | None
-    module_height: Qty | None
-    vessel_volume: Qty | None
-    hhll: Qty | None
-    hll: Qty | None
-    nll: Qty | None
-    lll: Qty | None
-    llll: Qty | None
-    weir_height: Qty | None
-    nil: Qty | None
-    effective_length_liquid: Qty | None
-    effective_length_gas: Qty | None
-    inlet_nozzle_id: Qty | None
-    gas_outlet_nozzle_id: Qty | None
-    oil_outlet_nozzle_id: Qty | None
-    surge_volume: Qty | None
-    surge_time: Qty | None
-    liquid_retention_time: Qty | None
+    capacity_utilization: Union
+    required_diameter: Union
+    has_mesh_pad: Union
+    mesh_pad_area: Union
+    mesh_pad_thickness: Union
+    mesh_pad_elevation: Union
+    has_inlet_cyclones: Union
+    has_demisting_cyclones: Union
+    design_inner_diameter: Union
+    design_tantan_length: Union
+    design_outer_diameter: Union
+    design_wall_thickness: Union
+    max_design_gas_volume_flow: Union
+    vessel_shell_weight: Union
+    piping_weight: Union
+    structural_weight: Union
+    electrical_weight: Union
+    internals_weight: Union
+    total_weight: Union
+    module_width: Union
+    module_length: Union
+    module_height: Union
+    vessel_volume: Union
+    hhll: Union
+    hll: Union
+    nll: Union
+    lll: Union
+    llll: Union
+    weir_height: Union
+    nil: Union
+    effective_length_liquid: Union
+    effective_length_gas: Union
+    inlet_nozzle_id: Union
+    gas_outlet_nozzle_id: Union
+    oil_outlet_nozzle_id: Union
+    surge_volume: Union
+    surge_time: Union
+    liquid_retention_time: Union
     warnings: list[Warning]
 
 @final
@@ -7895,7 +7895,7 @@ class GaussianPlumeResult:
     sigma_z: Qty
     concentration: Qty
     centerline_ground_concentration: Qty
-    distance_to_threshold: Qty | None
+    distance_to_threshold: Union
     warnings: list[Warning]
 
 @final
@@ -7961,41 +7961,41 @@ class HeatExchangerResult:
     cold_out_t: Qty
     cold_out_h: Qty
     duty: Qty
-    ntu: float | None
-    effectiveness: float | None
-    c_min: Qty | None
-    c_max: Qty | None
-    capacity_ratio: float | None
-    ua_value: Qty | None
-    delta_t_side: str | None
-    wall_temperature: Qty | None
-    shell_fluid_temperature: Qty | None
-    tube_fluid_temperature: Qty | None
-    thermal_inventory_energy: Qty | None
-    balance_accumulation: Qty | None
-    balance_boundary_energy: Qty | None
-    mechanical_selected_type: str | None
-    mechanical_selected_area: Qty | None
-    log_mean_temperature_difference: Qty | None
-    mechanical_approach_temperature: Qty | None
-    used_overall_heat_transfer_coefficient: Qty | None
-    calculated_ua: Qty | None
-    rating_u: Qty | None
-    rating_ua: Qty | None
-    rating_area: Qty | None
-    tube_side_pressure_drop: Qty | None
-    shell_side_pressure_drop: Qty | None
-    tube_side_heat_transfer_coefficient: Qty | None
-    shell_side_heat_transfer_coefficient: Qty | None
-    tube_side_reynolds: float | None
-    shell_side_reynolds: float | None
-    tube_side_velocity: Qty | None
-    shell_side_velocity: Qty | None
-    jc: float | None
-    jl: float | None
-    jb: float | None
-    js: float | None
-    jr: float | None
+    ntu: Union
+    effectiveness: Union
+    c_min: Union
+    c_max: Union
+    capacity_ratio: Union
+    ua_value: Union
+    delta_t_side: Union
+    wall_temperature: Union
+    shell_fluid_temperature: Union
+    tube_fluid_temperature: Union
+    thermal_inventory_energy: Union
+    balance_accumulation: Union
+    balance_boundary_energy: Union
+    mechanical_selected_type: Union
+    mechanical_selected_area: Union
+    log_mean_temperature_difference: Union
+    mechanical_approach_temperature: Union
+    used_overall_heat_transfer_coefficient: Union
+    calculated_ua: Union
+    rating_u: Union
+    rating_ua: Union
+    rating_area: Union
+    tube_side_pressure_drop: Union
+    shell_side_pressure_drop: Union
+    tube_side_heat_transfer_coefficient: Union
+    shell_side_heat_transfer_coefficient: Union
+    tube_side_reynolds: Union
+    shell_side_reynolds: Union
+    tube_side_velocity: Union
+    shell_side_velocity: Union
+    jc: Union
+    jl: Union
+    jb: Union
+    js: Union
+    jr: Union
     mechanical_types: list[HeatExchangerMechanicalType]
     warnings: list[Warning]
 
@@ -8007,74 +8007,74 @@ class HeaterResult:
     outlet_t: Qty
     outlet_h: Qty
     outlet_duty: Qty
-    max_outlet_temperature_utilization: float | None
-    min_outlet_temperature_utilization: float | None
+    max_outlet_temperature_utilization: Union
+    min_outlet_temperature_utilization: Union
     max_utilization: float
     capacity_exceeded: bool
     hard_limit_exceeded: bool
-    bottleneck_constraint: str | None
-    instrument_count: float | None
-    analog_input_count: float | None
-    analog_output_count: float | None
-    digital_input_count: float | None
-    digital_output_count: float | None
-    total_io_count: float | None
-    safety_instrument_count: float | None
+    bottleneck_constraint: Union
+    instrument_count: Union
+    analog_input_count: Union
+    analog_output_count: Union
+    digital_input_count: Union
+    digital_output_count: Union
+    total_io_count: Union
+    safety_instrument_count: Union
     instruments: list[HeaterInstrument]
-    shaft_power: Qty | None
-    electrical_input_power: Qty | None
-    apparent_power: float | None
-    reactive_power: float | None
-    power_factor: float | None
-    rated_voltage: float | None
-    frequency_hz: float | None
-    full_load_current: float | None
-    starting_current: float | None
-    total_electrical_losses: Qty | None
-    motor_rated_power: Qty | None
-    motor_efficiency: float | None
-    motor_power_factor: float | None
-    motor_rated_speed: float | None
-    motor_locked_rotor_multiplier: float | None
-    total_auxiliary_power: Qty | None
-    total_connected_power: Qty | None
-    cable_length: Qty | None
-    cable_cross_section: float | None
-    cable_ampacity: float | None
-    cable_voltage_drop: float | None
-    cable_short_circuit_withstand: float | None
-    switchgear_starter: str | None
-    switchgear_type: str | None
-    switchgear_circuit_breaker: float | None
-    switchgear_fuse: float | None
-    switchgear_rated_current: float | None
-    switchgear_short_circuit: float | None
-    switchgear_weight: Qty | None
-    vfd_rated_power: Qty | None
-    vfd_rated_current: float | None
-    vfd_input_voltage: float | None
-    vfd_topology: str | None
-    vfd_pulse_configuration: str | None
-    vfd_efficiency: float | None
-    vfd_input_power_factor: float | None
-    vfd_thd_current: float | None
-    vfd_has_active_rectifier: bool | None
-    vfd_requires_input_filter: bool | None
-    vfd_heat_dissipation: Qty | None
-    vfd_cooling_method: str | None
-    vfd_weight: Qty | None
-    vfd_enclosure_rating: str | None
-    has_supply_temperature: bool | None
-    has_return_temperature: bool | None
-    has_approach_temperature: bool | None
-    has_heat_capacity_rate: bool | None
-    has_overall_heat_transfer_coefficient: bool | None
-    mechanical_selected_type: str | None
-    mechanical_selected_area: Qty | None
-    log_mean_temperature_difference: Qty | None
-    mechanical_approach_temperature: Qty | None
-    used_overall_heat_transfer_coefficient: Qty | None
-    calculated_ua: Qty | None
+    shaft_power: Union
+    electrical_input_power: Union
+    apparent_power: Union
+    reactive_power: Union
+    power_factor: Union
+    rated_voltage: Union
+    frequency_hz: Union
+    full_load_current: Union
+    starting_current: Union
+    total_electrical_losses: Union
+    motor_rated_power: Union
+    motor_efficiency: Union
+    motor_power_factor: Union
+    motor_rated_speed: Union
+    motor_locked_rotor_multiplier: Union
+    total_auxiliary_power: Union
+    total_connected_power: Union
+    cable_length: Union
+    cable_cross_section: Union
+    cable_ampacity: Union
+    cable_voltage_drop: Union
+    cable_short_circuit_withstand: Union
+    switchgear_starter: Union
+    switchgear_type: Union
+    switchgear_circuit_breaker: Union
+    switchgear_fuse: Union
+    switchgear_rated_current: Union
+    switchgear_short_circuit: Union
+    switchgear_weight: Union
+    vfd_rated_power: Union
+    vfd_rated_current: Union
+    vfd_input_voltage: Union
+    vfd_topology: Union
+    vfd_pulse_configuration: Union
+    vfd_efficiency: Union
+    vfd_input_power_factor: Union
+    vfd_thd_current: Union
+    vfd_has_active_rectifier: Union
+    vfd_requires_input_filter: Union
+    vfd_heat_dissipation: Union
+    vfd_cooling_method: Union
+    vfd_weight: Union
+    vfd_enclosure_rating: Union
+    has_supply_temperature: Union
+    has_return_temperature: Union
+    has_approach_temperature: Union
+    has_heat_capacity_rate: Union
+    has_overall_heat_transfer_coefficient: Union
+    mechanical_selected_type: Union
+    mechanical_selected_area: Union
+    log_mean_temperature_difference: Union
+    mechanical_approach_temperature: Union
+    used_overall_heat_transfer_coefficient: Union
+    calculated_ua: Union
     mechanical_types: list[HeaterMechanicalType]
     warnings: list[Warning]
 
@@ -8082,15 +8082,15 @@ class HeaterResult:
 class HeavyGasDispersionResult:
     reduced_gravity: float
     britter_parameter: float
-    distance_to_concentration_ratio: Qty | None
+    distance_to_concentration_ratio: Union
     warnings: list[Warning]
 
 @final
 class HemReleaseResult:
     status: str
-    mass_flow_rate: Qty | None
+    mass_flow_rate: Union
     choked: bool
-    throat_sound_speed: Qty | None
+    throat_sound_speed: Union
     component_mole_fractions: list[float]
     component_mass_fractions: list[float]
     stations: list[HemReleaseStation]
@@ -8101,14 +8101,14 @@ class HemReleaseResult:
 @final
 class IdealGasFannoReleaseResult:
     status: str
-    mass_flow_rate: Qty | None
+    mass_flow_rate: Union
     choked: bool
-    throat_sound_speed: Qty | None
+    throat_sound_speed: Union
     component_mole_fractions: list[float]
     component_mass_fractions: list[float]
-    friction_length: float | None
-    inlet_mach: float | None
-    exit_mach: float | None
+    friction_length: Union
+    inlet_mach: Union
+    exit_mach: Union
     stations: list[IdealGasFannoReleaseStation]
     diagnostics: list[HemReleaseDiagnostic]
     diagnostic_codes: list[str]
@@ -8117,9 +8117,9 @@ class IdealGasFannoReleaseResult:
 @final
 class IdealGasReleaseResult:
     status: str
-    mass_flow_rate: Qty | None
+    mass_flow_rate: Union
     choked: bool
-    throat_sound_speed: Qty | None
+    throat_sound_speed: Union
     component_mole_fractions: list[float]
     component_mass_fractions: list[float]
     stations: list[IdealGasReleaseStation]
@@ -8135,9 +8135,9 @@ class InherentSafetyResult:
 @final
 class JetFireResult:
     total_radiative_power: Qty
-    transmissivity: float | None
-    incident_heat_flux: Qty | None
-    distance_to_flux: Qty | None
+    transmissivity: Union
+    incident_heat_flux: Union
+    distance_to_flux: Union
     warnings: list[Warning]
 
 @final
@@ -8148,9 +8148,9 @@ class LeakBlowdownResult:
     number_of_points: int
     recorded_points: int
     points: list[LeakBlowdownPoint]
-    total_mass_released: Qty | None
-    peak_mass_flow_rate: Qty | None
-    time_to_empty: Qty | None
+    total_mass_released: Union
+    peak_mass_flow_rate: Union
+    time_to_empty: Union
     diagnostics: list[LeakBlowdownDiagnostic]
     diagnostic_codes: list[str]
     warnings: list[Warning]
@@ -8158,9 +8158,9 @@ class LeakBlowdownResult:
 @final
 class LegacyScreeningReleaseResult:
     status: str
-    mass_flow_rate: Qty | None
+    mass_flow_rate: Union
     choked: bool
-    throat_sound_speed: Qty | None
+    throat_sound_speed: Union
     component_mole_fractions: list[float]
     component_mass_fractions: list[float]
     stations: list[LegacyScreeningReleaseStation]
@@ -8174,7 +8174,7 @@ class LngHeatExchangerResult:
     energy_residual: Qty
     pinch: Qty
     specified_approach: Qty
-    maximum_feasible_approach: Qty | None
+    maximum_feasible_approach: Union
     ua: Qty
     outlet_temperatures: list[Qty]
     mita: Qty
@@ -8216,11 +8216,11 @@ class LopaResult:
     target_met: bool
     gap_to_target: float
     total_rrf: float
-    required_additional_rrf: float | None
+    required_additional_rrf: Union
     required_additional_sil: float
     layer_contributions: list[LopaLayerContribution]
-    sts0131_pressure_category: str | None
-    sts0131_target_frequency_per_year: float | None
+    sts0131_pressure_category: Union
+    sts0131_target_frequency_per_year: Union
     warnings: list[Warning]
 
 @final
@@ -8264,8 +8264,8 @@ class MapTurboExpanderResult:
 
 @final
 class MassBalanceLeakDetectionResult:
-    inlet_stream_name: str | None
-    outlet_stream_name: str | None
+    inlet_stream_name: Union
+    outlet_stream_name: Union
     inlet_flow: Qty
     outlet_flow: Qty
     measured_imbalance: Qty
@@ -8273,8 +8273,8 @@ class MassBalanceLeakDetectionResult:
     linepack_uncertainty: Qty
     combined_uncertainty: Qty
     minimum_detectable_leak_rate: Qty
-    minimum_detectable_leak_fraction: float | None
-    density: Qty | None
+    minimum_detectable_leak_fraction: Union
+    density: Union
     detection_window: Qty
     confidence_multiplier: float
     warnings: list[Warning]
@@ -8306,56 +8306,56 @@ class MercuryRemovalBedResult:
     outlet_z: list[float]
     outlet_p: Qty
     outlet_t: Qty
-    efficiency: float | None
-    removal_efficiency: float | None
-    ntu: float | None
+    efficiency: Union
+    removal_efficiency: Union
+    ntu: Union
     removed_moles: Qty
     pressure_drop: Qty
     gas_density: Qty
     gas_density_mol: Qty
     viscosity: Qty
     superficial_velocity: Qty
-    residence_time: Qty | None
+    residence_time: Union
     rate_constant: Qty
     bed_volume: Qty
     sorbent_mass: Qty
     inlet_mercury_moles: Qty
-    bed_lifetime: Qty | None
+    bed_lifetime: Union
     average_loading: float
     bed_utilisation: float
     mass_transfer_zone_length: Qty
     breakthrough_occurred: bool
-    breakthrough_time_hours: Qty | None
+    breakthrough_time_hours: Union
     elapsed_time_hours: Qty
     cell_loading: list[float]
     cell_mercury_concentration: list[Qty]
-    contaminant_component: str | None
-    contaminant_mole_fraction: float | None
-    contaminant_saturation_mole_fraction: float | None
-    contaminant_relative_saturation: float | None
-    contaminant_kelvin_onset: float | None
-    contaminant_max_allowable_mole_fraction: float | None
-    contaminant_pore_filling_fraction: float | None
-    contaminant_mechanism: str | None
-    contaminant_condensation_expected: bool | None
-    contaminant_max_allowable_ppm: float | None
-    contaminant_applied_degradation: float | None
-    design_pressure: Qty | None
-    wall_thickness: Qty | None
-    outer_diameter: Qty | None
-    tantan_length: Qty | None
-    vessel_shell_weight: Qty | None
-    internals_weight: Qty | None
-    sorbent_charge_weight: Qty | None
-    nozzle_weight: Qty | None
-    piping_weight: Qty | None
-    structural_weight: Qty | None
-    electrical_weight: Qty | None
-    dry_weight: Qty | None
-    total_skid_weight: Qty | None
-    module_width: Qty | None
-    module_length: Qty | None
-    module_height: Qty | None
+    contaminant_component: Union
+    contaminant_mole_fraction: Union
+    contaminant_saturation_mole_fraction: Union
+    contaminant_relative_saturation: Union
+    contaminant_kelvin_onset: Union
+    contaminant_max_allowable_mole_fraction: Union
+    contaminant_pore_filling_fraction: Union
+    contaminant_mechanism: Union
+    contaminant_condensation_expected: Union
+    contaminant_max_allowable_ppm: Union
+    contaminant_applied_degradation: Union
+    design_pressure: Union
+    wall_thickness: Union
+    outer_diameter: Union
+    tantan_length: Union
+    vessel_shell_weight: Union
+    internals_weight: Union
+    sorbent_charge_weight: Union
+    nozzle_weight: Union
+    piping_weight: Union
+    structural_weight: Union
+    electrical_weight: Union
+    dry_weight: Union
+    total_skid_weight: Union
+    module_width: Union
+    module_length: Union
+    module_height: Union
     bill_of_materials: list[MercuryRemovalBomRow]
     warnings: list[Warning]
 
@@ -8376,8 +8376,8 @@ class MultiVesselBlowdownStudyResult:
     contributions: list[MultiVesselContributionRow]
     peak_total_mass_flow: Qty
     peak_time: Qty
-    header_velocity: Qty | None
-    header_mach: float | None
+    header_velocity: Union
+    header_mach: Union
     max_allowable_mach: float
     header_mach_acceptable: bool
     warnings: list[Warning]
@@ -8388,7 +8388,7 @@ class Nog070SilDeterminationResult:
     minimum_sil: float
     achieved_sil: float
     compliant: bool
-    required_pfd_reduction_factor: float | None
+    required_pfd_reduction_factor: Union
     warnings: list[Warning]
 
 @final
@@ -8432,21 +8432,21 @@ class OverpressureAcceptanceResult:
 
 @final
 class OverpressureProtectionStudyResult:
-    governing_name: str | None
-    governing_cause: str | None
-    governing_phase: str | None
-    governing_relief_rate: Qty | None
-    required_area: Qty | None
-    required_area_in2: float | None
-    recommended_orifice: str | None
-    selected_area_in2: float | None
-    selected_orifice_capacity: Qty | None
+    governing_name: Union
+    governing_cause: Union
+    governing_phase: Union
+    governing_relief_rate: Union
+    required_area: Union
+    required_area_in2: Union
+    recommended_orifice: Union
+    selected_area_in2: Union
+    selected_orifice_capacity: Union
     capacity_adequate: bool
-    acceptance_peak_pressure: Qty | None
-    acceptance_allowable_pressure: Qty | None
-    acceptance_accumulation_factor: float | None
-    acceptance_margin: Qty | None
-    accepted: bool | None
+    acceptance_peak_pressure: Union
+    acceptance_allowable_pressure: Union
+    acceptance_accumulation_factor: Union
+    acceptance_margin: Union
+    accepted: Union
     messages: list[str]
     warnings: list[Warning]
 
@@ -8524,17 +8524,17 @@ class PipeResult:
 class PipeFireRuptureResult:
     status: str
     fluid_basis: str
-    rupture_time: Qty | None
-    rupture_pressure: Qty | None
-    rupture_mean_wall_temperature: Qty | None
-    rupture_outer_surface_temperature: Qty | None
-    rupture_accumulated_strain: float | None
-    rupture_strain_limit: float | None
-    long_pipe_gas_two_sides: Qty | None
-    long_pipe_gas_one_side: Qty | None
-    short_pipe_gas_one_side: Qty | None
-    liquid_one_side: Qty | None
-    release_gas_temperature: Qty | None
+    rupture_time: Union
+    rupture_pressure: Union
+    rupture_mean_wall_temperature: Union
+    rupture_outer_surface_temperature: Union
+    rupture_accumulated_strain: Union
+    rupture_strain_limit: Union
+    long_pipe_gas_two_sides: Union
+    long_pipe_gas_one_side: Union
+    short_pipe_gas_one_side: Union
+    liquid_one_side: Union
+    release_gas_temperature: Union
     history: list[PipeFireRupturePoint]
     warnings: list[Warning]
 
@@ -8617,9 +8617,9 @@ class PoolFireResult:
     total_burn_rate: Qty
     flame_height: Qty
     surface_emissive_power: Qty
-    view_factor: float | None
-    incident_heat_flux: Qty | None
-    distance_to_flux: Qty | None
+    view_factor: Union
+    incident_heat_flux: Union
+    distance_to_flux: Union
     warnings: list[Warning]
 
 @final
@@ -8633,9 +8633,9 @@ class PorousMediaSelfHeatingResult:
     delta: float
     delta_crit: float
     delta_ratio: float
-    critical_temperature: Qty | None
+    critical_temperature: Union
     critical_dimension: Qty
-    temperature_margin: Qty | None
+    temperature_margin: Union
     dimension_margin: Qty
     fk_temperature_scale: Qty
     verdict: str
@@ -8645,9 +8645,9 @@ class PorousMediaSelfHeatingResult:
 @final
 class PrescribedSlipReleaseResult:
     status: str
-    mass_flow_rate: Qty | None
+    mass_flow_rate: Union
     choked: bool
-    throat_sound_speed: Qty | None
+    throat_sound_speed: Union
     component_mole_fractions: list[float]
     component_mass_fractions: list[float]
     stations: list[PrescribedSlipReleaseStation]
@@ -8657,7 +8657,7 @@ class PrescribedSlipReleaseResult:
 
 @final
 class ProbitResult:
-    probit: float | None
+    probit: Union
     probability: float
     warnings: list[Warning]
 
@@ -8698,8 +8698,8 @@ class PsvFireSizingResult:
     discharge_coefficient: float
     back_pressure_correction: float
     combination_correction: float
-    blowdown_pressure: Qty | None
-    flow_coefficient: float | None
+    blowdown_pressure: Union
+    flow_coefficient: Union
     warnings: list[Warning]
 
 @final
@@ -8708,14 +8708,14 @@ class PsvSizingResult:
     back_pressure_fraction: float
     discharge_coefficient: float
     required_area: Qty
-    required_area_in2: float | None
-    recommended_orifice: str | None
-    selected_area_in2: float | None
-    back_pressure_correction: float | None
-    combination_correction: float | None
-    viscosity_correction: float | None
-    mass_flow_rate: Qty | None
-    mass_flow_capacity: Qty | None
+    required_area_in2: Union
+    recommended_orifice: Union
+    selected_area_in2: Union
+    back_pressure_correction: Union
+    combination_correction: Union
+    viscosity_correction: Union
+    mass_flow_rate: Union
+    mass_flow_capacity: Union
     warnings: list[Warning]
 
 @final
@@ -8738,71 +8738,71 @@ class PumpResult:
     npsh_available: Qty
     cavitating: bool
     power: Qty
-    design_pump_type: str | None
-    design_api610_pump_type: str | None
-    design_seal_type: str | None
-    design_rated_flow: Qty | None
-    design_rated_head: Qty | None
-    design_hydraulic_power: Qty | None
-    design_rated_speed: float | None
-    design_specific_speed: float | None
-    design_suction_specific_speed: float | None
-    design_number_of_stages: float | None
-    design_bep_flow: Qty | None
-    design_bep_head: Qty | None
-    design_bep_source: str | None
-    design_npshr_source: str | None
-    design_shutoff_source: str | None
-    design_shutoff_head: Qty | None
-    design_pressure: Qty | None
-    design_temperature: Qty | None
-    design_impeller_diameter: Qty | None
-    design_impeller_width: Qty | None
-    design_shaft_diameter: Qty | None
-    design_casing_wall_thickness: Qty | None
-    design_max_allowable_working_pressure: Qty | None
-    design_driver_power: Qty | None
-    design_driver_margin: float | None
-    design_suction_nozzle_size: Qty | None
-    design_discharge_nozzle_size: Qty | None
-    design_minimum_flow: Qty | None
-    design_maximum_flow: Qty | None
-    design_casing_weight: Qty | None
-    design_motor_weight: Qty | None
-    design_baseplate_weight: Qty | None
-    design_inner_diameter: Qty | None
-    design_outer_diameter: Qty | None
-    design_tantan_length: Qty | None
-    design_wall_thickness: Qty | None
-    design_weight_piping: Qty | None
-    design_weight_electro_instrument: Qty | None
-    design_weight_structural_steel: Qty | None
-    design_weight_total: Qty | None
-    design_module_length: Qty | None
-    design_module_width: Qty | None
-    design_module_height: Qty | None
-    design_npsh_margin: Qty | None
-    design_npsh_margin_ratio: float | None
-    design_assessment_status: str | None
-    design_assessment_basis: str | None
-    design_operating_flow_ratio: float | None
-    design_operating_region: str | None
-    design_governing_shutoff_head: Qty | None
-    design_required_casing_pressure: Qty | None
-    design_preliminary_hydrostatic_test_pressure: Qty | None
-    design_head_rise_to_shutoff: float | None
-    design_required_driver_power: Qty | None
-    design_pump_type_source: str | None
+    design_pump_type: Union
+    design_api610_pump_type: Union
+    design_seal_type: Union
+    design_rated_flow: Union
+    design_rated_head: Union
+    design_hydraulic_power: Union
+    design_rated_speed: Union
+    design_specific_speed: Union
+    design_suction_specific_speed: Union
+    design_number_of_stages: Union
+    design_bep_flow: Union
+    design_bep_head: Union
+    design_bep_source: Union
+    design_npshr_source: Union
+    design_shutoff_source: Union
+    design_shutoff_head: Union
+    design_pressure: Union
+    design_temperature: Union
+    design_impeller_diameter: Union
+    design_impeller_width: Union
+    design_shaft_diameter: Union
+    design_casing_wall_thickness: Union
+    design_max_allowable_working_pressure: Union
+    design_driver_power: Union
+    design_driver_margin: Union
+    design_suction_nozzle_size: Union
+    design_discharge_nozzle_size: Union
+    design_minimum_flow: Union
+    design_maximum_flow: Union
+    design_casing_weight: Union
+    design_motor_weight: Union
+    design_baseplate_weight: Union
+    design_inner_diameter: Union
+    design_outer_diameter: Union
+    design_tantan_length: Union
+    design_wall_thickness: Union
+    design_weight_piping: Union
+    design_weight_electro_instrument: Union
+    design_weight_structural_steel: Union
+    design_weight_total: Union
+    design_module_length: Union
+    design_module_width: Union
+    design_module_height: Union
+    design_npsh_margin: Union
+    design_npsh_margin_ratio: Union
+    design_assessment_status: Union
+    design_assessment_basis: Union
+    design_operating_flow_ratio: Union
+    design_operating_region: Union
+    design_governing_shutoff_head: Union
+    design_required_casing_pressure: Union
+    design_preliminary_hydrostatic_test_pressure: Union
+    design_head_rise_to_shutoff: Union
+    design_required_driver_power: Union
+    design_pump_type_source: Union
     warnings: list[Warning]
 
 @final
 class PumpDeadheadResult:
     rated_differential_pressure: Qty
     deadhead_pressure: Qty
-    pressure_margin: Qty | None
+    pressure_margin: Union
     pressure_rating_exceeded: bool
-    shutoff_head: Qty | None
-    recirculation_temperature_rise: Qty | None
+    shutoff_head: Union
+    recirculation_temperature_rise: Union
     temp_rise_exceeded: bool
     verdict: str
     warnings: list[Warning]
@@ -8810,9 +8810,9 @@ class PumpDeadheadResult:
 @final
 class RanzMarshallReleaseResult:
     status: str
-    mass_flow_rate: Qty | None
+    mass_flow_rate: Union
     choked: bool
-    throat_sound_speed: Qty | None
+    throat_sound_speed: Union
     component_mole_fractions: list[float]
     component_mass_fractions: list[float]
     stations: list[RanzMarshallReleaseStation]
@@ -8868,14 +8868,14 @@ class RateBasedPackedColumnResult:
 @final
 class RealGasFannoReleaseResult:
     status: str
-    mass_flow_rate: Qty | None
+    mass_flow_rate: Union
     choked: bool
-    throat_sound_speed: Qty | None
+    throat_sound_speed: Union
     component_mole_fractions: list[float]
     component_mass_fractions: list[float]
-    friction_length: float | None
-    inlet_mach: float | None
-    exit_mach: float | None
+    friction_length: Union
+    inlet_mach: Union
+    exit_mach: Union
     stations: list[RealGasFannoReleaseStation]
     diagnostics: list[HemReleaseDiagnostic]
     diagnostic_codes: list[str]
@@ -8886,7 +8886,7 @@ class ReliefDisposalNetworkResult:
     total_simultaneous: Qty
     total_simultaneous_kg_hr: Qty
     peak_single: Qty
-    governing_contributor: str | None
+    governing_contributor: Union
     contributions: list[ReliefDisposalRow]
     warnings: list[Warning]
 
@@ -8900,10 +8900,10 @@ class RiskMatrixResult:
 class RunawayReactionResult:
     adiabatic_temperature_rise: Qty
     mtsr: Qty
-    temperature_margin: Qty | None
+    temperature_margin: Union
     margin_exceeded: bool
     total_heat_release: Qty
-    time_to_max_rate: Qty | None
+    time_to_max_rate: Union
     two_phase_relief_screening_required: bool
     verdict: str
     warnings: list[Warning]
@@ -8924,7 +8924,7 @@ class S001Clause10ReviewResult:
 
 @final
 class S001SecondaryPressureProtectionResult:
-    target_frequency_per_year: float | None
+    target_frequency_per_year: Union
     pressure_basis_complete: bool
     test_pressure_valid: bool
     pressure_within_test: bool
@@ -8942,23 +8942,23 @@ class SafetyEnvelopeResult:
     envelopes: list[EnvelopeSummary]
     points: list[EnvelopePoint]
     queries: list[EnvelopeQuery]
-    all_safe: bool | None
-    most_limiting_envelope: str | None
+    all_safe: Union
+    most_limiting_envelope: Union
     warnings: list[Warning]
 
 @final
 class SafetyInstrumentedFunctionResult:
-    risk_reduction_factor: float | None
+    risk_reduction_factor: Union
     mitigated_frequency_per_year: float
     required_pfd: float
     required_sil: float
     max_pfd_for_claimed_sil: float
     proof_test_interval_years: float
     pfd_within_claimed_sil: bool
-    pfd_1oo1: float | None
-    pfd_1oo2: float | None
-    pfd_2oo3: float | None
-    availability_with_spurious_trips: float | None
+    pfd_1oo1: Union
+    pfd_1oo2: Union
+    pfd_2oo3: Union
+    availability_with_spurious_trips: Union
     warnings: list[Warning]
 
 @final
@@ -8984,7 +8984,7 @@ class SelfHeatingInductionResult:
     initial_temperature: Qty
     ignition_rise: Qty
     ignited: bool
-    induction_time: Qty | None
+    induction_time: Union
     peak_temperature: Qty
     peak_temperature_rise: Qty
     steady_state_reached: bool
@@ -8998,8 +8998,8 @@ class SemenovSelfHeatingResult:
     psi: float
     psi_crit: float
     psi_ratio: float
-    critical_temperature: Qty | None
-    temperature_margin: Qty | None
+    critical_temperature: Union
+    temperature_margin: Union
     critical_temperature_rise: Qty
     verdict: str
     messages: list[str]
@@ -9017,44 +9017,44 @@ class SeparatorResult:
     liquid_p: Qty
     liquid_t: Qty
     liquid_h: Qty
-    capacity_utilization: float | None
-    max_allowable_gas_velocity: Qty | None
-    gas_superficial_velocity: Qty | None
-    gas_load_factor: Qty | None
-    is_overloaded: bool | None
-    gas_area_fraction: float | None
-    rated_gas_load_factor_by_phase: list[Qty] | None
-    required_diameter: Qty | None
-    design_inner_diameter: Qty | None
-    design_tantan_length: Qty | None
-    design_outer_diameter: Qty | None
-    design_wall_thickness: Qty | None
-    max_design_gas_volume_flow: Qty | None
-    vessel_shell_weight: Qty | None
-    piping_weight: Qty | None
-    structural_weight: Qty | None
-    electrical_weight: Qty | None
-    internals_weight: Qty | None
-    total_weight: Qty | None
-    module_width: Qty | None
-    module_length: Qty | None
-    module_height: Qty | None
-    vessel_volume: Qty | None
-    hhll: Qty | None
-    hll: Qty | None
-    nll: Qty | None
-    lll: Qty | None
-    llll: Qty | None
-    weir_height: Qty | None
-    nil: Qty | None
-    effective_length_liquid: Qty | None
-    effective_length_gas: Qty | None
-    inlet_nozzle_id: Qty | None
-    gas_outlet_nozzle_id: Qty | None
-    oil_outlet_nozzle_id: Qty | None
-    surge_volume: Qty | None
-    surge_time: Qty | None
-    liquid_retention_time: Qty | None
+    capacity_utilization: Union
+    max_allowable_gas_velocity: Union
+    gas_superficial_velocity: Union
+    gas_load_factor: Union
+    is_overloaded: Union
+    gas_area_fraction: Union
+    rated_gas_load_factor_by_phase: Union
+    required_diameter: Union
+    design_inner_diameter: Union
+    design_tantan_length: Union
+    design_outer_diameter: Union
+    design_wall_thickness: Union
+    max_design_gas_volume_flow: Union
+    vessel_shell_weight: Union
+    piping_weight: Union
+    structural_weight: Union
+    electrical_weight: Union
+    internals_weight: Union
+    total_weight: Union
+    module_width: Union
+    module_length: Union
+    module_height: Union
+    vessel_volume: Union
+    hhll: Union
+    hll: Union
+    nll: Union
+    lll: Union
+    llll: Union
+    weir_height: Union
+    nil: Union
+    effective_length_liquid: Union
+    effective_length_gas: Union
+    inlet_nozzle_id: Union
+    gas_outlet_nozzle_id: Union
+    oil_outlet_nozzle_id: Union
+    surge_volume: Union
+    surge_time: Union
+    liquid_retention_time: Union
     warnings: list[Warning]
 
 @final
@@ -9063,15 +9063,15 @@ class SeparatorCapacityAssessmentResult:
     diagnostic: str
     design_basis_source: str
     governing_capacity_basis: str
-    gas_area: Qty | None
-    gas_density: Qty | None
-    liquid_density: Qty | None
-    maximum_gas_velocity: Qty | None
-    current_gas_flow: Qty | None
-    mechanical_design_maximum_gas_flow: Qty | None
-    souders_brown_maximum_gas_flow: Qty | None
-    maximum_gas_flow: Qty | None
-    utilization: float | None
+    gas_area: Union
+    gas_density: Union
+    liquid_density: Union
+    maximum_gas_velocity: Union
+    current_gas_flow: Union
+    mechanical_design_maximum_gas_flow: Union
+    souders_brown_maximum_gas_flow: Union
+    maximum_gas_flow: Union
+    utilization: Union
     warnings: list[Warning]
 
 @final
@@ -9087,39 +9087,39 @@ class SeparatorPerformanceResult:
     overall_gas_liquid_efficiency: float
     liquid_liquid_gravity_efficiency: float
     gravity_cut_diameter: Qty
-    inlet_flow_regime: str | None
-    inlet_device_bulk_efficiency: float | None
-    inlet_device_pressure_drop: Qty | None
-    inlet_nozzle_velocity: Qty | None
-    inlet_momentum_flux: Qty | None
-    k_factor: Qty | None
-    k_factor_utilization: float | None
-    mist_eliminator_flooded: bool | None
-    gas_area: Qty | None
-    liquid_area: Qty | None
-    gas_volume: Qty | None
-    liquid_volume: Qty | None
-    total_volume: Qty | None
-    effective_gas_settling_height: Qty | None
-    effective_liquid_settling_height: Qty | None
-    gas_residence_time: Qty | None
-    liquid_residence_time: Qty | None
-    gravity_section_length: Qty | None
-    oil_pad_thickness: Qty | None
-    water_layer_height: Qty | None
-    api_gas_liquid_compliant: bool | None
-    api_liquid_compliant: bool | None
-    api_fully_compliant: bool | None
-    api_gas_liquid_comment: str | None
-    api_liquid_comment: str | None
-    api_gravity_cut_diameter: Qty | None
-    api_k_factor_utilization: float | None
-    api_max_k_factor: Qty | None
-    api_min_liquid_residence_time: Qty | None
-    post_inlet_device_characteristic_diameter: Qty | None
-    post_inlet_device_spread: float | None
-    post_inlet_d50: Qty | None
-    post_inlet_d32: Qty | None
+    inlet_flow_regime: Union
+    inlet_device_bulk_efficiency: Union
+    inlet_device_pressure_drop: Union
+    inlet_nozzle_velocity: Union
+    inlet_momentum_flux: Union
+    k_factor: Union
+    k_factor_utilization: Union
+    mist_eliminator_flooded: Union
+    gas_area: Union
+    liquid_area: Union
+    gas_volume: Union
+    liquid_volume: Union
+    total_volume: Union
+    effective_gas_settling_height: Union
+    effective_liquid_settling_height: Union
+    gas_residence_time: Union
+    liquid_residence_time: Union
+    gravity_section_length: Union
+    oil_pad_thickness: Union
+    water_layer_height: Union
+    api_gas_liquid_compliant: Union
+    api_liquid_compliant: Union
+    api_fully_compliant: Union
+    api_gas_liquid_comment: Union
+    api_liquid_comment: Union
+    api_gravity_cut_diameter: Union
+    api_k_factor_utilization: Union
+    api_max_k_factor: Union
+    api_min_liquid_residence_time: Union
+    post_inlet_device_characteristic_diameter: Union
+    post_inlet_device_spread: Union
+    post_inlet_d50: Union
+    post_inlet_d32: Union
     warnings: list[Warning]
 
 @final
@@ -9131,7 +9131,7 @@ class SettleOutPressureResult:
     total_volume: Qty
     max_compartment_pressure: Qty
     min_compartment_pressure: Qty
-    margin_to_rating: Qty | None
+    margin_to_rating: Union
     exceeds_rating: bool
     verdict: str
     compartments: list[SettleOutCompartmentResult]
@@ -9178,16 +9178,16 @@ class SilVerificationResult:
 
 @final
 class SimpleAmineAbsorberResult:
-    sweet_gas_n: Qty | None
-    sweet_gas_z: list[float] | None
-    sweet_gas_p: Qty | None
-    sweet_gas_t: Qty | None
-    sweet_gas_h: Qty | None
-    rich_amine_n: Qty | None
-    rich_amine_z: list[float] | None
-    rich_amine_p: Qty | None
-    rich_amine_t: Qty | None
-    rich_amine_h: Qty | None
+    sweet_gas_n: Union
+    sweet_gas_z: Union
+    sweet_gas_p: Union
+    sweet_gas_t: Union
+    sweet_gas_h: Union
+    rich_amine_n: Union
+    rich_amine_z: Union
+    rich_amine_p: Union
+    rich_amine_t: Union
+    rich_amine_h: Union
     rich_amine_loading: float
     required_circulation_rate: Qty
     required_packing_height: Qty
@@ -9195,11 +9195,11 @@ class SimpleAmineAbsorberResult:
     calculated_demister_k_factor: Qty
     demister_within_limit: bool
     amine_temperature_adequate: bool
-    effective_gas_capacity: Qty | None
+    effective_gas_capacity: Union
     check_foaming_margin: bool
-    check_packing_height: bool | None
+    check_packing_height: Union
     check_approach_to_equilibrium: bool
-    check_demister_kfactor: bool | None
+    check_demister_kfactor: Union
     check_amine_temperature: bool
     warnings: list[Warning]
 
@@ -9212,11 +9212,11 @@ class SimpleAmineRegeneratorResult:
     lean_amine_p: Qty
     lean_amine_t: Qty
     lean_amine_h: Qty
-    acid_gas_n: Qty | None
-    acid_gas_z: list[float] | None
-    acid_gas_p: Qty | None
-    acid_gas_t: Qty | None
-    acid_gas_h: Qty | None
+    acid_gas_n: Union
+    acid_gas_z: Union
+    acid_gas_p: Union
+    acid_gas_t: Union
+    acid_gas_h: Union
     desorption_duty: Qty
     sensible_duty: Qty
     stripping_duty: Qty
@@ -9238,28 +9238,28 @@ class SimpleTegAbsorberResult:
     solvent_out_t: Qty
     solvent_out_h: Qty
     solvent_out_phase_count: float
-    hydrocarbon_liquid_n: Qty | None
-    hydrocarbon_liquid_z: list[float] | None
-    hydrocarbon_liquid_p: Qty | None
-    hydrocarbon_liquid_t: Qty | None
-    hydrocarbon_liquid_h: Qty | None
+    hydrocarbon_liquid_n: Union
+    hydrocarbon_liquid_z: Union
+    hydrocarbon_liquid_p: Union
+    hydrocarbon_liquid_t: Union
+    hydrocarbon_liquid_h: Union
     kwater: float
     absorption_factor: float
     absorption_efficiency: float
     number_of_theoretical_stages: float
     ntu: float
-    equilibrium_liquid_teg_weight_fraction: float | None
+    equilibrium_liquid_teg_weight_fraction: Union
     equilibrium_liquid_glycol_rich: bool
     has_hydrocarbon_liquid: bool
     hydrocarbon_liquid_mole_fraction: float
-    lean_teg_equilibrium_water_dew_point: Qty | None
+    lean_teg_equilibrium_water_dew_point: Union
     gas_load_factor: Qty
     fs_factor: float
     max_allowable_fs_factor: float
     fs_factor_utilization: float
     fs_factor_within_design_limit: bool
     minimum_diameter_for_fs_limit: Qty
-    adequate_teg_quality_margin: bool | None
+    adequate_teg_quality_margin: Union
     warnings: list[Warning]
 
 @final
@@ -9269,24 +9269,24 @@ class SplitterResult:
     products_p: list[Qty]
     products_t: list[Qty]
     products_h: list[Qty]
-    pressure_drop_value: Qty | None
-    pressure_drop_design: Qty | None
-    pressure_drop_utilization: float | None
-    velocity_value: Qty | None
-    velocity_design: Qty | None
-    velocity_utilization: float | None
+    pressure_drop_value: Union
+    pressure_drop_design: Union
+    pressure_drop_utilization: Union
+    velocity_value: Union
+    velocity_design: Union
+    velocity_utilization: Union
     max_utilization: float
     capacity_exceeded: bool
-    bottleneck_constraint: str | None
-    design_header_diameter: Qty | None
-    design_branch_diameter: Qty | None
-    design_header_length: Qty | None
-    design_wall_thickness: Qty | None
-    manifold_volume: Qty | None
-    design_total_pressure_drop: Qty | None
-    header_weight: Qty | None
-    branch_weight: Qty | None
-    total_weight: Qty | None
+    bottleneck_constraint: Union
+    design_header_diameter: Union
+    design_branch_diameter: Union
+    design_header_length: Union
+    design_wall_thickness: Union
+    manifold_volume: Union
+    design_total_pressure_drop: Union
+    header_weight: Union
+    branch_weight: Union
+    total_weight: Union
     warnings: list[Warning]
 
 @final
@@ -9379,13 +9379,13 @@ class ThreePhaseSeparatorResult:
     heavy_liquid_p: Qty
     heavy_liquid_t: Qty
     heavy_liquid_h: Qty
-    water_level: Qty | None
-    oil_level: Qty | None
-    oil_thickness: Qty | None
-    oil_retention_time: Qty | None
-    water_retention_time: Qty | None
-    interface_settling_time: Qty | None
-    settling_time_sufficient: bool | None
+    water_level: Union
+    oil_level: Union
+    oil_thickness: Union
+    oil_retention_time: Union
+    water_retention_time: Union
+    interface_settling_time: Union
+    settling_time_sufficient: Union
     warnings: list[Warning]
 
 @final
@@ -9417,12 +9417,12 @@ class TopsidesFacilityCostResult:
 
 @final
 class ToxicLibraryResult:
-    known: bool | None
-    name: str | None
-    idlh_ppm: float | None
-    erpg2_ppm: float | None
-    aegl2_ppm: float | None
-    mass_concentration: Qty | None
+    known: Union
+    name: Union
+    idlh_ppm: Union
+    erpg2_ppm: Union
+    aegl2_ppm: Union
+    mass_concentration: Union
     warnings: list[Warning]
 
 @final
@@ -9453,11 +9453,11 @@ class TrappedLiquidFireRuptureResult:
     trajectory: list[RupturePoint]
     limiting_failure_mode: FailureMode
     rupture_predicted: bool
-    time_to_relief_set: Qty | None
-    time_to_vapor_pocket: Qty | None
-    time_to_pipe_rupture: Qty | None
-    time_to_flange_failure: Qty | None
-    minimum_failure_time: Qty | None
+    time_to_relief_set: Union
+    time_to_vapor_pocket: Union
+    time_to_pipe_rupture: Union
+    time_to_flange_failure: Union
+    minimum_failure_time: Union
     final_pressure: Qty
     final_liquid_temperature: Qty
     final_outer_wall_temperature: Qty
@@ -9499,57 +9499,57 @@ class TurboExpanderResult:
     uc_ratio_expander: float
     qn_ratio_compressor: float
     igv_opening: float
-    design_expander_wheel_diameter: Qty | None
-    design_expander_tip_speed: Qty | None
-    design_expander_type: str | None
-    design_expander_stages: float | None
-    design_expander_design_inlet_pressure: Qty | None
-    design_expander_design_outlet_pressure: Qty | None
-    design_expander_casing_pressure: Qty | None
-    design_expander_casing_temperature: Qty | None
-    design_expander_power: Qty | None
-    design_expander_enthalpy_drop: float | None
-    design_compressor_impeller_diameter: Qty | None
-    design_compressor_tip_speed: Qty | None
-    design_compressor_stages: float | None
-    design_compressor_polytropic_head_design: float | None
-    design_compressor_head_per_stage: float | None
-    design_compressor_casing_type: str | None
-    design_compressor_design_suction_pressure: Qty | None
-    design_compressor_design_discharge_pressure: Qty | None
-    design_compressor_casing_pressure: Qty | None
-    design_compressor_casing_temperature: Qty | None
-    design_compressor_power: Qty | None
-    design_shaft_diameter: Qty | None
-    design_shaft_weight: Qty | None
-    design_operating_speed: float | None
-    design_max_continuous_speed: float | None
-    design_trip_speed: float | None
-    design_first_critical_speed: float | None
-    design_second_critical_speed: float | None
-    design_bearing_span: Qty | None
-    design_bearing_type: str | None
-    design_expander_seal_type: str | None
-    design_compressor_seal_type: str | None
-    design_gear_ratio: float | None
-    design_torque: float | None
-    design_shaft_stress: Qty | None
-    design_surge_flow: Qty | None
-    design_stonewall_flow: Qty | None
-    design_expander_nozzle_throat_area: Qty | None
-    design_expander_wheel_weight: Qty | None
-    design_expander_casing_weight: Qty | None
-    design_compressor_impeller_weight: Qty | None
-    design_compressor_casing_weight: Qty | None
-    design_weight_vessel: Qty | None
-    design_weight_internals: Qty | None
-    design_weight_piping: Qty | None
-    design_weight_electro_instrument: Qty | None
-    design_weight_structural_steel: Qty | None
-    design_weight_total: Qty | None
-    design_module_length: Qty | None
-    design_module_width: Qty | None
-    design_module_height: Qty | None
+    design_expander_wheel_diameter: Union
+    design_expander_tip_speed: Union
+    design_expander_type: Union
+    design_expander_stages: Union
+    design_expander_design_inlet_pressure: Union
+    design_expander_design_outlet_pressure: Union
+    design_expander_casing_pressure: Union
+    design_expander_casing_temperature: Union
+    design_expander_power: Union
+    design_expander_enthalpy_drop: Union
+    design_compressor_impeller_diameter: Union
+    design_compressor_tip_speed: Union
+    design_compressor_stages: Union
+    design_compressor_polytropic_head_design: Union
+    design_compressor_head_per_stage: Union
+    design_compressor_casing_type: Union
+    design_compressor_design_suction_pressure: Union
+    design_compressor_design_discharge_pressure: Union
+    design_compressor_casing_pressure: Union
+    design_compressor_casing_temperature: Union
+    design_compressor_power: Union
+    design_shaft_diameter: Union
+    design_shaft_weight: Union
+    design_operating_speed: Union
+    design_max_continuous_speed: Union
+    design_trip_speed: Union
+    design_first_critical_speed: Union
+    design_second_critical_speed: Union
+    design_bearing_span: Union
+    design_bearing_type: Union
+    design_expander_seal_type: Union
+    design_compressor_seal_type: Union
+    design_gear_ratio: Union
+    design_torque: Union
+    design_shaft_stress: Union
+    design_surge_flow: Union
+    design_stonewall_flow: Union
+    design_expander_nozzle_throat_area: Union
+    design_expander_wheel_weight: Union
+    design_expander_casing_weight: Union
+    design_compressor_impeller_weight: Union
+    design_compressor_casing_weight: Union
+    design_weight_vessel: Union
+    design_weight_internals: Union
+    design_weight_piping: Union
+    design_weight_electro_instrument: Union
+    design_weight_structural_steel: Union
+    design_weight_total: Union
+    design_module_length: Union
+    design_module_width: Union
+    design_module_height: Union
     warnings: list[Warning]
 
 @final
@@ -9569,10 +9569,10 @@ class VacuumCollapseResult:
 @final
 class VceResult:
     combustion_energy: Qty
-    scaled_distance: float | None
-    dimensionless_overpressure: float | None
-    overpressure: Qty | None
-    distance_to_overpressure: Qty | None
+    scaled_distance: Union
+    dimensionless_overpressure: Union
+    overpressure: Union
+    distance_to_overpressure: Union
     warnings: list[Warning]
 
 @final
@@ -9595,10 +9595,10 @@ class VesselFillingResult:
 @final
 class VesselRuptureResult:
     ruptured: bool
-    rupture_time: Qty | None
-    rupture_stress: Qty | None
-    rupture_allowable_stress: Qty | None
-    rupture_metal_temperature: Qty | None
+    rupture_time: Union
+    rupture_stress: Union
+    rupture_allowable_stress: Union
+    rupture_metal_temperature: Union
     min_margin: Qty
     min_margin_time: Qty
     material_name: str
@@ -9612,10 +9612,10 @@ class AsphalteneOnsetFittingResult:
     solved: bool
     converged: bool
     convergence_reason: str
-    fitted_methane_kij: float | None
-    fitted_asphaltene_molar_mass: Qty | None
-    iterations: float | None
-    chi_square: float | None
+    fitted_methane_kij: Union
+    fitted_asphaltene_molar_mass: Union
+    iterations: Union
+    chi_square: Union
     predictions: list[AsphalteneFitPredictionRow]
     warnings: list[Warning]
 
@@ -9655,49 +9655,49 @@ class CvdMaterialBalanceResult:
 
 @final
 class DeclineCurveResult:
-    time: list[float] | None
-    rate: list[float] | None
-    cumulative: list[float] | None
-    rate_value: float | None
-    cumulative_value: float | None
-    nominal: float | None
-    effective: float | None
-    instantaneous_decline_rate: float | None
-    time_to_rate: float | None
-    eur: float | None
-    remaining: float | None
-    exponential_decline: float | None
-    fit_qi: float | None
-    fit_di: float | None
-    fit_b: float | None
-    fit_r_squared: float | None
-    duong_q1: float | None
-    duong_a: float | None
-    duong_m: float | None
-    duong_time: float | None
-    summary_effective: float | None
-    summary_rate_1yr: float | None
-    summary_rate_5yr: float | None
-    summary_rate_10yr: float | None
-    summary_cum_1yr: float | None
-    summary_cum_5yr: float | None
-    summary_cum_10yr: float | None
-    summary_time_to_limit: float | None
-    summary_time_to_limit_years: float | None
-    summary_eur: float | None
+    time: Union
+    rate: Union
+    cumulative: Union
+    rate_value: Union
+    cumulative_value: Union
+    nominal: Union
+    effective: Union
+    instantaneous_decline_rate: Union
+    time_to_rate: Union
+    eur: Union
+    remaining: Union
+    exponential_decline: Union
+    fit_qi: Union
+    fit_di: Union
+    fit_b: Union
+    fit_r_squared: Union
+    duong_q1: Union
+    duong_a: Union
+    duong_m: Union
+    duong_time: Union
+    summary_effective: Union
+    summary_rate_1yr: Union
+    summary_rate_5yr: Union
+    summary_rate_10yr: Union
+    summary_cum_1yr: Union
+    summary_cum_5yr: Union
+    summary_cum_10yr: Union
+    summary_time_to_limit: Union
+    summary_time_to_limit_years: Union
+    summary_eur: Union
     warnings: list[Warning]
 
 @final
 class DifferentialLiberationResult:
-    saturation_pressure: Qty | None
-    saturation_volume: Qty | None
-    voil_std: Qty | None
+    saturation_pressure: Union
+    saturation_volume: Union
+    voil_std: Union
     points: list[DlePoint]
     warnings: list[Warning]
 
 @final
 class FetkovichAquiferResult:
-    capacity: float | None
+    capacity: Union
     states: list[FetkovichState]
     warnings: list[Warning]
 
@@ -9714,13 +9714,13 @@ class GasDensityConsistencyResult:
 
 @final
 class GasMaterialBalanceResult:
-    gas_fvf: float | None
-    ogip: float | None
-    pi_over_zi: Qty | None
-    slope: float | None
-    r_squared: float | None
-    cole_gp: list[float] | None
-    cole_f_over_eg: list[float] | None
+    gas_fvf: Union
+    ogip: Union
+    pi_over_zi: Union
+    slope: Union
+    r_squared: Union
+    cole_gp: Union
+    cole_f_over_eg: Union
     warnings: list[Warning]
 
 @final
@@ -9729,7 +9729,7 @@ class GeneralizedMaterialBalanceResult:
     free_gas: Qty
     ooip: Qty
     ogip: Qty
-    gas_cap_ratio: float | None
+    gas_cap_ratio: Union
     residuals: list[Qty]
     rms_residual: Qty
     condition_number: float
@@ -9737,24 +9737,24 @@ class GeneralizedMaterialBalanceResult:
 
 @final
 class MmpResult:
-    mmp: Qty | None
+    mmp: Union
     mechanism: str
     points: list[MmpPoint]
     warnings: list[Warning]
 
 @final
 class OilMaterialBalanceResult:
-    f: float | None
-    eo_value: float | None
-    eg_value: float | None
-    efw_value: float | None
-    ooip: float | None
-    m_fit: float | None
-    r_squared: float | None
-    ddi: float | None
-    sdi: float | None
-    wdi: float | None
-    edi: float | None
+    f: Union
+    eo_value: Union
+    eg_value: Union
+    efw_value: Union
+    ooip: Union
+    m_fit: Union
+    r_squared: Union
+    ddi: Union
+    sdi: Union
+    wdi: Union
+    edi: Union
     warnings: list[Warning]
 
 @final
@@ -9786,8 +9786,8 @@ class RelativePermeabilityResult:
 
 @final
 class SaturationTestResult:
-    saturation_pressure: Qty | None
-    saturation_temperature: Qty | None
+    saturation_pressure: Union
+    saturation_temperature: Union
     warnings: list[Warning]
 
 @final
@@ -9796,22 +9796,22 @@ class SeparatorPathResult:
     final_temperature: Qty
     volumes: list[Qty]
     component_moles: list[list[Qty]]
-    gas_oil_ratio: float | None
+    gas_oil_ratio: Union
     warnings: list[Warning]
 
 @final
 class SeparatorTestResult:
-    total_gor: float | None
-    bo: float | None
-    rs: float | None
-    stock_tank_oil_density: Qty | None
-    stock_tank_api: float | None
-    optimal_stage_pressure: Qty | None
-    optimal_stage_temperature: Qty | None
-    maximum_oil_recovery: float | None
-    gor_at_optimum: float | None
-    bo_at_optimum: float | None
-    api_at_optimum: float | None
+    total_gor: Union
+    bo: Union
+    rs: Union
+    stock_tank_oil_density: Union
+    stock_tank_api: Union
+    optimal_stage_pressure: Union
+    optimal_stage_temperature: Union
+    maximum_oil_recovery: Union
+    gor_at_optimum: Union
+    bo_at_optimum: Union
+    api_at_optimum: Union
     stages: list[SeparatorStageResult]
     warnings: list[Warning]
 
@@ -9832,12 +9832,12 @@ class TuneToSaturationResult:
 
 @final
 class VanEverdingenHurstAquiferResult:
-    dimensionless_pressure: float | None
-    dimensionless_pressure_derivative: float | None
-    dimensionless_time: float | None
-    aquifer_constant: float | None
-    dimensionless_pressures: list[float] | None
-    cumulative_influx: list[Qty] | None
+    dimensionless_pressure: Union
+    dimensionless_pressure_derivative: Union
+    dimensionless_time: Union
+    aquifer_constant: Union
+    dimensionless_pressures: Union
+    cumulative_influx: Union
     warnings: list[Warning]
 
 @final
@@ -9889,8 +9889,8 @@ class AmineElectrolyteTpFlashResult:
 
 @final
 class AmineSystemBubblePointResult:
-    bubble_pressure: Qty | None
-    co2_partial_pressure_rigorous: Qty | None
+    bubble_pressure: Union
+    co2_partial_pressure_rigorous: Union
     warnings: list[Warning]
 
 @final
@@ -10147,41 +10147,41 @@ class ShellAndTubeDesignResult:
     nozzle_reinforcement_area: Qty
     nozzle_reinforcement_adequate: bool
     sour_service_required: bool
-    h2s_partial_pressure: Qty | None
+    h2s_partial_pressure: Union
     shell_nace_compliant: bool
     tube_nace_compliant: bool
     shell_max_hardness: float
     tube_max_hardness: float
     nace_issues: list[NaceIssueRow]
     applied_standards: list[AppliedStandardRow]
-    tube_side_heat_transfer_coefficient: Qty | None
-    shell_side_heat_transfer_coefficient: Qty | None
-    overall_heat_transfer_coefficient: Qty | None
-    tube_side_pressure_drop: Qty | None
-    shell_side_pressure_drop: Qty | None
-    tube_side_velocity: Qty | None
-    shell_side_velocity: Qty | None
-    tube_side_reynolds: float | None
-    shell_side_reynolds: float | None
-    effective_tube_inside_diameter: Qty | None
-    outside_heat_transfer_area: Qty | None
-    tube_fouling_layer_resistance_outside: float | None
-    jc: float | None
-    jl: float | None
-    jb: float | None
-    js: float | None
-    jr: float | None
-    passed: bool | None
-    natural_frequency: Qty | None
-    vortex_shedding_frequency: Qty | None
-    vortex_shedding_ratio: float | None
-    vortex_shedding_critical: bool | None
-    critical_velocity: Qty | None
-    velocity_ratio: float | None
-    fluid_elastic_critical: bool | None
-    acoustic_frequency: Qty | None
-    acoustic_ratio: float | None
-    acoustic_critical: bool | None
+    tube_side_heat_transfer_coefficient: Union
+    shell_side_heat_transfer_coefficient: Union
+    overall_heat_transfer_coefficient: Union
+    tube_side_pressure_drop: Union
+    shell_side_pressure_drop: Union
+    tube_side_velocity: Union
+    shell_side_velocity: Union
+    tube_side_reynolds: Union
+    shell_side_reynolds: Union
+    effective_tube_inside_diameter: Union
+    outside_heat_transfer_area: Union
+    tube_fouling_layer_resistance_outside: Union
+    jc: Union
+    jl: Union
+    jb: Union
+    js: Union
+    jr: Union
+    passed: Union
+    natural_frequency: Union
+    vortex_shedding_frequency: Union
+    vortex_shedding_ratio: Union
+    vortex_shedding_critical: Union
+    critical_velocity: Union
+    velocity_ratio: Union
+    fluid_elastic_critical: Union
+    acoustic_frequency: Union
+    acoustic_ratio: Union
+    acoustic_critical: Union
     shell_weight: Qty
     tube_weight: Qty
     tubesheet_weight: Qty

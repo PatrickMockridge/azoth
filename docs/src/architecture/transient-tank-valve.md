@@ -85,3 +85,5 @@ removes the console diagnostics. At the fixed state the same cylinder gives
 `49.998551 bara` after 5 s. The port in `azoth-process` follows that corrected state:
 it sizes the inventory from the EOS molar volume at the cylinder volume and holds the
 cylinder volume fixed through the discharge.
+
+*Enforcement:* the tank transient test holds the cylinder volume, initial inventory and first-step pressure to the fixed NeqSim capture, and a flash that leaves one gas phase is refused.
