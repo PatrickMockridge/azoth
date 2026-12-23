@@ -14,7 +14,7 @@ assumptions = [
     "**the single-phase branch reports no Gibbs energy.** Where the analysis finds the fluid stable the driver returns before `computeGibbsEnergy`, so `gibbs_energy` is `0.0` - and `converged` is `true` whatever the solve reported, which is the class's own overwriting.",
     "**the relaxed multiphase tolerance is what a multiphase answer is worth.** Such a solve stops at `maxE < 1e-4` against `1e-9` for one phase, so two codes can stop at different points inside it: the 1000 K fluid does.",
     "**a non-converged multiphase solve is accepted only at `residual < 5e-3` and `element_residual < 1e-8`.** The pinned class accepts that branch; the ordinary multiphase stop is `1e-4` on both the potential and element residuals.",
-    "**the ionic branch runs over the Furst electrolyte phase.** A charged feed evaluates each trial composition with `eos.furst_electrolyte_phase`, pins its ions out of the gas phase to the solver floor, and corrects each ion's formation potential by the infinite-dilution binary of `1e-10` mol against `10` mol of water. The gas phase is evaluated without its pinned ions, because an electrolyte phase at mole fractions of `1e-30` only adds their round-off.",
+    "**the ionic branch runs over the Furst electrolyte phase.** A charged feed uses `eos.furst_electrolyte_phase` with ions pinned out of the gas, and each ion potential takes the infinite-dilution binary of `1e-10` mol against `10` mol water.",
     "**the element inventory is frozen from the feed.** `setElementBalance` captures `A n` before any phase work and it constrains the whole solve, so a recomputation from a phase's current moles is a different constraint.",
     "**`moles` is an amount, not a composition.** The driver's `getOverallMoles` reads component amounts, and the total moves through the solve wherever a reaction changes the number of moles. It is not required to be one, and it is not renormalised.",
 ]
@@ -27,7 +27,7 @@ references = [
 ]
 [source]
 standard = "NeqSim master `ReactiveMultiphaseTPflash`"
-edition = "The whole stack as one procedure: the formula matrix, the `NR = 0` dispatch, the VLE initialisation, the tangent-plane analysis, the outer loop with its removal and trial-phase rules, the modified-RAND solve with DIIS, and the Gibbs measure. A charged feed takes the Furst phase and its infinite-dilution reference."
+edition = "The whole stack as one procedure: formula matrix, `NR = 0` dispatch, VLE initialisation, tangent-plane analysis, the outer loop, modified-RAND with DIIS and the Gibbs measure. A charged feed takes the Furst phase and its infinite-dilution reference."
 
 [source.neqsim]
 class = "ReactiveMultiphaseTPflash"
