@@ -8,7 +8,7 @@
 
 **NeqSim master `ReactiveMultiphaseTPflash`**
 
-The whole stack as one procedure: the formula matrix, the `NR = 0` dispatch, the VLE initialisation, the tangent-plane analysis, the outer loop with its removal and trial-phase rules, the modified-RAND solve with DIIS, and the Gibbs measure. The ionic branch is refused.
+The whole stack as one procedure: formula matrix, `NR = 0` dispatch, VLE initialisation, tangent-plane analysis, the outer loop, modified-RAND with DIIS and the Gibbs measure. A charged feed takes the Furst phase and its infinite-dilution reference.
 
 
 ## Algorithm
@@ -38,7 +38,7 @@ not an equation, and both implementations read it from here.
 
 | Name | Unit | Description |
 |---|---|---|
-| `components` | - | the substances the fluid is made of, by name, resolved against the component databank with the keycard's overrides applied. **A charged one is refused**: the solve's phases are neutral. |
+| `components` | - | the substances the fluid is made of, by name, resolved against the component databank with the keycard's overrides applied. **A charged one takes the Furst electrolyte phase** and needs a water solvent for its reference state. |
 | `cubic` | srk / pr | *Optional.* the cubic the fluid is flashed with. **Every captured row is `srk`**, which is what the class flashes - it is handed the caller's own `SystemInterface` - so omitting it keeps them; `pr` is the cubic the process layer's streams carry, which is why a reactive tray needs it. |
 | `T` | K | absolute temperature. It sets the standard state the potentials are reduced against, and it is what the Wilson seeds and the Rachford-Rice loops are built at. |
 | `P` | Pa | absolute pressure. Converted to bara for the potentials, which is the unit NeqSim's `ln(P/P_ref)` is taken against, and taken in pascals by the cubic. |
@@ -81,7 +81,7 @@ not an equation, and both implementations read it from here.
 - **the single-phase branch reports no Gibbs energy.** Where the analysis finds the fluid stable the driver returns before `computeGibbsEnergy`, so `gibbs_energy` is `0.0` - and `converged` is `true` whatever the solve reported, which is the class's own overwriting.
 - **the relaxed multiphase tolerance is what a multiphase answer is worth.** Such a solve stops at `maxE < 1e-4` against `1e-9` for one phase, so two codes can stop at different points inside it: the 1000 K fluid does.
 - **a non-converged multiphase solve is accepted only at `residual < 5e-3` and `element_residual < 1e-8`.** The pinned class accepts that branch; the ordinary multiphase stop is `1e-4` on both the potential and element residuals.
-- **the ionic branch is refused, not approximated.** NeqSim pins a gas-phase ion to `EPS` and corrects an electrolyte phase's reference state through `getLogInfiniteDiluteFugacity`; neither is here, so a charged component is an error.
+- **the ionic branch runs over the Furst electrolyte phase.** A charged feed uses `eos.furst_electrolyte_phase` with ions pinned out of the gas, and each ion potential takes the infinite-dilution binary of `1e-10` mol against `10` mol water.
 - **the element inventory is frozen from the feed.** `setElementBalance` captures `A n` before any phase work and it constrains the whole solve, so a recomputation from a phase's current moles is a different constraint.
 - **`moles` is an amount, not a composition.** The driver's `getOverallMoles` reads component amounts, and the total moves through the solve wherever a reaction changes the number of moles. It is not required to be one, and it is not renormalised.
 

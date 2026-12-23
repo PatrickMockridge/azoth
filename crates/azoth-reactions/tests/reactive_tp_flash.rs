@@ -151,17 +151,29 @@ fn the_non_reactive_fluid_takes_the_fallback() {
     );
 }
 
-/// **The ionic branch is refused, not approximated.** NeqSim pins a gas-phase ion to `EPS` and
-/// corrects an electrolyte phase's reference state through `getLogInfiniteDiluteFugacity`;
-/// neither is ported, so a charged component is an error rather than a neutral fluid's answer.
+/// **The ionic branch runs over the Furst phase and its infinite-dilution reference.**
+/// The feed is the one from NeqSim #6216; the upstream fix is in the Java phase
+/// initialization, while this port evaluates each trial composition freshly and needs no
+/// initialization history.
 #[test]
-fn a_charged_component_is_refused() {
-    let components: Vec<String> = ["water", "OH-"]
-        .iter()
-        .map(|name| (*name).to_string())
-        .collect();
-    let refused = reactive_tp_flash(&components, Cubic::Srk, 298.15, BAR, &[1.0, 1.0e-7], 2);
-    assert!(refused.is_err(), "a charged component is refused");
+fn the_ionic_branch_runs() {
+    let components: Vec<String> = [
+        "methane", "CO2", "water", "Na+", "Cl-", "OH-", "H3O+", "HCO3-", "CO3--",
+    ]
+    .iter()
+    .map(|name| (*name).to_string())
+    .collect();
+    let feed = [7.0, 0.5, 2.3, 0.1, 0.1, 1.0e-10, 1.0e-10, 1.0e-10, 1.0e-10];
+    let result = reactive_tp_flash(&components, Cubic::Srk, 303.15, 14.0 * BAR, &feed, 2)
+        .expect("the ionic branch runs");
+    assert!(result.converged, "the electrolyte flash converges");
+    assert_eq!(result.phase_count, 2);
+    // Every ion is confined to the aqueous row; the gas row carries none above the floor.
+    for ion in ["Na+", "Cl-", "OH-", "H3O+", "HCO3-", "CO3--"] {
+        let position = components.iter().position(|item| item == ion).unwrap();
+        assert!(result.phase_moles[0][position] < 1.0e-20);
+        assert!(result.phase_moles[1][position] > 0.0);
+    }
 }
 
 /// **The cubic is a choice the answer carries, and the capture measures how much.** The same

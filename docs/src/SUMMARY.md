@@ -644,6 +644,7 @@
   - [The specification](./architecture/specification.md)
   - [Spec files](./architecture/spec-files.md)
   - [The process schema](./architecture/process-schema.md)
+  - [Transient tank and valve](./architecture/transient-tank-valve.md)
   - [The middleware](./architecture/middleware.md)
   - [DEXPI exchange](./architecture/dexpi.md)
   - [The P&ID editor](./architecture/pnid.md)
