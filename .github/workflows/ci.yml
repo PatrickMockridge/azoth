@@ -117,6 +117,9 @@ jobs:
       # count of estimated-dummy data rows, so placeholder data is visible in
       # every build log rather than only where it is used.
       - run: python tools/spec_lint.py
+      # A spec that marks itself closure-critical must declare its variables, equations,
+      # declared free dimension, directions and certificate. See docs/src/calculus/closure.md.
+      - run: python tools/check_closure.py
       # The mechanism P5 names for the prose standard, which until now was named by
       # nothing that ran. It needs no dependencies beyond the standard library, and it
       # did not pass on this tree when it was first run: it was reporting its own phrase

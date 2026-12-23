@@ -35,6 +35,10 @@ Twelve layers, each a page here and the Lean module it is stated against, where 
 | The rendering | a rendering is a function of the document, and what the editor holds | `Azoth/View.lean` ✅ | [The rendering](./view.md) |
 | The session | what an edge may join, the doors one document is reached through, and what a flag is for | `Azoth/Graph.lean`, `Azoth/Session.lean` ✅ | [The session](./session.md) |
 
+[The closure contract](./closure.md) is a cross-cutting page rather than a thirteenth
+layer: it constrains how an implicit calculation combines variables, equations,
+inequalities and active sets, and it applies to every layer that produces a solved state.
+
 Three further modules are the gate rather than a layer: `Azoth/Axioms.lean` carries the
 `#print axioms` line for each general theorem and for the witness theorems beside some of
 them, and the generated `Azoth/Gate.lean` and `Azoth/GuardGate.lean` the ones for the

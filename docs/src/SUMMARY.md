@@ -642,6 +642,7 @@
 
 - [Architecture](./architecture/index.md)
   - [The specification](./architecture/specification.md)
+  - [The reactive-electrolyte state contract](./architecture/reactive-electrolyte-contract.md)
   - [Spec files](./architecture/spec-files.md)
   - [The process schema](./architecture/process-schema.md)
   - [Transient tank and valve](./architecture/transient-tank-valve.md)
@@ -663,6 +664,7 @@
   - [What a card's value may be](./calculus/values.md)
   - [Raw and normalised variables](./calculus/normalisation.md)
   - [The sensitivity of a solution](./calculus/implicit.md)
+  - [The closure contract](./calculus/closure.md)
   - [The vocabulary table](./calculus/vocabulary.md)
   - [The rendering](./calculus/view.md)
   - [The session](./calculus/session.md)

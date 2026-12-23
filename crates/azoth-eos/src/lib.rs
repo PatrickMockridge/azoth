@@ -611,7 +611,7 @@ pub use friction_theory_conductivity::friction_theory_conductivity;
 pub use friction_theory_viscosity::friction_theory_viscosity;
 pub use fuller_schettler_giddings_diffusivity::fuller_schettler_giddings_diffusivity;
 pub use furst_electrolyte_mod2004_phase::furst_electrolyte_mod2004_phase;
-pub use furst_electrolyte_phase::furst_electrolyte_phase;
+pub use furst_electrolyte_phase::{furst_electrolyte_full_state, furst_electrolyte_phase};
 pub use ge_nrtl_phase::ge_nrtl_phase;
 pub use ge_unifac_phase::ge_unifac_phase;
 pub use ge_unifac_psrk_phase::ge_unifac_psrk_phase;

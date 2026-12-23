@@ -1,0 +1,14 @@
+[package]
+name = "azoth-closure"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Closure declarations, degree-of-freedom audit and certificates for implicit calculations"
+
+[dependencies]
+thiserror.workspace = true
+
+[lints]
+workspace = true

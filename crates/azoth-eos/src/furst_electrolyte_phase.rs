@@ -33,24 +33,43 @@ use azoth_core::units::{Pressure, ThermodynamicTemperature};
 use crate::model_gen;
 use crate::results::FurstElectrolytePhaseResult;
 
-/// One Fürst electrolyte phase's state at a temperature, pressure and composition.
+/// The same state as [`furst_electrolyte_phase`], with the caloric departure from the
+/// same Helmholtz evaluation.
+///
+/// The electrolyte contribution to `cp` is not differentiated yet, so
+/// [`FurstElectrolyteState::cp_departure_r`] is `None` rather than a cubic-only number
+/// presented as the whole departure.
+#[derive(Debug, Clone, PartialEq)]
+pub struct FurstElectrolyteState {
+    /// Compressibility factor at the chosen root.
+    pub z_factor: f64,
+    /// Fugacity coefficients, as logarithms.
+    pub ln_phi: Vec<f64>,
+    /// Molar volume `Z R T / P`, in m3/mol.
+    pub molar_volume: f64,
+    /// The residual enthalpy over `R T`.
+    pub h_departure_rt: f64,
+    /// The residual entropy over `R`.
+    pub s_departure_r: f64,
+    /// The residual heat capacity over `R`, absent while the electrolyte term is not
+    /// differentiated.
+    pub cp_departure_r: Option<f64>,
+    /// Caveats from the model.
+    pub warnings: Vec<azoth_core::Warning>,
+}
+
+/// The full Fürst electrolyte state at a temperature, pressure and composition.
 ///
 /// # Errors
-/// * [`azoth_core::AzothError::InvalidInput`] if `x` is not one entry per component or is
-///   not a composition, a name is not in the databank, or `compressed_phase` is neither
-///   root's spelling.
-/// * [`azoth_core::AzothError::PropertyUnavailable`] if a component carries no heat-capacity
-///   coefficients.
-/// * [`azoth_core::AzothError::OutOfRange`] if `T` or `P` is not positive, or no volume root
-///   exists above the mixture's covolume.
+/// As [`furst_electrolyte_phase`].
 #[allow(non_snake_case)] // `T` and `P` are the symbols in the chemistry
-pub fn furst_electrolyte_phase(
+pub fn furst_electrolyte_full_state(
     components: &[String],
     T: ThermodynamicTemperature,
     P: Pressure,
     x: &[f64],
     compressed_phase: &str,
-) -> Result<FurstElectrolytePhaseResult> {
+) -> Result<FurstElectrolyteState> {
     let spec = &model_gen::FURST_ELECTROLYTE_PHASE_SPEC;
     let mut warnings = Vec::new();
     azoth_core::apply_checks(
@@ -93,9 +112,39 @@ pub fn furst_electrolyte_phase(
     warnings.extend(reduced.warnings.iter().cloned());
     let state = mixture.phase_state(&reduced, x, side)?;
 
-    Ok(FurstElectrolytePhaseResult {
+    Ok(FurstElectrolyteState {
         z_factor: state.z,
         ln_phi: state.ln_phi,
+        molar_volume: state.z * crate::pr_molar_volume::MOLAR_GAS_CONSTANT * T.value / P.value,
+        h_departure_rt: state.h_dep_rt,
+        s_departure_r: state.s_dep_r,
+        cp_departure_r: None,
         warnings,
+    })
+}
+
+/// One Fürst electrolyte phase's state at a temperature, pressure and composition.
+///
+/// # Errors
+/// * [`azoth_core::AzothError::InvalidInput`] if `x` is not one entry per component or is
+///   not a composition, a name is not in the databank, or `compressed_phase` is neither
+///   root's spelling.
+/// * [`azoth_core::AzothError::PropertyUnavailable`] if a component carries no heat-capacity
+///   coefficients.
+/// * [`azoth_core::AzothError::OutOfRange`] if `T` or `P` is not positive, or no volume root
+///   exists above the mixture's covolume.
+#[allow(non_snake_case)] // `T` and `P` are the symbols in the chemistry
+pub fn furst_electrolyte_phase(
+    components: &[String],
+    T: ThermodynamicTemperature,
+    P: Pressure,
+    x: &[f64],
+    compressed_phase: &str,
+) -> Result<FurstElectrolytePhaseResult> {
+    let state = furst_electrolyte_full_state(components, T, P, x, compressed_phase)?;
+    Ok(FurstElectrolytePhaseResult {
+        z_factor: state.z_factor,
+        ln_phi: state.ln_phi,
+        warnings: state.warnings,
     })
 }

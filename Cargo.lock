@@ -95,6 +95,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "azoth-closure"
+version = "0.2.3"
+dependencies = [
+ "thiserror",
+]
+
+[[package]]
 name = "azoth-core"
 version = "0.2.3"
 dependencies = [
@@ -202,6 +209,7 @@ dependencies = [
 name = "azoth-reactions"
 version = "0.2.3"
 dependencies = [
+ "azoth-closure",
  "azoth-core",
  "azoth-eos",
  "azoth-test-support",

@@ -32,6 +32,7 @@ pub(crate) mod amine_system_state;
 pub mod chemical_equilibrium;
 pub mod databank;
 pub mod diis;
+pub mod electrolyte_contract;
 pub mod equilibrium_constant;
 pub mod formula_matrix;
 pub mod kinetic_rate_law;
