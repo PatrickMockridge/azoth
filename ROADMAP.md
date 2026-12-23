@@ -1442,11 +1442,17 @@ a claim nothing holds.
   validator, uncertainty); `PipeFireRuptureScenario` and `PipeFireRuptureInput` are the
   study's input groups rather than ids, and `FireExposureScenario`'s heat flux is that
   scenario's own.
-- **The reactions family's**: the **ionic branch** of `reactions.reactive_tp_flash` and
-  `reactions.reactive_ph_flash` remains refused: a captured reactive electrolyte run reports
-  a phase state that differs from a fresh phase state at the same composition and moves on
-  re-initialisation, filed upstream as
-  [NeqSim #6216](https://github.com/equinor/neqsim/issues/6216). The **entropy-specified
+- **The reactions family's**: the **ionic branch** of `reactions.reactive_tp_flash` now
+  runs. A charged feed evaluates its phases with `eos.furst_electrolyte_phase`, pins ions
+  out of the gas, and takes each ion's potential from the Fürst infinite-dilution binary.
+  [NeqSim #6216](https://github.com/equinor/neqsim/issues/6216), which reported the
+  electrolyte phase state depending on initialization history, is fixed by
+  [NeqSim #6222](https://github.com/equinor/neqsim/pull/6222); this port evaluates each
+  trial composition freshly, so the Java initialization history has no counterpart here.
+  **`reactions.reactive_ph_flash` still refuses a charged feed**: its energy balance reads
+  a phase enthalpy and the Fürst phase state publishes only the root and fugacity
+  coefficients, so the ionic branch has no enthalpy to close the outer temperature loop.
+  The **entropy-specified
   variant** is `reactions.reactive_ps_flash`, and both reactive PH and PS delegate `NR = 0`
   to the conventional `PHflash`/`PSFlash`. **`useAdaptiveDerivatives`** on
   `reactions.chemical_equilibrium`, which `solveChemEq` sets from the second refinement

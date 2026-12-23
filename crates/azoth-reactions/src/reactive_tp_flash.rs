@@ -40,12 +40,17 @@ use azoth_core::units::{kelvins, pascals};
 use azoth_core::warning::Warning;
 use azoth_core::{AzothError, CalcResult, Result, apply_checks};
 use azoth_eos::databank::mixture_of;
+use azoth_eos::furst_dielectric::MixingRule as FurstMixingRule;
+use azoth_eos::furst_electrolyte::furst_mixture_of;
+use azoth_eos::furst_electrolyte_phase::furst_electrolyte_phase;
 use azoth_eos::{Cubic, RootSide};
 
 use crate::databank::{formation_properties, ionic_charge};
 use crate::formula_matrix::FormulaMatrix;
 use crate::model_gen;
-use crate::rand_solver::{PhaseFeed, ThermoData, solve_single_phase, standard_potentials};
+use crate::rand_solver::{
+    IonicPhase, PhaseFeed, ThermoData, solve_single_phase, standard_potentials,
+};
 use crate::reactive_flash::{DriverState, gibbs_energy as phase_gibbs_energy, run};
 use crate::reactive_stability::CriticalConstants;
 
@@ -134,9 +139,8 @@ impl CalcResult for ReactiveTpFlashResult {
 /// driver's `getOverallMoles` reads and what its frozen element inventory is built from.
 ///
 /// # Errors
-/// [`AzothError::InvalidInput`] for an ionic component (the RAND solver's ionic branches are
-/// not ported, and this refuses rather than answering a neutral fluid's number), a length
-/// disagreement, or a component the databank does not carry.
+/// [`AzothError::InvalidInput`] for a length disagreement, a component the databank does not
+/// carry, or a charged feed with no water solvent for the infinite-dilution reference.
 pub fn reactive_tp_flash(
     components: &[String],
     cubic: Cubic,
@@ -184,9 +188,6 @@ pub fn reactive_tp_flash(
         });
     }
 
-    // The ionic branch is refused rather than approximated: NeqSim pins a gas-phase ion to
-    // `EPS` and corrects an electrolyte phase's reference state through
-    // `getLogInfiniteDiluteFugacity`, and neither is ported.
     let mut charges = Vec::with_capacity(components.len());
     for component in components {
         let charge = ionic_charge(component)?.ok_or_else(|| AzothError::InvalidInput {
@@ -195,21 +196,14 @@ pub fn reactive_tp_flash(
         })?;
         charges.push(charge);
     }
-    if let Some(index) = charges.iter().position(|charge| *charge != 0.0) {
-        return Err(AzothError::InvalidInput {
-            field: "components".to_string(),
-            reason: format!(
-                "`{}` is charged, and this model's phase model is a cubic: an ion's critical \
-                 constants are the component table's filler rather than a measurement, and its \
-                 reference state needs an electrolyte phase. The solver carries the ionic \
-                 branch - see `rand_solver::IonicPhase` - and this model supplies none of it",
-                components[index]
-            ),
-        });
-    }
+    let ionic = charges.iter().any(|charge| *charge != 0.0);
 
     let names: Vec<&str> = components.iter().map(String::as_str).collect();
-    let (mixture, ideal) = mixture_of(&names, cubic, None)?;
+    let (mixture, ideal) = if ionic {
+        furst_mixture_of(&names, FurstMixingRule::default_for_the_model(), None)?
+    } else {
+        mixture_of(&names, cubic, None)?
+    };
 
     let constants: Vec<CriticalConstants> = mixture
         .components()
@@ -254,13 +248,18 @@ pub fn reactive_tp_flash(
     // NeqSim's `getPressure()` is in bara, which is the unit its `ln(P/P_ref)` term is taken
     // against; the model's pressure is in Pa and is converted here and nowhere else.
     let pressure_bar = pressure / 1.0e5;
-    // The ionic branch's three facts are not supplied: this model refuses a charged component
-    // before it reaches here, so every potential takes the neutral branch. The solver carries
-    // the branch - see `rand_solver::IonicPhase` - and what keeps it out of *this* model is the
-    // cubic's own parameters, which are the databank's filler for an ion rather than a
-    // measurement.
-    let g0 = standard_potentials(&data, temperature, pressure_bar, &[], &[]);
-    let reduced = mixture.reduced_parameters(kelvins(temperature), pascals(pressure))?;
+    let is_ion: Vec<bool> = charges.iter().map(|charge| *charge != 0.0).collect();
+    let ln_phi_ref = if ionic {
+        furst_references(components, &is_ion, temperature, pressure)?
+    } else {
+        vec![0.0; components.len()]
+    };
+    let g0 = standard_potentials(&data, temperature, pressure_bar, &is_ion, &ln_phi_ref);
+    let reduced = if ionic {
+        None
+    } else {
+        Some(mixture.reduced_parameters(kelvins(temperature), pascals(pressure))?)
+    };
 
     let feed_fractions: Vec<f64> = moles.iter().map(|moles| moles / total_moles).collect();
     let initial = vec![
@@ -274,53 +273,117 @@ pub fn reactive_tp_flash(
         },
     ];
 
-    let mut phase_ln_phi = |_phase: usize, x: &[f64]| -> Result<Vec<f64>> {
-        Ok(mixture
-            .phase_state(&reduced, x, RootSide::Vapour)?
-            .ln_phi
-            .clone())
-    };
-    let mut single_ln_phi = |x: &[f64]| -> Result<Vec<f64>> {
-        Ok(mixture
-            .phase_state(&reduced, x, RootSide::Vapour)?
-            .ln_phi
-            .clone())
-    };
-    let mut ce = |x: &[f64]| -> Result<Vec<f64>> {
-        let mut model = |y: &[f64]| -> Result<Vec<f64>> {
+    let outcome = if ionic {
+        let furst_components = components.to_vec();
+        let furst_t = kelvins(temperature);
+        let furst_p = pascals(pressure);
+        let ion_flags = is_ion.clone();
+        let mut phase_ln_phi = |phase: usize, x: &[f64]| -> Result<Vec<f64>> {
+            let root = if phase == 0 { "vapour" } else { "liquid" };
+            let mut composition = x.to_vec();
+            // The gas phase's ions are the solver's floor, and an electrolyte evaluation at
+            // mole fractions of 1e-30 adds their round-off to the gas fugacities. The
+            // aqueous balance is unchanged by removing them from a phase that cannot hold
+            // them.
+            if phase == 0 {
+                for (index, ion) in ion_flags.iter().enumerate() {
+                    if *ion {
+                        composition[index] = 0.0;
+                    }
+                }
+                let total: f64 = composition.iter().sum();
+                if total > 0.0 {
+                    for value in &mut composition {
+                        *value /= total;
+                    }
+                }
+            }
+            Ok(
+                furst_electrolyte_phase(&furst_components, furst_t, furst_p, &composition, root)?
+                    .ln_phi,
+            )
+        };
+        let mut single_ln_phi = |x: &[f64]| -> Result<Vec<f64>> {
+            Ok(furst_electrolyte_phase(&furst_components, furst_t, furst_p, x, "liquid")?.ln_phi)
+        };
+        let mut ce = |x: &[f64]| -> Result<Vec<f64>> {
+            let mut model = |y: &[f64]| -> Result<Vec<f64>> {
+                Ok(
+                    furst_electrolyte_phase(&furst_components, furst_t, furst_p, y, "liquid")?
+                        .ln_phi,
+                )
+            };
+            solve_composition(&matrix.matrix, &g0, &b, x, &mut model)
+        };
+        let constraints = IonicPhase {
+            is_ion: is_ion.clone(),
+            is_gas: vec![true, false],
+            ln_phi_ref: ln_phi_ref.clone(),
+        };
+        run(
+            DriverState {
+                feed_moles: moles,
+                a_matrix: &matrix.matrix,
+                g0: &g0,
+                b: &b,
+                total_moles,
+                constants: &constants,
+                charges: &charges,
+                temperature,
+                pressure: pressure_bar,
+                max_phases,
+                phases: initial,
+            },
+            &mut phase_ln_phi,
+            &mut single_ln_phi,
+            &mut ce,
+            Some(&constraints),
+        )?
+    } else {
+        let reduced = reduced
+            .clone()
+            .expect("a neutral feed has its reduced parameters");
+        let mut phase_ln_phi = |_phase: usize, x: &[f64]| -> Result<Vec<f64>> {
             Ok(mixture
-                .phase_state(&reduced, y, RootSide::Vapour)?
+                .phase_state(&reduced, x, RootSide::Vapour)?
                 .ln_phi
                 .clone())
         };
-        let solved = solve_single_phase(&matrix.matrix, &g0, &b, x, &mut model)?;
-        if !solved.converged {
-            // The class's own behaviour with a failed solve: the composition it was given.
-            return Ok(x.to_vec());
-        }
-        let total: f64 = solved.moles.iter().sum();
-        Ok(solved.moles.iter().map(|moles| moles / total).collect())
+        let mut single_ln_phi = |x: &[f64]| -> Result<Vec<f64>> {
+            Ok(mixture
+                .phase_state(&reduced, x, RootSide::Vapour)?
+                .ln_phi
+                .clone())
+        };
+        let mut ce = |x: &[f64]| -> Result<Vec<f64>> {
+            let mut model = |y: &[f64]| -> Result<Vec<f64>> {
+                Ok(mixture
+                    .phase_state(&reduced, y, RootSide::Vapour)?
+                    .ln_phi
+                    .clone())
+            };
+            solve_composition(&matrix.matrix, &g0, &b, x, &mut model)
+        };
+        run(
+            DriverState {
+                feed_moles: moles,
+                a_matrix: &matrix.matrix,
+                g0: &g0,
+                b: &b,
+                total_moles,
+                constants: &constants,
+                charges: &charges,
+                temperature,
+                pressure: pressure_bar,
+                max_phases,
+                phases: initial,
+            },
+            &mut phase_ln_phi,
+            &mut single_ln_phi,
+            &mut ce,
+            None,
+        )?
     };
-
-    let outcome = run(
-        DriverState {
-            feed_moles: moles,
-            a_matrix: &matrix.matrix,
-            g0: &g0,
-            b: &b,
-            total_moles,
-            constants: &constants,
-            charges: &charges,
-            temperature,
-            pressure: pressure_bar,
-            max_phases,
-            phases: initial,
-        },
-        &mut phase_ln_phi,
-        &mut single_ln_phi,
-        &mut ce,
-        None,
-    )?;
 
     // The moles per phase are the solve's own `n[j][i]`; the phases the *single-phase* branch
     // returns have a solve too, so the two branches are read the same way.
@@ -365,10 +428,27 @@ pub fn reactive_tp_flash(
                     .collect();
                 let total: f64 = combined.iter().sum();
                 let fractions: Vec<f64> = combined.iter().map(|moles| moles / total).collect();
-                let ln_phi = mixture
-                    .phase_state(&reduced, &fractions, RootSide::Vapour)?
+                let ln_phi = if ionic {
+                    furst_electrolyte_phase(
+                        components,
+                        kelvins(temperature),
+                        pascals(pressure),
+                        &fractions,
+                        "liquid",
+                    )?
                     .ln_phi
-                    .clone();
+                } else {
+                    mixture
+                        .phase_state(
+                            reduced
+                                .as_ref()
+                                .expect("a neutral feed has reduced parameters"),
+                            &fractions,
+                            RootSide::Vapour,
+                        )?
+                        .ln_phi
+                        .clone()
+                };
                 gibbs_energy = phase_gibbs_energy(&fractions, &ln_phi);
                 phases = vec![combined];
                 phase_fraction = vec![1.0];
@@ -402,4 +482,60 @@ pub fn reactive_tp_flash(
         element_residual,
         warnings,
     })
+}
+
+/// One reactive equilibrium correction on a supplied phase model.
+fn solve_composition(
+    a_matrix: &[Vec<f64>],
+    g0: &[f64],
+    b: &[f64],
+    x: &[f64],
+    model: &mut dyn FnMut(&[f64]) -> Result<Vec<f64>>,
+) -> Result<Vec<f64>> {
+    let solved = solve_single_phase(a_matrix, g0, b, x, model)?;
+    if !solved.converged {
+        // The class's own behaviour with a failed solve: the composition it was given.
+        return Ok(x.to_vec());
+    }
+    let total: f64 = solved.moles.iter().sum();
+    Ok(solved.moles.iter().map(|moles| moles / total).collect())
+}
+
+/// The ions' infinite-dilution reference, at the class's binary of `1e-10` mol against
+/// `10` mol of water.
+fn furst_references(
+    components: &[String],
+    is_ion: &[bool],
+    temperature: f64,
+    pressure: f64,
+) -> Result<Vec<f64>> {
+    let solvent = components
+        .iter()
+        .position(|name| name.eq_ignore_ascii_case("water"))
+        .ok_or_else(|| {
+            AzothError::invalid_input(
+                "components",
+                "a charged feed needs a water solvent for the infinite-dilution reference",
+            )
+        })?;
+    const DILUTE_MOLES: f64 = 1.0e-10;
+    const SOLVENT_MOLES: f64 = 10.0;
+    let total = DILUTE_MOLES + SOLVENT_MOLES;
+    let mut references = vec![0.0; components.len()];
+    for (index, component) in components.iter().enumerate() {
+        if !is_ion[index] {
+            continue;
+        }
+        let pair = [component.clone(), components[solvent].clone()];
+        let fractions = [DILUTE_MOLES / total, SOLVENT_MOLES / total];
+        let state = furst_electrolyte_phase(
+            &pair,
+            kelvins(temperature),
+            pascals(pressure),
+            &fractions,
+            "liquid",
+        )?;
+        references[index] = state.ln_phi[0];
+    }
+    Ok(references)
 }

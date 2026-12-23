@@ -41,6 +41,7 @@ pub mod segment;
 pub mod separator_design;
 pub mod stream;
 pub mod surge_curve;
+pub mod transient;
 pub mod unit_op;
 pub mod unported;
 pub mod unported_gen;
