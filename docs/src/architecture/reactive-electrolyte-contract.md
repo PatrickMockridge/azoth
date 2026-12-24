@@ -40,6 +40,12 @@ lowers the Gibbs energy. The returned object names the model and root that produ
 phase row, the element and charge residuals, the Gibbs energy, the convergence condition
 met and the stability status.
 
+The contract-level mathematical consequences are stated and proved in Lean in
+[The thermodynamic phase](../calculus/phase.md): closed-system uniqueness and free
+directions, element/charge potential uniqueness, constrained Gibbs stationarity and
+the ion-free gas renormalisation. That proof fixes the contract, not a particular EOS
+or numerical verification.
+
 ## First implemented slice
 
 The fixed-phase TP direction and the trial-phase stability check are implemented in

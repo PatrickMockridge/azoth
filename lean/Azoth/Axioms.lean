@@ -34,6 +34,7 @@ import Azoth.Pow
 import Azoth.View
 import Azoth.Graph
 import Azoth.Session
+import Azoth.Phase
 
 #print axioms Azoth.Dim.ofExponentsOn_nil
 #print axioms Azoth.Dim.ofExponents_nil
@@ -138,3 +139,17 @@ import Azoth.Session
 #print axioms Azoth.Session.an_edit_leaves_the_values_behind
 #print axioms Azoth.Session.a_failed_run_keeps_none
 #print axioms Azoth.Session.reading_leaves_the_state_alone
+
+-- The thermodynamic phase contract, `docs/src/calculus/phase.md`'s claims.
+-- The four witnesses/results named here are the contract-level statements; the
+-- witnesses keep the closure and stationarity claims from being vacuously true.
+#print axioms Azoth.Phase.closed_iff_ker_eq_bot
+#print axioms Azoth.Phase.closed_unique_solution
+#print axioms Azoth.Phase.free_direction_breaks_uniqueness
+#print axioms Azoth.Phase.free_direction_witness
+#print axioms Azoth.Phase.potentialMap_injective_of_rows_independent
+#print axioms Azoth.Phase.element_potentials_unique
+#print axioms Azoth.Phase.gibbs_stationary_of_element_potentials
+#print axioms Azoth.Phase.two_component_stationary_witness
+#print axioms Azoth.Phase.renormalise_sums_to_one
+#print axioms Azoth.Phase.gas_composition_ignores_ion_floor

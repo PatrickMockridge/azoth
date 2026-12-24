@@ -110,7 +110,9 @@ closure and its failure modes explicit and checkable.
 
 Every certificate carries the `azoth.closure` explicit-extension provenance block from
 `specs/extensions/closure.toml`; the methods, limits and implementation paths are in the
-[explicit extension register](../architecture/extensions.md).
+[explicit extension register](../architecture/extensions.md). The contract-level Lean
+proof of linearized closure, element-potential stationarity and ion-free gas admissibility
+is [The thermodynamic phase](./phase.md).
 
 *Status: **checked** — the declaration, degree-of-freedom audit and certificate are
 stated and checked; a damped Newton solver with an active-set loop, continuation and

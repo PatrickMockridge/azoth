@@ -666,6 +666,7 @@
   - [Raw and normalised variables](./calculus/normalisation.md)
   - [The sensitivity of a solution](./calculus/implicit.md)
   - [The closure contract](./calculus/closure.md)
+  - [The thermodynamic phase](./calculus/phase.md)
   - [The vocabulary table](./calculus/vocabulary.md)
   - [The rendering](./calculus/view.md)
   - [The session](./calculus/session.md)
