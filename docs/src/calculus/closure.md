@@ -98,7 +98,9 @@ reproduce the carried values.
 
 The ionic reactive flash directions in issue #6305 are the acceptance matrix for the
 first case study. Each cell is either certified by this contract or explicitly refused
-for a named model.
+for a named model. The provisional rule for which calculation categories inherit this
+contract and its Lean proof obligation is
+[Closure-critical calculation categories](../architecture/closure-critical-policy.md).
 
 ## What this page does not claim
 

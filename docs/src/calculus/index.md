@@ -38,7 +38,10 @@ Thirteen layers, each a page here and the Lean module it is stated against, wher
 
 [The closure contract](./closure.md) is a cross-cutting page rather than a thirteenth
 layer: it constrains how an implicit calculation combines variables, equations,
-inequalities and active sets, and it applies to every layer that produces a solved state.
+inequalities and active sets, and it applies to every layer that produces a solved
+state. The provisional policy for which calculation categories inherit that contract and
+its Lean proof obligation is
+[Closure-critical calculation categories](../architecture/closure-critical-policy.md).
 
 Three further modules are the gate rather than a layer: `Azoth/Axioms.lean` carries the
 `#print axioms` line for each general theorem and for the witness theorems beside some of

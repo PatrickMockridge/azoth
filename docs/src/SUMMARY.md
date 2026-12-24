@@ -652,6 +652,7 @@
   - [Plant data](./architecture/plant-data.md)
   - [Provenance review: PRs #198–#200](./architecture/provenance-review-198-200.md)
   - [Explicit extensions](./architecture/extensions.md)
+  - [Closure-critical calculation policy](./architecture/closure-critical-policy.md)
   - [The r-gen bridge](./architecture/rgen.md)
   - [The q-os bridge](./architecture/qos.md)
   - [What a claim is worth](./architecture/claims.md)
