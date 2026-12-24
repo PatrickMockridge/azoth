@@ -1,0 +1,41 @@
+# Formal extension record for the closure contract.
+# Not a NeqSim port and not a registered azoth calculation.
+
+schema = "azoth.extension/1"
+id = "azoth.closure"
+name = "Closure contract for multidimensional implicit calculations"
+kind = "explicit-extension"
+status = "accepted"
+port_status = "not a NeqSim port; not a registered azoth calculation"
+summary = """
+The general closure declaration, degree-of-freedom audit, certificate, damped Newton
+solver, active-set loop, continuation and implicit sensitivity used by closure-critical
+calculations. It states local closure under declared equations; it does not prove the
+declared physics or global optimality.
+"""
+method_references = [
+    "Golub, G. H.; Van Loan, C. F. (2013). Matrix Computations, 4th ed., Johns Hopkins University Press. Numerical rank, singular values and null-space bases.",
+    "Nocedal, J.; Wright, S. J. (2006). Numerical Optimization, 2nd ed., Springer. Damped Newton steps, line search and KKT active-set conditions.",
+    "Griewank, A.; Walther, A. (2008). Evaluating Derivatives, 2nd ed., SIAM. Implicit-function sensitivity and its finite-difference check.",
+]
+registered_calculations = []
+implementation_rust = "azoth-closure"
+implementation_python = "azoth.closure"
+provenance_rust = "crates/azoth-closure/src/provenance.rs"
+provenance_python = "python/src/azoth/closure/provenance.py"
+implementation_paths = [
+    "crates/azoth-closure/src",
+    "python/src/azoth/closure",
+]
+evidence = [
+    "crates/azoth-closure/tests/closure.rs",
+    "crates/azoth-closure/tests/solver.rs",
+    "python/tests/test_closure.py",
+    "python/tests/test_closure_solver.py",
+    "python/tests/test_extensions_agreement.py",
+]
+limits = [
+    "The certificate is local: it does not prove that the declared equations are the right physics, that a supplied Jacobian is correct beyond the values given, or that a stationary state is a global optimum.",
+    "Rank is numerical rank after declared row and column scaling; a nearly singular mode is reported as a free direction or fold, not called closed.",
+    "A bound, clamp, floor or regulariser is not an equation unless it is a declared inequality with a multiplier and complementarity.",
+]

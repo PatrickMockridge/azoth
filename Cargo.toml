@@ -2,6 +2,7 @@
 resolver = "3"
 members = [
   "crates/azoth-core",
+  "crates/azoth-closure",
   "crates/azoth-test-support",
   "crates/azoth-hydraulics",
   "crates/azoth-thermal",
@@ -31,6 +32,7 @@ authors = ["azoth contributors"]
 
 [workspace.dependencies]
 azoth-core = { path = "crates/azoth-core" }
+azoth-closure = { path = "crates/azoth-closure" }
 azoth-test-support = { path = "crates/azoth-test-support" }
 azoth-hydraulics = { path = "crates/azoth-hydraulics" }
 azoth-thermal = { path = "crates/azoth-thermal" }

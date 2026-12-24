@@ -18,7 +18,7 @@ inlet and an outlet, and "the mole balance closes" is either a consequence of ho
 its channels are used or it is a sentence in a specification that nothing checks.
 That is the second thing.
 
-Twelve layers, each a page here and the Lean module it is stated against, where there is one:
+Thirteen layers, each a page here and the Lean module it is stated against, where there is one:
 
 | Layer | What it fixes | Lean | Page |
 |---|---|---|---|
@@ -26,6 +26,7 @@ Twelve layers, each a page here and the Lean module it is stated against, where 
 | The vocabulary table | which units a spec may declare, and what each one is | `Azoth/Vocabulary.lean` ✅ | [The vocabulary table](./vocabulary.md) |
 | Numerical safety | which partial functions are total, and what a fractional exponent means | `Azoth/Pow.lean` ✅ | [Numerical safety](./numerics.md) |
 | Raw and normalised variables | the derivative between a raw and a normalised variable | `Azoth/Normalisation.lean` ✅ | [Raw and normalised variables](./normalisation.md) |
+| The thermodynamic phase | what a complete phase state declares and what its equations guarantee | `Azoth/Phase.lean` ✅ | [The thermodynamic phase](./phase.md) |
 | The sensitivity of a solution | how a solution moves with the equations that define it | `Azoth/Implicit.lean` (first order) | [The sensitivity of a solution](./implicit.md) |
 | Reflection and feedback | feedback, serialisation, and the interoperation surface | `Azoth/Rho.lean` ✅ | [Reflection and feedback](./rho.md) |
 | The keycard as a capability | authority a process holds rather than a global it reads | `Azoth/Capability.lean` ✅ | [The keycard as a capability](./capability.md) |
@@ -35,10 +36,17 @@ Twelve layers, each a page here and the Lean module it is stated against, where 
 | The rendering | a rendering is a function of the document, and what the editor holds | `Azoth/View.lean` ✅ | [The rendering](./view.md) |
 | The session | what an edge may join, the doors one document is reached through, and what a flag is for | `Azoth/Graph.lean`, `Azoth/Session.lean` ✅ | [The session](./session.md) |
 
+[The closure contract](./closure.md) is a cross-cutting page rather than a thirteenth
+layer: it constrains how an implicit calculation combines variables, equations,
+inequalities and active sets, and it applies to every layer that produces a solved
+state. The provisional policy for which calculation categories inherit that contract and
+its Lean proof obligation is
+[Closure-critical calculation categories](../architecture/closure-critical-policy.md).
+
 Three further modules are the gate rather than a layer: `Azoth/Axioms.lean` carries the
 `#print axioms` line for each general theorem and for the witness theorems beside some of
 them, and the generated `Azoth/Gate.lean` and `Azoth/GuardGate.lean` the ones for the
-canonical units and for the guards. Seventeen modules in all: the twelve layers above name twelve
+canonical units and for the guards. Eighteen modules in all: the thirteen layers above name thirteen
 of them — the values layer names none, being **checked** rather than proved, and the session's row
 names two — and the other five are the gate or a table rather than a layer (`Axioms`, `Gate`,
 `GuardGate`, `Guards`, `Inputs`).
@@ -51,7 +59,7 @@ authority is a generator rather than a proof.
 ## Status: what the gate covers, and what is still specified
 
 **The axiom gate is what makes a proof count.** `tools/check_lean_axioms.py` refuses a
-theorem resting on anything outside the three axioms Lean permits — **68** `#print axioms`
+theorem resting on anything outside the three axioms Lean permits — **78** `#print axioms`
 lines in `Azoth/Axioms.lean`, six of them `Azoth.Dim`'s, **88** in the generated
 `Azoth/Gate.lean` - one per canonical unit, checking that the table's exponents name the
 dimension `lean-units` calls by that name, plus one for `Azoth.Inputs`, which holds the
@@ -74,11 +82,12 @@ hypothesis has no gap and is still not the claim a reader expects. That is the l
 `tools/check_lean_axioms.py` states for itself, and the audit says so in its own docstring rather
 than appearing to close it.
 
-Most of the twelve are proved. [Dimensions](./dimensions.md), [Numerical safety](./numerics.md),
-[Raw and normalised variables](./normalisation.md) and [Reflection and
-feedback](./rho.md) are complete, and [The keycard as a capability](./capability.md) is
-proved against the grant a caller holds and passes (`crates/azoth-eos/src/card.rs`).
-[The sensitivity of a solution](./implicit.md) is proved to first order.
+Most of the thirteen are proved. [Dimensions](./dimensions.md), [Numerical safety](./numerics.md),
+[Raw and normalised variables](./normalisation.md), [The thermodynamic
+phase](./phase.md) and [Reflection and feedback](./rho.md) are complete, and
+[The keycard as a capability](./capability.md) is proved against the grant a caller holds
+and passes (`crates/azoth-eos/src/card.rs`). [The sensitivity of a solution](./implicit.md)
+is proved to first order.
 
 Not all of them are. [Barbs](./barbs.md) proves a barbed bisimulation to be an equivalence —
 the general machinery, before the *dimensional* barb that would give those two claims

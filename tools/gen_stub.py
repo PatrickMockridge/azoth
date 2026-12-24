@@ -42,6 +42,8 @@ import argparse
 import dataclasses
 import functools
 import sys
+import types
+import typing
 from collections.abc import Mapping
 from pathlib import Path
 from typing import Any, get_args, get_origin, get_type_hints
@@ -364,6 +366,8 @@ INTROSPECTION: tuple[tuple[str, str], ...] = (
         "provenance_block(calc_id: str, warnings: list[tuple[str, str | None]])",
         "tuple[str, list[str], list[str], bool] | None",
     ),
+    ("closure_probe()", "str"),
+    ("electrolyte_probe(case: str)", "str"),
     ("version()", "str"),
     # The process layer: a stream value and the Stream-level unit-operation kernels,
     # plus the flowsheet checker.
@@ -505,6 +509,11 @@ ENUMS = {
 }
 
 
+def is_union(annotation: Any) -> bool:
+    """Whether an annotation is a PEP 604 union, under 3.12 or 3.14's typing spelling."""
+    return isinstance(annotation, types.UnionType) or get_origin(annotation) is typing.Union
+
+
 def stub_type(annotation: Any) -> str:
     """How one result field's type is spelled in the stub."""
     if annotation is None or annotation is type(None):
@@ -520,7 +529,7 @@ def stub_type(annotation: Any) -> str:
         args = get_args(annotation)
         return f"list[{stub_type(args[0] if args else Any)}]"
 
-    if type(annotation).__name__ == "UnionType":
+    if is_union(annotation):
         parts = get_args(annotation)
         rendered = stub_type(next(part for part in parts if part is not type(None)))
         if any(part is type(None) for part in parts):
@@ -721,14 +730,13 @@ def result_base_enums(entries: list[dict[str, Any]]) -> list[str]:
     appear optionally. The union's members are read too.
     """
     import inspect
-    import types
     import typing
 
     names: set[str] = set()
     for entry in entries:
         for hint in get_type_hints(result_type(entry["id"])).values():
             candidates = [hint]
-            if isinstance(hint, types.UnionType):
+            if is_union(hint):
                 candidates.extend(typing.get_args(hint))
             for candidate in candidates:
                 if inspect.isclass(candidate) and candidate.__module__ == "azoth.core.result_base":

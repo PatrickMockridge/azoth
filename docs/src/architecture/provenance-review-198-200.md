@@ -39,7 +39,9 @@ registered calculations used and their limits.
 
 The acceptance is for these methods as application extensions with the recorded
 references and limits. It does not create a calculation id, a spec or a NeqSim source,
-and it does not make a result a ported azoth calculation.
+and it does not make a result a ported azoth calculation. The machine-readable register
+for extensions, including the closure and reactive-electrolyte records, is
+[the explicit extension register](./extensions.md).
 
 ## Findings
 

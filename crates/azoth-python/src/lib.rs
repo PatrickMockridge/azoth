@@ -37,6 +37,7 @@ mod data;
 mod dexpi;
 mod eos;
 mod errors;
+mod extensions;
 mod hydraulics;
 mod overlay;
 mod process;
@@ -90,6 +91,8 @@ fn _core(py: Python<'_>, m: &Bound<'_, PyModule>) -> PyResult<()> {
 
     // Introspection.
     m.add_function(wrap_pyfunction!(batch::batch_run, m)?)?;
+    m.add_function(wrap_pyfunction!(extensions::closure_probe, m)?)?;
+    m.add_function(wrap_pyfunction!(extensions::electrolyte_probe, m)?)?;
     m.add_function(wrap_pyfunction!(dexpi::dexpi_export, m)?)?;
     m.add_function(wrap_pyfunction!(dexpi::dexpi_import, m)?)?;
     m.add_function(wrap_pyfunction!(dexpi::dexpi_export_plant, m)?)?;

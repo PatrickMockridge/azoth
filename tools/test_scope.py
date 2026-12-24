@@ -178,6 +178,16 @@ CLOSE_OUT: tuple[Command, ...] = (
         "python tools/audit_manifest.py --check",
     ),
     Command("every stated product version", SCRIPT, "python tools/check_versions.py"),
+    Command(
+        "every closure-critical spec declares its closure",
+        SCRIPT,
+        "python tools/check_closure.py",
+    ),
+    Command(
+        "every explicit extension is recorded and bounded",
+        SCRIPT,
+        "python tools/check_extensions.py",
+    ),
     Command("the vendored MCP schemas", SCRIPT, "python tools/check_mcp_schema.py"),
     Command("the numbers the normative pages state", SCRIPT, "python tools/check_doc_claims.py"),
     Command("the porting refusals, in all three places", SCRIPT, "python tools/check_unported.py"),
@@ -545,6 +555,12 @@ QUIET_TREES = (
 #: exist, checked by [`namespace_targets`]; an entry that is empty (`standards`) is one whose
 #: coverage is its registered ids, which is stated here rather than discovered later.
 NAMESPACE_TESTS: dict[str, tuple[str, ...]] = {
+    "closure": (
+        f"{TESTS}/test_closure.py",
+        f"{TESTS}/test_closure_solver.py",
+        f"{TESTS}/test_check_closure.py",
+        f"{TESTS}/test_check_extensions.py",
+    ),
     "eos": (f"{TESTS}/eos",),
     "hydraulics": (f"{TESTS}/hydraulics",),
     "thermal": (f"{TESTS}/thermal",),
@@ -555,7 +571,7 @@ NAMESPACE_TESTS: dict[str, tuple[str, ...]] = {
         f"{TESTS}/test_mechanical_report.py",
         f"{TESTS}/test_equipment_cost_estimate.py",
     ),
-    "reactions": (f"{TESTS}/test_reaction_tables.py",),
+    "reactions": (f"{TESTS}/test_reaction_tables.py", f"{TESTS}/test_electrolyte_contract.py"),
     "characterization": (
         f"{TESTS}/test_characterization_front_door.py",
         f"{TESTS}/test_characterize_to_reference.py",
@@ -648,6 +664,22 @@ SPEC_TREES: tuple[tuple[str, Claim], ...] = (
             ),
             files=(f"{TESTS}/test_keycard_schema.py", f"{TESTS}/test_spec_lint.py"),
             generated=True,
+        ),
+    ),
+    (
+        "specs/extensions/",
+        Claim(
+            commands=(
+                Command(
+                    "every explicit extension is recorded and bounded",
+                    SCRIPT,
+                    "python tools/check_extensions.py",
+                ),
+            ),
+            files=(
+                f"{TESTS}/test_check_extensions.py",
+                f"{TESTS}/test_extensions_agreement.py",
+            ),
         ),
     ),
     (
@@ -954,6 +986,7 @@ def crate_namespaces() -> dict[str, str]:
 #: say so, rather than reach nothing in silence.
 NAMELESS_CRATES = (
     "azoth-cli",
+    "azoth-closure",
     "azoth-core",
     "azoth-dexpi",
     "azoth-pnid",
@@ -996,6 +1029,15 @@ def crate_claim(crate: str) -> Claim:
         return Claim(files=(f"{TESTS}/test_dexpi.py",))
     if crate == "azoth-cli":
         return Claim(files=(f"{TESTS}/validation/test_mcp_conformance.py",))
+    if crate == "azoth-closure":
+        # The generic closure audit and its Python mirror share one fixture set.
+        return Claim(
+            files=(
+                f"{TESTS}/test_closure.py",
+                f"{TESTS}/test_closure_solver.py",
+                f"{TESTS}/test_check_extensions.py",
+            )
+        )
     if crate == "azoth-sheets":
         # The calculation catalogue and the sheet book are the UI's second document; its own
         # Rust tests cover the worked examples, and the UI job covers the wire and the screen.
@@ -1805,6 +1847,16 @@ NARROW_SPEC: tuple[Command, ...] = (
         "python tools/check_port_backlog.py",
     ),
     Command("the port checklist is current", SCRIPT, "python tools/gen_port_checklist.py --check"),
+    Command(
+        "every closure-critical spec declares its closure",
+        SCRIPT,
+        "python tools/check_closure.py",
+    ),
+    Command(
+        "every explicit extension is recorded and boundaries are enforced",
+        SCRIPT,
+        "python tools/check_extensions.py",
+    ),
 )
 
 #: The two checks the port inventory's own inputs earn.
