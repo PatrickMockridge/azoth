@@ -387,6 +387,7 @@ fn newton(
             ));
         }
     }
+    // claim-ok: newton_solves_a_nonlinear_square_system
     unreachable!("the iteration loop returns or errors on its last pass")
 }
 

@@ -354,6 +354,7 @@ def _validate_declaration(declaration: ClosureDeclaration) -> None:
 
 def _validate_domain(variable: Variable) -> None:
     domain = variable.domain
+    # claim-ok: test_a_value_outside_its_domain_is_refused
     assert domain is not None
     for bound in (domain.lower, domain.upper):
         if bound is not None and not math.isfinite(bound):
@@ -953,6 +954,7 @@ def _newton(
                 f"{options.damping_max}",
                 iterations=iteration,
             )
+    # claim-ok: test_newton_solves_a_nonlinear_square_system
     raise AssertionError("unreachable")
 
 

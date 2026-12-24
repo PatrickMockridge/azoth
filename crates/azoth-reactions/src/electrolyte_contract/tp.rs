@@ -352,18 +352,13 @@ impl<'a> ReactiveTpProblem<'a> {
             }
             rows.push(row);
         }
-        let reference = match self
+        // numerics-ok: with no aqueous phase the first declared phase is the only
+        // reference phase for the initial guess; build rejects ions without one.
+        let reference = self
             .phases
             .iter()
             .position(|phase| *phase == PhaseKind::Aqueous)
-        {
-            Some(index) => index,
-            None => {
-                // numerics-ok: with no aqueous phase the first declared phase is the only
-                // reference phase for the initial guess; build rejects ions without one.
-                0
-            }
-        };
+            .unwrap_or_default();
         let total_phase: f64 = rows[reference].iter().sum();
         let composition: Vec<f64> = rows[reference]
             .iter()
