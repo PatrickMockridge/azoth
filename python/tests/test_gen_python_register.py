@@ -39,7 +39,13 @@ LIB = REPO_ROOT / "crates" / "azoth-python" / "src" / "lib.rs"
 #: Two more carry the extended component database: the process-wide database switch and the
 #: compressed-table bytes the data-agreement byte check reads. Neither is a calculation with
 #: a spec id, so neither can be generated.
-KNOWN_HAND_WRITTEN = {"add_class": 13, "add_function": 51}
+#:
+#: Two extension probes (`closure_probe` and `electrolyte_probe`) carry the Rust side of
+#: `python/tests/test_extensions_agreement.py`: they expose the closure solver and the
+#: reactive-electrolyte reference slice to the language-agreement tests. They are
+#: extension-only introspection hooks with no registered calculation id, so the generator
+#: has no registry entry to emit them from.
+KNOWN_HAND_WRITTEN = {"add_class": 13, "add_function": 53}
 
 
 def _tools_module(name: str) -> ModuleType:
