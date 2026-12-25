@@ -85,4 +85,4 @@ under `skills/plant-data/`. Adapted upstream code is recorded file by file in
 `databank/plantdata/manifest.toml`; reference projects and datasets reviewed but not
 vendored are listed there and in `NOTICE`.
 
-*Enforcement: check — `tools/check_plantdata_manifest.py` holds the adapted tree and NOTICE to the upstream pins and hashes; `python/tests/plant_data/` exercises the knowledge graph, native round trip and gold score, mass balance and report, boiler analysis and simulation, bridges and CLI; `python/tests/pnid_design/test_seed.py`, `test_review.py` and `test_gold.py` cover the design-engine flowsheet seed, visual review/sign-off and gold writer.*
+*Enforcement: check — `tools/check_plantdata_manifest.py` holds the adapted tree and NOTICE to the upstream pins and hashes; `python/tests/plant_data/` exercises the knowledge graph, native round trip and gold score, mass balance and report, boiler analysis and simulation, bridges and CLI; `python/tests/pnid_design/test_seed.py`, `test_pnid_review.py` and `test_gold.py` cover the design-engine flowsheet seed, visual review/sign-off and gold writer.*
