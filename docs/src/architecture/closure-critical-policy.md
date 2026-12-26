@@ -149,8 +149,8 @@ the Lean statements and their axiom sets, and the scoped tests for the executabl
 contract. This page records the architectural decision; it does not replace the
 normative statement of any one closure example.
 
-*Status: **provisional** — the policy is stated and linked from the normative
-specification; the first in-scope category is reactive-electrolyte flash and the
-criteria are subject to the review point above.*
+*Status: **specified** — this is a provisional architectural specification: the policy
+is stated and linked from the normative specification; the first in-scope category is
+reactive-electrolyte flash and the criteria are subject to the review point above.*
 
 *Enforcement: check — `tools/check_closure.py`, `tools/check_extensions.py`, `tools/audit_lean_claims.py` and `tools/check_lean_axioms.py` hold the declaration, extension, claim and axiom gates; the executable case-study tests are named in the reactive-electrolyte and closure pages.*
