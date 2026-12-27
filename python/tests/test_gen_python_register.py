@@ -20,6 +20,8 @@ import sys
 from pathlib import Path
 from types import ModuleType
 
+import pytest
+
 REPO_ROOT = Path(__file__).resolve().parents[2]
 LIB = REPO_ROOT / "crates" / "azoth-python" / "src" / "lib.rs"
 
@@ -56,6 +58,7 @@ def _tools_module(name: str) -> ModuleType:
         sys.path.pop(0)
 
 
+@pytest.mark.slow_sweep
 def test_the_committed_registration_is_current() -> None:
     """The drift gate `docs-drift` runs, run here so it fails in the suite too."""
     result = subprocess.run(
