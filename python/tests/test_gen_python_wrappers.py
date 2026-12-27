@@ -21,6 +21,8 @@ import sys
 from pathlib import Path
 from types import ModuleType
 
+import pytest
+
 REPO_ROOT = Path(__file__).resolve().parents[2]
 BINDING = REPO_ROOT / "crates" / "azoth-python" / "src"
 
@@ -163,6 +165,7 @@ def _hand_written() -> list[str]:
     return [name for name in out if name in registered]
 
 
+@pytest.mark.slow_sweep
 def test_the_committed_wrappers_are_current() -> None:
     """The drift gate `docs-drift` runs, run here so it fails in the suite too."""
     result = subprocess.run(
@@ -190,6 +193,7 @@ def test_the_hand_written_wrappers_are_capped() -> None:
     )
 
 
+@pytest.mark.slow_sweep
 def test_no_id_is_both_generated_and_hand_written() -> None:
     """The two sets are disjoint. A wrapper emitted twice would not link, and one removed from
     the modules while the generator also refused it would be an id nothing registers."""
